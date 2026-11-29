@@ -80,7 +80,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("10.64898/2026.08.07.743523), and nuclear RNase-H cleavage", "10.64898/2026.08.07.743523).\n- Hemizygous Xp11.23 Transcription-Termination Risk: Nuclear RNase-H cleavage"),
     ],
     ("EALS-041", "nxt"): [
-        ("human iPSC-MNs, mandating canonical Exon 1-6", "human iPSC-MNs; enforce canonical Exon 1-6"),
+        ("human iPSC-MNs, requiring canonical Exon 1-6", "human iPSC-MNs; require canonical Exon 1-6"),
     ],
     ("EALS-040", "proves"): [
         ("#1 Bryce-Smith 2025 gene-level Ribo-seq loss", "- Ribo-seq, Postmortem qPCR & Cortical Trend: #1 Bryce-Smith 2025 gene-level Ribo-seq loss"),

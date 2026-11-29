@@ -1887,6 +1887,54 @@
       "pubdate": "2026 Nov 17",
       "journal": "Nat Genet",
       "title": "Integrated QTL mapping and CRISPR screening in pooled iPSC-derived microglia reveals genetic drivers of neurodegenerative risk."
+    },
+    "23921808": {
+      "first_author": "Mellacheruvu D",
+      "pubdate": "2013 Aug",
+      "journal": "Nat Methods",
+      "title": "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data."
+    },
+    "31663853": {
+      "first_author": "Berndsen K",
+      "pubdate": "2019 Oct 30",
+      "journal": "Elife",
+      "title": "PPM1H phosphatase counteracts LRRK2 signaling by selectively dephosphorylating Rab proteins."
+    },
+    "35915177": {
+      "first_author": "Bryois J",
+      "pubdate": "2022 Aug",
+      "journal": "Nat Neurosci",
+      "title": "Cell-type-specific cis-eQTLs in eight human brain cell types identify novel risk genes for psychiatric and neurological disorders."
+    },
+    "39731185": {
+      "first_author": "Itou T",
+      "pubdate": "2024 Dec 27",
+      "journal": "J Neuroinflammation",
+      "title": "Th17 and effector CD8 T cells relate to disease progression in amyotrophic lateral sclerosis: a case control study."
+    },
+    "41094691": {
+      "first_author": "Caggiano C",
+      "pubdate": "2025 Oct 16",
+      "journal": "Genome Med",
+      "title": "Epigenetic profiles of tissue informative CpGs inform ALS disease status and progression."
+    },
+    "41171761": {
+      "first_author": "Smeyers J",
+      "pubdate": "2025 Nov 25",
+      "journal": "Cell Rep",
+      "title": "Phospho-proteome profiling in human neurons reveals targets of TBK1 in ALS/FTD-associated autophagy networks."
+    },
+    "22750291": {
+      "first_author": "Zhao Y",
+      "pubdate": "2012 Nov",
+      "journal": "Cell Signal",
+      "title": "PPM1B negatively regulates antiviral response via dephosphorylating TBK1."
+    },
+    "33459343": {
+      "first_author": "Malik AU",
+      "pubdate": "2021 Feb 12",
+      "journal": "Biochem J",
+      "title": "Deciphering the LRRK code: LRRK1 and LRRK2 phosphorylate distinct Rab proteins and are regulated by diverse mechanisms."
     }
   },
   "ncts": {
@@ -2901,6 +2949,42 @@
       "title": "Enrichment of SARM1 alleles encoding variants with constitutively hyperactive NADase in patients with ALS and other motor nerve disorders.",
       "journal": "Elife",
       "year": "2021"
+    },
+    "10.1038/nmeth.2557": {
+      "title": "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data.",
+      "type": "journal-article"
+    },
+    "10.7554/eLife.50416": {
+      "title": "PPM1H phosphatase counteracts LRRK2 signaling by selectively dephosphorylating Rab proteins.",
+      "type": "journal-article"
+    },
+    "10.1038/s41593-022-01128-z": {
+      "title": "Cell-type-specific cis-eQTLs in eight human brain cell types identify novel risk genes for psychiatric and neurological disorders.",
+      "type": "journal-article"
+    },
+    "10.1186/s12974-024-03327-w": {
+      "title": "Th17 and effector CD8 T cells relate to disease progression in amyotrophic lateral sclerosis: a case control study.",
+      "type": "journal-article"
+    },
+    "10.1186/s13073-025-01542-5": {
+      "title": "Epigenetic profiles of tissue informative CpGs inform ALS disease status and progression.",
+      "type": "journal-article"
+    },
+    "10.1016/j.celrep.2025.116494": {
+      "title": "Phospho-proteome profiling in human neurons reveals targets of TBK1 in ALS/FTD-associated autophagy networks.",
+      "type": "journal-article"
+    },
+    "10.1016/j.xcrm.2026.103105": {
+      "title": "Anti-HDGFL2 cryptic protein antibodies provide a sensitive readout of TDP-43 pathology and clinical disease features.",
+      "type": "journal-article"
+    },
+    "10.1038/s41591-023-02788-5": {
+      "title": "A fluid biomarker reveals loss of TDP-43 splicing repression in presymptomatic ALS-FTD.",
+      "type": "journal-article"
+    },
+    "10.64898/2026.07.24.740361": {
+      "title": "A multi-omics characterization reveals distinct molecular signatures in the human motor cortex and lumbar spinal cord in ALS",
+      "type": "posted-content"
     }
   }
 }

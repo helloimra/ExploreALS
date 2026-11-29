@@ -13,23 +13,23 @@ const GENE_ENSG = {
   'EALS-054':'ENSG00000172890', 'EALS-055':'ENSG00000055163',
   AGAP2:'ENSG00000135439', AKR1B1:'ENSG00000085662', AP1G2:'ENSG00000213983', ARHGEF11:'ENSG00000132694', ATG4B:'ENSG00000168397',
   BMPR1A:'ENSG00000107779', BRSK2:'ENSG00000174672', C1QA:'ENSG00000173372', C1QB:'ENSG00000173369', C1QC:'ENSG00000159189',
-  C3:'ENSG00000125730', C4B:'ENSG00000224389', C5AR1:'ENSG00000197405', CAPG:'ENSG00000042493',
+  C3:'ENSG00000125730', C4B:'ENSG00000224389', C5AR1:'ENSG00000197405', CACNG2:'ENSG00000166862', CAPG:'ENSG00000042493',
   CELF5:'ENSG00000161082', CFL1:'ENSG00000172757', CGAS:'ENSG00000164430', CHI3L1:'ENSG00000133048', CHI3L2:'ENSG00000064886',
   CHIT1:'ENSG00000133063', CHMP2B:'ENSG00000083937', CHMP7:'ENSG00000147457', CLK3:'ENSG00000179335',
-  CLOCK:'ENSG00000134852', CYFIP1:'ENSG00000273749', CYFIP2:'ENSG00000055163', DAB1:'ENSG00000173406', DDB1:'ENSG00000167986', DDX1:'ENSG00000079785',
+  CLOCK:'ENSG00000134852', CTNNB1:'ENSG00000168036', CYFIP1:'ENSG00000273749', CYFIP2:'ENSG00000055163', DAB1:'ENSG00000173406', DDB1:'ENSG00000167986', DDX1:'ENSG00000079785',
   DENR:'ENSG00000139726', DLGAP1:'ENSG00000170579', DNAJB2:'ENSG00000135924', DPP10:'ENSG00000175497',
   DPP6:'ENSG00000130226', ELK1:'ENSG00000126767', ELOC:'ENSG00000154582', ERBB4:'ENSG00000178568',
   ETV3:'ENSG00000117036', FBXL5:'ENSG00000118564', G2E3:'ENSG00000092140', GDI2:'ENSG00000057608',
-  GOSR1:'ENSG00000108587', GPNMB:'ENSG00000136235', GPR156:'ENSG00000175697', IFI16:'ENSG00000163565', IFNAR1:'ENSG00000142166', IL1RL1:'ENSG00000115602',
+  GOSR1:'ENSG00000108587', GPNMB:'ENSG00000136235', GPR156:'ENSG00000175697', GTF3C1:'ENSG00000077235', IFI16:'ENSG00000163565', IFNAR1:'ENSG00000142166', IL1RL1:'ENSG00000115602',
   IL2RA:'ENSG00000134460', IKBKE:'ENSG00000263528', IQGAP1:'ENSG00000140575', IREB2:'ENSG00000136381', JAK1:'ENSG00000162434',
   JAK2:'ENSG00000096968', KALRN:'ENSG00000160145', KCND3:'ENSG00000171385', KCNQ2:'ENSG00000075043',
-  KCNQ3:'ENSG00000184156', KIFC2:'ENSG00000167702', MAOB:'ENSG00000069535', MEGF10:'ENSG00000145794', MIB2:'ENSG00000197530',
+  KCNQ3:'ENSG00000184156', KIF1A:'ENSG00000130294', KIFC2:'ENSG00000167702', MAOB:'ENSG00000069535', MEGF10:'ENSG00000145794', MIB2:'ENSG00000197530',
   MYO18A:'ENSG00000196535', MYOCD:'ENSG00000141052', NADSYN1:'ENSG00000172890', NAMPT:'ENSG00000105835', NMNAT2:'ENSG00000157064', NSF:'ENSG00000073969', OPTN:'ENSG00000123240', PAFAH1B1:'ENSG00000007168',
   PFKP:'ENSG00000067057', PIKFYVE:'ENSG00000115020', PPA2:'ENSG00000138777', PRUNE2:'ENSG00000106772', PSMB8:'ENSG00000204264',
-  PTAR1:'ENSG00000188647', PTCH1:'ENSG00000185920', PTPRT:'ENSG00000196090', RIPK1:'ENSG00000137275', SARM1:'ENSG00000004139', SCFD1:'ENSG00000092108',
-  SEC22B:'ENSG00000265808', SLC12A5:'ENSG00000124140', SNPH:'ENSG00000101298', SRPK2:'ENSG00000135250',
+  PTAR1:'ENSG00000188647', PTCH1:'ENSG00000185920', PTPRT:'ENSG00000196090', RIPK1:'ENSG00000137275', RRM2:'ENSG00000171848', SARM1:'ENSG00000004139', SCFD1:'ENSG00000092108',
+  SEC22B:'ENSG00000265808', SLC12A5:'ENSG00000124140', SNPH:'ENSG00000101298', SORCS2:'ENSG00000184985', SRPK2:'ENSG00000135250',
   STING1:'ENSG00000184584', STMN2:'ENSG00000104435', STX5:'ENSG00000162236', TBK1:'ENSG00000183735', TENM2:'ENSG00000145934', TFRC:'ENSG00000072274', TRAPPC12:'ENSG00000171853',
-  TYK2:'ENSG00000105397', UNC13A:'ENSG00000130477', VAPB:'ENSG00000124164', YKT6:'ENSG00000106636', ZNF783:'ENSG00000204946'
+  TYK2:'ENSG00000105397', UNC13A:'ENSG00000130477', VAPB:'ENSG00000124164', XPO4:'ENSG00000132953', YKT6:'ENSG00000106636', ZFAT:'ENSG00000066827', ZNF783:'ENSG00000204946'
 };
 const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL1200798','CHEMBL1201438','CHEMBL1214124','CHEMBL124363','CHEMBL1456','CHEMBL161',
@@ -354,13 +354,30 @@ function cautionSummary(c){
   if(sWob > 0 || pWob50 > 0){ svgToks.push('wobble'); bdgToks.push('Wobble'); tipParts.push((sWob ? (sWob + ' spliced G:U wobble') : '') + (sWob && pWob50 ? ' + ' : '') + (pWob50 ? (pWob50 + ' <=50bp-SS wobble') : '')); }
   if(p2s25 > 0){ svgToks.push(svgToks.length ? '2-mm' : '25bp 2-mm'); bdgToks.push('25bp 2-mm (' + p2s25 + ')'); tipParts.push(p2s25 + ' non-constrained <=25bp-SS 2-mm hit(s)'); }
   if(pBulge > 0){ svgToks.push('bulge'); bdgToks.push('1-nt Bulge (' + pBulge + ')'); tipParts.push(pBulge + ' non-constrained 1-nt bulge hit(s)'); }
-  if(pSub18 > 0){ svgToks.push(svgToks.length ? 'sub-core' : '18-nt sub-core'); bdgToks.push('18-nt Sub-Core (' + pSub18 + ')'); tipParts.push(pSub18 + ' non-constrained 18-nt sub-core match(es)' + (p0 === 0 && s1 === 0 && p1s50 === 0 ? flg : '')); }
+  if(pSub18 > 0){ svgToks.push(svgToks.length ? '18-mer' : '18-nt core'); bdgToks.push('18-nt Core (' + pSub18 + ')'); tipParts.push(pSub18 + ' non-constrained 18-nt sub-core match(es)' + (p0 === 0 && s1 === 0 && p1s50 === 0 ? flg : '')); }
+  const hasLncSub18 = Boolean(c.flags && /lncRNA/i.test(c.flags) && /sub18/i.test(c.flags));
+  if(hasLncSub18 && svgToks.length === 0){
+    svgToks.push('lncRNA 18-mer');
+    bdgToks.push('lncRNA 18-mer');
+    tipParts.push('1 deep-intronic non-coding lncRNA 18-nt sub-core match' + flg + ' (0 protein-coding <=1-mm/wobble/25bp-SS/18-mer hits)');
+  }
   let shortBody = svgToks.join(' + ');
-  if(shortBody.length > 15) shortBody = svgToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('wobble','wob').replace('sub-core','sub18').replace('2-mm','2mm').replace('1-mm','1mm')).join('+');
+  if(shortBody.length > 18) shortBody = svgToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+');
   const short = shortBody ? ('Caution (' + shortBody + ')') : 'Caution (non-CNS hit)';
   const badge = bdgToks.length ? ('Caution &middot; ' + bdgToks.slice(0, 2).join(' + ')) : 'Caution &middot; Non-CNS Hit';
   const tip = (tipParts.length ? tipParts.join('; ') : 'Non-constrained reference match') + ' (zero constrained CNS pLI >= 0.9 hits' + (pmAll ? '; ' + pmAll : '') + '); empirical microwalk required';
   return {short, badge, tip};
+}
+function statusBadge(st, c=null){
+  const s = String(st || '');
+  if(s==='PASS_CLEAN_GE2MM') return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Zero 0-mm, 1-mm, wobble, 2-mm (<=25bp), bulge, or 18-nt sub-core off-target hits">Pass &middot; Clean (&ge;2mm)</span>';
+  if(s.startsWith('CAUTION')){
+    const cs = cautionSummary(c);
+    return `<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="${cs.tip}">${cs.badge}</span>`;
+  }
+  if(s.startsWith('WARN')) return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="1-mm, wobble, 1-nt bulge, or RNase H1 2-mm gapmer hit on a LoF-intolerant (pLI >= 0.9) CNS gene">Warn &middot; CNS Hit</span>';
+  if(s.startsWith('FAIL')) return '<span class="px-1.5 py-0.5 rounded font-mono font-bold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Exact 0-mismatch full-length or protein-coding 18-nt sub-core off-target hit across GENCODE v46">Fail &middot; 0-mm</span>';
+  return '<span class="text-[var(--muted-foreground)] font-mono text-xs">None</span>';
 }
 
 function renderLocusSsoSvg(candId, sig){
@@ -383,18 +400,7 @@ function renderLocusSsoSvg(candId, sig){
   const snpItems = (sig.snps||[]).map(sn => ({...sn, sx: Math.max(L+14, Math.min(R-14, mapTop(sn.pos)))})).sort((a,b)=>a.sx-b.sx);
   const spanItems = sig.spans || [];
   const bothTop = snpItems.length > 0 && spanItems.length > 0;
-  const spanOff = bothTop ? 22 : 0;
-  spanItems.forEach(sp => {
-    const sx1 = Math.max(L+6, mapTop(sp.lo)), sx2 = Math.min(R-6, mapTop(sp.hi)), sm = (sx1 + sx2)/2;
-    const sAnchor = sm < 130 ? 'start' : (sm > 330 ? 'end' : 'middle');
-    const spY = 86;
-    const spTxtY = 103;
-    snpSvg += `<line x1="${sx1.toFixed(1)}" y1="${spY}" x2="${sx2.toFixed(1)}" y2="${spY}" stroke="var(--warning)" stroke-width="2"/>
-      <line x1="${sx1.toFixed(1)}" y1="${spY-5}" x2="${sx1.toFixed(1)}" y2="${spY+5}" stroke="var(--warning)" stroke-width="1.5"/>
-      <line x1="${sx2.toFixed(1)}" y1="${spY-5}" x2="${sx2.toFixed(1)}" y2="${spY+5}" stroke="var(--warning)" stroke-width="1.5"/>
-      <text x="${sm.toFixed(1)}" y="${spTxtY}" text-anchor="${sAnchor}" font-size="12.3" font-family="monospace" font-weight="600" fill="var(--warning)">${esc(sp.lbl)}</text>`;
-  });
-  let maxSnpY = bothTop ? 103 : (spanItems.length > 0 ? 103 : 86);
+  let maxSnpY = 86;
   const rowRightBySlot = [-999, -999, -999];
   snpItems.forEach((sn) => {
     const sx = sn.sx;
@@ -406,13 +412,24 @@ function renderLocusSsoSvg(candId, sig){
     let slot = 0;
     while(slot < 2 && estL < rowRightBySlot[slot] + 10) slot++;
     rowRightBySlot[slot] = Math.max(rowRightBySlot[slot], estR);
-    const tickEnd = 89 + spanOff;
-    const dotY = 91 + spanOff;
-    const ty = 106 + spanOff + slot * 17;
+    const tickEnd = 88;
+    const dotY = 90;
+    const ty = 105 + slot * 17;
     if(ty > maxSnpY) maxSnpY = ty;
     snpSvg += `<line x1="${sx.toFixed(1)}" y1="77" x2="${sx.toFixed(1)}" y2="${tickEnd}" stroke="var(--warning)" stroke-width="1.5"/>
       <circle cx="${sx.toFixed(1)}" cy="${dotY}" r="3.2" fill="var(--warning)"/>
       <text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${sAnchor}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(sn.lbl)}</text>`;
+  });
+  spanItems.forEach((sp, spIdx) => {
+    const sx1 = Math.max(L+6, mapTop(sp.lo)), sx2 = Math.min(R-6, mapTop(sp.hi)), sm = (sx1 + sx2)/2;
+    const sAnchor = sm < 130 ? 'start' : (sm > 330 ? 'end' : 'middle');
+    const spY = (bothTop ? maxSnpY + 14 : 86) + spIdx * 28;
+    const spTxtY = spY + 16;
+    if(spTxtY > maxSnpY) maxSnpY = spTxtY;
+    snpSvg += `<line x1="${sx1.toFixed(1)}" y1="${spY}" x2="${sx2.toFixed(1)}" y2="${spY}" stroke="var(--warning)" stroke-width="2"/>
+      <line x1="${sx1.toFixed(1)}" y1="${spY-5}" x2="${sx1.toFixed(1)}" y2="${spY+5}" stroke="var(--warning)" stroke-width="1.5"/>
+      <line x1="${sx2.toFixed(1)}" y1="${spY-5}" x2="${sx2.toFixed(1)}" y2="${spY+5}" stroke="var(--warning)" stroke-width="1.5"/>
+      <text x="${sm.toFixed(1)}" y="${spTxtY}" text-anchor="${sAnchor}" font-size="12.3" font-family="monospace" font-weight="600" fill="var(--warning)">${esc(sp.lbl)}</text>`;
   });
   const zoomLblY = Math.max(134, maxSnpY + 20);
   const zoomPolyY = zoomLblY + 6;
@@ -424,7 +441,7 @@ function renderLocusSsoSvg(candId, sig){
       zoomExSvg += `<rect x="${zx1.toFixed(1)}" y="${zoomAxisY-6}" width="${Math.max(5, zx2-zx1).toFixed(1)}" height="12" rx="2" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="1.1"/>`;
     }
   });
-  const zt1 = Math.max(L, mapTop(sig.zoom_lo)), zt2 = Math.min(R, mapTop(sig.zoom_hi));
+  const zt1 = Math.max(L, mapTop(sig.zoom_lo)), zt2 = Math.max(zt1 + 2, Math.min(R, mapTop(sig.zoom_hi)));
   const hasNotes = Boolean(sig.iv_notes);
   const rowH = hasNotes ? 68 : 48;
   const zSpans = sig.zoom_spans || [];
@@ -439,16 +456,20 @@ function renderLocusSsoSvg(candId, sig){
     cis.forEach((c, idx) => {
       const y = startRowY + idx * rowH;
       const bx1 = Math.max(L, mapBot(Number(c.lo))), bx2 = Math.min(R, mapBot(Number(c.hi)));
-      const bCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : (c.st.startsWith('WARN') ? 'var(--error)' : 'var(--warning)');
+      const isFail = c.st.startsWith('FAIL');
+      const isWarn = c.st.startsWith('WARN');
+      const bCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : ((isWarn || isFail) ? 'var(--error)' : 'var(--warning)');
       const cs = c.st.startsWith('CAUTION') ? cautionSummary(c) : null;
-      const stShort = c.st==='PASS_CLEAN_GE2MM' ? 'Clean (>=2mm)' : (c.st.startsWith('WARN') ? 'Warn CNS Hit' : (c.st.startsWith('FAIL') ? 'Fail 0-mm' : cs.short));
+      const stShort = c.st==='PASS_CLEAN_GE2MM' ? 'Clean (>=2mm)' : (isWarn ? 'Warn CNS Hit' : (isFail ? 'Fail 0-mm' : cs.short));
       const ivNote = (sig.iv_notes && sig.iv_notes[String(c.rk)]) ? sig.iv_notes[String(c.rk)] : '';
+      const barStroke = isWarn ? 'stroke="var(--foreground)" stroke-dasharray="2,2"' : (isFail ? 'stroke="var(--foreground)" stroke-width="1"' : '');
+      const noteCol = (isFail || isWarn) ? 'var(--error)' : 'var(--warning)';
       ssoSvg += `<g>${cs?`<title>${cs.tip}</title>`:''}
-        <rect x="${bx1.toFixed(1)}" y="${y}" width="${Math.max(12, bx2-bx1).toFixed(1)}" height="10" rx="3" fill="${bCol}" ${c.st.startsWith('WARN')?'stroke="var(--foreground)" stroke-dasharray="2,2"':''}/>
+        <rect x="${bx1.toFixed(1)}" y="${y}" width="${Math.max(12, bx2-bx1).toFixed(1)}" height="10" rx="3" fill="${bCol}" ${barStroke}/>
         <text x="${L}" y="${y+23}" font-size="12.5" font-family="monospace" font-weight="${c.lead?'700':'500'}" fill="var(--foreground)">${c.lead?'★ ':''}#${c.rk} ${esc(c.iv)}</text>
         <text x="${R}" y="${y+23}" text-anchor="end" font-size="12.4" font-family="monospace" font-weight="600" fill="${bCol}">${esc(stShort)}</text>
         <text x="${L}" y="${y+39}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${c.len}bp · Tm=${c.tm}°C · max AVI=${c.avi}</text>
-        ${ivNote?`<text x="${L}" y="${y+56}" font-size="12.2" fill="var(--warning)">&#9656; ${esc(ivNote)}</text>`:''}
+        ${ivNote?`<text x="${L}" y="${y+56}" font-size="12.2" fill="${noteCol}">&#9656; ${esc(ivNote)}</text>`:''}
       </g>`;
     });
     baseRowY = startRowY + cis.length * rowH;

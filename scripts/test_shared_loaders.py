@@ -289,13 +289,13 @@ def main() -> None:
     errs_b = verify_phase3b_gates(ROOT, load_csv("candidate_intake_ledger.csv"), load_csv("subnode_dissection.csv"), load_csv("analysis_runs.csv"), load_csv, cand_override=bad_bundle, mode=eff_mode)
     assert any("non-atomic gene_or_drug" in e for e in errs_b)
 
-    # Test 25: Phase 4 55-hypothesis & 28-interval cross-phase portfolio gate
+    # Test 25: Phase 4 55-hypothesis & 29-interval cross-phase portfolio gate
     from phase4_gates import verify_phase4_gates
     errs_p4 = verify_phase4_gates(ROOT, load_csv("candidate_decisions.csv"), {r["analysis_run_id"] for r in load_csv("analysis_runs.csv")}, load_csv, mode=eff_mode)
     assert not errs_p4, f"Unexpected Phase 4 gate errors: {errs_p4}"
     p4_rows = load_csv("phase4_unified_portfolio.csv")
     cis4_rows = load_csv("phase4_unified_cis_intervals.csv")
-    assert len(p4_rows) == 55 and len(cis4_rows) == 28, f"Expected 55 portfolio & 28 cis rows, got {len(p4_rows)} & {len(cis4_rows)}"
+    assert len(p4_rows) == 55 and len(cis4_rows) == 29, f"Expected 55 portfolio & 29 cis rows, got {len(p4_rows)} & {len(cis4_rows)}"
 
     # Test 26: Coupled zero-dead-zone +PI(3)P->LRRK2/CASM turnover ODE, finite-d_lock hetero-octamer & CD38 cADPR bound
     casm_q48 = sweep_coupled_pikfyve_casm_sensitivity([float(h) for h in range(0, 336, 48)], 336.0, 6.5, 4.5, 1.5)
@@ -633,7 +633,266 @@ def main() -> None:
     _bad_c_errs = _p4g.check_manifest_and_run_chronology(ROOT, _bad_csv_loader)
     assert any("chronology inversion" in e for e in _bad_c_errs) and any("DS_UNREGISTERED_FAKE_999" in e for e in _bad_c_errs)
 
-    print("PASS: All 34 v0.5.9 shared-loader, PEP 562 lazy-import, check_work_outputs, Phase 4 prose/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+    # Test 35: Rule 10 mechanical code gates (verify_pmcid_metadata, build_adversarial_ledger, positional usecols AST lint, hardcoded True control lint, replacement biophysics parity, Wave 2+ mandatory adversarial ledger, and AG measured denominator check)
+    from carbon_als.io_guards import (  # noqa: E402
+        build_adversarial_ledger as _bal,
+        verify_pmcid_metadata as _vpmc,
+        write_work_json as _wwj35,
+    )
+    with tempfile.TemporaryDirectory() as _td35:
+        _tr35 = Path(_td35)
+        _p6_sc = _tr35 / "work" / "phase6_post_v20" / "scripts"
+        _p6_out = _tr35 / "work" / "phase6_post_v20" / "outputs"
+        _p6_sc.mkdir(parents=True)
+        _p6_out.mkdir(parents=True)
+
+        # 35a. verify_pmcid_metadata (mocked NCBI esummary + cache persistence + fail on missing authors)
+        _fetch_calls = {"n": 0}
+        def _mock_ncbi(url: str, timeout: int):
+            _fetch_calls["n"] += 1
+            if "id=13710691" in url:
+                return {"result": {"13710691": {
+                    "authors": [{"name": "Citrano KJ"}, {"name": "Petrucelli L"}],
+                    "title": "Anti-HDGFL2 cryptic protein antibodies...",
+                    "pubdate": "2026 Oct 20",
+                    "fulljournalname": "Cell reports. Medicine",
+                    "articleids": [{"idtype": "pmid", "value": "42854693"}, {"idtype": "doi", "value": "10.1016/j.xcrm.2026.103105"}],
+                }}}
+            return {"result": {"99999999": {"authors": [], "title": ""}}}
+
+        _cc_fp = _tr35 / "ncbi_cache.json"
+        _m1 = _vpmc("PMC13710691", cache_path=_cc_fp, _fetch_json=_mock_ncbi)
+        assert _m1["first_author"] == "Citrano KJ" and _m1["senior_author"] == "Petrucelli L" and _m1["pmid"] == "42854693" and _fetch_calls["n"] == 1
+        _m2 = _vpmc("PMC13710691", cache_path=_cc_fp, _fetch_json=_mock_ncbi)
+        assert _m2 == _m1 and _fetch_calls["n"] == 1, "Expected verify_pmcid_metadata cache hit"
+        try:
+            _vpmc("PMC99999999", cache_path=_cc_fp, _fetch_json=_mock_ncbi)
+            raise AssertionError("Expected LookupError on empty NCBI authors")
+        except LookupError:
+            pass
+
+        # 35b. build_adversarial_ledger + write_work_json positive/negative
+        try:
+            _bal()
+            raise AssertionError("Expected ValueError on empty adversarial ledger")
+        except ValueError:
+            pass
+        _good_led = _bal(adjusted_nulls=["MND adj p=0.114"], unmeasured_denominators=["ELK1 #25/#26 gapmer"])
+        _wwj35(_p6_out / "cp4_good.json", {"ok": True}, script="04_good.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        assert _json.loads((_p6_out / "cp4_good.json").read_text(encoding="utf-8"))["_meta"]["has_adversarial_ledger"] is True
+
+        # 35c. check_work_outputs catches positional usecols, hardcoded True controls, missing replacement biophysics, missing Wave 2+ adversarial ledger, and AG denominator overclaim
+        (_p6_sc / "04_bad.py").write_text(
+            "import pandas as pd\ndf = pd.read_csv('x.tsv', usecols=[1, 2])\ncontrols = {'hardcoded_gate': True}\n",
+            encoding="utf-8",
+        )
+        _wwj35(
+            _p6_out / "cp4_bad.json",
+            {
+                "q8_surgical_replacement_candidates": [{"interval_id": "chr1:100-119(+)", "offtarget_status_v059": "PASS_CLEAN_GE2MM"}],
+                "q8_tab3_active_25_parity": [{"alphagenome_wt_safety": {"ag_wt_safety_status": "GAPMER_MODALITY_NOT_SPLICE_APPLICABLE_UNMEASURED"}}],
+            },
+            script="04_bad.py",
+            controls_passed=True,
+            controls_summary={"tab3_alphagenome_measured_splicing_parity_count": 1},
+        )
+        _r35_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r35_bad["passed"]
+        for _tag in ("POSITIONAL_USECOLS_INT", "HARDCODED_TRUE_CONTROL", "INTERVAL_MISSING_BIOPHYSICS", "UNMEASURED_PARITY_OVERCLAIM", "MISSING_ADVERSARIAL_LEDGER"):
+            assert any(_tag in e for e in _r35_bad["errors"]), f"Missing expected Rule 10 gate {_tag} in {_r35_bad['errors']}"
+
+        # 35d. Clean Wave 2 script + output passes cleanly
+        (_p6_sc / "04_bad.py").write_text(
+            "import pandas as pd\ndf = pd.read_csv('x.tsv', usecols=['Chr', 'Start'])\nok = len(df) > 0\ncontrols = {'computed_gate': ok}\n",
+            encoding="utf-8",
+        )
+        (_p6_out / "cp4_bad.json").unlink()
+        _r35_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r35_ok["passed"] and _r35_ok["contracts_checked"]["phase6_scripts_linted"] == 1 and _r35_ok["contracts_checked"]["adversarial_ledgers"] == 1, f"Clean Rule 10 check failed: {_r35_ok}"
+
+        # 36. Wave 3+ (cp5_+) hybrid structural guards: fetch_study_design_context (cache + fail-soft),
+        #     study_design_context + calibration_gate + status_digest enforcement, and --print-digest CLI
+        from carbon_als.io_guards import (
+            fetch_study_design_context as _fsdc,
+            build_study_design_context as _bsdc,
+            build_calibration_gate as _bcg,
+        )
+        import gzip as _gz36
+
+        _f36 = {"n": 0}
+        def _mock_bytes(url: str, timeout: int) -> bytes:
+            _f36["n"] += 1
+            if "efetch.fcgi" in url:
+                return b"<article><abstract>Test ALS GWAS abstract.</abstract><sec><title>Cohort Methods</title></sec><table-wrap><caption>Table 1. Cohort demographics</caption></table-wrap></article>"
+            if "GSE999999" in url:
+                return _gz36.compress(b"!Series_title = Mock Series\n!Series_summary = Summary text\n!Series_overall_design = 50 ALS vs 50 CTL\n^SAMPLE = GSM1\n")
+            raise OSError("offline")
+
+        _sdc_cache = _tr35 / "sdc_cache.json"
+        _s1 = _fsdc(pmcid="PMC1234567", geo_id="GSE999999", cache_path=_sdc_cache, _fetch_bytes=_mock_bytes)
+        assert _s1["source_coverage"] == "PMC_XML_FULL_TEXT+GEO_SOFT_HEADER" and _f36["n"] == 2
+        _s2 = _fsdc(pmcid="PMC1234567", geo_id="GSE999999", cache_path=_sdc_cache, _fetch_bytes=_mock_bytes)
+        assert _s2 == _s1 and _f36["n"] == 2, "Expected fetch_study_design_context cache hit"
+        _s_off = _fsdc(pmcid="PMC7654321", geo_id="GSE888888", _fetch_bytes=lambda u, t: (_ for _ in ()).throw(OSError("paywall")))
+        assert _s_off["source_coverage"] == "UNAVAILABLE_MANUAL_VERIFICATION_REQUIRED"
+
+        _wwj35(_p6_out / "cp5_bad.json", {"ok": True}, script="05_bad.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r36_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r36_bad["passed"]
+        for _tag in ("MISSING_STUDY_DESIGN_CONTEXT", "MISSING_CALIBRATION_GATE", "MISSING_STATUS_DIGEST"):
+            assert any(_tag in e for e in _r36_bad["errors"]), f"Missing Wave 3+ guard {_tag} in {_r36_bad['errors']}"
+
+        (_p6_out / "cp5_bad.json").unlink()
+        _wwj35(
+            _p6_out / "cp5_good.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage=_s1["source_coverage"],
+                    cohort_arm_reconciliation={"eur_n": 138086},
+                    preanalytical_and_demographic_asymmetries=["EUR-only primary LD"],
+                    published_benchmark_target="UNC13A PP.H4 > 0.80",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"known_h4": 0.99},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"unc13a_pph4": 0.96},
+                ),
+                "sanity_checks": {"strand_check": "PASS"},
+                "status_digest": {"n_loci": 15, "n_h4_ge_08": 7, "shift_null_fpr": 0.002},
+            },
+            script="05_good.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r36_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r36_ok["passed"] and _r36_ok["contracts_checked"]["wave3_hybrids"] == 1, f"Wave 3+ clean check failed: {_r36_ok}"
+        assert _cwo.main(["--root", str(_tr35), "--scope", "active", "--print-digest", "cp5"]) == 0
+
+        # 37. Wave 4+ (06* / cp6_+) lightweight structural gates: positional .iloc[:, col] + silent except: pass AST lint,
+        #     expanded rounded-to-0.0 LRT/Wald p-value underflow, numeric sentinel (99.0) leak, citations_verified IDs, & jargon-free status_digest
+        (_p6_sc / "06_bad.py").write_text(
+            "import pandas as pd\ndef f(df):\n    x = df.iloc[:, 1:4]\n    try:\n        return x\n    except Exception:\n        pass\n",
+            encoding="utf-8",
+        )
+        _wwj35(
+            _p6_out / "cp6_bad.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML_FULL_TEXT",
+                    cohort_arm_reconciliation={"n": 20},
+                    preanalytical_and_demographic_asymmetries=["bank confound"],
+                    published_benchmark_target="HOX lumbar p<1e-4",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"fpr": 0.05},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"hox": 1e-7},
+                ),
+                "sanity_checks": {"loo": {"lrt_p": 0.0}, "apms": {"pd_log2_ratio": 99.0}},
+                "status_digest": {"n_donors": 20, "note": "Rule 8 check passed", "hits": 1},
+                "citations_verified": {"paper1": {"title": "Missing primary ID"}},
+            },
+            script="06_bad.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r37_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r37_bad["passed"]
+        for _tag in (
+            "POSITIONAL_ILOC_COL_INDEX",
+            "SILENT_EXCEPT_PASS",
+            "ROUNDED_P_ZERO_UNDERFLOW",
+            "NUMERIC_SENTINEL_LEAK",
+            "MISSING_VERIFIED_CITATIONS",
+            "DIGEST_WORKFLOW_JARGON",
+        ):
+            assert any(_tag in e for e in _r37_bad["errors"]), f"Missing Wave 4+ gate {_tag} in {_r37_bad['errors']}"
+
+        (_p6_sc / "06_bad.py").write_text(
+            "def f(df):\n    row0 = df.iloc[0]\n    return df[['A', 'B']]\n",
+            encoding="utf-8",
+        )
+        _wwj35(
+            _p6_out / "cp6_bad.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML_FULL_TEXT",
+                    cohort_arm_reconciliation={"n": 20},
+                    preanalytical_and_demographic_asymmetries=["bank confound"],
+                    published_benchmark_target="HOX lumbar p<1e-4",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"fpr": 0.05},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"hox": 1e-7},
+                ),
+                "sanity_checks": {"loo": {"lrt_p": 1.2e-7}, "apms": {"pd_log2_ratio": None, "igg_undetected": True}},
+                "status_digest": {"n_donors": 20, "note": "Clean scientific summary", "hits": 1},
+                "citations_verified": {"paper1": {"title": "Verified study", "pmid": "41171761"}},
+            },
+            script="06_bad.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r37_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r37_ok["passed"] and _r37_ok["contracts_checked"]["wave4_guards"] == 1, f"Wave 4+ clean check failed: {_r37_ok}"
+
+        # 38. Hardened v0.6.0 carbon_als.offtarget_scanner: locus-dedup sub18, RNase H1 gapmer all-distance WARN, & header-resolved Kozareva CLIP
+        from carbon_als.offtarget_scanner import (
+            classify_oligo_offtarget_status as _cls_ot,
+            deduplicate_sub18_0mm_hits as _dedup_s18,
+            load_kozareva_clip_index as _load_clip,
+            score_kozareva_clip as _score_clip,
+        )
+        # 38a. Sliding +/-1 nt sub18 deduplication collapses same-locus duplicates while preserving distinct loci
+        _s18_raw = [
+            {"gene_symbol": "KIF1A", "biotype": "protein_coding", "total_mismatches": 0, "hit_coord": "chr2:240750100-240750117(-)", "dist_to_splice_boundary_bp": 999, "sub18_interval": "chr20:63442599-63442616(-)"},
+            {"gene_symbol": "KIF1A", "biotype": "protein_coding", "total_mismatches": 0, "hit_coord": "chr2:240750101-240750118(-)", "dist_to_splice_boundary_bp": 998, "sub18_interval": "chr20:63442598-63442615(-)"},
+            {"gene_symbol": "LINC01173", "biotype": "lncRNA", "total_mismatches": 0, "hit_coord": "chr1:1000-1017(+)", "dist_to_splice_boundary_bp": 457, "sub18_interval": "chr20:63442599-63442616(-)"},
+        ]
+        _s18_ded = _dedup_s18(_s18_raw, merge_bp=25)
+        assert len(_s18_ded) == 2 and _s18_ded[0]["gene_symbol"] == "KIF1A" and _s18_ded[0]["n_overlapping_sub18_windows"] == 2 and _s18_ded[0]["dist_bp"] == 998
+        # 38b. Hard-fail protein-coding sub18 (extended vs 4-enum), lncRNA-only CAUTION, and RNase H1 gapmer all-distance 2-mm WARN
+        _c_pc = _cls_ot(spliced_hits={}, premRNA_hits={}, unrestricted_sub18_0mm=_s18_ded)
+        assert _c_pc["offtarget_safety_status"] == "FAIL_SUB18_0MM_PC_CORE" and _c_pc["unrestricted_sub18_0mm_pc_count"] == 1
+        _c_pc4 = _cls_ot(spliced_hits={}, premRNA_hits={}, unrestricted_sub18_0mm=_s18_ded, collapse_sub18_to_4enum=True)
+        assert _c_pc4["offtarget_safety_status"] == "FAIL_EXACT_0MM_OFFTARGET"
+        _c_lnc = _cls_ot(spliced_hits={}, premRNA_hits={}, unrestricted_sub18_0mm=[_s18_ded[1]])
+        assert _c_lnc["offtarget_safety_status"] == "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED"
+        _pm_gap = {"CTNNB1": {"gene_symbol": "CTNNB1", "biotype": "protein_coding", "total_mismatches": 2, "destabilizing_mismatches": 2, "dist_to_splice_boundary_bp": 158, "steric_active_region": False}}
+        _cns_g = {"CTNNB1": {"max_cns_ctrl_log2cpm": 5.5}}
+        _cst_g = {"CTNNB1": {"pLI": 1.0, "loeuf": 0.139}}
+        assert _cls_ot(spliced_hits={}, premRNA_hits=_pm_gap, cns_expr_map=_cns_g, constraint_map=_cst_g, is_gapmer=False)["offtarget_safety_status"] == "PASS_CLEAN_GE2MM"
+        _c_gap = _cls_ot(spliced_hits={}, premRNA_hits=_pm_gap, cns_expr_map=_cns_g, constraint_map=_cst_g, is_gapmer=True)
+        assert _c_gap["offtarget_safety_status"] == "WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL" and any("CTNNB1" in h for h in _c_gap["flagged_constrained_neuronal_hits"])
+        # 38c. Header-resolved 1-based closed Kozareva CLIP loader & core/flank/distal/clean classifier
+        _clip_tsv = _tr35 / "mock_clip.txt"
+        _clip_tsv.write_text(
+            "PeakID\tChr\tStart\tEnd\tStrand\n"
+            "p1\tchr2\t1000\t1020\t+\n"
+            "p2\tchr2\t1015\t1035\t+\n"
+            "p3\tchr2\t1000\t1020\t+\n",
+            encoding="utf-8",
+        )
+        _cidx = _load_clip(_clip_tsv)
+        assert len(_cidx[("chr2", "+")]["unique_entries"]) == 2 and _cidx[("chr2", "+")]["merged_footprints"] == [(1000, 1035, 2)]
+        assert _score_clip(_cidx, "chr2", 1020, 1039, "+")["wt_tdp43_clip_flag"] == "CORE_TDP43_CLIP_OVERLAP_EVICTION_RISK"
+        assert _score_clip(_cidx, "chr2", 1046, 1065, "+")["wt_tdp43_clip_flag"] == "FLANK_15BP_TDP43_CLIP_PROXIMITY_CAUTION"
+        assert _score_clip(_cidx, "chr2", 1070, 1089, "+")["wt_tdp43_clip_flag"] == "DISTAL_16_100BP_CLIP_CLEAN_CORE"
+        assert _score_clip(_cidx, "chr2", 1200, 1219, "+")["wt_tdp43_clip_flag"] == "CLIP_FREE_100BP"
+        assert _score_clip(_cidx, "chr2", 1020, 1039, "-")["wt_tdp43_clip_flag"] == "CLIP_FREE_100BP"
+        _bad_clip = _tr35 / "bad_clip.txt"
+        _bad_clip.write_text("c1\tc2\nchr1\t100\n", encoding="utf-8")
+        try:
+            _load_clip(_bad_clip)
+            raise AssertionError("Expected ValueError on missing CLIP headers")
+        except ValueError:
+            pass
+
+    print("PASS: All 38 v0.6.0 shared-loader, PEP 562 lazy-import, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+ structural guards, Phase 4 prose/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

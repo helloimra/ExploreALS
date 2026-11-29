@@ -244,9 +244,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-11-28T08:49:00Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-11-29T00:21:00Z"])
     p4_r2 = {
         "analysis_run_id": "RUN-P4-002", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/02_render_phase4_synthesis.py",
@@ -254,7 +254,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Programmatically compiled unified 55-hypothesis ExploreALS v2.0 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, 19 Tier 3 Discovery, 6 Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-28-04 v2.0.0 portfolio governance revision and 33 external 2025-2026 cross-check cohorts], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across 28 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Programmatically compiled unified 55-hypothesis ExploreALS v2.1 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, 19 Tier 3 Discovery, 6 Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-29-01..04 v2.1.0 multi-registry, 3D Cryo-EM, Tab 3 safety, multi-omic, genetic, snATAC multiome & TBK1 proteomics updates], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]
@@ -300,7 +300,7 @@ def main() -> None:
         f"offtarget={st['phase3_sso_offtarget_audit']} readiness={st['phase3_execution_readiness']} "
         f"screen_cands={st['phase3b_denovo_candidates']} screen_ivs={st['phase3b_denovo_sso_intervals']}"
     )
-    html_head_stamped, html_tabs_stamped = render_explorer_html_shell(port_rows, sha_stamp, len(js_updates))
+    html_head_stamped, html_tabs_stamped = render_explorer_html_shell(port_rows, sha_stamp, len(js_updates), cis_rows)
     html_text = (
         html_head_stamped
         + html_tabs_stamped

@@ -12,6 +12,7 @@ def main() -> None:
     port = load_csv_by_key("registries/phase4_unified_portfolio.csv", "accession_id")["EALS-037"]
     p4 = load_json_any("work/phase4_final_synthesis/outputs/run_p4_001_unified_portfolio.json")
     sso = {r["interval_id"]: r for r in load_csv_rows("registries/phase3b_denovo_sso_intervals.csv") if r["gene_symbol"] == "CELF5"}
+    cis_v21 = {r["interval_id"]: r for r in load_csv_rows("registries/phase4_unified_cis_intervals.csv") if r["gene_symbol"] == "CELF5"}
 
     celf = p4["dn04_celf5_deep_profile"]
     ny_c = celf["celf5_nygc_multiregion"]["Spinal_Cord_Cervical"]
@@ -34,12 +35,13 @@ def main() -> None:
         src_tag = "RAW_RECOMPUTED"
     else:
         loeuf = loeuf_cached
-    lead1 = sso["chr19:3278299-3278318(+)"]
+    lead1_hist = sso["chr19:3278299-3278318(+)"]
+    lead1_v21 = cis_v21["chr19:3278299-3278318(+)"]
 
     rrm2 = celf["celf5_afdb_and_3nmr_rrm2_truncation"]
     ph = celf["celf5_local_lsv_nmd_and_ejc_audit"]
     checks = [
-        assert_equal("Portfolio Actionable Rank & Clean Lead #1", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#7 (chr19:3278299-3278318(+))"),
+        assert_equal("Portfolio Actionable Rank & Promoted Lead #1", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#7 (chr19:3278299-3278318(+))"),
         assert_close("[MEASURED] NYGC Cervical RIN+GC OLS beta (p=0.0172)", float(ny_c["adj_beta_tdp_vs_ctrl"]), -0.4020, rtol=1e-3),
         assert_close("[MEASURED] Cervical mn_neur_z-residualized tSTMN2 neuronal tail %", float(ny_c["within_tdp_mn_adj_pct_more_neg_noncryptic_neuronal"]), 1.90, rtol=0.02),
         assert_close("[MEASURED] Lumbar mn_neur_z-residualized tSTMN2 neuronal tail %", float(ny_l["within_tdp_mn_adj_pct_more_neg_noncryptic_neuronal"]), 0.14, rtol=0.05),
@@ -47,7 +49,8 @@ def main() -> None:
         assert_equal("[STRUCTURALLY_INFERRED / SEQUENCE_CALCULATED] AF-Q8N6W0 / CELF1 3NMR RRM2 beta4 contacts & 108-nt transcript 18-nt EJC distance", f"{rrm2['severed_beta4_beta1_backbone_hbonds_le_3p5A']}/{ph['ejc_nmd_minigene_trap']['dist_ptc_to_ce_exon6_junction_nt']}nt", "5/18nt"),
         assert_close("[MEASURED] Brown 2022 i3Neuron Ribo-seq residual translation %", float(ph["empirical_residual_translation_pct"]), 38.6, rtol=1e-2),
         assert_close("[MEASURED] Zeng 2025 (PMID:40672339 preprint) NMD-inhibited CELF5 CE PSI % (FDR=0.0235)", float(ph["zeng2025_nmd_inhibition_cryptic_psi_pct"][1]), 44.6, rtol=1e-2),
-        assert_equal("Lead #1 Clean >=2mm Off-Target Status", lead1["offtarget_safety_status"], "PASS_CLEAN_GE2MM"),
+        assert_equal("Frozen Phase 3B Ledger #1 Status (protein-coding scan baseline)", lead1_hist["offtarget_safety_status"], "PASS_CLEAN_GE2MM"),
+        assert_equal("v2.1 Unified Registry #1 Status (GENCODE v46 lncRNA ENSG00000257060 18-mer)", lead1_v21["offtarget_safety_status"], "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED"),
     ]
     print_audit_report(
         "EALS-037", "CELF5 Cryptic-Exon Steric SSO", checks,

@@ -4,7 +4,7 @@ from __future__ import annotations
 import importlib
 from types import ModuleType
 
-__version__ = "0.5.9"
+__version__ = "0.6.0"
 __all__ = [
     "accessions",
     "allostery_pkpd",
@@ -12,6 +12,7 @@ __all__ = [
     "io_guards",
     "loaders",
     "mmcif_parser",
+    "offtarget_scanner",
     "skill_cli",
     "splice_design",
 ]

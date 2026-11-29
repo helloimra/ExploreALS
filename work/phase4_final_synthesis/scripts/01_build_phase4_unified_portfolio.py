@@ -14,6 +14,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     DROP_MODEL_PRIOR_MAP,
     EXPLORE_BENCHMARK_SPECS,
@@ -94,6 +95,8 @@ def build_cis_intervals() -> tuple[list[dict[str, str]], dict[str, dict[str, str
             **{k: ot[k] for k in CIS_OT_COPY_COLS},
             "source_offtarget_run_id": ot["analysis_run_id"], "analysis_run_id": "RUN-P4-001",
         }
+        if iv_id in V21_CIS_AUDIT_OVERRIDES:
+            row.update(V21_CIS_AUDIT_OVERRIDES[iv_id])
         cis_rows.append(row)
         if is_lead:
             lead_by_pid[pid] = row
@@ -111,6 +114,23 @@ def build_cis_intervals() -> tuple[list[dict[str, str]], dict[str, dict[str, str
             "strand": s["strand"], "length_bp": s["length_bp"], "cis_mechanism_or_mode": s["cis_mechanism_class"],
             **{k: s[k] for k in [*CIS_BIO_COPY_COLS, *CIS_OT_COPY_COLS]},
             "source_offtarget_run_id": s["analysis_run_id"], "analysis_run_id": "RUN-P4-001",
+        }
+        if iv_id in V21_CIS_AUDIT_OVERRIDES:
+            row.update(V21_CIS_AUDIT_OVERRIDES[iv_id])
+        cis_rows.append(row)
+        if is_lead:
+            lead_by_pid[pid] = row
+
+    for nw in V21_NEW_CIS_ROWS:
+        pid, iv_id, rk = nw["portfolio_id"], nw["interval_id"], int(nw["rank_within_gene"])
+        is_lead = PROMOTED_LEADS.get(pid) == (rk, iv_id)
+        acc_id = legacy_to_accession(pid)
+        row = {
+            "unified_interval_order": str(len(cis_rows) + 1),
+            "accession_id": acc_id,
+            "subnode_accession_id": legacy_to_accession(nw["subnode_or_cand_id"]),
+            "is_promoted_lead": str(is_lead),
+            **nw,
         }
         cis_rows.append(row)
         if is_lead:
@@ -245,6 +265,17 @@ def main() -> None:
             "source_registry_ref": "living_evidence_candidates.csv", "analysis_run_id": "RUN-P4-001",
         })
 
+    for row in rows:
+        ov = V21_PORTFOLIO_CELL_OVERRIDES.get(row["portfolio_id"])
+        if ov:
+            for k_ov, v_ov in ov.items():
+                if k_ov == "key_quantitative_anchor_replacements":
+                    for old_s, new_s in v_ov:
+                        assert old_s in row["key_quantitative_anchor"], f"Missing anchor substring on {row['portfolio_id']}: {old_s}"
+                        row["key_quantitative_anchor"] = row["key_quantitative_anchor"].replace(old_s, new_s)
+                else:
+                    row[k_ov] = v_ov
+
     rows.sort(key=lambda r: portfolio_sort_key(r, p3a_rank_map, dn_idx_map))
     for rk_i, r in enumerate(rows, start=1):
         r["unified_rank"] = str(rk_i)
@@ -291,9 +322,9 @@ def main() -> None:
     _up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-001"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-001"}
     ]
-    p4_1_ts = max([*_up_ts, "2026-11-28T08:49:00Z"])
+    p4_1_ts = max([*_up_ts, "2026-11-29T00:20:00Z"])
     p4_run = {
         "analysis_run_id": "RUN-P4-001", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/00_cache_celf5_profile.py;work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py",
@@ -301,7 +332,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "gtex-database;opentargets-database;gnomad-database;tooluniverse-gene-liability;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_1_ts,
-        "summary": "Unified all 55 ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + 3 living-evidence single-gene additions), 18 subunit/comparator dissections, and 28 coordinate-only GRCh38 cis-regulatory intervals under pure scientific actionability & causal evidence basis with CELF5 NYGC/GTEx/liability profile and Phase 3A dossier sync.",
+        "summary": f"Unified all 55 ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + 3 living-evidence single-gene additions), 18 subunit/comparator dissections, and {len(cis_rows)} coordinate-only GRCh38 cis-regulatory intervals (incl. RUN-P4-007 v2.1.0 off-target/CLIP/ISE re-audit) under pure scientific actionability & causal evidence basis with CELF5 NYGC/GTEx/liability profile and Phase 3A dossier sync.",
     }
     runs = (
         [p4_run if r["analysis_run_id"] == "RUN-P4-001" else r for r in runs]

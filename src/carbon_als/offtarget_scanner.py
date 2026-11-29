@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import csv
 import gzip
 from pathlib import Path
 from typing import Any
@@ -14,14 +15,18 @@ from carbon_als.gtf_splice_index import (
 )
 
 __all__ = [
+    "classify_oligo_offtarget_status",
     "classify_spliced_hit_region",
     "count_mismatch_and_wobble",
+    "deduplicate_sub18_0mm_hits",
     "detect_internal_1nt_bulge",
     "load_gencode_comprehensive_index",
     "load_gencode_gtf_index",
+    "load_kozareva_clip_index",
     "min_dist_to_sorted_points",
     "parse_gencode_fasta_header",
     "scan_gencode_spliced_transcriptome",
+    "score_kozareva_clip",
     "split_pigeonhole_3seeds",
 ]
 
@@ -214,3 +219,255 @@ def scan_gencode_spliced_transcriptome(
             for rec in iv_hits.values():
                 rec.pop("_rk", None)
     return (best_by_iv, bulge_by_iv, sub18_by_iv, n_tx) if return_extended else best_by_iv
+
+
+def deduplicate_sub18_0mm_hits(
+    raw_hits: list[dict[str, Any]],
+    *,
+    merge_bp: int = 25,
+) -> list[dict[str, Any]]:
+    """Deduplicate sliding 18-mer 0-mm off-target hits by unique gene + non-overlapping genomic locus (<=merge_bp).
+
+    Prevents +/-1 nt sliding sub-windows on >18-nt oligos from double-counting the same intronic/exonic hit.
+    """
+    by_locus: dict[tuple[str, str], dict[str, Any]] = {}
+    for rec in raw_hits:
+        if int(rec.get("total_mismatches", 0)) != 0:
+            continue
+        gsym = str(rec["gene_symbol"])
+        hc = str(rec.get("hit_coord", ""))
+        h_chr, h_rest = hc.split(":", 1) if ":" in hc else ("", "0-0(+)")
+        h_lo = int(h_rest.split("-", 1)[0]) if "-" in h_rest else 0
+        cand_d = int(rec.get("dist_to_splice_boundary_bp", rec.get("dist_bp", 0)))
+        sub_iv = str(rec.get("sub18_interval", ""))
+        loc_key = None
+        for (eg, ek), prev in by_locus.items():
+            if eg == gsym and prev["hit_chrom"] == h_chr and abs(prev["hit_start"] - h_lo) <= merge_bp:
+                loc_key = (eg, ek)
+                break
+        if loc_key is None:
+            by_locus[(gsym, f"{h_chr}:{h_lo}")] = {
+                "sub18_interval": sub_iv,
+                "n_overlapping_sub18_windows": 1,
+                "gene_symbol": gsym,
+                "biotype": str(rec.get("biotype", "unknown")),
+                "hit_chrom": h_chr,
+                "hit_start": h_lo,
+                "hit_coord": hc,
+                "dist_bp": cand_d,
+                "steric_active_region": bool(rec.get("steric_active_region", False)),
+            }
+        else:
+            prev = by_locus[loc_key]
+            prev["n_overlapping_sub18_windows"] += 1
+            if cand_d < prev["dist_bp"]:
+                prev["dist_bp"] = cand_d
+                prev["sub18_interval"] = sub_iv
+                prev["hit_coord"] = hc
+                prev["steric_active_region"] = prev["steric_active_region"] or bool(rec.get("steric_active_region", False))
+    return sorted(by_locus.values(), key=lambda x: (0 if x["biotype"] == "protein_coding" else 1, x["dist_bp"], x["gene_symbol"]))
+
+
+def classify_oligo_offtarget_status(
+    *,
+    spliced_hits: dict[str, dict[str, Any]],
+    premRNA_hits: dict[str, dict[str, Any]],
+    bulge_hits: dict[str, dict[str, Any]] | None = None,
+    sub18_steric_hits: dict[str, dict[str, Any]] | None = None,
+    unrestricted_sub18_0mm: list[dict[str, Any]] | None = None,
+    cns_expr_map: dict[str, dict[str, Any]] | None = None,
+    constraint_map: dict[str, dict[str, Any]] | None = None,
+    is_gapmer: bool = False,
+    collapse_sub18_to_4enum: bool = False,
+) -> dict[str, Any]:
+    """Unified steric-SSO and RNase H1 gapmer off-target classifier (v0.6.0).
+
+    - Hard-fails any exact 0-mm spliced or full-length pre-mRNA hit (FAIL_EXACT_0MM_OFFTARGET),
+      and any unrestricted protein-coding 18-mer 0-mm core (FAIL_SUB18_0MM_PC_CORE, or
+      FAIL_EXACT_0MM_OFFTARGET when collapse_sub18_to_4enum=True).
+    - For RNase H1 gapmers (is_gapmer=True), evaluates constrained CNS genes at ANY intronic/exonic
+      distance (including <=2-mm within 1,000 nt), rather than restricting to <=50 bp splice proximity.
+    """
+    sp_vals = list(spliced_hits.values())
+    pm_vals = list(premRNA_hits.values())
+    sp_pc = [x for x in sp_vals if x.get("biotype") == "protein_coding"]
+    sp_0 = [x for x in sp_vals if int(x.get("total_mismatches", 99)) == 0]
+    sp_1 = [x for x in sp_vals if int(x.get("total_mismatches", 99)) == 1]
+    sp_2_pc = [x for x in sp_pc if int(x.get("total_mismatches", 99)) == 2]
+    sp_wob0 = [x for x in sp_pc if int(x.get("gu_wobble_pairs", 0)) > 0 and int(x.get("destabilizing_mismatches", 99)) == 0]
+    pm_0 = [x for x in pm_vals if int(x.get("total_mismatches", 99)) == 0]
+    pm_1 = [x for x in pm_vals if int(x.get("total_mismatches", 99)) == 1]
+    pm_1_ss = [x for x in pm_1 if int(x.get("dist_to_splice_boundary_bp", 999999)) <= 50]
+    pm_wob0 = [
+        x for x in pm_vals
+        if x.get("biotype") == "protein_coding"
+        and int(x.get("gu_wobble_pairs", 0)) > 0
+        and int(x.get("destabilizing_mismatches", 99)) == 0
+        and int(x.get("dist_to_splice_boundary_bp", 999999)) <= 50
+    ]
+    pm_2_ss = [
+        x for x in pm_vals
+        if x.get("biotype") == "protein_coding"
+        and int(x.get("total_mismatches", 99)) == 2
+        and int(x.get("dist_to_splice_boundary_bp", 999999)) <= 25
+    ]
+    bg_pc = {
+        k: v for k, v in (bulge_hits or {}).items()
+        if v.get("biotype") == "protein_coding" and (is_gapmer or bool(v.get("steric_active_region", False)))
+    }
+    s18_pc = {
+        k: v for k, v in (sub18_steric_hits or {}).items()
+        if v.get("biotype") == "protein_coding" and (is_gapmer or bool(v.get("steric_active_region", False)))
+    }
+    unres_s18 = list(unrestricted_sub18_0mm or [])
+    unres_s18_pc = [h for h in unres_s18 if h.get("biotype") == "protein_coding"]
+
+    pm_2_eval = [x for x in pm_vals if x.get("biotype") == "protein_coding" and int(x.get("total_mismatches", 99)) == 2] if is_gapmer else pm_2_ss
+    cns_expr = cns_expr_map or {}
+    c_map = constraint_map or {}
+    flagged: list[str] = []
+    for layer, items in (
+        ("spliced", sp_0 + sp_1 + sp_wob0 + (sp_2_pc if is_gapmer else [])),
+        ("premRNA", pm_0 + pm_1 + pm_wob0 + pm_2_eval),
+        ("bulge_1nt", list(bg_pc.values())),
+        ("sub18_core", list(s18_pc.values())),
+    ):
+        for x in items:
+            gsym = str(x["gene_symbol"])
+            d_v = int(x.get("dist_to_eej_nt", x.get("dist_to_splice_boundary_bp", 0)))
+            act = True if is_gapmer else bool(x.get("steric_active_region", d_v <= 50))
+            est, cst = cns_expr.get(gsym, {}), c_map.get(gsym, {})
+            pli, loeuf = cst.get("pLI"), cst.get("loeuf")
+            is_c = (pli is not None and float(pli) >= 0.9) or (loeuf is not None and float(loeuf) <= 0.35)
+            mm_v = int(x.get("total_mismatches", 1))
+            mm_qual = (
+                mm_v <= 1
+                or int(x.get("destabilizing_mismatches", 0)) == 0
+                or layer in ("bulge_1nt", "sub18_core")
+                or (is_gapmer and mm_v == 2 and d_v <= 1000)
+            )
+            if act and x.get("biotype") == "protein_coding" and float(est.get("max_cns_ctrl_log2cpm", 0.0) or 0.0) >= 1.0 and is_c and mm_qual:
+                pli_s = f"{float(pli):.2f}" if pli is not None else "none"
+                loe_s = f"{float(loeuf):.3f}" if loeuf is not None else "none"
+                flagged.append(f"{gsym}({layer}:{mm_v}mm,d={d_v}nt,pLI={pli_s},LOEUF={loe_s})")
+    flagged = sorted(set(flagged))
+
+    if sp_0 or pm_0:
+        status = "FAIL_EXACT_0MM_OFFTARGET"
+    elif unres_s18_pc:
+        status = "FAIL_EXACT_0MM_OFFTARGET" if collapse_sub18_to_4enum else "FAIL_SUB18_0MM_PC_CORE"
+    elif flagged:
+        status = "WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL"
+    elif sp_1 or pm_1_ss or sp_wob0 or pm_wob0 or pm_2_ss or bg_pc or s18_pc or unres_s18:
+        status = "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED"
+    else:
+        status = "PASS_CLEAN_GE2MM"
+
+    return {
+        "offtarget_safety_status": status,
+        "flagged_constrained_neuronal_hits": flagged,
+        "spliced_0mm": len(sp_0),
+        "spliced_1mm": len(sp_1),
+        "spliced_2mm_pc": len(sp_2_pc),
+        "spliced_wobble_only_pc": len(sp_wob0),
+        "premRNA_0mm": len(pm_0),
+        "premRNA_1mm": len(pm_1),
+        "premRNA_1mm_50bp": len(pm_1_ss),
+        "premRNA_wobble_50bp_pc": len(pm_wob0),
+        "premRNA_2mm_25bp_pc": len(pm_2_ss),
+        "bulge_1nt_pc": len(bg_pc),
+        "sub18_steric_pc": len(s18_pc),
+        "unrestricted_sub18_0mm_count": len(unres_s18),
+        "unrestricted_sub18_0mm_pc_count": len(unres_s18_pc),
+    }
+
+
+def load_kozareva_clip_index(clip_path: str | Path) -> dict[tuple[str, str], dict[str, Any]]:
+    """Load 1-based closed HOMER-annotated neuronal TDP-43 CLIP sites strictly by header name (Chr, Start, End, Strand),
+    deduplicating exact coordinates and merging overlapping entries into distinct footprints per (chrom, strand).
+    """
+    fp = Path(clip_path)
+    seen_by_cs: dict[tuple[str, str], set[tuple[int, int]]] = defaultdict(set)
+    with fp.open("r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh, delimiter="\t")
+        if not reader.fieldnames or not {"Chr", "Start", "End", "Strand"}.issubset(set(reader.fieldnames)):
+            raise ValueError(f"CLIP file {fp.name} missing required HOMER headers Chr/Start/End/Strand: {reader.fieldnames}")
+        for row in reader:
+            ch, st = str(row["Chr"]).strip(), str(row["Strand"]).strip()
+            if not ch or not st:
+                continue
+            seen_by_cs[(ch, st)].add((int(row["Start"]), int(row["End"])))
+
+    idx: dict[tuple[str, str], dict[str, Any]] = {}
+    for cs_key, pts_set in seen_by_cs.items():
+        raw_pts = sorted(pts_set)
+        merged: list[tuple[int, int, int]] = []
+        for ps, pe in raw_pts:
+            if not merged or ps > merged[-1][1] + 1:
+                merged.append((ps, pe, 1))
+            else:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], pe), merged[-1][2] + 1)
+        idx[cs_key] = {"unique_entries": raw_pts, "merged_footprints": merged}
+    return idx
+
+
+def score_kozareva_clip(
+    clip_idx: dict[tuple[str, str], dict[str, Any]],
+    chrom: str,
+    lo: int,
+    hi: int,
+    strand: str,
+    *,
+    flank_bp: int = 15,
+    window_bp: int = 100,
+) -> dict[str, Any]:
+    """Classify strict core (d=0), +/-flank_bp, and +/-window_bp neuronal TDP-43 CLIP overlap."""
+    blk = clip_idx.get((chrom, strand))
+    if not blk:
+        return {
+            "clip_core_merged_footprints": 0,
+            "clip_core_unique_entries": 0,
+            "clip_flank_1_15bp_footprints": 0,
+            "clip_within_100bp_footprints": 0,
+            "nearest_clip_dist_bp": None,
+            "wt_tdp43_clip_flag": "CLIP_FREE_100BP",
+            "core_footprint_coords": [],
+            "flank15_footprint_coords": [],
+        }
+
+    core_fp: list[str] = []
+    flk_fp: list[str] = []
+    within_win = 0
+    min_d: int | None = None
+    for ps, pe, n_ent in blk["merged_footprints"]:
+        if pe < lo - window_bp or ps > hi + window_bp:
+            continue
+        within_win += 1
+        if pe >= lo and ps <= hi:
+            d = 0
+            core_fp.append(f"{chrom}:{ps}-{pe}({strand})[{n_ent}_entries]")
+        else:
+            d = min(abs(pe - lo), abs(ps - hi))
+            if d <= flank_bp:
+                flk_fp.append(f"{chrom}:{ps}-{pe}({strand})[d={d}bp,{n_ent}_entries]")
+        min_d = d if min_d is None else min(min_d, d)
+
+    core_entries = sum(1 for ps, pe in blk["unique_entries"] if pe >= lo and ps <= hi)
+    if core_fp:
+        flag = "CORE_TDP43_CLIP_OVERLAP_EVICTION_RISK"
+    elif flk_fp:
+        flag = "FLANK_15BP_TDP43_CLIP_PROXIMITY_CAUTION"
+    elif within_win > 0:
+        flag = "DISTAL_16_100BP_CLIP_CLEAN_CORE"
+    else:
+        flag = "CLIP_FREE_100BP"
+    return {
+        "clip_core_merged_footprints": len(core_fp),
+        "clip_core_unique_entries": core_entries,
+        "clip_flank_1_15bp_footprints": len(flk_fp),
+        "clip_within_100bp_footprints": within_win,
+        "nearest_clip_dist_bp": min_d,
+        "wt_tdp43_clip_flag": flag,
+        "core_footprint_coords": core_fp[:6],
+        "flank15_footprint_coords": flk_fp[:4],
+    }

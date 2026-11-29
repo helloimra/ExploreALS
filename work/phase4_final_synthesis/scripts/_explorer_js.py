@@ -5,7 +5,7 @@ EXPLORER_JS_BODY = """
 const TRL_NUM = {TRL_6_PH2B_SUBGROUP_BIOLOGIC:6,TRL_5_HUMAN_ALS_PK_PD_PROVEN:5,TRL_4_ACTIVE_PH1_CLASS_OR_NCE:4,TRL_3_PRECLINICAL_SSO_COORDINATE:3,TRL_2_PRECLINICAL_MODALITY_DISCOVERY:2,TRL_1_TARGET_TOOL_PROBE_WATCHLIST:1,PROTOCOL_COMPANION_NA:0};
 const NYGC_GENE_TO_ID = {ATG4B:'EALS-034',KALRN:'EALS-035',PTPRT:'EALS-036',CELF5:'EALS-037',PRUNE2:'EALS-038',PFKP:'EALS-039',TRAPPC12:'EALS-040',ELK1:'EALS-041',DLGAP1:'EALS-042'};
 let selectedId = 'EALS-001';
-let selectedIvOrd = 3;
+let selectedIvOrd = 5;
 let activeTab = 'home';
 let activeQuick = 'ALL';
 let activeEpi = 'ALL';
@@ -242,16 +242,6 @@ function decBadge(d, id=''){
     return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Approved SOC drug, clinical PD reference, or fluid staging biomarker">Benchmark</span>';
   }
   return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Deprioritized based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Falsified</span>';
-}
-function statusBadge(st, c=null){
-  if(st==='PASS_CLEAN_GE2MM') return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Zero 0-mm, 1-mm, wobble, bulge, or 18-nt sub-core off-target hits on constrained CNS genes">Pass &middot; Clean (&ge;2mm)</span>';
-  if(st.startsWith('CAUTION')){
-    const cs = cautionSummary(c);
-    return `<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="${cs.tip}">${cs.badge}</span>`;
-  }
-  if(st.startsWith('WARN')) return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="1-mm, wobble, or 1-nt bulge hit on a LoF-intolerant (pLI >= 0.9) CNS gene">Warn &middot; CNS Hit</span>';
-  if(st.startsWith('FAIL')) return '<span class="px-1.5 py-0.5 rounded font-mono font-bold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Exact 0-mismatch off-target hybridization hit across GENCODE v46">Fail &middot; 0-mm</span>';
-  return '<span class="text-[var(--muted-foreground)] font-mono text-xs">None</span>';
 }
 function tdlBadge(tdl){
   const col = tdl==='Tclin' ? 'text-[var(--success)] border-[var(--success)]' : (tdl==='Tchem' ? 'text-[var(--primary)] border-[var(--primary)]' : 'text-[var(--muted-foreground)] border-[var(--border)]');
@@ -657,14 +647,15 @@ function shortIvBadge(c){
   const st = String(c.st || '');
   if(st === 'PASS_CLEAN_GE2MM') return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Zero 0-mm, 1-mm, wobble, 2-mm (<=25bp), bulge, or 18-nt sub-core off-target hits">Pass &middot; Clean</span>';
   if(st.startsWith('CAUTION')) return `<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="${cautionSummary(c).tip}">Caution</span>`;
-  if(st.startsWith('WARN')) return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="1-mm, wobble, or 1-nt bulge hit on a LoF-intolerant (pLI >= 0.9) CNS gene">Warn &middot; CNS</span>';
-  if(st.startsWith('FAIL')) return '<span class="px-1.5 py-0.5 rounded font-mono font-bold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Exact 0-mismatch off-target hybridization hit across GENCODE v46">Fail &middot; 0-mm</span>';
+  if(st.startsWith('WARN')) return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="1-mm, wobble, 1-nt bulge, or RNase H1 2-mm gapmer hit on a LoF-intolerant (pLI >= 0.9) CNS gene">Warn &middot; CNS</span>';
+  if(st.startsWith('FAIL')) return '<span class="px-1.5 py-0.5 rounded font-mono font-bold text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Exact 0-mismatch full-length or protein-coding 18-nt sub-core off-target hit across GENCODE v46">Fail &middot; 0-mm</span>';
   return '<span class="text-[var(--muted-foreground)] font-mono text-xs">None</span>';
 }
 const CIS_HIT_LBL = {
   'spliced:0mm':'Spliced mRNA 0-mm', 'spliced:1mm':'Spliced mRNA 1-mm', 'spliced:2mm':'Spliced mRNA 2-mm',
   'premRNA:0mm':'Pre-mRNA 0-mm', 'premRNA:1mm':'Pre-mRNA 1-mm', 'premRNA:2mm':'Pre-mRNA 2-mm',
-  '1nt-bulge:1mm':'1-nt bulge (1-mm)', '18nt-subcore(non-constrained)':'18-nt sub-core (non-constrained)',
+  '1nt-bulge:1mm':'1-nt bulge (1-mm)', '18nt-subcore(non-constrained)':'18-nt core (non-constrained)',
+  'sub18:0mm':'18-mer 0-mm', 'WT_ISE:3/3':'WT Intron-5 enhancer hazard (3/3 alleles)',
   '0-mm deep intron':'Deep-intron 0-mm (steric-inert)', '1mm_inert_UTR3_GT50EEJ':"3'-UTR 1-mm (>50nt past EEJ, NMD-inert)"
 };
 const CIS_CELL_LBL = {
@@ -685,6 +676,7 @@ function parseCisFlags(rawFlags){
     const hitLbl = CIS_HIT_LBL[parts[0]] || parts[0];
     const meta = parts.slice(1).map(p => {
       if(CIS_CELL_LBL[p]) return CIS_CELL_LBL[p];
+      if(p === 'lncRNA') return 'non-coding lncRNA';
       if(p.startsWith('dSS=')) return 'splice dist ' + p.slice(4);
       if(p.startsWith('dEEJ=')) return 'EEJ dist ' + p.slice(5);
       if(p.startsWith('d=')) return 'splice dist ' + p.slice(2);
@@ -700,7 +692,7 @@ function parseCisFlags(rawFlags){
 function findBestIvOrd(raw){
   if(!raw) return 0;
   const q = String(raw).trim();
-  if(/^([1-9]|1[0-9]|2[0-8])$/.test(q)) return Number(q);
+  if(/^([1-9]|1[0-9]|2[0-9])$/.test(q)) return Number(q);
   const ql = q.toLowerCase();
   const matches = DATA_CIS.filter(c => c.pid.toLowerCase() === ql || c.sc.toLowerCase() === ql || c.gene.toLowerCase() === ql);
   if(!matches.length) return 0;
@@ -732,22 +724,29 @@ function renderIntervalDetail(rows){
   const [pExact, pOne, pWob, pTwo, pBulge, pCore] = String(c.pm).split('/');
   const pf = parseCisFlags(c.flags);
   const isWarnOrFail = String(c.st).startsWith('WARN') || String(c.st).startsWith('FAIL');
+  const allConstrained = pf.items.length > 0 && pf.items.every(it => it.meta.some(m => m.includes('pLI=') || m.includes('LOEUF=')));
+  const flagHdr = isWarnOrFail
+    ? (allConstrained ? `Flagged LoF-Intolerant CNS Genes (${pf.items.length})` : `Off-Target &amp; Safety Flags (${pf.items.length})`)
+    : `Off-Target Note (${pf.items.length} Non-Constrained / Steric-Inert)`;
   const flagsHtml = !pf.items.length
     ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--success)]"><span class="font-mono font-semibold text-[var(--success)]">&#10003; Zero flagged LoF-intolerant CNS gene hits</span> <span class="text-[var(--muted-foreground)]">(gnomAD v4 pLI / LOEUF screen)</span></div>`
     : `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${isWarnOrFail ? 'border-l-[var(--error)]' : 'border-l-[var(--warning)]'} space-y-1.5">
-        <div class="font-mono font-semibold ${isWarnOrFail ? 'text-[var(--error)]' : 'text-[var(--warning)]'}">${isWarnOrFail ? `Flagged LoF-Intolerant CNS Genes (${pf.items.length})` : `Off-Target Gene Note (${pf.items.length} Non-Constrained / Steric-Inert)`}</div>
+        <div class="font-mono font-semibold ${isWarnOrFail ? 'text-[var(--error)]' : 'text-[var(--warning)]'}">${flagHdr}</div>
         <div class="space-y-1">${pf.items.map(it => {
           const fgid = GENE_ENSG[it.gene] || '';
-          const gLink = fgid ? mkExtA('https://gnomad.broadinstitute.org/gene/' + fgid + '?dataset=gnomad_r4', `<strong class="font-semibold">${esc(it.gene)}</strong>`) : `<strong class="font-semibold">${esc(it.gene)}</strong>`;
+          const gLink = fgid
+            ? mkExtA('https://gnomad.broadinstitute.org/gene/' + fgid + '?dataset=gnomad_r4', `<strong class="font-semibold">${esc(it.gene)}</strong>`)
+            : (/^ENSG\\d{11}$/.test(it.gene) ? mkExtA('https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=' + it.gene, `<strong class="font-semibold">${esc(it.gene)}</strong>`) : `<strong class="font-semibold">${esc(it.gene)}</strong>`);
           return `<div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-0.5"><div class="flex flex-wrap items-center justify-between gap-1 font-mono"><span>${gLink}</span><span class="text-[var(--foreground)]">${esc(it.hits.join(' + '))}</span></div>${it.meta.length ? `<div class="font-mono text-[var(--muted-foreground)]">${esc(it.meta.join(' \u00b7 '))}</div>` : ''}</div>`;
         }).join('')}</div>
-        ${pf.extraNote ? `<div class="font-mono text-[var(--error)] pt-0.5">${esc(pf.extraNote)} (Alu repeat family)</div>` : ''}
+        ${pf.extraNote ? `<div class="font-mono text-[var(--error)] pt-0.5">${esc(pf.extraNote)}${c.role === 'EXCLUDED_ALU_REPEAT' ? ' (Alu repeat family)' : ''}</div>` : ''}
       </div>`;
+  const hasLncNote = Boolean(c.flags && /lncRNA/i.test(c.flags));
   const pmFoot = c.is_gap
-    ? `RNase-H1 gapmer window: total intronic sense 1-mm genes across full pre-mRNA = ${c.pm1_all} (nuclear RNase H1 cleaves deep-intronic hybrids regardless of splice-site distance).`
+    ? `RNase-H1 gapmer window: total intronic sense 1-mm genes across full pre-mRNA = ${c.pm1_all} (nuclear RNase H1 cleaves deep-intronic hybrids regardless of splice-site distance; 2-mm tile and CNS flags cover all distances).`
     : (pTwo === 'NA'
       ? `Total sense 1-mm pre-mRNA genes = ${c.pm1_all}; Alu-repeat window saturates GGGenome max_mm=1 (2-mm scan = NA).`
-      : `Full pre-mRNA sense 1-mm genes (including deep introns >50 bp from splice sites) = ${c.pm1_all}.`);
+      : `Full pre-mRNA sense 1-mm genes (including deep introns >50 bp from splice sites) = ${c.pm1_all}.${hasLncNote ? ' Non-coding deep-intronic lncRNA 18-mer hits are flagged below rather than counted in the protein-coding 18-nt Core (PC) tile.' : ''}`);
   const prevIvBody = document.getElementById('iv-detail-body');
   const keepIvScroll = (prevIvBody && lastDetailIvOrd === c.ord) ? prevIvBody.scrollTop : 0;
   lastDetailIvOrd = c.ord;
@@ -788,7 +787,7 @@ function renderIntervalDetail(rows){
         </div>
         <div class="space-y-1">
           <div class="font-mono text-[var(--muted-foreground)]">Nascent Pre-mRNA (Sense Strand)</div>
-          <div class="grid grid-cols-3 gap-1.5">${ivCellBox('Sense 0-mm', pExact, true)}${ivCellBox('1-mm (&le;50bp SS)', pOne, false)}${ivCellBox('Wobble (&le;50bp)', pWob, false)}${ivCellBox('2-mm (&le;25bp SS)', pTwo, false)}${ivCellBox('1-nt Bulge', pBulge, false)}${ivCellBox('18-nt Sub-Core', pCore, false)}</div>
+          <div class="grid grid-cols-3 gap-1.5">${ivCellBox('Sense 0-mm', pExact, true)}${ivCellBox('1-mm (&le;50bp SS)', pOne, false)}${ivCellBox('Wobble (&le;50bp)', pWob, false)}${ivCellBox(c.is_gap ? '2-mm (All-Dist)' : '2-mm (&le;25bp SS)', pTwo, false)}${ivCellBox('1-nt Bulge', pBulge, false)}${ivCellBox('18-nt Core (PC)', pCore, false)}</div>
           <div class="text-[var(--muted-foreground)] leading-snug pt-0.5">${esc(pmFoot)}</div>
         </div>
       </div>
@@ -822,7 +821,7 @@ function renderIntervals(){
     if(q && !queryMatchesIdOrText([c.sc], q, (c.sc===c.pid ? c.pid+' ' : '')+c.sc+' '+c.gene+' '+c.iv+' '+c.flags+' '+c.mode)) return false;
     return true;
   });
-  if(!DATA_CIS.some(x => x.ord === selectedIvOrd)) selectedIvOrd = 3;
+  if(!DATA_CIS.some(x => x.ord === selectedIvOrd)) selectedIvOrd = 5;
   if(rows.length > 0 && !rows.some(x => x.ord === selectedIvOrd)){
     selectedIvOrd = (rows.find(x => x.lead) || rows[0]).ord;
   }
@@ -833,11 +832,17 @@ function renderIntervals(){
     const pf = parseCisFlags(c.flags);
     const isWF = String(c.st).startsWith('WARN') || String(c.st).startsWith('FAIL');
     const cShort = String(c.st).startsWith('CAUTION') ? cautionSummary(c).short.replace(/^Caution\\s*\\((.*)\\)$/, (_m, g) => g) : '';
+    const mPlus = /^\\+(\\d+)/.exec(pf.extraNote || '');
+    const plusTag = mPlus ? (' (+' + mPlus[1] + ')') : '';
+    const allCns = pf.items.length > 0 && pf.items.every(it => it.meta.some(m => m.includes('pLI=') || m.includes('LOEUF=')));
+    const pCoreN = parseInt(String(c.pm || '').split('/')[5] || '0', 10) || 0;
     const flagLine = c.st === 'PASS_CLEAN_GE2MM'
       ? '0 off-target hits'
       : (isWF
-        ? (pf.items.length === 1 ? `1 CNS (${pf.items[0].gene})` : `${pf.items.length} CNS${pf.extraNote ? ' (+62)' : ' genes'}`)
-        : (pf.items.length ? `Note: ${pf.items[0].gene}` : (cShort || 'Non-CNS only')));
+        ? (allCns
+          ? (pf.items.length === 1 ? `1 CNS (${pf.items[0].gene})` : `${pf.items.length} CNS${plusTag || ' genes'}`)
+          : (pCoreN > 0 ? `${pCoreN} PC 18-mer` : `${pf.items.length} safety flag${pf.items.length === 1 ? '' : 's'}${plusTag}`))
+        : ((c.flags && /lncRNA/i.test(c.flags)) ? 'lncRNA 18-mer' : (pf.items.length ? `Note: ${pf.items[0].gene}` : (cShort || 'Non-CNS only'))));
     const shortMode = SHORT_CIS_MODE[c.mode] || humanizeEnum(c.mode);
     const chemSub = c.is_gap ? 'RNase-H Gapmer ASO' : "Steric 2'-MOE SSO";
     return `<tr tabindex="0" data-select-iv="${c.ord}" aria-selected="${isSel?'true':'false'}" class="cursor-pointer focus:bg-[var(--content)] align-top ${activeCls}">
@@ -968,7 +973,7 @@ function restoreHistorySnapshot(snap){
   setValOf('iv-origin', snap.ivOrigin || 'ALL');
   const ivL = document.getElementById('iv-leads');
   if(ivL) ivL.checked = Boolean(snap.ivLeads);
-  if(snap.selectedIvOrd) selectedIvOrd = Number(snap.selectedIvOrd) || 3;
+  if(snap.selectedIvOrd) selectedIvOrd = Number(snap.selectedIvOrd) || 5;
   if(typeof setRepMode === 'function' && snap.repMode){
     repMode = snap.repMode;
     populateRepFilterOptions();
@@ -1004,7 +1009,7 @@ function syncFromHash(fromPop=false){
     resetIntervalFilters(false);
     if(mi[1]){
       const rawIv = decodeURIComponent(mi[1]);
-      if(/^([1-9]|1[0-9]|2[0-8])$/.test(rawIv)) selectedIvOrd = Number(rawIv);
+      if(/^([1-9]|1[0-9]|2[0-9])$/.test(rawIv)) selectedIvOrd = Number(rawIv);
       else { setValOf('iv-search', rawIv); const ho = findBestIvOrd(rawIv); if(ho) selectedIvOrd = ho; }
       const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
       pendingScrollId = isMob ? 'iv-detail' : 'iv-filter-bar';

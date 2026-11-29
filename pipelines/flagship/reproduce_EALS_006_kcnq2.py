@@ -21,6 +21,7 @@ def main() -> None:
     sp_b1 = load_json_any("work/phase1_batches/batch_1/outputs/run_b1_001_splicing_apa.json")
     kv_3d = load_json_any("work/phase2/track1_multiplex_splice/outputs/phase2_track1_kv72_structure.json")
     ot_rows = {r["interval_id"]: r for r in load_csv_rows("registries/phase3_sso_offtarget_audit.csv") if r["gene_symbol"] == "KCNQ2"}
+    cis_v21 = {r["interval_id"]: r for r in load_csv_rows("registries/phase4_unified_cis_intervals.csv") if r["gene_symbol"] == "KCNQ2"}
 
     skip_juncs = [
         j for j in sp_b1["brown2022"]["i3neuron_splicing_MOESM11"]["KCNQ2"]
@@ -47,16 +48,20 @@ def main() -> None:
         i3n_dpsi, trp_dist = dpsi_cached, trp_cached
     hom_m4 = kcnq2_er_cotrapping_model(i3n_dpsi, theta_het=0.0, alpha_esc=0.15)
     het_m2 = kcnq2_er_cotrapping_model(i3n_dpsi, theta_het=1.0, alpha_esc=0.15)
-    lead3 = ot_rows["chr20:63442302-63442319(-)"]
+    lead3_hist = ot_rows["chr20:63442302-63442319(-)"]
+    lead3_v21 = cis_v21["chr20:63442302-63442319(-)"]
+    win1_v21 = cis_v21["chr20:63442595-63442616(-)"]
 
     checks = [
-        assert_equal("Portfolio Actionable Rank & Promoted Lead", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#3 (chr20:63442302-63442319(-))"),
+        assert_equal("Portfolio Actionable Rank & Promoted Lead (v2.1 retired -> NONE)", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#3 (NONE)"),
         assert_close(f"[MEASURED:{src_tag}] Brown 2022 i3Neuron KCNQ2 Exon-4-Exon-6 skip dPSI", i3n_dpsi, 0.2139, rtol=1e-3),
         assert_close("[MEASURED] Exon 5 in-frame length (bp = 42 aa Glu231-Leu272)", float(63442531 - 63442406 + 1), 126.0, rtol=1e-6),
         assert_close(f"[MEASURED:{src_tag}] PDB 7CR2 Retigabine-to-Trp236 closest CZ2-O3 contact (A)", trp_dist, 2.97, rtol=0.02),
         assert_close("[MODEL_PRIOR] 4:0 Nodal Kv7.2 homomer M-current loss % (q=0.2139)", hom_m4["im_loss_pct"], 61.81, rtol=1e-3),
         assert_close("[MODEL_PRIOR] 2:2 AIS Kv7.2:Kv7.3 heteromer M-current loss % (q=0.2139)", het_m2["im_loss_pct"], 38.20, rtol=1e-3),
-        assert_equal("Lead #3 Off-Target Status (sp0=0, sp1=0, bulge=0)", lead3["offtarget_safety_status"], "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED"),
+        assert_equal("Frozen Phase 3A Ledger #3 Status (preserved historical baseline)", lead3_hist["offtarget_safety_status"], "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED"),
+        assert_equal("v2.1 Unified Registry #3 Status & Lead Retirement (PPA2 0-mm + 3/3 WT ISE)", f"{lead3_v21['offtarget_safety_status']}|{lead3_v21['is_promoted_lead']}", "FAIL_EXACT_0MM_OFFTARGET|False"),
+        assert_equal("v2.1 Unified Registry #1 Status & sub18 0-mm PC count (KIF1A/DLGAP1/ZFAT/...)", f"{win1_v21['offtarget_safety_status']}|{win1_v21['sub18_core_steric_pc_genes']}", "FAIL_EXACT_0MM_OFFTARGET|14"),
     ]
     if (ROOT / "data/pharmacology_structures/phase2_pdb/pdb_00007cr2.cif").is_file():
         from carbon_als.mmcif_parser import load_mmcif_structure
@@ -65,7 +70,7 @@ def main() -> None:
 
     print_audit_report(
         "EALS-006", "KCNQ2 Exon-5 Steric SSO", checks,
-        "Exon-5 skipping, Joseph 2025 ER retention, & PDB 7CR2 Trp236 geometry are [MEASURED]; binomial ER co-trapping across 4:0 vs 2:2 Kv7.2:Kv7.3 channels and Intron-5 ISS polarity on #3 are [MODEL_PRIOR].",
+        "Exon-5 skipping, Joseph 2025 ER retention, & PDB 7CR2 Trp236 geometry are [MEASURED]; binomial ER co-trapping across 4:0 vs 2:2 Kv7.2:Kv7.3 channels and Intron-5 3/3 ISE hazard on retired #3 are [MODEL_PRIOR]; v2.1 retires all 3 initial KCNQ2 windows pending a fresh non-UG microwalk vs smKCNQ2 (ASO2, PMID:41174170).",
     )
 
 

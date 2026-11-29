@@ -293,27 +293,46 @@ def verify_phase4_gates(
     if sorted(int(r["unified_rank"]) for r in port_rows) != list(range(1, len(port_rows) + 1)):
         errors.append("phase4_unified_portfolio.csv unified_rank is not contiguous 1..55")
 
-    exp_ivs = set(ot3a_map) | set(sso3b_map)
+    from pathlib import Path as _P4P
+    import sys as _sys4
+    _p4_sc = str(carbon_root / "work" / "phase4_final_synthesis" / "scripts")
+    if _p4_sc not in _sys4.path:
+        _sys4.path.insert(0, _p4_sc)
+    from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+
+    new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
+    exp_ivs = set(ot3a_map) | set(sso3b_map) | set(new_v21_map)
     got_ivs = [r["interval_id"] for r in cis_rows]
     if len(got_ivs) != len(set(got_ivs)) or set(got_ivs) != exp_ivs:
-        errors.append(f"phase4_unified_cis_intervals.csv interval_id set ({len(got_ivs)}) != union of 12 Phase 3A + 16 Phase 3B ({len(exp_ivs)})")
+        errors.append(f"phase4_unified_cis_intervals.csv interval_id set ({len(got_ivs)}) != union of 12 Phase 3A + 16 Phase 3B + {len(new_v21_map)} v2.1 ({len(exp_ivs)})")
     if sorted(int(r["unified_interval_order"]) for r in cis_rows) != list(range(1, len(cis_rows) + 1)):
-        errors.append("phase4_unified_cis_intervals.csv unified_interval_order is not contiguous 1..28")
+        errors.append(f"phase4_unified_cis_intervals.csv unified_interval_order is not contiguous 1..{len(cis_rows)}")
 
     leads_from_cis: dict[str, tuple[str, str]] = {}
     for c in cis_rows:
         iv_id = c["interval_id"]
-        src_ot = ot3a_map.get(iv_id) or sso3b_map.get(iv_id)
-        src_bio = p2_map.get(iv_id) if c["origin_phase"] == "PHASE2_3A_MULTIPLEX_12" else sso3b_map.get(iv_id)
-        if src_ot is None or src_bio is None:
-            errors.append(f"{iv_id}: missing source biophysical/offtarget row")
+        if c["origin_phase"] == "LIVING_V21_CIS_AUDIT":
+            src_v21 = new_v21_map.get(iv_id)
+            if src_v21 is None:
+                errors.append(f"{iv_id}: missing LIVING_V21_CIS_AUDIT source spec")
+            else:
+                for k_chk in (*CIS_BIO_COLS, *CIS_OT_COLS, "source_offtarget_run_id"):
+                    if c[k_chk] != src_v21[k_chk]:
+                        errors.append(f"{iv_id}: Phase 4 {k_chk}='{c[k_chk]}' != v2.1 spec '{src_v21[k_chk]}'")
         else:
-            for k_bio in CIS_BIO_COLS:
-                if c[k_bio] != src_bio[k_bio]:
-                    errors.append(f"{iv_id}: Phase 4 {k_bio}='{c[k_bio]}' != source '{src_bio[k_bio]}'")
-            for k_ot in CIS_OT_COLS:
-                if c[k_ot] != src_ot[k_ot]:
-                    errors.append(f"{iv_id}: Phase 4 {k_ot}='{c[k_ot]}' != source '{src_ot[k_ot]}'")
+            src_ot = ot3a_map.get(iv_id) or sso3b_map.get(iv_id)
+            src_bio = p2_map.get(iv_id) if c["origin_phase"] == "PHASE2_3A_MULTIPLEX_12" else sso3b_map.get(iv_id)
+            v21_ov = V21_CIS_AUDIT_OVERRIDES.get(iv_id, {})
+            if src_ot is None or src_bio is None:
+                errors.append(f"{iv_id}: missing source biophysical/offtarget row")
+            else:
+                for k_bio in CIS_BIO_COLS:
+                    if c[k_bio] != src_bio[k_bio]:
+                        errors.append(f"{iv_id}: Phase 4 {k_bio}='{c[k_bio]}' != source '{src_bio[k_bio]}'")
+                for k_ot in CIS_OT_COLS:
+                    exp_v = v21_ov.get(k_ot, src_ot[k_ot])
+                    if c[k_ot] != exp_v:
+                        errors.append(f"{iv_id}: Phase 4 {k_ot}='{c[k_ot]}' != expected '{exp_v}'")
         if c["accession_id"] != legacy_to_accession(c["portfolio_id"]) or c["subnode_accession_id"] != legacy_to_accession(c["subnode_or_cand_id"]):
             errors.append(f"{iv_id}: accession_id/subnode_accession_id mismatch in phase4_unified_cis_intervals.csv")
         lo, hi, w = int(c["grch38_start"]), int(c["grch38_end"]), int(c["length_bp"])
@@ -322,6 +341,8 @@ def verify_phase4_gates(
         if c["portfolio_id"] not in exp_pids or c["analysis_run_id"] not in run_ids or c["source_offtarget_run_id"] not in run_ids:
             errors.append(f"{iv_id}: invalid portfolio_id or run_id in phase4_unified_cis_intervals.csv")
         if c["is_promoted_lead"] == "True":
+            if c["offtarget_safety_status"].startswith(("WARN", "FAIL")):
+                errors.append(f"SAFETY VIOLATION on {iv_id}: Cannot mark {c['offtarget_safety_status']} interval as promoted lead!")
             if c["portfolio_id"] in leads_from_cis:
                 errors.append(f"Multiple promoted leads for {c['portfolio_id']} in phase4_unified_cis_intervals.csv")
             leads_from_cis[c["portfolio_id"]] = (iv_id, c["offtarget_safety_status"])
@@ -355,9 +376,11 @@ def verify_phase4_gates(
             if pid in liv_map and (r["decision"] != liv_map[pid]["decision"] or r["epistemic_state"] != liv_map[pid]["epistemic_state"]):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with living_evidence_candidates.csv")
             if src_row is not None:
+                v21_p_ov = V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {})
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
-                    if r[k_chk] != src_row[k_chk]:
-                        errors.append(f"{pid}: Phase 4 {k_chk}='{r[k_chk]}' != source '{src_row[k_chk]}'")
+                    exp_v = v21_p_ov.get(k_chk, src_row[k_chk])
+                    if r[k_chk] != exp_v:
+                        errors.append(f"{pid}: Phase 4 {k_chk}='{r[k_chk]}' != source '{exp_v}'")
             exp_lead = leads_from_cis.get(pid, ("NONE", "NONE"))
             if (r["lead_cis_interval_id"], r["lead_offtarget_safety_status"]) != exp_lead:
                 errors.append(f"{pid}: lead_cis_interval ({r['lead_cis_interval_id']},{r['lead_offtarget_safety_status']}) != {exp_lead}")
@@ -434,7 +457,7 @@ def verify_phase4_gates(
                             errors.append(f"reports/CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md L{sln_i} unbalanced parens in table cell: {scell.strip()!r}")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.0.0", "exploreals_v2_0_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.1.0", "exploreals_v2_1_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -504,6 +527,7 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v1.4.0)", "ExploreALS v1.4 ", "204 / 204", "1. Triage Table (53)", "2. Candidate Reports (53)",
                 "Updated Nov 2026 (v1.5.0)", "ExploreALS v1.5 ",
                 "Updated Nov 2026 (v1.6.0)", "ExploreALS v1.6 ",
+                "Updated Nov 2026 (v2.0.0)", "ExploreALS v2.0 ",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
                 "Ryberg et al. 2003 J Neurochem", "deaths 49/175", "8.94x",
@@ -513,15 +537,16 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.0", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.1", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Nov 2026 (v2.0.0)", "208 / 208", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Nov 2026 (v2.1.0)", "208 / 208", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
+                "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
@@ -533,7 +558,7 @@ def verify_phase4_gates(
                 "const DATA_LENSES =", "const DATA_CONTRASTS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
                 "1. Triage Table (55)", "2. Candidate Reports (55)",
-                "3. Splice Windows (28)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "3. Splice Windows (29)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
                 "Subunit &amp; Selectivity", "208 / 208 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",

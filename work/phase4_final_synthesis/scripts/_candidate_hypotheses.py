@@ -160,11 +160,11 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-07": (
         "TRAPPC12 (ENSG00000171853) encodes an outer subunit of the TRAPPIII tethering complex involved in ER-to-Golgi transport and autophagosome assembly (recessive PEBAS OMIM 617669) upstream of YKT6. "
-        "Gene-level TDP-43 Ribo-seq loss and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany a GENCODE-annotated, non-selective intronic alternative last exon (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; exact-event link and isoform-resolved full-length protein loss unverified); steric 3'-splice-site blockade tests whether selective full-length trafficking rescue is achievable."
+        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon functions as an internal 13-exon cassette (+42.0% in TDP-43-KD), and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified); steric dual-site 3'-splice-site blockade via promoted Pass Clean Window #3 (Tab 3 #29, chr2:3457781-3457800(+)) tests whether selective full-length trafficking rescue is achievable."
     ),
     "DN-08": (
         "ELK1 (ENSG00000126767, non-PAR Xp11.23) encodes an ERK-responsive ETS transcription factor with compartment-dependent roles: nuclear SRF co-activation supports neuronal survival, whereas dendritic ELK1 translation promotes apoptosis. "
-        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); this exploratory hypothesis benchmarks 3'-extension-selective RNase-H gapmer window #1 against steric distal-PAS blockade and cytoplasmic 3'-extension siRNA (with mandatory Exon 1–6 counter-screens) to resolve net functional direction."
+        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); after v2.1 RNase H1 all-distance gapmer rules downgraded and retired Window #1 (Warn on CTNNB1/GTF3C1/XPO4; 0 Clean/Caution leads), this exploratory hypothesis benchmarks fresh 3'-extension-selective RNase-H gapmers against steric distal-PAS blockade and cytoplasmic 3'-extension siRNA (with Exon 1–6 counter-screens) to resolve net functional direction."
     ),
     "DN-09": (
         "DLGAP1 (ENSG00000170579, GKAP) encodes a core postsynaptic density scaffold linking glutamate receptor-associated PSD-95 complexes to Shank cytoskeleton assemblies. "
