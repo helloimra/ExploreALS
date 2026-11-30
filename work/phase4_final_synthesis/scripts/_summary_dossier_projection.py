@@ -6,6 +6,7 @@ import re
 from _candidate_contrasts_b import build_edges_and_lenses
 from _candidate_hypotheses import CANDIDATE_HYPOTHESES
 from _dossier_card_splits_b import structure_dossier_card
+from _public_taxonomy import sanitize_public_prose
 from carbon_als.accessions import legacy_to_accession, translate_legacy_tokens_in_prose
 
 CAUSAL_MAP: dict[str, str] = {
@@ -186,7 +187,6 @@ def clean_prose(txt: str) -> str:
         s = s.replace(old_seg, new_seg)
     s = re.sub(r"\bUnder Epistemic Asymmetry,\s*", "", s, flags=re.IGNORECASE)
     s = re.sub(r"[ \t]+([.,;:\)])", r"\1", s)
-    from _public_taxonomy import sanitize_public_prose
     s = sanitize_public_prose(translate_legacy_tokens_in_prose(re.sub(r"[ \t]{2,}", " ", s).strip()))
     return (s[0].upper() + s[1:]) if s and s[0].islower() else s
 
@@ -294,8 +294,8 @@ def build_summary_dossiers(
             elif pid == "C022":
                 proves = (
                     f"{proves} Lead Pass-Clean Intron-9 ISS/IPA-competition Window #1 "
-                    "chr2:219285574-219285591(+) (max AVI=24.58, CLIP-free, WT AlphaGenome v1 neutral -0.07% mean / -2.79% worst "
-                    "[modeled estimate]; Ruf 2026 TDP-43-low Exc_LINC00507 -0.234 p=0.0244)."
+                    "chr2:219285574-219285591(+) (max AVI=24.58, CLIP-free, WT AlphaGenome v1 neutral -0.07% mean / -2.79% worst, "
+                    "modeled estimate; Ruf 2026 TDP-43-low Exc_LINC00507 -0.234 p=0.0244)."
                 )
             elif pid == "C023":
                 disproves = (
@@ -360,8 +360,9 @@ def build_summary_dossiers(
         verdict = structure_dossier_card(acc_id, "verdict", verdict)
         proves = structure_dossier_card(acc_id, "proves", proves)
         disproves = structure_dossier_card(acc_id, "disproves", disproves)
-        verdict = re.sub(r"\bReclassified as\b", "Classified as", verdict)
+        verdict = sanitize_public_prose(re.sub(r"\bReclassified as\b", "Classified as", verdict))
         disproves = re.sub(r"\bStepped down across 4 hurdles:", "Constrained by 4 open hurdles:", disproves, flags=re.I)
+        disproves = re.sub(r"\bRecalibrated to Tier 3 Exploratory Discovery across 3 motor-ALS hurdles:", "Constrained across 3 motor-ALS hurdles:", disproves, flags=re.I)
         if acc_id == "EALS-030":
             verdict = verdict.replace("[ALS Ph1 Not Yet Recruiting;", "[ALS Ph1 Not Yet Recruiting as of Nov 2026;")
             disproves = (
@@ -447,10 +448,10 @@ def build_summary_dossiers(
             f"{pid}: internal release version tag leaked in evergreen summary projection: {blob}"
         )
         assert not re.search(
-            r"\b(?:Stepped\s+down|Arm\s+A/B\s+unbundling|supersedes\s+earlier|replacing\s+retired|remain\s+retired|Elevated\s+within|Added\s+in\s+Tier|Adjudicated\s+in\s+Tier|Reclassified\s+as)\b",
+            r"\b(?:Stepped\s+down|Recalibrated\s+to|Arm\s+A/B\s+unbundling|supersedes\s+earlier|replacing\s+retired|remain\s+retired|Elevated\s+within|Added\s+in\s+Tier|Adjudicated\s+in\s+Tier|Reclassified\s+as)\b|\[(?:PREPRINT|MODEL_PRIOR|MEASURED)\]",
             blob,
             re.I,
-        ), f"{pid}: changelog verb leaked in evergreen summary projection: {blob}"
+        ), f"{pid}: changelog verb or raw tag leaked in evergreen summary projection: {blob}"
         assert not re.search(r"(?<!Window\s)(?<!Windows\s)#[1-9]\s*[-–]\s*#[1-9]", blob), (
             f"{pid}: unexplained bare window range (#a-#b) in summary projection: {blob}"
         )

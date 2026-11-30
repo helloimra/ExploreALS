@@ -254,7 +254,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-055", "proves"): [
         ("Extreme human genetic constraint", "- Extreme Constraint, DEE65 Hotspot & Ribo-seq Collapse: Extreme human genetic constraint"),
-        ("PMID:35197628), Kozareva et al. 2025 (DOI:10.1101/2025.09.29.679403 [preprint]) Table S1", "PMID:35197628).\n- Multi-Cohort Protein, Neurite & Postmortem Splicing Depletion: Kozareva et al. 2025 (DOI:10.1101/2025.09.29.679403 [preprint]) Table S1"),
+        ("PMID:35197628), Kozareva et al. 2025 (DOI:10.1101/2025.09.29.679403 (preprint)) Table S1", "PMID:35197628).\n- Multi-Cohort Protein, Neurite & Postmortem Splicing Depletion: Kozareva et al. 2025 (DOI:10.1101/2025.09.29.679403, preprint) Table S1"),
         ("GSE299341), and human spinal cord RNA depletion", "GSE299341).\n- Lumbar Ventral-Horn Spatial, Bulk Cord & Microglial Depletion: Human spinal cord RNA depletion"),
     ],
     ("EALS-055", "disproves"): [

@@ -193,7 +193,9 @@ def sanitize_public_prose(txt: str) -> str:
     s = re.sub(r"\blow\s+\[MODEL_PRIOR\]\s+", "low modeled ", s, flags=re.I)
     s = s.replace("[MODEL_PRIOR] ", "modeled ").replace(" [MODEL_PRIOR]", " (modeled estimate)")
     s = s.replace("[MODEL_PRIOR]", "modeled estimate")
-    s = s.replace("[PRIOR] ", "Modeled: ").replace(" [PREPRINT]", " (preprint)").replace("[PREPRINT]", "preprint")
+    s = s.replace("[PRIOR] ", "Modeled: ")
+    s = re.sub(r"\s+\[preprint\]", " (preprint)", s, flags=re.I)
+    s = re.sub(r"\[preprint\]", "preprint", s, flags=re.I)
     s = re.sub(
         r"([;,])?\s*(?:zero|no)\s+21\s*CFR\s*312\.23\(b\)\s*(?:external\s+)?right[- ]of[- ]reference(?:\s+to\s+[A-Za-z0-9/\-]+)?",
         lambda m: (m.group(1) or ",") + " standalone single-agent toxicology qualification",

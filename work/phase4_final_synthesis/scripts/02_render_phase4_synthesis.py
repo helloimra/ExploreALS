@@ -132,7 +132,10 @@ def main() -> None:
                     "nxt",
                     sanitize_public_prose(clean_prose(r["discriminating_next_test"]))
                     .replace("noting initial #1-#3 remain retired", "noting initial Windows #1-#3 are excluded")
-                    .replace("with 0 ALS trials)", "with 0 ALS trials as of Nov 2026)"),
+                    .replace("with 0 ALS trials)", "with 0 ALS trials as of Nov 2026)")
+                    .replace("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Nov 2026)")
+                    .replace("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Nov 2026)")
+                    .replace("formally retired due to", "excluded due to"),
                 )
             ),
         })
