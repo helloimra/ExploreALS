@@ -244,8 +244,7 @@ function formatPrior(code){
 function formatModality(s){
   if(!s) return '';
   const raw = String(s);
-  if(!raw.includes('_')) return raw;
-  return raw
+  const out = !raw.includes('_') ? raw : raw
     .replace(/^Dropped_Failed_Human_ALS_Clinical_Regimen_/, 'Dropped (Failed Human ALS RCT): ')
     .replace(/^Dropped_PK_or_Safety_Infeasible_Regimen_/, 'Dropped (Infeasible Human CNS PK / Safety): ')
     .replace(/^Dropped_Confounded_Postmortem_Transcriptomic_Target_/, 'Dropped (Assay-Confounded Screen Hit): ')
@@ -262,6 +261,10 @@ function formatModality(s){
     .replace(/ldIL2/g, 'ld-IL-2').replace(/CTLA4Ig/g, 'CTLA4-Ig').replace(/IL2/g, 'IL-2').replace(/ALSFRSR/g, 'ALSFRS-R').replace(/N137/g, 'N=137').replace(/24wk/g, '24-wk')
     .replace(/Brain_Penetrant/g, 'Brain-Penetrant').replace(/Low_Dose/g, 'Low-Dose')
     .replace(/_/g, ' ');
+  return out
+    .replace(/(#[1-9]\\s+chr[0-9XY]+:)/g, m => 'Window ' + m)
+    .replace(/\\b(Window|Windows|Trim)\\s+Window\\s+(#[1-9]\\b)/gi, (_, p, w) => p + ' ' + w)
+    .replace(/\\b(initial gapmer )(#1)\\b/gi, (_, p, w) => p + 'Window ' + w);
 }
 function splitTopClauses(raw, sepRe){
   const s = String(raw || '').trim();

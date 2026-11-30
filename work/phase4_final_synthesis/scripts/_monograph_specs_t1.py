@@ -119,7 +119,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
             ],
             "callouts": [
                 {"lbl": "Modeled channel loss @ dPSI=0.214 (vs Joseph Fig. 3h 1:1 CHO)", "stat": "38.2% (2:2) to 61.8% (4:0) loss", "p": "43.8% loss (56.2% I_WT)", "tag": "MODEL_PRIOR"},
-                {"lbl": "Promoted Window #5 & #4 WT AlphaGenome canonical inclusion", "stat": "-0.35% (Win #5) / -0.18% (Win #4)", "p": "WT-safe (vs ASO 9 -4.31%)", "tag": "MODEL_PRIOR"},
+                {"lbl": "Promoted Windows #5 / #4 WT AlphaGenome canonical inclusion", "stat": "-0.35% / -0.18%", "p": "WT-safe (vs ASO 9 -4.31%)", "tag": "MODEL_PRIOR"},
                 {"lbl": "PDB 7CR2 Exon-5 partner res <=5A & Trp236 NE1–O3 H-bond", "stat": "26 res · 3.00A (2.97A min)", "p": "42/42 aa", "tag": "MEASURED"},
             ],
         },

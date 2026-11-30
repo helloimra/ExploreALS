@@ -332,7 +332,7 @@ function renderEvidenceMatrix(ev, geneCtx){
     const bdr = isP ? 'border-dashed border-[var(--warning)]' : 'border-[var(--card-border)]';
     return `<div class="p-2.5 rounded bg-[var(--background)] border ${bdr} flex flex-col justify-between gap-1 text-xs">
       <div class="text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(c.lbl, geneCtx)}</div>
-      <div class="flex items-center justify-between gap-1.5 font-mono pt-0.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono pt-0.5">
         <span class="font-bold text-[var(--foreground)]">${esc(c.stat)}</span>
         <span class="${isP?'text-[var(--warning)]':'text-[var(--muted-foreground)]'}">${isP?'Modeled &middot; ':''}${esc(c.p)}</span>
       </div>
