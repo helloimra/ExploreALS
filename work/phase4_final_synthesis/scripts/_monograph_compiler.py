@@ -65,7 +65,9 @@ def compile_monograph_bundle(
             assert rel in valid_ids, f"{cid}: unknown related ID {rel}"
         spec_blob = json.dumps(spec)
         assert not EXPLORE_LEAK_RE.search(spec_blob), f"{cid}: ExploreALS leak in pilot spec!"
-        assert not re.search(r"\bD003\b|\bD045\b|\bDS045\b|Phase\s*3A|RUN-P2-", spec_blob, re.I), f"{cid}: internal code in pilot spec!"
+        assert not re.search(r"\bD003\b|\bD045\b|\bDS045\b|Phase\s*3A|RUN-P2-|Tab\s+3\s+#\d+", spec_blob, re.I), f"{cid}: internal code in pilot spec!"
+        assert not re.search(r"(?<!gnomAD\s)(?<!AlphaGenome\s)(?<!Targets\s)\bv[1-9]\.[0-9]", spec_blob), f"{cid}: internal release version tag leaked in evergreen monograph spec!"
+        assert not re.search(r"(?<!Window\s)(?<!Windows\s)#[1-9]\s*[-–]\s*#[1-9]", spec_blob), f"{cid}: unexplained bare window range (#a-#b) in monograph spec!"
 
     ds_map = {d["dataset_id"]: d for d in ds_rows}
     stat_map = {s["evidence_id"]: s for s in (stat_rows or [])}

@@ -24,7 +24,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C006": (
         "KCNQ2 (ENSG00000075043) encodes the pore-forming Kv7.2 voltage-gated potassium channel subunit that generates the stabilizing M-current in motor neurons. "
-        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration (v2.2 promoted Clean anchor #5 chr20:63442048-63442065(-) and ASO 13 trim #4 chr20:63442120-63442137(-)) aims to re-establish native Kv7.2 conductance."
+        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration (Pass-Clean lead Window #5 chr20:63442048-63442065(-) and ASO 13 trim Window #4 chr20:63442120-63442137(-)) aims to re-establish native Kv7.2 conductance."
     ),
     "C007": (
         "IL1RL1 (ENSG00000115602) encodes two opposing interleukin-33 receptor isoforms: membrane-bound ST2L, which drives protective Treg and microglial signaling, and secreted soluble sST2, an intron-8-polyadenylated decoy receptor. "
@@ -75,7 +75,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Distinct from systemic C3/C5 complement blockade, this exploratory hypothesis tests whether CNS-restricted, half-life-extended intrathecal C1q blockade protects vulnerable motor synapses without depleting systemic serum C1q or protective spinal C-boutons."
     ),
     "C019": (
-        "Following v2.2.0 Arm A/B unbundling, Arm A (oral Baricitinib 2-4 mg QD, CHEMBL2105759) is retired as PK/safety-falsified (3.804 nM ALS CSF vs ~35-50 nM cellular IC50, 90% peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
+        "Arm A/B unbundling retires Arm A (oral Baricitinib 2-4 mg QD, CHEMBL2105759) as PK/safety-falsified (3.804 nM ALS CSF vs ~35-50 nM cellular IC50, 90% peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
         "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, PD-only NCT06976268 with 0 ALS trials) gated on preserving cell-autonomous neuronal TBK1->IFN-beta->PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
@@ -160,11 +160,11 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-07": (
         "TRAPPC12 (ENSG00000171853) encodes an outer subunit of the TRAPPIII tethering complex involved in ER-to-Golgi transport and autophagosome assembly (recessive PEBAS OMIM 617669) upstream of YKT6. "
-        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon functions as an internal 13-exon cassette (+42.0% in TDP-43-KD), and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified); steric dual-site 3'-splice-site blockade via promoted Pass Clean Window #3 (Tab 3 #29, chr2:3457781-3457800(+)) tests whether selective full-length trafficking rescue is achievable."
+        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon functions as an internal 13-exon cassette (+42.0% in TDP-43-KD), and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified); steric dual-site 3'-splice-site blockade via promoted Pass-Clean Window #3 (chr2:3457781-3457800(+)) tests whether selective full-length trafficking rescue is achievable."
     ),
     "DN-08": (
         "ELK1 (ENSG00000126767, non-PAR Xp11.23) encodes an ERK-responsive ETS transcription factor with compartment-dependent roles: nuclear SRF co-activation supports neuronal survival, whereas dendritic ELK1 translation promotes apoptosis. "
-        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); replacing retired Warn gapmers (#1 CTNNB1/GTF3C1/XPO4), v2.2 promotes Pass Clean 19-nt steric distal-PAS/DSE Window #3 chrX:47631600-47631618(-) (0/9 direct PAS hexamer overlap, requiring 3'-RACE) benchmarked against cytoplasmic 3'-extension siRNA with Exon 1-6 counter-screens to resolve net functional direction."
+        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); replacing retired Warn gapmers (Window #1 CTNNB1/GTF3C1/XPO4), Pass-Clean 19-nt steric distal-PAS/DSE Window #3 chrX:47631600-47631618(-) (0/9 direct PAS hexamer overlap, requiring 3'-RACE) benchmarks against cytoplasmic 3'-extension siRNA with Exon 1-6 counter-screens to resolve net functional direction."
     ),
     "DN-09": (
         "DLGAP1 (ENSG00000170579, GKAP) encodes a core postsynaptic density scaffold linking glutamate receptor-associated PSD-95 complexes to Shank cytoskeleton assemblies. "
