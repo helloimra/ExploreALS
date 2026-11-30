@@ -6,7 +6,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ExploreALS v2.1: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
+  <title>ExploreALS v2.2: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
   <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
@@ -16,7 +16,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="flex-1 min-w-[200px]">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS v2.1</span>
+            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS v2.2</span>
             <h1 class="text-base font-semibold text-[var(--foreground)]">ALS Therapeutic &amp; Genetic Target Triage, Candidate Reports &amp; Replication Explorer</h1>
           </div>
           <div id="hdr-sub">
@@ -70,10 +70,10 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Nov 2026 (v2.1.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Nov 2026 (v2.2.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How 55 ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Synthesizes donor-level statistics across <span class="font-mono">44</span> SHA-256-locked core replication datasets (<span class="font-mono">8</span> participant-overlap and donor-accounting groups, <span class="font-mono">208</span> SHA-256-verified statistical records across <span class="font-mono">49</span> unique source files; supplemented by <span class="font-mono">33</span> external 2025&ndash;2026 validation cohorts cross-checked in the Living Research Log; zero new wet-lab data), unbound human brain PK, and GENCODE v46 off-target scans across four triage verdicts:</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Synthesizes donor-level statistics across <span class="font-mono">44</span> SHA-256-locked core replication datasets (<span class="font-mono">8</span> participant-overlap and donor-accounting groups, <span class="font-mono">208</span> SHA-256-verified statistical records across <span class="font-mono">49</span> unique source files; supplemented by external 2025&ndash;2026 cohorts and registries cross-checked in the Living Research Log; zero new wet-lab data), unbound human brain PK, and GENCODE v46 off-target scans across four triage verdicts:</p>
             <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--warning)] space-y-1.5">
               <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Four Evidence &amp; Triage Verdicts (<span class="font-mono">Untested &ne; Falsified</span>)</div>
               <ul class="space-y-1.5 text-xs leading-relaxed">
@@ -92,11 +92,11 @@ __HOME_MONO_PILLS__
             <div class="pt-1.5 border-t border-[var(--card-border)] space-y-1.5">
               <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">WHERE TO GO NEXT</div>
               <button type="button" data-switch-tab="portfolio" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">1. Compare All 55 Hypotheses (Triage Table)</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">Filter &amp; rank by verdict, subunit, pathway/mechanism, or biological evidence</div></div>
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">1. Compare All __N_PORT__ Hypotheses (Triage Table)</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">Filter &amp; rank by verdict, subunit, pathway/mechanism, or biological evidence</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-switch-tab="dossiers" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">2. Read the 55 Candidate Reports</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">8 full translational monographs + 47 structured triage dossiers</div></div>
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">2. Read the __N_PORT__ Candidate Reports</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_MONO__ full translational monographs + __N_TRIAGE__ structured triage dossiers</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-switch-tab="intervals" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
@@ -104,7 +104,7 @@ __HOME_MONO_PILLS__
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-switch-tab="replication" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">44 open datasets, 61 Python pipelines &amp; 3 biophysical/trial-power models</div></div>
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_DATASETS__ open datasets, __N_PIPELINES__ Python pipelines &amp; 3 biophysical/trial-power models</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
@@ -122,7 +122,7 @@ __HOME_MONO_PILLS__
                 <h2 class="text-sm font-semibold text-[var(--foreground)]">Living Research Log &middot; Trial &amp; Literature Updates</h2>
                 <span id="upd-count" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
               </div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Chronological record of post-release clinical trial readouts, newly published studies, and quantitative PK-PD/survival model revisions. <em>Historical entries preserve point-in-time ranks; program pills show current v2.1.0 ranks.</em></p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Chronological record of post-release clinical trial readouts, newly published studies, and quantitative PK-PD/survival model revisions. <em>Historical entries preserve point-in-time ranks; program pills show current v2.2.0 ranks.</em></p>
             </div>
             <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] shrink-0 cursor-pointer">&darr; Updates (CSV)</button>
           </div>
@@ -391,14 +391,14 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       <div id="rep-workbench-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Replication Workbench Registry">
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Registry:</span>
-          <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">8 Flagship + 53 Runs (61)</button>
+          <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">8 Flagship + __N_RUNS__ Runs (__N_PIPELINES__)</button>
           <button type="button" data-rep-mode="datasets" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Open Datasets (44)</button>
           <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">208 Evidence SHA-256 &amp; Formulas</button>
         </div>
         <input id="rep-search" aria-label="Search replication workbench" type="text" placeholder="Search Run ID, DS ID, candidate, formula, SHA-256, script..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
-        <span id="rep-count" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">61 / 61</span>
+        <span id="rep-count" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PIPELINES__ / __N_PIPELINES__</span>
         <div class="w-full pt-2 mt-0.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
           <span id="rep-subfilter-lbl" class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Workflow:</span>
           <div id="rep-subfilter-bar" class="flex flex-wrap gap-1.5"></div>
@@ -430,7 +430,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <button type="button" data-dl-reg="subnodes" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Subunit Cards (18 CSV)</button>
             <button type="button" data-dl-reg="formulas" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; 208 Evidence &amp; Formulas (CSV)</button>
             <button type="button" data-dl-reg="datasets" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; 44 Datasets SHA-256 (CSV)</button>
-            <button type="button" data-dl-reg="runs" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; 53 Runs + 8 Flagship (CSV)</button>
+            <button type="button" data-dl-reg="runs" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_RUNS__ Runs + 8 Flagship (CSV)</button>
             <button type="button" data-dl-reg="overlap" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; 8 Cohort Overlaps (CSV)</button>
             <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Updates (CSV)</button>
             <button type="button" data-dl-reg="json_all" class="px-2.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">&darr; Full Provenance Bundle (JSON)</button>
@@ -473,7 +473,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--warning)]">Preclinical Research Notice &amp; AI-Assisted Workflow Disclosure</div>
-          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.1 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
+          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.2 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
           <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 44 open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>
         </div>
       </div>
@@ -499,6 +499,9 @@ def render_explorer_html_shell(
     sha_stamp: str,
     n_updates: int,
     cis_rows: list[dict[str, str]] | None = None,
+    n_datasets: int = 44,
+    n_pipelines: int = 62,
+    n_runs: int | None = None,
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
     from _public_taxonomy import resolve_cis_mechanism
@@ -507,7 +510,8 @@ def render_explorer_html_shell(
     rk_by_acc = {r["accession_id"]: r["unified_rank"] for r in ordered}
     n_port = len(ordered)
     cis_list = cis_rows or []
-    n_cis = len(cis_list) if cis_list else 29
+    n_cis = len(cis_list) if cis_list else 35
+    n_runs_val = n_runs if n_runs is not None else max(0, n_pipelines - 8)
     n_cis_pass = sum(1 for c in cis_list if c["offtarget_safety_status"] == "PASS_CLEAN_GE2MM")
     n_cis_caut = sum(1 for c in cis_list if c["offtarget_safety_status"] == "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED")
     n_cis_warn = sum(1 for c in cis_list if c["offtarget_safety_status"] == "WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL")
@@ -560,7 +564,11 @@ def render_explorer_html_shell(
         "<!-- __SHA12_STAMP__ -->": f"<!-- {sha_stamp} -->",
         "__UPD_COUNT__": f"{n_updates} / {n_updates}",
         "__N_PORT__": str(n_port),
+        "__N_MONO__": str(len(pills)),
         "__N_TRIAGE__": str(n_port - len(pills)),
+        "__N_DATASETS__": str(n_datasets),
+        "__N_RUNS__": str(n_runs_val),
+        "__N_PIPELINES__": str(n_pipelines),
         "__N_T1__": str(n_t1),
         "__N_T2__": str(n_t2),
         "__N_T12__": str(n_t12),

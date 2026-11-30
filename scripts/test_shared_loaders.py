@@ -289,13 +289,19 @@ def main() -> None:
     errs_b = verify_phase3b_gates(ROOT, load_csv("candidate_intake_ledger.csv"), load_csv("subnode_dissection.csv"), load_csv("analysis_runs.csv"), load_csv, cand_override=bad_bundle, mode=eff_mode)
     assert any("non-atomic gene_or_drug" in e for e in errs_b)
 
-    # Test 25: Phase 4 55-hypothesis & 29-interval cross-phase portfolio gate
+    # Test 25: Phase 4 dynamic cross-phase portfolio & cis-interval gate
     from phase4_gates import verify_phase4_gates
     errs_p4 = verify_phase4_gates(ROOT, load_csv("candidate_decisions.csv"), {r["analysis_run_id"] for r in load_csv("analysis_runs.csv")}, load_csv, mode=eff_mode)
     assert not errs_p4, f"Unexpected Phase 4 gate errors: {errs_p4}"
     p4_rows = load_csv("phase4_unified_portfolio.csv")
     cis4_rows = load_csv("phase4_unified_cis_intervals.csv")
-    assert len(p4_rows) == 55 and len(cis4_rows) == 29, f"Expected 55 portfolio & 29 cis rows, got {len(p4_rows)} & {len(cis4_rows)}"
+    exp_p4 = len(load_csv("candidate_decisions.csv")) + len(load_csv("phase3b_denovo_candidates.csv")) + len(load_csv("living_evidence_candidates.csv"))
+    min_cis4 = len(load_csv("phase3_sso_offtarget_audit.csv")) + len(load_csv("phase3b_denovo_sso_intervals.csv"))
+    cis4_ords = [int(r["unified_interval_order"]) for r in cis4_rows]
+    assert len(p4_rows) == exp_p4, f"Expected {exp_p4} portfolio rows, got {len(p4_rows)}"
+    assert len(cis4_rows) >= min_cis4 and cis4_ords == list(range(1, len(cis4_rows) + 1)), (
+        f"Expected >={min_cis4} contiguous cis rows, got {len(cis4_rows)} (ords={cis4_ords[:5]}..{cis4_ords[-3:]})"
+    )
 
     # Test 26: Coupled zero-dead-zone +PI(3)P->LRRK2/CASM turnover ODE, finite-d_lock hetero-octamer & CD38 cADPR bound
     casm_q48 = sweep_coupled_pikfyve_casm_sensitivity([float(h) for h in range(0, 336, 48)], 336.0, 6.5, 4.5, 1.5)
@@ -892,7 +898,254 @@ def main() -> None:
         except ValueError:
             pass
 
-    print("PASS: All 38 v0.6.0 shared-loader, PEP 562 lazy-import, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+ structural guards, Phase 4 prose/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+        # 39. Phase 7 Wave 1B structural guards: inline write_work_json(controls_summary={k: True}) AST lint,
+        #     canonical 5-key build_adversarial_ledger schema, and citations_verified HTML-entity / null-journal hygiene
+        _p7_sc = _tr35 / "work" / "phase7_post_v21" / "scripts"
+        _p7_out = _tr35 / "work" / "phase7_post_v21" / "outputs"
+        _p7_sc.mkdir(parents=True, exist_ok=True)
+        _p7_out.mkdir(parents=True, exist_ok=True)
+        (_p7_sc / "02_bad_p7.py").write_text(
+            "def f(w):\n    w(controls_summary={'ok': True})\n",
+            encoding="utf-8",
+        )
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML",
+                    cohort_arm_reconciliation={"n": 10},
+                    preanalytical_and_demographic_asymmetries=["scale confound"],
+                    published_benchmark_target="7ANW >= 250 A3",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": {
+                    "c1": {"title": "NAD&lt;sup&gt;+&lt;/sup&gt; paper", "pmid": "33185189", "journal": None},
+                },
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions={"bespoke_key": ["not canonical"]},
+        )
+        _r39_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r39_bad["passed"]
+        for _tag in ("HARDCODED_TRUE_CONTROL", "NON_CANONICAL_ADVERSARIAL_LEDGER", "CITATION_HTML_ENTITY_LEAK", "CITATION_MISSING_JOURNAL"):
+            assert any(_tag in e for e in _r39_bad["errors"]), f"Missing Phase 7 guard {_tag} in {_r39_bad['errors']}"
+
+        # 40. Phase 7 v0.6.0 off-target interval biophysics + censored max_mm=0 premRNA_1mm_sense_genes=0 leak guard
+        (_p7_sc / "02_bad_p7.py").write_text(
+            "def f(w, x):\n    w(controls_summary={'ok': bool(x)})\n",
+            encoding="utf-8",
+        )
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML",
+                    cohort_arm_reconciliation={"n": 10},
+                    preanalytical_and_demographic_asymmetries=["repeat cap"],
+                    published_benchmark_target="pilot fail",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "NAD+ paper", "pmid": "33185189", "journal": "eLife"}},
+                "audited_rows": [
+                    {
+                        "interval_id": "chr20:1-18(-)",
+                        "offtarget_status_v060": "FAIL_EXACT_0MM_OFFTARGET",
+                        "gggenome_max_mm_queried": 0,
+                        "premRNA_1mm_sense_genes": 0,
+                    }
+                ],
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r40_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r40_bad["passed"]
+        for _tag in ("INTERVAL_MISSING_BIOPHYSICS", "CENSORED_1MM_ZERO_LEAK"):
+            assert any(_tag in e for e in _r40_bad["errors"]), f"Missing v0.6.0 guard {_tag} in {_r40_bad['errors']}"
+
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML",
+                    cohort_arm_reconciliation={"n": 10},
+                    preanalytical_and_demographic_asymmetries=["repeat cap"],
+                    published_benchmark_target="pilot fail",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "NAD+ paper", "pmid": "33185189", "journal": "eLife"}},
+                "audited_rows": [
+                    {
+                        "interval_id": "chr20:1-18(-)",
+                        "offtarget_status_v060": "FAIL_EXACT_0MM_OFFTARGET",
+                        "gc_pct": 50.0,
+                        "tm_phys_pops_c": 62.5,
+                        "gggenome_max_mm_queried": 0,
+                        "premRNA_1mm_sense_genes": None,
+                        "premRNA_1mm_censored_repeat": True,
+                    }
+                ],
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r40_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r40_ok["passed"], f"Phase 7 clean guard check failed: {_r40_ok}"
+
+        # 41. Phase 7 CP-4 Rule 10 guards: HTML_ENTITY_LEAK, VIF_GE_5_UNBLOCKED, SEPARATED_ZERO_VAR_PWELCH_ONE
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML",
+                    cohort_arm_reconciliation={"n": 12},
+                    preanalytical_and_demographic_asymmetries=["small N"],
+                    published_benchmark_target="pilot fail",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 12, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "Clean paper", "pmid": "33185189", "journal": "eLife"}},
+                "leaked_title": "Role of &lt;i&gt;SLCO1A2&lt;/i&gt; in ALS",
+                "bad_ols": {"status": "OK", "max_vif": 5.42, "beta": -1.2, "p_value": 0.04},
+                "bad_welch": {"diff_mean": 2.5, "p_welch": 1.0},
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r41_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r41_bad["passed"]
+        for _tag in ("HTML_ENTITY_LEAK", "VIF_GE_5_UNBLOCKED", "SEPARATED_ZERO_VAR_PWELCH_ONE"):
+            assert any(_tag in e for e in _r41_bad["errors"]), f"Missing CP-4 guard {_tag} in {_r41_bad['errors']}"
+
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="PMC_XML",
+                    cohort_arm_reconciliation={"n": 12},
+                    preanalytical_and_demographic_asymmetries=["small N"],
+                    published_benchmark_target="pilot pass",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 12, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "Clean paper", "pmid": "33185189", "journal": "eLife"}},
+                "clean_title": "Role of SLCO1A2 in ALS",
+                "good_ols": {"status": "BLOCKED_HIGH_VIF", "max_vif": 5.42, "beta": None, "p_value": None},
+                "good_welch": {"diff_mean": 2.5, "p_welch": None},
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r41_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r41_ok["passed"], f"Phase 7 CP-4 clean guard check failed: {_r41_ok}"
+
+        # 42. Phase 7 CP-5 Rule 10 guards: RAW_PYTHON_REPR_LEAK (dict repr + U+2A09) and ALL_NULL_EMITTED_COLUMN
+        _bad_genes_20 = {f"GENE{i}": {"score": float(i), "depmap_cns_median_gene_effect": None} for i in range(20)}
+        _bad_rows_20 = [{"gene": f"GENE{i}", "ruf2026_exc_linc_diff": None} for i in range(20)]
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="EPMC_SRC_PPR+OT_DEPMAP",
+                    cohort_arm_reconciliation={"n": 20},
+                    preanalytical_and_demographic_asymmetries=["preprint publisher dict"],
+                    published_benchmark_target="pilot fail",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 20, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "Clean paper", "pmid": "33185189", "journal": "eLife"}},
+                "bad_journal_repr": "{'publisher': 'medRxiv'}",
+                "bad_word_times": "<2.0 \u2a09 10-16",
+                "bad_gene_table": _bad_genes_20,
+                "bad_row_list": _bad_rows_20,
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r42_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r42_bad["passed"]
+        assert sum("RAW_PYTHON_REPR_LEAK" in e for e in _r42_bad["errors"]) == 2, f"Expected 2 RAW_PYTHON_REPR_LEAK in {_r42_bad['errors']}"
+        assert sum("ALL_NULL_EMITTED_COLUMN" in e for e in _r42_bad["errors"]) == 2, f"Expected 2 ALL_NULL_EMITTED_COLUMN in {_r42_bad['errors']}"
+
+        _good_genes_20 = {f"GENE{i}": {"score": float(i), "depmap_pns_median_gene_effect": -0.2 if i == 0 else None, "pmid": None} for i in range(20)}
+        _good_rows_20 = [{"gene": f"GENE{i}", "ruf2026_exc_linc_diff": -0.15 if i == 0 else None, "note": None} for i in range(20)]
+        _wwj35(
+            _p7_out / "cp2_bad_p7.json",
+            {
+                "study_design_context": _bsdc(
+                    source_coverage="EPMC_SRC_PPR+OT_DEPMAP",
+                    cohort_arm_reconciliation={"n": 20},
+                    preanalytical_and_demographic_asymmetries=["clean publisher + wired PNS"],
+                    published_benchmark_target="pilot pass",
+                ),
+                "calibration_gate": _bcg(
+                    synthetic_self_test_passed=True,
+                    synthetic_self_test_summary={"ok": True},
+                    published_benchmark_passed=True,
+                    published_benchmark_summary={"ok": True},
+                ),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 20, "a": 1, "b": 2},
+                "citations_verified": {"c1": {"title": "Clean paper", "pmid": "33185189", "journal": "eLife"}},
+                "clean_journal": "medRxiv",
+                "clean_p_text": "<2.0e-16",
+                "prose_with_inline_summary": "Summary map across structures ({'7CM5': 91.6, '33GI': 19.7}).",
+                "good_gene_table": _good_genes_20,
+                "good_row_list": _good_rows_20,
+            },
+            script="02_bad_p7.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r42_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r42_ok["passed"], f"Phase 7 CP-5 clean guard check failed: {_r42_ok}"
+
+    print("PASS: All 42 v0.6.0 shared-loader, PEP 562 lazy-import, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7 structural guards, Phase 4 prose/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

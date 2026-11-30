@@ -75,6 +75,7 @@ const ENUM_LABELS = {
   CRYPTIC_CASSETTE_MAJOR_3SS_AND_SHARED_EXON: "Steric 2'-MOE SSO · Major 3'SS + Exonic",
   CRYPTIC_CASSETTE_DOWNSTREAM_INTRONIC_ISE: "Steric 2'-MOE SSO · Downstream Intronic ISE",
   INCLUDE_CONSTITUTIVE_EXON: "Steric 2'-MOE SSO · Putative Intron-5 Site (ISS vs ISE Check)",
+  INCLUDE_INTRON9_ISS_COMPETITION: "Steric 2'-MOE SSO · Intron-9 ISS/IPA Competition",
   INCLUDE_EXON_UPSTREAM_UG: "Steric 2'-MOE SSO · Exon-5 Inclusion (UG)",
   CRYPTIC_ALE_3SS_ACCEPTOR_BLOCK: "Steric 2'-MOE SSO · Cryptic ALE 3'SS Block",
   CRYPTIC_A3SS_PROXIMAL_EXON_BLOCK: "Steric 2'-MOE SSO · Cryptic A3SS Exonic Block (+8..+27)",
@@ -135,7 +136,8 @@ const HURDLE_TOK = {
   TE:'TE', EC80:'EC80', DRG:'DRG', MUNE:'MUNE', CMAP:'CMAP', LC3YLATION:'LC3ylation', OFFTARGET:'off-target',
   OFFTARGETS:'off-targets', ARM:'ARM', INTRON9:'Intron-9', A3SS:'A3SS', '1OF10':'1/10', EDINBURGH:'Edinburgh',
   TDP:'TDP', PH2:'Ph2', CBOUTON:'C-bouton', RNP:'RNP', POLYA:'polyA', GOLGI:'Golgi', SNARE:'SNARE',
-  RNA:'RNA', VRG50635:'VRG50635', '600MG':'600 mg', '1DEOXYSPL':'1-deoxysphingolipid', B:'B',
+  RNA:'RNA', VRG50635:'VRG50635', '600MG':'600 mg', '1DEOXYSPL':'1-deoxysphingolipid', A:'A', B:'B', TYK2:'TYK2',
+  WINDOW5:'Window #5', ASO13:'ASO 13', PV:'PV+', '3RACE':"3'-RACE",
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -153,7 +155,10 @@ function formatHurdle(code){
     .replace(/ICH_M3R2/g, 'ICH M3(R2)')
     .replace(/INDEPENDENT_SINGLE_ENTITY_TOX/g, 'standalone single-agent tox qualification')
     .replace(/6_TO_9MG/g, '6–9 mg')
+    .replace(/2_4MG/g, '2–4 mg')
+    .replace(/LE_3MG_STRAND/g, '<=3 mg/strand')
     .replace(/LE_3MG/g, '<=3 mg')
+    .replace(/EXON1_6/g, 'Exon 1-6')
     .replace(/LE_5_5PCT/g, '<=5.5%')
     .replace(/24_TO_48MG/g, '24–48 mg')
     .replace(/PH2_3/g, 'Ph2/3')
@@ -187,7 +192,7 @@ function formatHurdle(code){
     .replace(/NMD_BLOCKED/g, 'NMD-blocked');
   const words = pre.split('_').filter(Boolean).map(w => {
     if(HURDLE_TOK[w]) return HURDLE_TOK[w];
-    if(/^(#|<=|>=|<|>|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |\\[Fe|NAMPT->|NMN\\/|NMD-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
+    if(/^(#|<=|>=|<|>|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
     if(/^RS[0-9]+$/.test(w)) return w.toLowerCase();
     return w.toLowerCase();
   });
@@ -214,6 +219,7 @@ function formatPrior(code){
     .replace(/Tm_dG37_AVI_composite_score/g, 'SantaLucia Tm, ΔG37 & AlphaGenome AVI composite score')
     .replace(/79_to_30_to_0pct/g, '~79% -> ~30% -> 0%')
     .replace(/Operationalized_MIROCALS_p79_bridging_Schoenfeld_HR070_and_platform_offset_sensitivity/g, 'Operationalized MIROCALS ~79th-pct CLSI EP09c bridging, Schoenfeld HR = 0.70 & platform-offset sensitivity')
+    .replace(/Matched_basis_unbound_CSF_JAK1_15_to_16pct_IL6_IL2_7_to_11pct_IFNa_and_CSF_p80_to_ALS_Glia_mapping/g, 'Matched-basis unbound CSF JAK1 occupancy (15–16% IL-6/IL-2, 7–11% primary IFN-alpha) & CSF p80-to-cortical ALS-Glia mapping')
     .replace(/30_to_40pct/g, '~30–40%')
     .replace(/45_to_50pct/g, '~45–50%')
     .replace(/Post_hoc/g, 'Post-hoc')
@@ -228,6 +234,11 @@ function formatPrior(code){
     .replace(/HR070/g, 'HR = 0.70')
     .replace(/53nM/g, '53 nM')
     .replace(/ALS_Glia/g, 'ALS-Glia')
+    .replace(/mixed_POPS/g, 'mixed PO/PS')
+    .replace(/Intron5/g, 'Intron-5')
+    .replace(/intron9/g, 'Intron-9')
+    .replace(/3UTR/g, "3'-UTR")
+    .replace(/retired_window3/g, 'retired Window #3')
     .replace(/_/g, ' ');
 }
 function formatModality(s){
@@ -572,7 +583,10 @@ function openDossier(rawId){
 function renderSummaryDomainPanels(r){
   const isFull = (typeof DATA_SUB !== 'undefined');
   let out = '';
-  const cisRows = (typeof DATA_CIS !== 'undefined') ? DATA_CIS.filter(c => c.pid === r.id || c.sc === r.id) : [];
+  const isBadCisRow = x => String(x.st || '').startsWith('FAIL') || String(x.st || '').startsWith('WARN');
+  const cisRows = (typeof DATA_CIS !== 'undefined')
+    ? DATA_CIS.filter(c => c.pid === r.id || c.sc === r.id).sort((a,b)=>(b.lead-a.lead)||(Number(isBadCisRow(a))-Number(isBadCisRow(b)))||(a.rk-b.rk))
+    : [];
   if(cisRows.length){
     const jumpBtn = isFull
       ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 (Splice Windows) &rarr;</button>`
@@ -766,7 +780,7 @@ function renderDossierSidebar(){
   }
   const dSearchQ = ((document.getElementById('d-search') || {}).value || '').trim();
   const dSearchLow = dSearchQ.toLowerCase();
-  const SHORT_NAV_NAME = {'EALS-030':'SARM1','EALS-031':'Aldesleukin','EALS-001':'UNC13A','EALS-006':'KCNQ2','EALS-002':'STMN2','EALS-007':'IL1RL1 / sST2','EALS-015':'SCFD1 / G2E3','EALS-014':'CHMP7 / CHMP2B','EALS-018':'C1q (C1QA/B/C)','EALS-016':'FBXL5 / IRP2','EALS-020':'Apilimod','EALS-019':'Baricitinib','EALS-026':'CuATSM','EALS-005':'TMS / SDTC PD','EALS-032':'Methylcobalamin','EALS-017':'CHIT1 / GPNMB','EALS-027':'Mycophenolate','EALS-029':'Lonafarnib'};
+  const SHORT_NAV_NAME = {'EALS-030':'SARM1','EALS-031':'Aldesleukin','EALS-001':'UNC13A','EALS-006':'KCNQ2','EALS-002':'STMN2','EALS-007':'IL1RL1 / sST2','EALS-015':'SCFD1 / G2E3','EALS-014':'CHMP7 / CHMP2B','EALS-018':'C1q (C1QA/B/C)','EALS-016':'FBXL5 / IRP2','EALS-020':'Apilimod','EALS-019':'JAK1/TYK2 (Baric. Ret.)','EALS-026':'CuATSM','EALS-005':'TMS / SDTC PD','EALS-032':'Methylcobalamin','EALS-017':'CHIT1 / GPNMB','EALS-027':'Mycophenolate','EALS-029':'Lonafarnib'};
   const mkBtn = r => {
     const isPilot = Boolean(DATA_MONOGRAPHS[r.id]);
     const on = r.id === dossierId;

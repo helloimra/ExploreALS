@@ -32,6 +32,14 @@ from _living_v21_post_v20_specs import (  # noqa: E402
     UPD_2026_11_29_03,
     UPD_2026_11_29_04,
 )
+from _living_v22_post_v21_specs import (  # noqa: E402
+    RUN_P4_008_ROW,
+    UPD_2026_11_30_01,
+    UPD_2026_11_30_02,
+    UPD_2026_11_30_03,
+    UPD_2026_11_30_04,
+    UPD_2026_11_30_05,
+)
 from _public_taxonomy import deaudit_prose  # noqa: E402
 from _retrospective_tbk1_specs import UPD_2026_11_26_01  # noqa: E402
 from _retrospective_v1_3_specs import UPD_2026_11_23_01  # noqa: E402
@@ -65,10 +73,11 @@ def _append_ev(cur: str, new_eid: str) -> str:
 
 
 def main() -> None:
-    # 1. analysis_runs.csv (insert RUN-P4-003, RUN-P4-005, RUN-P4-006, and RUN-P4-007 right before RUN-P4-001)
+    # 1. analysis_runs.csv (insert RUN-P4-003, RUN-P4-005, RUN-P4-006, RUN-P4-007, and RUN-P4-008 right before RUN-P4-001)
     r_cols, r_rows = _load("analysis_runs.csv")
-    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007"}]
+    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007", "RUN-P4-008"}]
     idx_p4 = next((i for i, r in enumerate(r_rows) if r["analysis_run_id"] == "RUN-P4-001"), len(r_rows))
+    r_rows.insert(idx_p4, dict(RUN_P4_008_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_007_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_006_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_005_ROW))
@@ -101,6 +110,9 @@ def main() -> None:
     new_eids = {r["evidence_id"] for r in ALL_NEW_EVIDENCE_ROWS}
     e_rows = [r for r in e_rows if r["evidence_id"] not in new_eids] + [dict(r) for r in ALL_NEW_EVIDENCE_ROWS]
     for er in e_rows:
+        if er["evidence_id"] == "EV-B6-045":
+            er["cohort_and_stratum"] = "Clinical SARM1 programs (LY3873862 NCT05492201 completed N=84 HV + ALS Ph1 NYR NCT07883590; NB-4746 ALS Ph1/2 NCT07369076; NB-9402 HV Ph1 ACTRN12626000650392; SIR2501 open-label ALS ACTRN12626000441314 + CIPN Ph2 NCT07765446) & 2026 medchem audit"
+            er["effect_estimate"] = "4 clinical SARM1 programs across 3 sponsors (Lilly LY3873862 NCT07883590 [ALS Ph1 NYR; N=84 HV NCT05492201 completed]; Nura/TRICALS NB-4746 NCT07369076 + NB-9402 ACTRN12626000650392; Sironax SIR2501 ACTRN12626000441314/NCT07765446 [v2.2 erratum: CTR20253552 is SIR4156 NAMPT activator, not SIR2501]) + preclinical ASHA-624"
         for ek in ("cohort_and_stratum", "assay_and_contrast", "effect_estimate", "notes"):
             er[ek] = deaudit_prose(er[ek])
     _save("evidence_ledger.csv", e_cols, e_rows)
@@ -136,8 +148,8 @@ def main() -> None:
         elif sr["evidence_id"] == "EV-B1-004":
             sr["effect_estimate"] = "6/10 C9-FTD (mean PSI=2.30%, 26 CE reads) vs 0/10 Control"
         elif sr["evidence_id"] == "EV-B6-045":
-            sr["exact_contrast"] = "Clinical SARM1 programs (LY3873862 NCT05492201 completed N=84 HV + ALS Ph1 NYR NCT07883590; NB-4746 ALS Ph1/2 NCT07369076; NB-9402 HV Ph1 ACTRN12626000650392; SIR2501 ALS Ph1b/2a CTR20253552 + CIPN Ph2 NCT07765446) & 2026 medchem audit | Clinical crowding & orthosteric vs allosteric pharmacology"
-            sr["effect_estimate"] = "4 clinical SARM1 programs across 3 sponsors (Lilly LY3873862 NCT07883590 [ALS Ph1 NYR; N=84 HV NCT05492201 completed]; Nura/TRICALS NB-4746 NCT07369076 + NB-9402 ACTRN12626000650392; Sironax SIR2501 CTR20253552/NCT07765446) + preclinical ASHA-624"
+            sr["exact_contrast"] = "Clinical SARM1 programs (LY3873862 NCT05492201 completed N=84 HV + ALS Ph1 NYR NCT07883590; NB-4746 ALS Ph1/2 NCT07369076; NB-9402 HV Ph1 ACTRN12626000650392; SIR2501 open-label ALS ACTRN12626000441314 + CIPN Ph2 NCT07765446) & 2026 medchem audit | Clinical crowding & orthosteric vs allosteric pharmacology"
+            sr["effect_estimate"] = "4 clinical SARM1 programs across 3 sponsors (Lilly LY3873862 NCT07883590 [ALS Ph1 NYR; N=84 HV NCT05492201 completed]; Nura/TRICALS NB-4746 NCT07369076 + NB-9402 ACTRN12626000650392; Sironax SIR2501 ACTRN12626000441314/NCT07765446 [v2.2 erratum: CTR20253552 is SIR4156 NAMPT activator, not SIR2501]) + preclinical ASHA-624"
         elif sr["evidence_id"] == "EV-P2-T4-001":
             sr["n_statistical_units"] = "28"
             sr["exact_contrast"] = "UMI-pooled donor-collapsed Edinburgh cortical endothelium (n=28 unique donors at min_nuclei>=10: 21 non-C9 sALS vs 7 Ctrl, XIST/UTY-verified, PMID:42551425) & PDB 4KC3 IL-33-ST2 complex | Welch two-sample t-test on donor-collapsed endothelial IL1RL1 log2CPM + sST2 vs pan-ST2 Treg ST2L mass-action model"
@@ -292,7 +304,7 @@ def main() -> None:
 
     # 6. living_evidence_updates.csv
     u_cols, u_rows = _load("living_evidence_updates.csv")
-    u_rows = [u for u in u_rows if u["update_id"] not in {"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04"}]
+    u_rows = [u for u in u_rows if u["update_id"] not in {"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04", "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05"}]
     for u in u_rows:
         uid = u["update_id"]
         if uid == "UPD-2026-11-18-05":
@@ -333,6 +345,11 @@ def main() -> None:
     u_rows.insert(0, dict(UPD_2026_11_29_02))
     u_rows.insert(0, dict(UPD_2026_11_29_03))
     u_rows.insert(0, dict(UPD_2026_11_29_04))
+    u_rows.insert(0, dict(UPD_2026_11_30_01))
+    u_rows.insert(0, dict(UPD_2026_11_30_02))
+    u_rows.insert(0, dict(UPD_2026_11_30_03))
+    u_rows.insert(0, dict(UPD_2026_11_30_04))
+    u_rows.insert(0, dict(UPD_2026_11_30_05))
     def _map_anchor_tok(tok: str) -> str:
         t = tok.strip()
         if t.startswith("FLAGSHIP-") and not t.startswith("FLAGSHIP-EALS-"):

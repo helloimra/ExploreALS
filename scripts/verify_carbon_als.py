@@ -684,7 +684,7 @@ def run_selftest(mode: str = "full") -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.1 registries, 64-char SHA-256 anchors, & gates.")
+    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.2 registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
     eff_mode = resolve_mode(args.mode)
@@ -697,6 +697,7 @@ def main() -> None:
     run_selftest(mode=eff_mode)
     n_ds = len(load_csv("datasets_manifest.csv"))
     n_reg = len(list(REG_DIR.glob("*.csv")))
+    n_cis = len(load_csv("phase4_unified_cis_intervals.csv"))
     stat_all = load_csv("statistical_models_and_contrasts.csv")
     n_stat = len(stat_all)
     n_uniq_anc = len({(r["anchor_relpath"], r["sha64"]) for r in stat_all})
@@ -706,8 +707,8 @@ def main() -> None:
     print(
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
-        f"{n_ds} dataset manifest entries, 55-hypothesis/29-interval portfolio, "
-        "ExploreALS v2.1 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        f"{n_ds} dataset manifest entries, 55-hypothesis/{n_cis}-interval portfolio, "
+        "ExploreALS v2.2 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 

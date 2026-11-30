@@ -99,6 +99,8 @@ def sanitize_public_modality(raw_mod: str) -> str:
             .replace("3UTR", "3'-UTR").replace("Zone1", "Zone 1").replace("ISS_IPA", "ISS/IPA")
             .replace("CRISPRi_CRISPRa", "CRISPRi/CRISPRa").replace("SUN1_CHMP7", "SUN1-CHMP7")
             .replace("Brain_Penetrant", "Brain-Penetrant").replace("Low_Dose", "Low-Dose").replace("IL2", "IL-2")
+            .replace("TYK2_JAK1", "TYK2/JAK1").replace("Tier4", "Tier 4").replace("Window5", "Window #5")
+            .replace("ASO13", "ASO 13").replace("PK_Safety", "PK/Safety")
             .replace("_", " ")
         )
     return sanitize_public_prose(s)

@@ -73,7 +73,7 @@ SITE_INTERNAL_JARGON_RE = re.compile(
     re.IGNORECASE,
 )
 RAW_PROSE_TOKEN_RE = re.compile(
-    r"\b(?:TIER_[1-4]_[A-Z_]+|KEEP_CORE|KEEP_EXPLORATORY_UNPROVEN|UNPROVEN_UNTESTED|"
+    r"\b(?:TIER_[1-4]_[A-Z_]+|KEEP_CORE|KEEP_EXPLORATORY_UNPROVEN|UNPROVEN_UNTESTED|PASS_CLEAN_GE2MM|"
     r"MODEL_PRIOR|NOT_IN_TABLE|OG000|ACTIVE_NOT_RECRUITING|NOT_YET_RECRUITING|"
     r"annot_status|TRL\s+[1-6]|6i_TDP43|6d_MN)\b"
 )
@@ -91,7 +91,7 @@ _HURDLE_PRE_PASS = (
     ("FACTORIAL_CONTRIBUTION", "factorial contribution"),
     ("ICH_M3R2", "ICH M3(R2)"),
     ("INDEPENDENT_SINGLE_ENTITY_TOX", "standalone single-agent tox qualification"),
-    ("6_TO_9MG", "6–9 mg"), ("LE_3MG", "<=3 mg"), ("LE_5_5PCT", "<=5.5%"), ("24_TO_48MG", "24–48 mg"),
+    ("6_TO_9MG", "6–9 mg"), ("2_4MG", "2–4 mg"), ("LE_3MG_STRAND", "<=3 mg/strand"), ("LE_3MG", "<=3 mg"), ("EXON1_6", "Exon 1-6"), ("LE_5_5PCT", "<=5.5%"), ("24_TO_48MG", "24–48 mg"),
     ("PH2_3", "Ph2/3"), ("PH1A_1B", "Ph1a/1b"), ("6VS6", "6 vs 6"), ("5VS4", "5 vs 4"), ("1VS2", "1 vs 2"),
     ("FE_O_FE", "[Fe-O-Fe]"), ("TPN101_TP", "TPN-101-TP"), ("FAIR_ALS_II", "FAIR-ALS II"), ("FAIRPARK_II", "FAIRPARK-II"),
     ("PMID_37317638", "PMID:37317638"), ("KP_UU", "KPUU"), ("GT99_9PCT", ">99.9%"), ("LT0_1PCT", "<0.1%"),
@@ -102,7 +102,7 @@ _HURDLE_PRE_PASS = (
     ("NAMPT_NMNAT2", "NAMPT->NMNAT2"), ("NMN_NAD", "NMN/NAD+"), ("NMD_BLOCKED", "NMD-blocked"),
 )
 _HURDLE_KEEP_PREFIX_RE = re.compile(
-    r"^(?:#|<=|>=|<|>|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
+    r"^(?:#|<=|>=|<|>|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
     r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)"
@@ -146,8 +146,8 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         _scan_raw(f"DATA_CONTRASTS[{idx}]", json.dumps(entry))
     for entry in dsub:
         _scan_raw(f"DATA_SUB[{entry.get('id')}]", " ".join(str(entry.get(k, "")) for k in ("vbody", "drug", "gnomad", "vlbl")))
-    if dupd:
-        _scan_raw("DATA_UPDATES[0]", json.dumps(dupd[0]))
+    for u_idx, u_ent in enumerate(dupd[:5]):
+        _scan_raw(f"DATA_UPDATES[{u_idx}]", json.dumps(u_ent))
 
     for r in dport:
         if r.get("tier") == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE":
@@ -299,26 +299,28 @@ def verify_phase4_gates(
     if _p4_sc not in _sys4.path:
         _sys4.path.insert(0, _p4_sc)
     from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v22_post_v21_specs import V22_NEW_CIS_ROWS, V22_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
-    exp_ivs = set(ot3a_map) | set(sso3b_map) | set(new_v21_map)
+    new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
+    exp_ivs = set(ot3a_map) | set(sso3b_map) | set(new_v21_map) | set(new_v22_map)
     got_ivs = [r["interval_id"] for r in cis_rows]
     if len(got_ivs) != len(set(got_ivs)) or set(got_ivs) != exp_ivs:
-        errors.append(f"phase4_unified_cis_intervals.csv interval_id set ({len(got_ivs)}) != union of 12 Phase 3A + 16 Phase 3B + {len(new_v21_map)} v2.1 ({len(exp_ivs)})")
+        errors.append(f"phase4_unified_cis_intervals.csv interval_id set ({len(got_ivs)}) != union of 12 Phase 3A + 16 Phase 3B + {len(new_v21_map)} v2.1 + {len(new_v22_map)} v2.2 ({len(exp_ivs)})")
     if sorted(int(r["unified_interval_order"]) for r in cis_rows) != list(range(1, len(cis_rows) + 1)):
         errors.append(f"phase4_unified_cis_intervals.csv unified_interval_order is not contiguous 1..{len(cis_rows)}")
 
     leads_from_cis: dict[str, tuple[str, str]] = {}
     for c in cis_rows:
         iv_id = c["interval_id"]
-        if c["origin_phase"] == "LIVING_V21_CIS_AUDIT":
-            src_v21 = new_v21_map.get(iv_id)
-            if src_v21 is None:
-                errors.append(f"{iv_id}: missing LIVING_V21_CIS_AUDIT source spec")
+        if c["origin_phase"] in {"LIVING_V21_CIS_AUDIT", "LIVING_V22_CIS_AUDIT"}:
+            src_liv = new_v21_map.get(iv_id) if c["origin_phase"] == "LIVING_V21_CIS_AUDIT" else new_v22_map.get(iv_id)
+            if src_liv is None:
+                errors.append(f"{iv_id}: missing {c['origin_phase']} source spec")
             else:
                 for k_chk in (*CIS_BIO_COLS, *CIS_OT_COLS, "source_offtarget_run_id"):
-                    if c[k_chk] != src_v21[k_chk]:
-                        errors.append(f"{iv_id}: Phase 4 {k_chk}='{c[k_chk]}' != v2.1 spec '{src_v21[k_chk]}'")
+                    if c[k_chk] != src_liv[k_chk]:
+                        errors.append(f"{iv_id}: Phase 4 {k_chk}='{c[k_chk]}' != {c['origin_phase']} spec '{src_liv[k_chk]}'")
         else:
             src_ot = ot3a_map.get(iv_id) or sso3b_map.get(iv_id)
             src_bio = p2_map.get(iv_id) if c["origin_phase"] == "PHASE2_3A_MULTIPLEX_12" else sso3b_map.get(iv_id)
@@ -376,9 +378,9 @@ def verify_phase4_gates(
             if pid in liv_map and (r["decision"] != liv_map[pid]["decision"] or r["epistemic_state"] != liv_map[pid]["epistemic_state"]):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with living_evidence_candidates.csv")
             if src_row is not None:
-                v21_p_ov = V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {})
+                merged_p_ov = {**V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}), **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {})}
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
-                    exp_v = v21_p_ov.get(k_chk, src_row[k_chk])
+                    exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
                     if r[k_chk] != exp_v:
                         errors.append(f"{pid}: Phase 4 {k_chk}='{r[k_chk]}' != source '{exp_v}'")
             exp_lead = leads_from_cis.get(pid, ("NONE", "NONE"))
@@ -455,9 +457,37 @@ def verify_phase4_gates(
                     for scell in sln.strip("|").split("|"):
                         if scell.count("(") != scell.count(")"):
                             errors.append(f"reports/CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md L{sln_i} unbalanced parens in table cell: {scell.strip()!r}")
+            port_by_acc = {r["accession_id"]: r for r in port_rows}
+            hl_checked = 0
+            for m_hl in re.finditer(
+                r"^\d+\.\s+\*\*`#(\d+)\s+(EALS-\d{3})`[^(]+\(`([A-Z0-9_]+)`,\s*`([A-Z0-9_]+)`,\s*`(TRL_\d+)`,\s*`(\d+)`\s+hurdles",
+                stxt,
+                re.M,
+            ):
+                hl_rk, hl_acc, hl_tier, hl_dec, hl_trl, hl_hc = m_hl.groups()
+                row_p = port_by_acc.get(hl_acc)
+                if not row_p:
+                    errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md highlight cites unknown accession {hl_acc}")
+                    continue
+                exp_trl = "_".join(row_p["clinical_readiness_trl"].split("_")[:2])
+                if (hl_rk, hl_tier, hl_dec, hl_trl, hl_hc) != (
+                    row_p["unified_rank"],
+                    row_p["scientific_actionability_tier"],
+                    row_p["decision"],
+                    exp_trl,
+                    row_p["unsolved_hurdle_count"],
+                ):
+                    errors.append(
+                        f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md highlight {hl_acc} metadata drift: "
+                        f"got (#{hl_rk}, {hl_tier}, {hl_dec}, {hl_trl}, {hl_hc}h) vs registry "
+                        f"(#{row_p['unified_rank']}, {row_p['scientific_actionability_tier']}, {row_p['decision']}, {exp_trl}, {row_p['unsolved_hurdle_count']}h)"
+                    )
+                hl_checked += 1
+            if hl_checked < 4:
+                errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.1.0", "exploreals_v2_1_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.2.0", "exploreals_v2_2_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -501,7 +531,7 @@ def verify_phase4_gates(
                 "PMID:40349716", "PMID:37264228", "PMID:35197629", "D003", "D045", "Phase 3A",
                 "fixing intake", "prior intake", "IL1RL1 — Cytosolic vs. ER",
                 'font-size="9', 'font-size="10', 'font-size="11',
-                "sp0;", "pm1_50", "pm2_25", "sub18_core_nonconstr",
+                "sp0;", "pm1_50", "pm2_25", "sub18_core_nonconstr", "Ex4-6_skip_",
                 "!important", "hidden lg:block", "hidden lg:flex", "hidden lg:inline-block",
                 "PRE-REGISTERED", "Pre-Registered Next Test", ">[[", "]]<",
                 "ExploreALS v1.0", "ExploreALS v1.1", "0 synthetic oligo designs",
@@ -528,25 +558,29 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v1.5.0)", "ExploreALS v1.5 ",
                 "Updated Nov 2026 (v1.6.0)", "ExploreALS v1.6 ",
                 "Updated Nov 2026 (v2.0.0)", "ExploreALS v2.0 ",
+                "Updated Nov 2026 (v2.1.0)", "ExploreALS v2.1 ", "SIR2501 CTR20253552", "CTR20253552 China ALS",
+                "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
                 "Ryberg et al. 2003 J Neurochem", "deaths 49/175", "8.94x",
                 "RESTORE-ALS", "sST2 intervention has ever been tested,",
                 "Sarm1-/- lowered plasma pNfH", "Sarm1-/- lowered pNfH",
+                "Zelic 2025 M1", "excluded as mouse", "Endothelial (-1.245", "concordant BORCS2/6/7 & NAE1/UBA3",
             ):
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.1", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.2", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Nov 2026 (v2.1.0)", "208 / 208", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Nov 2026 (v2.2.0)", "208 / 208", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
+                "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
@@ -558,7 +592,7 @@ def verify_phase4_gates(
                 "const DATA_LENSES =", "const DATA_CONTRASTS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
                 "1. Triage Table (55)", "2. Candidate Reports (55)",
-                "3. Splice Windows (29)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "3. Splice Windows (35)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
                 "Subunit &amp; Selectivity", "208 / 208 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
@@ -662,6 +696,11 @@ def verify_phase4_gates(
                 errors.append(f"{gfp.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
             if SITE_BAD_PDB_RE.search(gtxt):
                 errors.append(f"{gfp.relative_to(carbon_root).as_posix()} contains malformed non-numeric all-caps PDB token")
+            if re.search(r"(?<!\.)\./index\.html#", gtxt):
+                errors.append(f"{gfp.relative_to(carbon_root).as_posix()} contains broken ./index.html# link (must use ../index.html#)")
+            for m_ban in ("29 GRCh38", "Owner-approved", "65 pm0"):
+                if m_ban in gtxt:
+                    errors.append(f"{gfp.relative_to(carbon_root).as_posix()} contains banned string '{m_ban}'")
         gh_readme = gh_docs.parent / "README.md"
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")

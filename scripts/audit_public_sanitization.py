@@ -37,6 +37,9 @@ GAPPED_OLIGO_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[ACGTU][\s\-_:|,;/\\]+){14,}[
 
 TEXT_EXTS = {".py", ".md", ".csv", ".tsv", ".json", ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", ""}
 PROSE_OR_DOC_PREFIXES = ("docs/", "registries/", "pipelines/flagship/", "README.md", "CITATION.cff", "LICENSE")
+FORBIDDEN_WORK_BIN_EXTS = frozenset({".xlsx", ".xls", ".docx", ".pptx", ".pdf", ".npz", ".h5ad", ".xml", ".parquet", ".feather"})
+EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/phase(?:[5-9]|\d{2,})_")
+MAX_PUBLIC_FILE_BYTES = 10_000_000
 
 
 def _scan_text_blob(label: str, text: str, errors: list[str]) -> None:
@@ -67,6 +70,13 @@ def audit_directory(target_dir: Path) -> list[str]:
             continue
         rel = p.relative_to(target_dir).as_posix()
         name_low = p.name.lower()
+        if EXPLORATORY_WORK_DIR_RE.match(rel):
+            errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: exploratory phase5+ workspace must not be exported to public repo")
+            continue
+        if rel.startswith("work/") and p.suffix.lower() in FORBIDDEN_WORK_BIN_EXTS:
+            errors.append(f"[FORBIDDEN_WORK_BINARY] {rel}: forbidden binary/publisher-supplement extension in public work/")
+        if not name_low.endswith((".tar.gz", ".tgz")) and p.stat().st_size > MAX_PUBLIC_FILE_BYTES:
+            errors.append(f"[FILE_SIZE_BLOAT] {rel}: {p.stat().st_size / 1e6:.2f} MB exceeds {MAX_PUBLIC_FILE_BYTES / 1e6:.0f} MB public-repo limit")
         if name_low.endswith((".tar.gz", ".tgz")):
             with tarfile.open(p, "r:*") as tf:
                 for mem in tf.getmembers():

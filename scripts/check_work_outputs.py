@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -123,27 +124,34 @@ def _collect_scoped_outputs(work_root: Path, scope: str) -> list[Path]:
 
 
 def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int:
-    """Rule 10 AST lint on work/phase6_post_v20/scripts/*.py:
-    1. Reject positional integer usecols=[0, 1, ...] across ALL phase6_post_v20 scripts (header-resolved only).
-    2. Reject hardcoded bare literal True values inside `controls` / `controls_summary` dicts in Wave 2+ scripts (04_* onward).
-    3. Reject positional DataFrame column indexing (.iloc[rows, <int/slice/list>]) & silent `except ...: pass` in Wave 4+ scripts (06* onward).
+    """Rule 10 AST lint on work/phase6_post_v20/scripts/*.py and work/phase7_post_v21/scripts/*.py:
+    1. Reject positional integer usecols=[0, 1, ...] across ALL phase6/phase7 scripts (header-resolved only).
+    2. Reject hardcoded bare literal True values inside `controls` / `controls_summary` dicts in Wave 2+ & all phase7 scripts.
+    3. Reject positional DataFrame column indexing (.iloc[rows, <int/slice/list>]) & silent `except ...: pass` in Wave 4+ & all phase7 scripts.
     """
     p6_scripts = sorted((work_root / "phase6_post_v20" / "scripts").glob("*.py"))
-    for sfp in p6_scripts:
+    p7_scripts = sorted((work_root / "phase7_post_v21" / "scripts").glob("*.py"))
+    for sfp in [*p6_scripts, *p7_scripts]:
         rel_s = sfp.relative_to(root).as_posix()
         try:
             tree = ast.parse(sfp.read_text(encoding="utf-8"), filename=str(sfp))
         except SyntaxError as exc:
             errors.append(f"SYNTAX_ERROR_SCRIPT: {rel_s} ({exc})")
             continue
-        is_wave2_plus = not sfp.name.startswith(("01_", "02_", "03"))
-        is_wave4_plus = bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
+        is_p7 = sfp.parent.parent.name == "phase7_post_v21"
+        is_wave2_plus = is_p7 or (not sfp.name.startswith(("01_", "02_", "03")))
+        is_wave4_plus = is_p7 or bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
                 for kw in node.keywords:
                     if kw.arg == "usecols" and isinstance(kw.value, (ast.List, ast.Tuple)):
                         if any(isinstance(elt, ast.Constant) and isinstance(elt.value, int) and not isinstance(elt.value, bool) for elt in kw.value.elts):
                             errors.append(f"POSITIONAL_USECOLS_INT: {rel_s}:L{node.lineno} (resolve columns by header name, never integer index)")
+                    if is_p7 and kw.arg == "controls_summary" and isinstance(kw.value, ast.Dict):
+                        for k_node, v_node in zip(kw.value.keys, kw.value.values):
+                            if isinstance(v_node, ast.Constant) and v_node.value is True:
+                                k_lbl = k_node.value if isinstance(k_node, ast.Constant) else "?"
+                                errors.append(f"HARDCODED_TRUE_CONTROL: {rel_s}:L{v_node.lineno} controls_summary[{k_lbl!r}]=True (compute boolean programmatically)")
             if is_wave2_plus and isinstance(node, ast.Assign):
                 t_names = [t.id for t in node.targets if isinstance(t, ast.Name)]
                 if any(t in ("controls", "controls_summary") for t in t_names) and isinstance(node.value, ast.Dict):
@@ -163,7 +171,7 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                     errors.append(f"POSITIONAL_ILOC_COL_INDEX: {rel_s}:L{node.lineno} (resolve DataFrame columns by header name, never positional .iloc[:, col])")
                 if isinstance(node, ast.ExceptHandler) and len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
                     errors.append(f"SILENT_EXCEPT_PASS: {rel_s}:L{node.lineno} (log or fail loud instead of silent except: pass)")
-    return len(p6_scripts)
+    return len(p6_scripts) + len(p7_scripts)
 
 
 def _audit_phase6_output_contracts(
@@ -178,12 +186,15 @@ def _audit_phase6_output_contracts(
     2. Measured AlphaGenome splicing parity count must match actual non-UNMEASURED/non-NO_PROXIMAL rows.
     3. Wave 2+ checkpoint outputs (cp4_* through cp9_*) must include a non-empty `contradictions_and_exclusions` dict.
     """
-    if fp.parent.parent.name != "phase6_post_v20":
+    is_p7 = fp.parent.parent.name == "phase7_post_v21"
+    if fp.parent.parent.name not in ("phase6_post_v20", "phase7_post_v21"):
         return
 
-    # 1. Interval biophysical completeness (catches surgical replacement records skipping GC/Tm)
+    # 1. Interval biophysical completeness & censored-zero 1mm guard (catches surgical replacement records skipping GC/Tm or max_mm=0 reporting 0 instead of null)
     for key, val in data.items():
-        if isinstance(val, list) and val and isinstance(val[0], dict) and "interval_id" in val[0] and "offtarget_status_v059" in val[0]:
+        if isinstance(val, list) and val and isinstance(val[0], dict) and "interval_id" in val[0] and (
+            "offtarget_status_v059" in val[0] or "offtarget_status_v060" in val[0]
+        ):
             missing_bio = [
                 str(r.get("interval_id"))
                 for r in val
@@ -191,6 +202,18 @@ def _audit_phase6_output_contracts(
             ]
             if missing_bio:
                 errors.append(f"INTERVAL_MISSING_BIOPHYSICS: {rel}@{key} missing gc_pct/tm_phys_pops_c on {len(missing_bio)} row(s): {missing_bio[:3]}")
+            censored_zero = [
+                str(r.get("interval_id"))
+                for r in val
+                if r.get("gggenome_max_mm_queried") == 0
+                and isinstance(r.get("premRNA_1mm_sense_genes"), (int, float))
+                and not isinstance(r.get("premRNA_1mm_sense_genes"), bool)
+                and int(r["premRNA_1mm_sense_genes"]) == 0
+            ]
+            if censored_zero:
+                errors.append(
+                    f"CENSORED_1MM_ZERO_LEAK: {rel}@{key} emitted premRNA_1mm_sense_genes=0 despite gggenome_max_mm_queried=0 on {len(censored_zero)} row(s): {censored_zero[:3]} (emit null + censored flag)"
+                )
 
     # 2. AlphaGenome measured-parity denominator integrity (prevents 25/25 claims when UNMEASURED rows exist)
     tab3 = data.get("q8_tab3_active_25_parity")
@@ -207,46 +230,200 @@ def _audit_phase6_output_contracts(
         if claimed != actual_meas:
             errors.append(f"UNMEASURED_PARITY_OVERCLAIM: {rel} claimed={claimed} vs actual_measured={actual_meas}")
 
-    # 3. Adversarial ledger enforcement (mandatory on Wave 2+ cp4_..cp9_, counted everywhere present)
+    is_w2_plus = is_p7 or bool(re.match(r"^cp[4-9]", fp.name.lower()))
+    is_w3_plus = is_p7 or bool(re.match(r"^cp[5-9]", fp.name.lower()))
+    is_w4_plus = is_p7 or bool(re.match(r"^cp[6-9]", fp.name.lower()))
+
+    # 3. Adversarial ledger enforcement (mandatory on Wave 2+ & canonical 5-key build_adversarial_ledger schema on phase7)
     adv = data.get("contradictions_and_exclusions")
     has_adv = isinstance(adv, dict) and any(bool(v) for v in adv.values())
+    canonical_adv_keys = {
+        "adjusted_nulls",
+        "opposite_or_companion_arms",
+        "unmeasured_denominators",
+        "status_downgrades",
+        "confounding_notes",
+    }
     if has_adv:
-        contracts_checked["adversarial_ledgers"] += 1
-    elif re.match(r"^cp[4-9]", fp.name.lower()):
+        if is_p7 and set(adv.keys()) != canonical_adv_keys:
+            errors.append(
+                f"NON_CANONICAL_ADVERSARIAL_LEDGER: {rel} keys={sorted(adv.keys())} (phase7 outputs must use build_adversarial_ledger canonical keys)"
+            )
+        else:
+            contracts_checked["adversarial_ledgers"] += 1
+    elif is_w2_plus:
         errors.append(f"MISSING_ADVERSARIAL_LEDGER: {rel} (Wave 2+ outputs must emit non-empty top-level contradictions_and_exclusions)")
 
     # 4. Wave 2+ literal p==0.0 / q_bh==0.0 rounded-underflow guard (excludes synthetic self-test & permutation blocks)
-    if re.match(r"^cp[4-9]", fp.name.lower()):
+    #    Phase 7 also enforces wide *_fdr / *_padj / *_q_* zero-underflow AND sibling BH-FDR >= p monotonicity!
+    if is_w2_plus:
         p_key_re = re.compile(
             r"^(?:p_value|f_pvalue|p_mwu|p_welch|p_wilcoxon|p_paired_t|p_als|p_lrt|lrt_p|wald_p|"
             r"q_bh.*|.*_(?:p_te|p_als|lrt_p|wald_p|welch_p|mwu_p|fisher_p|q_bh|raw_l2fc_q))$"
         )
-        sent_key_re = re.compile(r"(?:log2|l2fc|fold|ratio|beta|enrichment)", re.I)
-        is_w4 = bool(re.match(r"^cp[6-9]", fp.name.lower()))
+        p7_fdr_re = re.compile(
+            r"^(?:fdr|padj|q_value|fdr_bh.*|.*(?:_bh_fdr|_fdr|_padj|_p_adj|_q_s11|_q_port|_q_bh))$"
+        )
+        sent_key_re = re.compile(r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment)(?:_|$)", re.I)
+        py_repr_re = re.compile(r"^\s*(?:\{\s*'[A-Za-z0-9_]+'\s*:|\[\s*\{\s*'[A-Za-z0-9_]+'\s*:)")
+        all_null_skip_paths = (
+            "self_check",
+            "self_test",
+            "synthetic",
+            "sanity_checks",
+            "citations_verified",
+            "ct_gov",
+            "contradictions_and_exclusions",
+            "study_design_context",
+        )
+        all_null_optional_keys = {
+            "why_stopped",
+            "error",
+            "note",
+            "notes",
+            "alias",
+            "pmid",
+            "pmcid",
+            "acronym",
+            "results_summary",
+            "curated_mendelian_liability",
+            "warning",
+            "warnings",
+            "caveat",
+            "caveats",
+            "exclusion_reason",
+            "censored_reason",
+            "failure_reason",
+            "blocked_reason",
+        }
+        all_null_optional_suffixes = ("_note", "_notes", "_error", "_warning", "_caveat", "_reason")
+        is_w4 = is_w4_plus
+
+        def _check_table_all_null(rows: list[dict[str, Any]], tpath: str) -> None:
+            if not is_p7 or len(rows) < 20:
+                return
+            if any(tok in tpath for tok in all_null_skip_paths):
+                return
+            key_counts: dict[str, int] = {}
+            non_null_counts: dict[str, int] = {}
+            for r in rows:
+                for rk, rv in r.items():
+                    key_counts[rk] = key_counts.get(rk, 0) + 1
+                    if rv is not None:
+                        non_null_counts[rk] = non_null_counts.get(rk, 0) + 1
+            for rk, n_present in key_counts.items():
+                if n_present < 20 or non_null_counts.get(rk, 0) > 0:
+                    continue
+                rk_low = str(rk).lower()
+                if rk_low in all_null_optional_keys or rk_low.endswith(all_null_optional_suffixes):
+                    continue
+                errors.append(
+                    f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
+                    f"(dead/unwired feature column; fix upstream loader/key or remove column)"
+                )
+
+        def _check_str_hygiene(val: str, spath: str) -> None:
+            if not is_p7:
+                return
+            if any(ent in val for ent in ("&lt;", "&gt;", "&amp;", "&quot;")):
+                errors.append(
+                    f"HTML_ENTITY_LEAK: {rel}@{spath}={val[:80]!r} (unescape HTML entities via html.unescape before persisting)"
+                )
+            if py_repr_re.search(val) or "\u2a09" in val:
+                errors.append(
+                    f"RAW_PYTHON_REPR_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(extract structured dict fields or normalize raw Unicode operators like U+2A09 before persisting)"
+                )
 
         def _walk_numeric_hygiene(obj: Any, path: str = "") -> None:
             if isinstance(obj, dict):
+                if is_p7:
+                    if len(obj) >= 20 and all(isinstance(v, dict) for v in obj.values()):
+                        _check_table_all_null(list(obj.values()), path)
+                    # Catch BH-FDR < raw p monotonicity violation (caused by rounding FDR below p!)
+                    for p_k, f_k in (
+                        ("p_adj", "panel_bh_fdr_plate_adj"),
+                        ("dellar_als_vs_chneg_p_plate_adj", "dellar_als_vs_chneg_fdr"),
+                        ("p_value", "fdr"),
+                        ("p_value", "fdr_bh_panel"),
+                        ("p_value", "fdr_bh_study_wide_7dom"),
+                        ("p_value", "fdr_bh_study_wide_4disjoint"),
+                        ("p_value", "fdr_bh_endo_panel"),
+                        ("p_welch", "fdr_bh_panel"),
+                        ("p_welch", "fdr_bh_welch_panel"),
+                        ("p_welch", "fdr_bh_study_wide_all_lineages"),
+                        ("p_perm", "fdr_bh_perm_panel"),
+                        ("p_perm", "fdr_bh_perm_study_wide_all_lineages"),
+                        ("p_perm_two_sided_doubled", "fdr_bh_perm_doubled_panel"),
+                        ("p_perm_two_sided_doubled", "fdr_bh_perm_doubled_study_wide_all_lineages"),
+                        ("p_paired_t", "q_bh"),
+                        ("neurite_p", "neurite_q_bh"),
+                        ("interaction_p", "interaction_q_bh"),
+                        ("paired_insert_p_welch", "paired_insert_q_bh"),
+                        ("muscle_p_perm", "muscle_bh_fdr_ran_set"),
+                        ("ruf_linc_p_t", "ruf_linc_q_s11"),
+                        ("ruf_linc_p_t", "ruf_linc_q_port"),
+                        ("als_vs_nonALS_p", "als_vs_nonALS_q"),
+                        ("als_vs_ctl_p", "als_vs_ctl_q"),
+                    ):
+                        pv_s, fv_s = obj.get(p_k), obj.get(f_k)
+                        if isinstance(pv_s, (int, float)) and isinstance(fv_s, (int, float)) and not isinstance(pv_s, bool) and not isinstance(fv_s, bool):
+                            if float(fv_s) < float(pv_s) - 1e-12:
+                                errors.append(f"BH_FDR_MONOTONICITY_VIOLATION: {rel}@{path}: {f_k}={fv_s} < {p_k}={pv_s}")
+                    # Hard VIF >= 5.0 refusal invariant + separated zero-variance p_welch==1.0 guard (CP-4 Rule 10)
+                    if not any(tok in path for tok in ("self_check", "self_test", "synthetic")):
+                        mv_v = obj.get("max_vif")
+                        if (
+                            "status" in obj
+                            and isinstance(mv_v, (int, float))
+                            and not isinstance(mv_v, bool)
+                            and float(mv_v) >= 5.0
+                            and (obj.get("status") != "BLOCKED_HIGH_VIF" or obj.get("beta") is not None or obj.get("p_value") is not None)
+                        ):
+                            errors.append(
+                                f"VIF_GE_5_UNBLOCKED: {rel}@{path} has max_vif={mv_v} >= 5.0 without status=BLOCKED_HIGH_VIF and null beta/p_value"
+                            )
+                        pw_v, dm_v = obj.get("p_welch"), obj.get("diff_mean")
+                        if (
+                            isinstance(pw_v, (int, float))
+                            and not isinstance(pw_v, bool)
+                            and float(pw_v) == 1.0
+                            and isinstance(dm_v, (int, float))
+                            and not isinstance(dm_v, bool)
+                            and abs(float(dm_v)) > 1e-9
+                        ):
+                            errors.append(
+                                f"SEPARATED_ZERO_VAR_PWELCH_ONE: {rel}@{path} emitted p_welch=1.0 on nonzero diff_mean={dm_v} (emit null on zero-variance separation)"
+                            )
                 for k, v in obj.items():
                     nxt = f"{path}.{k}" if path else str(k)
                     if any(tok in nxt for tok in ("self_check", "self_test", "synthetic", "shift_null", "perm")):
                         continue
                     if isinstance(v, (int, float)) and not isinstance(v, bool):
                         fv = float(v)
-                        if fv == 0.0 and p_key_re.match(str(k)):
+                        if is_p7 and isinstance(v, float) and fv == 0.0 and math.copysign(1.0, fv) < 0:
+                            errors.append(f"NEGATIVE_ZERO_FLOAT: {rel}@{nxt}=-0.0 (normalize -0.0 -> 0.0 before writing JSON)")
+                        if fv == 0.0 and (p_key_re.match(str(k)) or (is_p7 and p7_fdr_re.match(str(k)))):
                             errors.append(f"ROUNDED_P_ZERO_UNDERFLOW: {rel}@{nxt}=0.0 (format small p/q in scientific notation; never round to 0.0)")
                         if is_w4 and sent_key_re.search(str(k)) and abs(fv) in (99.0, 999.0, 9999.0):
                             errors.append(f"NUMERIC_SENTINEL_LEAK: {rel}@{nxt}={v} (use null + explicit boolean flag instead of numeric sentinel)")
+                    elif isinstance(v, str) and is_p7:
+                        _check_str_hygiene(v, nxt)
                     elif isinstance(v, (dict, list)):
                         _walk_numeric_hygiene(v, nxt)
             elif isinstance(obj, list):
+                if is_p7 and len(obj) >= 20 and all(isinstance(v, dict) for v in obj):
+                    _check_table_all_null(obj, path)
                 for i, v in enumerate(obj):
-                    if isinstance(v, (dict, list)):
+                    if isinstance(v, str) and is_p7:
+                        _check_str_hygiene(v, f"{path}[{i}]")
+                    elif isinstance(v, (dict, list)):
                         _walk_numeric_hygiene(v, f"{path}[{i}]")
 
         _walk_numeric_hygiene(data)
 
-    # 5. Wave 3+ (cp5_..cp9_) hybrid structural guards: study_design_context, dual calibration_gate, status_digest + sanity_checks
-    if re.match(r"^cp[5-9]", fp.name.lower()):
+    # 5. Wave 3+ & all phase7 hybrid structural guards: study_design_context, dual calibration_gate, status_digest + sanity_checks
+    if is_w3_plus:
         sdc = data.get("study_design_context")
         req_sdc = ("source_coverage", "cohort_arm_reconciliation", "preanalytical_and_demographic_asymmetries", "published_benchmark_target")
         sdc_ok = isinstance(sdc, dict) and all(bool(sdc.get(k)) for k in req_sdc)
@@ -271,8 +448,8 @@ def _audit_phase6_output_contracts(
         if sdc_ok and cg_ok and sd_ok:
             contracts_checked["wave3_hybrids"] += 1
 
-    # 6. Wave 4+ (cp6_..cp9_) provenance & digest hygiene: API-verified citations with primary IDs + jargon-free status_digest
-    if re.match(r"^cp[6-9]", fp.name.lower()):
+    # 6. Wave 4+ & all phase7 provenance & digest hygiene: API-verified citations with primary IDs + jargon-free status_digest
+    if is_w4_plus:
         cits = data.get("citations_verified")
         id_keys = ("pmid", "pmcid", "doi", "geo_accession", "url")
         cit_ok = (
@@ -285,6 +462,20 @@ def _audit_phase6_output_contracts(
         )
         if not cit_ok:
             errors.append(f"MISSING_VERIFIED_CITATIONS: {rel} (Wave 4+ requires non-empty citations_verified dict with title + primary ID per entry)")
+        cit_hygiene_ok = True
+        if is_p7 and isinstance(cits, dict):
+            html_ent_re = re.compile(r"&(?:lt|gt|amp|nbsp|quot);")
+            for ck, cv in cits.items():
+                if not isinstance(cv, dict):
+                    continue
+                t_str = str(cv.get("title") or "")
+                j_str = str(cv.get("journal") or "")
+                if html_ent_re.search(t_str) or html_ent_re.search(j_str):
+                    cit_hygiene_ok = False
+                    errors.append(f"CITATION_HTML_ENTITY_LEAK: {rel}@citations_verified.{ck} contains raw HTML entities (unescape via html.unescape)")
+                if cv.get("pmid") and not j_str.strip():
+                    cit_hygiene_ok = False
+                    errors.append(f"CITATION_MISSING_JOURNAL: {rel}@citations_verified.{ck} PMID:{cv.get('pmid')} has empty/null journal")
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -293,7 +484,7 @@ def _audit_phase6_output_contracts(
                 if isinstance(dv, str) and jargon_re.search(dv):
                     dig_jargon_ok = False
                     errors.append(f"DIGEST_WORKFLOW_JARGON: {rel}@status_digest.{dk} contains internal workflow jargon ({dv[:80]})")
-        if cit_ok and dig_jargon_ok:
+        if cit_ok and cit_hygiene_ok and dig_jargon_ok:
             contracts_checked["wave4_guards"] += 1
 
 
@@ -441,21 +632,24 @@ def main(argv: list[str] | None = None) -> int:
         f"wave3_hybrids={cc['wave3_hybrids']}, wave4_guards={cc['wave4_guards']}, stale={len(rep['stale'])}, strict_mtime={rep['strict_mtime']}, 0 errors)."
     )
     if args.print_digest:
-        out_dir = args.root / "work" / "phase6_post_v20" / "outputs"
+        out_dirs = [args.root / "work" / "phase6_post_v20" / "outputs", args.root / "work" / "phase7_post_v21" / "outputs"]
         seen_dig: set[Path] = set()
         for pref in args.print_digest:
-            for mfp in sorted(out_dir.glob(f"{pref}*.json")):
-                if mfp in seen_dig:
+            for out_dir in out_dirs:
+                if not out_dir.is_dir():
                     continue
-                seen_dig.add(mfp)
-                d = json.loads(mfp.read_text(encoding="utf-8"))
-                sd = d.get("status_digest")
-                print(f"\n=== DIGEST: {mfp.name} ===")
-                if isinstance(sd, dict):
-                    for k, v in sd.items():
-                        print(f"  {k}: {v}")
-                else:
-                    print("  (no status_digest block)")
+                for mfp in sorted(out_dir.glob(f"{pref}*.json")):
+                    if mfp in seen_dig:
+                        continue
+                    seen_dig.add(mfp)
+                    d = json.loads(mfp.read_text(encoding="utf-8"))
+                    sd = d.get("status_digest")
+                    print(f"\n=== DIGEST: {mfp.parent.parent.name}/{mfp.name} ===")
+                    if isinstance(sd, dict):
+                        for k, v in sd.items():
+                            print(f"  {k}: {v}")
+                    else:
+                        print("  (no status_digest block)")
     return 0
 
 

@@ -78,7 +78,7 @@ def main() -> None:
                 assert md_cell.count("(") == md_cell.count(")"), f"Unbalanced parens in Markdown table cell: {md_cell!r}"
     synth_fp = ROOT / "reports" / "CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md"
     if not public_docs_only:
-        synth_fp.write_text(md_text, encoding="utf-8")
+        synth_fp.write_text(md_text, encoding="utf-8", newline="\n")
 
     def _clean_ui(txt: str) -> str:
         txt = re.sub(r"\bnon-ExploreALS\b", "screen-nominated", txt, flags=re.IGNORECASE)
@@ -244,9 +244,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-11-29T00:21:00Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-11-30T02:26:00Z"])
     p4_r2 = {
         "analysis_run_id": "RUN-P4-002", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/02_render_phase4_synthesis.py",
@@ -254,7 +254,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Programmatically compiled unified 55-hypothesis ExploreALS v2.1 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, 19 Tier 3 Discovery, 6 Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-29-01..04 v2.1.0 multi-registry, 3D Cryo-EM, Tab 3 safety, multi-omic, genetic, snATAC multiome & TBK1 proteomics updates], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Programmatically compiled unified 55-hypothesis ExploreALS v2.2 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, 19 Tier 3 Discovery, 6 Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-30-01..05 v2.2.0 Joseph all-17 KCNQ2 & 6 new cis windows, EALS-019 Arm A/B split, 10-structure SARM1 Cryo-EM, European/muscle proteomics, GSE330224 Visium DESeq2 non-MT, non-NYGC snRNA, CTR20253552 erratum, YKT6 & DNAJC7 updates], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]
@@ -300,7 +300,15 @@ def main() -> None:
         f"offtarget={st['phase3_sso_offtarget_audit']} readiness={st['phase3_execution_readiness']} "
         f"screen_cands={st['phase3b_denovo_candidates']} screen_ivs={st['phase3b_denovo_sso_intervals']}"
     )
-    html_head_stamped, html_tabs_stamped = render_explorer_html_shell(port_rows, sha_stamp, len(js_updates), cis_rows)
+    html_head_stamped, html_tabs_stamped = render_explorer_html_shell(
+        port_rows,
+        sha_stamp,
+        len(js_updates),
+        cis_rows,
+        n_datasets=len(js_datasets),
+        n_pipelines=len(js_runs),
+        n_runs=len(runs),
+    )
     html_text = (
         html_head_stamped
         + html_tabs_stamped
@@ -334,14 +342,14 @@ def main() -> None:
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
             mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses)
-            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows)
+            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows))
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
-    html_fp.write_text(html_text, encoding="utf-8")
+    html_fp.write_text(html_text, encoding="utf-8", newline="\n")
     mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses)
-    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows)
+    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows))
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=run_cols, lineterminator="\r\n")

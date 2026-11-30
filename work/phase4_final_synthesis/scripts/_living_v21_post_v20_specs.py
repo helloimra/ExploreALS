@@ -227,7 +227,7 @@ UPD_2026_11_29_01: dict[str, str] = {
         "TRCN-1023 is recruiting (NCT07674667, n=30); KCNQ2 opener QRL-101 (NCT06714396, n=12, CT.gov results unposted) reported mNETT engagement "
         "with 0 SAEs (sponsor disclosure; BHV-7000 confirmed not in ALS); COYA 302 (NCT07161999, CT.gov planned N=120 / SEC actual N=137) awaits "
         "Q2 2027 topline while MIROCALS has no registered Phase 3; and SARM1 (EALS-030) spans 4 clinical molecules (NB-4746 NCT07369076, LY3873862 "
-        "ALS + 5-drug CYP450 DDI cocktail NCT07883590, SIR2501 CTR20253552 & 30/45/60 mg CIPN NCT07765446, NB-9402) alongside BEXi sub-IC50 "
+        "ALS + 5-drug CYP450 DDI cocktail NCT07883590, SIR2501 ACTRN12626000441314 [v2.2 erratum: prior CTR20253552 is Sironax SIR4156 NAMPT activator, not SIR2501] & 30/45/60 mg CIPN NCT07765446, NB-9402) alongside BEXi sub-IC50 "
         "activation warnings (PMID:42380237). Primary NCBI metadata verifies PMC13710691 (PMID:42854693, DOI:10.1016/j.xcrm.2026.103105) is "
         "Citrano/Petrucelli 2026 (Mayo Clinic LP087 autopsy brain cohort N=450: robustly positive and survival-linked in FTLD-TDP n=222 and "
         "FTLD-TDP/MND n=89; pure-MND frontal cortex unadjusted p<0.05 but age/sex-adjusted p=0.114, AUC=0.591, reflecting frontal sparing relative "

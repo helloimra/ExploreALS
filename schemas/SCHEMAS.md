@@ -1,6 +1,6 @@
-# ExploreALS v2.1.0 Registry & Provenance Lock Schemas
+# ExploreALS v2.2.0 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.1.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_carbon_als.py`.
+`ExploreALS v2.2.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_carbon_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `53` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-002`, including `v2.1.0` `RUN-P4-007`).
+Logs all `54` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-002`, including `v2.1.0` `RUN-P4-007` and `v2.2.0` `RUN-P4-008`).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -60,6 +60,8 @@ Exhaustive human spliced-transcriptome (`DS_GENCODE_V46_TX` x `DS_GENCODE_V46_CO
 
 ## 9. `registries/phase3_execution_readiness.csv`
 Scientific actionability & experimental-gate staging (separating causal human genetics/pathology anchor strength from clinical `TRL` readiness), atomic 1-domain-per-token hurdle decomposition, sequential single-to-multiplex IND staging, `[MEASURED]` vs `[MODEL_PRIOR]` separation, and backup-modality symmetry across the `17` non-dropped curated survivors (`4 KEEP_CORE` + `13 KEEP_EXPLORATORY_UNPROVEN`).
+
+> **Frozen Historical Archive Provenance (`v2.1.0` / `v2.2.0`):** Upstream Phase 1–3B ledgers (`candidate_decisions.csv`, `phase3_execution_readiness.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3b_denovo_candidates.csv`, and `phase3b_denovo_sso_intervals.csv`) are preserved as immutable historical snapshots (`0` diffs vs. prior release). For current `v2.2.0` adjudications, active promoted `GRCh38` cis-regulatory windows, trial errata (including `CTR20253552` vs. `SIR2501` `ACTRN12626000441314`), and `EALS-019` Arm A/B unbundling, always consult the active canonical tables: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `evidence_ledger.csv`, and `living_evidence_updates.csv`.
 
 **Columns:**
 `priority_rank_overall,candidate_id,gene_or_drug,primary_modality_specific,phase2_decision_tier,epistemic_state,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,regulatory_ind_staging,phase3a_safety_or_generalization_gate,backup_modality,backup_class_warning,backup_delivery_pk_hurdle,backup_lost_target,scientific_actionability_tier,analysis_run_id`
@@ -89,7 +91,7 @@ Canonical cross-phase master portfolio (`55` rows = disjoint union of `33` curat
 `unified_rank,accession_id,portfolio_id,origin_phase,origin_subcohort,track,gene_or_drug,candidate_type,primary_modality_specific,epistemic_state,decision,scientific_actionability_tier,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,lead_cis_interval_id,lead_offtarget_safety_status,key_quantitative_anchor,discriminating_next_test,source_registry_ref,analysis_run_id`
 
 ## 14. `registries/phase4_unified_cis_intervals.csv`
-Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`29` rows = `12` Phase 2/3A intervals + `16` Phase 3B intervals + `1` `v2.1.0` `RUN-P4-007` promoted `TRAPPC12` window) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
+Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`35` rows = `12` Phase 2/3A intervals + `16` Phase 3B intervals + `1` `v2.1.0` `RUN-P4-007` promoted `TRAPPC12` window + `6` `v2.2.0` `RUN-P4-008` `KCNQ2`/`UNC13A`/`STMN2`/`ELK1`/`DNAJB2` windows) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
 
 **Columns:**
 `unified_interval_order,origin_phase,accession_id,subnode_accession_id,portfolio_id,subnode_or_cand_id,gene_symbol,program_role,rank_within_gene,is_promoted_lead,interval_id,chrom,grch38_start,grch38_end,strand,length_bp,cis_mechanism_or_mode,gc_pct,tm_phys_pops_c,dg37_kcal,cpg_dinucs,max_self_stem_bp,ese_motifs,mean_avi_phred,max_avi_phred,boundary_dist_bp,composite_score,spliced_0mm_genes,spliced_1mm_genes,spliced_2mm_pc_genes,spliced_wobble_only_pc_genes,premRNA_0mm_sense_genes,premRNA_1mm_sense_genes,premRNA_1mm_splice50bp_genes,premRNA_wobble_only_splice50bp_pc_genes,premRNA_2mm_splice25bp_pc_genes,bulge_1nt_steric_pc_genes,sub18_core_steric_pc_genes,flagged_constrained_neuronal_hits,offtarget_safety_status,source_offtarget_run_id,analysis_run_id`
@@ -107,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `8` empirical
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`20` rows: `UPD-2026-11-18-01` through `UPD-2026-11-29-04`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`25` rows: `UPD-2026-11-18-01` through `UPD-2026-11-30-05`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`

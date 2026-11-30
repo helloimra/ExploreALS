@@ -24,7 +24,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C006": (
         "KCNQ2 (ENSG00000075043) encodes the pore-forming Kv7.2 voltage-gated potassium channel subunit that generates the stabilizing M-current in motor neurons. "
-        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration aims to re-establish native Kv7.2 conductance."
+        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration (v2.2 promoted Clean anchor #5 chr20:63442048-63442065(-) and ASO 13 trim #4 chr20:63442120-63442137(-)) aims to re-establish native Kv7.2 conductance."
     ),
     "C007": (
         "IL1RL1 (ENSG00000115602) encodes two opposing interleukin-33 receptor isoforms: membrane-bound ST2L, which drives protective Treg and microglial signaling, and secreted soluble sST2, an intron-8-polyadenylated decoy receptor. "
@@ -75,8 +75,8 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Distinct from systemic C3/C5 complement blockade, this exploratory hypothesis tests whether CNS-restricted, half-life-extended intrathecal C1q blockade protects vulnerable motor synapses without depleting systemic serum C1q or protective spinal C-boutons."
     ),
     "C019": (
-        "Baricitinib (CHEMBL2105759) is an oral ATP-competitive JAK1/JAK2 tyrosine kinase inhibitor that suppresses cytokine-induced STAT phosphorylation. "
-        "The dual ALS hypothesis proposes dampening gp130/OSMR–JAK1–STAT3 neuroinflammation in biomarker-defined ALS-Glia patients (while probing autonomous TDP-43-linked neuronal JAK2 3'-UTR shortening), gated on selective JAK1 vs. JAK2 exposure and thrombotic safety."
+        "Following v2.2.0 Arm A/B unbundling, Arm A (oral Baricitinib 2-4 mg QD, CHEMBL2105759) is retired as PK/safety-falsified (3.804 nM ALS CSF vs ~35-50 nM cellular IC50, 90% peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
+        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, PD-only NCT06976268 with 0 ALS trials) gated on preserving cell-autonomous neuronal TBK1->IFN-beta->PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
         "Apilimod (CHEMBL4297643; clinical dimesylate salt AIT-101) is a potent lipid kinase inhibitor of endolysosomal PIKfyve (ENSG00000115020), which synthesizes PI(3,5)P2 to regulate autophagosome-lysosome fusion and unconventional secretory clearance. "
@@ -88,11 +88,11 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C022": (
         "DNAJB2 (ENSG00000135924, HSJ1) encodes a neuronal Hsp40 co-chaperone with two alternatively spliced isoforms: cytosolic DNAJB2a (ENST00000392086), which clears misfolded ubiquitylated TDP-43, and intron-9-retaining ER-prenylated DNAJB2b, with recessive human loss-of-function mutations (OMIM 614881) causing distal motor neuropathy and juvenile ALS. "
-        "Backed by human cortical oligodendrocyte, cervical spinal cord, and C9-FTD cortical homogenate DIA loss (with a nominal synaptosomal trend), this hypothesis benchmarks AAV-DNAJB2a cDNA augmentation against internal intron-9 ISS/IPA competition (chr2:219284988-219285939(+), sparing the 3' splice site and mature DNAJB2b ERAD)."
+        "Backed by human cortical oligodendrocyte, Ruf 2026 TDP-43-low neuronal, cervical spinal cord, and C9-FTD cortical homogenate DIA loss (with a nominal synaptosomal trend), this hypothesis benchmarks AAV-DNAJB2a cDNA augmentation against promoted Pass Clean internal intron-9 ISS/IPA-competition Window #1 chr2:219285574-219285591(+) (max AVI=24.58, sparing the 3' splice site and mature DNAJB2b ERAD)."
     ),
     "C023": (
-        "YKT6 (ENSG00000106636) encodes an autoinhibited Longin R-SNARE required for ER-to-Golgi and autophagosome membrane fusion that harbors an exome-wide rare human ALS missense risk variant (p.Tyr64Cys, rs138273846, PMID:41917433) inside its Longin groove (modeled in rat DPC-bound PDB 3KYQ, PMID:20159557) alongside TDP-43 3'-UTR lengthening and PTAR1 Exon-2 skipping. "
-        "Because YKT6 and partner cis-Golgi SNAREs (STX5, NSF) are cellularly pan-essential, this hypothesis tests positive allele-split Longin-groove or exosite stabilization without ejecting endogenous Cys195-farnesyl."
+        "YKT6 (ENSG00000106636) encodes an autoinhibited Longin R-SNARE required for ER-to-Golgi and autophagosome membrane fusion that harbors an exome-wide rare human ALS missense risk variant (p.Tyr64Cys, rs138273846, PMID:41917433) whose homozygosity causes human neurodevelopmental disease via partial LoF disrupting autophagic flux (PMID:38522068), alongside TDP-43 3'-UTR lengthening and PTAR1 Exon-2 skipping. "
+        "Because YKT6 LoF is pathogenic and YKT6/STX5/NSF are pan-essential (DepMap Chronos=-1.546), inhibition is strictly contraindicated and EALS-023 is scoped solely to positive autophagy-fusion restoration / Cys195-retaining Longin stabilization."
     ),
     "C024": (
         "Pegcetacoplan is a subcutaneously administered ~43.5 kDa PEGylated cyclic peptide inhibitor of central complement component C3 (ENSG00000125730) that blocks classical, lectin, and alternative C3 convertase cleavage. "
@@ -164,7 +164,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-08": (
         "ELK1 (ENSG00000126767, non-PAR Xp11.23) encodes an ERK-responsive ETS transcription factor with compartment-dependent roles: nuclear SRF co-activation supports neuronal survival, whereas dendritic ELK1 translation promotes apoptosis. "
-        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); after v2.1 RNase H1 all-distance gapmer rules downgraded and retired Window #1 (Warn on CTNNB1/GTF3C1/XPO4; 0 Clean/Caution leads), this exploratory hypothesis benchmarks fresh 3'-extension-selective RNase-H gapmers against steric distal-PAS blockade and cytoplasmic 3'-extension siRNA (with Exon 1–6 counter-screens) to resolve net functional direction."
+        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); replacing retired Warn gapmers (#1 CTNNB1/GTF3C1/XPO4), v2.2 promotes Pass Clean 19-nt steric distal-PAS/DSE Window #3 chrX:47631600-47631618(-) (0/9 direct PAS hexamer overlap, requiring 3'-RACE) benchmarked against cytoplasmic 3'-extension siRNA with Exon 1-6 counter-screens to resolve net functional direction."
     ),
     "DN-09": (
         "DLGAP1 (ENSG00000170579, GKAP) encodes a core postsynaptic density scaffold linking glutamate receptor-associated PSD-95 complexes to Shank cytoskeleton assemblies. "

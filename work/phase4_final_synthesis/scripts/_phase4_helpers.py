@@ -7,12 +7,15 @@ from pathlib import Path
 PROMOTED_LEADS: dict[str, tuple[int, str]] = {
     "C001": (2, "chr19:17642537-17642554(-)"),
     "C002": (2, "chr8:79616829-79616846(+)"),
+    "C006": (5, "chr20:63442048-63442065(-)"),
+    "C022": (1, "chr2:219285574-219285591(+)"),
     "DN-01": (2, "chr2:241668970-241668987(+)"),
     "DN-02": (1, "chr3:124701092-124701109(+)"),
     "DN-03": (1, "chr20:42099262-42099281(-)"),
     "DN-04": (1, "chr19:3278299-3278318(+)"),
     "DN-06": (1, "chr10:3099792-3099811(+)"),
     "DN-07": (3, "chr2:3457781-3457800(+)"),
+    "DN-08": (3, "chrX:47631600-47631618(-)"),
     "DN-09": (1, "chr18:4147659-4147676(-)"),
 }
 
@@ -75,7 +78,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C014": "IND-Enabling CHMP7 ASO (Ionis/JHU WO2022072787A1)",
     "S09": "HEALEY Ph2/3 Selected (Ph2a C9 NCT04993755)",
     "C018": "IV C1q Ph2a NCT04569435 · Ph3 Ocular Fab ANX007",
-    "C019": "Open-Label Ph2 (NCT05189106) · BHV-8000 TYK2/JAK1 (0 ALS Trials)",
+    "C019": "Oral Baricitinib Retired (PK/VTE) · Arm B JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials)",
     "C020": "Ph2a C9 PD+ / NfL+ · VRG50635 Halted (Pulsed Untested)",
     "S02": "Discontinued (Ph2/3 Unreported)",
     "DN-14": "N=8 ALS Single-Dose Ph1b Done (ACTRN12622000927729)",

@@ -632,6 +632,7 @@ const SHORT_CIS_ROLE = {
 const SHORT_CIS_MODE = {
   INCLUDE_EXON_UPSTREAM_UG: 'Exon-5 Inclusion (UG)',
   INCLUDE_CONSTITUTIVE_EXON: 'Intron-5 (ISS/ISE)',
+  INCLUDE_INTRON9_ISS_COMPETITION: 'Intron-9 (ISS/IPA)',
   SKIP_CRYPTIC_EXON: 'Cryptic Exon Skip',
   CRYPTIC_EXON2A_3SS_PAS_BLOCK: "Exon-2a 3'SS & PAS",
   CRYPTIC_CASSETTE_EXON_SKIP: 'Cryptic Cassette Skip',
@@ -692,7 +693,10 @@ function parseCisFlags(rawFlags){
 function findBestIvOrd(raw){
   if(!raw) return 0;
   const q = String(raw).trim();
-  if(/^([1-9]|1[0-9]|2[0-9])$/.test(q)) return Number(q);
+  if(/^[1-9]\\d*$/.test(q)){
+    const n = Number(q);
+    if(DATA_CIS.some(x => x.ord === n)) return n;
+  }
   const ql = q.toLowerCase();
   const matches = DATA_CIS.filter(c => c.pid.toLowerCase() === ql || c.sc.toLowerCase() === ql || c.gene.toLowerCase() === ql);
   if(!matches.length) return 0;
@@ -1009,7 +1013,7 @@ function syncFromHash(fromPop=false){
     resetIntervalFilters(false);
     if(mi[1]){
       const rawIv = decodeURIComponent(mi[1]);
-      if(/^([1-9]|1[0-9]|2[0-9])$/.test(rawIv)) selectedIvOrd = Number(rawIv);
+      if(/^[1-9]\\d*$/.test(rawIv) && DATA_CIS.some(x => x.ord === Number(rawIv))) selectedIvOrd = Number(rawIv);
       else { setValOf('iv-search', rawIv); const ho = findBestIvOrd(rawIv); if(ho) selectedIvOrd = ho; }
       const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
       pendingScrollId = isMob ? 'iv-detail' : 'iv-filter-bar';
