@@ -59,6 +59,12 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 / CC BY 4.0",
         "Experimental X-ray and AlphaFold v6 .cif structures for human NADSYN1 octamer + NaAD/AMP/POP (PDB 6OFB, 2.84A; AF-Q6IA69-F1, 706 aa) and human CYFIP2 (AF-Q96F07-F1, 1,278 aa) vs paralog CYFIP1 WAVE regulatory complex (PDB 3P8C, 2.29A)",
     ),
+    "DS_AF_Q99615": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://alphafold.ebi.ac.uk/files/AF-Q99615-F1-model_v6.cif",
+        "CC BY 4.0 (AlphaFold DB v6)",
+        "AlphaFold DB v6 predicted 3D structure of human Hsp40/J-domain co-chaperone DNAJC7 (UniProt Q99615, 494 aa; TPR1-3 + J-domain with ALS E425K Hsp70-uncoupling residue at pLDDT 92.12)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [

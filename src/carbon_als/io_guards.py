@@ -227,6 +227,75 @@ def fetch_study_design_context(
     return out
 
 
+def load_locked_citations(
+    entries: dict[str, dict[str, Any]],
+    *,
+    lock_path: str | Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Build a verbatim `citations_verified` dict directly from `schemas/verified_citations_lock.json`.
+
+    Prevents paraphrased titles or missing journals by failing loud if any requested PMID, DOI,
+    or NCT is absent from the live-verified lock file.
+    """
+    lfp = Path(lock_path) if lock_path is not None else (Path(__file__).resolve().parents[2] / "schemas" / "verified_citations_lock.json")
+    lock = json.loads(lfp.read_text(encoding="utf-8"))
+    pmids_map: dict[str, Any] = lock.get("pmids") or {}
+    ncts_map: dict[str, Any] = lock.get("ncts") or {}
+    dois_ci: dict[str, tuple[str, Any]] = {k.lower(): (k, v) for k, v in (lock.get("dois") or {}).items()}
+
+    out: dict[str, dict[str, Any]] = {}
+    for key, spec in entries.items():
+        if not isinstance(spec, dict):
+            raise TypeError(f"Expected dict spec for citation key {key!r}")
+        extras = {k: v for k, v in spec.items() if k not in ("pmid", "doi", "nct_id", "title", "journal") and v is not None}
+        if spec.get("pmid"):
+            pid = re.sub(r"^PMID[:\s]*", "", str(spec["pmid"]).strip(), flags=re.I)
+            if pid not in pmids_map:
+                raise KeyError(f"UNLOCKED_PMID_IN_LOAD_LOCKED_CITATIONS: PMID:{pid} (key={key!r})")
+            rec = pmids_map[pid]
+            row: dict[str, Any] = {
+                "pmid": pid,
+                "first_author": rec.get("first_author"),
+                "pubdate": rec.get("pubdate"),
+                "journal": rec["journal"],
+                "title": rec["title"],
+                **extras,
+            }
+            if spec.get("doi"):
+                row["doi"] = str(spec["doi"]).strip()
+            out[key] = row
+        elif spec.get("doi"):
+            d_raw = str(spec["doi"]).strip()
+            hit = dois_ci.get(d_raw.lower())
+            if hit is None:
+                raise KeyError(f"UNLOCKED_DOI_IN_LOAD_LOCKED_CITATIONS: {d_raw} (key={key!r})")
+            canon_doi, rec = hit
+            out[key] = {
+                "doi": canon_doi,
+                "first_author": rec.get("first_author"),
+                "year": rec.get("year"),
+                "journal": rec.get("journal"),
+                "title": rec["title"],
+                **extras,
+            }
+        elif spec.get("nct_id"):
+            nid = str(spec["nct_id"]).strip().upper()
+            if nid not in ncts_map:
+                raise KeyError(f"UNLOCKED_NCT_IN_LOAD_LOCKED_CITATIONS: {nid} (key={key!r})")
+            rec = ncts_map[nid]
+            out[key] = {
+                "nct_id": nid,
+                "sponsor": rec.get("sponsor"),
+                "status": rec.get("status"),
+                "title": rec["title"],
+                "url": f"https://clinicaltrials.gov/study/{nid}",
+                **extras,
+            }
+        else:
+            raise ValueError(f"Citation spec {key!r} must include one of 'pmid', 'doi', or 'nct_id'")
+    return out
+
+
 def build_study_design_context(
     *,
     source_coverage: str,

@@ -103,3 +103,170 @@ def build_ctgov_study_url(nct_id: str) -> str:
 
 def build_chembl_molecule_url(chembl_id: str) -> str:
     return f"https://www.ebi.ac.uk/chembl/api/data/molecule/{chembl_id.strip().upper()}.json"
+
+
+def _clean_api_text(val: Any) -> str:
+    import html as _html
+    import re as _re
+
+    if val is None:
+        return ""
+    s = _html.unescape(str(val))
+    s = _re.sub(r"</?(?:i|b|sup|sub|em|strong|p|br)\b[^>]*>", "", s, flags=_re.I)
+    s = s.replace("\\<", "<").replace("\\>", ">").replace("\\&", "&")
+    return _re.sub(r"\s+", " ", s).strip()
+
+
+def sanitize_ctgov_results(obj: Any) -> Any:
+    """Recursively normalize CT.gov APIv2 resultsSection quirks ('==0.9203', 'p ==', '\\<', and inline HTML tags)."""
+    import re as _re
+
+    if isinstance(obj, dict):
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k == "p_value_raw" and v is not None:
+                cleaned = _re.sub(r"^=+\s*", "", _clean_api_text(v)).strip()
+                out[k] = cleaned or None
+            else:
+                out[k] = sanitize_ctgov_results(v)
+        return out
+    if isinstance(obj, list):
+        return [sanitize_ctgov_results(x) for x in obj]
+    if isinstance(obj, str):
+        s = _clean_api_text(obj)
+        s = _re.sub(r"(?i)\b(p|q|fdr|padj|beta|or|hr|rr|rho|drr)\s*==\s*", r"\1=", s)
+        return s
+    return obj
+
+
+def validate_europepmc_query(query: str) -> str:
+    """Fail-loud guard rejecting PubMed bracket field syntax (e.g. [Title], [tiab], [PDAT]) in Europe PMC Lucene queries."""
+    import re as _re
+
+    q = str(query or "").strip()
+    if not q:
+        raise ValueError("EPMC_EMPTY_QUERY")
+    bad = _re.findall(r"\[(?:Title(?:/Abstract)?|tiab|MeSH|PDAT|Author|Journal|All Fields)\]", q, flags=_re.I)
+    if bad:
+        raise ValueError(
+            f"EPMC_PUBMED_BRACKET_SYNTAX: Europe PMC uses Lucene syntax (e.g. TITLE:\"...\"), not PubMed tags {bad}"
+        )
+    return q
+
+
+def compute_search_title_precision(
+    items: list[dict[str, Any]],
+    pattern: str,
+    *,
+    top_k: int = 12,
+    min_precision: float = 0.75,
+    title_key: str = "title",
+) -> dict[str, Any]:
+    """Compute top-K title-match precision for a literature/registry sweep (replaces strawman hit_count > 0)."""
+    import re as _re
+
+    sample = list(items[:top_k])
+    if not sample:
+        return {"evaluated": 0, "matched": 0, "precision": 0.0, "min_precision": float(min_precision), "passed": False}
+    rx = _re.compile(pattern, flags=_re.I)
+    matched = sum(1 for it in sample if isinstance(it, dict) and rx.search(str(it.get(title_key) or "")))
+    prec = round(matched / len(sample), 4)
+    return {
+        "evaluated": len(sample),
+        "matched": matched,
+        "precision": prec,
+        "min_precision": float(min_precision),
+        "passed": prec >= float(min_precision),
+    }
+
+
+def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = None) -> dict[str, Any]:
+    """Normalize a ClinicalTrials.gov APIv2 study JSON into one canonical schema + citation-lock entry.
+
+    Guarantees both `status` and `overall_status` are always populated identically, extracts
+    HTML-unescaped titles/sponsors/why_stopped/arm groups/interventions, and preserves exact
+    enrollment/date/results flags without losing fields across wave scripts.
+    """
+    ps = raw_study.get("protocolSection") or {}
+    ident = ps.get("identificationModule") or {}
+    st = ps.get("statusModule") or {}
+    des = ps.get("designModule") or {}
+    arms_m = ps.get("armsInterventionsModule") or {}
+    spons = (ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}
+
+    resolved_nct = _clean_api_text(nct_id or ident.get("nctId")).upper()
+    if not resolved_nct.startswith("NCT"):
+        raise ValueError(f"INVALID_CTGOV_NCT_ID: got {resolved_nct!r}")
+    overall_status = _clean_api_text(st.get("overallStatus")) or "UNKNOWN"
+    brief_title = _clean_api_text(ident.get("briefTitle"))
+    official_title = _clean_api_text(ident.get("officialTitle"))
+    sponsor_name = _clean_api_text(spons.get("name"))
+    why_stopped = _clean_api_text(st.get("whyStopped")) or None
+    has_results = bool(raw_study.get("hasResults", False))
+    enr = des.get("enrollmentInfo") or {}
+
+    entry = {
+        "nct_id": resolved_nct,
+        "title": brief_title or official_title,
+        "official_title": official_title or None,
+        "sponsor": sponsor_name,
+        "status": overall_status,
+        "overall_status": overall_status,
+        "why_stopped": why_stopped,
+        "has_results": has_results,
+        "enrollment": enr.get("count"),
+        "enrollment_type": enr.get("type"),
+        "phases": list(des.get("phases") or []),
+        "start_date": (st.get("startDateStruct") or {}).get("date"),
+        "primary_completion_date": (st.get("primaryCompletionDateStruct") or {}).get("date"),
+        "completion_date": (st.get("completionDateStruct") or {}).get("date"),
+        "last_update_post_date": (st.get("lastUpdatePostDateStruct") or {}).get("date"),
+        "interventions": [_clean_api_text(iv.get("name")) for iv in (arms_m.get("interventions") or []) if iv.get("name")],
+        "arm_groups": [
+            {
+                "label": _clean_api_text(ag.get("label")),
+                "type": _clean_api_text(ag.get("type")) or None,
+            }
+            for ag in (arms_m.get("armGroups") or [])
+            if ag.get("label")
+        ],
+        "url": f"https://clinicaltrials.gov/study/{resolved_nct}",
+        "lock_entry": {
+            "title": brief_title or official_title,
+            "sponsor": sponsor_name,
+            "status": overall_status,
+            "overall_status": overall_status,
+            "has_results": has_results,
+        },
+    }
+    return entry
+
+
+def build_primary_source_card(
+    *,
+    source_id: str,
+    assay_compartment: str,
+    denominators: dict[str, Any],
+    model_system_and_age: str,
+    flip_side_symmetry: dict[str, str],
+) -> dict[str, Any]:
+    """Fail-loud 4-field primary-source extraction card populated before writing any v1 verdict."""
+    req_flip = ("protective_inhibited", "pathogenic_bypassed", "assay_ceiling_vs_falsification")
+    if not str(source_id).strip():
+        raise ValueError("PRIMARY_SOURCE_CARD_MISSING_SOURCE_ID")
+    if not str(assay_compartment).strip():
+        raise ValueError(f"PRIMARY_SOURCE_CARD_MISSING_COMPARTMENT: {source_id}")
+    if not isinstance(denominators, dict) or not denominators:
+        raise ValueError(f"PRIMARY_SOURCE_CARD_MISSING_DENOMINATORS: {source_id}")
+    if not str(model_system_and_age).strip():
+        raise ValueError(f"PRIMARY_SOURCE_CARD_MISSING_MODEL_SYSTEM: {source_id}")
+    missing_f = [k for k in req_flip if not str(flip_side_symmetry.get(k) or "").strip()]
+    if missing_f:
+        raise ValueError(f"PRIMARY_SOURCE_CARD_INCOMPLETE_FLIP_SIDE ({source_id}): missing {missing_f}")
+    return {
+        "source_id": str(source_id).strip(),
+        "assay_compartment": str(assay_compartment).strip(),
+        "denominators": dict(denominators),
+        "model_system_and_age": str(model_system_and_age).strip(),
+        "flip_side_symmetry": {k: str(flip_side_symmetry[k]).strip() for k in req_flip},
+    }

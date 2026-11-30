@@ -36,6 +36,7 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
     "L01": ("HIGH_HURDLE_WATCHLIST", "Spinal ALS-Glia upregulates loss-of-function-tolerant CGAS (+0.48 log2CPM, adjusted p=1.7e-6), bypassing polymorphic STING1 alleles while sparing neuronal TBK1-driven TDP-43 clearance (PMID:42834122). However, attenuation in C9orf72-negative cases (p=0.091), three human-mouse active-site differences in PDB 6MJW, and zero CSF endpoints in lupus trial VENT-03 require human CNS exposure and IFI16-redundancy tests."),
     "L02": ("HIGH_HURDLE_WATCHLIST", "Sporadic ALS brains lose NADSYN1 protein across all four Spiteri regions (mean -0.56 log2FC, adjusted p=0.0052, PMID:41028049), alongside TDP-43 Intron-15 retention that disrupts six catalytic Exon-16 NAD-synthesis contacts (PDB 6OFB). Advancing steric splice rescue requires verifying postmortem Intron-15 penetrance and proving functional benefit despite parallel NAMPT-NMNAT2 salvage upstream of SARM1."),
     "L03": ("HIGH_HURDLE_WATCHLIST", "Highly constrained CYFIP2 (gnomAD v4.1 LOEUF=0.274, dominant DEE65) shows severe TDP-43-knockdown translation collapse (-1.37 log2FC), triple-cohort protein loss across iNeurons and human cortex, and lumbar ventral-horn Visium depletion (q=0.0083). Advancing splice rescue requires NMD-blocked long-read mapping of Intron 19 and testing whether compensatory CYFIP1 upregulation buffers synaptic recovery within narrow dosage limits."),
+    "L04": ("HIGH_HURDLE_WATCHLIST", "Exome-wide ALS rare-variant loss of function anchors DNAJC7 (Hop 2026 P=8.77e-8, OR=2.87; E425K Hsp70 uncoupling PMID:41531269), and its compact 1,485-bp coding sequence fits standard AAV chaperone augmentation (AF-Q99615-F1). Because bulk sporadic CNS protein is unchanged (Spiteri p=0.723), advancing requires non-carrier TDP-43 rescue and J-domain Hsp70 stoichiometry toxicity titration."),
     "C020": ("TIER4_PARKED_WATCHLIST", "Continuous PIKfyve inhibition triggers ClC-7 osmotic vacuolation and LRRK2-CASM lysosomal stress (PMID:42900584, PMID:42994990), mirroring biomarker elevations in AIT-101 and termination of VRG50635 (NCT06215755). Modeled therapeutic-window pass rates for intermittent q48h-q72h apilimod drop from 79% to 0-30% under coupled stress kinetics, requiring a 14-day human motor-neuron washout and dipeptide-repeat mass-balance gate."),
     "C019": ("TIER4_PARKED_WATCHLIST", "Oral baricitinib (2-4 mg daily) fails CNS exposure and thrombosis safety bounds, reaching only 3.80 nM CSF against ~90% modeled peripheral JAK2 occupancy with venous clots and flat CSF NfL in NADALS. Untested brain-penetrant, JAK2-sparing JAK1/TYK2 inhibitors (such as Parkinson-stage BHV-8000, zero ALS trials as of Nov 2026) remain parked pending neuronal TDP-43 clearance safety checks (Sakai 2026)."),
     "S02": ("TIER4_PARKED_WATCHLIST", "CuATSM extended sporadic ALS motor-neuron survival at 2.5 uM (+1.38 days, FDR=0.034), yet Phase 2/3 NCT04082832 and its 55-patient extension (NCT04313166) have no posted clinical outcomes as of Nov 2026. Null postmortem pathology in a small mixed autopsy series (Yang 2023), a modeled 47-fold unbound CNS exposure deficit (53 nM), and SOD1-specific origins keep it parked pending unblinded trial release."),
@@ -53,8 +54,8 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
 }
 
 LENS_DEFS: list[tuple[str, str]] = [
-    ("ALL", "All Pathways · 55"),
-    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 12"),
+    ("ALL", "All Pathways · 56"),
+    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 13"),
     ("TDP43_RNA", "TDP-43 Splicing & Polyadenylation · 14"),
     ("MULTIPLEX_STAGE", "Multiplex & Excitability Core · 5"),
     ("BIOFLUID_SUBTYPE", "Biofluids, Subtypes & Benchmarks · 10"),
@@ -63,7 +64,7 @@ LENS_DEFS: list[tuple[str, str]] = [
 ]
 
 CANDIDATE_LENSES: dict[str, list[str]] = {
-    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03"],
+    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03", "L04"],
     "TDP43_RNA": ["C001", "C006", "C002", "DN-01", "DN-02", "DN-03", "DN-04", "DN-05", "DN-06", "DN-07", "DN-08", "DN-09", "L02", "L03"],
     "MULTIPLEX_STAGE": ["S06", "C006", "C001", "C002", "C005"],
     "BIOFLUID_SUBTYPE": ["S07", "C013", "S08", "C003", "C017", "C019", "S09", "DN-10", "DN-11", "DN-12"],

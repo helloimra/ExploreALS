@@ -138,6 +138,7 @@ const HURDLE_TOK = {
   TDP:'TDP', PH2:'Ph2', CBOUTON:'C-bouton', RNP:'RNP', POLYA:'polyA', GOLGI:'Golgi', SNARE:'SNARE',
   RNA:'RNA', VRG50635:'VRG50635', '600MG':'600 mg', '1DEOXYSPL':'1-deoxysphingolipid', A:'A', B:'B', TYK2:'TYK2',
   WINDOW5:'Window #5', ASO13:'ASO 13', PV:'PV+', '3RACE':"3'-RACE",
+  JDOMAIN:'J-domain', HSP70:'Hsp70', ATPASE:'ATPase', AAV:'AAV', '1485BP':'1,485-bp', CDS:'CDS',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';

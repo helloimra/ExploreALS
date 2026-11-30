@@ -6,7 +6,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ExploreALS v2.2: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
+  <title>ExploreALS v2.3: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
   <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
@@ -16,7 +16,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="flex-1 min-w-[200px]">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS v2.2</span>
+            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS v2.3</span>
             <h1 class="text-base font-semibold text-[var(--foreground)]">ALS Therapeutic &amp; Genetic Target Triage, Candidate Reports &amp; Replication Explorer</h1>
           </div>
           <div id="hdr-sub">
@@ -70,7 +70,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Nov 2026 (v2.2.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Nov 2026 (v2.3.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Synthesizes donor-level statistics across <span class="font-mono">__N_DATASETS__</span> SHA-256-locked core replication datasets (<span class="font-mono">__N_OVERLAP__</span> participant-overlap and donor-accounting groups, <span class="font-mono">__N_EV_STAT__</span> SHA-256-verified statistical records across <span class="font-mono">__N_UNIQUE_FILES__</span> unique source files; supplemented by external 2025&ndash;2026 cohorts and registries cross-checked in the Living Research Log; zero new wet-lab data), unbound human brain PK, and GENCODE v46 off-target scans across four triage verdicts:</p>
@@ -122,7 +122,7 @@ __HOME_MONO_PILLS__
                 <h2 class="text-sm font-semibold text-[var(--foreground)]">Living Research Log &middot; Trial &amp; Literature Updates</h2>
                 <span id="upd-count" role="status" aria-live="polite" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
               </div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Chronological record of post-release clinical trial readouts, newly published studies, and quantitative PK-PD/survival model revisions. <em>Historical entries preserve point-in-time ranks; program pills show current v2.2.0 ranks.</em></p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Chronological record of post-release clinical trial readouts, newly published studies, and quantitative PK-PD/survival model revisions. <em>Historical entries preserve point-in-time ranks; program pills show current v2.3.0 ranks.</em></p>
             </div>
             <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] shrink-0 cursor-pointer">&darr; Updates (CSV)</button>
           </div>
@@ -436,7 +436,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <button type="button" data-dl-reg="datasets" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_DATASETS__ Datasets SHA-256 (CSV)</button>
             <button type="button" data-dl-reg="runs" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_RUNS__ Runs + __N_MONO__ Flagship (CSV)</button>
             <button type="button" data-dl-reg="overlap" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_OVERLAP__ Cohort Overlaps (CSV)</button>
-            <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Updates (CSV)</button>
+            <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Updates (__N_UPD__ CSV)</button>
             <button type="button" data-dl-reg="json_all" class="px-2.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">&darr; Full Provenance Bundle (JSON)</button>
           </div>
         </div>
@@ -477,7 +477,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--warning)]">Preclinical Research Notice &amp; AI-Assisted Workflow Disclosure</div>
-          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.2 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
+          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.3 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
           <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across __N_DATASETS__ open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>
         </div>
       </div>
@@ -502,8 +502,8 @@ def render_explorer_html_shell(
     sha_stamp: str,
     n_updates: int,
     cis_rows: list[dict[str, str]] | None = None,
-    n_datasets: int = 44,
-    n_pipelines: int = 62,
+    n_datasets: int = 45,
+    n_pipelines: int = 63,
     n_runs: int | None = None,
     sub_rows: list[dict[str, str]] | None = None,
     ovl_rows: list[dict[str, str]] | None = None,
@@ -521,11 +521,11 @@ def render_explorer_html_shell(
     n_runs_val = n_runs if n_runs is not None else max(0, n_pipelines - 8)
     n_sub = len(sub_rows) if sub_rows is not None else 18
     n_ovl = len(ovl_rows) if ovl_rows is not None else 8
-    n_ev_stat = len(stat_rows) if stat_rows else 208
+    n_ev_stat = len(stat_rows) if stat_rows else 210
     n_ev_ds = sum(1 for s in stat_rows if s.get("anchor_type") == "STAGED_DATASET") if stat_rows else 139
     n_ev_api = sum(1 for s in stat_rows if s.get("anchor_type") == "CACHED_API_SNAPSHOT") if stat_rows else 57
-    n_ev_mod = sum(1 for s in stat_rows if s.get("anchor_type") == "DETERMINISTIC_MODEL_OUTPUT") if stat_rows else 12
-    n_unique_files = len({s.get("anchor_relpath", "") for s in stat_rows if s.get("anchor_relpath")}) if stat_rows else 49
+    n_ev_mod = sum(1 for s in stat_rows if s.get("anchor_type") == "DETERMINISTIC_MODEL_OUTPUT") if stat_rows else 14
+    n_unique_files = len({s.get("anchor_relpath", "") for s in stat_rows if s.get("anchor_relpath")}) if stat_rows else 50
     n_bundled_sha = n_ev_api + n_ev_mod
     n_ds_actual = len(ds_rows) if ds_rows else n_datasets
     n_ext_ds = max(0, n_ds_actual - 2)
@@ -595,6 +595,7 @@ def render_explorer_html_shell(
     subs = {
         "<!-- __SHA12_STAMP__ -->": f"<!-- {sha_stamp} -->",
         "__UPD_COUNT__": f"{n_updates} / {n_updates}",
+        "__N_UPD__": str(n_updates),
         "__N_PORT__": str(n_port),
         "__N_NON_DROP__": str(n_port - n_drop),
         "__N_SUB__": str(n_sub),

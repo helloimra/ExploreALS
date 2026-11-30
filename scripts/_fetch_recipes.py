@@ -30,6 +30,7 @@ DIRECT_SINGLE_FILE_HTTPS: dict[str, str] = {
     "DS_PDB_1XFD": "https://files.rcsb.org/download/1XFD.cif",
     "DS_PDB_3NMR": "https://files.rcsb.org/download/3NMR.cif",
     "DS_AF_Q8N6W0": "https://alphafold.ebi.ac.uk/files/AF-Q8N6W0-F1-model_v6.cif",
+    "DS_AF_Q99615": "https://alphafold.ebi.ac.uk/files/AF-Q99615-F1-model_v6.cif",
 }
 
 DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {

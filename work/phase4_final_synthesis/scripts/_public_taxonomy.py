@@ -43,6 +43,7 @@ EVIDENCE_COHORT_BY_EALS: dict[str, str] = {
     "EALS-050": "IPSC_PHENOTYPIC_SCREEN", "EALS-051": "IPSC_PHENOTYPIC_SCREEN",
     "EALS-052": "IPSC_PHENOTYPIC_SCREEN", "EALS-053": "CNS_TISSUE_OMICS",
     "EALS-054": "TDP43_SPLICING_APA", "EALS-055": "TDP43_SPLICING_APA",
+    "EALS-056": "GENETICS_MENDELIAN_GWAS",
 }
 
 
@@ -330,6 +331,7 @@ def sanitize_public_prose(txt: str) -> str:
     s = s.replace("sensor polarity", "sensor directionality")
     s = s.replace("multiplex polyanion/DRG margin", "total intrathecal ASO dose")
     s = s.replace("(TRL_5;", "(Phase 2a PK/PD-proven;")
+    s = s.replace("[v2.2 erratum:", "[registry erratum:")
     s = s.replace("modeled ~9% whole-cell pSTAT occupancy at 4 mg modeled", "modeled ~9% whole-cell pSTAT occupancy at 4 mg")
     s = s.replace("modeled ~9% whole-cell pSTAT occupancy at 4 mg (modeled estimate)", "modeled ~9% whole-cell pSTAT occupancy at 4 mg")
     for old_em, new_em in (

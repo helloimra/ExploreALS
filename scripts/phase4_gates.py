@@ -50,7 +50,7 @@ EXP_CIS_COLS = [
 SITE_WORK_PATH_RE = re.compile(r"work/[A-Za-z0-9_/-]+\.(?:py|json|csv)")
 SITE_EMDASH_RE = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
 SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
-STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53)\b")
+STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
     r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L0[1-9])(?![A-Za-z0-9])|"
@@ -73,10 +73,14 @@ SITE_INTERNAL_JARGON_RE = re.compile(
     re.IGNORECASE,
 )
 RAW_PROSE_TOKEN_RE = re.compile(
-    r"\b(?:TIER_[1-4]_[A-Z_]+|KEEP_CORE|KEEP_EXPLORATORY_UNPROVEN|UNPROVEN_UNTESTED|PASS_CLEAN_GE2MM|"
+    r"(?:\b(?:TIER_[1-4]_[A-Z_]+|KEEP_CORE|KEEP_EXPLORATORY_UNPROVEN|UNPROVEN_UNTESTED|PASS_CLEAN_GE2MM|"
     r"MODEL_PRIOR|NOT_IN_TABLE|OG000|ACTIVE_NOT_RECRUITING|NOT_YET_RECRUITING|"
-    r"annot_status|TRL\s+[1-6]|6i_TDP43|6d_MN)\b"
+    r"annot_status|TRL\s+[1-6]|6i_TDP43|6d_MN|"
+    r"UNPROVEN_PANEL_ABSENT|CTL_vs_NON|[A-Za-z0-9_-]+_dom_sf)\b|"
+    r"\bh_\d+=|\[v\d+\.\d+\s+erratum:)"
 )
+SELF_DUP_ACC_RE = re.compile(r"\b(EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\b")
+CIT_ID_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}")
 _ENGLISH_SHORT_HURDLE_WORDS = frozenset({
     "VS", "OF", "IN", "TO", "OR", "BY", "ON", "AT", "AS", "NO", "AN", "IS", "BE", "UP", "DO", "GO", "IF", "SO", "DE",
 })
@@ -133,7 +137,11 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         hits = sorted(set(RAW_PROSE_TOKEN_RE.findall(blob)))
         if hits:
             errs.append(f"{lbl} {surface} leaks raw internal token(s): {hits}")
+        m_sd = SELF_DUP_ACC_RE.search(blob)
+        if m_sd:
+            errs.append(f"{lbl} {surface} contains self-duplicated accession '{m_sd.group(0)}'")
 
+    druns = _extract_inline_json(htxt, "DATA_RUNS") or []
     for aid, entry in dsum.items():
         _scan_raw(f"DATA_SUM[{aid}]", json.dumps(entry))
     for aid, entry in dmono.items():
@@ -148,6 +156,10 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         _scan_raw(f"DATA_SUB[{entry.get('id')}]", " ".join(str(entry.get(k, "")) for k in ("vbody", "drug", "gnomad", "vlbl")))
     for u_idx, u_ent in enumerate(dupd[:5]):
         _scan_raw(f"DATA_UPDATES[{u_idx}]", json.dumps(u_ent))
+    for r_idx, r_ent in enumerate(druns):
+        m_rsd = SELF_DUP_ACC_RE.search(json.dumps(r_ent))
+        if m_rsd:
+            errs.append(f"{lbl} DATA_RUNS[{r_idx}] contains self-duplicated accession '{m_rsd.group(0)}'")
 
     for r in dport:
         if r.get("tier") == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE":
@@ -162,6 +174,103 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
                 errs.append(f"{lbl} Tier 4 candidate {aid} DATA_SUM verdict contains stale 'Tier 3' text")
             if s_ent.get("edge_kind") != "TIER4_PARKED_WATCHLIST":
                 errs.append(f"{lbl} Tier 4 candidate {aid} edge_kind='{s_ent.get('edge_kind')}' != 'TIER4_PARKED_WATCHLIST'")
+    return errs
+
+
+def check_portfolio_override_dossier_parity(
+    htxt: str,
+    latest_overrides: dict[str, dict],
+    prior_overrides: dict[str, dict],
+    src_anchors: dict[str, str],
+    lbl: str,
+) -> list[str]:
+    """Fail loud if any new PMID/NCT added via latest portfolio cell overrides is missing from DATA_SUM[acc_id]."""
+    errs: list[str] = []
+    dsum = _extract_inline_json(htxt, "DATA_SUM") or {}
+    for legacy_pid, ov in latest_overrides.items():
+        acc_id = legacy_to_accession(legacy_pid)
+        new_cits: set[str] = set()
+        if "key_quantitative_anchor_replacements" in ov:
+            for old_s, new_s in ov["key_quantitative_anchor_replacements"]:
+                new_cits |= set(CIT_ID_RE.findall(str(new_s))) - set(CIT_ID_RE.findall(str(old_s)))
+        if "key_quantitative_anchor" in ov:
+            prior_txt = str(prior_overrides.get(legacy_pid, {}).get("key_quantitative_anchor") or src_anchors.get(legacy_pid, ""))
+            new_cits |= set(CIT_ID_RE.findall(str(ov["key_quantitative_anchor"]))) - set(CIT_ID_RE.findall(prior_txt))
+        if not new_cits:
+            continue
+        sum_blob = json.dumps(dsum.get(acc_id, {}))
+        missing = sorted(c for c in new_cits if c not in sum_blob)
+        if missing:
+            errs.append(
+                f"{lbl} DATA_SUM[{acc_id}] missing citation(s) newly introduced in portfolio override: {missing}"
+            )
+    return errs
+
+
+def check_src_pyproject_dependency_parity(
+    carbon_root: Path,
+    src_override_dir: Path | None = None,
+) -> list[str]:
+    """Fail loud if any module under src/carbon_als/ has a top-level import absent from pyproject.toml dependencies."""
+    import sys as _sys_dep
+    import tomllib
+
+    errs: list[str] = []
+    pp = carbon_root / "pyproject.toml"
+    if not pp.is_file():
+        return errs
+    cfg = tomllib.loads(pp.read_text(encoding="utf-8"))
+    raw_deps = cfg.get("project", {}).get("dependencies", [])
+    dist_to_mod = {
+        "biopython": "Bio",
+        "scikit-learn": "sklearn",
+        "python-dateutil": "dateutil",
+        "pyyaml": "yaml",
+        "beautifulsoup4": "bs4",
+        "pillow": "PIL",
+    }
+    allowed: set[str] = set(_sys_dep.stdlib_module_names) | {"carbon_als", "scripts", "__future__"}
+    for spec in raw_deps:
+        dist = re.split(r"[<>=!~;\[\s]", str(spec).strip(), maxsplit=1)[0].strip().lower()
+        if dist:
+            allowed.add(dist_to_mod.get(dist, dist.replace("-", "_")))
+
+    def _is_type_checking_if(node: ast.If) -> bool:
+        t = node.test
+        return (isinstance(t, ast.Name) and t.id == "TYPE_CHECKING") or (
+            isinstance(t, ast.Attribute) and t.attr == "TYPE_CHECKING"
+        )
+
+    def _collect_top_imports(stmts: list[ast.stmt]) -> list[str]:
+        mods: list[str] = []
+        for st in stmts:
+            if isinstance(st, ast.Import):
+                mods.extend(alias.name.split(".", 1)[0] for alias in st.names)
+            elif isinstance(st, ast.ImportFrom):
+                if st.level == 0 and st.module:
+                    mods.append(st.module.split(".", 1)[0])
+            elif isinstance(st, ast.If) and not _is_type_checking_if(st):
+                mods.extend(_collect_top_imports(st.body))
+                mods.extend(_collect_top_imports(st.orelse))
+            elif isinstance(st, ast.Try):
+                mods.extend(_collect_top_imports(st.body))
+                for h in st.handlers:
+                    mods.extend(_collect_top_imports(h.body))
+                mods.extend(_collect_top_imports(st.orelse))
+                mods.extend(_collect_top_imports(st.finalbody))
+        return mods
+
+    pkg_dir = src_override_dir if src_override_dir is not None else (carbon_root / "src" / "carbon_als")
+    if not pkg_dir.is_dir():
+        return errs
+    for py_fp in sorted(pkg_dir.rglob("*.py")):
+        tree = ast.parse(py_fp.read_text(encoding="utf-8"), filename=str(py_fp))
+        bad = sorted({m for m in _collect_top_imports(tree.body) if m not in allowed})
+        if bad:
+            rel = py_fp.relative_to(carbon_root).as_posix() if py_fp.is_relative_to(carbon_root) else py_fp.name
+            errs.append(
+                f"UNDECLARED_TOP_LEVEL_IMPORT in {rel}: {bad} not in pyproject.toml [project].dependencies (use function-local lazy import)"
+            )
     return errs
 
 
@@ -282,16 +391,17 @@ def verify_phase4_gates(
 
     exp_pids = set(dec_map) | set(p3b_map) | set(liv_map)
     exp_all_legs = exp_pids | set(sub_map)
-    if len(acc_rows) != 73 or {r["legacy_id"] for r in acc_rows} != exp_all_legs or len({r["accession_id"] for r in acc_rows}) != 73:
-        errors.append("candidate_accessions.csv must be an exact 73-row bijection over 55 candidates + 18 subunits")
+    exp_acc_n = len(exp_all_legs)
+    if len(acc_rows) != exp_acc_n or {r["legacy_id"] for r in acc_rows} != exp_all_legs or len({r["accession_id"] for r in acc_rows}) != exp_acc_n:
+        errors.append(f"candidate_accessions.csv must be an exact {exp_acc_n}-row bijection over {len(exp_pids)} candidates + {len(sub_map)} subunits")
     for ar in acc_rows:
         if ar["accession_id"] != legacy_to_accession(ar["legacy_id"]) or accession_to_legacy(ar["accession_id"]) != ar["legacy_id"]:
             errors.append(f"candidate_accessions.csv non-canonical mapping {ar['accession_id']} <-> {ar['legacy_id']}")
     got_pids = [r["portfolio_id"] for r in port_rows]
     if len(got_pids) != len(set(got_pids)) or set(got_pids) != exp_pids:
-        errors.append(f"phase4_unified_portfolio.csv portfolio_id set ({len(got_pids)}) != disjoint union of 33 Curated + 19 Phase 3B + 3 Living Intake ({len(exp_pids)})")
+        errors.append(f"phase4_unified_portfolio.csv portfolio_id set ({len(got_pids)}) != disjoint union of 33 Curated + 19 Phase 3B + {len(liv_map)} Living Intake ({len(exp_pids)})")
     if sorted(int(r["unified_rank"]) for r in port_rows) != list(range(1, len(port_rows) + 1)):
-        errors.append("phase4_unified_portfolio.csv unified_rank is not contiguous 1..55")
+        errors.append(f"phase4_unified_portfolio.csv unified_rank is not contiguous 1..{len(port_rows)}")
 
     from pathlib import Path as _P4P
     import sys as _sys4
@@ -300,6 +410,7 @@ def verify_phase4_gates(
         _sys4.path.insert(0, _p4_sc)
     from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v22_post_v21_specs import V22_NEW_CIS_ROWS, V22_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v23_post_v22_specs import V23_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -378,7 +489,11 @@ def verify_phase4_gates(
             if pid in liv_map and (r["decision"] != liv_map[pid]["decision"] or r["epistemic_state"] != liv_map[pid]["epistemic_state"]):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with living_evidence_candidates.csv")
             if src_row is not None:
-                merged_p_ov = {**V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}), **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {})}
+                merged_p_ov = {
+                    **V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
                     if r[k_chk] != exp_v:
@@ -388,7 +503,7 @@ def verify_phase4_gates(
                 errors.append(f"{pid}: lead_cis_interval ({r['lead_cis_interval_id']},{r['lead_offtarget_safety_status']}) != {exp_lead}")
             if mode == "full" and pid in dec_map:
                 md_txt = (carbon_root / "reports" / "candidates" / f"{pid}.md").read_text(encoding="utf-8")
-                if f"accession_id = {r['accession_id']}" not in md_txt or f"unified_rank = #{r['unified_rank']}/55" not in md_txt or f"scientific_actionability_tier = {r['scientific_actionability_tier']}" not in md_txt:
+                if f"accession_id = {r['accession_id']}" not in md_txt or f"unified_rank = #{r['unified_rank']}/{len(port_rows)}" not in md_txt or f"scientific_actionability_tier = {r['scientific_actionability_tier']}" not in md_txt:
                     errors.append(f"reports/candidates/{pid}.md out of sync with phase4_unified_portfolio.csv")
                 if pid in rd_map and f"primary_modality_specific = {rd_map[pid]['primary_modality_specific']}" not in md_txt:
                     errors.append(f"reports/candidates/{pid}.md missing Phase 3A primary_modality_specific sync")
@@ -487,7 +602,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.2.0", "exploreals_v2_2_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.3.0", "exploreals_v2_3_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -559,6 +674,7 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v1.6.0)", "ExploreALS v1.6 ",
                 "Updated Nov 2026 (v2.0.0)", "ExploreALS v2.0 ",
                 "Updated Nov 2026 (v2.1.0)", "ExploreALS v2.1 ", "SIR2501 CTR20253552", "CTR20253552 China ALS",
+                "Updated Nov 2026 (v2.2.0)", "ExploreALS v2.2 ", "208 / 208", "1. Triage Table (55)", "2. Candidate Reports (55)",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -570,18 +686,20 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.2", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.3", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Nov 2026 (v2.2.0)", "208 / 208", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Nov 2026 (v2.3.0)", "210 / 210", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
                 "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05",
+                "UPD-2026-11-30-06", "UPD-2026-11-30-07", "UPD-2026-11-30-08", "UPD-2026-11-30-09",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
+                "Human ALS Genetics: Mendelian &amp; GWAS (6)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
                 "Patient iPSC-MN Phenotypic Screen (11)",
@@ -591,14 +709,14 @@ def verify_phase4_gates(
                 "const DATA_NYGC_META =", "const DATA_FUNNEL =", "const DATA_DROPS =", "const DATA_SUM =",
                 "const DATA_LENSES =", "const DATA_CONTRASTS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
-                "1. Triage Table (55)", "2. Candidate Reports (55)",
+                "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "3. Splice Windows (35)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
-                "Subunit &amp; Selectivity", "208 / 208 (100%) 64-char SHA-256",
+                "Subunit &amp; Selectivity", "210 / 210 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
                 "PMID:40354799", "PMID:37267913", "'EALS-016':'ENSG00000118564'", "'EALS-053':'ENSG00000164430'",
-                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "FLAGSHIP-EALS-030",
+                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "FLAGSHIP-EALS-030",
                 "resolveCandidateId", "matchCandidateQuery",
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",
@@ -620,7 +738,7 @@ def verify_phase4_gates(
                 errors.append(f"{lbl} contains internal build/process nomenclature '{m_jarg.group(0)}'")
             if f"version:'{cff_ver}'" not in htxt or exp_json_bundle not in htxt:
                 errors.append(f"{lbl} exportRegistryBlob('json_all') out of sync with CITATION.cff ({cff_ver} / {exp_json_bundle})")
-            m_dup = re.search(r"\((EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\)", htxt)
+            m_dup = SELF_DUP_ACC_RE.search(htxt)
             if m_dup:
                 errors.append(f"{lbl} contains duplicate accession token '{m_dup.group(0)}'")
             m_emd = SITE_EMDASH_RE.search(htxt)
@@ -651,9 +769,36 @@ def verify_phase4_gates(
                     if n_linked < 2:
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
+            prior_p_ovs: dict[str, dict] = {}
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES):
+                for _k, _v in _ov_src.items():
+                    prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
+            src_anchors: dict[str, str] = {}
+            for _src_k, _src_v in dec_map.items():
+                src_anchors[_src_k] = " ".join(
+                    [_src_v.get("factual_justification", ""), rd_map.get(_src_k, {}).get("phase3a_safety_or_generalization_gate", "")]
+                )
+            for _src_k, _src_v in p3b_map.items():
+                src_anchors[_src_k] = _src_v.get("factual_justification", "")
+            for _src_k, _src_v in liv_map.items():
+                src_anchors[_src_k] = _src_v.get("factual_justification", "")
+            errors.extend(
+                check_portfolio_override_dossier_parity(
+                    htxt, V23_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                )
+            )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
 
         errors.extend(check_manifest_and_run_chronology(carbon_root, load_csv_fn))
+        errors.extend(check_src_pyproject_dependency_parity(carbon_root))
+        for upd_r in load_csv_fn("living_evidence_updates.csv"):
+            uid = upd_r.get("update_id", "?")
+            for col_k, col_v in upd_r.items():
+                if "\n" in str(col_v) or "\r" in str(col_v):
+                    errors.append(f"living_evidence_updates.csv {uid}.{col_k} contains embedded newline")
+                m_usd = SELF_DUP_ACC_RE.search(str(col_v))
+                if m_usd:
+                    errors.append(f"living_evidence_updates.csv {uid}.{col_k} contains duplicate accession '{m_usd.group(0)}'")
         if mode == "full":
             _audit_explorer_html(explorer_html, is_public_export=False)
         _audit_explorer_html(gh_docs / "index.html", is_public_export=True)

@@ -315,7 +315,7 @@ def main() -> None:
     cd38_b = compute_cd38_cadpr_dilution_and_audit_bound(0.10, 0.90, 0.50)
     assert cd38_b["selective_sarm1_fluid_cadpr_drop_pct"] == 9.0 and abs(cd38_b["min_offtarget_cd38_inhibition_pct_if_cell_free_plasma"] - 44.44) < 0.02
 
-    # Test 27: ExploreALS EALS-001..EALS-055 accession bijection & collision-safe fuzzy resolver
+    # Test 27: ExploreALS EALS-001..EALS-056 accession bijection & collision-safe fuzzy resolver
     from carbon_als.accessions import (
         AMBIGUOUS_SHORT_BIO_TOKENS,
         accession_to_legacy,
@@ -331,21 +331,23 @@ def main() -> None:
     assert legacy_to_accession("L01") == "EALS-053" and accession_to_legacy("EALS-053") == "L01"
     assert legacy_to_accession("L02") == "EALS-054" and accession_to_legacy("EALS-054") == "L02"
     assert legacy_to_accession("L03") == "EALS-055" and accession_to_legacy("EALS-055") == "L03"
+    assert legacy_to_accession("L04") == "EALS-056" and accession_to_legacy("EALS-056") == "L04"
     assert legacy_to_accession("C015-N1") == "EALS-015.1" and accession_to_legacy("EALS-015.1") == "C015-N1"
     for q_in, exp_pair in (
         ("c006", ("EALS-006", None)), ("c6", ("EALS-006", None)), ("eals6", ("EALS-006", None)), ("006", ("EALS-006", None)),
         ("#3", ("EALS-006", None)), ("#4", ("EALS-030", None)), ("kcnq2", ("EALS-006", None)), ("dn013", ("EALS-046", None)), ("dn-13", ("EALS-046", None)),
         ("d013", ("EALS-046", None)), ("maob", ("EALS-046", None)), ("s06", ("EALS-030", None)), ("sarm1", ("EALS-030", None)),
-        ("l01", ("EALS-053", None)), ("cgas", ("EALS-053", None)), ("#25", ("EALS-053", None)),
+        ("l01", ("EALS-053", None)), ("cgas", ("EALS-053", None)), ("#26", ("EALS-053", None)),
         ("l02", ("EALS-054", None)), ("nadsyn1", ("EALS-054", None)), ("#16", ("EALS-054", None)),
         ("l03", ("EALS-055", None)), ("cyfip2", ("EALS-055", None)), ("#17", ("EALS-055", None)),
+        ("l04", ("EALS-056", None)), ("dnajc7", ("EALS-056", None)), ("#24", ("EALS-056", None)),
         ("scfd1", ("EALS-015", "EALS-015.1")), ("c015-n2", ("EALS-015", "EALS-015.2")), ("eals-015.2", ("EALS-015", "EALS-015.2")),
     ):
         assert resolve_candidate_query(q_in, rk_map, sub_slug) == exp_pair, f"Failed query {q_in}: {resolve_candidate_query(q_in, rk_map, sub_slug)}"
     assert resolve_candidate_query("sod1", rk_map, sub_slug) == (None, None)  # never hijacks S01
     assert "c3" in AMBIGUOUS_SHORT_BIO_TOKENS and "c9" in AMBIGUOUS_SHORT_BIO_TOKENS
-    assert translate_legacy_tokens_in_prose("Pair S06 with C006, L01, L02, L03, and C015-N1 (FLAGSHIP-S06, candidates/C006.md, C3-C5 cord, ALS17)") == (
-        "Pair EALS-030 with EALS-006, EALS-053, EALS-054, EALS-055, and EALS-015.1 (FLAGSHIP-S06, candidates/C006.md, C3-C5 cord, ALS17)"
+    assert translate_legacy_tokens_in_prose("Pair S06 with C006, L01, L02, L03, L04, and C015-N1 (FLAGSHIP-S06, candidates/C006.md, C3-C5 cord, ALS17)") == (
+        "Pair EALS-030 with EALS-006, EALS-053, EALS-054, EALS-055, EALS-056, and EALS-015.1 (FLAGSHIP-S06, candidates/C006.md, C3-C5 cord, ALS17)"
     )
     assert translate_legacy_tokens_in_prose("LINKED_TO_C005_TMS; DN-10..12; C017-N1..N4; 01_c019_als_glia.py") == (
         "LINKED_TO_EALS-005_TMS; EALS-043–EALS-045; EALS-017.1–EALS-017.4; 01_c019_als_glia.py"
@@ -1145,7 +1147,531 @@ def main() -> None:
         _r42_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
         assert _r42_ok["passed"], f"Phase 7 CP-5 clean guard check failed: {_r42_ok}"
 
-    print("PASS: All 42 v0.6.0 shared-loader, PEP 562 lazy-import, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7 structural guards, Phase 4 prose/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+        # 43. Phase 8 Code Gates #1 & #2: load_locked_citations, load_portfolio_gene_symbols, & CITATION_TITLE_LOCK_MISMATCH
+        from carbon_als.io_guards import load_locked_citations as _llc
+        from carbon_als.loaders import load_portfolio_gene_symbols as _lpgs
+
+        _mock_lock_fp = _tr35 / "schemas" / "verified_citations_lock.json"
+        _mock_lock_fp.parent.mkdir(parents=True, exist_ok=True)
+        _mock_lock_fp.write_text(
+            _json.dumps({
+                "pmids": {"41593242": {"first_author": "Hobson BD", "pubdate": "2026 Feb", "journal": "Nat Immunol", "title": "Exact locked Hobson title."}},
+                "dois": {"10.21203/rs.3.rs-8731842/v1": {"first_author": "Tzeplaeff L", "year": 2026, "journal": "Research Square", "title": "Exact locked Tzeplaeff title"}},
+                "ncts": {"NCT04414345": {"sponsor": "Healey", "status": "COMPLETED", "title": "HEALEY Regimen C"}},
+            }),
+            encoding="utf-8",
+        )
+        _loaded_cits = _llc(
+            {"h": {"pmid": "41593242", "pmcid": "PMC12864034"}, "t": {"doi": "10.21203/rs.3.rs-8731842/v1"}, "c": {"nct_id": "NCT04414345"}},
+            lock_path=_mock_lock_fp,
+        )
+        assert _loaded_cits["h"]["title"] == "Exact locked Hobson title." and _loaded_cits["t"]["title"] == "Exact locked Tzeplaeff title"
+        try:
+            _llc({"bad": {"pmid": "999999999"}}, lock_path=_mock_lock_fp)
+            raise AssertionError("Expected KeyError on unlocked PMID")
+        except KeyError:
+            pass
+
+        _real_port_genes = _lpgs()
+        assert len(_real_port_genes) >= 35 and {"UNC13A", "SCFD1", "IL1RL1", "CHIT1"}.issubset(_real_port_genes)
+        _bad_port_csv = _tr35 / "bad_port.csv"
+        _bad_port_csv.write_text("wrong_col\nUNC13A\n", encoding="utf-8")
+        try:
+            _lpgs(_bad_port_csv)
+            raise AssertionError("Expected KeyError on missing gene_or_drug header")
+        except KeyError:
+            pass
+
+        _p8_out = _tr35 / "work" / "phase8_post_v22" / "outputs"
+        _p8_out.mkdir(parents=True, exist_ok=True)
+        _wwj35(
+            _p8_out / "wave0_bad_cit.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": {"h": {"pmid": "41593242", "journal": "Nat Immunol", "title": "Paraphrased wrong title."}},
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r43_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r43_bad["passed"] and any("CITATION_TITLE_LOCK_MISMATCH" in e for e in _r43_bad["errors"]), f"Missing CITATION_TITLE_LOCK_MISMATCH in {_r43_bad['errors']}"
+        _wwj35(
+            _p8_out / "wave0_bad_cit.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": _loaded_cits,
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r43_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r43_ok["passed"], f"Phase 8 verbatim citation-lock check failed: {_r43_ok}"
+
+        # 44. Phase 8 Wave-1-derived 6 Code Gates:
+        #     audit_external_table_integrity, flag_relative_depth_outliers,
+        #     ALL_NULL_EMITTED_COLUMN (>=8 rows on phase8+), DRIFTED_STRATUM_IN_SUMMARY_BUCKET,
+        #     UNPROVEN_CONTRADICTS_FALSIFIED_VERDICT, and CENSORED_ZERO_NEG_LOG10_P_AS_RAW_P
+        import pandas as _pd
+        from carbon_als.loaders import (
+            audit_external_table_integrity as _aeti,
+            flag_relative_depth_outliers as _frdo,
+        )
+
+        # 44a. audit_external_table_integrity catches Guise-style Col-A mismatch, BH-q 0.0 ties, & Hobson %-cols
+        _df_good_ext = _pd.DataFrame({
+            "Acc": ["P43490", "Q6SZW1", "P09874", "P42224"],
+            "Gene": ["NAMPT", "SARM1", "PARP1", "STAT1"],
+            "Desc": ["NAMPT GN=NAMPT", "SARM1 GN=SARM1", "PARP1 GN=PARP1", "STAT1 GN=STAT1"],
+            "neg_log10_p": [3.2, 2.1, 1.4, 0.4],
+            "CD8_T": [100, 120, 90, 80],
+            "CD4_T": [50, 60, 45, 40],
+        })
+        _ext_ok = _aeti(
+            _df_good_ext, "test_good",
+            id_col="Acc", gene_col="Gene", desc_col="Desc",
+            sentinels={"NAMPT": "P43490", "SARM1": "Q6SZW1"},
+            p_col="neg_log10_p", is_neg_log10_p=True, strict_p_hygiene=True,
+            count_cols=["CD8_T", "CD4_T"],
+        )
+        assert _ext_ok["sentinels_matched"] == 2 and not _ext_ok["p_col_audit"]["suspected_bh_q_mislabeled_as_p"]
+
+        _df_bad_id = _df_good_ext.copy()
+        _df_bad_id.loc[0, "Acc"] = "Q9UMX0"
+        try:
+            _aeti(_df_bad_id, "test_bad_id", id_col="Acc", gene_col="Gene", sentinels={"NAMPT": "P43490"})
+            raise AssertionError("Expected EXTERNAL_TABLE_ID_MISALIGNMENT")
+        except AssertionError as _exc:
+            assert "EXTERNAL_TABLE_ID_MISALIGNMENT" in str(_exc)
+
+        _df_bad_q = _df_good_ext.copy()
+        _df_bad_q["neg_log10_p"] = [0.0, 0.0, 0.0, 0.05]
+        _q_aud = _aeti(_df_bad_q, "test_bad_q", p_col="neg_log10_p", is_neg_log10_p=True)
+        assert _q_aud["p_col_audit"]["suspected_bh_q_mislabeled_as_p"] is True
+
+        try:
+            _aeti(_df_good_ext, "test_bad_pct", count_cols=["CD8_T", "% CD8"])
+            raise AssertionError("Expected NON_COUNT_SUMMARY_COLUMN_IN_SUM")
+        except ValueError as _exc:
+            assert "NON_COUNT_SUMMARY_COLUMN_IN_SUM" in str(_exc)
+
+        # 44b. flag_relative_depth_outliers catches Takeuchi HC_2 (14,990 UMI, sf=0.0163)
+        _dep_res = _frdo(
+            [1_500_000, 2_100_000, 14_990, 1_800_000],
+            size_factors=[1.05, 1.25, 0.0163, 1.12],
+            donor_ids=["HC_1", "HC_3", "HC_2", "HC_4"],
+        )
+        assert _dep_res["has_outliers"] and _dep_res["outlier_donors"] == ["HC_2"] and bool(_dep_res["keep_mask"][2]) is False
+
+        # 44c. 4 new Phase 8+ check_work_outputs JSON gates (bad fixture triggers all 4; clean fixture passes!)
+        _wwj35(
+            _p8_out / "cp1_bad_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["depth outlier"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {
+                    "epistemic_decision": "KEEP_EXPLORATORY_UNPROVEN",
+                    "verdict": "MONOTHERAPY_CONTRAINDICATED_TEST",
+                    "n": 10,
+                },
+                "citations_verified": _loaded_cits,
+                "panel_8rows": [{"gene": f"G{i}", "dead_col": None, "val": float(i)} for i in range(8)],
+                "cohorts": {"strata": {"GABAergic_neuron": {"ok": True}, "GABAergic_neuron_excl_hc2": {"ok": True}}},
+                "stage1_summary": {
+                    "evidence": [{"stratum": "GABAergic_neuron", "genome_wide_drift_caution": True}],
+                },
+                "guise_bad": {
+                    "G1": {"stages": {"MOD_vs_SEV": {"neg_log10_p": 0.0, "p_value": 1.0}}},
+                    "G2": {"stages": {"MOD_vs_SEV": {"neg_log10_p": 0.0, "p_value": 1.0}}},
+                },
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r44_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r44_bad["passed"]
+        for _tag44 in (
+            "ALL_NULL_EMITTED_COLUMN",
+            "DRIFTED_STRATUM_IN_SUMMARY_BUCKET",
+            "UNPROVEN_CONTRADICTS_FALSIFIED_VERDICT",
+            "CENSORED_ZERO_NEG_LOG10_P_AS_RAW_P",
+        ):
+            assert any(_tag44 in e for e in _r44_bad["errors"]), f"Missing Phase 8 Wave-1 guard {_tag44} in {_r44_bad['errors']}"
+
+        _wwj35(
+            _p8_out / "cp1_bad_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["depth outlier"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {
+                    "epistemic_decision": "KEEP_EXPLORATORY_UNPROVEN",
+                    "verdict": "STAGE1_UNPROVEN_UNTESTED",
+                    "n": 10,
+                },
+                "citations_verified": _loaded_cits,
+                "panel_8rows": [{"gene": f"G{i}", "dead_col": 0.1 if i == 0 else None, "val": float(i)} for i in range(8)],
+                "cohorts": {"strata": {"GABAergic_neuron": {"ok": True}, "GABAergic_neuron_excl_hc2": {"ok": True}}},
+                "stage1_summary": {
+                    "evidence": [{"stratum": "GABAergic_neuron_excl_hc2", "genome_wide_drift_caution": False}],
+                },
+                "guise_clean": {
+                    "G1": {"stages": {"MOD_vs_SEV": {"neg_log10_bh_q_published_col": 0.0, "bh_adj_q_from_neg_log10": 1.0}}},
+                    "G2": {"stages": {"MOD_vs_SEV": {"neg_log10_bh_q_published_col": 0.0, "bh_adj_q_from_neg_log10": 1.0}}},
+                },
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r44_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r44_ok["passed"], f"Phase 8 Wave-1 clean guard check failed: {_r44_ok}"
+
+        # Test 45: mmcif_parser hydrogen/deuterium exclusion, modified polymer MSE retention, and resolution parser
+        from carbon_als.mmcif_parser import load_mmcif_structure as _lmc, parse_mmcif_resolution as _pmr
+        _cif45 = _tr35 / "syn_h_mse.cif"
+        _cif45.write_text(
+            "data_SYN45\n"
+            "_refine.ls_d_res_high 2.45\n"
+            "loop_\n"
+            "_atom_site.group_PDB\n"
+            "_atom_site.type_symbol\n"
+            "_atom_site.label_atom_id\n"
+            "_atom_site.label_comp_id\n"
+            "_atom_site.auth_asym_id\n"
+            "_atom_site.label_seq_id\n"
+            "_atom_site.auth_seq_id\n"
+            "_atom_site.Cartn_x\n"
+            "_atom_site.Cartn_y\n"
+            "_atom_site.Cartn_z\n"
+            "_atom_site.B_iso_or_equiv\n"
+            "ATOM N N ALA A 1 10 0.0 0.0 0.0 20.0\n"
+            "ATOM H H ALA A 1 10 0.9 0.0 0.0 20.0\n"
+            "ATOM D D ALA A 1 10 0.0 0.9 0.0 20.0\n"
+            "HETATM SE SE MSE A 2 11 3.5 0.0 0.0 25.0\n"
+            "HETATM H HE1 MSE A 2 11 4.4 0.0 0.0 25.0\n"
+            "HETATM C C1 LIG A . 501 8.0 0.0 0.0 30.0\n"
+            "HETATM H H1 LIG A . 501 8.9 0.0 0.0 30.0\n"
+            "#\n",
+            encoding="utf-8",
+        )
+        assert _pmr(_cif45) == 2.45
+        _st_heavy = _lmc(_cif45, exclude_hydrogens=True)
+        assert len(_st_heavy.polymer_atoms) == 1 and _st_heavy.polymer_atoms[0].element == "N"
+        assert len(_st_heavy.modified_polymer_atoms) == 1 and _st_heavy.modified_polymer_atoms[0].comp_id == "MSE"
+        assert len(_st_heavy.ligand_atoms) == 1 and _st_heavy.ligand_atoms[0].atom_name == "C1"
+        assert len(_st_heavy.residue_groups(chain_id="A", include_modified=True)) == 2
+        _st_all = _lmc(_cif45, exclude_hydrogens=False)
+        assert len(_st_all.polymer_atoms) == 3 and len(_st_all.modified_polymer_atoms) == 2 and len(_st_all.ligand_atoms) == 2
+
+        # Test 46: Post-parse guards (assert_disjoint_group_match, assert_binary_covariate_encoded, assert_unique_id_column)
+        from carbon_als.loaders import (
+            assert_binary_covariate_encoded as _abce,
+            assert_disjoint_group_match as _adgm,
+            assert_unique_id_column as _auic,
+        )
+        # 46a. Disjoint group match blocks DS063-style substring collision ('1' matching '12')
+        _raw_cols = ["PPset_Prot_1.raw", "PPset_Prot_2.raw", "PPset_Prot_12.raw"]
+        try:
+            _adgm(_raw_cols, {"armA": r"1", "armB": r"2"}, "test_substr_collision")
+            raise AssertionError("Expected AMBIGUOUS_GROUP_MATCH")
+        except AssertionError as _exc:
+            assert "AMBIGUOUS_GROUP_MATCH" in str(_exc)
+        _clean_grps = _adgm(
+            _raw_cols,
+            {"armA": r"PPset_Prot_(?:1|12)\.raw$", "armB": r"PPset_Prot_2\.raw$"},
+            "test_clean_regex",
+            expected_counts={"armA": 2, "armB": 1},
+            require_all_matched=True,
+        )
+        assert len(_clean_grps["armA"]) == 2 and len(_clean_grps["armB"]) == 1
+
+        # 46b. Binary covariate guard catches Trautwig-style 'MALE'/'FEMALE' unmapped label & constant collapse
+        try:
+            _abce(["MALE", "FEMALE", "MALE"], ["M"], ["F"], "test_unmapped_sex")
+            raise AssertionError("Expected UNMAPPED_COVARIATE_VALUE")
+        except AssertionError as _exc:
+            assert "UNMAPPED_COVARIATE_VALUE" in str(_exc)
+        try:
+            _abce(["MALE", "MALE", "MALE"], ["M", "MALE"], ["F", "FEMALE"], "test_const_sex")
+            raise AssertionError("Expected CONSTANT_COVARIATE_COLLAPSE")
+        except AssertionError as _exc:
+            assert "CONSTANT_COVARIATE_COLLAPSE" in str(_exc)
+        _sex_vec = _abce(["MALE", "FEMALE", "Male"], ["M", "MALE"], ["F", "FEMALE"], "test_ok_sex")
+        assert _sex_vec.tolist() == [1.0, 0.0, 1.0]
+
+        # 46c. Unique ID guard catches multi-TSS duplicates & NTC control rows
+        import pandas as _pd46
+        _df_ntc = _pd46.DataFrame({"gene": ["CDK8", "NTC_001"], "score": [1.0, 0.1]})
+        try:
+            _auic(_df_ntc, "gene", "test_ntc")
+            raise AssertionError("Expected CONTROL_TOKENS_PRESENT")
+        except AssertionError as _exc:
+            assert "CONTROL_TOKENS_PRESENT" in str(_exc)
+        _df_dup = _pd46.DataFrame({"gene": ["CDK8", "CDK8"], "score": [1.0, 0.5]})
+        try:
+            _auic(_df_dup, "gene", "test_dup")
+            raise AssertionError("Expected DUPLICATE_ID_VALUES")
+        except AssertionError as _exc:
+            assert "DUPLICATE_ID_VALUES" in str(_exc)
+        _auic(_pd46.DataFrame({"gene": ["CDK8", "MAP2K6"], "score": [1.0, 0.5]}), "gene", "test_clean_id")
+
+        # Test 47: Shared carbon_als.medchem RDKit Wager v1 & Rankovic CNS MPO.v2 + CalcNumLipinskiHBD + ampholyte logD7.4
+        import importlib.util as _ilu47
+        _has_rdkit = _ilu47.find_spec("rdkit") is not None
+        if _has_rdkit:
+            from carbon_als.medchem import compute_cns_mpo_profile as _ccmp
+            _m102 = _ccmp(
+                "M102_S_apomorphine",
+                "CN1CCc2cccc3c2[C@@H]1Cc1ccc(O)c(O)c1-3",
+                pka_base=7.20,
+                pka_acid=8.92,
+                pka_note="Macroscopic apomorphine pKa1=7.20, pKa2=8.92",
+            )
+            assert _m102["hbd_nh_oh"] == 2 and _m102["wager_2010_mpo_v1"] == 5.185 and _m102["rankovic_2017_cns_mpo_v2"] == 5.0
+            assert "catechol_A(92)" in _m102["pains_alerts"]
+            _cb5083 = _ccmp(
+                "CB_5083",
+                "Cc1cc2c(C(N)=O)cccc2n1-c1nc2c(c(NCc3ccccc3)n1)COCC2",
+                pka_base=5.5,
+                pka_acid=None,
+            )
+            assert _cb5083["hbd_nh_oh"] == 3 and _cb5083["hbd_donor_atoms_ref"] == 2
+            assert _cb5083["wager_2010_mpo_v1"] == 3.606 and _cb5083["rankovic_2017_cns_mpo_v2"] == 3.526
+
+        # Test 48: Shared public_apis.normalize_ctgov_study & build_primary_source_card
+        from carbon_als.public_apis import (
+            build_primary_source_card as _bpsc,
+            normalize_ctgov_study as _ncs,
+        )
+        _ct_norm = _ncs(
+            {
+                "hasResults": True,
+                "protocolSection": {
+                    "identificationModule": {"nctId": "NCT04374136", "briefTitle": "INFRONT-3 &amp; Phase 3"},
+                    "statusModule": {"overallStatus": "TERMINATED", "whyStopped": "Did not meet &lt;i&gt;primary&lt;/i&gt;"},
+                    "sponsorCollaboratorsModule": {"leadSponsor": {"name": "Alector"}},
+                    "designModule": {"enrollmentInfo": {"count": 119, "type": "ACTUAL"}, "phases": ["PHASE3"]},
+                    "armsInterventionsModule": {"interventions": [{"name": "AL001"}]},
+                },
+            }
+        )
+        assert _ct_norm["status"] == "TERMINATED" and _ct_norm["overall_status"] == "TERMINATED"
+        assert _ct_norm["lock_entry"]["status"] == "TERMINATED" and _ct_norm["lock_entry"]["overall_status"] == "TERMINATED"
+        assert "&amp;" not in _ct_norm["title"] and "&lt;" not in (_ct_norm["why_stopped"] or "")
+        try:
+            _bpsc(
+                source_id="PMC13710668",
+                assay_compartment="plasma",
+                denominators={"enrolled": 119},
+                model_system_and_age="human FTD-GRN",
+                flip_side_symmetry={"protective_inhibited": "", "pathogenic_bypassed": "x", "assay_ceiling_vs_falsification": "y"},
+            )
+            raise AssertionError("Expected PRIMARY_SOURCE_CARD_INCOMPLETE_FLIP_SIDE")
+        except ValueError as _exc:
+            assert "PRIMARY_SOURCE_CARD_INCOMPLETE_FLIP_SIDE" in str(_exc)
+        _psc_ok = _bpsc(
+            source_id="PMC13710668",
+            assay_compartment="plasma (co-primary) vs exploratory CSF",
+            denominators={"enrolled": 119, "safety": 118, "fas_symptomatic": 102},
+            model_system_and_age="human FTD-GRN adults",
+            flip_side_symmetry={
+                "protective_inhibited": "Sortilin-mediated intracellular PGRN uptake",
+                "pathogenic_bypassed": "Intralysosomal neuronal rescue",
+                "assay_ceiling_vs_falsification": "FALSIFIED_SUBCLASS_ANTI_SORTILIN; AAV-GRN UNPROVEN_UNTESTED",
+            },
+        )
+        assert _psc_ok["denominators"]["fas_symptomatic"] == 102
+
+        # Test 49: Phase 8+ check_work_outputs DOUBLE_EQUALS_FORMAT_LEAK & TOP_K_SAFETY_FIELD_NULL guards
+        _wwj35(
+            _p8_out / "cp1_bad_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": _loaded_cits,
+                "bad_fmt_note": "BIIB105 ALSFRS-R -0.2, p==0.9203 (valid code ref: hit_class == 0)",
+                "top_12_strict_non_essential_suppressors": [
+                    {"gene": "ADRA2B", "gnomad_loeuf_mane": 0.9, "gnomad_pLI_mane": 0.0, "depmap_pan_median": None, "ot_is_essential": False},
+                ],
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r49_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r49_bad["passed"]
+        for _tag49 in ("DOUBLE_EQUALS_FORMAT_LEAK", "TOP_K_SAFETY_FIELD_NULL"):
+            assert any(_tag49 in e for e in _r49_bad["errors"]), f"Missing Phase 8 Wave-3 guard {_tag49} in {_r49_bad['errors']}"
+
+        _wwj35(
+            _p8_out / "cp1_bad_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": _loaded_cits,
+                "clean_fmt_note": "BIIB105 ALSFRS-R -0.2, p=0.9203 (valid code ref: hit_class == 0)",
+                "top_12_strict_non_essential_suppressors": [
+                    {"gene": "ADRA2B", "gnomad_loeuf_mane": 0.9, "gnomad_pLI_mane": 0.0, "depmap_pan_median": -0.02, "ot_is_essential": False},
+                ],
+            },
+            script="00_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r49_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r49_ok["passed"], f"Phase 8 Wave-3 clean guard check failed: {_r49_ok}"
+
+        # Test 50: carbon_als.medchem zwitterion fail-loud guard (pKa_acid < pKa_base) & TPSA N+O vs S+P reporting
+        from carbon_als.medchem import (
+            compute_cns_mpo_profile as _cmp50,
+            henderson_hasselbalch_logd as _hh50,
+        )
+        try:
+            _hh50(1.58, pka_base=8.74, pka_acid=6.09)
+            raise AssertionError("Expected ZWITTERION_LOGD_UNSUPPORTED for pka_acid < pka_base")
+        except ValueError as _zexc:
+            assert "ZWITTERION_LOGD_UNSUPPORTED" in str(_zexc)
+        if _has_rdkit:
+            _zw_noexp = _cmp50("cipro_noexp", "O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O", pka_base=8.74, pka_acid=6.09)
+            assert _zw_noexp["is_zwitterion_ph74"] is True and _zw_noexp["ionization_class"] == "ZWITTERION_PH74" and _zw_noexp["logd74_hh"] is None
+            _zw_exp = _cmp50("cipro_exp", "O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O", pka_base=8.74, pka_acid=6.09, experimental_logd74=-1.08)
+            assert _zw_exp["experimental_logd74"] == -1.08 and _zw_exp["logd74_source_for_wager_v1"] == "EXPERIMENTAL_LOGD74_OVERRIDE"
+            _thio = _cmp50("monepantel_thio", "C[C@](C#N)(COc1cc(C#N)ccc1C(F)(F)F)NC(=O)c1ccc(SC(F)(F)F)cc1")
+            assert _thio["tpsa_convention"] == "ERTL_NO_ONLY_EXCLUDE_SP" and _thio["tpsa_with_sp_ref"] > _thio["tpsa"] + 20.0
+
+        # Test 51: carbon_als.public_apis Wave-4 shared helpers (sanitize_ctgov_results, validate_europepmc_query, compute_search_title_precision)
+        from carbon_als.public_apis import (
+            compute_search_title_precision as _cstp51,
+            sanitize_ctgov_results as _scr51,
+            validate_europepmc_query as _veq51,
+        )
+        _san51 = _scr51({"p_value_raw": "==0.9203", "note": "DDR \\<1 in <i>SOD1</i> ALS; p == 0.05"})
+        assert _san51["p_value_raw"] == "0.9203" and _san51["note"] == "DDR <1 in SOD1 ALS; p=0.05"
+        assert "TITLE:" in _veq51('(TITLE:"ALS" OR TITLE:"amyotrophic lateral sclerosis")')
+        try:
+            _veq51('"amyotrophic lateral sclerosis"[Title/Abstract] AND "2026"[PDAT]')
+            raise AssertionError("Expected EPMC_PUBMED_BRACKET_SYNTAX")
+        except ValueError as _qexc:
+            assert "EPMC_PUBMED_BRACKET_SYNTAX" in str(_qexc)
+        _prec_ok = _cstp51(
+            [{"title": "Phase 3 RCT in ALS"}, {"title": "Amyotrophic lateral sclerosis trial"}, {"title": "ALS biomarkers"}, {"title": "Unrelated review"}],
+            r"\bals\b|amyotrophic lateral sclerosis",
+            min_precision=0.75,
+        )
+        assert _prec_ok["passed"] is True and _prec_ok["precision"] == 0.75
+        _prec_bad = _cstp51(
+            [{"title": "Phase 3 RCT in ALS"}, {"title": "Cancer immunotherapy"}, {"title": "Diabetes trial"}, {"title": "Asthma study"}],
+            r"\bals\b|amyotrophic lateral sclerosis",
+            min_precision=0.75,
+        )
+        assert _prec_bad["passed"] is False and _prec_bad["precision"] == 0.25
+
+        # Test 52: Phase 8+ check_work_outputs UNLOCKED_CITATION_IN_JSON, RAW_HTML_TAG_LEAK & ESCAPED_CTGOV_MARKDOWN_LEAK guards
+        _wwj35(
+            _p8_out / "cp4_bad_wave4_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": _loaded_cits,
+                "bad_prose_cit": "Memory-typed stray PMID:40349717 and unlocked NCT98765432",
+                "bad_html_title": "Trial in <i>SOD1</i> ALS",
+                "bad_ctgov_esc": "DDR \\<1 implies slowing",
+            },
+            script="04_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r52_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r52_bad["passed"]
+        for _tag52 in ("UNLOCKED_CITATION_IN_JSON", "RAW_HTML_TAG_LEAK", "ESCAPED_CTGOV_MARKDOWN_LEAK"):
+            assert any(_tag52 in e for e in _r52_bad["errors"]), f"Missing Phase 8 Wave-4 guard {_tag52} in {_r52_bad['errors']}"
+
+        _wwj35(
+            _p8_out / "cp4_bad_wave4_gates.json",
+            {
+                "study_design_context": _bsdc(source_coverage="API", cohort_arm_reconciliation={"n": 10}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+                "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"ok": True}),
+                "sanity_checks": {"ok": True},
+                "status_digest": {"n": 10, "a": 1, "b": 2},
+                "citations_verified": _loaded_cits,
+                "clean_prose_cit": "Locked PMID:41593242 and locked NCT04414345",
+                "clean_html_title": "Trial in SOD1 ALS",
+                "clean_ctgov_esc": "DDR <1 implies slowing",
+            },
+            script="04_p8.py",
+            controls_passed=True,
+            contradictions_and_exclusions=_good_led,
+        )
+        _r52_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r52_ok["passed"], f"Phase 8 Wave-4 clean guard check failed: {_r52_ok}"
+
+        # Test 53: src/carbon_als top-level dependency parity vs pyproject.toml (blocks undeclared optional deps like rdkit)
+        from phase4_gates import (
+            check_portfolio_override_dossier_parity as _cpodp54,
+            check_rendered_prose_and_tier4_integrity as _crpti54,
+            check_src_pyproject_dependency_parity as _cspdp53,
+        )
+        assert _cspdp53(ROOT) == [], f"Live src/carbon_als top-level dep parity failed: {_cspdp53(ROOT)}"
+        _bad_pkg53 = _tr35 / "bad_pkg53"
+        _bad_pkg53.mkdir(parents=True, exist_ok=True)
+        (_bad_pkg53 / "bad_mod.py").write_text("import rdkit\nfrom scanpy import AnnData\n", encoding="utf-8")
+        _e53_bad = _cspdp53(ROOT, src_override_dir=_bad_pkg53)
+        assert _e53_bad and "UNDECLARED_TOP_LEVEL_IMPORT" in _e53_bad[0] and "rdkit" in _e53_bad[0] and "scanpy" in _e53_bad[0], _e53_bad
+        _ok_pkg53 = _tr35 / "ok_pkg53"
+        _ok_pkg53.mkdir(parents=True, exist_ok=True)
+        (_ok_pkg53 / "ok_mod.py").write_text(
+            "from __future__ import annotations\nfrom typing import TYPE_CHECKING\nimport numpy as np\n"
+            "if TYPE_CHECKING:\n    import rdkit\n"
+            "def lazy_fn():\n    from rdkit import Chem\n    return Chem\n",
+            encoding="utf-8",
+        )
+        assert _cspdp53(ROOT, src_override_dir=_ok_pkg53) == []
+
+        # Test 54: Portfolio-override <-> DATA_SUM citation parity & escaped-token / self-duplicated accession HTML gates
+        _bad_html54 = (
+            'const DATA_SUM = {"EALS-009": {"verdict": "Stale DNL343 p=0.03", "disproves": "Missing ERO sync"}, '
+            '"EALS-033": {"disproves": "No GSE272624 yet"}};\n'
+            'const DATA_MONOGRAPHS = {};\nconst DATA_CONTRASTS = [];\nconst DATA_SUB = [];\nconst DATA_PORT = [];\n'
+            'const DATA_UPDATES = [{"note": "UNPROVEN_PANEL_ABSENT CTL_vs_NON TPR-like_helical_dom_sf h_66=0.99 [v2.2 erratum: x]"}];\n'
+            'const DATA_RUNS = [{"summary": "DNAJC7 (EALS-056 / EALS-056, ENSG00000168259)"}];\n'
+        )
+        _ov54 = {
+            "C009": {"key_quantitative_anchor_replacements": [("DNL343 (p=0.03)", "DNL343 (PMID:42771346, null ERO)")]},
+            "S09": {"key_quantitative_anchor": "Old text PMID:39307154 plus new HML-2 cART PMID:43104703"},
+        }
+        _prior54 = {"S09": {"key_quantitative_anchor": "Old text PMID:39307154"}}
+        _e54_par = _cpodp54(_bad_html54, _ov54, _prior54, {}, "test_bad54")
+        assert len(_e54_par) == 2 and any("PMID:42771346" in e for e in _e54_par) and any("PMID:43104703" in e for e in _e54_par), _e54_par
+        _e54_raw = _crpti54(_bad_html54, "test_bad54")
+        for _tok54 in ("UNPROVEN_PANEL_ABSENT", "CTL_vs_NON", "TPR-like_helical_dom_sf", "h_66=", "[v2.2 erratum:", "EALS-056 / EALS-056"):
+            assert any(_tok54 in e for e in _e54_raw), f"Missing Test 54 token catch {_tok54} in {_e54_raw}"
+        _ok_html54 = (
+            'const DATA_SUM = {"EALS-009": {"verdict": "Synced DNL343 PMID:42771346 null ERO"}, '
+            '"EALS-033": {"disproves": "Synced HML-2 cART PMID:43104703"}};\n'
+            'const DATA_MONOGRAPHS = {};\nconst DATA_CONTRASTS = [];\nconst DATA_SUB = [];\nconst DATA_PORT = [];\n'
+            'const DATA_UPDATES = [{"note": "Clean prose [registry erratum: x]"}];\n'
+            'const DATA_RUNS = [{"summary": "DNAJC7 (EALS-056, ENSG00000168259)"}];\n'
+        )
+        assert _cpodp54(_ok_html54, _ov54, _prior54, {}, "test_ok54") == []
+        assert _crpti54(_ok_html54, "test_ok54") == []
+
+    print("PASS: All 54 v0.6.3 shared-loader, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8+ structural/citation/HTML/CT.gov-escape guards, post-parse disjoint/covariate/ID guards, shared medchem (incl. zwitterion & TPSA S/P)/CT.gov/EPMC-query/precision/primary-source helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

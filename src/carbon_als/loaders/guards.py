@@ -98,13 +98,349 @@ def download_https_structure(url: str, dest: Path, timeout: int = 30) -> tuple[i
     return len(payload), hashlib.sha256(payload).hexdigest()
 
 
+def load_portfolio_gene_symbols(
+    portfolio_csv: str | Path | None = None,
+    *,
+    extra_genes: set[str] | None = None,
+    min_base_genes: int = 30,
+) -> set[str]:
+    """Header-asserted loader extracting canonical HGNC-like gene symbols from `phase4_unified_portfolio.csv`.
+
+    Fails loud if the `gene_or_drug` column is missing or fewer than `min_base_genes` symbols are parsed,
+    preventing silent 0-row fallbacks.
+    """
+    import csv as _csv
+    import re as _re
+
+    fp = Path(portfolio_csv) if portfolio_csv is not None else (Path(__file__).resolve().parents[3] / "registries" / "phase4_unified_portfolio.csv")
+    non_genes = {
+        "ALS", "FTD", "CSF", "DNA", "RNA", "CNS", "BBB", "ASO", "SSO", "PD", "AD",
+        "II", "III", "IV", "WT", "KO", "KD", "PK", "OR", "AND", "THE", "FOR",
+        "ARM", "LOW", "HIGH", "PLUS", "ANTI", "PAN", "TE", "FDA", "EMA", "NIH",
+    }
+    base_genes: set[str] = set()
+    with fp.open("r", encoding="utf-8", newline="") as fh:
+        reader = _csv.DictReader(fh)
+        if not reader.fieldnames or "gene_or_drug" not in reader.fieldnames:
+            raise KeyError(f"MISSING_PORTFOLIO_HEADER: expected 'gene_or_drug' in {fp}; got {reader.fieldnames}")
+        for row in reader:
+            val = str(row.get("gene_or_drug") or "")
+            for tok in _re.split(r"[^A-Za-z0-9]+", val):
+                if tok.isupper() and 3 <= len(tok) <= 12 and any(ch.isalpha() for ch in tok) and tok not in non_genes:
+                    base_genes.add(tok)
+    if len(base_genes) < min_base_genes:
+        raise ValueError(f"PORTFOLIO_GENE_LOAD_UNDERCOUNT: parsed only {len(base_genes)} (<{min_base_genes}) symbols from {fp}")
+    return base_genes | set(extra_genes or ())
+
+
+def audit_external_table_integrity(
+    df: pd.DataFrame,
+    context: str,
+    *,
+    id_col: str | None = None,
+    gene_col: str | None = None,
+    desc_col: str | None = None,
+    sentinels: dict[str, str] | None = None,
+    p_col: str | None = None,
+    is_neg_log10_p: bool = False,
+    max_zero_frac: float = 0.50,
+    strict_p_hygiene: bool = False,
+    count_cols: Sequence[str] | None = None,
+) -> dict[str, object]:
+    """Pre-join forensic integrity gate for external author supplements (Excel/TSV).
+
+    Guards against three recurring author-supplement failure modes:
+      1. Cross-column sort misalignment (e.g. Guise 2024 mmc7 Sheet 1 Col A unsorted vs Gene Name)
+         via mandatory sentinel HGNC -> Accession assertions and optional Description GN= cross-check.
+      2. Mislabeled BH-adjusted -log10(q) or censored/underflowed 0.0 p-value columns
+         (e.g. Guise 2024 mmc5 MLD_vs_MOD 100% 0.0 or tied top ranks).
+      3. Mixed percentage/ratio/total summary columns inside raw count sums
+         (e.g. Hobson 2026 MOESM3 '% CD4', '% CD8', '% MAIT').
+    """
+    import re as _re
+
+    if len(df) == 0:
+        raise ValueError(f"EMPTY_EXTERNAL_TABLE in {context}: 0 rows")
+
+    # 1. Count-column unit hygiene (block %/pct/ratio/total summary columns in count sums)
+    bad_count_re = _re.compile(r"(?:%|\bpct\b|\bpercent|\bratio\b|\bfrac|\bproportion\b|\btotal\b)", _re.I)
+    clean_count_cols: list[str] = []
+    if count_cols is not None:
+        bad = [str(c) for c in count_cols if bad_count_re.search(str(c))]
+        if bad:
+            raise ValueError(
+                f"NON_COUNT_SUMMARY_COLUMN_IN_SUM in {context}: summary/percentage column(s) {bad} "
+                f"must be excluded before summing raw counts"
+            )
+        clean_count_cols = [str(c) for c in count_cols]
+
+    # 2. Sentinel HGNC -> Accession concordance check
+    sent_checked = 0
+    sent_matched = 0
+    mismatches: list[str] = []
+    if sentinels and id_col and gene_col:
+        if id_col not in df.columns or gene_col not in df.columns:
+            raise KeyError(f"MISSING_SENTINEL_COLS in {context}: need {id_col!r} and {gene_col!r}")
+        g_ser = df[gene_col].astype(str).str.split(";").str[0].str.strip().str.upper()
+        id_ser = df[id_col].astype(str).str.split(";").str[0].str.strip().str.upper()
+        for sym, exp_id in sentinels.items():
+            hits = df.index[g_ser == sym.upper()].tolist()
+            if not hits:
+                continue
+            sent_checked += 1
+            obs_id = str(id_ser.loc[hits[0]])
+            if obs_id == exp_id.upper():
+                sent_matched += 1
+            else:
+                mismatches.append(f"{sym}: observed {obs_id} != expected {exp_id.upper()}")
+        if mismatches:
+            raise AssertionError(
+                f"EXTERNAL_TABLE_ID_MISALIGNMENT in {context}: {'; '.join(mismatches)} "
+                f"(possible published author sort/column corruption)"
+            )
+    if desc_col and gene_col and desc_col in df.columns and gene_col in df.columns:
+        gn_mismatches = 0
+        gn_checked = 0
+        for g_v, d_v in zip(df[gene_col].astype(str), df[desc_col].astype(str)):
+            m_gn = _re.search(r"\bGN=([A-Za-z0-9_.-]+)", d_v)
+            if not m_gn:
+                continue
+            gn_checked += 1
+            if g_v.split(";")[0].strip().upper() != m_gn.group(1).upper():
+                gn_mismatches += 1
+        if gn_checked >= 10 and (gn_mismatches / gn_checked) > 0.25:
+            raise AssertionError(
+                f"EXTERNAL_TABLE_DESC_GN_MISALIGNMENT in {context}: {gn_mismatches}/{gn_checked} rows disagree with Description GN="
+            )
+
+    # 3. p-value / -log10(p) distribution & tied BH-q audit
+    p_audit: dict[str, object] | None = None
+    if p_col is not None:
+        if p_col not in df.columns:
+            raise KeyError(f"MISSING_P_COL in {context}: {p_col!r}")
+        arr = pd.to_numeric(df[p_col], errors="coerce").to_numpy(dtype=float)
+        arr = arr[np.isfinite(arr)]
+        n_num = int(len(arr))
+        n_zero = int(np.sum(arr == 0.0))
+        zero_frac = float(n_zero / n_num) if n_num > 0 else 0.0
+        pos_sorted = np.sort(arr[arr > 0.0])[::-1] if is_neg_log10_p else np.sort(arr[arr > 0.0])
+        top3_tied = bool(len(pos_sorted) >= 3 and np.allclose(pos_sorted[:3], pos_sorted[0], rtol=0, atol=1e-9))
+        suspected_bh_q = bool(is_neg_log10_p and (zero_frac >= max_zero_frac or top3_tied))
+        p_audit = {
+            "col": p_col,
+            "n_numeric": n_num,
+            "n_exact_zero": n_zero,
+            "zero_frac": round(zero_frac, 4),
+            "top3_nonzero_tied": top3_tied,
+            "suspected_bh_q_mislabeled_as_p": suspected_bh_q,
+        }
+        if strict_p_hygiene and (suspected_bh_q or ((not is_neg_log10_p) and n_zero > 0)):
+            raise AssertionError(
+                f"EXTERNAL_TABLE_P_HYGIENE_FAIL in {context}.{p_col}: zero_frac={zero_frac:.3f}, "
+                f"top3_tied={top3_tied}, is_neg_log10_p={is_neg_log10_p}"
+            )
+
+    return {
+        "context": context,
+        "n_rows": int(len(df)),
+        "sentinels_checked": sent_checked,
+        "sentinels_matched": sent_matched,
+        "count_cols_clean": clean_count_cols,
+        "p_col_audit": p_audit,
+    }
+
+
+def flag_relative_depth_outliers(
+    totals: Sequence[float] | np.ndarray,
+    *,
+    size_factors: Sequence[float] | np.ndarray | None = None,
+    donor_ids: Sequence[str] | None = None,
+    min_sf: float = 0.10,
+    min_frac_of_median: float = 0.10,
+) -> dict[str, object]:
+    """Identify relative sequencing/cell-depth outliers (e.g. Takeuchi HC_2 14.9k UMI -> sf=0.0163) missed by absolute floors."""
+    tot = np.asarray(totals, dtype=float)
+    n = int(len(tot))
+    pos = tot[np.isfinite(tot) & (tot > 0)]
+    med = float(np.median(pos)) if len(pos) > 0 else 0.0
+    sf_arr = np.asarray(size_factors, dtype=float) if size_factors is not None else None
+    if sf_arr is not None and len(sf_arr) != n:
+        raise ValueError(f"size_factors length {len(sf_arr)} != totals length {n}")
+
+    out_idx: list[int] = []
+    for i in range(n):
+        bad_tot = (not np.isfinite(tot[i])) or (med > 0 and tot[i] < min_frac_of_median * med)
+        bad_sf = bool(sf_arr is not None and np.isfinite(sf_arr[i]) and sf_arr[i] < min_sf)
+        if bad_tot or bad_sf:
+            out_idx.append(i)
+    keep_mask = np.ones(n, dtype=bool)
+    keep_mask[out_idx] = False
+    out_donors = [str(donor_ids[i]) for i in out_idx] if donor_ids is not None else [str(i) for i in out_idx]
+    return {
+        "n_total": n,
+        "median_total": round(med, 2),
+        "min_sf_threshold": min_sf,
+        "min_frac_of_median": min_frac_of_median,
+        "has_outliers": len(out_idx) > 0,
+        "n_outliers": len(out_idx),
+        "outlier_indices": out_idx,
+        "outlier_donors": out_donors,
+        "keep_mask": keep_mask,
+    }
+
+
+def assert_disjoint_group_match(
+    items: Sequence[str],
+    pattern_map: dict[str, str],
+    context: str,
+    *,
+    expected_counts: dict[str, int] | None = None,
+    require_all_matched: bool = False,
+) -> dict[str, list[str]]:
+    """Assign items to regex-defined groups and fail loud on overlaps or arm-size drift.
+
+    Guards against silent substring collisions (e.g., matching '1'/'2' inside '12' in DS063
+    or overlapping XML header keys overwriting prior entries).
+    """
+    import re as _re
+
+    compiled = {grp: _re.compile(pat) for grp, pat in pattern_map.items()}
+    assigned: dict[str, list[str]] = {grp: [] for grp in pattern_map}
+    overlaps: list[str] = []
+    unmatched: list[str] = []
+
+    for raw in items:
+        s = str(raw)
+        hits = [grp for grp, rx in compiled.items() if rx.search(s)]
+        if len(hits) > 1:
+            overlaps.append(f"{s!r} matched {hits}")
+        elif len(hits) == 1:
+            assigned[hits[0]].append(s)
+        else:
+            unmatched.append(s)
+
+    if overlaps:
+        raise AssertionError(
+            f"AMBIGUOUS_GROUP_MATCH in {context}: {len(overlaps)} item(s) matched >1 group: {overlaps[:6]}"
+        )
+    if require_all_matched and unmatched:
+        raise AssertionError(
+            f"UNMATCHED_GROUP_ITEMS in {context}: {len(unmatched)} item(s) matched no group: {unmatched[:6]}"
+        )
+    if expected_counts is not None:
+        bad_counts = [
+            f"{grp}: observed {len(assigned.get(grp, []))} != expected {exp_n}"
+            for grp, exp_n in expected_counts.items()
+            if len(assigned.get(grp, [])) != exp_n
+        ]
+        if bad_counts:
+            raise AssertionError(
+                f"GROUP_CARDINALITY_MISMATCH in {context}: {'; '.join(bad_counts)}"
+            )
+    return assigned
+
+
+def assert_binary_covariate_encoded(
+    raw_values: Sequence[object],
+    positive_values: Sequence[str],
+    negative_values: Sequence[str],
+    context: str,
+    *,
+    case_insensitive: bool = True,
+    allow_missing: bool = False,
+    require_non_constant: bool = True,
+) -> np.ndarray:
+    """Explicitly map binary categorical labels to {0.0, 1.0} and fail on unmapped labels or zero variance.
+
+    Guards against silent covariate collapse (e.g., Trautwig TMT 'MALE'/'FEMALE' failing an 'M' check
+    and zeroing out sex across the entire OLS design matrix).
+    """
+    def _norm(val: str) -> str:
+        s = val.strip()
+        return s.upper() if case_insensitive else s
+
+    pos_set = {_norm(v) for v in positive_values}
+    neg_set = {_norm(v) for v in negative_values}
+    if pos_set & neg_set:
+        raise ValueError(f"OVERLAPPING_COVARIATE_LABELS in {context}: {sorted(pos_set & neg_set)}")
+
+    out = np.full(len(raw_values), np.nan, dtype=np.float64)
+    unmapped: list[str] = []
+    for idx, val in enumerate(raw_values):
+        is_na = val is None or (isinstance(val, float) and not np.isfinite(val)) or pd.isna(val)
+        if not is_na:
+            s_raw = str(val).strip()
+            if s_raw == "" or s_raw.lower() in {"na", "nan", "none", "null"}:
+                is_na = True
+        if is_na:
+            if not allow_missing:
+                unmapped.append(f"idx={idx}:<MISSING>")
+            continue
+        key = _norm(str(val))
+        if key in pos_set:
+            out[idx] = 1.0
+        elif key in neg_set:
+            out[idx] = 0.0
+        else:
+            unmapped.append(f"idx={idx}:{val!r}")
+
+    if unmapped:
+        raise AssertionError(
+            f"UNMAPPED_COVARIATE_VALUE in {context}: {len(unmapped)} unexpected label(s): {unmapped[:6]}"
+        )
+    finite = out[np.isfinite(out)]
+    if len(finite) == 0:
+        raise AssertionError(f"EMPTY_COVARIATE_ARRAY in {context}: 0 finite values")
+    if require_non_constant and float(np.std(finite)) == 0.0:
+        raise AssertionError(
+            f"CONSTANT_COVARIATE_COLLAPSE in {context}: all {len(finite)} finite values encoded as {finite[0]}"
+        )
+    return out
+
+
+def assert_unique_id_column(
+    df: pd.DataFrame,
+    id_col: str,
+    context: str,
+    *,
+    forbidden_pattern: str | None = r"^(?:NTC|NON[-_ ]?TARGET|SCRAMBLE|NEG(?:ATIVE)?[-_ ]?CTRL|CTRL[-_ ]?SG)",
+) -> pd.DataFrame:
+    """Fail loud on un-deduplicated IDs (e.g., multi-TSS screen rows) or unstripped control tokens."""
+    import re as _re
+
+    if id_col not in df.columns:
+        raise KeyError(f"MISSING_ID_COL in {context}: column {id_col!r} absent from {list(df.columns)[:12]}")
+    vals = df[id_col].astype(str).str.strip()
+    if (vals == "").any():
+        raise AssertionError(f"EMPTY_ID_VALUES in {context}: empty string in {id_col!r}")
+    if forbidden_pattern:
+        rx = _re.compile(forbidden_pattern, _re.I)
+        ctrl_hits = [v for v in vals.tolist() if rx.search(v)]
+        if ctrl_hits:
+            raise AssertionError(
+                f"CONTROL_TOKENS_PRESENT in {context}.{id_col}: {len(ctrl_hits)} non-entity control row(s): {ctrl_hits[:6]}"
+            )
+    dups = vals[vals.duplicated(keep=False)].unique().tolist()
+    if dups:
+        raise AssertionError(
+            f"DUPLICATE_ID_VALUES in {context}.{id_col}: {len(dups)} duplicated ID(s): {dups[:8]}"
+        )
+    return df
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "assert_1based_exon_coords",
+    "assert_binary_covariate_encoded",
     "assert_contrast_pair",
+    "assert_disjoint_group_match",
     "assert_modality",
     "assert_unique_donors",
+    "assert_unique_id_column",
+    "audit_external_table_integrity",
     "download_https_structure",
+    "flag_relative_depth_outliers",
+    "load_portfolio_gene_symbols",
     "numeric_clean",
     "read_xlsx_sparse_safe",
     "resolve_col",

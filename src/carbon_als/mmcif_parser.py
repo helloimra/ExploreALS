@@ -25,10 +25,19 @@ class AtomRecord:
     y: float
     z: float
     b_iso_or_plddt: float
+    element: str = ""
 
     @property
     def coord(self) -> np.ndarray:
         return np.array([self.x, self.y, self.z], dtype=float)
+
+    @property
+    def is_hydrogen(self) -> bool:
+        el = self.element.strip().upper()
+        if el:
+            return el in {"H", "D"}
+        an = self.atom_name.strip().upper()
+        return an.startswith("H") or (len(an) >= 2 and an[0].isdigit() and an[1] == "H")
 
 
 @dataclass
@@ -68,8 +77,29 @@ def _unquote(tok: str) -> str:
     return tok
 
 
-def load_mmcif_structure(cif_path: Path) -> ParsedMMCIF:
-    """Parse mmCIF _atom_site safely, preserving quoted atom names and covalent HETATM polymer residues."""
+def parse_mmcif_resolution(cif_path: Path) -> float | None:
+    """Extract experimental resolution (Angstroms) from _refine.ls_d_res_high or _em_3d_reconstruction.resolution."""
+    keys = (
+        "_refine.ls_d_res_high",
+        "_em_3d_reconstruction.resolution",
+        "_reflns.d_resolution_high",
+    )
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    for line in lines:
+        s = line.strip()
+        for k in keys:
+            if s.startswith(k):
+                toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(s)]
+                if len(toks) >= 2 and toks[0] == k:
+                    try:
+                        return float(toks[1])
+                    except ValueError:
+                        pass
+    return None
+
+
+def load_mmcif_structure(cif_path: Path, exclude_hydrogens: bool = True) -> ParsedMMCIF:
+    """Parse mmCIF _atom_site safely, preserving quoted atom names, covalent HETATM polymer residues, and heavy-atom hygiene."""
     lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
     parsed = ParsedMMCIF()
     i, n = 0, len(lines)
@@ -90,6 +120,7 @@ def load_mmcif_structure(cif_path: Path) -> ParsedMMCIF:
                 aseq_i = col_idx.get("auth_seq_id")
                 alt_i = col_idx.get("label_alt_id")
                 model_i = col_idx.get("pdbx_PDB_model_num")
+                elem_i = col_idx.get("type_symbol")
                 x_i, y_i, z_i = col_idx["Cartn_x"], col_idx["Cartn_y"], col_idx["Cartn_z"]
                 b_i = col_idx.get("B_iso_or_equiv")
 
@@ -109,6 +140,7 @@ def load_mmcif_structure(cif_path: Path) -> ParsedMMCIF:
                     if grp not in {"ATOM", "HETATM"}:
                         continue
                     comp = toks[comp_i].upper()
+                    elem = toks[elem_i].strip().upper() if (elem_i is not None and toks[elem_i] not in {".", "?"}) else ""
                     lseq_raw = toks[lseq_i] if lseq_i is not None else "."
                     aseq_raw = toks[aseq_i] if aseq_i is not None else "."
                     is_polymer_seq = lseq_raw not in {".", "?"}
@@ -133,7 +165,10 @@ def load_mmcif_structure(cif_path: Path) -> ParsedMMCIF:
                         y=float(toks[y_i]),
                         z=float(toks[z_i]),
                         b_iso_or_plddt=float(toks[b_i]) if (b_i is not None and toks[b_i] not in {".", "?"}) else 0.0,
+                        element=elem,
                     )
+                    if exclude_hydrogens and rec.is_hydrogen:
+                        continue
                     if grp == "ATOM":
                         parsed.polymer_atoms.append(rec)
                     elif is_polymer_seq:

@@ -31,7 +31,7 @@ STAGE_LABELS = {
     "Phase2_Track4_CellType_Isoform_Resolution": "3D & PK-PD · Vascular & Subunit Isoforms",
     "Phase3B_DeNovo_Discovery": "Multi-Omic Triage · Transcriptome, CSF & Screen",
     "Phase3A_Execution_Safety": "Hybridization Safety · 254,070-tx GRCh38 Scan",
-    "Phase4_Final_Synthesis": "Portfolio Synthesis · 55-Hypothesis Integration",
+    "Phase4_Final_Synthesis": "Portfolio Synthesis · 56-Hypothesis Integration",
 }
 
 

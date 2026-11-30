@@ -131,14 +131,19 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
     """
     p6_scripts = sorted((work_root / "phase6_post_v20" / "scripts").glob("*.py"))
     p7_scripts = sorted((work_root / "phase7_post_v21" / "scripts").glob("*.py"))
-    for sfp in [*p6_scripts, *p7_scripts]:
+    p8_plus_scripts: list[Path] = []
+    for pdir in sorted(work_root.glob("phase*")):
+        if pdir.is_dir() and re.match(r"^phase(?:[89]|[1-9]\d)_", pdir.name):
+            p8_plus_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
+    for sfp in [*p6_scripts, *p7_scripts, *p8_plus_scripts]:
         rel_s = sfp.relative_to(root).as_posix()
         try:
             tree = ast.parse(sfp.read_text(encoding="utf-8"), filename=str(sfp))
         except SyntaxError as exc:
             errors.append(f"SYNTAX_ERROR_SCRIPT: {rel_s} ({exc})")
             continue
-        is_p7 = sfp.parent.parent.name == "phase7_post_v21"
+        phase_name = sfp.parent.parent.name
+        is_p7 = phase_name == "phase7_post_v21" or bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
         is_wave2_plus = is_p7 or (not sfp.name.startswith(("01_", "02_", "03")))
         is_wave4_plus = is_p7 or bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
         for node in ast.walk(tree):
@@ -171,7 +176,7 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                     errors.append(f"POSITIONAL_ILOC_COL_INDEX: {rel_s}:L{node.lineno} (resolve DataFrame columns by header name, never positional .iloc[:, col])")
                 if isinstance(node, ast.ExceptHandler) and len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
                     errors.append(f"SILENT_EXCEPT_PASS: {rel_s}:L{node.lineno} (log or fail loud instead of silent except: pass)")
-    return len(p6_scripts) + len(p7_scripts)
+    return len(p6_scripts) + len(p7_scripts) + len(p8_plus_scripts)
 
 
 def _audit_phase6_output_contracts(
@@ -180,14 +185,18 @@ def _audit_phase6_output_contracts(
     rel: str,
     errors: list[str],
     contracts_checked: dict[str, int],
+    citations_lock: dict[str, Any] | None = None,
 ) -> None:
-    """Rule 10 output contracts on work/phase6_post_v20/outputs/*.json:
+    """Rule 10 output contracts on work/phase6_post_v20..phase8_post_v22/outputs/*.json:
     1. Every interval record with `offtarget_status_v059` must include numeric `gc_pct` & `tm_phys_pops_c` (replacement parity).
     2. Measured AlphaGenome splicing parity count must match actual non-UNMEASURED/non-NO_PROXIMAL rows.
-    3. Wave 2+ checkpoint outputs (cp4_* through cp9_*) must include a non-empty `contradictions_and_exclusions` dict.
+    3. Wave 2+ checkpoint outputs (cp4_* through cp9_*) and all phase7/phase8 outputs must include canonical `contradictions_and_exclusions`.
+    4. Phase 8+ outputs enforce verbatim `citations_verified` PMID/DOI title parity against `schemas/verified_citations_lock.json`.
     """
-    is_p7 = fp.parent.parent.name == "phase7_post_v21"
-    if fp.parent.parent.name not in ("phase6_post_v20", "phase7_post_v21"):
+    phase_name = fp.parent.parent.name
+    is_p8 = bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
+    is_p7 = phase_name == "phase7_post_v21" or is_p8
+    if phase_name != "phase6_post_v20" and not is_p7:
         return
 
     # 1. Interval biophysical completeness & censored-zero 1mm guard (catches surgical replacement records skipping GC/Tm or max_mm=0 reporting 0 instead of null)
@@ -266,6 +275,13 @@ def _audit_phase6_output_contracts(
         )
         sent_key_re = re.compile(r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment)(?:_|$)", re.I)
         py_repr_re = re.compile(r"^\s*(?:\{\s*'[A-Za-z0-9_]+'\s*:|\[\s*\{\s*'[A-Za-z0-9_]+'\s*:)")
+        double_eq_stat_re = re.compile(r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr)==-?\d", re.I)
+        raw_html_tag_re = re.compile(r"</?(?:i|b|sup|sub|em|strong|p|br)\b[^>]*>", re.I)
+        ctgov_md_esc_re = re.compile(r"\\[<>&]")
+        is_p8_w4_plus = (phase_name != "phase8_post_v22" and is_p8) or (
+            phase_name == "phase8_post_v22" and not fp.name.startswith(("wave0_", "cp1_"))
+        )
+        strict_topk_safety_keys = ("gnomad_loeuf_mane", "gnomad_pLI_mane", "depmap_pan_median", "ot_is_essential")
         all_null_skip_paths = (
             "self_check",
             "self_test",
@@ -300,7 +316,8 @@ def _audit_phase6_output_contracts(
         is_w4 = is_w4_plus
 
         def _check_table_all_null(rows: list[dict[str, Any]], tpath: str) -> None:
-            if not is_p7 or len(rows) < 20:
+            min_rows = 8 if is_p8 else 20
+            if not is_p7 or len(rows) < min_rows:
                 return
             if any(tok in tpath for tok in all_null_skip_paths):
                 return
@@ -312,7 +329,7 @@ def _audit_phase6_output_contracts(
                     if rv is not None:
                         non_null_counts[rk] = non_null_counts.get(rk, 0) + 1
             for rk, n_present in key_counts.items():
-                if n_present < 20 or non_null_counts.get(rk, 0) > 0:
+                if n_present < min_rows or non_null_counts.get(rk, 0) > 0:
                     continue
                 rk_low = str(rk).lower()
                 if rk_low in all_null_optional_keys or rk_low.endswith(all_null_optional_suffixes):
@@ -334,11 +351,27 @@ def _audit_phase6_output_contracts(
                     f"RAW_PYTHON_REPR_LEAK: {rel}@{spath}={val[:80]!r} "
                     f"(extract structured dict fields or normalize raw Unicode operators like U+2A09 before persisting)"
                 )
+            if is_p8 and double_eq_stat_re.search(val):
+                errors.append(
+                    f"DOUBLE_EQUALS_FORMAT_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(strip leading '=' before formatting 'p=' / 'q=' / 'beta=' strings)"
+                )
+            if is_p8 and raw_html_tag_re.search(val):
+                errors.append(
+                    f"RAW_HTML_TAG_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(strip inline HTML tags via carbon_als.public_apis._clean_api_text before persisting)"
+                )
+            if is_p8_w4_plus and ctgov_md_esc_re.search(val):
+                errors.append(
+                    f"ESCAPED_CTGOV_MARKDOWN_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(sanitize raw CT.gov '\\<' / '\\>' / '\\&' escapes via carbon_als.public_apis.sanitize_ctgov_results)"
+                )
 
         def _walk_numeric_hygiene(obj: Any, path: str = "") -> None:
             if isinstance(obj, dict):
                 if is_p7:
-                    if len(obj) >= 20 and all(isinstance(v, dict) for v in obj.values()):
+                    min_tbl_n = 8 if is_p8 else 20
+                    if len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj.values()):
                         _check_table_all_null(list(obj.values()), path)
                     # Catch BH-FDR < raw p monotonicity violation (caused by rounding FDR below p!)
                     for p_k, f_k in (
@@ -412,8 +445,19 @@ def _audit_phase6_output_contracts(
                     elif isinstance(v, (dict, list)):
                         _walk_numeric_hygiene(v, nxt)
             elif isinstance(obj, list):
-                if is_p7 and len(obj) >= 20 and all(isinstance(v, dict) for v in obj):
+                min_tbl_n = 8 if is_p8 else 20
+                if is_p7 and len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj):
                     _check_table_all_null(obj, path)
+                if is_p8 and any(tok in path.lower() for tok in ("strict_non_essential", "clean_non_essential")):
+                    for idx_r, row_r in enumerate(obj):
+                        if not isinstance(row_r, dict):
+                            continue
+                        null_safety = [sk for sk in strict_topk_safety_keys if sk in row_r and row_r.get(sk) is None]
+                        if null_safety:
+                            errors.append(
+                                f"TOP_K_SAFETY_FIELD_NULL: {rel}@{path}[{idx_r}] (gene={row_r.get('gene')!r}) "
+                                f"has null required safety/cache field(s) {null_safety} inside a strict survivor list"
+                            )
                 for i, v in enumerate(obj):
                     if isinstance(v, str) and is_p7:
                         _check_str_hygiene(v, f"{path}[{i}]")
@@ -421,6 +465,87 @@ def _audit_phase6_output_contracts(
                         _walk_numeric_hygiene(v, f"{path}[{i}]")
 
         _walk_numeric_hygiene(data)
+
+        # 4b. Phase 8+ Wave-1-derived scientific integrity gates:
+        #     (a) CENSORED_ZERO_NEG_LOG10_P_AS_RAW_P (Guise mmc5 BH-q 0.0 mislabeled as p_value=1.0),
+        #     (b) DRIFTED_STRATUM_IN_SUMMARY_BUCKET (Takeuchi HC_2 raw slice leaked into summary while *_excl_* exists),
+        #     (c) UNPROVEN_CONTRADICTS_FALSIFIED_VERDICT (CONTRAINDICATED/FALSIFIED/SUPERIOR_OVER paired with UNPROVEN_UNTESTED).
+        if is_p8:
+            clean_excl_prefixes: set[str] = set()
+
+            def _collect_excl_keys(o: Any) -> None:
+                if isinstance(o, dict):
+                    for kk, vv in o.items():
+                        ks = str(kk)
+                        if "_excl_" in ks:
+                            clean_excl_prefixes.add(ks.split("_excl_")[0])
+                        _collect_excl_keys(vv)
+                elif isinstance(o, list):
+                    for vv in o:
+                        _collect_excl_keys(vv)
+
+            _collect_excl_keys(data)
+
+            # Collect all nested dicts having neg_log10_p + p_value to detect >=50% zero-censored raw-p emission
+            nlp_p_groups: dict[str, list[tuple[float, float]]] = {}
+
+            def _audit_p8_deep(o: Any, pth: str = "") -> None:
+                if isinstance(o, dict):
+                    # (a) Track neg_log10_p + p_value sibling groups (e.g. stages.MOD_vs_SEV across proteins)
+                    if "neg_log10_p" in o and "p_value" in o:
+                        nv, pv = o.get("neg_log10_p"), o.get("p_value")
+                        if isinstance(nv, (int, float)) and isinstance(pv, (int, float)) and not isinstance(nv, bool):
+                            stage_k = pth.rsplit(".", 1)[-1] if "." in pth else pth
+                            nlp_p_groups.setdefault(stage_k, []).append((float(nv), float(pv)))
+                    # (b) Check drifted stratum in summary/evidence buckets when a clean *_excl_* sibling slice exists
+                    if (
+                        o.get("genome_wide_drift_caution") is True
+                        and any(tok in pth.lower() for tok in ("summary", "evidence"))
+                        and str(o.get("stratum") or "") in clean_excl_prefixes
+                    ):
+                        errors.append(
+                            f"DRIFTED_STRATUM_IN_SUMMARY_BUCKET: {rel}@{pth} uses drifted stratum={o.get('stratum')!r} "
+                            f"despite an outlier-excluded *_excl_* sibling slice existing in this JSON"
+                        )
+                    for kk, vv in o.items():
+                        _audit_p8_deep(vv, f"{pth}.{kk}" if pth else str(kk))
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        _audit_p8_deep(vv, f"{pth}[{ii}]")
+
+            _audit_p8_deep(data)
+            for st_k, pairs in nlp_p_groups.items():
+                n_zero_p1 = sum(1 for nv, pv in pairs if nv == 0.0 and pv == 1.0)
+                if len(pairs) >= 2 and n_zero_p1 >= 2 and (n_zero_p1 / len(pairs)) >= 0.5:
+                    errors.append(
+                        f"CENSORED_ZERO_NEG_LOG10_P_AS_RAW_P: {rel}@*.{st_k} emitted {n_zero_p1}/{len(pairs)} "
+                        f"neg_log10_p=0.0 rows as raw p_value=1.0 (verify whether column is BH-adjusted -log10(q) and rename cleanly)"
+                    )
+
+            # (c) Epistemic Asymmetry contradiction guard across status_digest and *_summary verdict fields
+            verdict_fields: list[tuple[str, str]] = []
+            sd_p8 = data.get("status_digest")
+            if isinstance(sd_p8, dict):
+                for dk, dv in sd_p8.items():
+                    if isinstance(dv, str):
+                        verdict_fields.append((f"status_digest.{dk}", dv))
+            for top_k, top_v in data.items():
+                if isinstance(top_v, dict) and ("summary" in top_k.lower() or "verdict" in top_k.lower()):
+                    for sk, sv in top_v.items():
+                        if isinstance(sv, str) and any(t in sk.lower() for t in ("verdict", "epistemic", "decision", "classification")):
+                            verdict_fields.append((f"{top_k}.{sk}", sv))
+            has_unproven = any(
+                any(u in val.upper() for u in ("UNPROVEN_UNTESTED", "KEEP_EXPLORATORY_UNPROVEN"))
+                for _, val in verdict_fields
+            )
+            if has_unproven:
+                bad_pol_re = re.compile(r"(?:MONOTHERAPY_CONTRAINDICATED|FALSIFIED_CLINICAL|FALSIFIED_PK_SAFETY|SUPERIOR_OVER)")
+                for fk, fval in verdict_fields:
+                    if bad_pol_re.search(fval.upper()):
+                        errors.append(
+                            f"UNPROVEN_CONTRADICTS_FALSIFIED_VERDICT: {rel}@{fk}={fval!r} emits strong falsification/superiority "
+                            f"token alongside UNPROVEN_UNTESTED / KEEP_EXPLORATORY_UNPROVEN"
+                        )
 
     # 5. Wave 3+ & all phase7 hybrid structural guards: study_design_context, dual calibration_gate, status_digest + sanity_checks
     if is_w3_plus:
@@ -476,6 +601,34 @@ def _audit_phase6_output_contracts(
                 if cv.get("pmid") and not j_str.strip():
                     cit_hygiene_ok = False
                     errors.append(f"CITATION_MISSING_JOURNAL: {rel}@citations_verified.{ck} PMID:{cv.get('pmid')} has empty/null journal")
+                if is_p8 and isinstance(citations_lock, dict):
+                    pm_map = citations_lock.get("pmids") or {}
+                    doi_ci = {dk.lower(): dv for dk, dv in (citations_lock.get("dois") or {}).items()}
+                    pid_s = str(cv.get("pmid") or "").strip()
+                    doi_s = str(cv.get("doi") or "").strip().lower()
+                    if pid_s and pid_s in pm_map and t_str.strip() != str(pm_map[pid_s].get("title") or "").strip():
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"CITATION_TITLE_LOCK_MISMATCH: {rel}@citations_verified.{ck} PMID:{pid_s} title differs from verified_citations_lock.json (use load_locked_citations)"
+                        )
+                    elif (not pid_s) and doi_s and doi_s in doi_ci and t_str.strip() != str(doi_ci[doi_s].get("title") or "").strip():
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"CITATION_TITLE_LOCK_MISMATCH: {rel}@citations_verified.{ck} DOI:{doi_s} title differs from verified_citations_lock.json (use load_locked_citations)"
+                        )
+        # Full-JSON regex citation-lock check on Phase 8+ outputs (catches memory-typed PMID:/NCT tokens in prose/tables!)
+        if is_p8 and isinstance(citations_lock, dict):
+            pm_map_all = citations_lock.get("pmids") or {}
+            nct_map_all = citations_lock.get("ncts") or {}
+            blob_all = json.dumps(data, ensure_ascii=False)
+            unlocked_p = sorted({p for p in re.findall(r"\bPMID:\s*(\d{7,9})\b", blob_all) if p not in pm_map_all})
+            unlocked_n = sorted({n for n in re.findall(r"\b(NCT\d{8})\b", blob_all) if n not in nct_map_all and not n.startswith("NCT0000")})
+            if unlocked_p or unlocked_n:
+                cit_hygiene_ok = False
+                errors.append(
+                    f"UNLOCKED_CITATION_IN_JSON: {rel} contains unlocked citation token(s) outside verified_citations_lock.json "
+                    f"(pmids={unlocked_p[:5]}, ncts={unlocked_n[:5]})"
+                )
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -513,6 +666,8 @@ def audit_work_outputs(
         "wave3_hybrids": 0,
         "wave4_guards": 0,
     }
+    lock_fp = root / "schemas" / "verified_citations_lock.json"
+    citations_lock = json.loads(lock_fp.read_text(encoding="utf-8")) if lock_fp.is_file() else None
     contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors)
 
     for fp in scoped:
@@ -534,7 +689,7 @@ def audit_work_outputs(
         # 3. Schema-driven scientific contracts + recursive swallowed-error / BH-FDR invariants
         _scan_recursive_invariants(data, rel, errors)
         if isinstance(data, dict):
-            _audit_phase6_output_contracts(fp, data, rel, errors, contracts_checked)
+            _audit_phase6_output_contracts(fp, data, rel, errors, contracts_checked, citations_lock=citations_lock)
             meta = data.get("_meta")
             if isinstance(meta, dict) and meta.get("controls_passed") is False:
                 errors.append(f"CONTROLS_FAILED: {rel} (_meta.controls_passed=False)")
@@ -632,7 +787,11 @@ def main(argv: list[str] | None = None) -> int:
         f"wave3_hybrids={cc['wave3_hybrids']}, wave4_guards={cc['wave4_guards']}, stale={len(rep['stale'])}, strict_mtime={rep['strict_mtime']}, 0 errors)."
     )
     if args.print_digest:
-        out_dirs = [args.root / "work" / "phase6_post_v20" / "outputs", args.root / "work" / "phase7_post_v21" / "outputs"]
+        out_dirs = [
+            args.root / "work" / "phase6_post_v20" / "outputs",
+            args.root / "work" / "phase7_post_v21" / "outputs",
+            args.root / "work" / "phase8_post_v22" / "outputs",
+        ]
         seen_dig: set[Path] = set()
         for pref in args.print_digest:
             for out_dir in out_dirs:

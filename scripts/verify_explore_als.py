@@ -1,4 +1,4 @@
-"""Public CLI entrypoint for deterministic ExploreALS v2.2 registry, SHA-256, and epistemic verification."""
+"""Public CLI entrypoint for deterministic ExploreALS v2.3 registry, SHA-256, and epistemic verification."""
 from __future__ import annotations
 
 import sys

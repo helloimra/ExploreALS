@@ -222,4 +222,8 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "CYFIP2 (ENSG00000055163, UniProt Q96F07) encodes an extremely constrained subunit of the Rac1-regulated WAVE regulatory complex (gnomAD v4.1 pLI=1.000, LOEUF=0.274, mis_z=6.94; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WRC PDB 3P8C, PMID:21107423) governing dendritic and axonal actin remodeling. "
         "Backed by severe TDP-43 knockdown translation collapse (Brown Ribo-seq), triple-cohort protein depletion across iNeurons, sporadic ALS motor cortex, and FTLD-TDP cortex, plus lumbar spinal ventral horn Visium depletion, this exploratory hypothesis tests NMD-blocked cryptic-junction mapping and steric splice rescue against reciprocal CYFIP1 paralog upregulation and dosage bounds."
     ),
+    "L04": (
+        "DNAJC7 (ENSG00000168259, UniProt Q99615) encodes the Hsp40/J-domain co-chaperone TPR2 (TPR1-3 + J-domain, AF-Q99615-F1 mean pLDDT=90.31) that relays misfolded clients between Hsp70 and Hsp90, where heterozygous rare loss-of-function variants confer exome-wide significant ALS risk (Hop et al. 2026 P=8.765e-8, OR=2.87, PMID:41917433; Farhan 2019 PMID:31768050; E425K Hsp70 uncoupling Elmaleh 2026 PMID:41531269). "
+        "Because loss-of-function polarity contraindicates inhibition while its compact 1,485-bp coding sequence (494 aa) fits standard ssAAV and scAAV vectors cleanly, this exploratory hypothesis tests graded AAV chaperone augmentation across carrier and sporadic TDP-43 motor neurons against J-domain stoichiometry toxicity and unchanged bulk sporadic CNS protein."
+    ),
 }

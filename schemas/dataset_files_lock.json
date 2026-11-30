@@ -2385,5 +2385,18 @@
         "sha256": "a36dcbeeb4deac7644c0c5bc058df0cbed29b4d76c16a8c5cdcf2c64c1f94791"
       }
     ]
+  },
+  "DS_AF_Q99615": {
+    "local_relpath": "data/pharmacology_structures/phase8_pdb/AF-Q99615-F1-model_v6.cif",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "513c1aed2b88ed6ecb1ff9e235e645b794ee48eda9a07fef9cb7f665250e1c84",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 462409,
+        "sha256": "513c1aed2b88ed6ecb1ff9e235e645b794ee48eda9a07fef9cb7f665250e1c84"
+      }
+    ]
   }
 }

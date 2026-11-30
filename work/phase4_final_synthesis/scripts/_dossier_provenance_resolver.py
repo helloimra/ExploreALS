@@ -41,6 +41,7 @@ DS_LABELS: dict[str, tuple[str, list[str]]] = {
     "DS_PDB": ("RCSB PDB Experimental Structures", []),
     "DS_PDB_CGAS_STING": ("RCSB PDB cGAS/STING Structures", ["PMID:31113940", "PMID:30842659"]),
     "DS_PDB_NADSYN1_CYFIP2": ("RCSB PDB / AlphaFold 3D Structures", []),
+    "DS_AF_Q99615": ("AlphaFold DB v6 DNAJC7 (Q99615)", ["PMID:41917433", "PMID:41531269"]),
     "DS_GENCODE_V46_TX": ("GENCODE v46 Reference", []),
     "DS_GENCODE_V46_GTF": ("GENCODE v46 Reference", []),
     "DS_GENCODE_V46_COMP_GTF": ("GENCODE v46 Reference", []),

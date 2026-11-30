@@ -19,7 +19,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Korhonen et al. 2019 PMID:30705990), the Untested != Falsified triage rule mandates", "Korhonen et al. 2019 PMID:30705990.\n- Normoxic & Isoform Validation Gate: The Untested != Falsified triage rule mandates"),
     ],
     ("EALS-038", "verdict"): [
-        ("High-priority Tier 3 Exploratory Discovery target (Rank #8/55): surviving", "- Spatial & Single-MN Proteomics (Rank #8/55, #2 Tier 3): Surviving"),
+        ("High-priority Tier 3 Exploratory Discovery target (Rank #8/56): surviving", "- Spatial & Single-MN Proteomics (Rank #8/56, #2 Tier 3): Surviving"),
         ("vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss", "vs 2 CTL donors / 25 cells).\n- Synaptosomal Depletion & Validation Gate: C9-FTD synaptosomal loss"),
     ],
     ("EALS-038", "proves"): [
@@ -229,7 +229,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("C5b-9/C5L2), alongside peer-reviewed unbound", "C5b-9/C5L2); obtain peer-reviewed unbound"),
     ],
     ("EALS-050", "verdict"): [
-        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #30/55): sub-FDR", "- Screen Thiol Buffering & Low-Dose Oral Trial (Tier 4 Parked · Rank #30/55): Sub-FDR"),
+        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #31/56): sub-FDR", "- Screen Thiol Buffering & Low-Dose Oral Trial (Tier 4 Parked · Rank #31/56): Sub-FDR"),
         ("1,800 mg/d EH301, yet Louwerse 1995", "1,800 mg/d EH301.\n- Underpowered Subcutaneous Trial & High-Dose CSF Penetration: Louwerse 1995"),
     ],
     ("EALS-053", "proves"): [
@@ -261,6 +261,15 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Non-NMD-blocked Brown 2022 MAJIQ", "- Modest Non-NMD-Blocked Splicing Amplitude: Non-NMD-blocked Brown 2022 MAJIQ"),
         ("source MAJIQ 'FDR'=9.66e-5), Spiteri 2025 spinal cord bulk", "source MAJIQ 'FDR'=9.66e-5).\n- Null Bulk Spinal Cord Proteomics, Synaptosome & CSF: Spiteri 2025 spinal cord bulk"),
         ("0% detected) are null, while paralog CYFIP1", "0% detected) are null.\n- Reciprocal Paralog CYFIP1 Buffering & Attrition Confounding: Paralog CYFIP1"),
+    ],
+    ("EALS-056", "proves"): [
+        ("Exome-wide significant ALS rare-variant loss-of-function", "- Exome-Wide ALS LoF Genetics & Carrier Neuropathology: Exome-wide significant ALS rare-variant loss-of-function"),
+        ("n=1 endemic Kii ALS p.Lys53Ter among 39 screened), with mechanistic NMR proof", "n=1 endemic Kii ALS p.Lys53Ter among 39 screened).\n- Hsp70 Cycle Uncoupling & 3D Domain Confidence: Mechanistic NMR proof"),
+        ("J-domain mean pLDDT=84.15), strong human LoF constraint", "J-domain mean pLDDT=84.15).\n- Human Constraint, Compact 1,485-bp AAV Payload & Spatial Trend: Strong human LoF constraint"),
+    ],
+    ("EALS-056", "disproves"): [
+        ("Bulk sporadic ALS CNS protein is unchanged", "- Unchanged Sporadic CNS Proteomics, Non-Mutated Elevation & RNA Nulls: Bulk sporadic ALS CNS protein is unchanged"),
+        ("exact p=0.555) are null, ClinGen GCEP stood at Limited", "exact p=0.555) are null.\n- Panel Absence, Zero Small-Molecule Pockets & Stoichiometry Toxicity: ClinGen GCEP stood at Limited"),
     ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),

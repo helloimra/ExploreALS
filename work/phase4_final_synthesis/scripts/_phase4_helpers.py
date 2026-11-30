@@ -53,7 +53,7 @@ DROP_MODEL_PRIOR_MAP: dict[str, str] = {
 
 # Curated editorial biological-evidence priority list across non-dropped entries (human genetics/pathology > multi-omic > CSF > screen)
 BIO_EVIDENCE_PRIORITY: list[str] = [
-    "C001", "C002", "S06", "C006", "S07", "DN-01", "C022", "C023", "C015",
+    "C001", "C002", "S06", "C006", "S07", "DN-01", "C022", "C023", "L04", "C015",
     "DN-04", "DN-05", "C014", "C007", "DN-02", "DN-03", "DN-09",
     "DN-08", "DN-07", "DN-06", "L02", "L03", "S09", "C018", "C016", "L01",
     "C019", "C020", "S02", "DN-14", "DN-17", "DN-19",
@@ -95,6 +95,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L01": "0 CNS Trials (VENT-03 Lupus Ph2a · Preclinical TDI-6570)",
     "L02": "0 ALS Trials (0 Claims in WO2023237638A1 / WO2023222858A1)",
     "L03": "0 Chemical-SSO Trials (U7 Genus-Listed in WO2023237638A1)",
+    "L04": "0 Active ALS Trials",
 }
 
 EXPLORE_BENCHMARK_SPECS: dict[str, tuple[str, str, str, str, int, str]] = {

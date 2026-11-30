@@ -679,12 +679,12 @@ def run_selftest(mode: str = "full") -> None:
     assert any("Cannot DROP an UNPROVEN_UNTESTED" in e for e in errs_p4_epi), "Phase 4 self-test failed to block UNPROVEN DROP!"
     assert re.search(r"\((EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\)", "bad (EALS-053 / EALS-053) token"), "Self-test duplicate EALS regex failed!"
     assert SITE_BAD_PDB_RE.search("PDB NADS") and not SITE_BAD_PDB_RE.search("PDB 6OFB"), "Self-test bad PDB regex failed!"
-    assert STALE_RANK_DENOM_RE.search("#9/52") and not STALE_RANK_DENOM_RE.search("#17/55"), "Self-test stale rank regex failed!"
+    assert STALE_RANK_DENOM_RE.search("#17/55") and not STALE_RANK_DENOM_RE.search("#17/56"), "Self-test stale rank regex failed!"
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.2 registries, 64-char SHA-256 anchors, & gates.")
+    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.3 registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
     eff_mode = resolve_mode(args.mode)
@@ -697,6 +697,7 @@ def main() -> None:
     run_selftest(mode=eff_mode)
     n_ds = len(load_csv("datasets_manifest.csv"))
     n_reg = len(list(REG_DIR.glob("*.csv")))
+    n_port = len(load_csv("phase4_unified_portfolio.csv"))
     n_cis = len(load_csv("phase4_unified_cis_intervals.csv"))
     stat_all = load_csv("statistical_models_and_contrasts.csv")
     n_stat = len(stat_all)
@@ -707,8 +708,8 @@ def main() -> None:
     print(
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
-        f"{n_ds} dataset manifest entries, 55-hypothesis/{n_cis}-interval portfolio, "
-        "ExploreALS v2.2 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        f"{n_ds} dataset manifest entries, {n_port}-hypothesis/{n_cis}-interval portfolio, "
+        "ExploreALS v2.3 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 

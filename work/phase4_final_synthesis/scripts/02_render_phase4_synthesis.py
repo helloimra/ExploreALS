@@ -253,9 +253,11 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-11-30T02:26:00Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-11-30T21:16:00Z"])
+    t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
+    t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     p4_r2 = {
         "analysis_run_id": "RUN-P4-002", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/02_render_phase4_synthesis.py",
@@ -263,7 +265,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Programmatically compiled unified 55-hypothesis ExploreALS v2.2 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, 19 Tier 3 Discovery, 6 Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-30-01..05 v2.2.0 Joseph all-17 KCNQ2 & 6 new cis windows, EALS-019 Arm A/B split, 10-structure SARM1 Cryo-EM, European/muscle proteomics, GSE330224 Visium DESeq2 non-MT, non-NYGC snRNA, CTR20253552 erratum, YKT6 & DNAJC7 updates], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Programmatically compiled unified {len(port_rows)}-hypothesis ExploreALS v2.3 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, {t3_cnt} Tier 3 Discovery [incl. EALS-056 DNAJC7], {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-30-06..09 v2.3.0 NAMPT/NAD+/SARM1 3-PDBs, cryptic-IFN/JAK1-TYK2 tradeoffs, cis-pQTL MR & SCFD1 confounders, 4-platform CSF BCSFB/Big-tau, EALS-056 DNAJC7 & 8-axis Mendelian triage, pan-RBP/ferroptosis/retrotransposon/non-ASO modalities, and 20-trial Tier A + 9-drug Tier B clinical archaeology], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

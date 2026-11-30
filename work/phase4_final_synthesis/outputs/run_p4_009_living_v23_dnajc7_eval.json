@@ -1,0 +1,267 @@
+{
+  "_meta": {
+    "analysis_run_id": "RUN-P4-009",
+    "candidate_accession_id": "EALS-056",
+    "living_id": "L04",
+    "gene_symbol": "DNAJC7",
+    "ensembl_id": "ENSG00000168259",
+    "release_tag": "v2.3.0",
+    "script_relpath": "work/phase4_final_synthesis/scripts/09_living_intake_v23_dnajc7_eval.py"
+  },
+  "controls_passed": true,
+  "controls_summary": {
+    "af_q99615_494aa_e425_glu_verified": true,
+    "gencode_v46_mane_1485bp_cds_parity": true,
+    "gnomad_v41_mane_constraint_verified": true
+  },
+  "gencode_v46_locus": {
+    "gene_id": "ENSG00000168259.17",
+    "chrom": "chr17",
+    "grch38_start": 41976421,
+    "grch38_end": 42021376,
+    "strand": "-",
+    "mane_select_transcript": "ENST00000457167.9",
+    "n_exons": 14,
+    "cds_bp_without_stop": 1482,
+    "cds_bp_with_stop": 1485
+  },
+  "gnomad_v41_constraint": {
+    "gene": "DNAJC7",
+    "transcript": "ENST00000457167",
+    "mane_select": true,
+    "pLI": 0.99998,
+    "loeuf": 0.389,
+    "lof_obs": 16,
+    "lof_exp": 62.52,
+    "mis_z": 2.91,
+    "refseq_mane_companion": {
+      "transcript": "NM_003315.4",
+      "pLI": 0.99998,
+      "loeuf": 0.389,
+      "lof_obs": 16,
+      "lof_exp": 62.52,
+      "mis_z": 2.91
+    },
+    "open_targets_gnomad_v411_companion": {
+      "source": "Open Targets / gnomAD v4.1.1 GraphQL (gnomad_r4)",
+      "pLI": 1.0,
+      "loeuf": 0.3959,
+      "mis_z": 3.353,
+      "lof_obs": 18,
+      "lof_exp": 67.42
+    }
+  },
+  "alphafold_v6_3d_structure": {
+    "structure_id": "AF-Q99615-F1",
+    "uniprot_id": "Q99615",
+    "cif_relpath": "data/pharmacology_structures/phase8_pdb/AF-Q99615-F1-model_v6.cif",
+    "cif_sha256": "513c1aed2b88ed6ecb1ff9e235e645b794ee48eda9a07fef9cb7f665250e1c84",
+    "cif_size_bytes": 462409,
+    "protein_length_aa": 494,
+    "cds_length_bp_with_stop": 1485,
+    "global_mean_plddt": 90.31,
+    "frac_residues_plddt_ge_70": 0.8988,
+    "e425_hsp70_uncoupling_residue": {
+      "seq_id": 425,
+      "comp_id": "GLU",
+      "plddt": 92.12
+    },
+    "domains": {
+      "N_term_1_24": {
+        "n_residues": 24,
+        "mean_plddt": 55.94,
+        "min_plddt": 41.0,
+        "frac_ge_70": 0.2083
+      },
+      "TPR1_25_128": {
+        "n_residues": 104,
+        "mean_plddt": 97.36,
+        "min_plddt": 92.19,
+        "frac_ge_70": 1.0
+      },
+      "TPR2_146_247": {
+        "n_residues": 102,
+        "mean_plddt": 96.74,
+        "min_plddt": 90.62,
+        "frac_ge_70": 1.0
+      },
+      "TPR3_255_363": {
+        "n_residues": 109,
+        "mean_plddt": 97.42,
+        "min_plddt": 87.25,
+        "frac_ge_70": 1.0
+      },
+      "J_domain_394_466": {
+        "n_residues": 73,
+        "mean_plddt": 84.15,
+        "min_plddt": 37.75,
+        "frac_ge_70": 0.863
+      },
+      "C_term_467_494": {
+        "n_residues": 28,
+        "mean_plddt": 49.01,
+        "min_plddt": 30.66,
+        "frac_ge_70": 0.25
+      }
+    },
+    "aav_payload_compatibility": {
+      "fits_ssaav_4700bp_with_synapsin_wpre": true,
+      "fits_scaav_2200bp_with_compact_promoter": true,
+      "cds_bp": 1485,
+      "nek1_aav_payload_comparator_cds_bp": "3777-3861",
+      "rcsb_experimental_human_pdbs_q99615": 0
+    }
+  },
+  "published_genetics_and_safety_anchors": {
+    "hop2026_exome_17919_als": {
+      "pmid": "41917433",
+      "n_als_cases": 17919,
+      "n_controls": 200703,
+      "moesm6_gene_p": 8.765064359639912e-08,
+      "exome_wide_bonferroni_threshold": 2.89e-06,
+      "best_bin": {
+        "bin": "URV",
+        "var_set": "moderate+high-impact",
+        "nvar": 94,
+        "or": 2.87,
+        "ci95": [
+          2.008,
+          4.068
+        ],
+        "p": 2.22142245709378e-08
+      },
+      "singletons_mod_high": {
+        "nvar": 62,
+        "or": 3.837,
+        "ci95": [
+          2.253,
+          6.481
+        ],
+        "p": 1.62190624042324e-06
+      },
+      "singletons_high_impact": {
+        "nvar": 13,
+        "or": 7.612,
+        "ci95": [
+          2.496,
+          24.891
+        ],
+        "p": 0.00045844633855007
+      },
+      "urv_high_impact": {
+        "nvar": 16,
+        "or": 4.662,
+        "ci95": [
+          1.852,
+          11.905
+        ],
+        "p": 0.00128760004863548
+      },
+      "top_domains": [
+        {
+          "domain": "TPR-like_helical_dom_sf",
+          "transcript": "ENST00000457167",
+          "p": 4.219649676969546e-06
+        },
+        {
+          "domain": "J_dom_sf",
+          "transcript": "ENST00000457167",
+          "p": 7.082662003471262e-05
+        }
+      ],
+      "clingen_gcep_pre_hop2026": "Limited"
+    },
+    "supporting_primary_literature": {
+      "farhan2019_discovery_pmid": "31768050",
+      "elmaleh2026_e425k_hsp70_uncoupling_pmid": "41531269",
+      "elmaleh2026_mechanism_note": "NMR spectroscopy shows E425K disrupts J-domain-Hsp70 ATPase activation and client transfer while retaining TPR-domain TDP-43 holdase and Hsp70 C-terminal EEVD binding.",
+      "nakayama2026_neuropathology_pmid": "42362484",
+      "nakayama2026_context_note": "Screened 39 Japanese ALS cases and found n=1 heterozygous frameshift carrier (c.157_163del, p.Lys53Ter) neuropathologically diagnosed with endemic Kii ALS, whereas non-mutated ALS cases showed elevated DNAJC7 mRNA and protein compared with controls."
+    },
+    "depmap_and_tractability": {
+      "depmap_pan_median": -0.0638,
+      "depmap_pns_median": -0.0131,
+      "ot_is_essential": false,
+      "sm_tractability_count": 0,
+      "ab_tractability_count": 0,
+      "polarity_verdict": "AUGMENTATION_OR_STABILIZATION_ONLY_INHIBITION_CONTRAINDICATED",
+      "ctgov_als_trials_nov2026": 0
+    }
+  },
+  "sporadic_cns_omics_summary": {
+    "barretto2026_visium_mtc_l5_33v8": {
+      "diff_mean": -0.16251,
+      "p_perm_doubled": 0.019998,
+      "p_welch": 0.067698
+    },
+    "barretto2026_visium_lsc_vh_24v8": {
+      "diff_mean": -0.24463,
+      "p_perm_doubled": 0.080792,
+      "p_welch": 0.120057
+    },
+    "spiteri2025_victoria_prot_all": {
+      "diff": 0.04051,
+      "p_value": 0.723029,
+      "adj_p": 0.871046
+    },
+    "spiteri2025_victoria_prot_regions": {
+      "Mcx": {
+        "diff": 0.08653,
+        "p_value": 0.501949,
+        "adj_p": 0.699574
+      },
+      "cervical": {
+        "diff": -0.03926,
+        "p_value": 0.760185,
+        "adj_p": 0.98446
+      },
+      "Thor": {
+        "diff": 0.04312,
+        "p_value": 0.737485,
+        "adj_p": 0.87557
+      },
+      "lumbar": {
+        "diff": 0.07167,
+        "p_value": 0.577884,
+        "adj_p": 0.791177
+      }
+    },
+    "guise2024_single_mn_q99615": {
+      "ctl_vs_non_l2fc": -0.15408,
+      "bh_q": 0.797352,
+      "als_only_rho": -0.01971,
+      "als_only_p": 0.866719
+    },
+    "ruf2026_exc_linc00507": {
+      "mean_l2fc": 0.11356,
+      "p_exact": 0.554688
+    },
+    "nygc_bulk_deseq2": {
+      "motor_cortex_l2fc": 0.01501,
+      "motor_cortex_fdr": 0.44817,
+      "lumbar_l2fc": 0.0191,
+      "lumbar_fdr": 0.450821
+    },
+    "cis_pqtl_panels": "UNPROVEN_PANEL_ABSENT (absent from Western 2024 SOMAscan 7k, Sun 2023 Olink 3072, Yang 2021 SOMAscan 1.3k)"
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Bulk sporadic ALS CNS protein is unchanged (Spiteri 2025 all +0.0405, p=0.723, adj p=0.871; Guise 2024 single-MN Q99615 CTL_vs_NON -0.1541, BH q=0.797, ALS-only rho=-0.0197 p=0.867).",
+      "NYGC bulk DESeq2 (motor cortex +0.015 FDR=0.448; lumbar +0.019 FDR=0.451) and Ruf 2026 TDP-43-low Exc_LINC00507 (+0.114, exact p=0.555) are null."
+    ],
+    "opposite_or_companion_arms": [
+      "Loss-of-function risk polarity strictly contraindicates inhibition; supraphysiologic AAV J-domain co-chaperone overexpression carries stoichiometry-dependent Hsp70 ATPase bell-curve toxicity and DRG immunogenicity risks.",
+      "Chaperone augmentation does not directly prevent nuclear TDP-43 cryptic splicing (STMN2/UNC13A/KCNQ2) once TDP-43 nuclear clearance has occurred."
+    ],
+    "unmeasured_denominators": [
+      "DNAJC7 is absent from Western 2024 SOMAscan 7k, Sun 2023 Olink 3072, and Yang 2021 SOMAscan 1.3k cis-pQTL panels (UNPROVEN_PANEL_ABSENT).",
+      "0 experimental human DNAJC7 PDB structures and 0 ClinicalTrials.gov ALS trials exist as of Nov 2026; non-carrier sporadic TDP-43 augmentation sufficiency remains UNPROVEN_UNTESTED."
+    ],
+    "status_downgrades": [
+      "Placed in TIER_3_EXPLORATORY_DISCOVERY (KEEP_EXPLORATORY_UNPROVEN / UNPROVEN_UNTESTED; 4 unsolved hurdles) rather than Tier 2 because sporadic non-carrier augmentation efficacy and AAV stoichiometry/DRG safety are untested."
+    ],
+    "confounding_notes": [
+      "ClinGen GCEP classification was Limited prior to Hop et al. 2026 (17,919 ALS exomes, gene P=8.765e-8); Barretto MTC Layer 5 downward trend (-0.1625, exact doubled-perm p=0.0200, Welch p=0.0677) is nominal and not transcriptome-wide FDR-significant."
+    ]
+  }
+}
