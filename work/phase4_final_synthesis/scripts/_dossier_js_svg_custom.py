@@ -7,7 +7,7 @@ function renderMwcSarm1Svg(){
   const mapX = lg => xL + ((lg + 2.0) / 3.0) * W;
   const yAT = 54, yAB = 142, HA = yAB - yAT;
   const mapYA = mult => yAB - ((Math.log10(Math.max(0.05, Math.min(55, mult))) - Math.log10(0.05)) / (Math.log10(55) - Math.log10(0.05))) * HA;
-  const yBT = 180, yBB = 268, HB = yBB - yBT;
+  const yBT = 200, yBB = 288, HB = yBB - yBT;
   const mapYB = pct => yBB - ((Math.log10(Math.max(0.15, Math.min(100, pct))) - Math.log10(0.15)) / (Math.log10(100) - Math.log10(0.15))) * HB;
   const cGlue = 0.22, dLock = 6.5, binom8 = [1, 8, 28, 56, 70, 56, 28, 8, 1];
   const bexiRel = (u, L) => (Math.pow(1 + u/cGlue, 7) / (L * Math.pow(1 + 0.05*u, 8) + Math.pow(1 + u/cGlue, 8))) * (1 + L);
@@ -32,7 +32,8 @@ function renderMwcSarm1Svg(){
   }
   const y1x = mapYA(1.0).toFixed(1), yFlr = mapYB(1.0).toFixed(1), yGoFTop = mapYB(95.2).toFixed(1), yGoFEnd = mapYB(44.9).toFixed(1);
   const xDepCross = mapX(Math.log10(0.47)).toFixed(1), xResCross = mapX(Math.log10(0.066)).toFixed(1);
-  return `<svg viewBox="0 0 460 314" class="w-full h-auto block select-none" role="img" aria-label="Modeled 8-protomer SARM1 MWC and low-reserve washout sensitivity curves">
+  const xSpanMid = ((Number(xResCross) + Number(xDepCross)) / 2).toFixed(1);
+  return `<svg viewBox="0 0 460 334" class="w-full h-auto block select-none" role="img" aria-label="Modeled 8-protomer SARM1 MWC and low-reserve washout sensitivity curves">
     <text x="12" y="16" font-size="12.5" font-weight="700" fill="var(--foreground)">A. Fold vs Base: BEXi Spike (2.8x / 8-mer) vs T-Lock</text>
     <text x="${xR}" y="16" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--warning)">Sensitivity</text>
     <line x1="12" y1="31" x2="23" y2="31" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="2,2"/><text x="26" y="35" font-size="12.2" fill="var(--error)">8-mer (~45x)</text>
@@ -42,35 +43,41 @@ function renderMwcSarm1Svg(){
     <line x1="${xL}" y1="${yAT}" x2="${xL}" y2="${yAB}" stroke="var(--border)" stroke-width="1.2"/>
     <line x1="${xL}" y1="${yAB}" x2="${xR}" y2="${yAB}" stroke="var(--border)" stroke-width="1.2"/>
     <line x1="${xL}" y1="${y1x}" x2="${xR}" y2="${y1x}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,3"/>
-    <text x="${xL-5}" y="${mapYA(44.8).toFixed(1)}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--error)">45x</text>
-    <text x="${xL-5}" y="${mapYA(2.83).toFixed(1)}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--primary)">2.8x</text>
-    <text x="${xL-5}" y="${Number(y1x)+4}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">1x</text>
-    <text x="${xL-5}" y="${mapYA(0.1).toFixed(1)}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--success)">0.1x</text>
+    <text x="${xL-5}" y="${mapYA(44.8).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--error)">45x</text>
+    <text x="${xL-5}" y="${mapYA(2.83).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--primary)">2.8x</text>
+    <text x="${xL-5}" y="${y1x}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">1x</text>
+    <text x="${xL-5}" y="${mapYA(0.1).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--success)">0.1x</text>
     <polyline fill="none" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="2,2" points="${ptsH.join(' ')}"/>
     <polyline fill="none" stroke="var(--primary)" stroke-width="2.1" points="${ptsEmp.join(' ')}"/>
     <polyline fill="none" stroke="var(--warning)" stroke-width="1.9" stroke-dasharray="5,3" points="${ptsA.join(' ')}"/>
     <polyline fill="none" stroke="var(--success)" stroke-width="2.3" points="${ptsTL.join(' ')}"/>
     <circle cx="${mapX(Math.log10(0.30)).toFixed(1)}" cy="${mapYA(0.179).toFixed(1)}" r="3.8" fill="var(--success)"/>
     <text x="${(mapX(Math.log10(0.30))+12).toFixed(1)}" y="${(mapYA(0.179)-6).toFixed(1)}" font-size="12.2" font-family="monospace" font-weight="600" fill="var(--success)">~-82% @ 0.3x Kd</text>
-    <text x="12" y="165" font-size="12.4" font-weight="700" fill="var(--foreground)">B. Absolute NADase (%): Default L0=8 (Krus 1x) vs +NMNAT2 (L0=65)</text>
+    <text x="12" y="166" font-size="12.4" font-weight="700" fill="var(--foreground)">B. Absolute NADase (%): Default L0=8 vs +NMNAT2 (L0=65)</text>
+    <line x1="12" y1="182" x2="25" y2="182" stroke="var(--success)" stroke-width="2.1"/><text x="29" y="186" font-size="12.0" fill="var(--success)">Default L0=8</text>
+    <line x1="136" y1="182" x2="149" y2="182" stroke="var(--primary)" stroke-width="2.1" stroke-dasharray="4,2"/><text x="153" y="186" font-size="12.0" fill="var(--primary)">+NMNAT2 L0=65</text>
+    <line x1="278" y1="182" x2="291" y2="182" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="3,2"/><text x="295" y="186" font-size="12.0" fill="var(--warning)">ARM-GoF (~0.08%)</text>
     <line x1="${xL}" y1="${yBT}" x2="${xL}" y2="${yBB}" stroke="var(--border)" stroke-width="1.2"/>
     <line x1="${xL}" y1="${yBB}" x2="${xR}" y2="${yBB}" stroke="var(--border)" stroke-width="1.2"/>
     <line x1="${xL}" y1="${yFlr}" x2="${xR}" y2="${yFlr}" stroke="var(--error)" stroke-width="1" stroke-dasharray="3,2"/>
-    <text x="${xL-5}" y="${Number(yGoFTop)+4}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--warning)">95%</text>
-    <text x="${xL-5}" y="${(mapYB(11.1)+4).toFixed(1)}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--foreground)">11%</text>
-    <text x="${xL-5}" y="${Number(yFlr)+4}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--error)">1%</text>
-    <text x="${xL-5}" y="${mapYB(0.2).toFixed(1)}" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">0.2%</text>
+    <text x="${xL-5}" y="${yGoFTop}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--warning)">95%</text>
+    <text x="${xL-5}" y="${mapYB(11.1).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--foreground)">11%</text>
+    <text x="${xL-5}" y="${yFlr}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--error)">1%</text>
+    <text x="${xL-5}" y="${mapYB(0.2).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">0.2%</text>
     <polyline fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="3,2" points="${ptsGoF.join(' ')}"/>
-    <text x="${xR-2}" y="${(Number(yGoFEnd)+16).toFixed(1)}" text-anchor="end" font-size="12.2" font-family="monospace" fill="var(--warning)">ARM-GoF (~0.08%, &ge;36% floor)</text>
+    <text x="${xR-2}" y="${(Number(yGoFEnd)+16).toFixed(1)}" text-anchor="end" font-size="12.2" font-family="monospace" fill="var(--warning)">&ge;36% GoF floor</text>
     <polyline fill="none" stroke="var(--success)" stroke-width="2.1" points="${ptsDep.join(' ')}"/>
     <polyline fill="none" stroke="var(--primary)" stroke-width="2.1" stroke-dasharray="4,2" points="${ptsRes.join(' ')}"/>
     <circle cx="${xDepCross}" cy="${yFlr}" r="3.5" fill="var(--success)"/>
     <circle cx="${xResCross}" cy="${yFlr}" r="3.5" fill="var(--primary)"/>
     <line x1="${xResCross}" y1="${Number(yFlr)+9}" x2="${xDepCross}" y2="${Number(yFlr)+9}" stroke="var(--primary)" stroke-width="1.6"/>
-    <text x="${((Number(xResCross)+Number(xDepCross))/2 - 12).toFixed(1)}" y="${Number(yFlr)+23}" text-anchor="middle" font-size="12.2" font-family="monospace" font-weight="700" fill="var(--primary)">~2-7x if &alpha;&gt;0</text>
+    <line x1="${xResCross}" y1="${Number(yFlr)+5}" x2="${xResCross}" y2="${Number(yFlr)+13}" stroke="var(--primary)" stroke-width="1.5"/>
+    <line x1="${xDepCross}" y1="${Number(yFlr)+5}" x2="${xDepCross}" y2="${Number(yFlr)+13}" stroke="var(--primary)" stroke-width="1.5"/>
+    <rect x="${(Number(xSpanMid)-52).toFixed(1)}" y="${Number(yFlr)+12}" width="104" height="15" rx="3" fill="var(--card)" fill-opacity="0.92"/>
+    <text x="${xSpanMid}" y="${Number(yFlr)+23}" text-anchor="middle" font-size="12.0" font-family="monospace" font-weight="700" fill="var(--primary)">~2-7x if &alpha;&gt;0</text>
     <text x="${xR-2}" y="${(Number(yFlr)-6).toFixed(1)}" text-anchor="end" font-size="12.2" font-family="monospace" fill="var(--error)">&lt;1% floor</text>
     ${[-2,-1,0,1].map(g=>`<text x="${mapX(g).toFixed(1)}" y="${yBB+16}" text-anchor="middle" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">${Math.pow(10,g)}x</text>`).join('')}
-    <text x="248" y="306" text-anchor="middle" font-size="12.4" fill="var(--muted-foreground)">Unbound CNS [Inhibitor]/Kd (Default &alpha;=0 L0=8 &middot; Conditional &alpha;&gt;0 L0=65)</text>
+    <text x="248" y="326" text-anchor="middle" font-size="12.4" fill="var(--muted-foreground)">Unbound CNS [Inhibitor]/Kd (Default &alpha;=0 L0=8 &middot; Conditional &alpha;&gt;0 L0=65)</text>
   </svg>`;
 }
 

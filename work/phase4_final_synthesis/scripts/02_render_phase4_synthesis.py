@@ -127,7 +127,13 @@ def main() -> None:
             "nxt": (
                 r["discriminating_next_test"]
                 if r["discriminating_next_test"].startswith("NONE_")
-                else structure_dossier_card(acc_id, "nxt", sanitize_public_prose(clean_prose(r["discriminating_next_test"])))
+                else structure_dossier_card(
+                    acc_id,
+                    "nxt",
+                    sanitize_public_prose(clean_prose(r["discriminating_next_test"]))
+                    .replace("noting initial #1-#3 remain retired", "noting initial Windows #1-#3 are excluded")
+                    .replace("with 0 ALS trials)", "with 0 ALS trials as of Nov 2026)"),
+                )
             ),
         })
     js_cis = [
@@ -308,6 +314,10 @@ def main() -> None:
         n_datasets=len(js_datasets),
         n_pipelines=len(js_runs),
         n_runs=len(runs),
+        sub_rows=sub_rows,
+        ovl_rows=ovl_rows,
+        stat_rows=stat_rows,
+        ds_rows=ds_rows,
     )
     html_text = (
         html_head_stamped

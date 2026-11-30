@@ -62,7 +62,7 @@ BIO_EVIDENCE_PRIORITY: list[str] = [
 ]
 
 CROWDING_CLASS_MAP: dict[str, str] = {
-    "S06": "4 Ph1/2 Trials (incl. NB-9402 HV) + ASHA-624 Preclinical",
+    "S06": "4 Clinical Molecules (5 Ph1/2 Trials incl. NB-9402 HV) + ASHA-624 Preclinical",
     "C006": "0 ASO Trials (WO2023102548A1 · WO2024206195A1 · 2 Kv7 Openers)",
     "S07": "ILTOO ILT-101 Licensed (WO2021176044A1) · COYA 302 Ph2/3",
     "C001": "2 Clinical ASOs (4 Protocols) + Dual AAV-U7",
@@ -78,7 +78,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C014": "IND-Enabling CHMP7 ASO (Ionis/JHU WO2022072787A1)",
     "S09": "HEALEY Ph2/3 Selected (Ph2a C9 NCT04993755)",
     "C018": "IV C1q Ph2a NCT04569435 · Ph3 Ocular Fab ANX007",
-    "C019": "Oral Baricitinib Retired (PK/VTE) · Arm B JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials)",
+    "C019": "Oral Baricitinib Excluded (PK/VTE) · Arm B JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials as of Nov 2026)",
     "C020": "Ph2a C9 PD+ / NfL+ · VRG50635 Halted (Pulsed Untested)",
     "S02": "Discontinued (Ph2/3 Unreported)",
     "DN-14": "N=8 ALS Single-Dose Ph1b Done (ACTRN12622000927729)",

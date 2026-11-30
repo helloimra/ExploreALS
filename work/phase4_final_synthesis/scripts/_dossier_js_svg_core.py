@@ -111,7 +111,77 @@ function linkifyAcc(escapedStr, geneCtx){
     return full;
   });
 }
-function escLink(rawStr, geneCtx){ return linkifyAcc(esc(rawStr), geneCtx); }
+const GLOSSARY_ABBR = {
+  'CLSI EP09c': 'Clinical and Laboratory Standards Institute guideline for method-comparison and bias estimation across assays',
+  'ALSFRS-R': 'ALS Functional Rating Scale - Revised (0-48 clinical motor function score)',
+  'TT-SICI': 'Threshold-tracking short-interval intracortical inhibition (cortical motor excitability TMS metric)',
+  'LOEUF': 'Loss-of-function observed/expected upper-bound fraction (gnomAD gene intolerance; below 0.35 indicates strong constraint)',
+  'Kp,uu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
+  'Kpuu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
+  'NDEV': 'Neuron-derived extracellular vesicle isolated from CSF or blood for CNS target engagement',
+  'BEXi': 'Base-exchange inhibitor (orthosteric SARM1 prodrug that forms an NAD-mimetic adduct)',
+  'SDTC': 'Strength-duration time constant (peripheral axonal excitability measure of persistent Na+ conductance)',
+  'SICI': 'Short-interval intracortical inhibition (transcranial magnetic stimulation measure of cortical inhibition)',
+  'dPSI': 'Change in Percent Spliced In (difference in exon/junction inclusion fraction between conditions)',
+  '\u0394PSI': 'Change in Percent Spliced In (difference in exon/junction inclusion fraction between conditions)',
+  'CAFS': 'Combined Assessment of Function and Survival (joint clinical rank endpoint in ALS trials)',
+  'TSDR': 'Treg-specific demethylated region (epigenetic FOXP3 stability marker in regulatory T cells)',
+  'A3SS': 'Alternative 3-prime splice site',
+  'MUNE': 'Motor unit number estimation (electrophysiological measure of surviving motor units)',
+  'CMAP': 'Compound muscle action potential (distal motor nerve output amplitude)',
+  'pNfH': 'Phosphorylated neurofilament heavy chain (axonal injury biofluid biomarker)',
+  'sST2': 'Soluble ST2 (secreted decoy isoform of IL1RL1 that sequesters IL-33)',
+  'ST2L': 'Transmembrane ST2L (signaling IL-33 receptor isoform on regulatory T cells and glia)',
+  'NMD': 'Nonsense-mediated mRNA decay (cellular surveillance pathway degrading PTC-bearing transcripts)',
+  'EJC': 'Exon junction complex (protein mark deposited ~20-24 nt upstream of splice junctions that triggers NMD)',
+  'PTC': 'Premature termination codon (early stop codon causing truncation or NMD)',
+  'SSO': 'Splice-switching oligonucleotide (steric-blocking antisense oligo that redirects pre-mRNA splicing without RNA cleavage)',
+  'ASO': 'Antisense oligonucleotide',
+  'pLI': 'Probability of being loss-of-function intolerant (gnomAD metric; 0.90 or higher indicates strong haploinsufficiency constraint)',
+  'ISE': 'Intronic splicing enhancer (cis-regulatory motif promoting exon inclusion)',
+  'ISS': 'Intronic splicing silencer (cis-regulatory motif repressing exon inclusion)',
+  'IPA': 'Intronic polyadenylation (premature cleavage and polyadenylation inside an intron)',
+  'PAS': 'Polyadenylation signal (hexamer such as AATAAA directing transcript cleavage)',
+  'DSE': 'Downstream sequence element (GU/U-rich motif downstream of a polyadenylation site)',
+  'ALE': 'Alternative last exon (cryptic or alternative terminal exon ending a transcript)',
+  'LSV': 'Local splicing variation (set of alternative splice junctions sharing a reference exon in MAJIQ)',
+  'AVI': 'AlphaGenome Variant Impact score (in silico regulatory/splicing perturbation metric)',
+  'MWC': 'Monod-Wyman-Changeux concerted allosteric model (applied here to the 8-protomer SARM1 octamer)',
+  'DRF': 'Dose-range-finding study phase',
+  'OLE': 'Open-label extension study phase',
+  'DRR': 'Disease Rate Ratio (Bayesian primary progression ratio in HEALEY ALS platform trials)',
+  'DIA': 'Data-independent acquisition mass spectrometry proteomics',
+  'PRM': 'Parallel reaction monitoring (targeted quantitative mass spectrometry assay)',
+  'LIR': 'LC3-interacting region (autophagy receptor binding motif)',
+  'NfL': 'Neurofilament light chain (axonal injury biofluid biomarker)',
+  'VTE': 'Venous thromboembolism (deep-vein thrombosis or pulmonary embolism)',
+  'FVC': 'Forced vital capacity (respiratory spirometry metric)',
+};
+const GLOSSARY_RE = new RegExp('(?<![A-Za-z0-9_-])(?:' + Object.keys(GLOSSARY_ABBR).sort((a,b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch)).join('|') + ')(?![A-Za-z0-9_-])', 'g');
+function annotateAcronyms(html){
+  if(!html) return '';
+  const seen = new Set();
+  const parts = String(html).split(/(<a\\b[^>]*>[\\s\\S]*?<\\/a>|<[^>]+>)/g);
+  for(let i = 0; i < parts.length; i++){
+    if(!parts[i] || parts[i][0] === '<') continue;
+    parts[i] = parts[i].replace(GLOSSARY_RE, m => {
+      const k = (m === 'Kpuu') ? 'Kp,uu' : (m === '\u0394PSI' ? 'dPSI' : m);
+      const def = GLOSSARY_ABBR[m] || GLOSSARY_ABBR[k];
+      if(!def || seen.has(k)) return m;
+      seen.add(k);
+      return '<abbr title="' + esc(def) + '" tabindex="0" class="cursor-help underline decoration-dotted underline-offset-2">' + m + '</abbr>';
+    });
+  }
+  return parts.join('');
+}
+function escLink(rawStr, geneCtx){ return annotateAcronyms(linkifyAcc(esc(rawStr), geneCtx)); }
+function fmtVis(s){
+  return esc(String(s || '')
+    .replace(/(\\d)A\\b/g, (_, d) => d + ' \u00c5')
+    .replace(/->/g, '\u2192')
+    .replace(/<=/g, '\u2264')
+    .replace(/>=/g, '\u2265'));
+}
 function linkifyCisFlags(rawFlags){
   if(!rawFlags || rawFlags === 'NONE') return '<span class="text-[var(--muted-foreground)]">None</span>';
   return esc(rawFlags).replace(/\\b([A-Z0-9]{2,10})\\(/g, (m, g) => {
@@ -257,7 +327,7 @@ function renderCausalGrid(c, geneCtx){
 function renderEvidenceMatrix(ev, geneCtx){
   const meta = {
     log2fc: {hdr:'Effect Size: log2FC / \u0394log2CPM (-3.0 to +4.0, null = 0.0)', tL:'-3.0', tM:'0.0', tR:'+4.0', midPct:(3.0 / 7.0) * 100},
-    dpsi:   {hdr:'Cryptic / Isoform Junction Shift (\u0394PSI: 0.00 to 1.00)', tL:'0.00', tM:'0.50', tR:'1.00', midPct:50.0},
+    dpsi:   {hdr:'Cryptic / Isoform Junction Shift (\u0394PSI: 0.00 to 1.00)', tL:'0.00 (Null)', tM:'0.50', tR:'1.00', midPct:50.0},
     hr:     {hdr:'Survival Hazard Ratio (Log Scale: 0.12 to 3.00, null HR = 1.00)', tL:'0.12 (Benefit)', tM:'HR=1.0', tR:'3.00', midPct:((Math.log(1.0) - Math.log(0.12)) / (Math.log(3.0) - Math.log(0.12))) * 100},
     auc:    {hdr:'Biomarker / Pathway Discrimination (ROC-AUC: 0.50 null to 1.00)', tL:'0.50 (Null)', tM:'0.75', tR:'1.00', midPct:50.0},
   };
@@ -270,6 +340,13 @@ function renderEvidenceMatrix(ev, geneCtx){
       return Math.max(1, Math.min(99, ((Math.log(cHr) - Math.log(0.12)) / (Math.log(3.0) - Math.log(0.12))) * 100));
     }
     return Math.max(1, Math.min(99, ((Math.max(0.5, Math.min(1.0, num)) - 0.5) / 0.5) * 100));
+  };
+  const clampEdge = (k, v) => {
+    const num = Number(v);
+    if(k === 'log2fc') return num < -3.0 ? 'L' : (num > 4.0 ? 'R' : '');
+    if(k === 'dpsi') return num < 0.0 ? 'L' : (num > 1.0 ? 'R' : '');
+    if(k === 'hr') return num < 0.12 ? 'L' : (num > 3.0 ? 'R' : '');
+    return num < 0.5 ? 'L' : (num > 1.0 ? 'R' : '');
   };
   const toneVar = t => {
     if(t === 'clinical_benefit') return 'var(--success)';
@@ -288,6 +365,7 @@ function renderEvidenceMatrix(ev, geneCtx){
       const isPrior = r.tag === 'MODEL_PRIOR';
       const col = toneVar(r.tone || 'disease_loss');
       const ptPct = mapVal(k, r.val);
+      const edge = clampEdge(k, r.val);
       const hasCi = Array.isArray(r.ci) && r.ci.length === 2;
       let spanHtml = '';
       if(hasCi){
@@ -303,23 +381,26 @@ function renderEvidenceMatrix(ev, geneCtx){
       const glyph = isPrior
         ? `<div class="absolute rotate-45 bg-[var(--background)]" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;border:2px solid ${col}"></div>`
         : `<div class="absolute rounded-full" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;background:${col}"></div>`;
+      const edgeMark = edge === 'L'
+        ? `<span class="absolute left-0 top-0 font-mono text-xs font-bold leading-snug" style="color:${col}" title="Value extends below plotted track floor">&#9664;</span>`
+        : (edge === 'R' ? `<span class="absolute right-0 top-0 font-mono text-xs font-bold leading-snug" style="color:${col}" title="Value extends above plotted track ceiling">&#9654;</span>` : '');
       const survTag = r.tone === 'compensatory_or_survivor' ? '<span class="px-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs" title="Enriched in surviving residual neurons rather than causal pathogenic gain">Residual-Neuron Bias</span> ' : '';
       const pTag = isPrior ? '<span class="px-1 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs">Modeled</span> ' : '';
       return `<div class="py-1.5 border-b border-[var(--card-border)] last:border-b-0 space-y-1 text-xs">
         <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
           <span class="font-medium text-[var(--foreground)] break-words">${escLink(r.lbl, geneCtx)}</span>
-          <span class="font-mono whitespace-nowrap shrink-0">${survTag}${pTag}<strong>${esc(r.stat)}</strong> <span class="text-[var(--muted-foreground)]">(${esc(r.p)})</span></span>
+          <span class="font-mono whitespace-nowrap shrink-0">${survTag}${pTag}<strong>${fmtVis(r.stat)}</strong> <span class="text-[var(--muted-foreground)]">(${fmtVis(r.p)})</span></span>
         </div>
         <div class="relative w-full h-4 rounded bg-[var(--background)] border border-[var(--card-border)] overflow-hidden">
           <div class="absolute left-0 right-0 bg-[var(--card-border)]" style="top:7.5px;height:1px"></div>
           ${zeroPct>0.5?`<div class="absolute top-0 bottom-0 w-px bg-[var(--foreground)] opacity-45" style="left:${zeroPct.toFixed(1)}%"></div>`:''}
-          ${spanHtml}${glyph}
+          ${spanHtml}${glyph}${edgeMark}
         </div>
       </div>`;
     }).join('');
     groupsHtml += `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
       <div class="font-mono text-xs font-semibold text-[var(--muted-foreground)]">${meta[k].hdr}</div>
-      <div class="relative h-4 font-mono text-xs text-[var(--muted-foreground)] opacity-80">
+      <div class="relative h-4 font-mono text-xs text-[var(--muted-foreground)]">
         <span class="absolute left-0 top-0">${meta[k].tL}</span>
         <span class="absolute top-0" style="left:${meta[k].midPct.toFixed(1)}%;transform:translateX(-50%)">${meta[k].tM}</span>
         <span class="absolute right-0 top-0">${meta[k].tR}</span>
@@ -327,21 +408,28 @@ function renderEvidenceMatrix(ev, geneCtx){
       <div>${rowsHtml}</div>
     </div>`;
   });
-  const callouts = (ev.callouts || []).map(c => {
+  const calloutList = ev.callouts || [];
+  const callouts = calloutList.map(c => {
     const isP = c.tag === 'MODEL_PRIOR';
     const bdr = isP ? 'border-dashed border-[var(--warning)]' : 'border-[var(--card-border)]';
     return `<div class="p-2.5 rounded bg-[var(--background)] border ${bdr} flex flex-col justify-between gap-1 text-xs">
       <div class="text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(c.lbl, geneCtx)}</div>
       <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono pt-0.5">
-        <span class="font-bold text-[var(--foreground)]">${esc(c.stat)}</span>
-        <span class="${isP?'text-[var(--warning)]':'text-[var(--muted-foreground)]'}">${isP?'Modeled &middot; ':''}${esc(c.p)}</span>
+        <span class="font-bold text-[var(--foreground)]">${fmtVis(c.stat)}</span>
+        <span class="${isP?'text-[var(--warning)]':'text-[var(--muted-foreground)]'}">${isP?'Modeled &middot; ':''}${fmtVis(c.p)}</span>
       </div>
     </div>`;
   }).join('');
-  const leg = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--muted-foreground)] pb-0.5">
-    <span>&#9679; Empirical Data</span><span>&#9671; Modeled Estimate</span><span>&#9500;&#9472;&#9679;&#9472;&#9508; 95% CI (staged)</span><span>&#9472;&#9472;&#9679; Point stem (p/FDR)</span>
+  const cGrid = calloutList.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+  const leg = `<div class="space-y-1 pb-0.5 text-xs font-mono text-[var(--muted-foreground)]">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+      <span>&#9679; Empirical Data</span><span>&#9671; Modeled Estimate</span><span>&#9500;&#9472;&#9679;&#9472;&#9508; 95% CI (staged)</span><span>&#9472;&#9472;&#9679; Point stem (p/FDR)</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+      <span><span style="color:var(--primary)">&#9679;</span> Loss/Down</span><span><span style="color:var(--warning)">&#9679;</span> Gain/Cryptic Up</span><span><span style="color:var(--success)">&#9679;</span> Benefit</span><span><span style="color:var(--error)">&#9679;</span> Harm</span><span><span style="color:var(--muted-foreground)">&#9679;</span> Null</span>
+    </div>
   </div>`;
-  return `<div class="space-y-2.5">${leg}${groupsHtml}${callouts?`<div class="space-y-1.5"><div class="font-mono text-xs font-semibold text-[var(--muted-foreground)]">Biophysical, Correlation &amp; Power Metrics</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${callouts}</div></div>`:''}</div>`;
+  return `<div class="space-y-2.5">${leg}${groupsHtml}${callouts?`<div class="space-y-1.5"><div class="font-mono text-xs font-semibold text-[var(--muted-foreground)]">Biophysical, Correlation &amp; Power Metrics</div><div class="grid ${cGrid} gap-2">${callouts}</div></div>`:''}</div>`;
 }
 
 function cautionSummary(c){
@@ -390,8 +478,8 @@ function renderLocusSsoSvg(candId, sig){
   const L = 14, R = 446, W = R - L;
   const mapTop = p => L + ((p - sig.win_lo) / Math.max(1, sig.win_hi - sig.win_lo)) * W;
   const mapBot = p => L + ((p - sig.zoom_lo) / Math.max(1, sig.zoom_hi - sig.zoom_lo)) * W;
-  const dirTxt = sig.strand === '+' ? "5' -> 3' (+ strand)" : "3' <- 5' (- strand)";
-  let exSvg = '', snpSvg = '', zoomExSvg = '', ssoSvg = '';
+  const dirTxt = sig.strand === '+' ? "5' \u2192 3' (+ strand)" : "3' \u2190 5' (- strand)";
+  let exSvg = '', snpSvg = '', zoomBandSvg = '', zoomExSvg = '', zoomSnpSvg = '', ssoSvg = '';
   sig.exons.forEach((ex, idx) => {
     const x1 = Math.max(L, mapTop(ex.lo)), x2 = Math.min(R, mapTop(ex.hi)), xm = (x1 + x2) / 2;
     const col = ex.kind==='ce' ? 'var(--error)' : (ex.kind==='skip' ? 'var(--warning)' : 'var(--primary)');
@@ -421,8 +509,10 @@ function renderLocusSsoSvg(candId, sig){
     const dotY = 90;
     const ty = 105 + slot * 17;
     if(ty > maxSnpY) maxSnpY = ty;
+    const bgX = Math.max(L - 2, estL - 3), bgW = Math.min(W + 4, estW + 6);
     snpSvg += `<line x1="${sx.toFixed(1)}" y1="77" x2="${sx.toFixed(1)}" y2="${tickEnd}" stroke="var(--warning)" stroke-width="1.5"/>
       <circle cx="${sx.toFixed(1)}" cy="${dotY}" r="3.2" fill="var(--warning)"/>
+      <rect x="${bgX.toFixed(1)}" y="${ty-11}" width="${bgW.toFixed(1)}" height="14" rx="2" fill="var(--card)" fill-opacity="0.88"/>
       <text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${sAnchor}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(sn.lbl)}</text>`;
   });
   spanItems.forEach((sp, spIdx) => {
@@ -437,20 +527,13 @@ function renderLocusSsoSvg(candId, sig){
       <text x="${sm.toFixed(1)}" y="${spTxtY}" text-anchor="${sAnchor}" font-size="12.3" font-family="monospace" font-weight="600" fill="var(--warning)">${esc(sp.lbl)}</text>`;
   });
   const zoomLblY = Math.max(134, maxSnpY + 20);
-  const zoomPolyY = zoomLblY + 6;
-  const zoomAxisY = zoomPolyY + 10;
-  sig.exons.forEach((ex) => {
-    const col = ex.kind==='ce' ? 'var(--error)' : (ex.kind==='skip' ? 'var(--warning)' : 'var(--primary)');
-    if(ex.hi >= sig.zoom_lo && ex.lo <= sig.zoom_hi){
-      const zx1 = Math.max(L, mapBot(Math.max(ex.lo, sig.zoom_lo))), zx2 = Math.min(R, mapBot(Math.min(ex.hi, sig.zoom_hi)));
-      zoomExSvg += `<rect x="${zx1.toFixed(1)}" y="${zoomAxisY-6}" width="${Math.max(5, zx2-zx1).toFixed(1)}" height="12" rx="2" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="1.1"/>`;
-    }
-  });
+  const zoomPolyY = zoomLblY + 8;
+  const zoomAxisY = zoomPolyY + 22;
   const zt1 = Math.max(L, mapTop(sig.zoom_lo)), zt2 = Math.max(zt1 + 2, Math.min(R, mapTop(sig.zoom_hi)));
   const hasNotes = Boolean(sig.iv_notes);
   const rowH = hasNotes ? 68 : 48;
   const zSpans = sig.zoom_spans || [];
-  const startRowY = zoomAxisY + 14;
+  const startRowY = zoomAxisY + 22;
   let baseRowY = startRowY;
   if(cis.length === 0 && zSpans.length === 0){
     const emptyNote = sig.empty_cis_note || ('Isoform locus: ' + sig.chrom + ':' + sig.zoom_lo + '-' + sig.zoom_hi);
@@ -465,15 +548,16 @@ function renderLocusSsoSvg(candId, sig){
       const isWarn = c.st.startsWith('WARN');
       const bCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : ((isWarn || isFail) ? 'var(--error)' : 'var(--warning)');
       const cs = c.st.startsWith('CAUTION') ? cautionSummary(c) : null;
-      const stShort = c.st==='PASS_CLEAN_GE2MM' ? 'Clean (>=2mm)' : (isWarn ? 'Warn CNS Hit' : (isFail ? 'Fail 0-mm' : cs.short));
+      const stShort = c.st==='PASS_CLEAN_GE2MM' ? 'Clean (\u22652mm)' : (isWarn ? 'Warn CNS Hit' : (isFail ? 'Fail 0-mm' : cs.short));
       const ivNote = (sig.iv_notes && sig.iv_notes[String(c.rk)]) ? sig.iv_notes[String(c.rk)] : '';
       const barStroke = isWarn ? 'stroke="var(--foreground)" stroke-dasharray="2,2"' : (isFail ? 'stroke="var(--foreground)" stroke-width="1"' : '');
       const noteCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : ((isFail || isWarn) ? 'var(--error)' : 'var(--warning)');
       ssoSvg += `<g>${cs?`<title>${cs.tip}</title>`:''}
+        <line x1="${L}" y1="${y+5}" x2="${R}" y2="${y+5}" stroke="var(--card-border)" stroke-width="1.5"/>
         <rect x="${bx1.toFixed(1)}" y="${y}" width="${Math.max(12, bx2-bx1).toFixed(1)}" height="10" rx="3" fill="${bCol}" ${barStroke}/>
         <text x="${L}" y="${y+23}" font-size="12.5" font-family="monospace" font-weight="${c.lead?'700':'500'}" fill="var(--foreground)">${c.lead?'★ ':''}#${c.rk} ${esc(c.iv)}</text>
         <text x="${R}" y="${y+23}" text-anchor="end" font-size="12.4" font-family="monospace" font-weight="600" fill="${bCol}">${esc(stShort)}</text>
-        <text x="${L}" y="${y+39}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${c.len}bp · Tm=${c.tm}°C · max AVI=${c.avi}</text>
+        <text x="${L}" y="${y+39}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${c.len}bp \u00b7 Tm=${c.tm}\u00b0C \u00b7 max AVI=${c.avi}</text>
         ${ivNote?`<text x="${L}" y="${y+56}" font-size="12.2" fill="${noteCol}">&#9656; ${esc(ivNote)}</text>`:''}
       </g>`;
     });
@@ -483,6 +567,7 @@ function renderLocusSsoSvg(candId, sig){
       const zx1 = Math.max(L, mapBot(Number(zs.lo))), zx2 = Math.min(R, mapBot(Number(zs.hi)));
       const zCol = zs.tone==='clean' ? 'var(--success)' : (zs.tone==='hazard' ? 'var(--error)' : 'var(--warning)');
       ssoSvg += `<g>
+        <line x1="${L}" y1="${zy+4.5}" x2="${R}" y2="${zy+4.5}" stroke="var(--card-border)" stroke-width="1.5"/>
         <rect x="${zx1.toFixed(1)}" y="${zy}" width="${Math.max(12, zx2-zx1).toFixed(1)}" height="9" rx="2.5" fill="${zCol}" fill-opacity="0.78" stroke="${zCol}" stroke-dasharray="3,2"/>
         <text x="${L}" y="${zy+23}" font-size="12.4" font-weight="600" fill="${zCol}">${esc(zs.lbl)}</text>
         <text x="${L}" y="${zy+40}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(zs.sub || '')}</text>
@@ -490,15 +575,43 @@ function renderLocusSsoSvg(candId, sig){
     });
     baseRowY += zSpans.length * 54;
   }
-  const h = baseRowY + 8;
+  const bandBotY = Math.max(zoomAxisY + 12, baseRowY - 6);
+  sig.exons.forEach((ex) => {
+    const col = ex.kind==='ce' ? 'var(--error)' : (ex.kind==='skip' ? 'var(--warning)' : 'var(--primary)');
+    if(ex.hi >= sig.zoom_lo && ex.lo <= sig.zoom_hi){
+      const zx1 = Math.max(L, mapBot(Math.max(ex.lo, sig.zoom_lo))), zx2 = Math.min(R, mapBot(Math.min(ex.hi, sig.zoom_hi)));
+      const zw = Math.max(5, zx2 - zx1), zmid = zx1 + zw / 2;
+      const shortEx = String(ex.lbl || '').split('(')[0].trim();
+      const exAnchor = zmid < 120 ? 'start' : (zmid > 340 ? 'end' : 'middle');
+      const exTx = exAnchor === 'start' ? zx1 : (exAnchor === 'end' ? zx2 : zmid);
+      zoomBandSvg += `<rect x="${zx1.toFixed(1)}" y="${zoomAxisY}" width="${zw.toFixed(1)}" height="${(bandBotY - zoomAxisY).toFixed(1)}" fill="${col}" fill-opacity="0.06"/>
+        <line x1="${zx1.toFixed(1)}" y1="${zoomAxisY}" x2="${zx1.toFixed(1)}" y2="${bandBotY}" stroke="${col}" stroke-opacity="0.25" stroke-dasharray="2,2"/>
+        <line x1="${zx2.toFixed(1)}" y1="${zoomAxisY}" x2="${zx2.toFixed(1)}" y2="${bandBotY}" stroke="${col}" stroke-opacity="0.25" stroke-dasharray="2,2"/>`;
+      zoomExSvg += `<rect x="${zx1.toFixed(1)}" y="${zoomAxisY-6}" width="${zw.toFixed(1)}" height="12" rx="2" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="1.1"/>
+        <text x="${exTx.toFixed(1)}" y="${zoomAxisY-10}" text-anchor="${exAnchor}" font-size="12.0" font-weight="600" fill="${col}">${esc(shortEx)}</text>`;
+    }
+  });
+  snpItems.forEach((sn) => {
+    if(sn.pos >= sig.zoom_lo && sn.pos <= sig.zoom_hi){
+      const zsx = Math.max(L + 4, Math.min(R - 4, mapBot(sn.pos)));
+      zoomSnpSvg += `<line x1="${zsx.toFixed(1)}" y1="${zoomAxisY-6}" x2="${zsx.toFixed(1)}" y2="${bandBotY}" stroke="var(--warning)" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <circle cx="${zsx.toFixed(1)}" cy="${zoomAxisY}" r="3.0" fill="var(--warning)"/>`;
+    }
+  });
+  const h = baseRowY + 12;
   return `<svg viewBox="0 0 460 ${h}" class="w-full h-auto block select-none" role="img" aria-label="GRCh38 locus and steric SSO coordinate map">
-    <text x="${L}" y="15" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${esc(sig.chrom)}:${sig.win_lo.toLocaleString()}-${sig.win_hi.toLocaleString()} · ${esc(dirTxt)}</text>
+    <text x="${L}" y="15" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${esc(sig.chrom)}:${sig.win_lo.toLocaleString()}-${sig.win_hi.toLocaleString()} \u00b7 ${esc(dirTxt)}</text>
+    <polygon points="${zt1.toFixed(1)},77 ${zt2.toFixed(1)},77 ${R},${zoomPolyY} ${L},${zoomPolyY}" fill="var(--primary)" fill-opacity="0.06" stroke="var(--border)" stroke-dasharray="3,3"/>
     <line x1="${L}" y1="69" x2="${R}" y2="69" stroke="var(--border)" stroke-width="2.2"/>
     ${exSvg}${snpSvg}
-    <polygon points="${zt1.toFixed(1)},77 ${zt2.toFixed(1)},77 ${R},${zoomPolyY} ${L},${zoomPolyY}" fill="var(--primary)" fill-opacity="0.06" stroke="var(--border)" stroke-dasharray="3,3"/>
     <text x="${L}" y="${zoomLblY}" font-size="12.4" font-family="monospace" fill="var(--primary)">Zoom: ${esc(sig.chrom)}:${sig.zoom_lo.toLocaleString()}-${sig.zoom_hi.toLocaleString()} (1-based GRCh38)</text>
+    ${zoomBandSvg}
     <line x1="${L}" y1="${zoomAxisY}" x2="${R}" y2="${zoomAxisY}" stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.5"/>
-    ${zoomExSvg}${ssoSvg}
+    <line x1="${L}" y1="${zoomAxisY-3}" x2="${L}" y2="${zoomAxisY+3}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+    <line x1="${R}" y1="${zoomAxisY-3}" x2="${R}" y2="${zoomAxisY+3}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+    <text x="${L}" y="${zoomAxisY+15}" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${sig.zoom_lo.toLocaleString()}</text>
+    <text x="${R}" y="${zoomAxisY+15}" text-anchor="end" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${sig.zoom_hi.toLocaleString()}</text>
+    ${zoomExSvg}${zoomSnpSvg}${ssoSvg}
   </svg>`;
 }
 """

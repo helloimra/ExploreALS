@@ -189,8 +189,8 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("10.26508/lsa.202603939); (2) Pair intracellular", "10.26508/lsa.202603939; (3) Pair intracellular"),
     ],
     ("EALS-019", "verdict"): [
-        ("Arm A/B unbundling separates EALS-019 into two distinct arms: Arm A", "- Arm A (Oral Baricitinib 2-4 mg QD) Retired on CNS PK/VTE Limits: Arm A/B unbundling separates EALS-019 into two distinct arms. Arm A"),
-        ("null Ruf neuronal ISGs). Arm B", "null Ruf neuronal ISGs).\n- Arm B (Brain-Penetrant JAK2-Sparing JAK1/TYK2) Retained in Tier 4 Parked: Arm B"),
+        ("EALS-019 evaluates two distinct JAK/TYK2 arms. Arm A", "- EALS-019 Arm A (Oral Baricitinib 2-4 mg QD) Excluded on CNS PK/VTE Limits: Arm A"),
+        ("null Ruf neuronal ISGs. Arm B", "null Ruf neuronal ISGs.\n- Arm B (Brain-Penetrant JAK2-Sparing JAK1/TYK2) Tier 4 Parked Watchlist: Arm B"),
     ],
     ("EALS-019", "proves"): [
         ("Rank #2/107 in Bye 2025", "- Patient iPSC-MN Screen & Neuronal JAK2 APA: Rank #2/107 in Bye 2025"),

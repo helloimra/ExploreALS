@@ -12,12 +12,17 @@ function renderRepDag(){
   if(!box) return;
   const curFv = ((document.getElementById('rep-filter')||{}).value||'ALL');
   const curKey = repMode + '|' + curFv;
+  const dsCnt = (typeof DATA_DATASETS !== 'undefined') ? DATA_DATASETS.length : 44;
+  const runsArr = (typeof DATA_RUNS !== 'undefined') ? DATA_RUNS : [];
+  const flagCnt = runsArr.filter(r => r.flag).length || 8;
+  const stdCnt = Math.max(0, runsArr.length - flagCnt);
+  const evCnt = (typeof DATA_FORMULAS !== 'undefined') ? DATA_FORMULAS.length : 208;
   const nodes = [
-    {x:6,  y:12, w:148, h:46, title:'1. Open Datasets (44)', sub:'683 MB · SHA-256',     act:"datasets|ALL"},
-    {x:172,y:12, w:148, h:46, title:'2. Cohort Loaders',     sub:'12 Cohort Parsers',    act:"runs|COHORT"},
-    {x:338,y:12, w:148, h:46, title:'3. Analysis Pipeline',  sub:'8 Lead + 53 Runs',     act:"runs|ALL"},
-    {x:78, y:96, w:162, h:46, title:'4. 208 Records',        sub:'100% SHA-256 + OLS',   act:"evidence|ALL"},
-    {x:260,y:96, w:164, h:46, title:'5. Verification Suite', sub:'Citations + Off-Tgt',  act:"runs|SYNTH"}
+    {x:6,  y:12, w:148, h:46, title:`1. Open Datasets (${dsCnt})`, sub:'683 MB · SHA-256',         act:"datasets|ALL"},
+    {x:172,y:12, w:148, h:46, title:'2. Cohort Loaders',           sub:'12 Cohort Parsers',        act:"runs|COHORT"},
+    {x:338,y:12, w:148, h:46, title:'3. Analysis Pipeline',        sub:`${flagCnt} Lead + ${stdCnt} Runs`, act:"runs|ALL"},
+    {x:78, y:96, w:162, h:46, title:`4. ${evCnt} Records`,         sub:'100% SHA-256 + OLS',       act:"evidence|ALL"},
+    {x:260,y:96, w:164, h:46, title:'5. Verification Suite',       sub:'Citations + Off-Tgt',      act:"runs|SYNTH"}
   ];
   const rects = nodes.map(n => {
     const on = n.act === curKey;
@@ -129,6 +134,7 @@ function setRepMode(mode, keepFilter=false, skipRender=false){
   repMode = mode;
   document.querySelectorAll('.rep-mode-btn').forEach(b => {
     const on = b.getAttribute('data-rep-mode') === mode;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.className = 'rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
   });
   if(!keepFilter) populateRepFilterOptions();

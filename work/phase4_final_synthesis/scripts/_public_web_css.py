@@ -63,6 +63,7 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
+abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 2px; cursor: help; }
 b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
 button, select { text-transform: none; }
@@ -97,7 +98,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
     static_map: dict[str, tuple[int, str]] = {
         "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""),
         "antialiased": (5, "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale"),
-        "block": (10, "display:block"), "inline-block": (10, "display:inline-block"),
+        "block": (10, "display:block"), "inline": (10, "display:inline"), "inline-block": (10, "display:inline-block"),
         "flex": (10, "display:flex"), "grid": (10, "display:grid"), "table-cell": (10, "display:table-cell"),
         "hidden": (12, "display:none"),
         "relative": (14, "position:relative"), "absolute": (14, "position:absolute"), "sticky": (14, "position:sticky"), "fixed": (14, "position:fixed"),
@@ -119,8 +120,8 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "grid-cols-[268px_minmax(0,1fr)]": (20, "grid-template-columns:268px minmax(0,1fr)"),
         "w-full": (24, "width:100%"), "w-auto": (24, "width:auto"), "h-auto": (24, "height:auto"),
         "min-w-0": (25, "min-width:0px"), "min-h-0": (25, "min-height:0px"),
-        "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"),
-        "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"),
+        "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[560px]": (26, "max-width:560px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"),
+        "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"),
         "min-h-[520px]": (26, "min-height:520px"),
         "max-h-[290px]": (26, "max-height:290px"), "max-h-[420px]": (26, "max-height:420px"), "max-h-none": (27, "max-height:none"),
         "max-h-[68vh]": (26, "max-height:68vh"), "max-h-[74vh]": (26, "max-height:74vh"), "max-h-[78vh]": (26, "max-height:78vh"),

@@ -10,7 +10,7 @@ CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*['"]([^'"]+)['"]""")
 JS_QUOTED_STR_RE = re.compile(r"""['"]([A-Za-z0-9_:\-\[\]\(\)\./%]+(?:\s+[A-Za-z0-9_:\-\[\]\(\)\./%]+)*)['"]""")
 TAILWIND_LIKE_RE = re.compile(
     r"^(?:(?:sm|md|lg|xl|hover|focus|last):)?(?:"
-    r"kpi-btn|tab-btn|rep-mode-btn|antialiased|block|inline-block|flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
+    r"kpi-btn|tab-btn|rep-mode-btn|antialiased|block|inline|inline-block|flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
     r"top-\d+|bottom-\d+|left-0|right-\d+|inset-0|z-\d+|flex-1|flex-col|flex-wrap|flex-nowrap|shrink-0|"
     r"items-(?:start|center|baseline)|justify-between|grid-cols-[^\s]+|col-span-\d+|"
     r"(?:w|h)-(?:full|auto|px|0\.5|1|1\.5|2|2\.5|3|4)|min-[wh]-[^\s]+|max-[wh]-[^\s]+|overflow-[^\s]+|truncate|break-words|break-all|whitespace-nowrap|list-disc|"
@@ -269,7 +269,7 @@ def export_public_web_bundle(
         mpub = agy_head_re.sub(lambda _: head_bundle, mraw, count=1)
         mpub = mpub.replace("../CARBON_ALS_INTERACTIVE_EXPLORER.html", "../index.html")
         mpub = re.sub(
-            r'(<a id="explorer-back-link"[^>]+>&larr; Open in Full (?:52|53|55)-Hypothesis Explorer</a>)',
+            r'(<a id="explorer-back-link"[^>]+>&larr; Open in Full \d+-Hypothesis Explorer</a>)',
             r'<div class="flex flex-wrap items-center gap-2">\1 ' + THEME_BTN_HTML.replace("py-1.5", "py-1") + "</div>",
             mpub,
             count=1,

@@ -5,7 +5,7 @@ EXPLORER_JS_BODY = """
 const TRL_NUM = {TRL_6_PH2B_SUBGROUP_BIOLOGIC:6,TRL_5_HUMAN_ALS_PK_PD_PROVEN:5,TRL_4_ACTIVE_PH1_CLASS_OR_NCE:4,TRL_3_PRECLINICAL_SSO_COORDINATE:3,TRL_2_PRECLINICAL_MODALITY_DISCOVERY:2,TRL_1_TARGET_TOOL_PROBE_WATCHLIST:1,PROTOCOL_COMPANION_NA:0};
 const NYGC_GENE_TO_ID = {ATG4B:'EALS-034',KALRN:'EALS-035',PTPRT:'EALS-036',CELF5:'EALS-037',PRUNE2:'EALS-038',PFKP:'EALS-039',TRAPPC12:'EALS-040',ELK1:'EALS-041',DLGAP1:'EALS-042'};
 let selectedId = 'EALS-001';
-let selectedIvOrd = 5;
+let selectedIvOrd = 0;
 let activeTab = 'home';
 let activeQuick = 'ALL';
 let activeEpi = 'ALL';
@@ -43,7 +43,8 @@ function scrollViewportTo(elId, smooth=false){
     if(!elId){ window.scrollTo(0, 0); return; }
     const el = document.getElementById(elId);
     if(!el || !el.getBoundingClientRect){ window.scrollTo(0, 0); return; }
-    const topY = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 10));
+    const stickyPad = (window.innerWidth && window.innerWidth < 768) ? 64 : 10;
+    const topY = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - stickyPad));
     window.scrollTo({top: topY, left: 0, behavior: smooth ? 'smooth' : 'auto'});
   } catch(_e) {
     try { window.scrollTo(0, 0); } catch(_e2) {}
@@ -134,6 +135,7 @@ function renderUpdatesLog(){
   if(!feed || typeof DATA_UPDATES === 'undefined') return;
   document.querySelectorAll('[data-upd-cat]').forEach(b => {
     const on = b.getAttribute('data-upd-cat') === activeUpdCat;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.className = 'px-2 py-1 rounded border font-mono text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:border-[var(--primary)]');
   });
   const qEl = document.getElementById('upd-search');
@@ -154,7 +156,7 @@ function renderUpdatesLog(){
   feed.innerHTML = rows.length ? rows.map(u => {
     const gCtx = u.ids.find(x => x !== 'PORTFOLIO_WIDE' && !x.includes('.')) || 'EALS-001';
     const makeIdPill = aid => {
-      if(aid === 'PORTFOLIO_WIDE') return '<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">All 55 Hypotheses</span>';
+      if(aid === 'PORTFOLIO_WIDE') return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">All ${DATA_PORT.length} Hypotheses</span>`;
       if(aid.includes('.')){
         const sn = DATA_SUB.find(x => x.id === aid);
         return `<button type="button" data-open-dossier="${esc(aid)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-xs text-[var(--link)] cursor-pointer">${sn ? esc(sn.gene) + ' &middot; ' : ''}${esc(aid)} &rarr;</button>`;
@@ -178,17 +180,15 @@ function renderUpdatesLog(){
     }).join(' ');
     const openDet = q ? ' open' : '';
     return `<div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${updBorderCls(u.cat)} space-y-2 text-xs">
-      <div class="flex flex-wrap items-center justify-between gap-1.5">
-        <div class="flex flex-wrap items-center gap-1.5">
-          ${updCatBadge(u.cat)}
-          <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(u.dt)}${u.tag ? ' &middot; ' + esc(u.tag) : ''}${u.id ? ' &middot; ' + esc(u.id) : ''}</span>
-        </div>
-        <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(u.imp)}</span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        ${updCatBadge(u.cat)}
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(u.dt)}${u.tag ? ' &middot; ' + esc(u.tag) : ''}${u.id ? ' &middot; ' + esc(u.id) : ''}</span>
       </div>
-      <div class="font-semibold text-sm text-[var(--foreground)] leading-snug">${esc(u.hdr)}</div>
+      <h3 class="font-semibold text-sm text-[var(--foreground)] leading-snug">${esc(u.hdr)}</h3>
       <div class="flex flex-wrap items-center gap-1">${idPills}</div>
       <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1">
         <div class="font-mono font-semibold text-xs text-[var(--foreground)]">NET PORTFOLIO &amp; VALIDATION IMPACT</div>
+        ${u.imp ? `<div class="font-mono text-xs text-[var(--foreground)] leading-snug">${esc(u.imp)}</div>` : ''}
         ${formatProseParas(u.cons, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]')}
       </div>
       <details${openDet} class="rounded bg-[var(--card)] border border-[var(--card-border)] px-3 py-2.5">
@@ -295,7 +295,7 @@ function renderLensBar(){
     const cls = on
       ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
       : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:border-[var(--primary)]';
-    return `<button type="button" data-p-lens="${esc(l.k)}" aria-pressed="${on?'true':'false'}" class="px-2 py-0.5 rounded border font-mono text-xs cursor-pointer ${cls}">${esc(l.lbl)}</button>`;
+    return `<button type="button" data-p-lens="${esc(l.k)}" aria-pressed="${on?'true':'false'}" class="px-2 py-0.5 rounded border font-mono text-xs shrink-0 whitespace-nowrap cursor-pointer ${cls}">${esc(l.lbl)}</button>`;
   }).join('');
 }
 
@@ -397,17 +397,16 @@ function renderPortfolio(){
       hasNygc ? '<span class="px-1 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">NYGC 3-Region</span>' : ''
     ].filter(Boolean).join(' ');
     return `<tr tabindex="0" data-select-cand="${esc(r.id)}" aria-selected="${r.id===selectedId?'true':'false'}" class="cursor-pointer focus:bg-[var(--content)] ${active}">
-      <td class="py-2 px-2 font-mono tabular-nums whitespace-nowrap text-[var(--muted-foreground)]" title="Translational Priority #${r.rk} · Genetic & Pathology Evidence #${r.brk}"><div>${rkPrimary}</div>${rkSecondary}</td>
-      <td class="py-2 px-1.5 font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="ExploreALS Accession ${esc(r.id)}">${esc(r.id)}</td>
-      <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))} &middot; ${trackLabel(r.trk)}</div></td>
-      <td class="hidden xl:table-cell py-2 px-2 text-xs text-[var(--muted-foreground)] max-w-[220px] break-words" title="${esc(formatModality(r.mod))}">${esc(shortMod(r.mod))}</td>
+      <td class="py-2 px-2 font-mono tabular-nums whitespace-nowrap text-[var(--muted-foreground)]" title="Translational Priority #${r.rk} · Genetic & Pathology Evidence #${r.brk}"><div>${rkPrimary}</div>${rkSecondary}<div class="sm:hidden text-xs text-[var(--muted-foreground)]">${esc(r.id)}</div></td>
+      <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="ExploreALS Accession ${esc(r.id)}">${esc(r.id)}</td>
+      <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))}</div></td>
       <td class="py-2 px-1.5">${decBadge(r.dec, r.id)}</td>
       <td class="hidden lg:table-cell py-2 px-1.5 text-xs whitespace-nowrap">${esc(shortTier(r.tier))}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs whitespace-nowrap">${esc(shortTrl(r.trl))}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono tabular-nums text-right">${r.hcnt}</td>
       <td class="py-2 px-2 text-right whitespace-nowrap">${dosBtn}</td>
     </tr>`;
-  }).join('') : `<tr><td colspan="9" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
+  }).join('') : `<tr><td colspan="8" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderDetail(selHidden);
   syncKpiHighlight();
 }
@@ -461,7 +460,7 @@ function renderDetail(selHidden=false){
   lastSelHidden = selHidden;
   const r = DATA_PORT.find(x=>x.id===selectedId) || DATA_PORT[0];
   const hiddenBanner = selHidden
-    ? `<div class="p-2 rounded bg-[var(--background)] border border-dashed border-[var(--warning)] flex items-center justify-between gap-2 text-xs"><span class="text-[var(--warning)] font-mono">Pinned #${r.rk} ${esc(r.id)} is outside active filter</span><button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono cursor-pointer shrink-0">Show all (55)</button></div>`
+    ? `<div class="p-2 rounded bg-[var(--background)] border border-dashed border-[var(--warning)] flex items-center justify-between gap-2 text-xs"><span class="text-[var(--warning)] font-mono">Pinned #${r.rk} ${esc(r.id)} is outside active filter</span><button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono cursor-pointer shrink-0">Show all (${DATA_PORT.length})</button></div>`
     : '';
   const w = DATA_MONOGRAPHS[r.id];
   const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
@@ -526,7 +525,7 @@ function renderDetail(selHidden=false){
     : '';
   const candUpds = (typeof DATA_UPDATES !== 'undefined') ? DATA_UPDATES.filter(u => u.ids.includes(r.id) || u.ids.some(x => x.startsWith(r.id + '.'))) : [];
   const updDetailBtn = candUpds.length
-    ? `<button type="button" data-jump-updates="${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer" title="View living research updates for ${esc(r.id)}">&#8634; ${candUpds.length}</button>`
+    ? `<button type="button" data-jump-updates="${esc(r.id)}" aria-label="View ${candUpds.length} living research updates for ${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer" title="View living research updates for ${esc(r.id)}">&#8634; ${candUpds.length} Upd</button>`
     : '';
   const crowdChip = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="inline-block px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] break-words">${escLink(r.crowd, r.id)}</span>` : '';
   const prevBody = document.getElementById('p-detail-body');
@@ -540,7 +539,7 @@ function renderDetail(selHidden=false){
       <div class="text-sm font-semibold leading-snug">${esc(r.name)}</div>
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <span class="font-mono text-xs text-[var(--muted-foreground)]">${gPills || esc(trackLabel(r.trk))}</span>
-        <button type="button" data-open-dossier="${esc(r.id)}" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">${w?'Open Full Monograph &rarr;':`Open Full Dossier (${evRows.length}) &rarr;`}</button>
+        <button type="button" data-open-dossier="${esc(r.id)}" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">${w?'Open Full Monograph &rarr;':`Open Full Dossier &middot; ${evRows.length} Evid &rarr;`}</button>
       </div>
     </div>
     <div id="p-detail-body" class="p-3.5 pt-2.5 space-y-2 text-xs lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
@@ -690,6 +689,20 @@ function parseCisFlags(rawFlags){
   });
   return {items: Array.from(byGene.values()), extraNote: extraNote};
 }
+function ivStatusRank(st){
+  const s = String(st || '');
+  if(s === 'PASS_CLEAN_GE2MM') return 0;
+  if(s.startsWith('CAUTION')) return 1;
+  if(s.startsWith('WARN')) return 2;
+  return 3;
+}
+function sortCisRows(arr){
+  return [...arr].sort((a, b) => (Number(b.lead) - Number(a.lead)) || (ivStatusRank(a.st) - ivStatusRank(b.st)) || (a.ord - b.ord));
+}
+function defaultLeadIvOrd(){
+  const sorted = sortCisRows(DATA_CIS);
+  return sorted.length ? sorted[0].ord : 0;
+}
 function findBestIvOrd(raw){
   if(!raw) return 0;
   const q = String(raw).trim();
@@ -698,9 +711,9 @@ function findBestIvOrd(raw){
     if(DATA_CIS.some(x => x.ord === n)) return n;
   }
   const ql = q.toLowerCase();
-  const matches = DATA_CIS.filter(c => c.pid.toLowerCase() === ql || c.sc.toLowerCase() === ql || c.gene.toLowerCase() === ql);
+  const matches = sortCisRows(DATA_CIS.filter(c => c.pid.toLowerCase() === ql || c.sc.toLowerCase() === ql || c.gene.toLowerCase() === ql));
   if(!matches.length) return 0;
-  return (matches.find(c => c.lead) || matches[0]).ord;
+  return matches[0].ord;
 }
 function ivCellBox(lbl, val, isExact){
   const n = Number(val);
@@ -718,7 +731,7 @@ function renderIntervalDetail(rows){
   const gid = GENE_ENSG[c.gene] || '';
   const gnomUrl = gid ? `https://gnomad.broadinstitute.org/gene/${gid}?dataset=gnomad_r4` : '';
   const linkId = (c.pid && c.pid !== 'NONE') ? c.pid : String(c.sc).replace(/\\.[0-9]+$/, '');
-  const siblings = DATA_CIS.filter(x => x.gene === c.gene);
+  const siblings = sortCisRows(DATA_CIS.filter(x => x.gene === c.gene));
   const sibBar = siblings.map(s => {
     const on = s.ord === c.ord;
     const cls = on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
@@ -818,16 +831,16 @@ function renderIntervals(){
   const st = document.getElementById('iv-status').value;
   const orig = document.getElementById('iv-origin').value;
   const leadsOnly = document.getElementById('iv-leads').checked;
-  const rows = DATA_CIS.filter(c => {
+  const rows = sortCisRows(DATA_CIS.filter(c => {
     if(st!=='ALL' && c.st!==st) return false;
     if(orig!=='ALL' && c.o!==orig) return false;
     if(leadsOnly && !c.lead) return false;
     if(q && !queryMatchesIdOrText([c.sc], q, (c.sc===c.pid ? c.pid+' ' : '')+c.sc+' '+c.gene+' '+c.iv+' '+c.flags+' '+c.mode)) return false;
     return true;
-  });
-  if(!DATA_CIS.some(x => x.ord === selectedIvOrd)) selectedIvOrd = 5;
+  }));
+  if(!DATA_CIS.some(x => x.ord === selectedIvOrd)) selectedIvOrd = defaultLeadIvOrd();
   if(rows.length > 0 && !rows.some(x => x.ord === selectedIvOrd)){
-    selectedIvOrd = (rows.find(x => x.lead) || rows[0]).ord;
+    selectedIvOrd = rows[0].ord;
   }
   document.getElementById('iv-count').textContent = `${rows.length} / ${DATA_CIS.length}`;
   document.getElementById('iv-tbody').innerHTML = rows.length ? rows.map(c => {
@@ -889,13 +902,6 @@ function jumpToIntervals(pid){
   switchTab('intervals', 'push', pid ? '#intervals/' + encodeURIComponent(pid) : '#intervals');
 }
 
-function syncBackToTopBtn(){
-  const btn = document.getElementById('back-to-top-btn');
-  if(!btn) return;
-  const y = (typeof window !== 'undefined') ? (window.scrollY || window.pageYOffset || 0) : 0;
-  btn.classList.toggle('hidden', activeTab !== 'dossiers' || y <= 360);
-}
-
 function switchTab(tab, historyMode='push', explicitHash=''){
   const outgoingY = (typeof window !== 'undefined') ? Math.round(window.scrollY || window.pageYOffset || 0) : 0;
   if(!isRestoringHistory && historyMode === 'push' && historyInitialized && typeof history !== 'undefined' && history.state){
@@ -949,7 +955,6 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   } else {
     try { if(typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); } catch(_e) {}
   }
-  syncBackToTopBtn();
   commitHistory(historyMode, explicitHash);
 }
 
@@ -977,12 +982,13 @@ function restoreHistorySnapshot(snap){
   setValOf('iv-origin', snap.ivOrigin || 'ALL');
   const ivL = document.getElementById('iv-leads');
   if(ivL) ivL.checked = Boolean(snap.ivLeads);
-  if(snap.selectedIvOrd) selectedIvOrd = Number(snap.selectedIvOrd) || 5;
+  if(snap.selectedIvOrd) selectedIvOrd = Number(snap.selectedIvOrd) || defaultLeadIvOrd();
   if(typeof setRepMode === 'function' && snap.repMode){
     repMode = snap.repMode;
     populateRepFilterOptions();
     document.querySelectorAll('.rep-mode-btn').forEach(b => {
       const on = b.getAttribute('data-rep-mode') === repMode;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.className = 'rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
     });
   }
@@ -1212,6 +1218,30 @@ document.addEventListener('keydown', e => {
       return;
     }
   }
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    const rawA = e.target;
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    const moveRow = (selAttr, tbodyId, onSelect) => {
+      const tr = rawA && rawA.closest ? rawA.closest('tr[' + selAttr + ']') : null;
+      if(!tr || rawA !== tr) return false;
+      const tb = document.getElementById(tbodyId);
+      if(!tb) return false;
+      const list = Array.from(tb.querySelectorAll('tr[' + selAttr + ']'));
+      const i = list.indexOf(tr);
+      if(i < 0) return false;
+      const next = list[i + step];
+      if(!next) return false;
+      e.preventDefault();
+      const val = next.getAttribute(selAttr);
+      onSelect(val);
+      const nf = tb.querySelector('tr[' + selAttr + '="' + val + '"]');
+      if(nf && nf.focus) nf.focus();
+      return true;
+    };
+    if(moveRow('data-select-cand', 'p-tbody', v => selectCand(v, false))) return;
+    if(moveRow('data-select-iv', 'iv-tbody', v => selectInterval(v, false))) return;
+    if(moveRow('data-rep-select', 'rep-tbody', v => { selectedRepKey = v; renderReplicationWorkbench(); commitHistory('replace'); })) return;
+  }
   if(e.key !== 'Enter' && e.key !== ' ') return;
   const raw = e.target;
   const dgBtn = raw && raw.closest ? raw.closest('[data-rep-dag]') : null;
@@ -1282,7 +1312,6 @@ document.addEventListener('focusin', e => {
   if(btn) btn.click();
 });
 window.addEventListener('resize', () => { if(typeof syncDetailClamps === 'function') syncDetailClamps(); });
-window.addEventListener('scroll', syncBackToTopBtn, {passive: true});
 renderUpdatesLog(); renderContrastsTable(); renderPortfolio(); renderIntervals();
 if(typeof renderRepDag === 'function'){ renderRepDag(); renderRepOverlap(); setRepMode('runs'); initSandboxes(); }
 if(!syncFromHash(false)) switchTab('home', 'none');

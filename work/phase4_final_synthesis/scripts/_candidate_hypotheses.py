@@ -24,7 +24,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C006": (
         "KCNQ2 (ENSG00000075043) encodes the pore-forming Kv7.2 voltage-gated potassium channel subunit that generates the stabilizing M-current in motor neurons. "
-        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration (Pass-Clean lead Window #5 chr20:63442048-63442065(-) and ASO 13 trim Window #4 chr20:63442120-63442137(-)) aims to re-establish native Kv7.2 conductance."
+        "Nuclear TDP-43 loss induces in-frame exon-5 skipping (PMID:41174170), producing an NMD-escaping, ER-retained dominant-negative subunit (KCNQ2-DeltaE5) that lacks Trp236 and imposes a surface-channel-density ceiling on small-molecule openers; intrathecal steric splice restoration via Pass-Clean lead Window #5 chr20:63442048-63442065(-) and ASO 13 trim Window #4 chr20:63442120-63442137(-) aims to re-establish native Kv7.2 conductance."
     ),
     "C007": (
         "IL1RL1 (ENSG00000115602) encodes two opposing interleukin-33 receptor isoforms: membrane-bound ST2L, which drives protective Treg and microglial signaling, and secreted soluble sST2, an intron-8-polyadenylated decoy receptor. "
@@ -75,8 +75,8 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Distinct from systemic C3/C5 complement blockade, this exploratory hypothesis tests whether CNS-restricted, half-life-extended intrathecal C1q blockade protects vulnerable motor synapses without depleting systemic serum C1q or protective spinal C-boutons."
     ),
     "C019": (
-        "Arm A/B unbundling retires Arm A (oral Baricitinib 2-4 mg QD, CHEMBL2105759) as PK/safety-falsified (3.804 nM ALS CSF vs ~35-50 nM cellular IC50, 90% peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
-        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, PD-only NCT06976268 with 0 ALS trials) gated on preserving cell-autonomous neuronal TBK1->IFN-beta->PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
+        "EALS-019 evaluates two distinct JAK/TYK2 arms. Arm A (oral baricitinib 2-4 mg QD, CHEMBL2105759) is excluded on CNS PK and safety limits (3.804 nM ALS CSF vs. ~35-50 nM cellular IC50, ~90% modeled peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
+        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, PD-only NCT06976268 with 0 ALS trials as of Nov 2026) gated on preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
         "Apilimod (CHEMBL4297643; clinical dimesylate salt AIT-101) is a potent lipid kinase inhibitor of endolysosomal PIKfyve (ENSG00000115020), which synthesizes PI(3,5)P2 to regulate autophagosome-lysosome fusion and unconventional secretory clearance. "
@@ -88,7 +88,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C022": (
         "DNAJB2 (ENSG00000135924, HSJ1) encodes a neuronal Hsp40 co-chaperone with two alternatively spliced isoforms: cytosolic DNAJB2a (ENST00000392086), which clears misfolded ubiquitylated TDP-43, and intron-9-retaining ER-prenylated DNAJB2b, with recessive human loss-of-function mutations (OMIM 614881) causing distal motor neuropathy and juvenile ALS. "
-        "Backed by human cortical oligodendrocyte, Ruf 2026 TDP-43-low neuronal, cervical spinal cord, and C9-FTD cortical homogenate DIA loss (with a nominal synaptosomal trend), this hypothesis benchmarks AAV-DNAJB2a cDNA augmentation against promoted Pass Clean internal intron-9 ISS/IPA-competition Window #1 chr2:219285574-219285591(+) (max AVI=24.58, sparing the 3' splice site and mature DNAJB2b ERAD)."
+        "Backed by human cortical oligodendrocyte, Ruf 2026 TDP-43-low neuronal, cervical spinal cord, and C9-FTD cortical homogenate DIA loss (with a nominal synaptosomal trend), this hypothesis benchmarks AAV-DNAJB2a cDNA augmentation against lead Pass-Clean internal intron-9 ISS/IPA-competition Window #1 chr2:219285574-219285591(+) (max AVI=24.58, sparing the 3' splice site and mature DNAJB2b ERAD)."
     ),
     "C023": (
         "YKT6 (ENSG00000106636) encodes an autoinhibited Longin R-SNARE required for ER-to-Golgi and autophagosome membrane fusion that harbors an exome-wide rare human ALS missense risk variant (p.Tyr64Cys, rs138273846, PMID:41917433) whose homozygosity causes human neurodevelopmental disease via partial LoF disrupting autophagic flux (PMID:38522068), alongside TDP-43 3'-UTR lengthening and PTAR1 Exon-2 skipping. "
@@ -148,7 +148,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-04": (
         "CELF5 (ENSG00000161082) encodes a brain- and motor-system-restricted CUGBP Elav-like RNA-binding factor that regulates neuron-specific alternative splicing. "
-        "Depletion of nuclear TDP-43 induces inclusion of a conditional 108-bp nonsense-mediated-decay cryptic exon (with differential CELF5 splicing also reported at LeafCutter cluster chr19:clu_25763_+ [Table 6 row 228] in Australian ID-MND sporadic ALS patient iPSC motor neurons, where unreported cluster coordinates leave overlap with this specific junction unresolved); intrathecal steric splice-switching aims to prevent secondary RNA-processing collapse downstream of TDP-43 loss."
+        "Depletion of nuclear TDP-43 induces inclusion of a conditional 108-bp nonsense-mediated-decay cryptic exon. Differential CELF5 splicing is also reported at LeafCutter cluster chr19:clu_25763_+ (Table 6 row 228) in Australian ID-MND sporadic ALS patient iPSC motor neurons, where unreported cluster coordinates leave overlap with this specific junction unresolved; intrathecal steric splice-switching aims to prevent secondary RNA-processing collapse downstream of TDP-43 loss."
     ),
     "DN-05": (
         "PRUNE2 (ENSG00000106772) encodes a large BNIP2-homology neuronal protein whose C-terminal BCH domain is homologous to RhoA-inhibiting BNIP2-XL in cell-line models (PMID:18445682). "
@@ -160,11 +160,11 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-07": (
         "TRAPPC12 (ENSG00000171853) encodes an outer subunit of the TRAPPIII tethering complex involved in ER-to-Golgi transport and autophagosome assembly (recessive PEBAS OMIM 617669) upstream of YKT6. "
-        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon functions as an internal 13-exon cassette (+42.0% in TDP-43-KD), and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified); steric dual-site 3'-splice-site blockade via promoted Pass-Clean Window #3 (chr2:3457781-3457800(+)) tests whether selective full-length trafficking rescue is achievable."
+        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0% in TDP-43-KD) functions as an internal 13-exon cassette, and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified). Steric dual-site 3'-splice-site blockade via lead Pass-Clean Window #3 at chr2:3457781-3457800(+) tests whether selective full-length trafficking rescue is achievable."
     ),
     "DN-08": (
         "ELK1 (ENSG00000126767, non-PAR Xp11.23) encodes an ERK-responsive ETS transcription factor with compartment-dependent roles: nuclear SRF co-activation supports neuronal survival, whereas dendritic ELK1 translation promotes apoptosis. "
-        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751); replacing retired Warn gapmers (Window #1 CTNNB1/GTF3C1/XPO4), Pass-Clean 19-nt steric distal-PAS/DSE Window #3 chrX:47631600-47631618(-) (0/9 direct PAS hexamer overlap, requiring 3'-RACE) benchmarks against cytoplasmic 3'-extension siRNA with Exon 1-6 counter-screens to resolve net functional direction."
+        "TDP-43 loss derepresses a 3.90-kb terminal 3'-UTR extension that increases neuronal ELK1 protein (PMID:41120751). With RNase H1 gapmers excluded on constrained off-target hits (Window #1: CTNNB1/GTF3C1/XPO4), Pass-Clean 19-nt steric distal-PAS/DSE Window #3 at chrX:47631600-47631618(-) (0/9 direct PAS hexamer overlap, requiring 3'-RACE) benchmarks against cytoplasmic 3'-extension siRNA with Exon 1-6 counter-screens to resolve net functional direction."
     ),
     "DN-09": (
         "DLGAP1 (ENSG00000170579, GKAP) encodes a core postsynaptic density scaffold linking glutamate receptor-associated PSD-95 complexes to Shank cytoskeleton assemblies. "
@@ -208,15 +208,15 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-19": (
         "L-Serine is an obligate substrate of serine palmitoyltransferase proposed to competitively suppress neurotoxic 1-deoxysphingolipids in sporadic ALS, whereas specific gain-of-function SPTLC1/SPTLC2 ALS variants impair ORMDL feedback and motivate a proposed prospective genetic/sphingolipid screening safeguard (PMID:34059824; PMID:43025655). "
-        "Because fixed 2.5 uM library screening adds only +0.625% atop ~400 uM basal media L-serine and zero randomized placebo-controlled sporadic ALS trials have completed (NCT01835782; NCT03580616), this exploratory hypothesis tests physiological low-serine dose-response and biomarker-monitored supplementation."
+        "Because fixed 2.5 uM library screening adds only +0.625% atop ~400 uM basal media L-serine and zero randomized placebo-controlled sporadic ALS trials have completed as of Nov 2026 (NCT01835782; NCT03580616), this exploratory hypothesis tests physiological low-serine dose-response and biomarker-monitored supplementation."
     ),
     "L01": (
-        "CGAS (ENSG00000164430, UniProt Q8N884) encodes cyclic GMP-AMP synthase, the upstream cytosolic DNA sensor activated by TDP-43-triggered mitochondrial DNA leakage (PMID:33031745) and nuclear DNA damage/retroelement cDNA to synthesize 2'3'-cGAMP and engage STING1 while sparing cell-autonomous neuronal TBK1->IFN-beta->PSMB8 clearance of monomeric TDP-43 (PMID:42834122). "
+        "CGAS (ENSG00000164430, UniProt Q8N884) encodes cyclic GMP-AMP synthase, the upstream cytosolic DNA sensor activated by TDP-43-triggered mitochondrial DNA leakage (PMID:33031745) and nuclear DNA damage/retroelement cDNA to synthesize 2'3'-cGAMP and engage STING1 while sparing cell-autonomous neuronal TBK1-IFN-beta-PSMB8 clearance of monomeric TDP-43 (PMID:42834122). "
         "Anchored by covariate-adjusted spinal cord ALS-Glia upregulation, human loss-of-function tolerance (gnomAD v4.1 LOEUF=1.529), and 2.41A active-site crystal structures (PDB 6MJW, PMID:31113940), this exploratory hypothesis tests brain-penetrant human-selective active-site cGAS inhibition across sporadic and C9orf72 ALS microglia-motor neuron co-cultures against microgliosis confounding, human-mouse pocket divergence, and co-sensor IFI16 redundancy."
     ),
     "L02": (
         "NADSYN1 (ENSG00000172890, UniProt Q6IA69) encodes glutamine-dependent NAD+ synthetase (PDB 6OFB, 2.84A octamer, PMID:31911602), which catalyzes the terminal de novo biosynthesis and Preiss-Handler amidation of NaAD to NAD+ upstream of SARM1 axonolysis, with bi-allelic loss of function causing congenital NAD deficiency (VCRL3, OMIM 618845, PMID:31883644). "
-        "Backed by pan-CNS human sporadic ALS protein depletion across all four Spiteri 2025 regions (PMID:41028049), covariate-adjusted NYGC motor cortex loss, and TDP-43-induced Intron-15 retention immediately upstream of Exon 16 (which houses six catalytic NaAD+/AMP contacts), this exploratory hypothesis tests steric Intron-15 rescue under physiological low-nicotinamide conditions against NAMPT->NMNAT2 salvage redundancy."
+        "Backed by pan-CNS human sporadic ALS protein depletion across all four Spiteri 2025 regions (PMID:41028049), covariate-adjusted NYGC motor cortex loss, and TDP-43-induced Intron-15 retention immediately upstream of Exon 16 (which houses six catalytic NaAD+/AMP contacts), this exploratory hypothesis tests steric Intron-15 rescue under physiological low-nicotinamide conditions against NAMPT-to-NMNAT2 salvage redundancy."
     ),
     "L03": (
         "CYFIP2 (ENSG00000055163, UniProt Q96F07) encodes an extremely constrained subunit of the Rac1-regulated WAVE regulatory complex (gnomAD v4.1 pLI=1.000, LOEUF=0.274, mis_z=6.94; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WRC PDB 3P8C, PMID:21107423) governing dendritic and axonal actin remodeling. "
