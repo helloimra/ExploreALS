@@ -201,7 +201,7 @@ function formatHurdle(code){
   return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
 }
 function formatPrior(code){
-  if(!code || code === 'NONE') return 'None: Direct empirical data only';
+  if(!code || code === 'NONE') return 'Empirical data (no quantitative PK-PD or biophysical model)';
   return String(code)
     .replace(/^COARSE_PRIOR_ONLY:/, '')
     .replace(/Pgp_BCRP_effluxed_Kpuu_le_1_unbound_human_CNS_peak_15_to_30nM_from_NDA020599_Cu_plasma_22\\.2_to_29\\.6nM/g, 'P-gp/BCRP-effluxed Kp,uu <= 1.0 unbound human CNS peak (~15–30 nM, <=50 nM) from NDA 020599 estimated Cu,plasma (22.2–29.6 nM)')
@@ -239,13 +239,13 @@ function formatPrior(code){
     .replace(/Intron5/g, 'Intron-5')
     .replace(/intron9/g, 'Intron-9')
     .replace(/3UTR/g, "3'-UTR")
-    .replace(/retired_window3/g, 'retired Window #3')
+    .replace(/retired_window3/g, 'excluded Window #3')
     .replace(/_/g, ' ');
 }
 function formatModality(s){
   if(!s) return '';
   const raw = String(s);
-  const out = !raw.includes('_') ? raw : raw
+  const out = (!raw.includes('_') ? raw : raw
     .replace(/^Dropped_Failed_Human_ALS_Clinical_Regimen_/, 'Dropped (Failed Human ALS RCT): ')
     .replace(/^Dropped_PK_or_Safety_Infeasible_Regimen_/, 'Dropped (Infeasible Human CNS PK / Safety): ')
     .replace(/^Dropped_Confounded_Postmortem_Transcriptomic_Target_/, 'Dropped (Assay-Confounded Screen Hit): ')
@@ -261,7 +261,11 @@ function formatModality(s){
     .replace(/LINE1_RT/g, 'LINE-1 RT').replace(/TPN101/g, 'TPN-101').replace(/JAK2_Sparing/g, 'JAK2-Sparing')
     .replace(/ldIL2/g, 'ld-IL-2').replace(/CTLA4Ig/g, 'CTLA4-Ig').replace(/IL2/g, 'IL-2').replace(/ALSFRSR/g, 'ALSFRS-R').replace(/N137/g, 'N=137').replace(/24wk/g, '24-wk')
     .replace(/Brain_Penetrant/g, 'Brain-Penetrant').replace(/Low_Dose/g, 'Low-Dose')
-    .replace(/_/g, ' ');
+    .replace(/NON_CARRIER/g, 'non-carrier')
+    .replace(/_/g, ' '))
+    .replace(/\\b1485bp\\b/g, '1,485-bp')
+    .replace(/\\bIntron15\\b/g, 'Intron-15')
+    .replace(/\\bPreissHandler\\b/g, 'Preiss-Handler');
   return out
     .replace(/(#[1-9]\\s+chr[0-9XY]+:)/g, m => 'Window ' + m)
     .replace(/\\b(Window|Windows|Trim)\\s+Window\\s+(#[1-9]\\b)/gi, (_, p, w) => p + ' ' + w)
@@ -624,7 +628,7 @@ function renderSummaryDomainPanels(r){
   if(cisRows.length){
     const jumpBtn = isFull
       ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 (Splice Windows) &rarr;</button>`
-      : (location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect in Tab 3 (Splice Windows) &rarr;</a>` : '');
+      : (location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : '');
     out += `<div id="sec-cis" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <h3 class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</h3>
@@ -653,11 +657,18 @@ function renderSummaryDomainPanels(r){
       </table></div>
       <div class="text-[var(--muted-foreground)] font-mono text-xs pt-1 border-t border-[var(--card-border)]">Key: mRNA = spliced 0-mm&middot;1-mm&middot;wobble genes &middot; pre = pre-mRNA 0-mm / 1-mm(&le;50bp SS) / wobble / 2-mm(&le;25bp) / 1-nt bulge / 18-nt sub-core (1-based GRCh38 target windows).</div></div>`;
   }
-  if(!isFull && location.protocol !== 'about:' && (['EALS-014','EALS-015','EALS-023','EALS-017','EALS-018'].includes(r.id) || /^EALS-0(?:3[4-9]|4[0-2])$/.test(r.id))){
-    out += `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex items-center justify-between gap-2 flex-wrap text-xs">
-      <span class="text-[var(--muted-foreground)]">Interactive single-gene subunit cards &amp; 3-region NYGC RNA-seq profiles are available in the full 5-view Explorer.</span>
-      <a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono cursor-pointer">Open in Full Explorer &rarr;</a>
-    </div>`;
+  if(!isFull && location.protocol !== 'about:'){
+    const isSubCand = ['EALS-014','EALS-015','EALS-023','EALS-017','EALS-018'].includes(r.id);
+    const isNygcCand = /^EALS-0(?:3[4-9]|4[0-2])$/.test(r.id);
+    if(isSubCand || isNygcCand){
+      const panelNote = isSubCand
+        ? 'Interactive single-gene subunit cards are available in the full 5-view Explorer.'
+        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 5-view Explorer.';
+      out += `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex items-center justify-between gap-2 flex-wrap text-xs">
+        <span class="text-[var(--muted-foreground)]">${panelNote}</span>
+        <a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono cursor-pointer">Open in Full Explorer &rarr;</a>
+      </div>`;
+    }
   }
   const subRows = isFull ? DATA_SUB.filter(x => x.par === r.id) : [];
   if(subRows.length){
@@ -787,14 +798,16 @@ function renderDossierSidebar(){
   const nT12 = DATA_PORT.filter(r => r.tier === 'TIER_1_ACTIONABLE_NOW' || r.tier === 'TIER_2_FOCUSED_GATE_FIRST').length;
   const nT3 = DATA_PORT.filter(r => r.tier === 'TIER_3_EXPLORATORY_DISCOVERY').length;
   const nT4 = DATA_PORT.filter(r => r.tier === 'TIER_4_PARKED_INSUFFICIENT_EVIDENCE').length;
-  const nBio = DATA_PORT.filter(r => r.tier === 'BIOMARKER_BENCHMARK_ONLY' || r.tier === 'COMPANION_PROTOCOL_ONLY').length;
+  const nBenchOnly = DATA_PORT.filter(r => r.tier === 'BIOMARKER_BENCHMARK_ONLY').length;
+  const nProtoOnly = DATA_PORT.filter(r => r.tier === 'COMPANION_PROTOCOL_ONLY').length;
+  const nBio = nBenchOnly + nProtoOnly;
   const nDrop = DATA_PORT.filter(r => r.tier === 'DROPPED_FALSIFIED_EXCLUDED').length;
   const sliceDefs = [
     ['ALL', 'All', 'Show all candidates'],
     ['T12', nT1 ? `T1/2 (${nT12})` : `T2 (${nT12})`, 'Tier 2 Validation Gate leads'],
     ['WATCH', `T3 (${nT3})`, 'Tier 3 Exploratory Discovery'],
     ['PARK', `T4 (${nT4})`, 'Tier 4 Parked Watchlist'],
-    ['BIO', `Bio/PD (${nBio})`, '7 Benchmark/Biomarker verdicts + 1 Exploratory PD Protocol (EALS-005)'],
+    ['BIO', `Bio/PD (${nBio})`, `${nBenchOnly} Benchmark/Biomarker verdicts + ${nProtoOnly} Exploratory PD Protocol`],
     ['DROP', `Drop (${nDrop})`, 'Excluded regimens'],
   ];
   const sBar = document.getElementById('d-slice-bar');
@@ -814,7 +827,7 @@ function renderDossierSidebar(){
   }
   const dSearchQ = ((document.getElementById('d-search') || {}).value || '').trim();
   const dSearchLow = dSearchQ.toLowerCase();
-  const SHORT_NAV_NAME = {'EALS-030':'SARM1','EALS-031':'Aldesleukin','EALS-001':'UNC13A','EALS-006':'KCNQ2','EALS-002':'STMN2','EALS-007':'IL1RL1 / sST2','EALS-015':'SCFD1 / G2E3','EALS-014':'CHMP7 / CHMP2B','EALS-018':'C1q (C1QA/B/C)','EALS-016':'FBXL5 / IRP2','EALS-020':'Apilimod','EALS-019':'JAK1/TYK2 (Baric. Ret.)','EALS-026':'CuATSM','EALS-005':'TMS / SDTC PD','EALS-032':'Methylcobalamin','EALS-017':'CHIT1 / GPNMB','EALS-027':'Mycophenolate','EALS-029':'Lonafarnib'};
+  const SHORT_NAV_NAME = {'EALS-030':'SARM1','EALS-031':'Aldesleukin','EALS-001':'UNC13A','EALS-006':'KCNQ2','EALS-002':'STMN2','EALS-007':'IL1RL1 / sST2','EALS-015':'SCFD1 / G2E3','EALS-014':'CHMP7 / CHMP2B','EALS-018':'C1q (C1QA/B/C)','EALS-016':'FBXL5 / IRP2','EALS-020':'Apilimod','EALS-019':'Selective JAK1 / TYK2','EALS-026':'CuATSM','EALS-005':'TMS / SDTC PD','EALS-032':'Methylcobalamin','EALS-017':'CHIT1 / GPNMB','EALS-027':'Mycophenolate','EALS-029':'Lonafarnib'};
   const mkBtn = r => {
     const isPilot = Boolean(DATA_MONOGRAPHS[r.id]);
     const on = r.id === dossierId;
@@ -854,7 +867,7 @@ function renderDossierSidebar(){
   if(t2.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T2 &middot; Validation Gate (${t2.length})</div>` + t2.map(mkBtn).join('');
   if(t3.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--warning)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T3 &middot; Discovery (${t3.length})</div>` + t3.map(mkBtn).join('');
   if(t4.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--muted-foreground)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T4 &middot; Parked Watchlist (${t4.length})</div>` + t4.map(mkBtn).join('');
-  if(bm.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Biomarkers &amp; Calibrators (${bm.length})</div>` + bm.map(mkBtn).join('');
+  if(bm.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Biomarkers &amp; Benchmarks (${bm.length})</div>` + bm.map(mkBtn).join('');
   if(dr.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--error)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Falsified (${dr.length})</div>` + dr.map(mkBtn).join('');
   const nav = document.getElementById('d-nav');
   if(nav) nav.innerHTML = html || '<div class="text-[var(--muted-foreground)] text-xs py-2">No matching dossiers. <button type="button" data-reset-d-nav="1" class="text-[var(--link)] underline font-mono cursor-pointer">Show all</button></div>';
@@ -871,7 +884,7 @@ function renderDossierSidebar(){
         const mNm = SHORT_NAV_NAME[r.id] || r.name.split('(')[0].trim();
         return `<option value="${esc(r.id)}">#${r.rk} ${esc(mNm)} \u00b7 ${esc(r.id)} ${DATA_MONOGRAPHS[r.id]?'[M]':'[D]'}</option>`;
       };
-      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Biomarkers & Functional Calibrators (${gB.length})">${gB.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Scientifically Falsified (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
+      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Biomarkers & Benchmarks (${gB.length})">${gB.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Scientifically Falsified (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
     }
     mobSel.value = dossierId;
   }
@@ -943,7 +956,7 @@ function renderDossierMain(){
         const runChip = e.run
           ? (isFullExplorer
             ? `<button type="button" data-open-rep-run="${esc(e.run)}" class="text-[var(--link)] hover:underline font-mono text-xs cursor-pointer" title="${provTip}">Verify in Tab 4 &rarr;</button>`
-            : (location.protocol !== 'about:' ? `<a href="${repHref}" class="text-[var(--link)] hover:underline font-mono text-xs" title="${provTip}">Verify in Tab 4 &rarr;</a>` : ''))
+            : (location.protocol !== 'about:' ? `<a href="${repHref}" class="text-[var(--link)] hover:underline font-mono text-xs" title="${provTip}">Verify in Replication Workbench &rarr;</a>` : ''))
           : '';
         const shaChip = (isFullExplorer && e.sha64) ? ` &middot; <button type="button" data-copy-sha="${esc(e.sha64)}" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer" title="Click to copy 64-char SHA-256: ${esc(e.sha64)}">Copy SHA</button>` : '';
         return `<tr class="align-top" title="${provTip}">
@@ -1003,6 +1016,11 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022'],'EALS-022':['EALS-056'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const relIds = RELATED_TRIAGE[r.id] || [];
+    const relBar = relIds.length
+      ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
+      : '';
     box.innerHTML = `<div id="sec-overview" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
@@ -1043,6 +1061,7 @@ function renderDossierMain(){
         </div>
         ${rightCol}
       </div>
+      ${relBar}
     </div>${renderSummaryDomainPanels(r)}${evTable}
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
       <button type="button" data-open-dossier="${prevId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">&larr; ${esc(prevLbl)}</button>
@@ -1056,7 +1075,7 @@ function renderDossierMain(){
   const atlasBtns = cisForAtlas.map(c => {
     const url = `https://deepmind.google.com/science/alphagenome/atlas?q=${c.chr}:${Math.max(1,Number(c.lo)-250)}-${Number(c.hi)+250}&m=locus&lItems=avi,section:RNA_SEQ,section:SPLICE_JUNCTIONS,section:DNASE`;
     return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">${c.lead?'★ ':''}${esc(c.gene)} &middot; Window #${c.rk} Atlas &nearr;</a>`;
-  }).join('') + (isFullExplorer && cisForAtlas.length ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 &rarr;</button>` : (cisForAtlas.length && location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect in Tab 3 &rarr;</a>` : ''));
+  }).join('') + (isFullExplorer && cisForAtlas.length ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 &rarr;</button>` : (cisForAtlas.length && location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : ''));
   const hurdleHtml = r.hurdles && r.hurdles !== 'NONE'
     ? r.hurdles.split(';').map(h=>`<div class="leading-relaxed">&bull; ${esc(formatHurdle(h))}</div>`).join('')
     : '<div class="text-[var(--muted-foreground)]">None</div>';

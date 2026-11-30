@@ -223,7 +223,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Backed by severe TDP-43 knockdown translation collapse (Brown Ribo-seq), triple-cohort protein depletion across iNeurons, sporadic ALS motor cortex, and FTLD-TDP cortex, plus lumbar spinal ventral horn Visium depletion, this exploratory hypothesis tests NMD-blocked cryptic-junction mapping and steric splice rescue against reciprocal CYFIP1 paralog upregulation and dosage bounds."
     ),
     "L04": (
-        "DNAJC7 (ENSG00000168259, UniProt Q99615) encodes the Hsp40/J-domain co-chaperone TPR2 (TPR1-3 + J-domain, AF-Q99615-F1 mean pLDDT=90.31) that relays misfolded clients between Hsp70 and Hsp90, where heterozygous rare loss-of-function variants confer exome-wide significant ALS risk (Hop et al. 2026 P=8.765e-8, OR=2.87, PMID:41917433; Farhan 2019 PMID:31768050; E425K Hsp70 uncoupling Elmaleh 2026 PMID:41531269). "
-        "Because loss-of-function polarity contraindicates inhibition while its compact 1,485-bp coding sequence (494 aa) fits standard ssAAV and scAAV vectors cleanly, this exploratory hypothesis tests graded AAV chaperone augmentation across carrier and sporadic TDP-43 motor neurons against J-domain stoichiometry toxicity and unchanged bulk sporadic CNS protein."
+        "DNAJC7 (ENSG00000168259, UniProt Q99615) encodes the Hsp40/J-domain co-chaperone TPR2 (three tetratricopeptide repeats plus a C-terminal J-domain) that hands misfolded clients between Hsp70 and Hsp90, with rare heterozygous truncating and missense variants conferring exome-wide ALS risk (Farhan 2019 PMID:31768050; Hop et al. 2026 PMID:41917433; Elmaleh 2026 PMID:41531269). "
+        "This exploratory gene-augmentation hypothesis tests whether graded intrathecal AAV restoration of wild-type DNAJC7 (494 aa) clears TDP-43 proteotoxic stress in both variant carriers and sporadic motor neurons without triggering J-domain stoichiometry toxicity."
     ),
 }

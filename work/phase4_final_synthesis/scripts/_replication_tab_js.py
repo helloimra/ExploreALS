@@ -12,11 +12,11 @@ function renderRepDag(){
   if(!box) return;
   const curFv = ((document.getElementById('rep-filter')||{}).value||'ALL');
   const curKey = repMode + '|' + curFv;
-  const dsCnt = (typeof DATA_DATASETS !== 'undefined') ? DATA_DATASETS.length : 44;
+  const dsCnt = (typeof DATA_DATASETS !== 'undefined') ? DATA_DATASETS.length : 0;
   const runsArr = (typeof DATA_RUNS !== 'undefined') ? DATA_RUNS : [];
-  const flagCnt = runsArr.filter(r => r.flag).length || 8;
+  const flagCnt = runsArr.filter(r => r.flag).length;
   const stdCnt = Math.max(0, runsArr.length - flagCnt);
-  const evCnt = (typeof DATA_FORMULAS !== 'undefined') ? DATA_FORMULAS.length : 208;
+  const evCnt = (typeof DATA_FORMULAS !== 'undefined') ? DATA_FORMULAS.length : 0;
   const nodes = [
     {x:6,  y:12, w:148, h:46, title:`1. Open Datasets (${dsCnt})`, sub:'683 MB · SHA-256',         act:"datasets|ALL"},
     {x:172,y:12, w:148, h:46, title:'2. Cohort Loaders',           sub:'12 Cohort Parsers',        act:"runs|COHORT"},
@@ -33,14 +33,14 @@ function renderRepDag(){
       <text x="${n.x+n.w/2}" y="${n.y+37}" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${n.sub}</text>
     </g>`;
   }).join('');
-  box.innerHTML = `<svg viewBox="0 0 492 154" class="w-full h-auto" role="img" aria-label="5-stage computational provenance workflow">
+  box.innerHTML = `<div class="overflow-x-auto"><svg viewBox="0 0 492 154" class="w-full min-w-[440px] h-auto" role="img" aria-label="5-stage computational provenance workflow">
     <defs><marker id="dag-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 7 4 L 0 7 z" fill="var(--muted-foreground)"/></marker></defs>
     <line x1="154" y1="35" x2="169" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
     <line x1="320" y1="35" x2="335" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
     <path d="M 412 58 L 412 76 L 159 76 L 159 93" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#dag-arr)"/>
     <line x1="240" y1="119" x2="257" y2="119" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
     ${rects}
-  </svg>`;
+  </svg></div>`;
 }
 
 function renderRepOverlap(){
@@ -144,9 +144,9 @@ function setRepMode(mode, keepFilter=false, skipRender=false){
 function formatRepMult(f){
   if(!f.mp) return '';
   const mf = String(f.mfam || '');
-  if(/bonferroni/i.test(mf)) return `Bonf_p=${f.mp}`;
+  if(/bonferroni/i.test(mf)) return `Bonf p=${f.mp}`;
   if(/fdr/i.test(mf)) return `FDR=${f.mp}`;
-  return `mult_p=${f.mp}`;
+  return `mult p=${f.mp}`;
 }
 
 function hasPositiveRep3D(f){
@@ -157,7 +157,7 @@ function hasPositiveRep3D(f){
 }
 
 function formatRepPDisp(f){
-  const parts = [f.up ? `p=${f.up}` : '', f.cp ? `cov_adj_p=${f.cp}` : '', formatRepMult(f)].filter(Boolean);
+  const parts = [f.up ? `p=${f.up}` : '', f.cp ? `adj p=${f.cp}` : '', formatRepMult(f)].filter(Boolean);
   if(parts.length) return parts.join(' · ');
   const mf = String(f.mfam || '');
   if(f.cls === 'PRIMARY_BAYESIAN_SPLICING_RECOMPUTE' || /majiq\s+bayesian/i.test(mf)) return 'N/A (Bayesian MAJIQ)';

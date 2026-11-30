@@ -42,7 +42,7 @@ from _living_v22_post_v21_specs import (  # noqa: E402
 )
 from _living_v23_post_v22_specs import LIVING_V23_STAT_SPECS, RUN_P4_009_ROW  # noqa: E402
 from _living_v23_updates_specs import V23_LIVING_UPDATES  # noqa: E402
-from _public_taxonomy import deaudit_prose  # noqa: E402
+from _public_taxonomy import deaudit_prose, sanitize_active_csv_prose  # noqa: E402
 from _retrospective_tbk1_specs import UPD_2026_11_26_01  # noqa: E402
 from _retrospective_v1_3_specs import UPD_2026_11_23_01  # noqa: E402
 from carbon_als.accessions import legacy_to_accession, translate_legacy_tokens_in_prose  # noqa: E402
@@ -376,7 +376,7 @@ def main() -> None:
             _map_anchor_tok(tok) for tok in u["verification_anchor"].split(";") if tok.strip()
         )
         for pk in ("decision_impact", "headline", "prior_state_or_assumption", "new_evidence_or_revision", "portfolio_and_gate_consequence"):
-            u[pk] = deaudit_prose(translate_legacy_tokens_in_prose(u[pk]))
+            u[pk] = sanitize_active_csv_prose(translate_legacy_tokens_in_prose(u[pk]), mode="updates")
     u_rows.sort(key=lambda x: (x["date_iso"], x["update_id"]), reverse=True)
     _save("living_evidence_updates.csv", u_cols, u_rows)
     print(f"RUN-P4-003 registries updated: {len(r_rows)} runs, {len(e_rows)} evidence, {len(s_rows)} SHA-64 contrasts, {len(u_rows)} living updates.")

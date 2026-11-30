@@ -809,7 +809,7 @@ UPD_2026_11_30_05: dict[str, str] = {
     "date_iso": "2026-11-30",
     "release_tag": "v2.2.0",
     "update_category": "CLINICAL_TRIAL",
-    "affected_ids": "EALS-030;EALS-023;EALS-001;EALS-002;EALS-033;EALS-052;EALS-019",
+    "affected_ids": "EALS-030;EALS-023;EALS-001;EALS-002;EALS-033;EALS-052;EALS-019;EALS-056",
     "decision_impact": (
         "Prior v2.1 CTR20253552 Erratum Corrected (SIR4156 vs SIR2501); YKT6 (EALS-023) Upgraded to Restoration-Only "
         "(p.Y64C LoF Syndrome); DNAJC7 Logged on Chaperone-Augmentation Watch; 0/34 Pre-Docking Essentiality/3D/MPO "

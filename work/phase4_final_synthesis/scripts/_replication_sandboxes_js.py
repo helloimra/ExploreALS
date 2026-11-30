@@ -1,4 +1,4 @@
-"""Client-side Tab 6 Inspector, Deep-Link Router, CSV/JSON Blob Downloader & 3 Specialist-Verified [MODEL_PRIOR] Sensitivity Sandboxes."""
+"""Client-side Tab 4 Inspector, Deep-Link Router, CSV/JSON Blob Downloader & 3 Interactive Biophysical & Trial-Power Sensitivity Sandboxes."""
 from __future__ import annotations
 
 REPLICATION_SANDBOXES_JS = r"""
@@ -103,7 +103,7 @@ function renderRepInspector(isEmpty=false){
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Effect &amp; Precision</div><div class="font-mono mt-0.5 break-words leading-normal">${esc(f.est)}${f.ci?` (${esc(f.ci)})`:''}</div></div>
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Model Equation / Statistical Test &amp; Exclusion Rule</div><div class="font-mono text-[var(--foreground)] break-words leading-relaxed">${esc(f.mod)}</div><div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">Rule: ${esc(f.excl)} &middot; Overlap: <span class="font-mono">${esc(f.ovl)}</span></div></div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono leading-relaxed"><span class="text-[var(--muted-foreground)]">Covariate vs Multiplicity Split:</span> unadj_p=${esc(f.up||'N/A')} &middot; cov_adj_p=${esc(f.cp||'N/A')} &middot; mult_adj_p=${esc(f.mp||'N/A')} (${esc(f.mfam)})</div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono leading-relaxed"><span class="text-[var(--muted-foreground)]">Covariate vs. Multiplicity Split:</span> unadjusted p=${esc(f.up||'N/A')} &middot; covariate-adjusted p=${esc(f.cp||'N/A')} &middot; multiplicity-adjusted p=${esc(f.mp||'N/A')} (${esc(f.mfam)})</div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono break-words leading-normal"><span class="text-[var(--muted-foreground)]">Source File (<button type="button" data-open-rep-run="${esc(f.run)}" class="text-[var(--link)] hover:underline cursor-pointer">${esc(f.run)}</button>):</span> ${esc(f.arel)}<div class="text-[var(--muted-foreground)] mt-0.5">${esc(f.sha)}</div></div>
       </div>`;
   }
@@ -237,14 +237,14 @@ function initSandboxes(){
       <div id="sb-s-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-      <div class="font-mono font-semibold text-[var(--foreground)]">3. MIROCALS Ph3 Survival &amp; Assay Sizing (#5 EALS-031)</div>
+      <div class="font-mono font-semibold text-[var(--foreground)]">3. MIROCALS Phase 3 Survival &amp; Assay Sizing (#5 EALS-031)</div>
       <select id="sb-m-pre" aria-label="MIROCALS follow-up horizon preset" class="w-full bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-xs font-mono">
         <option value="0.41">Preset A: 36–42 mo Event-Driven Follow-Up (P0=0.41)</option>
         <option value="0.37">Preset B: &lt;750 pg/mL Zero-Death Stratum Dilution (P0=0.37)</option>
         <option value="0.29">Preset C: Fixed 24-mo Slow-Progressor Rate (P0=0.29)</option>
       </select>
       <label class="block"><span>Target Hazard Ratio (HR): <strong id="sb-m-hr-val" class="font-mono">0.70</strong></span><input id="sb-m-hr" aria-label="Target hazard ratio" type="range" min="0.52" max="0.80" step="0.01" value="0.70" class="w-full mt-0.5"/></label>
-      <label class="block"><span>Control Event Prob P0(T) / Censoring 5% / LP Pass 79%: <strong id="sb-m-p0-val" class="font-mono">0.41</strong></span><input id="sb-m-p0" aria-label="Control cumulative mortality P0" type="range" min="0.22" max="0.50" step="0.01" value="0.41" class="w-full mt-0.5"/></label>
+      <label class="block"><span>Control Event Probability P0(T) &middot; Censoring 5% &middot; Lumbar-Puncture Yield 78.6%: <strong id="sb-m-p0-val" class="font-mono">0.41</strong></span><input id="sb-m-p0" aria-label="Control cumulative mortality P0" type="range" min="0.22" max="0.50" step="0.01" value="0.41" class="w-full mt-0.5"/></label>
       <div id="sb-m-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>`;
   updateSandboxes();
@@ -278,7 +278,7 @@ function updateSandboxes(){
   const aTlock = Math.pow(1 + u/6.5, 8) / (l0*Math.pow(1+u, 8) + Math.pow(1+u/6.5, 8));
   const rB = aBexi / base, rT = aTlock / base;
   const fRatio = ((1 + l0) / (1 + 8)).toFixed(1);
-  const combLine = sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L_eff 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x [Unproven]`;
+  const combLine = sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L_eff 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x (unproven)`;
   document.getElementById('sb-s-out').innerHTML = `<div>BEXi (Base-Exchange) vs Base: <strong class="${rB>1.05?'text-[var(--error)]':'text-[var(--success)]'}">${rB.toFixed(2)}x</strong> ${rB>1.05?'(Washout Spike!)':''}</div><div>T-Lock (ARM&ndash;TIR) vs Base: <strong class="text-[var(--success)]">${rT.toFixed(2)}x</strong> (Monotonic &le;1.0x)</div><div class="text-[var(--muted-foreground)]">${combLine}</div>`;
 
   const hr = parseFloat(document.getElementById('sb-m-hr').value), p0 = parseFloat(document.getElementById('sb-m-p0').value);
@@ -290,6 +290,6 @@ function updateSandboxes(){
   const nRand = 2 * Math.ceil(dReq / (2 * pbar * 0.95));
   const nScrLp = Math.ceil(nRand / (173 / 220));
   const nScrInit = Math.ceil(nRand / (173 / 304));
-  document.getElementById('sb-m-out').innerHTML = `<div>Required Deaths (80% pwr, 2s &alpha;=0.05): <strong class="text-[var(--primary)]">${dReq}</strong> (HR_crit=${hrCrit.toFixed(3)})</div><div>Pooled Event Rate: <strong>${(100*pbar).toFixed(1)}%</strong> &rarr; N_rand = <strong>${nRand}</strong></div><div class="text-[var(--muted-foreground)]">LP Yield (173/220 = 78.6%): <strong>${nScrLp}</strong> &middot; Initial Screen (173/304 = 56.9%): <strong>${nScrInit}</strong></div>`;
+  document.getElementById('sb-m-out').innerHTML = `<div>Required Deaths (80% power, two-sided &alpha;=0.05): <strong class="text-[var(--primary)]">${dReq}</strong> (critical HR=${hrCrit.toFixed(3)})</div><div>Pooled Event Rate: <strong>${(100*pbar).toFixed(1)}%</strong> &rarr; Randomized N = <strong>${nRand}</strong></div><div class="text-[var(--muted-foreground)]">Lumbar-Puncture Yield (173/220 = 78.6%): <strong>${nScrLp}</strong> &middot; Initial Screen (173/304 = 56.9%): <strong>${nScrInit}</strong></div>`;
 }
 """

@@ -331,7 +331,15 @@ def sanitize_public_prose(txt: str) -> str:
     s = s.replace("sensor polarity", "sensor directionality")
     s = s.replace("multiplex polyanion/DRG margin", "total intrathecal ASO dose")
     s = s.replace("(TRL_5;", "(Phase 2a PK/PD-proven;")
-    s = s.replace("[v2.2 erratum:", "[registry erratum:")
+    s = re.sub(
+        r"\[(?:v2\.2|registry)\s+erratum:\s*(?:prior\s+)?CTR20253552\s+is\s+(?:Sironax\s+)?SIR4156\s+NAMPT\s+activator(?:,\s*not\s+SIR2501)?\]",
+        "(distinct from Sironax's NAMPT activator SIR4156, CTR20253552)",
+        s,
+        flags=re.I,
+    )
+    s = s.replace("v2.2 erratum: CTR20253552 is Sironax SIR4156 NAMPT activator, not SIR2501", "distinct from Sironax's NAMPT activator SIR4156, CTR20253552")
+    s = s.replace("registry erratum: CTR20253552 is Sironax SIR4156 NAMPT activator, not SIR2501", "distinct from Sironax's NAMPT activator SIR4156, CTR20253552")
+    s = re.sub(r"\)\s*\(preprint\)", ", preprint)", s)
     s = s.replace("modeled ~9% whole-cell pSTAT occupancy at 4 mg modeled", "modeled ~9% whole-cell pSTAT occupancy at 4 mg")
     s = s.replace("modeled ~9% whole-cell pSTAT occupancy at 4 mg (modeled estimate)", "modeled ~9% whole-cell pSTAT occupancy at 4 mg")
     for old_em, new_em in (
@@ -399,9 +407,188 @@ def sanitize_public_prose(txt: str) -> str:
     return (s[0].upper() + s[1:]) if s and s[0].islower() and txt and txt[0].isupper() else s
 
 
+def polish_evergreen_prose(txt: str) -> str:
+    """Post-split evergreen prose polish shared across HTML dossiers, monographs, subunits, and active CSVs."""
+    s = str(txt or "")
+    if not s:
+        return s
+    swaps = (
+        ("[Extrapolation: plasma-membrane laser injury]", "(extrapolated from plasma-membrane laser injury)"),
+        ("[Extrapolation: plasma membrane]", "(extrapolated from plasma membrane)"),
+        ("[Ligand-Analog Inferred from PMX-53 in PDB 6C1R, PMID:29867214]", "(binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214)"),
+        ("[Ortholog/Detergent-Analog Inferred]", "(ortholog detergent-analog inference)"),
+        ("[Homology-Inferred]", "(homology-inferred)"),
+        ("[BNIP2-XL BCH paralog observed PMID:18445682; PRUNE2/spinal MN inferred]", "(BNIP2-XL BCH paralog observed PMID:18445682; PRUNE2/spinal MN inferred)"),
+        (" [Review]", " (review)"),
+        ("[NOT_POSTED, 0 CSF endpoints planned]", "(unposted as of Nov 2026; 0 CSF endpoints planned)"),
+        ("prespecified NOT_POSTED", "prespecified (unposted as of Nov 2026)"),
+        ("NCT04494256 TERMINATED", "NCT04494256 (terminated)"),
+        ("UNRESOLVED_CELL_TYPE_OPPOSING_EQTL_POLARITY", "unresolved cell-type-opposing eQTL polarity"),
+        ("stepped to TRL_3", "placed at Preclinical SSO stage"),
+        ("steps EALS-033 to TRL_5", "places EALS-033 at Human ALS PK/PD stage"),
+        ("superseding #1", "prioritized over Window #1"),
+        ("legacy Window #1", "backup Window #1"),
+        ("initial gapmer #1 retired on CTNNB1/GTF3C1/XPO4 Warn", "gapmer Window #1 excluded on constrained CTNNB1/GTF3C1/XPO4 off-targets"),
+        ("Execute a Stage 1 head-to-head", "Execute a preclinical head-to-head"),
+        ("[spliced 1mm=1, 50bp-SS 1mm=1]", "(1 spliced and 1 splice-proximal 1-mismatch hit)"),
+        ("[50bp-SS 1mm=1, wob_50=1]", "(1 splice-proximal 1-mismatch hit and 1 G:U wobble hit)"),
+        ("wob_50=1", "1 splice-proximal G:U wobble hit"),
+        ("Spinraza", "nusinersen"),
+        ("formally retired/dropped due to", "excluded due to"),
+        ("formally retired due to", "excluded due to"),
+        ("Arm A Retired on CNS PK/VTE", "Arm A excluded on CNS PK/VTE"),
+        ("Pivoted from unidirectional neuronal IRP2 degradation (opposite-direction OMIM 618451 risk) to a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist.",
+         "Scoped as a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist rather than unidirectional neuronal IRP2 degradation, given OMIM 618451 iron-starvation risk."),
+        ("both have no posted public clinical results (no posted ClinicalTrials.gov results; sponsor discontinued ALS development)",
+         "neither trial has posted ClinicalTrials.gov results as of Nov 2026 (sponsor discontinued ALS development)"),
+        ("outside the 28 frozen Tab 3 windows", "outside the 28-window Splice Window catalog"),
+        ("Outside Tab 3", "Outside the Splice Window catalog"),
+        ("frozen Tab 3 intervals", "Splice Window catalog intervals"),
+        ("[ST5 q=0.00464]", "(Supplementary Table 5, q=0.00464)"),
+        ("[ST8/9]", "(Supplementary Tables 8-9)"),
+        ("[ST10]", "(Supplementary Table 10)"),
+        ("[ST11/14]", "(Supplementary Tables 11, 14)"),
+        (" [mmc2.xlsx]", ""),
+        (" [mmc4.xlsx]", ""),
+        (" [mmc5.xlsx]", ""),
+        ("mmc1.pdf", "Supplementary Appendix"),
+        ("symp_als ", "symptomatic ALS "),
+        ("diff_inv=", "log2 difference="),
+        ("p_welch=", "Welch p="),
+        ("p_mwu=", "Mann-Whitney U p="),
+        ("mis_z=", "missense Z="),
+        ("p_sf=", "exact sign-flip p="),
+        ("ambient_oligo_z", "oligodendrocyte ambient-RNA z-score"),
+        ("Artery_Aorta=37.39 TPM", "aorta 37.39 TPM"),
+        ("RNA_SEQ-neutral", "RNA-seq-neutral"),
+        ("WT-safe ", "wild-type-neutral "),
+        ("pm0_50=1", "1 exact splice-proximal pre-mRNA match"),
+        ("50bp-SS 1mm=18", "18 splice-proximal 1-mismatch matches"),
+        ("spliced 1mm=10", "10 spliced 1-mismatch matches"),
+        ("mod3=0", "in-frame"),
+        ("(mod_3=0, cryptic=False)", "(in-frame, non-cryptic)"),
+        ("DepMap isEssential=True", "DepMap essential"),
+        ("DepMap isEssential=TRUE", "DepMap essential"),
+        ("DepMap isEssential=False", "DepMap non-essential"),
+        ("isEssential=True", "essential"),
+        ("isEssential=TRUE", "essential"),
+        ("isEssential=False", "non-essential"),
+        ("Arm 2A donor KO max downstream donor prob=0.00044", "in silico donor knockout max downstream splice-donor probability=0.00044"),
+        ("OpenTargets SM High-Quality Ligand/Pocket=True", "Open Targets flags a high-quality small-molecule ligand and pocket"),
+        ("CovOLS ", "covariate-adjusted OLS "),
+        ("BatchOLS ", "batch-adjusted OLS "),
+        ("Homog p=", "homogenate p="),
+        ("Synapt p=", "synaptosome p="),
+        ("NYGC M3 beta=", "NYGC glial-adjusted cord beta="),
+        ("cord M3 p=", "glial-adjusted cord p="),
+        ("Zero clinical trials (NCT=0).", "Zero clinical trials (NCT=0 as of Nov 2026)."),
+        ("NCT06205121; 0 ALS trials", "NCT06205121; 0 ALS trials as of Nov 2026"),
+        ("int p=0.0011", "interaction p=0.0011"),
+        ("pNfH x trt dChi2=14.24", "pNfH-by-treatment delta-chi-squared=14.24"),
+        ("q_BH=", "BH-FDR="),
+        ("bh_fdr=", "BH-FDR="),
+        ("adj_p=", "adjusted p="),
+        ("padj=", "adjusted p="),
+        ("1485bp CDS", "1,485-bp coding sequence"),
+        ("Preiss-Handler NAD Flux", "Preiss-Handler NAD+ Flux"),
+        ("ALS Ph1 NYR", "ALS Phase 1 Not yet recruiting as of Nov 2026"),
+        ("(NYR, Nov 2026)", "(Not yet recruiting, Nov 2026)"),
+        ("Ph1 HV ", "Phase 1 healthy-volunteer "),
+        ("HV plasma cADPR", "healthy-volunteer plasma cADPR"),
+        ("Per the Untested != Falsified triage rule, flat postmortem bulk/snRNA-seq mRNA and cell-free CSF non-detection cannot measure nuclear-pore retention and do not falsify EALS-014.",
+         "Flat postmortem bulk/snRNA-seq mRNA and undetectable cell-free CSF protein cannot assay nuclear-pore retention and therefore leave EALS-014 unresolved rather than falsified."),
+    )
+    for old, new in swaps:
+        s = s.replace(old, new)
+    s = re.sub(r"\)\s*\(preprint\)", ", preprint)", s)
+    s = re.sub(r"(?<!L2/3 )\bExc_LINC00507\b(?! neurons)", "L2/3 Exc_LINC00507 neurons", s)
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s.strip()
+
+
+def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
+    """Evergreen cleaner for active canonical CSV prose (zero embedded newlines, 100% citation conservation)."""
+    s = polish_evergreen_prose(sanitize_public_prose(txt))
+    if mode == "portfolio":
+        for old, new in (
+            ("v2.2 analysis across all 17 Joseph 2025 smASOs (PMID:41174170) & 40-window Intron-4/5 microwalk retains retirement of initial #1-#3 while promoting",
+             "Screening across all 17 Joseph 2025 smASOs (PMID:41174170) and a 40-window Intron-4/5 microwalk excludes Windows #1-#3 while prioritizing"),
+            ("v2.2 full-Intron-10 MaxEntScan", "Full-Intron-10 MaxEntScan"),
+            ("v2.2 Intron-9 scan promotes", "Intron-9 scan prioritizes"),
+            ("v2.1 long-read sequencing", "Long-read sequencing"),
+            ("v2.1 promoted Window #3", "Promoted Window #3"),
+            ("superseding legacy Caution Window #1", "prioritized over backup Caution Window #1"),
+            ("v2.2 DESeq2 non-MT normalization", "DESeq2 non-mitochondrial normalization"),
+            ("v2.2 adds backup Pass-Clean 19-mer #4", "Backup Pass-Clean 19-mer Window #4"),
+            ("v2.2 steric distal-PAS microwalk replaces retired Warn gapmers", "Steric distal-PAS microwalk prioritizes clean steric windows over excluded gapmers"),
+            ("YET recalibrated to TIER_3_EXPLORATORY_DISCOVERY across 3 motor-ALS hurdles",
+             "YET constrained in Tier 3 Exploratory Discovery across 3 motor-ALS hurdles"),
+            ("Phase 4 NYGC 3-region & safety synthesis (RUN-P4-001/RUN-P3B-004): ", "NYGC 3-region and safety synthesis: "),
+            ("(noting initial #1-#3 remain retired)", "(with Windows #1-#3 excluded)"),
+            ("noting initial #1-#3 remain retired", "with Windows #1-#3 excluded"),
+            ("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Nov 2026)"),
+            ("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Nov 2026)"),
+            ("EALS-019 unbundles two distinct JAK/TYK2 arms:", "EALS-019 evaluates two distinct JAK/TYK2 arms:"),
+            ("neur-adj ", "neuron-adjusted "),
+            ("PD&MS bank", "Parkinson's/MS brain bank"),
+            ("chi2 p=", "chi-squared p="),
+            ("exact perm p=", "exact permutation p="),
+            ("under the harmonized <=25bp 2-mm == 0 rule", "under the zero-hit 2-mismatch splice-proximity rule"),
+        ):
+            s = s.replace(old, new)
+        s = re.sub(r"\(sp0=0,sp1=1,wob0=0,pm1_ss=1[^)]*\)", "(1 spliced and 1 splice-proximal 1-mismatch hit)", s)
+    elif mode == "updates":
+        for old, new in (
+            ("Prior v2.1 CTR20253552 Erratum Corrected (SIR4156 vs SIR2501)", "CTR20253552 Registry Erratum Corrected (SIR4156 vs SIR2501)"),
+            ("v2.1 CTR20253552 Erratum (SIR4156 vs SIR2501)", "CTR20253552 Registry Erratum (SIR4156 vs SIR2501)"),
+            ("Prior v2.1 release notes cited", "Prior release notes cited"),
+            ("needed live verification before v2.2.0 release.", "needed live verification ahead of release."),
+            ("(1) v2.1 Erratum Fix (CTR20253552 = SIR4156, NOT SIR2501):", "(1) Registry Erratum Fix (CTR20253552 = SIR4156, NOT SIR2501):"),
+            ("corrected across all active v2.2 surfaces", "corrected across all active surfaces"),
+            ("v2.2.0 EALS-019 Unbundling", "EALS-019 Arm A/B Split"),
+            ("(1) v2.2.0 EALS-019 Arm A/B Unbundling:", "(1) EALS-019 Arm A/B Split:"),
+            ("After v2.1 retired all 3 initial KCNQ2 windows", "After excluding Windows #1-#3 in KCNQ2"),
+            ("CONQUR & MIROCALS Ph3 not yet on CT.gov; BHV-8000 0 ALS trials",
+             "CONQUR & MIROCALS Phase 3 not yet registered on ClinicalTrials.gov as of Nov 30, 2026; BHV-8000 has 0 ALS trials as of Nov 30, 2026"),
+            ("BHV-8000 PD-only NCT06976268, 0 ALS trials",
+             "BHV-8000 Parkinson-only NCT06976268, 0 ALS trials as of Nov 30, 2026"),
+            ("CT.gov results unposted;", "ClinicalTrials.gov results unposted as of Nov 29, 2026;"),
+            ("sits alongside recruiting Biogen BIIB147", "sits alongside Biogen BIIB147 (recruiting as of Nov 29, 2026)"),
+            ("TRCN-1023 is recruiting", "TRCN-1023 is recruiting as of Nov 29, 2026"),
+            ("planned Not yet recruiting Phase 2/3 TGFBR1/ALK5", "planned Phase 2/3 TGFBR1/ALK5 (not yet recruiting as of Nov 27, 2026)"),
+            ("ongoing N=41 3 mg OLE", "N=41 3 mg OLE (ongoing as of Nov 18, 2026)"),
+            ("LSC n=24v8, MTC post-QC n=33v8", "LSC n=24 ALS vs. 8 controls, MTC post-QC n=33 vs. 8"),
+            ("(8v4 donors)", "(8 ALS vs. 4 control donors)"),
+            ("n=5v5", "n=5 ALS vs. 5 controls"),
+            ("q_panel=", "within-panel FDR="),
+            ("q_4d=", "4-domain FDR="),
+            ("neur-adj ", "neuron-adjusted "),
+            ("plate-adj ", "plate-adjusted "),
+            ("unadj ", "unadjusted "),
+            ("blood-adj ", "blood-adjusted "),
+            ("det=36.4%", "detected in 36.4%"),
+            ("MPOv1/v2=", "CNS MPO v1/v2="),
+            ("MPOv2=", "CNS MPO v2="),
+            ("2 Brenk", "2 Brenk structural alerts"),
+            ("3 Brenk", "3 Brenk structural alerts"),
+            ("disc OR=", "discovery OR="),
+            ("rep OR=", "replication OR="),
+        ):
+            s = s.replace(old, new)
+        s = re.sub(r"\s*\(RUN-P4-00[56]\)", "", s)
+        s = re.sub(r"summary metrics locked in RUN-P4-006:", "summary metrics:", s)
+        s = re.sub(r"\s+in\s+EV-[A-Z0-9.\-/]+", "", s)
+        s = re.sub(r"\s+into\s+EV-[A-Z0-9.\-/]+", "", s)
+        s = re.sub(r"\(EV-[A-Z0-9.\-/]+(?:,\s*EV-[A-Z0-9.\-/]+)*,\s*", "(", s)
+        s = re.sub(r"\(EV-[A-Z0-9.\-/]+(?:,\s*|\s*:\s*)", "(", s)
+        s = re.sub(r";?\s*EV-[A-Z0-9.\-/]+(?:\.\.EV-[A-Z0-9.\-/]+)?", "", s)
+    s = re.sub(r"\s*\n\s*", " ", s)
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
 def sanitize_public_tree(obj: object) -> object:
     if isinstance(obj, str):
-        return sanitize_public_prose(obj)
+        return polish_evergreen_prose(sanitize_public_prose(obj))
     if isinstance(obj, list):
         return [sanitize_public_tree(x) for x in obj]
     if isinstance(obj, tuple):

@@ -87,7 +87,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C005": "N/A (Functional Calibrator)",
     "C013": "N/A (SOC / PD Benchmark)",
     "S08": "N/A (SOC / PD Benchmark)",
-    "C003": "Withdrawn (QRL-101 6 Ph1s Active)",
+    "C003": "Withdrawn (QRL-101: 6 Phase 1 trials completed as of Nov 2026)",
     "C017": "N/A (Candidate CSF Staging / PD Panel)",
     "DN-10": "N/A (Candidate CSF Marker)",
     "DN-11": "N/A (Candidate CSF Marker)",

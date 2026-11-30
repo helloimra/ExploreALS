@@ -20,6 +20,7 @@ from _phase4_helpers import CROWDING_CLASS_MAP, biological_evidence_sort_key  # 
 from _public_taxonomy import (  # noqa: E402
     COHORT_DEFS,
     EVIDENCE_COHORT_BY_EALS,
+    polish_evergreen_prose,
     resolve_cis_mechanism,
     resolve_cis_mode_code,
     resolve_cis_role,
@@ -110,7 +111,7 @@ def main() -> None:
             "id": acc_id, "sym": sym, "syn": syn_list,
             "o": coh_key, "sub": coh_key,
             "trk": r["track"], "name": sanitize_public_prose(r["gene_or_drug"]),
-            "mod": sanitize_public_modality(translate_legacy_tokens_in_prose(r["primary_modality_specific"])),
+            "mod": polish_evergreen_prose(sanitize_public_modality(translate_legacy_tokens_in_prose(r["primary_modality_specific"]))),
             "epi": r["epistemic_state"], "dec": r["decision"], "tier": r["scientific_actionability_tier"],
             "trl": r["clinical_readiness_trl"], "gate": r["next_gate_experimental_class"],
             "basis": r["primary_evidence_basis"],
@@ -127,15 +128,17 @@ def main() -> None:
             "nxt": (
                 r["discriminating_next_test"]
                 if r["discriminating_next_test"].startswith("NONE_")
-                else structure_dossier_card(
-                    acc_id,
-                    "nxt",
-                    sanitize_public_prose(clean_prose(r["discriminating_next_test"]))
-                    .replace("noting initial #1-#3 remain retired", "noting initial Windows #1-#3 are excluded")
-                    .replace("with 0 ALS trials)", "with 0 ALS trials as of Nov 2026)")
-                    .replace("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Nov 2026)")
-                    .replace("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Nov 2026)")
-                    .replace("formally retired due to", "excluded due to"),
+                else polish_evergreen_prose(
+                    structure_dossier_card(
+                        acc_id,
+                        "nxt",
+                        sanitize_public_prose(clean_prose(r["discriminating_next_test"]))
+                        .replace("noting initial #1-#3 remain retired", "noting initial Windows #1-#3 are excluded")
+                        .replace("with 0 ALS trials)", "with 0 ALS trials as of Nov 2026)")
+                        .replace("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Nov 2026)")
+                        .replace("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Nov 2026)")
+                        .replace("formally retired due to", "excluded due to"),
+                    )
                 )
             ),
         })
@@ -185,7 +188,7 @@ def main() -> None:
         })
     assert sum(x["c"] + x["e"] + x["b"] + x["d"] for x in js_funnel) == len(port_rows), "Funnel count mismatch!"
     drop_defs = [
-        ("FALSIFIED_CLINICAL", "Human ALS RCT Futility / Harm", "Adequately powered Ph2/3 futility or class failure"),
+        ("FALSIFIED_CLINICAL", "Human ALS RCT Futility / Harm", "Adequately powered Phase 2/3 futility or class failure"),
         ("FALSIFIED_PK_SAFETY", "Unbound CNS Exposure / Safety Limit", "Cu,brain << IC50/EC50 or dose-limiting clinical toxicity"),
         ("ARTIFACT_CONFOUNDED", "Assay / Media Confounding", "Within basal media noise & opposes genetic direction"),
     ]
@@ -237,11 +240,11 @@ def main() -> None:
             "tag": u["release_tag"],
             "cat": u["update_category"],
             "ids": [legacy_to_accession(x.strip()) for x in u["affected_ids"].split(";") if x.strip()],
-            "imp": sanitize_public_prose(translate_legacy_tokens_in_prose(u["decision_impact"])),
-            "hdr": sanitize_public_prose(translate_legacy_tokens_in_prose(u["headline"])),
-            "pre": sanitize_public_prose(translate_legacy_tokens_in_prose(u["prior_state_or_assumption"])),
-            "post": sanitize_public_prose(translate_legacy_tokens_in_prose(u["new_evidence_or_revision"])),
-            "cons": sanitize_public_prose(translate_legacy_tokens_in_prose(u["portfolio_and_gate_consequence"])),
+            "imp": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["decision_impact"]))),
+            "hdr": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["headline"]))),
+            "pre": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["prior_state_or_assumption"]))),
+            "post": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["new_evidence_or_revision"]))),
+            "cons": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["portfolio_and_gate_consequence"]))),
             "srcs": [x.strip() for x in u["primary_sources"].split(";") if x.strip()],
             "ancs": [x.strip() for x in u["verification_anchor"].split(";") if x.strip()],
         }
@@ -265,7 +268,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Programmatically compiled unified {len(port_rows)}-hypothesis ExploreALS v2.3 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, {t3_cnt} Tier 3 Discovery [incl. EALS-056 DNAJC7], {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [incl. UPD-2026-11-30-06..09 v2.3.0 NAMPT/NAD+/SARM1 3-PDBs, cryptic-IFN/JAK1-TYK2 tradeoffs, cis-pQTL MR & SCFD1 confounders, 4-platform CSF BCSFB/Big-tau, EALS-056 DNAJC7 & 8-axis Mendelian triage, pan-RBP/ferroptosis/retrotransposon/non-ASO modalities, and 20-trial Tier A + 9-drug Tier B clinical archaeology], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Programmatically compiled unified {len(port_rows)}-hypothesis ExploreALS v2.3 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, {t3_cnt} Tier 3 Discovery [incl. EALS-056 DNAJC7], {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [covering NAMPT/NAD+/SARM1 crystal-structure analyses, cryptic-IFN/JAK1-TYK2 tradeoffs, cis-pQTL MR & SCFD1 confounders, 4-platform CSF BCSFB/Big-tau, EALS-056 DNAJC7 & 8-axis Mendelian triage, pan-RBP/ferroptosis/retrotransposon/non-ASO modalities, and a 20-trial cross-modality clinical benchmark + 9-drug pipeline watch], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

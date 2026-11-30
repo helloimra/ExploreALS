@@ -1,4 +1,4 @@
-"""Client-side interactive logic for the ExploreALS v1.1 Generative UI Explorer (pure semantic CSS vars + vector SVG)."""
+"""Client-side interactive logic for the ExploreALS Generative UI Explorer (pure semantic CSS vars + vector SVG)."""
 from __future__ import annotations
 
 EXPLORER_JS_BODY = """
@@ -184,22 +184,22 @@ function renderUpdatesLog(){
         ${updCatBadge(u.cat)}
         <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(u.dt)}${u.tag ? ' &middot; ' + esc(u.tag) : ''}${u.id ? ' &middot; ' + esc(u.id) : ''}</span>
       </div>
-      <h3 class="font-semibold text-sm text-[var(--foreground)] leading-snug">${esc(u.hdr)}</h3>
+      <h3 class="font-semibold text-sm text-[var(--foreground)] leading-snug">${annotateAcronyms(esc(u.hdr))}</h3>
       <div class="flex flex-wrap items-center gap-1">${idPills}</div>
       <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1">
         <div class="font-mono font-semibold text-xs text-[var(--foreground)]">NET PORTFOLIO &amp; VALIDATION IMPACT</div>
-        ${u.imp ? `<div class="font-mono text-xs text-[var(--foreground)] leading-snug">${esc(u.imp)}</div>` : ''}
+        ${u.imp ? `<div class="font-mono text-xs text-[var(--foreground)] leading-snug">${escLink(u.imp, gCtx)}</div>` : ''}
         ${formatProseParas(u.cons, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]')}
       </div>
       <details${openDet} class="rounded bg-[var(--card)] border border-[var(--card-border)] px-3 py-2.5">
         <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare Conventional / Single-Assay View vs. Multi-Modal Re-Analysis &amp; Primary Sources</span><span class="text-[var(--muted-foreground)]">${u.srcs.length} Source${u.srcs.length===1?'':'s'} &middot; ${u.ancs.length} Record${u.ancs.length===1?'':'s'}</span></summary>
         <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2.5">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-              <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)] border-b border-[var(--card-border)] pb-1">CONVENTIONAL / SINGLE-ASSAY VIEW</div>
-              ${formatProseParas(u.pre, gCtx, 'space-y-2', 'text-[var(--muted-foreground)]')}
+          <div class="space-y-2">
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">CONVENTIONAL / SINGLE-ASSAY VIEW</div>
+              ${formatProseParas(u.pre, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]')}
             </div>
-            <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-2 border-l-[var(--primary)] space-y-1.5">
               <div class="font-mono font-semibold text-xs text-[var(--foreground)] border-b border-[var(--card-border)] pb-1">&rarr; MULTI-MODAL RE-ANALYSIS</div>
               ${formatProseParas(u.post, gCtx, 'space-y-2', 'text-[var(--foreground)]')}
             </div>

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from _public_taxonomy import sanitize_public_prose
+from _public_taxonomy import polish_evergreen_prose, sanitize_public_prose
 from carbon_als.accessions import legacy_to_accession, translate_legacy_tokens_in_prose
 
 SUBNODE_TDL: dict[str, str] = {
@@ -94,18 +94,33 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
         vlbl = VERDICT_LABELS[vcode]
         vbody = COLONLESS_VERDICT_PROSE[vcode]
 
+    if gene == "C1QB":
+        drug = (
+            "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
+            "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
+            "(head-only, PDB 1PK6, 1.85A) or IT microglial C1QA/C1QB 2'-O-MOE ASO/di-siRNA (head + collagen-like stalk, "
+            "AF-P02746-F1 mature stalk aa 28-114)."
+        )
+    elif gene == "C1QC":
+        drug = (
+            "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
+            "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
+            "(head-only, PDB 1PK6, 1.85A) or IT microglial C1q subunit ASO/di-siRNA (head + collagen-like stalk, "
+            "AF-P02747-F1 mature stalk aa 29-112)."
+        )
+
     out = {
         "id": legacy_to_accession(s["subnode_id"]),
         "par": legacy_to_accession(s["parent_carbon_id"]),
         "gene": gene,
-        "role": sanitize_public_prose(translate_legacy_tokens_in_prose(s["molecular_role"])),
+        "role": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(s["molecular_role"]))),
         "tdl": SUBNODE_TDL.get(gene, "Tbio"),
         "tsa": SUBNODE_TSA[gene],
-        "gnomad": sanitize_public_prose(translate_legacy_tokens_in_prose(gnomad)),
-        "drug": sanitize_public_prose(translate_legacy_tokens_in_prose(drug)),
+        "gnomad": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(gnomad))),
+        "drug": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(drug))),
         "vraw": vcode,
         "vlbl": vlbl,
-        "vbody": sanitize_public_prose(translate_legacy_tokens_in_prose(vbody)),
+        "vbody": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(vbody))),
     }
     assert "/100" not in (out["gnomad"] + out["drug"] + out["vbody"]), f"Residual /100 score in {s['subnode_id']}"
     return out

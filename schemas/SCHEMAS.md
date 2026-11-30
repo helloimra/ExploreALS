@@ -1,6 +1,6 @@
 # ExploreALS v2.3.0 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.3.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_carbon_als.py`.
+`ExploreALS v2.3.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -17,12 +17,12 @@ De-bundles multi-subunit complexes, GWAS loci, and biofluid panels (`C014`, `C01
 `subnode_id,parent_carbon_id,gene_symbol,molecular_role,explore_bundled_claim,key_risk_or_taste_question,gnomad_essentiality_check,druggability_check,reanalysis_status,subnode_verdict`
 
 ## 3. `registries/candidate_decisions.csv`
-Canonical Phase 1–4 adjudication table (`33` rows: `4 KEEP_CORE`, `13 KEEP_EXPLORATORY_UNPROVEN`, `4 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `12 DROP`) enforcing the **Epistemic Asymmetry Rule**.
+Canonical Phase 1–4 adjudication table (`33` rows: `4 KEEP_CORE`, `13 KEEP_EXPLORATORY_UNPROVEN`, `4 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `12 DROP`) enforcing the **Untested != Falsified triage rule**.
 
 **Columns:**
 `carbon_id,name,track,phase1_batch,reanalysis_state,scientific_taste_rating,technical_accuracy_of_explore_claim,causal_vs_reactive_assessment,prior_art_crowding_level,evidence_proves_hypothesis,evidence_disproves_hypothesis,epistemic_state,decision,factual_justification,discriminating_next_test,supporting_evidence_ids,updated_at`
 
-**Allowed Enums (enforced by `verify_carbon_als.py`):**
+**Allowed Enums (enforced by `verify_explore_als.py`):**
 - `reanalysis_state`: `PENDING_PHASE1_REANALYSIS`, `IN_PROGRESS`, `ADJUDICATED_VERIFIED`
 - `epistemic_state`: `PENDING`, `SUPPORTED`, `UNPROVEN_UNTESTED`, `FALSIFIED_CLINICAL`, `FALSIFIED_PK_SAFETY`, `ARTIFACT_CONFOUNDED`, `ESTABLISHED_BENCHMARK`
 - `decision`: `PENDING`, `KEEP_CORE`, `KEEP_EXPLORATORY_UNPROVEN`, `RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `DROP`
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `55` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-002`, including `v2.1.0` `RUN-P4-007`, `v2.2.0` `RUN-P4-008`, and `v2.3.0` `RUN-P4-009`).
+Logs all `55` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-009`).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -59,15 +59,15 @@ Exhaustive human spliced-transcriptome (`DS_GENCODE_V46_TX` x `DS_GENCODE_V46_CO
 `candidate_id,gene_symbol,rank_within_gene,interval_id,length_bp,tm_phys_pops_c,gggenome_max_mm_queried,spliced_0mm_genes,spliced_1mm_genes,spliced_2mm_pc_genes,spliced_wobble_only_pc_genes,premRNA_0mm_sense_genes,premRNA_1mm_sense_genes,premRNA_1mm_splice50bp_genes,premRNA_wobble_only_splice50bp_pc_genes,premRNA_2mm_splice25bp_pc_genes,bulge_1nt_steric_pc_genes,sub18_core_steric_pc_genes,flagged_constrained_neuronal_hits,offtarget_safety_status,analysis_run_id`
 
 ## 9. `registries/phase3_execution_readiness.csv`
-Scientific actionability & experimental-gate staging (separating causal human genetics/pathology anchor strength from clinical `TRL` readiness), atomic 1-domain-per-token hurdle decomposition, sequential single-to-multiplex IND staging, `[MEASURED]` vs `[MODEL_PRIOR]` separation, and backup-modality symmetry across the `17` non-dropped curated survivors (`4 KEEP_CORE` + `13 KEEP_EXPLORATORY_UNPROVEN`).
+Scientific actionability & experimental-gate staging (separating causal human genetics/pathology anchor strength from clinical `TRL` readiness), atomic 1-domain-per-token hurdle decomposition, sequential single-to-multiplex IND staging, empirical (`MEASURED_*`) vs. modeled-estimate (`COARSE_PRIOR_ONLY:*`) separation, and backup-modality symmetry across the `17` non-dropped curated survivors (`4 KEEP_CORE` + `13 KEEP_EXPLORATORY_UNPROVEN`).
 
-> **Frozen Historical Archive Provenance (`v2.1.0`–`v2.3.0`):** Upstream Phase 1–3B ledgers (`candidate_decisions.csv`, `phase3_execution_readiness.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3b_denovo_candidates.csv`, and `phase3b_denovo_sso_intervals.csv`) are preserved as immutable historical snapshots (`0` diffs vs. prior release). For current `v2.3.0` adjudications, active promoted `GRCh38` cis-regulatory windows, trial errata (including `CTR20253552` vs. `SIR2501` `ACTRN12626000441314`), and `EALS-019` Arm A/B unbundling, always consult the active canonical tables: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `evidence_ledger.csv`, and `living_evidence_updates.csv`.
+> **Source-Ledger vs. Canonical-View Architecture:** Upstream Phase 1–3B ledgers (`candidate_decisions.csv`, `phase3_execution_readiness.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3b_denovo_candidates.csv`, and `phase3b_denovo_sso_intervals.csv`) are preserved as immutable provenance snapshots (`0` row overwrites). For current portfolio adjudications, active promoted `GRCh38` cis-regulatory windows, trial registry clarifications (including `CTR20253552` SIR4156 vs. `SIR2501` `ACTRN12626000441314`), and `EALS-019` Arm A/B arm separation, always consult the active canonical views: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `evidence_ledger.csv`, and `living_evidence_updates.csv`.
 
 **Columns:**
 `priority_rank_overall,candidate_id,gene_or_drug,primary_modality_specific,phase2_decision_tier,epistemic_state,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,regulatory_ind_staging,phase3a_safety_or_generalization_gate,backup_modality,backup_class_warning,backup_delivery_pk_hurdle,backup_lost_target,scientific_actionability_tier,analysis_run_id`
 
 ## 10. `registries/phase3b_denovo_candidates.csv`
-Systematic multi-omic discovery candidates (`DN-01`–`DN-19`, strictly `1` atomic HGNC gene or screened drug per row with `0` overlap against `candidate_intake_ledger.csv` + `subnode_dissection.csv`), combining Epistemic Asymmetry (`UNPROVEN_UNTESTED != FALSIFIED`) with `TRL` vs scientific actionability separation, atomic `;`-delimited hurdles, and `[MEASURED]` vs `[MODEL_PRIOR]` basis tags.
+Systematic multi-omic discovery candidates (`DN-01`–`DN-19`, strictly `1` atomic HGNC gene or screened drug per row with `0` overlap against `candidate_intake_ledger.csv` + `subnode_dissection.csv`), combining the Untested != Falsified triage rule (`UNPROVEN_UNTESTED != FALSIFIED`) with `TRL` vs scientific actionability separation, atomic `;`-delimited hurdles, and empirical (`MEASURED_*`) vs. modeled-estimate (`COARSE_PRIOR_ONLY:*`) basis tags.
 
 **Columns:**
 `denovo_id,discovery_funnel,gene_or_drug,candidate_type,primary_modality_specific,mechanism_summary,causal_vs_reactive_assessment,epistemic_state,decision,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,scientific_actionability_tier,factual_justification,discriminating_next_test,supporting_denovo_evidence_ids,analysis_run_id`
@@ -85,13 +85,13 @@ Atomic, single-contrast primary quantitative and clinical/structural evidence ro
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 13. `registries/phase4_unified_portfolio.csv`
-Canonical cross-phase master portfolio (`56` rows = disjoint union of `33` curated clinical/genetic programs + `19` multi-omic screen nominations + `4` living-evidence intake programs: `4 KEEP_CORE`, `29 KEEP_EXPLORATORY_UNPROVEN`, `7 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `16 DROP`), paired 1-to-1 with immutable `EALS-001`–`EALS-056` accessions and ranked `1..56` across `TIER_1_ACTIONABLE_NOW` (`0`), `TIER_2_FOCUSED_GATE_FIRST` (`6`), `TIER_3_EXPLORATORY_DISCOVERY` (`20`), `TIER_4_PARKED_INSUFFICIENT_EVIDENCE` (`6`, preserving `KEEP_EXPLORATORY_UNPROVEN` / `UNPROVEN_UNTESTED`), `COMPANION_PROTOCOL_ONLY` (`1`), `BIOMARKER_BENCHMARK_ONLY` (`7`), and `DROPPED_FALSIFIED_EXCLUDED` (`16`) under scientific actionability, human causal/pathology evidence basis, Epistemic Asymmetry, atomic `;`-delimited hurdles, and promoted `GRCh38` cis-interval off-target statuses (`scripts/phase4_gates.py`).
+Canonical cross-phase master portfolio (`56` rows = disjoint union of `33` curated clinical/genetic programs + `19` multi-omic screen nominations + `4` living-evidence intake programs: `4 KEEP_CORE`, `29 KEEP_EXPLORATORY_UNPROVEN`, `7 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `16 DROP`), paired 1-to-1 with immutable `EALS-001`–`EALS-056` accessions and ranked `1..56` across `TIER_1_ACTIONABLE_NOW` (`0`), `TIER_2_FOCUSED_GATE_FIRST` (`6`), `TIER_3_EXPLORATORY_DISCOVERY` (`20`), `TIER_4_PARKED_INSUFFICIENT_EVIDENCE` (`6`, preserving `KEEP_EXPLORATORY_UNPROVEN` / `UNPROVEN_UNTESTED`), `COMPANION_PROTOCOL_ONLY` (`1`), `BIOMARKER_BENCHMARK_ONLY` (`7`), and `DROPPED_FALSIFIED_EXCLUDED` (`16`) under scientific actionability, human causal/pathology evidence basis, the Untested != Falsified triage rule, atomic `;`-delimited hurdles, and promoted `GRCh38` cis-interval off-target statuses (`scripts/phase4_gates.py`).
 
 **Columns:**
 `unified_rank,accession_id,portfolio_id,origin_phase,origin_subcohort,track,gene_or_drug,candidate_type,primary_modality_specific,epistemic_state,decision,scientific_actionability_tier,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,lead_cis_interval_id,lead_offtarget_safety_status,key_quantitative_anchor,discriminating_next_test,source_registry_ref,analysis_run_id`
 
 ## 14. `registries/phase4_unified_cis_intervals.csv`
-Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`35` rows = `12` Phase 2/3A intervals + `16` Phase 3B intervals + `1` `v2.1.0` `RUN-P4-007` promoted `TRAPPC12` window + `6` `v2.2.0` `RUN-P4-008` `KCNQ2`/`UNC13A`/`STMN2`/`ELK1`/`DNAJB2` windows) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
+Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`35` rows across `14` ALS target loci: `12` Phase 2/3A intervals + `16` Phase 3B intervals + `7` extended-microwalk windows across `TRAPPC12`, `KCNQ2`, `UNC13A`, `STMN2`, `ELK1`, and `DNAJB2`) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
 
 **Columns:**
 `unified_interval_order,origin_phase,accession_id,subnode_accession_id,portfolio_id,subnode_or_cand_id,gene_symbol,program_role,rank_within_gene,is_promoted_lead,interval_id,chrom,grch38_start,grch38_end,strand,length_bp,cis_mechanism_or_mode,gc_pct,tm_phys_pops_c,dg37_kcal,cpg_dinucs,max_self_stem_bp,ese_motifs,mean_avi_phred,max_avi_phred,boundary_dist_bp,composite_score,spliced_0mm_genes,spliced_1mm_genes,spliced_2mm_pc_genes,spliced_wobble_only_pc_genes,premRNA_0mm_sense_genes,premRNA_1mm_sense_genes,premRNA_1mm_splice50bp_genes,premRNA_wobble_only_splice50bp_pc_genes,premRNA_2mm_splice25bp_pc_genes,bulge_1nt_steric_pc_genes,sub18_core_steric_pc_genes,flagged_constrained_neuronal_hits,offtarget_safety_status,source_offtarget_run_id,analysis_run_id`
@@ -109,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `8` empirical
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`29` rows: `UPD-2026-11-18-01` through `UPD-2026-11-30-09`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`29` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`
@@ -121,7 +121,7 @@ Canonical immutable ExploreALS accession & fuzzy-alias master ledger (`74` rows 
 `accession_id,legacy_id,entity_kind,parent_accession_id,origin_phase,primary_symbol_or_inn,search_aliases`
 
 ## 19. `registries/living_evidence_candidates.csv`
-Dedicated post-freeze living-evidence candidate intake ledger (`L01`–`L04`, strictly `1` atomic HGNC gene or drug per row with `0` overlap against `candidate_intake_ledger.csv`, `subnode_dissection.csv`, and `phase3b_denovo_candidates.csv`), enforcing Epistemic Asymmetry (`UNPROVEN_UNTESTED != FALSIFIED`), `TRL` vs scientific actionability separation, and atomic `;`-delimited validation steps without altering frozen historical intake row counts.
+Dedicated post-freeze living-evidence candidate intake ledger (`L01`–`L04`, strictly `1` atomic HGNC gene or drug per row with `0` overlap against `candidate_intake_ledger.csv`, `subnode_dissection.csv`, and `phase3b_denovo_candidates.csv`), enforcing the Untested != Falsified triage rule (`UNPROVEN_UNTESTED != FALSIFIED`), `TRL` vs scientific actionability separation, and atomic `;`-delimited validation steps without altering frozen historical intake row counts.
 
 **Columns:**
 `living_id,origin_subcohort,gene_or_drug,candidate_type,primary_modality_specific,mechanism_summary,causal_vs_reactive_assessment,epistemic_state,decision,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,scientific_actionability_tier,factual_justification,discriminating_next_test,supporting_living_evidence_ids,analysis_run_id`

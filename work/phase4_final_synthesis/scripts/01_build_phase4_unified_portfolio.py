@@ -27,7 +27,8 @@ from _phase4_helpers import (  # noqa: E402
     portfolio_sort_key,
     sha12,
 )
-from carbon_als.accessions import PRIMARY_SYMBOL_AND_ALIASES, legacy_to_accession  # noqa: E402
+from _public_taxonomy import sanitize_active_csv_prose  # noqa: E402
+from carbon_als.accessions import PRIMARY_SYMBOL_AND_ALIASES, legacy_to_accession, translate_legacy_tokens_in_prose  # noqa: E402
 
 SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", re.IGNORECASE)
 ACCESSION_COLS = [
@@ -175,7 +176,7 @@ def main() -> None:
                 "primary_evidence_basis": rd["primary_evidence_basis"], "model_prior_dependency": rd["model_prior_dependency"],
                 "unsolved_hurdle_count": rd["unsolved_hurdle_count"], "unsolved_hurdles_structured": rd["unsolved_hurdles_structured"],
                 "lead_cis_interval_id": lead_iv, "lead_offtarget_safety_status": lead_st,
-                "key_quantitative_anchor": f"[MEASURED] {rd['phase3a_safety_or_generalization_gate']}",
+                "key_quantitative_anchor": rd["phase3a_safety_or_generalization_gate"],
                 "discriminating_next_test": PHASE3A_NEXT_TEST_OVERRIDES.get(cid, d["discriminating_next_test"]),
                 "source_registry_ref": "candidate_decisions.csv;phase3_execution_readiness.csv", "analysis_run_id": "RUN-P4-001",
             })
@@ -192,7 +193,7 @@ def main() -> None:
                 "model_prior_dependency": DROP_MODEL_PRIOR_MAP.get(cid, "NONE"),
                 "unsolved_hurdle_count": str(hcnt), "unsolved_hurdles_structured": hstr,
                 "lead_cis_interval_id": "NONE", "lead_offtarget_safety_status": "NONE",
-                "key_quantitative_anchor": f"[MEASURED] {d['factual_justification']}", "discriminating_next_test": nxt,
+                "key_quantitative_anchor": d["factual_justification"], "discriminating_next_test": nxt,
                 "source_registry_ref": "candidate_decisions.csv", "analysis_run_id": "RUN-P4-001",
             })
         else:
@@ -207,7 +208,7 @@ def main() -> None:
                 "model_prior_dependency": DROP_MODEL_PRIOR_MAP.get(cid, "NONE"),
                 "unsolved_hurdle_count": "0", "unsolved_hurdles_structured": "NONE",
                 "lead_cis_interval_id": "NONE", "lead_offtarget_safety_status": "NONE",
-                "key_quantitative_anchor": f"[MEASURED] {d['factual_justification']}",
+                "key_quantitative_anchor": d["factual_justification"],
                 "discriminating_next_test": f"NONE_{epi}", "source_registry_ref": "candidate_decisions.csv",
                 "analysis_run_id": "RUN-P4-001",
             })
@@ -278,6 +279,20 @@ def main() -> None:
                             row["key_quantitative_anchor"] = row["key_quantitative_anchor"].replace(old_s, new_s)
                     else:
                         row[k_ov] = v_ov
+        if " " in row["primary_modality_specific"]:
+            row["primary_modality_specific"] = sanitize_active_csv_prose(
+                translate_legacy_tokens_in_prose(row["primary_modality_specific"]),
+                mode="portfolio",
+            )
+        row["key_quantitative_anchor"] = sanitize_active_csv_prose(
+            translate_legacy_tokens_in_prose(row["key_quantitative_anchor"]),
+            mode="portfolio",
+        )
+        if not row["discriminating_next_test"].startswith("NONE_"):
+            row["discriminating_next_test"] = sanitize_active_csv_prose(
+                translate_legacy_tokens_in_prose(row["discriminating_next_test"]),
+                mode="portfolio",
+            )
 
     rows.sort(key=lambda r: portfolio_sort_key(r, p3a_rank_map, dn_idx_map))
     for rk_i, r in enumerate(rows, start=1):
@@ -335,7 +350,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "gtex-database;opentargets-database;gnomad-database;tooluniverse-gene-liability;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_1_ts,
-        "summary": f"Unified all {len(rows)} ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + {len(liv_cands)} living-evidence single-gene additions), 18 subunit/comparator dissections, and {len(cis_rows)} coordinate-only GRCh38 cis-regulatory intervals (incl. RUN-P4-007 v2.1.0, RUN-P4-008 v2.2.0, & RUN-P4-009 v2.3.0 updates) under pure scientific actionability & causal evidence basis with CELF5 NYGC/GTEx/liability profile and Phase 3A dossier sync.",
+        "summary": f"Unified all {len(rows)} ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + {len(liv_cands)} living-evidence single-gene additions), 18 subunit/comparator dissections, and {len(cis_rows)} coordinate-only GRCh38 cis-regulatory intervals under pure scientific actionability and causal evidence basis with CELF5 NYGC/GTEx/liability profile and dossier sync.",
     }
     runs = (
         [p4_run if r["analysis_run_id"] == "RUN-P4-001" else r for r in runs]
