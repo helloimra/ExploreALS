@@ -61,10 +61,12 @@ function clearClosedReleaseOverrides(){
   Object.keys(expandedUpdReleases).forEach(k => { if(expandedUpdReleases[k] === false) delete expandedUpdReleases[k]; });
 }
 const UPD_BIO_PREFIX_EXTRAS = {
-  STMN2: ['tSTMN2'], 'TDP-43': ['pTDP-43'], TARDBP: ['TDP-43', 'pTDP-43'],
+  STMN2: ['tSTMN2', 'QRL-201', 'BIIB147'], UNC13A: ['TRCN-1023'], KCNQ2: ['QRL-101'],
+  'TDP-43': ['pTDP-43'], TARDBP: ['TDP-43', 'pTDP-43'],
   IL1RL1: ['sST2', 'ST2L'], NEFH: ['pNfH'], NEFL: ['NfL'],
-  SARM1: ['cADPR'], ALDESLEUKIN: ['IL-2', 'ld-IL-2'], 'IL-2': ['ld-IL-2', 'Aldesleukin'],
-  NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
+  SARM1: ['cADPR', 'SIR2501', 'NB-4746', 'LY3873862'],
+  ALDESLEUKIN: ['IL-2', 'ld-IL-2', 'COYA 302'], 'IL-2': ['ld-IL-2', 'Aldesleukin', 'COYA 302'],
+  CENSAVUDINE: ['TPN-101'], NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
 };
 function getQueryHighlightTerms(q){
   const raw = String(q || '').trim();
