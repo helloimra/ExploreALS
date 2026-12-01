@@ -5,11 +5,14 @@ Eliminates per-wave reimplementation drift by standardizing:
   - Exact additive Henderson-Hasselbalch ampholyte `logD(pH)`:
         logD(pH) = cLogP - log10(1 + 10^(pKa_base - pH) + 10^(pH - pKa_acid))
   - Both Wager 2010/2016 Pfizer CNS MPO v1 (6 equal-weight terms; PMID:22778837, PMID:26991242)
-    AND Rankovic 2017 CNS MPO.v2 (5 terms with 2x HBD weight, dropping cLogD7.4; PMID:28388050).
+    AND Rankovic 2017 CNS MPO.v2 (5 terms with 2x HBD weight, dropping cLogD7.4; PMID:28388050 —
+    NOTE: Rankovic 2017 was retracted in J Med Chem 2019, PMID:30717590; treat `cns_mpo_v2_2016`
+    strictly as a historical/sensitivity reference and gate primary triage on Wager v1).
   - Standard RDKit PAINS and BRENK FilterCatalog alert detection.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 import math
 from typing import Any
 
@@ -69,6 +72,27 @@ def henderson_hasselbalch_logd(
     return float(clogp) - math.log10(ion_factor)
 
 
+def has_basic_nitrogen_center(smiles: str) -> bool:
+    """Return True iff the molecule contains a plausibly basic nitrogen (aliphatic amine, imine/amidine/guanidine, or unprotonated aromatic sp2 ring N).
+
+    Returns False for molecules whose sole nitrogens are strictly neutral amides, carbamates (e.g. Mavoglurant),
+    ureas, sulfonamides, nitriles, or nitro groups, preventing false basic-pKa inflation in CNS MPO scoring.
+    """
+    from rdkit import Chem
+
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"INVALID_SMILES: {smiles!r}")
+    pat_aliph = Chem.MolFromSmarts("[NX3;H2,H1,H0;!$(NC=[O,S,N]);!$(NS(=O)=O);!$(N[N,O]);!$(N=*);!a]")
+    pat_imine = Chem.MolFromSmarts("[NX2;H1,H0;!$(N=O);!$(N=N);!$(N#*);!a]")
+    pat_arom_sp2 = Chem.MolFromSmarts("[nX2;H0;+0]")
+    return bool(
+        mol.HasSubstructMatch(pat_aliph)
+        or mol.HasSubstructMatch(pat_imine)
+        or mol.HasSubstructMatch(pat_arom_sp2)
+    )
+
+
 def compute_cns_mpo_profile(
     name: str,
     smiles: str,
@@ -78,13 +102,14 @@ def compute_cns_mpo_profile(
     pka_note: str = "",
     ph: float = 7.4,
     experimental_logd74: float | None = None,
+    strict_ionization: bool = False,
 ) -> dict[str, Any]:
     """Compute standardized RDKit descriptors, Wager v1 & Rankovic v2 CNS MPO, and PAINS/Brenk alerts.
 
     Uses Ertl/Wager N+O-only TPSA (`CalcTPSA(mol, includeSandP=False)`) as primary and emits
     `tpsa_with_sp_ref` (`includeSandP=True`) alongside for sulfur/phosphorus transparency.
-    Detects zwitterions (`pka_acid < pka_base`) instead of silently applying the non-zwitterionic
-    Henderson-Hasselbalch ampholyte formula.
+    Detects zwitterions (`pka_acid < pka_base`) and flags non-basic molecules (e.g. neutral carbamates)
+    passed a basic `pka_base >= 5.0` via RDKit SMARTS verification.
     """
     from rdkit import Chem
     from rdkit.Chem import Descriptors, FilterCatalog, rdMolDescriptors
@@ -92,6 +117,16 @@ def compute_cns_mpo_profile(
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise ValueError(f"INVALID_SMILES for {name!r}: {smiles!r}")
+
+    has_basic_n = has_basic_nitrogen_center(smiles)
+    non_basic_pka_warning: str | None = None
+    if pka_base is not None and float(pka_base) >= 5.0 and not has_basic_n:
+        non_basic_pka_warning = (
+            f"NON_BASIC_MOLECULE_PKA_BASE_MISMATCH: {name!r} has no RDKit-detected basic nitrogen center "
+            f"(amide/carbamate/urea/sulfonamide/nitrogen-free), yet pka_base={pka_base} was passed."
+        )
+        if strict_ionization:
+            raise ValueError(non_basic_pka_warning)
 
     mw = float(Descriptors.MolWt(mol))
     clogp = float(Descriptors.MolLogP(mol))
@@ -164,6 +199,8 @@ def compute_cns_mpo_profile(
         "mw": round(mw, 2),
         "clogp": round(clogp, 3),
         "ionization_class": ionization_class,
+        "has_basic_nitrogen_center": has_basic_n,
+        "non_basic_pka_warning": non_basic_pka_warning,
         "is_zwitterion_ph74": is_zwitterion,
         "logd74_hh": round(logd74_hh, 3) if logd74_hh is not None else None,
         "experimental_logd74": round(float(experimental_logd74), 3) if experimental_logd74 is not None else None,
@@ -178,12 +215,71 @@ def compute_cns_mpo_profile(
         "pka_basic_est": pka_base,
         "pka_acidic_est": pka_acid,
         "pka_note": pka_note,
+        "primary_mpo_metric": "WAGER_2010_2016_V1",
         "wager_2010_mpo_v1": round(mpo_v1, 3),
         "wager_2010_mpo_v1_terms": v1_terms,
         "rankovic_2017_cns_mpo_v2": round(mpo_v2, 3),
         "rankovic_2017_cns_mpo_v2_terms": v2_terms,
+        "rankovic_2017_retracted_warning": True,
+        "rankovic_2017_retraction_pmid": "30717590",
         "pains_alerts": pains_hits,
         "brenk_alerts": brenk_hits,
+    }
+
+
+def sweep_cns_mpo_pka(
+    name: str,
+    smiles: str,
+    pka_grid: Sequence[float] = (7.5, 8.0, 8.5, 9.0, 9.5),
+    *,
+    pka_acid: float | None = None,
+    ph: float = 7.4,
+    experimental_logd74: float | None = None,
+) -> dict[str, Any]:
+    """Sweep basic pKa across a grid and quantify Wager v1 & Rankovic v2 sensitivity programmatically.
+
+    Prevents prose claims of pKa-invariance without an explicit computed sweep (both Wager v1
+    and Rankovic v2 contain a pKa desirability term and therefore vary across basic pKa > 8.0).
+    """
+    grid = [float(x) for x in pka_grid]
+    if len(grid) < 2:
+        raise ValueError(f"PKA_SWEEP_TOO_SHORT: need >=2 grid points, got {grid}")
+    points: list[dict[str, Any]] = []
+    for pk in grid:
+        prof = compute_cns_mpo_profile(
+            name,
+            smiles,
+            pka_base=pk,
+            pka_acid=pka_acid,
+            pka_note="pka_sensitivity_sweep",
+            ph=ph,
+            experimental_logd74=experimental_logd74,
+        )
+        points.append(
+            {
+                "pka_base": round(pk, 3),
+                "logd74_hh": prof["logd74_hh"],
+                "wager_2010_mpo_v1": prof["wager_2010_mpo_v1"],
+                "rankovic_2017_cns_mpo_v2": prof["rankovic_2017_cns_mpo_v2"],
+            }
+        )
+    v1_vals = [float(pt["wager_2010_mpo_v1"]) for pt in points]
+    v2_vals = [float(pt["rankovic_2017_cns_mpo_v2"]) for pt in points]
+    v1_span = round(max(v1_vals) - min(v1_vals), 4)
+    v2_span = round(max(v2_vals) - min(v2_vals), 4)
+    return {
+        "name": name,
+        "primary_mpo_metric": "WAGER_2010_2016_V1",
+        "pka_grid": grid,
+        "points": points,
+        "wager_v1_range": [min(v1_vals), max(v1_vals)],
+        "wager_v1_span": v1_span,
+        "wager_v1_pka_sensitive": bool(v1_span > 1e-6),
+        "rankovic_v2_range": [min(v2_vals), max(v2_vals)],
+        "rankovic_v2_span": v2_span,
+        "rankovic_v2_pka_sensitive": bool(v2_span > 1e-6),
+        "rankovic_2017_retracted_warning": True,
+        "rankovic_2017_retraction_pmid": "30717590",
     }
 
 
@@ -191,5 +287,6 @@ __all__ = [
     "compute_cns_mpo_profile",
     "henderson_hasselbalch_logd",
     "linear_desirability",
+    "sweep_cns_mpo_pka",
     "tpsa_desirability",
 ]

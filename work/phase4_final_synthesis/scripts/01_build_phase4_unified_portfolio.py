@@ -17,6 +17,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v22_post_v21_specs import V22_NEW_CIS_ROWS, V22_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v23_post_v22_specs import V23_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+from _living_v24_post_v23_specs import V24_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     DROP_MODEL_PRIOR_MAP,
     EXPLORE_BENCHMARK_SPECS,
@@ -269,7 +270,7 @@ def main() -> None:
         })
 
     for row in rows:
-        for ov_map in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES):
+        for ov_map in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES):
             ov = ov_map.get(row["portfolio_id"])
             if ov:
                 for k_ov, v_ov in ov.items():
@@ -340,9 +341,9 @@ def main() -> None:
     _up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-001"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-001"}
     ]
-    p4_1_ts = max([*_up_ts, "2026-11-30T21:15:00Z"])
+    p4_1_ts = max([*_up_ts, "2026-12-01T17:15:00Z"])
     p4_run = {
         "analysis_run_id": "RUN-P4-001", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/00_cache_celf5_profile.py;work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py",

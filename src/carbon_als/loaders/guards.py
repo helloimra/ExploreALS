@@ -6,6 +6,7 @@ from collections.abc import Sequence
 import hashlib
 from pathlib import Path
 import sys
+from typing import Any
 import urllib.request
 
 import numpy as np
@@ -102,12 +103,15 @@ def load_portfolio_gene_symbols(
     portfolio_csv: str | Path | None = None,
     *,
     extra_genes: set[str] | None = None,
+    valid_hgnc_symbols: set[str] | None = None,
     min_base_genes: int = 30,
 ) -> set[str]:
-    """Header-asserted loader extracting canonical HGNC-like gene symbols from `phase4_unified_portfolio.csv`.
+    """Header-asserted loader extracting canonical HGNC gene symbols from `phase4_unified_portfolio.csv`.
 
-    Fails loud if the `gene_or_drug` column is missing or fewer than `min_base_genes` symbols are parsed,
-    preventing silent 0-row fallbacks.
+    Normalizes known legacy portfolio aliases (`HSJ1` -> `DNAJB2`, `IRP2` -> `IREB2`), strips
+    non-gene uppercase tokens (`GWAS`, `MERIDIAN`, `PMX`, `Q10`, `ATSM`, `ESCRT`, `SNARE`, `TIR`,
+    `TPN`, `IFB`, `JH1`, `LINE`, `RT`, `MN`), and optionally filters/asserts against a reference
+    GENCODE/HGNC symbol set (`valid_hgnc_symbols`). Fails loud on missing headers or undercount.
     """
     import csv as _csv
     import re as _re
@@ -117,6 +121,12 @@ def load_portfolio_gene_symbols(
         "ALS", "FTD", "CSF", "DNA", "RNA", "CNS", "BBB", "ASO", "SSO", "PD", "AD",
         "II", "III", "IV", "WT", "KO", "KD", "PK", "OR", "AND", "THE", "FOR",
         "ARM", "LOW", "HIGH", "PLUS", "ANTI", "PAN", "TE", "FDA", "EMA", "NIH",
+        "ATSM", "ESCRT", "FTI", "FTIS", "GWAS", "IFB", "JH1", "LINE", "MERIDIAN",
+        "MN", "PMX", "Q10", "RT", "SNARE", "TIR", "TPN",
+    }
+    alias_map = {
+        "HSJ1": "DNAJB2",
+        "IRP2": "IREB2",
     }
     base_genes: set[str] = set()
     with fp.open("r", encoding="utf-8", newline="") as fh:
@@ -126,11 +136,18 @@ def load_portfolio_gene_symbols(
         for row in reader:
             val = str(row.get("gene_or_drug") or "")
             for tok in _re.split(r"[^A-Za-z0-9]+", val):
-                if tok.isupper() and 3 <= len(tok) <= 12 and any(ch.isalpha() for ch in tok) and tok not in non_genes:
-                    base_genes.add(tok)
+                if tok.isupper() and 2 <= len(tok) <= 12 and any(ch.isalpha() for ch in tok) and tok not in non_genes:
+                    canon = alias_map.get(tok, tok)
+                    if valid_hgnc_symbols is None or canon in valid_hgnc_symbols:
+                        base_genes.add(canon)
     if len(base_genes) < min_base_genes:
         raise ValueError(f"PORTFOLIO_GENE_LOAD_UNDERCOUNT: parsed only {len(base_genes)} (<{min_base_genes}) symbols from {fp}")
-    return base_genes | set(extra_genes or ())
+    out = base_genes | set(extra_genes or ())
+    if valid_hgnc_symbols is not None:
+        invalid = sorted(g for g in out if g not in valid_hgnc_symbols)
+        if invalid:
+            raise ValueError(f"NON_GENCODE_PORTFOLIO_GENES: {invalid}")
+    return out
 
 
 def audit_external_table_integrity(
@@ -428,6 +445,50 @@ def assert_unique_id_column(
     return df
 
 
+def iter_openpyxl_header_dicts(
+    ws: Any,
+    required_headers: Sequence[str],
+    *,
+    max_header_scan_rows: int = 20,
+    context: str = "openpyxl_sheet",
+) -> list[dict[str, Any]]:
+    """Scan past title/caption rows in an openpyxl worksheet and return header-resolved row dicts.
+
+    Fails loud with `MISSING_EXCEL_HEADERS` if no row within `max_header_scan_rows` contains all
+    `required_headers`, preventing positional cell-index drift on multi-caption journal supplements.
+    """
+    req = [str(h).strip() for h in required_headers]
+    if not req:
+        raise ValueError(f"EMPTY_REQUIRED_HEADERS in {context}")
+    req_set = set(req)
+    header: list[str] | None = None
+    rows_out: list[dict[str, Any]] = []
+    seen_preview: list[list[str]] = []
+
+    for row_idx, raw_row in enumerate(ws.iter_rows(values_only=True)):
+        if header is None:
+            norm = [str(v).strip() if v is not None else "" for v in raw_row]
+            if row_idx < 5:
+                seen_preview.append([x for x in norm if x][:8])
+            if req_set.issubset(set(norm)):
+                header = [h if h else f"_blank_{i}" for i, h in enumerate(norm)]
+                continue
+            if row_idx + 1 >= max_header_scan_rows:
+                break
+            continue
+        if not any(v is not None and str(v).strip() != "" for v in raw_row):
+            continue
+        padded = list(raw_row) + [None] * max(0, len(header) - len(raw_row))
+        rows_out.append({h: padded[i] for i, h in enumerate(header) if not h.startswith("_blank_")})
+
+    if header is None:
+        raise KeyError(
+            f"MISSING_EXCEL_HEADERS in {context}: required {req} not found within first "
+            f"{max_header_scan_rows} rows (preview={seen_preview})"
+        )
+    return rows_out
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "assert_1based_exon_coords",
@@ -440,6 +501,7 @@ __all__ = [
     "audit_external_table_integrity",
     "download_https_structure",
     "flag_relative_depth_outliers",
+    "iter_openpyxl_header_dicts",
     "load_portfolio_gene_symbols",
     "numeric_clean",
     "read_xlsx_sparse_safe",

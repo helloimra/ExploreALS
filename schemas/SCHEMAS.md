@@ -1,6 +1,6 @@
-# ExploreALS v2.3.0 Registry & Provenance Lock Schemas
+# ExploreALS v2.4.0 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.3.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.4.0` stores its relational data across **`20` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `55` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-009`).
+Logs all `56` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-010`).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -109,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `8` empirical
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`29` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`35` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors.
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`

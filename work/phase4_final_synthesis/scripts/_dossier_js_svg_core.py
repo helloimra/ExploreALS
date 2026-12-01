@@ -29,7 +29,8 @@ const GENE_ENSG = {
   PTAR1:'ENSG00000188647', PTCH1:'ENSG00000185920', PTPRT:'ENSG00000196090', RIPK1:'ENSG00000137275', RRM2:'ENSG00000171848', RSAD2:'ENSG00000134321', SARM1:'ENSG00000004139', SCFD1:'ENSG00000092108',
   SEC22B:'ENSG00000265808', SLC12A5:'ENSG00000124140', SLCO1A2:'ENSG00000084453', SNPH:'ENSG00000101298', SOD1:'ENSG00000142168', SORCS2:'ENSG00000184985', SPTLC1:'ENSG00000090054', SPTLC2:'ENSG00000100596', SRPK2:'ENSG00000135250', STAT1:'ENSG00000115415', STAT2:'ENSG00000170581',
   STING1:'ENSG00000184584', STMN2:'ENSG00000104435', STX5:'ENSG00000162236', SYF2:'ENSG00000117614', TARDBP:'ENSG00000120948', TBK1:'ENSG00000183735', TENM2:'ENSG00000145934', TFRC:'ENSG00000072274', TMEM106B:'ENSG00000106460', TNIP1:'ENSG00000145901', TRAPPC12:'ENSG00000171853',
-  TYK2:'ENSG00000105397', UBA3:'ENSG00000144744', UNC13A:'ENSG00000130477', VAPB:'ENSG00000124164', VCP:'ENSG00000165280', VPS35:'ENSG00000069329', XPO4:'ENSG00000132953', YKT6:'ENSG00000106636', ZFAT:'ENSG00000066827', ZNF783:'ENSG00000204946'
+  TYK2:'ENSG00000105397', UBA3:'ENSG00000144744', UNC13A:'ENSG00000130477', VAPB:'ENSG00000124164', VCP:'ENSG00000165280', VPS35:'ENSG00000069329', XPO4:'ENSG00000132953', YKT6:'ENSG00000106636', ZFAT:'ENSG00000066827', ZNF783:'ENSG00000204946',
+  ARPP21:'ENSG00000172995', BAG3:'ENSG00000151929', BAG6:'ENSG00000204463', BTK:'ENSG00000010671', CASP1:'ENSG00000137752', CFAP410:'ENSG00000160226', DNAJB6:'ENSG00000105993', EHMT2:'ENSG00000204371', GRM5:'ENSG00000168959', HSPB8:'ENSG00000152137', KPNB1:'ENSG00000108424', NEK7:'ENSG00000151414', NFE2L2:'ENSG00000116044', NLRC4:'ENSG00000091106', NLRP3:'ENSG00000162711', NPTX2:'ENSG00000106236', SFPQ:'ENSG00000116560', SIGMAR1:'ENSG00000147955', SLITRK2:'ENSG00000185985', SPATA2:'ENSG00000158480', TLR4:'ENSG00000136869'
 };
 const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL1200798','CHEMBL1201438','CHEMBL1214124','CHEMBL124363','CHEMBL1456','CHEMBL161',
@@ -37,7 +38,7 @@ const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL3752910','CHEMBL3989871','CHEMBL41355','CHEMBL4297372','CHEMBL4297643','CHEMBL4297672','CHEMBL4448176','CHEMBL5189857','CHEMBL5653589','CHEMBL589',
   'CHEMBL621','CHEMBL744','CHEMBL778','CHEMBL807','CHEMBL83','CHEMBL866'
 ]);
-const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB\\s+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM\\s+(\\d{6})|AF-([A-Z0-9]{6,10})-F\\d+|((?:O14490|O14522|O15498|O43526|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.1)?|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
+const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB\\s+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E|5NRO|6ZYJ|7ALV|8EJ4|9XGR|9XHG|5HK1|6DJZ|9QYM|8F7L|8IVU|9IWT)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM\\s+(\\d{6})|AF-([A-Z0-9]{6,10})-F\\d+|((?:O14490|O14522|O15498|O43526|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P02768|P02769|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.1)?|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
 
 function mkExtA(url, lbl){
   return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid">${lbl}</a>`;
@@ -197,8 +198,45 @@ const GLOSSARY_ABBR = {
   'RRM': 'RNA recognition motif (canonical RNA-binding protein domain)',
   'NDE': 'Neuron-derived exosome / extracellular vesicle',
   'COMT': 'Catechol-O-methyltransferase (enzyme that metabolizes catecholamines and catechol-containing small molecules)',
+  'ADEV': 'Astrocyte-derived extracellular vesicle isolated from plasma or CSF',
+  'LOCF': 'Last observation carried forward (missing-data imputation method vulnerable to bias under high trial attrition)',
+  'PWAS': 'Proteome-wide association study (integrating genetic pQTL weights with GWAS summary statistics)',
+  'SMR': 'Summary-data-based Mendelian randomization (integrates QTL and GWAS summary statistics to test pleiotropic association)',
+  'PMR-Egger': 'Probabilistic Mendelian randomization with Egger pleiotropy adjustment',
+  'RUVg': 'Remove Unwanted Variation using negative-control genes (latent technical batch factor adjustment)',
+  'LLPS': 'Liquid-liquid phase separation (biomolecular condensate assembly, as seen in TDP-43 low-complexity domains)',
+  'MR': 'Mendelian randomization (genetic instrumental-variable inference for exposure-disease causality)',
+  'IVW': 'Inverse-variance weighted Mendelian randomization estimator across independent genetic instruments',
+  'mQTL': 'DNA methylation quantitative trait locus (genetic variant associated with CpG methylation)',
+  'TMT': 'Tandem Mass Tag (isobaric multiplexed quantitative mass spectrometry proteomics)',
+  'CASA': 'Chaperone-assisted selective autophagy (HSP70-BAG3-HSPB8-STUB1 protein clearance complex)',
+  'GCEP': 'ClinGen Gene Curation Expert Panel (standardized clinical gene-disease validity classification)',
+  'DLPFC': 'Dorsolateral prefrontal cortex (frontal cortical brain region profiled in postmortem proteomics/RNA-seq)',
+  'i3LMN': 'Integrated, inducible, and isogenic lower motor neuron differentiated from human iPSCs',
+  'ASU': 'Asymmetric unit (minimal repeating coordinate unit inside a protein crystal structure)',
+  'PCD': 'Primary completion date (planned date of final primary-outcome data collection in a clinical trial)',
+  'EAP': 'Expanded access program (compassionate-use clinical cohort outside a randomized controlled trial)',
+  'LoD': 'Limit of detection (lowest analyte level reliably distinguished from assay background)',
+  'mITT': 'Modified intention-to-treat analysis population (randomized participants meeting prespecified post-randomization criteria)',
+  'PONPC': '1-palmitoyl-2-(9-oxononanoyl)-sn-glycero-3-phosphocholine (bioactive oxidized phospholipid species)',
+  'PC-OxPL': 'Phosphocholine-containing oxidized phospholipids (pro-inflammatory lipid peroxidation products)',
+  'PUFA': 'Polyunsaturated fatty acid (omega-3/omega-6 membrane lipid with dual neuronal-support and peroxidation roles)',
+  'TSS': 'Transcription start site (genomic coordinate where RNA transcription initiates; CRISPRi/a target site)',
+  'RMSD': 'Root-mean-square deviation (3D structural distance in Angstroms between aligned atomic coordinates)',
+  'ISG': 'Interferon-stimulated gene (transcriptional response gene downstream of interferon signaling)',
 };
-const GLOSSARY_RE = new RegExp('(?<![A-Za-z0-9_])(?:' + Object.keys(GLOSSARY_ABBR).sort((a,b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch)).join('|') + ')(?![A-Za-z0-9_])', 'g');
+const GLOSSARY_PLURAL_OK = new Set([
+  'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN'
+]);
+const GLOSSARY_RE = new RegExp(
+  '(?<![A-Za-z0-9_])(?:' +
+  Object.keys(GLOSSARY_ABBR)
+    .sort((a,b) => b.length - a.length)
+    .map(k => k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch) + (GLOSSARY_PLURAL_OK.has(k) ? 's?' : ''))
+    .join('|') +
+  ')(?![A-Za-z0-9_])',
+  'g'
+);
 function annotateAcronyms(html){
   if(!html) return '';
   const seen = new Set();
@@ -206,8 +244,9 @@ function annotateAcronyms(html){
   for(let i = 0; i < parts.length; i++){
     if(!parts[i] || parts[i][0] === '<') continue;
     parts[i] = parts[i].replace(GLOSSARY_RE, m => {
-      const k = (m === 'Kpuu') ? 'Kp,uu' : (m === '\u0394PSI' ? 'dPSI' : m);
-      const def = GLOSSARY_ABBR[m] || GLOSSARY_ABBR[k];
+      const base = GLOSSARY_ABBR[m] ? m : ((m.endsWith('s') && GLOSSARY_PLURAL_OK.has(m.slice(0, -1))) ? m.slice(0, -1) : m);
+      const k = (base === 'Kpuu') ? 'Kp,uu' : (base === '\u0394PSI' ? 'dPSI' : (base === 'ISGs' ? 'ISG' : base));
+      const def = GLOSSARY_ABBR[base] || GLOSSARY_ABBR[k];
       if(!def || seen.has(k)) return m;
       seen.add(k);
       return '<abbr title="' + esc(def) + '" tabindex="0" class="cursor-help underline decoration-dotted underline-offset-2">' + m + '</abbr>';
@@ -215,7 +254,7 @@ function annotateAcronyms(html){
   }
   return parts.join('');
 }
-function escLink(rawStr, geneCtx){ return annotateAcronyms(linkifyAcc(esc(rawStr), geneCtx)); }
+function escLink(rawStr, geneCtx){ return annotateAcronyms(linkifyAcc(esc(String(rawStr ?? '').replace(/->/g, '\u2192')), geneCtx)); }
 function fmtVis(s){
   return esc(String(s || '')
     .replace(/(\\d)A\\b/g, (_, d) => d + ' \u00c5')

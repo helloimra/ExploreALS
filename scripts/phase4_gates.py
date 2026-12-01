@@ -1,8 +1,9 @@
-"""Hardened Phase 4 cross-phase portfolio (55), cis-interval (28), dossier-sync, prose/hurdle, manifest, & biosecurity validators."""
+"""Hardened Phase 4 cross-phase portfolio, cis-interval, cross-surface numeric-drift, dossier-sync, prose/hurdle, manifest, & biosecurity validators."""
 from __future__ import annotations
 
 import ast
 import json
+import math
 from pathlib import Path
 import re
 
@@ -80,6 +81,7 @@ RAW_PROSE_TOKEN_RE = re.compile(
     r"\bh_\d+=|\[v\d+\.\d+\s+erratum:)"
 )
 SELF_DUP_ACC_RE = re.compile(r"\b(EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\b")
+UNEXPANDED_DS_TOKEN_RE = re.compile(r"\bDS\d{3}\b")
 CIT_ID_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}")
 _ENGLISH_SHORT_HURDLE_WORDS = frozenset({
     "VS", "OF", "IN", "TO", "OR", "BY", "ON", "AT", "AS", "NO", "AN", "IS", "BE", "UP", "DO", "GO", "IF", "SO", "DE",
@@ -140,6 +142,9 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         m_sd = SELF_DUP_ACC_RE.search(blob)
         if m_sd:
             errs.append(f"{lbl} {surface} contains self-duplicated accession '{m_sd.group(0)}'")
+        ds_hits = sorted(set(UNEXPANDED_DS_TOKEN_RE.findall(blob)))
+        if ds_hits:
+            errs.append(f"{lbl} {surface} leaks unexpanded internal dataset shorthand: {ds_hits}")
 
     druns = _extract_inline_json(htxt, "DATA_RUNS") or []
     for aid, entry in dsum.items():
@@ -154,7 +159,7 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         _scan_raw(f"DATA_CONTRASTS[{idx}]", json.dumps(entry))
     for entry in dsub:
         _scan_raw(f"DATA_SUB[{entry.get('id')}]", " ".join(str(entry.get(k, "")) for k in ("vbody", "drug", "gnomad", "vlbl")))
-    for u_idx, u_ent in enumerate(dupd[:5]):
+    for u_idx, u_ent in enumerate(dupd):
         _scan_raw(f"DATA_UPDATES[{u_idx}]", json.dumps(u_ent))
     for r_idx, r_ent in enumerate(druns):
         m_rsd = SELF_DUP_ACC_RE.search(json.dumps(r_ent))
@@ -331,6 +336,18 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010"):
+        r_sub = runs.get(p4_sub)
+        if not r_sub:
+            continue
+        t_sub = r_sub.get("run_timestamp_utc", "")
+        if t_p4_1 and t_sub and t_p4_1 < t_sub:
+            errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
+        if p4_sub == "RUN-P4-010":
+            for fld in ("script_relpath", "output_artifacts"):
+                for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
+                    if not (carbon_root / rel).exists():
+                        errs.append(f"analysis_runs.csv {p4_sub}.{fld} missing on disk: {rel}")
 
     specs_fp = carbon_root / "scripts" / "_v1_2_manifest_specs.py"
     if specs_fp.is_file():
@@ -345,6 +362,214 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         missing = sorted(ds_ids - spec_keys)
         if missing:
             errs.append(f"datasets_manifest.csv IDs missing from scripts/_v1_2_manifest_specs.py DATASET_TIER_SPECS: {missing}")
+    return errs
+
+
+def check_signed_stat_and_denom_concordance(
+    surface_text: str,
+    expected_anchors: list[dict[str, object]],
+) -> list[str]:
+    """Check exact signed numbers, integer counts, and k/N panel denominators across every matching occurrence."""
+    def _clean_num(s: str) -> str:
+        return s.replace(",", "").replace("\u2212", "-").strip()
+
+    errs: list[str] = []
+    for anc in expected_anchors:
+        label = str(anc["label"])
+        kind = str(anc["kind"])
+        if kind not in {"signed_float", "fraction", "exact_int"}:
+            errs.append(f"UNKNOWN_KIND[{label}]: unsupported kind={kind!r}")
+            continue
+        pat = re.compile(str(anc["regex"]), re.I)
+        matches = list(pat.finditer(surface_text))
+        if kind == "signed_float":
+            try:
+                target_val = float(anc["expected"])  # type: ignore[arg-type]
+                tol = float(anc.get("tol", 0.002))  # type: ignore[arg-type]
+            except (TypeError, ValueError) as exc:
+                errs.append(f"INVALID_ANCHOR_SPEC[{label}]: {exc}")
+                continue
+            if not (math.isfinite(target_val) and math.isfinite(tol) and tol >= 0.0):
+                errs.append(f"INVALID_ANCHOR_SPEC[{label}]: non-finite expected={target_val} or tol={tol}")
+                continue
+            if not matches:
+                errs.append(f"MISSING_ANCHOR[{label}]: regex {anc['regex']!r} not found")
+                continue
+            for m_idx, m in enumerate(matches, 1):
+                try:
+                    obs = float(_clean_num(m.group(1)))
+                except (IndexError, ValueError) as exc:
+                    errs.append(f"MALFORMED_MATCH[{label}#{m_idx}]: {exc}")
+                    continue
+                if not math.isfinite(obs):
+                    errs.append(f"NONFINITE_OBSERVED[{label}#{m_idx}]: observed={obs}")
+                elif (target_val > 0 and obs < 0) or (target_val < 0 and obs > 0):
+                    errs.append(f"SIGN_INVERSION[{label}]: observed={obs} vs expected={target_val}")
+                elif target_val != 0.0 and obs == 0.0 and abs(target_val) > tol:
+                    errs.append(f"SIGN_COLLAPSE_TO_ZERO[{label}]: observed=0.0 vs expected={target_val}")
+                elif abs(obs - target_val) > tol:
+                    errs.append(f"NUMERIC_DRIFT[{label}]: observed={obs} vs expected={target_val} (tol={tol})")
+        elif kind == "fraction":
+            exp_num, exp_den = int(anc["expected_num"]), int(anc["expected_den"])  # type: ignore[arg-type]
+            if not matches:
+                errs.append(f"MISSING_FRACTION[{label}]: regex {anc['regex']!r} not found")
+                continue
+            for m_idx, m in enumerate(matches, 1):
+                try:
+                    obs_num, obs_den = int(_clean_num(m.group(1))), int(_clean_num(m.group(2)))
+                except (IndexError, ValueError) as exc:
+                    errs.append(f"MALFORMED_FRACTION[{label}#{m_idx}]: {exc}")
+                    continue
+                if obs_num != exp_num or obs_den != exp_den:
+                    errs.append(f"DENOM_OR_COUNT_DRIFT[{label}]: observed={obs_num}/{obs_den} vs expected={exp_num}/{exp_den}")
+        elif kind == "exact_int":
+            exp_v = int(anc["expected"])  # type: ignore[arg-type]
+            if not matches:
+                errs.append(f"MISSING_INT[{label}]: regex {anc['regex']!r} not found")
+                continue
+            for m_idx, m in enumerate(matches, 1):
+                try:
+                    obs_v = int(_clean_num(m.group(1)))
+                except (IndexError, ValueError) as exc:
+                    errs.append(f"MALFORMED_INT[{label}#{m_idx}]: {exc}")
+                    continue
+                if obs_v != exp_v:
+                    errs.append(f"INT_DRIFT[{label}]: observed={obs_v} vs expected={exp_v}")
+    return errs
+
+
+def check_cross_surface_numeric_drift(
+    *,
+    port_rows: list[dict[str, str]],
+    cis_rows: list[dict[str, str]],
+    upd_rows: list[dict[str, str]],
+    ds_rows: list[dict[str, str]],
+    run_rows: list[dict[str, str]],
+    idx_html: str,
+    monograph_htmls: dict[str, str],
+    lbl: str,
+    synth_text: str | None = None,
+    exp_ver_short: str | None = None,
+) -> list[str]:
+    """Verify exact numeric, ID-set, rank, hurdle, tier, count, and denominator parity across registries, Explorer, monographs, and synthesis MD."""
+    errs: list[str] = []
+    n_hyp = len(port_rows)
+    csv_acc_ids = [r["accession_id"] for r in port_rows]
+    if len(csv_acc_ids) != len(set(csv_acc_ids)):
+        errs.append(f"{lbl} DUPLICATE_CSV_PORTFOLIO_IDS")
+    if sorted(int(r["unified_rank"]) for r in port_rows) != list(range(1, n_hyp + 1)):
+        errs.append(f"{lbl} NON_CONTIGUOUS_CSV_RANKS")
+    port_by_id = {r["accession_id"]: r for r in port_rows}
+    dport = _extract_inline_json(idx_html, "DATA_PORT")
+    dcis = _extract_inline_json(idx_html, "DATA_CIS")
+    dupd = _extract_inline_json(idx_html, "DATA_UPDATES")
+    dds = _extract_inline_json(idx_html, "DATA_DATASETS")
+    druns = _extract_inline_json(idx_html, "DATA_RUNS")
+    dsum = _extract_inline_json(idx_html, "DATA_SUM")
+    dmono = _extract_inline_json(idx_html, "DATA_MONOGRAPHS")
+    missing_js = False
+    for vname, val in (
+        ("DATA_PORT", dport), ("DATA_CIS", dcis), ("DATA_UPDATES", dupd),
+        ("DATA_DATASETS", dds), ("DATA_RUNS", druns), ("DATA_SUM", dsum), ("DATA_MONOGRAPHS", dmono),
+    ):
+        if val is None:
+            errs.append(f"{lbl} MISSING_INLINE_JS_VAR: {vname}")
+            missing_js = True
+    if missing_js:
+        return errs
+
+    html_port_ids = [str(r.get("id")) for r in dport]
+    if len(html_port_ids) != len(set(html_port_ids)):
+        errs.append(f"{lbl} DUPLICATE_DATA_PORT_IDS")
+    if sorted(int(r["rk"]) for r in dport) != list(range(1, len(dport) + 1)):
+        errs.append(f"{lbl} NON_CONTIGUOUS_DATA_PORT_RANKS")
+
+    count_checks = {
+        "hypotheses_csv_vs_DATA_PORT": (len(port_rows), len(dport)),
+        "cis_windows_csv_vs_DATA_CIS": (len(cis_rows), len(dcis)),
+        "updates_csv_vs_DATA_UPDATES": (len(upd_rows), len(dupd)),
+        "datasets_csv_vs_DATA_DATASETS": (len(ds_rows), len(dds)),
+        "runs_csv_plus_flagships_vs_DATA_RUNS": (len(run_rows) + len(monograph_htmls), len(druns)),
+        "summary_cards_vs_hypotheses": (len(port_rows), len(dsum)),
+    }
+    for k, (exp_c, obs_c) in count_checks.items():
+        if exp_c != obs_c:
+            errs.append(f"{lbl} COUNT_DRIFT[{k}]: csv={exp_c} vs html={obs_c}")
+
+    # Exact ID-set equality across all 5 tabular collections
+    id_set_checks = {
+        "DATA_CIS_interval_ids": ({r["interval_id"] for r in cis_rows}, {str(r.get("iv")) for r in dcis}),
+        "DATA_UPDATES_ids": ({r["update_id"] for r in upd_rows}, {str(r.get("id")) for r in dupd}),
+        "DATA_DATASETS_ids": ({r["dataset_id"] for r in ds_rows}, {str(r.get("id")) for r in dds}),
+        "DATA_RUNS_ids": (
+            {r["analysis_run_id"].replace("CAR-RUN-", "RUN-INIT-") for r in run_rows} | {f"FLAGSHIP-{aid}" for aid in monograph_htmls},
+            {str(r.get("id")) for r in druns},
+        ),
+        "DATA_SUM_ids": (set(port_by_id), set(dsum.keys())),
+    }
+    for k, (exp_s, obs_s) in id_set_checks.items():
+        if exp_s != obs_s:
+            errs.append(f"{lbl} ID_SET_DRIFT[{k}]: missing={sorted(exp_s - obs_s)[:5]} extra={sorted(obs_s - exp_s)[:5]}")
+
+    dport_by_id = {str(r.get("id")): r for r in dport}
+    for aid, row in port_by_id.items():
+        h = dport_by_id.get(aid)
+        if not h:
+            errs.append(f"{lbl} MISSING_DATA_PORT_ROW: {aid}")
+            continue
+        if int(row["unified_rank"]) != int(h["rk"]):
+            errs.append(f"{lbl} RANK_DRIFT[{aid}]: csv={row['unified_rank']} vs DATA_PORT={h['rk']}")
+        if row["scientific_actionability_tier"] != h["tier"]:
+            errs.append(f"{lbl} TIER_DRIFT[{aid}]: csv={row['scientific_actionability_tier']} vs DATA_PORT={h['tier']}")
+        if row["decision"] != h["dec"]:
+            errs.append(f"{lbl} DECISION_DRIFT[{aid}]: csv={row['decision']} vs DATA_PORT={h['dec']}")
+        if row["epistemic_state"] != h["epi"]:
+            errs.append(f"{lbl} EPI_DRIFT[{aid}]: csv={row['epistemic_state']} vs DATA_PORT={h['epi']}")
+        if row["clinical_readiness_trl"] != h["trl"]:
+            errs.append(f"{lbl} TRL_DRIFT[{aid}]: csv={row['clinical_readiness_trl']} vs DATA_PORT={h['trl']}")
+        if int(row["unsolved_hurdle_count"]) != int(h["hcnt"]):
+            errs.append(f"{lbl} HURDLE_DRIFT[{aid}]: csv={row['unsolved_hurdle_count']} vs DATA_PORT={h['hcnt']}")
+
+    csv_leads = sum(1 for r in cis_rows if str(r.get("is_promoted_lead", "")).strip().lower() in ("true", "1", "yes"))
+    html_leads = sum(1 for r in dcis if bool(r.get("lead")))
+    if csv_leads != html_leads:
+        errs.append(f"{lbl} CIS_LEAD_COUNT_DRIFT: csv={csv_leads} vs DATA_CIS={html_leads}")
+
+    stale_denoms = [d for d in range(40, 80) if d != n_hyp]
+    stale_rx = re.compile(rf"#(\d+)/({'|'.join(str(d) for d in stale_denoms)})\b")
+    scan_surfaces: list[tuple[str, str]] = [
+        ("DATA_PORT", json.dumps(dport)),
+        ("DATA_SUM", json.dumps(dsum)),
+        ("DATA_MONOGRAPHS", json.dumps(dmono)),
+        *[(f"MONOGRAPH_HTML[{k}]", v) for k, v in sorted(monograph_htmls.items())],
+    ]
+    if synth_text is not None:
+        scan_surfaces.insert(0, ("SYNTHESIS_MD", synth_text))
+    for sname, sblob in scan_surfaces:
+        for m in stale_rx.finditer(sblob):
+            errs.append(f"{lbl} STALE_RANK_DENOM[{sname}]: found '{m.group(0)}' (expected denominator /{n_hyp})")
+
+    for aid, mhtml in sorted(monograph_htmls.items()):
+        prow = port_by_id.get(aid)
+        if not prow:
+            errs.append(f"{lbl} UNKNOWN_MONOGRAPH_ID: {aid}")
+            continue
+        exp_rank = int(prow["unified_rank"])
+        title_m = re.search(r"<title>(.*?)</title>", mhtml, re.I | re.S)
+        title_txt = title_m.group(1) if title_m else ""
+        if not re.search(rf"#{exp_rank}\b.*\({re.escape(aid)}\)", title_txt, re.S):
+            errs.append(f"{lbl} MONOGRAPH_RANK_MISMATCH[{aid}]: expected '#{exp_rank} ... ({aid})' in <title>, got={title_txt!r}")
+        if exp_ver_short and f"ExploreALS {exp_ver_short}" not in mhtml:
+            errs.append(f"{lbl} MONOGRAPH_VERSION_MISMATCH[{aid}]: missing 'ExploreALS {exp_ver_short}'")
+
+    for aid, prow in sorted(port_by_id.items()):
+        if prow.get("origin_phase") == "LIVING_EVIDENCE_INTAKE":
+            exp_rk = int(prow["unified_rank"])
+            sym_tok = prow["gene_or_drug"].split()[0].split("(")[0].strip()
+            if synth_text is not None and not re.search(rf"\|\s*`?#{exp_rk}`?[^|]*\|\s*\*\*\[{re.escape(aid)}\]", synth_text):
+                errs.append(f"{lbl} SYNTH_LIVING_RANK_MISSING[{aid}]: expected table row '#{exp_rk}'")
+            if sym_tok and sym_tok not in json.dumps(dsum.get(aid) or {}):
+                errs.append(f"{lbl} LIVING_DATA_SUM_MISSING_SYMBOL[{aid}]: '{sym_tok}' absent from DATA_SUM[{aid}]")
     return errs
 
 
@@ -411,6 +636,7 @@ def verify_phase4_gates(
     from _living_v21_post_v20_specs import V21_CIS_AUDIT_OVERRIDES, V21_NEW_CIS_ROWS, V21_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v22_post_v21_specs import V22_NEW_CIS_ROWS, V22_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v23_post_v22_specs import V23_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v24_post_v23_specs import V24_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -493,6 +719,7 @@ def verify_phase4_gates(
                     **V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V24_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -602,7 +829,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.3.0", "exploreals_v2_3_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.4.0", "exploreals_v2_4_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -675,6 +902,7 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v2.0.0)", "ExploreALS v2.0 ",
                 "Updated Nov 2026 (v2.1.0)", "ExploreALS v2.1 ", "SIR2501 CTR20253552", "CTR20253552 China ALS",
                 "Updated Nov 2026 (v2.2.0)", "ExploreALS v2.2 ", "208 / 208", "1. Triage Table (55)", "2. Candidate Reports (55)",
+                "Updated Nov 2026 (v2.3.0)", "ExploreALS v2.3 ",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -686,18 +914,19 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.3", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.4", "Ricardo Agoga", "helloimra@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Nov 2026 (v2.3.0)", "210 / 210", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.4.0)", "210 / 210", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
                 "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05",
                 "UPD-2026-11-30-06", "UPD-2026-11-30-07", "UPD-2026-11-30-08", "UPD-2026-11-30-09",
+                "UPD-2026-12-01-01", "UPD-2026-12-01-02", "UPD-2026-12-01-03", "UPD-2026-12-01-04", "UPD-2026-12-01-05", "UPD-2026-12-01-06",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (6)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -770,7 +999,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -784,14 +1013,17 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V23_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V24_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
 
         errors.extend(check_manifest_and_run_chronology(carbon_root, load_csv_fn))
         errors.extend(check_src_pyproject_dependency_parity(carbon_root))
-        for upd_r in load_csv_fn("living_evidence_updates.csv"):
+        upd_rows_all = load_csv_fn("living_evidence_updates.csv")
+        ds_rows_all = load_csv_fn("datasets_manifest.csv")
+        run_rows_all = load_csv_fn("analysis_runs.csv")
+        for upd_r in upd_rows_all:
             uid = upd_r.get("update_id", "?")
             for col_k, col_v in upd_r.items():
                 if "\n" in str(col_v) or "\r" in str(col_v):
@@ -799,9 +1031,56 @@ def verify_phase4_gates(
                 m_usd = SELF_DUP_ACC_RE.search(str(col_v))
                 if m_usd:
                     errors.append(f"living_evidence_updates.csv {uid}.{col_k} contains duplicate accession '{m_usd.group(0)}'")
+        synth_txt_opt = synth_md.read_text(encoding="utf-8") if (mode == "full" and synth_md.is_file()) else None
+        ver_parts = cff_ver.split(".")
+        exp_ver_short = f"v{ver_parts[0]}.{ver_parts[1]}" if len(ver_parts) >= 2 else None
+        v24_live_anchors = [
+            {"label": "UPD06_adore_p", "kind": "signed_float", "regex": r"ALSFRS-R\s+endpoint\s+\(LSM\s+diff\s+\+0\.78,\s+95%\s+CI\s+-1\.44\s+to\s+\+3\.00,\s+p=([0-9.]+)\)", "expected": 0.49, "tol": 0.005},
+            {"label": "UPD06_fosig_120", "kind": "signed_float", "regex": r"120\s+mg\s+ratio\s+([0-9.]+)", "expected": 1.092, "tol": 0.001},
+            {"label": "UPD06_fosig_240", "kind": "signed_float", "regex": r"240\s+mg\s+ratio\s+([0-9.]+)", "expected": 1.073, "tol": 0.001},
+            {"label": "UPD06_triggers_0_26", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+portfolio\s+tier\s+or\s+decision\s+triggers", "expected_num": 0, "expected_den": 26},
+            {"label": "UPD05_tmt_r", "kind": "signed_float", "regex": r"r\(CSF\s+albumin,\s+BCSFB\s+PC1\)\s+to\s+([0-9.]+)", "expected": 0.0903, "tol": 0.001},
+            {"label": "UPD04_ruvg_null", "kind": "signed_float", "regex": r"to\s+null\s+\(r=([+-]?[0-9.]+)", "expected": 0.0438, "tol": 0.001},
+            {"label": "UPD01_bag6_cns", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+CNS\s+tissues\s+replicated", "expected_num": 0, "expected_den": 5},
+        ]
         if mode == "full":
             _audit_explorer_html(explorer_html, is_public_export=False)
+            if explorer_html.is_file():
+                exp_idx_txt = explorer_html.read_text(encoding="utf-8")
+                errors.extend(
+                    check_cross_surface_numeric_drift(
+                        port_rows=port_rows,
+                        cis_rows=cis_rows,
+                        upd_rows=upd_rows_all,
+                        ds_rows=ds_rows_all,
+                        run_rows=run_rows_all,
+                        idx_html=exp_idx_txt,
+                        monograph_htmls={p.stem: p.read_text(encoding="utf-8") for p in mono_htmls},
+                        lbl=explorer_html.relative_to(carbon_root).as_posix(),
+                        synth_text=synth_txt_opt,
+                        exp_ver_short=exp_ver_short,
+                    )
+                )
         _audit_explorer_html(gh_docs / "index.html", is_public_export=True)
+        if (gh_docs / "index.html").is_file():
+            gh_idx_txt = (gh_docs / "index.html").read_text(encoding="utf-8")
+            errors.extend(
+                check_cross_surface_numeric_drift(
+                    port_rows=port_rows,
+                    cis_rows=cis_rows,
+                    upd_rows=upd_rows_all,
+                    ds_rows=ds_rows_all,
+                    run_rows=run_rows_all,
+                    idx_html=gh_idx_txt,
+                    monograph_htmls={p.stem: p.read_text(encoding="utf-8") for p in gh_mono_htmls},
+                    lbl=(gh_docs / "index.html").relative_to(carbon_root).as_posix(),
+                    synth_text=synth_txt_opt,
+                    exp_ver_short=exp_ver_short,
+                )
+            )
+            dupd_live = _extract_inline_json(gh_idx_txt, "DATA_UPDATES") or []
+            v24_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-01-")])
+            errors.extend(check_signed_stat_and_denom_concordance(v24_blob, v24_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"

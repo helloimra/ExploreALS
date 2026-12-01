@@ -393,11 +393,14 @@ def build_summary_dossiers(
         elif acc_id == "EALS-009":
             verdict = verdict.replace(
                 "Negative Phase 2/3 outcomes and ~8-9% blood NfL increases observed with the named selective eIF2B activators ABBV-CLS-7262 (Dose 1 p=0.0253; Dose 2 p=0.1364, NCT05740813) and DNL343 (p=0.03, NCT05842941)",
-                "Negative Phase 2/3 clinical outcomes observed with the named selective eIF2B activators fosigotifator (ABBV-CLS-7262, NCT05740813: 120 mg DRR=1.06, independent regimen-only NfL +0.107 p=0.01 vs 240 mg null p=0.1364) and DNL343 (NCT05842941, PMID:42771346: DRR=1.05; shared-placebo p=0.03 collapses to null regimen-only NfL +0.058, p=0.15 once 90.6% shared-placebo overlap is removed)",
+                "Negative Phase 2/3 clinical outcomes observed with selective eIF2B activators fosigotifator (ABBV-CLS-7262, NCT05740813, PMID:43071379, PMC13794046, N=310: 120 mg DRR=1.06 and 240 mg DRR=0.96 despite CSF FGF21 lowering) and DNL343 (NCT05842941, PMID:42771346: peer-reviewed DRR=1.04 / CT.gov DRR=1.05). In fosigotifator, shared-placebo serum NfL rose in both arms with overlapping 95% CIs (120 mg ratio 1.092 [1.011-1.179], p=0.0253, regimen-only +11.29%, p=0.01; smaller n=78 240 mg ratio 1.073 [0.978-1.175], p=0.1364), refuting an inverted dose-response, while DNL343's shared-placebo NfL shift (p=0.03) collapses to null regimen-only (+0.058, p=0.15) after removing 126/139 (90.6%) shared-placebo overlap (analytic rho=0.5349/0.4471)",
             )
             disproves = disproves.replace(
                 "Regimen G (DNL343 NCT05842941, N=249 randomized [N=325 shared-placebo efficacy cohort]: DRR=1.05 [0.84, 1.31], Pr<1=0.37, log-NfL +0.081 p=0.03)",
-                "Regimen G (DNL343 NCT05842941, PMID:42771346, N=249 randomized [N=325 shared-placebo efficacy cohort]: DRR=1.05 [0.84, 1.31], Pr<1=0.37; shared-placebo log-NfL +0.081 p=0.03 collapses to null independent regimen-only NfL +0.058, p=0.15 once 90.6% shared-placebo overlap with Regimen F is removed)",
+                "Regimen G (DNL343 NCT05842941, PMID:42771346, N=249 randomized [N=325 shared-placebo efficacy cohort]: peer-reviewed DRR=1.04 [0.83, 1.32] / CT.gov DRR=1.05 [0.84, 1.31], Pr<1=0.37; shared-placebo log-NfL +0.081 p=0.03 collapses to null independent regimen-only NfL +0.058, p=0.15 once 90.6% shared-placebo overlap with Regimen F [PMID:43071379] is removed)",
+            ).replace(
+                "Dose 1 DRR=1.06, Serum NfL GMR=1.092 p=0.0253; Dose 2 DRR=0.96 [0.753, 1.220], Serum NfL p=0.1364",
+                "120 mg DRR=1.06, Serum NfL GMR=1.092 [1.011-1.179] p=0.0253 (regimen-only +11.29% p=0.01); 240 mg DRR=0.96 [0.753, 1.220], Serum NfL GMR=1.073 [0.978-1.175] p=0.1364 (n=78; overlapping CIs refute an inverted dose-response; PMID:43071379)",
             )
         elif acc_id == "EALS-033":
             disproves = (
@@ -406,8 +409,12 @@ def build_summary_dossiers(
                 "(r=0.8315, p=1.10e-32; motor ALS-TE vs ALS-Ox L1HS +0.709, HML-2 +0.392) with continuous unimodal "
                 "distributions rather than a discrete bimodal cluster (Hartigan dip raw p=0.990 and "
                 "technical-residualized p=0.619 for L1HS; raw p=0.710 and residualized p=0.930 for HERVK_int), "
-                "alongside non-RT HERV-K RNA toxicity (Chang & Dubnau 2026, 10.64898/2026.11.16.767080, preprint) "
-                "and a non-randomized HML-2 cART trial (Garcia-Montojo et al. 2026, PMID:43104703)."
+                "alongside non-RT HERV-K RNA toxicity (Chang & Dubnau 2026, 10.64898/2026.11.16.767080, preprint). "
+                "Phase 3 LIGHTHOUSE II (NCT05193994, N=419, terminated for unstratified Triumeq survival futility) "
+                "and single-arm NIH 4-drug cART (NCT02437110, Garcia-Montojo et al. 2026, PMID:43104703: 30 treated, "
+                "33.3% on-drug attrition, -30.7% peripheral HML-2 drop p=0.0001 with null serum NfL, GFAP, and "
+                "ALSFRS-R alongside exploratory uncontrolled serum NDE HML-2 [p=0.02] and TDP-43 [p=0.03] shifts) "
+                "refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS LINE-1 ORF2p blockade."
             )
         elif acc_id == "EALS-019":
             disproves = (
@@ -490,7 +497,7 @@ def build_summary_dossiers(
         elif acc_id == "EALS-033":
             disproves = disproves.replace(
                 "NCT04993755 remains unpublished in peer-reviewed form",
-                "NCT04993755 remains unpublished in peer-reviewed form as of Nov 2026",
+                "NCT04993755 remains unpublished in peer-reviewed form as of Dec 2026",
             )
         elif acc_id == "EALS-047":
             proves = proves.replace(

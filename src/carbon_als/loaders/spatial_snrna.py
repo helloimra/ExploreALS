@@ -23,6 +23,30 @@ PINEDA_COMPOSITE_CELLTYPES: dict[str, list[str]] = {
     "Vascular": ["Endo", "Mural", "Fibro"],
 }
 
+# Verified 20-level global factor index used in DS003_PB *.pseudobulk.tsv.gz (0/65 library mismatches;
+# index 11 is absent across all 65 SALS/PN libraries, so per-file np.arange(len(ndf)) mis-indexes Micro..T_Cell).
+PINEDA_GLOBAL_CELLTYPE_INDEX: dict[str, int] = {
+    "5HT3aR": 0,
+    "Astro": 1,
+    "Endo": 2,
+    "Fibro": 3,
+    "L2_L3": 4,
+    "L3_L5": 5,
+    "L4_L5": 6,
+    "L4_L6": 7,
+    "L5": 8,
+    "L5_L6": 9,
+    "L6": 10,
+    "Micro": 12,
+    "Mural": 13,
+    "OPC": 14,
+    "Oligo": 15,
+    "PV": 16,
+    "Rosehip": 17,
+    "SOM": 18,
+    "T_Cell": 19,
+}
+
 
 def load_oneill2025_subtypes(exclude_pure_ftd: bool = True) -> dict[str, Any]:
     """Load O'Neill et al. 2025 (DS001_ONEILL TableS1C), guarding against pure-FTD (83.3% ALS-TE) dilution."""
@@ -158,8 +182,12 @@ def load_pineda2024_pseudobulk(region: str, cell_type: str | list[str], genes: l
     for _, rr in rep.iterrows():
         fld = str(rr[resolve_col(rep, "folder")])
         ndf = pd.read_csv(d3 / f"{fld}.nuclei.tsv", sep="\t")
-        ndf["ct_idx"] = np.arange(len(ndf))
-        matched = ndf.loc[ndf[resolve_col(ndf, "cell_type")].isin(target_cts)]
+        ct_col = resolve_col(ndf, "cell_type")
+        unknown_cts = sorted(set(ndf[ct_col].astype(str)) - set(PINEDA_GLOBAL_CELLTYPE_INDEX))
+        if unknown_cts:
+            raise ValueError(f"Unmapped Pineda DS003_PB cell_type(s) in {fld}: {unknown_cts}")
+        ndf["ct_idx"] = ndf[ct_col].astype(str).map(PINEDA_GLOBAL_CELLTYPE_INDEX).astype(int)
+        matched = ndf.loc[ndf[ct_col].isin(target_cts)]
         n_nuc = int(matched[resolve_col(ndf, "nuclei")].sum())
         if n_nuc < min_nuclei:
             continue

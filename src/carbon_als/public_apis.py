@@ -105,6 +105,19 @@ def build_chembl_molecule_url(chembl_id: str) -> str:
     return f"https://www.ebi.ac.uk/chembl/api/data/molecule/{chembl_id.strip().upper()}.json"
 
 
+def normalize_scientific_punctuation(text: Any) -> str:
+    """Normalize Lancet-style interpunct decimals (0·49 -> 0.49), Unicode minus (U+2212 -> '-'), and U+00A0 NBSP.
+
+    Preserves non-decimal interpuncts (e.g., 'A · B') while preventing silent regex misses on British-journal abstracts.
+    """
+    import re as _re
+
+    if text is None:
+        return ""
+    s = str(text).replace("\u2212", "-").replace("\u00a0", " ")
+    return _re.sub(r"(?<=\d)\u00b7(?=\d)", ".", s)
+
+
 def _clean_api_text(val: Any) -> str:
     import html as _html
     import re as _re

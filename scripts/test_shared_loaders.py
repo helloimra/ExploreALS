@@ -1671,7 +1671,421 @@ def main() -> None:
         assert _cpodp54(_ok_html54, _ov54, _prior54, {}, "test_ok54") == []
         assert _crpti54(_ok_html54, "test_ok54") == []
 
-    print("PASS: All 54 v0.6.3 shared-loader, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8+ structural/citation/HTML/CT.gov-escape guards, post-parse disjoint/covariate/ID guards, shared medchem (incl. zwitterion & TPSA S/P)/CT.gov/EPMC-query/precision/primary-source helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+        # Test 55: mmcif_parser single non-A alt_id ligand preservation (e.g. 8F7L XI3 alt='D') + highest-occupancy alt selection,
+        #          and hardened load_portfolio_gene_symbols non-gene stripping + alias normalization (HSJ1->DNAJB2, IRP2->IREB2)
+        from carbon_als.mmcif_parser import load_mmcif_structure as _lms55
+        _cif55 = _tr35 / "alt_conformer_test.cif"
+        _cif55.write_text(
+            "data_TEST\nloop_\n"
+            "_atom_site.group_PDB\n_atom_site.id\n_atom_site.type_symbol\n_atom_site.label_atom_id\n"
+            "_atom_site.label_alt_id\n_atom_site.label_comp_id\n_atom_site.label_asym_id\n"
+            "_atom_site.label_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n"
+            "_atom_site.occupancy\n_atom_site.B_iso_or_equiv\n_atom_site.auth_seq_id\n_atom_site.auth_asym_id\n"
+            "ATOM 1 C CA . ALA A 1 0.0 0.0 0.0 1.00 10.0 1 A\n"
+            "ATOM 2 C CA A SER A 2 1.0 0.0 0.0 0.35 12.0 2 A\n"
+            "ATOM 3 C CA B SER A 2 2.0 0.0 0.0 0.65 11.0 2 A\n"
+            "ATOM 4 C CA A GLY A 3 3.0 0.0 0.0 0.50 10.0 3 A\n"
+            "ATOM 5 C CA B GLY A 3 4.0 0.0 0.0 0.50 10.0 3 A\n"
+            "HETATM 6 C C01 D XI3 E . 10.0 1.0 2.0 0.70 30.0 1003 A\n"
+            "HETATM 7 N N02 D XI3 E . 11.0 1.0 2.0 0.70 31.0 1003 A\n",
+            encoding="utf-8",
+        )
+        _p55 = _lms55(_cif55, exclude_hydrogens=True)
+        _ca55 = _p55.chain_ca_map("A")
+        assert abs(_ca55[2][0] - 2.0) < 1e-6, f"Expected higher-occupancy conformer B (x=2.0) for SER 2, got {_ca55[2]}"
+        assert abs(_ca55[3][0] - 3.0) < 1e-6, f"Expected alphabetical tie-break conformer A (x=3.0) for GLY 3, got {_ca55[3]}"
+        assert len(_p55.ligand_atoms) == 2 and {a.comp_id for a in _p55.ligand_atoms} == {"XI3"}, f"Single alt_id='D' ligand dropped: {_p55.ligand_atoms}"
+
+        _pg55 = _lpgs()
+        _bad_toks55 = {"GWAS", "HSJ1", "IRP2", "JH1", "MERIDIAN", "PMX", "Q10", "RT", "ATSM", "ESCRT", "SNARE", "TIR", "TPN", "IFB", "LINE"}
+        assert _pg55.isdisjoint(_bad_toks55), f"Non-gene/alias leak in load_portfolio_gene_symbols: {_pg55 & _bad_toks55}"
+        assert {"DNAJB2", "IREB2", "UNC13A", "SCFD1", "C3"}.issubset(_pg55), f"Missing normalized portfolio genes: {_pg55}"
+
+        # Test 56: Wave 0 retrospective code gates — verify_mmcif_cocrystal_gate (incl. multiline ;...; _entity + ligand/polymer checks),
+        #          sweep_cns_mpo_pka (proving both Wager v1 & Rankovic v2 basic-pKa sensitivity), and fail-loud iter_openpyxl_header_dicts
+        from carbon_als.loaders import iter_openpyxl_header_dicts as _iohd56
+        from carbon_als.medchem import sweep_cns_mpo_pka as _scmp56
+        from carbon_als.mmcif_parser import parse_mmcif_entities as _pme56, verify_mmcif_cocrystal_gate as _vmcg56
+
+        _cif56 = _tr35 / "cocrystal_entity_test.cif"
+        _cif56.write_text(
+            "data_TEST56\n"
+            "_refine.ls_d_res_high 2.15\n"
+            "_struct.title\n;Human NAMPT with activator ZN-29-S\n;\n"
+            "loop_\n_entity.id\n_entity.type\n_entity.pdbx_description\n_entity.pdbx_mutation\n"
+            "1 polymer 'Nicotinamide phosphoribosyltransferase' ?\n"
+            "2 non-polymer\n;N-[(3S)-activator-ZN-29-S]\n;\n?\n"
+            "loop_\n"
+            "_atom_site.group_PDB\n_atom_site.id\n_atom_site.type_symbol\n_atom_site.label_atom_id\n"
+            "_atom_site.label_alt_id\n_atom_site.label_comp_id\n_atom_site.label_asym_id\n"
+            "_atom_site.label_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n"
+            "_atom_site.occupancy\n_atom_site.B_iso_or_equiv\n_atom_site.auth_seq_id\n_atom_site.auth_asym_id\n"
+            "ATOM 1 C CA . ALA A 1 0.0 0.0 0.0 1.00 10.0 1 A\n"
+            "HETATM 2 C C01 D XI3 E . 10.0 1.0 2.0 0.70 30.0 1003 A\n"
+            "HETATM 3 N N02 D XI3 E . 11.0 1.0 2.0 0.70 31.0 1003 A\n"
+            "HETATM 4 C C03 D XI3 E . 12.0 1.0 2.0 0.70 31.0 1003 A\n"
+            "HETATM 5 O O04 D XI3 E . 13.0 1.0 2.0 0.70 31.0 1003 A\n"
+            "HETATM 6 S S05 D XI3 E . 14.0 1.0 2.0 0.70 31.0 1003 A\n",
+            encoding="utf-8",
+        )
+        _ent56 = _pme56(_cif56)
+        assert "ZN-29-S" in _ent56["struct_title"] and any("phosphoribosyltransferase" in d for d in _ent56["polymer_descriptions"])
+        assert any("ZN-29-S" in d for d in _ent56["non_polymer_descriptions"]), f"Multiline non-polymer missed: {_ent56}"
+        _ok56 = _vmcg56(_cif56, expected_ligand="XI3", min_ligand_heavy_atoms=5, expected_polymer_substr="phosphoribosyltransferase")
+        assert _ok56["passed"] and _ok56["pocket_eligible"] and _ok56["expected_ligand_heavy_atoms"] == 5, _ok56
+        _bad_lig56 = _vmcg56(_cif56, expected_ligand="MISSING", min_ligand_heavy_atoms=5)
+        assert not _bad_lig56["passed"] and not _bad_lig56["expected_ligand_verified"]
+        _bad_poly56 = _vmcg56(_cif56, expected_ligand="XI3", expected_polymer_substr="DnaK")
+        assert not _bad_poly56["passed"] and not _bad_poly56["expected_polymer_verified"]
+
+        if _has_rdkit:
+            _sw56 = _scmp56("XL20", "CN([C@@H]1[C@H](O)[C@@H](N2C=NC3=C(N)N=CN=C32)CCC1)CC4=CC=CC=C4", (7.5, 8.5, 9.5))
+            assert _sw56["wager_v1_pka_sensitive"] is True and _sw56["rankovic_v2_pka_sensitive"] is True, _sw56
+            assert len(_sw56["points"]) == 3 and _sw56["rankovic_v2_span"] > 0.5, _sw56
+
+        class _MockWS56:
+            def __init__(self, rows):
+                self._rows = rows
+            def iter_rows(self, values_only=True):
+                return iter(self._rows)
+
+        _ws_ok56 = _MockWS56([
+            ("Supplementary Table 11 caption", None, None),
+            (None, None, None),
+            ("Trait", "Gene.name", "SMR.FDR.p"),
+            ("ALS", "SCFD1", 5.7e-11),
+            (None, None, None),
+            ("ALS", "TBK1", 0.0012),
+        ])
+        _rows56 = _iohd56(_ws_ok56, ["Trait", "Gene.name", "SMR.FDR.p"], context="test_s11")
+        assert len(_rows56) == 2 and _rows56[0]["Gene.name"] == "SCFD1" and _rows56[1]["SMR.FDR.p"] == 0.0012
+        try:
+            _iohd56(_ws_ok56, ["Trait", "NON_EXISTENT_COL"], context="test_s11_bad")
+            raise AssertionError("Expected MISSING_EXCEL_HEADERS")
+        except KeyError as _exc56:
+            assert "MISSING_EXCEL_HEADERS" in str(_exc56)
+
+        # Test 57: CP-1/CP-2 io_guards & medchem upgrades — -0.0 normalization, verify_xml_substrings,
+        #          build_calibration_gate synthetic-key guard, and Rankovic 2017 retraction warning metadata
+        from carbon_als.io_guards import verify_xml_substrings as _vxs57
+
+        _neg0_fp = _tr35 / "neg_zero_check.json"
+        _wwj35(_neg0_fp, {"z_yates": -0.0, "nested": [-0.0, 1.5]}, script="test57.py", controls_passed=True)
+        assert "-0.0" not in _neg0_fp.read_text(encoding="utf-8"), "write_work_json failed to normalize -0.0 -> 0.0"
+
+        _xml57 = _tr35 / "sample_pmc.xml"
+        _xml57.write_text("<article><body><p>XL20 reached 1,613 ng g-1 and Trp334 bound.</p></body></article>", encoding="utf-8")
+        _xv57 = _vxs57(_xml57, {"cmax": r"1,613\s*ng", "trp": r"Trp334", "absent": r"\bUNC13A\b"})
+        assert _xv57["file"] == "sample_pmc.xml" and _xv57["bytes"] > 20 and len(_xv57["sha256_prefix16"]) == 16
+        assert _xv57["checks"]["cmax"]["n_hits"] == 1 and _xv57["checks"]["absent"]["n_hits"] == 0
+        try:
+            _vxs57(_tr35 / "does_not_exist.xml", {"a": "a"})
+            raise AssertionError("Expected FileNotFoundError on missing XML")
+        except FileNotFoundError as _e57_xml:
+            assert "MISSING_STAGED_XML" in str(_e57_xml)
+
+        try:
+            _bcg(
+                synthetic_self_test_passed=True,
+                synthetic_self_test_summary={"ok": True},
+                published_benchmark_passed=True,
+                published_benchmark_summary={"synthetic_self_test": True, "real_bench": True},
+            )
+            raise AssertionError("Expected SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK")
+        except ValueError as _e57_cal:
+            assert "SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK" in str(_e57_cal)
+
+        if _has_rdkit:
+            _m57 = _cmp50("XL20_57", "CN(Cc1ccccc1)[C@@H]1CCC[C@@H](n2cnc3c(N)ncnc32)[C@@H]1O", pka_base=8.9)
+            assert _m57["primary_mpo_metric"] == "WAGER_2010_2016_V1" and _m57["rankovic_2017_retracted_warning"] is True and _m57["rankovic_2017_retraction_pmid"] == "30717590"
+            _sw57 = _scmp56("XL20_57", "CN(Cc1ccccc1)[C@@H]1CCC[C@@H](n2cnc3c(N)ncnc32)[C@@H]1O", (7.5, 8.9, 9.5))
+            assert _sw57["primary_mpo_metric"] == "WAGER_2010_2016_V1" and _sw57["rankovic_2017_retracted_warning"] is True
+
+        # Test 58: Phase 9+ check_work_outputs CP-1/CP-2 code gates (SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK,
+        #          widened VIF/PK NUMERIC_SENTINEL_LEAK, HARDCODED_PORTFOLIO_RANK_IN_WORK_JSON,
+        #          RETRACTED_CITATION_UNFLAGGED, ALL_NULL_SMALL_REGRESSION_TABLE, UNVERIFIED_PRIMARY_XML_BLOCK)
+        _p9_out = _tr35 / "work" / "phase9_post_v23" / "outputs"
+        _p9_out.mkdir(parents=True, exist_ok=True)
+        # Update test lock with retracted PMID 28388050 + notice 30717590
+        _lock58_fp = _tr35 / "schemas" / "verified_citations_lock.json"
+        _lock58 = _json.loads(_lock58_fp.read_text(encoding="utf-8"))
+        _lock58["pmids"]["28388050"] = {
+            "title": "CNS Physicochemical Property Space",
+            "journal": "J Med Chem",
+            "retracted": True,
+            "retraction_notice_pmid": "30717590",
+        }
+        _lock58["pmids"]["30717590"] = {
+            "title": "Retraction of CNS Physicochemical Property Space",
+            "journal": "J Med Chem",
+        }
+        _lock58_fp.write_text(_json.dumps(_lock58, indent=2), encoding="utf-8")
+
+        _bad_p9_payload = {
+            "study_design_context": _bsdc(source_coverage="XML", cohort_arm_reconciliation={"n": 4}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+            "calibration_gate": {
+                "synthetic_self_test_passed": True,
+                "synthetic_self_test_summary": {"ok": True},
+                "published_benchmark_passed": True,
+                "published_benchmark_summary": {"synthetic_self_test": True, "real_ok": True},
+            },
+            "sanity_checks": {"ok": True},
+            "status_digest": {"n": 4, "a": 1, "b": 2},
+            "citations_verified": _loaded_cits,
+            "bad_rank_note": "Linked to EALS-030 (SARM1 #4) directly",
+            "bad_vif_sentinel": {"max_vif": 999.0},
+            "bad_retracted_prose": "Gated on Rankovic 2017 PMID:28388050 without retraction notice",
+            "bad_small_lumbar_tbl": {
+                "SFPQ": {"beta_bal_7m": None, "p_bal_7m": None},
+                "KIF5A": {"beta_bal_7m": None, "p_bal_7m": None},
+                "NONO": {"beta_bal_7m": None, "p_bal_7m": None},
+                "PSPC1": {"beta_bal_7m": None, "p_bal_7m": None},
+            },
+            "foo_primary_xml": {"citation": "Unopened XML prose summary"},
+        }
+        _wwj35(_p9_out / "cp2_p9_gates_test.json", _bad_p9_payload, script="02_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r58_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r58_bad["passed"]
+        for _tag58 in (
+            "SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK",
+            "NUMERIC_SENTINEL_LEAK",
+            "HARDCODED_PORTFOLIO_RANK_IN_WORK_JSON",
+            "RETRACTED_CITATION_UNFLAGGED",
+            "ALL_NULL_SMALL_REGRESSION_TABLE",
+            "UNVERIFIED_PRIMARY_XML_BLOCK",
+        ):
+            assert any(_tag58 in e for e in _r58_bad["errors"]), f"Missing Phase 9+ gate {_tag58} in {_r58_bad['errors']}"
+
+        _ok_p9_payload = {
+            "study_design_context": _bsdc(source_coverage="XML", cohort_arm_reconciliation={"n": 4}, preanalytical_and_demographic_asymmetries=["none"], published_benchmark_target="exact"),
+            "calibration_gate": _bcg(synthetic_self_test_passed=True, synthetic_self_test_summary={"ok": True}, published_benchmark_passed=True, published_benchmark_summary={"real_ok": True}),
+            "sanity_checks": {"ok": True},
+            "status_digest": {"n": 4, "a": 1, "b": 2},
+            "citations_verified": _loaded_cits,
+            "clean_rank_note": "Linked to EALS-030 (SARM1) dynamically",
+            "clean_vif_block": {"max_vif": None, "nonfinite_vif_flag": True},
+            "clean_retracted_prose": "Rankovic 2017 PMID:28388050 retracted in PMID:30717590 (ref only)",
+            "clean_small_lumbar_tbl": {
+                "SFPQ": {"status_bal_7m": "BLOCKED_HIGH_VIF", "beta_bal_7m": None, "beta_bal_5m": -0.005},
+                "KIF5A": {"status_bal_7m": "BLOCKED_HIGH_VIF", "beta_bal_7m": None, "beta_bal_5m": 0.101},
+                "NONO": {"status_bal_7m": "BLOCKED_HIGH_VIF", "beta_bal_7m": None, "beta_bal_5m": 0.056},
+                "PSPC1": {"status_bal_7m": "BLOCKED_HIGH_VIF", "beta_bal_7m": None, "beta_bal_5m": 0.017},
+            },
+            "foo_primary_xml": {"citation": "Opened XML summary", "xml_verification": _xv57},
+        }
+        _wwj35(_p9_out / "cp2_p9_gates_test.json", _ok_p9_payload, script="02_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r58_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r58_ok["passed"], f"Phase 9+ clean gate fixture failed: {_r58_ok}"
+
+        # Test 60: medchem RDKit SMARTS basic-nitrogen guard (catches neutral carbamate Mavoglurant pka_base misuse)
+        if _has_rdkit:
+            from carbon_als.medchem import has_basic_nitrogen_center as _hbnc60
+            _mavo_smi = "COC(=O)N1CCC2C1CCCC2(O)C#Cc1cccc(C)c1"
+            _prid_smi = "CCCN1CCC(c2cccc(S(C)(=O)=O)c2)CC1"
+            assert _hbnc60(_mavo_smi) is False, "Mavoglurant neutral carbamate falsely flagged basic"
+            assert _hbnc60(_prid_smi) is True, "Pridopidine aliphatic amine missed as basic"
+            _m60_bad = _cmp50("Mavoglurant_bad", _mavo_smi, pka_base=8.5)
+            assert _m60_bad["has_basic_nitrogen_center"] is False and _m60_bad["non_basic_pka_warning"] is not None
+            try:
+                _cmp50("Mavoglurant_strict", _mavo_smi, pka_base=8.5, strict_ionization=True)
+                raise AssertionError("Expected NON_BASIC_MOLECULE_PKA_BASE_MISMATCH")
+            except ValueError as _e60:
+                assert "NON_BASIC_MOLECULE_PKA_BASE_MISMATCH" in str(_e60)
+            _m60_ok = _cmp50("Mavoglurant_ok", _mavo_smi, pka_base=None)
+            assert _m60_ok["wager_2010_mpo_v1"] == 5.474 and _m60_ok["non_basic_pka_warning"] is None
+
+        # Test 61: mmcif_parser header-resolved _atom_site.occupancy & <2.2 A ASU steric-clash gate
+        _cif61_clash = _tr35 / "clash_partial_occ_test.cif"
+        _cif61_clash.write_text(
+            "data_TEST61\n_refine.ls_d_res_high 2.10\n"
+            "loop_\n_entity.id\n_entity.type\n_entity.pdbx_description\n1 polymer 'Target protein'\n2 non-polymer 'Test ligand'\n"
+            "loop_\n"
+            "_atom_site.group_PDB\n_atom_site.id\n_atom_site.type_symbol\n_atom_site.label_atom_id\n"
+            "_atom_site.label_alt_id\n_atom_site.label_comp_id\n_atom_site.label_asym_id\n"
+            "_atom_site.label_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n"
+            "_atom_site.occupancy\n_atom_site.B_iso_or_equiv\n_atom_site.auth_seq_id\n_atom_site.auth_asym_id\n"
+            "ATOM 1 C CA . SER A 162 0.0 0.0 0.0 1.00 10.0 162 A\n"
+            "HETATM 2 C C01 . DH2 B . 1.80 0.0 0.0 0.63 20.0 401 A\n"
+            "HETATM 3 O O02 . DH2 B . 3.20 0.0 0.0 0.63 20.0 401 A\n"
+            "HETATM 4 C C03 . DH2 B . 4.50 0.0 0.0 0.63 20.0 401 A\n"
+            "HETATM 5 C C04 . DH2 B . 5.80 0.0 0.0 0.63 20.0 401 A\n"
+            "HETATM 6 O O05 . DH2 B . 7.10 0.0 0.0 0.63 20.0 401 A\n",
+            encoding="utf-8",
+        )
+        _r61_clash = _vmcg56(_cif61_clash, expected_ligand="DH2", min_ligand_heavy_atoms=5)
+        assert _r61_clash["passed"] and _r61_clash["expected_ligand_occupancy_range"] == [0.63, 0.63]
+        assert _r61_clash["partial_occupancy_ligand_flag"] is True and _r61_clash["asu_steric_clash_lt_2_2A"] is True
+        assert abs(_r61_clash["asu_min_ligand_polymer_dist_A"] - 1.8) < 1e-3
+        _cif61_clean = _tr35 / "clean_full_occ_test.cif"
+        _cif61_clean.write_text(_cif61_clash.read_text(encoding="utf-8").replace(" 0.63 ", " 1.00 ").replace(" 1.80 ", " 3.50 "), encoding="utf-8")
+        _r61_clean = _vmcg56(_cif61_clean, expected_ligand="DH2", min_ligand_heavy_atoms=5)
+        assert _r61_clean["expected_ligand_occupancy_range"] == [1.0, 1.0]
+        assert _r61_clean["partial_occupancy_ligand_flag"] is False and _r61_clean["asu_steric_clash_lt_2_2A"] is False
+
+        # Test 62: Phase 9+ CP-3 check_work_outputs gates (NBSP_UNICODE_LEAK in keys & values, CONCORDANCE_GATE_POLARITY_BUG, NON_BASIC_PKA_BASE_MISMATCH)
+        _bad_cp3_payload = dict(_ok_p9_payload)
+        _bad_cp3_payload["nbsp_table"] = {"Triton\u00a0X-100": "value\u00a0with_nbsp"}
+        _bad_cp3_payload["bad_concordance_block"] = {
+            "ponpc_degs_spearman_r": 0.357,
+            "ponpc_degs_spearman_p": 0.0864,
+            "ponpc_degs_same_sign_pct": 29.17,
+            "concordance_gate_passed": True,
+        }
+        _bad_cp3_payload["bad_medchem_block"] = {"non_basic_pka_warning": "NON_BASIC_MOLECULE_PKA_BASE_MISMATCH: Mavoglurant"}
+        _wwj35(_p9_out / "cp3_p9_gates_test.json", _bad_cp3_payload, script="03_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r62_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r62_bad["passed"]
+        assert sum(1 for e in _r62_bad["errors"] if "NBSP_UNICODE_LEAK" in e) >= 2, _r62_bad["errors"]
+        assert any("CONCORDANCE_GATE_POLARITY_BUG" in e for e in _r62_bad["errors"]), _r62_bad["errors"]
+        assert any("NON_BASIC_PKA_BASE_MISMATCH" in e for e in _r62_bad["errors"]), _r62_bad["errors"]
+
+        _ok_cp3_payload = dict(_ok_p9_payload)
+        _ok_cp3_payload["clean_table"] = {"Triton X-100": "clean value"}
+        _ok_cp3_payload["clean_concordance_block"] = {
+            "ponpc_degs_spearman_r": 0.357,
+            "ponpc_degs_spearman_p": 0.0864,
+            "ponpc_degs_same_sign_pct": 29.17,
+            "concordance_gate_passed": False,
+        }
+        _ok_cp3_payload["clean_medchem_block"] = {"non_basic_pka_warning": None}
+        _wwj35(_p9_out / "cp3_p9_gates_test.json", _ok_cp3_payload, script="03_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r62_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r62_ok["passed"], f"Phase 9+ CP-3 clean gate fixture failed: {_r62_ok}"
+
+        # Test 63: CP-4 retrospective code gates — io_guards.require_hit(False) fail-loud (preserving numeric 0/0.0),
+        #          public_apis.normalize_scientific_punctuation (Lancet interpunct 0·49 & U+2212 minus),
+        #          and Phase 9+ check_work_outputs PROSE_NONE_INTERPOLATION_LEAK guard
+        from carbon_als.io_guards import require_hit as _rh63
+        from carbon_als.public_apis import normalize_scientific_punctuation as _nsp63
+
+        try:
+            _rh63(False, "cond_must_fail")
+            raise AssertionError("Expected LookupError(REQUIRED_LOOKUP_FALSE) on require_hit(False)")
+        except LookupError as _e63:
+            assert "REQUIRED_LOOKUP_FALSE" in str(_e63)
+        assert _rh63(0, "zero_int_ok") == 0 and _rh63(0.0, "zero_float_ok") == 0.0 and _rh63(True, "true_ok") is True
+
+        assert _nsp63("ALSFRS-R \u221212\u00b76 vs \u221213\u00b74, p=0\u00b749\u00a0(A \u00b7 B)") == "ALSFRS-R -12.6 vs -13.4, p=0.49 (A \u00b7 B)"
+
+        _bad_cp4_payload = dict(_ok_cp3_payload)
+        _bad_cp4_payload["bad_none_prose"] = "Trial (PMID:41593242, p=None) & arm (DRR=None)"
+        _wwj35(_p9_out / "cp4_p9_gates_test.json", _bad_cp4_payload, script="04_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r63_bad = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert not _r63_bad["passed"] and any("PROSE_NONE_INTERPOLATION_LEAK" in e for e in _r63_bad["errors"]), _r63_bad["errors"]
+
+        _ok_cp4_payload = dict(_ok_cp3_payload)
+        _ok_cp4_payload["clean_prose"] = "Trial (PMID:41593242, p=0.49) & arm (DRR=1.06)"
+        _wwj35(_p9_out / "cp4_p9_gates_test.json", _ok_cp4_payload, script="04_p9.py", controls_passed=True, contradictions_and_exclusions=_good_led)
+        _r63_ok = _cwo.audit_work_outputs(_tr35, scope="active", strict_mtime=False)
+        assert _r63_ok["passed"], f"Phase 9+ CP-4 clean gate fixture failed: {_r63_ok}"
+
+    # 59. Pineda 2024 DS003_PB global 20-level cell_type_index guard (Micro=12, Oligo=15, T_Cell=19; prevents per-file np.arange drift)
+    from carbon_als.loaders import load_pineda2024_pseudobulk as _lp_pb
+    _pin_mic = _lp_pb("BA4", "Micro", ["P2RY12", "C1QA", "RBFOX3", "MBP"], min_nuclei=10)
+    _pin_df = _pin_mic["donor_df"]
+    assert len(_pin_df) >= 25, f"Expected >=25 BA4 Micro donors in DS003_PB, got {len(_pin_df)}"
+    assert float(_pin_df["P2RY12"].mean()) > float(_pin_df["RBFOX3"].mean()) + 3.0, (
+        f"BA4 Micro canonical marker check failed: P2RY12={_pin_df['P2RY12'].mean():.2f}, RBFOX3={_pin_df['RBFOX3'].mean():.2f}"
+    )
+
+    # 64. Promoted Cross-Surface Numeric-Drift Guard & Signed-Stat/Denom Concordance (scripts/phase4_gates.py)
+    import csv as _csv64
+    import phase4_gates as _p4g64
+
+    _reg64 = ROOT / "registries"
+    _load64 = lambda fn: list(_csv64.DictReader((_reg64 / fn).open("r", encoding="utf-8", newline="")))
+    _port64 = _load64("phase4_unified_portfolio.csv")
+    _cis64 = _load64("phase4_unified_cis_intervals.csv")
+    _upd64 = _load64("living_evidence_updates.csv")
+    _ds64 = _load64("datasets_manifest.csv")
+    _run64 = _load64("analysis_runs.csv")
+    _docs64 = (ROOT / "reports" / "github_pages" / "docs") if (ROOT / "reports" / "github_pages" / "docs" / "index.html").is_file() else (ROOT / "docs")
+    _idx64 = (_docs64 / "index.html").read_text(encoding="utf-8")
+    _monos64 = {p.stem: p.read_text(encoding="utf-8") for p in sorted((_docs64 / "monographs").glob("EALS-*.html"))}
+    _synth64_fp = ROOT / "reports" / "CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md"
+    _synth64 = _synth64_fp.read_text(encoding="utf-8") if _synth64_fp.is_file() else None
+    _live64 = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64, cis_rows=_cis64, upd_rows=_upd64, ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_live", synth_text=_synth64,
+    )
+    assert not _live64, f"Test 64 live cross-surface numeric-drift guard failed: {_live64[:5]}"
+
+    # Synthetic 7-check mutation stress test (rank, hurdle, stale denom, update count, monograph title rank, sign inversion, panel denom)
+    _port64_rk = [dict(r, unified_rank="23") if r["accession_id"] == "EALS-056" else r for r in _port64]
+    _e64_rk = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64_rk, cis_rows=_cis64, upd_rows=_upd64, ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_rk", synth_text=None,
+    )
+    assert any("NON_CONTIGUOUS_CSV_RANKS" in e for e in _e64_rk) and any("RANK_DRIFT[EALS-056]" in e for e in _e64_rk), _e64_rk
+
+    _port64_h = [dict(r, unsolved_hurdle_count="99") if r["accession_id"] == "EALS-056" else r for r in _port64]
+    _e64_h = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64_h, cis_rows=_cis64, upd_rows=_upd64, ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_h", synth_text=None,
+    )
+    assert any("HURDLE_DRIFT[EALS-056]" in e for e in _e64_h), _e64_h
+
+    _e64_st = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64, cis_rows=_cis64, upd_rows=_upd64, ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_st",
+        synth_text=(_synth64 or "") + "\nInjected stale rank #24/55.\n",
+    )
+    assert any("STALE_RANK_DENOM[SYNTHESIS_MD]" in e for e in _e64_st), _e64_st
+
+    _e64_u = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64, cis_rows=_cis64, upd_rows=_upd64[:-1], ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_u", synth_text=None,
+    )
+    assert any("COUNT_DRIFT[updates_csv_vs_DATA_UPDATES]" in e for e in _e64_u), _e64_u
+
+    _monos64_bad = dict(_monos64)
+    _monos64_bad["EALS-001"] = _monos64_bad["EALS-001"].replace("<title>", "<title>BAD_RANK ", 1).replace("#1 ", "#99 ", 1)
+    _e64_m = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64, cis_rows=_cis64, upd_rows=_upd64, ds_rows=_ds64, run_rows=_run64,
+        idx_html=_idx64, monograph_htmls=_monos64_bad, lbl="test64_m", synth_text=None,
+    )
+    assert any("MONOGRAPH_RANK_MISMATCH[EALS-001]" in e for e in _e64_m), _e64_m
+
+    _e64_sgn = _p4g64.check_signed_stat_and_denom_concordance(
+        "MTC_L5 SCFD1 log2FC=-0.425; 0/55 genes passed; second log2FC=+0.425 and log2FC=-0.425.",
+        [
+            {"label": "SCFD1_sign", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": 0.425},
+            {"label": "Visium_denom", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+genes\s+passed", "expected_num": 0, "expected_den": 70},
+            {"label": "Bad_kind", "kind": "float_typo", "regex": r"(\d+)", "expected": 1},
+            {"label": "NaN_spec", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": float("nan")},
+        ],
+    )
+    assert any("SIGN_INVERSION[SCFD1_sign]" in e for e in _e64_sgn)
+    assert any("DENOM_OR_COUNT_DRIFT[Visium_denom]" in e for e in _e64_sgn)
+    assert any("UNKNOWN_KIND[Bad_kind]" in e for e in _e64_sgn)
+    assert any("INVALID_ANCHOR_SPEC[NaN_spec]" in e for e in _e64_sgn)
+    # Second-occurrence drift caught via finditer (even when 1st match is clean)
+    _e64_dup_occ = _p4g64.check_signed_stat_and_denom_concordance(
+        "first beta=+0.425 and second beta=-0.425",
+        [{"label": "dup_beta", "kind": "signed_float", "regex": r"beta=([+-]?\d+\.\d+)", "expected": 0.425}],
+    )
+    assert any("SIGN_INVERSION[dup_beta]" in e for e in _e64_dup_occ), _e64_dup_occ
+    # Unexpanded DS### token caught in rendered prose + ID-set drift & duplicate ID caught
+    _idx64_ds = _idx64.replace("Barretto 2026", "NYGC DS051", 1) if "Barretto 2026" in _idx64 else _idx64
+    if "NYGC DS051" in _idx64_ds:
+        _e64_ds = _p4g64.check_rendered_prose_and_tier4_integrity(_idx64_ds, "test64_ds")
+        assert any("DS051" in e for e in _e64_ds), _e64_ds
+    _e64_idset = _p4g64.check_cross_surface_numeric_drift(
+        port_rows=_port64, cis_rows=_cis64,
+        upd_rows=[dict(r, update_id="UPD-FAKE-99") if i == 0 else r for i, r in enumerate(_upd64)],
+        ds_rows=_ds64, run_rows=_run64, idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_idset", synth_text=None,
+    )
+    assert any("ID_SET_DRIFT[DATA_UPDATES_ids]" in e for e in _e64_idset), _e64_idset
+    assert not _p4g64.check_signed_stat_and_denom_concordance(
+        "MTC_L5 SCFD1 log2FC=+0.020; 0/70 genes passed; N=1,362 donors.",
+        [
+            {"label": "SCFD1_ok", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": 0.020},
+            {"label": "Visium_ok", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+genes\s+passed", "expected_num": 0, "expected_den": 70},
+            {"label": "Comma_int_ok", "kind": "exact_int", "regex": r"N=([0-9,]+)\s+donors", "expected": 1362},
+        ],
+    )
+
+    print("PASS: All 64 v0.6.10 shared-loader, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9+ structural/citation/retraction/XML-verification/small-table/rank/VIF-sentinel/HTML/NBSP/prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False) guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov/EPMC-query/precision/scientific-punctuation/primary-source helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

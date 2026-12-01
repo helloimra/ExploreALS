@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import gzip
+import hashlib
 import io
 import json
 import math
@@ -27,9 +28,14 @@ SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTUacgtu]{15,}(?![A-Za-z0-9_])")
 
 
 def require_hit(value: T | None, label: str) -> T:
-    """Fail loud on missing/empty targeted biological or library lookups instead of silently writing {} or None."""
+    """Fail loud on missing/empty/False targeted lookups or assertions instead of silently writing {} or None.
+
+    Note: Checks ``value is False`` (not ``not value``) so valid numeric zeros (``0``, ``0.0``) pass cleanly.
+    """
     if value is None:
         raise LookupError(f"REQUIRED_LOOKUP_EMPTY: {label} (got None)")
+    if value is False:
+        raise LookupError(f"REQUIRED_LOOKUP_FALSE: {label} (got False)")
     if isinstance(value, (str, bytes, list, tuple, dict, set)) and len(value) == 0:
         raise LookupError(f"REQUIRED_LOOKUP_EMPTY: {label} (got empty {type(value).__name__})")
     if hasattr(value, "empty") and bool(getattr(value, "empty")):
@@ -41,7 +47,9 @@ def _sanitize_strict(obj: Any) -> Any:
     if isinstance(obj, bool) or obj is None or isinstance(obj, (str, int)):
         return obj
     if isinstance(obj, float):
-        return obj if math.isfinite(obj) else None
+        if not math.isfinite(obj):
+            return None
+        return 0.0 if obj == 0.0 else obj
     if isinstance(obj, dict):
         return {str(k): _sanitize_strict(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
@@ -313,6 +321,35 @@ def build_study_design_context(
     return ctx
 
 
+def verify_xml_substrings(xml_path: str | Path, patterns: dict[str, str]) -> dict[str, Any]:
+    """Programmatically open a staged PMC JATS XML and verify literal patterns/regex hit counts.
+
+    Prevents prose-only `*_primary_xml` summaries that never actually open or inspect staged XML files.
+    """
+    xp = Path(xml_path)
+    if not xp.is_file():
+        raise FileNotFoundError(f"MISSING_STAGED_XML: {xp}")
+    raw_bytes = xp.read_bytes()
+    if len(raw_bytes) == 0:
+        raise ValueError(f"EMPTY_STAGED_XML: {xp}")
+    sha16 = hashlib.sha256(raw_bytes).hexdigest()[:16]
+    import html as _html
+    txt = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_bytes.decode("utf-8", errors="replace"))))
+    hits: dict[str, dict[str, Any]] = {}
+    for key, pat in patterns.items():
+        ms = re.findall(pat, txt, flags=re.IGNORECASE)
+        hits[str(key)] = {
+            "n_hits": len(ms),
+            "sample_match": str(ms[0])[:160] if ms else None,
+        }
+    return {
+        "file": xp.name,
+        "bytes": len(raw_bytes),
+        "sha256_prefix16": sha16,
+        "checks": hits,
+    }
+
+
 def build_calibration_gate(
     *,
     synthetic_self_test_passed: bool,
@@ -320,12 +357,23 @@ def build_calibration_gate(
     published_benchmark_passed: bool,
     published_benchmark_summary: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build a Wave 3+ (cp5_+) dual `calibration_gate` block (synthetic self-test + published benchmark)."""
+    """Build a Wave 3+ (cp5_+) dual `calibration_gate` block (synthetic self-test + published benchmark).
+
+    Rejects `synthetic*` / `self_test*` keys inside `published_benchmark_summary` so synthetic checks
+    cannot leak into published benchmark summaries.
+    """
+    pub_sum = require_hit(published_benchmark_summary, "calibration_gate.published_benchmark_summary")
+    if isinstance(pub_sum, dict):
+        leaked = [str(k) for k in pub_sum if "synthetic" in str(k).lower() or "self_test" in str(k).lower()]
+        if leaked:
+            raise ValueError(
+                f"SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK: published_benchmark_summary must exclude synthetic/self_test keys: {leaked}"
+            )
     return {
         "synthetic_self_test_passed": bool(synthetic_self_test_passed),
         "synthetic_self_test_summary": require_hit(synthetic_self_test_summary, "calibration_gate.synthetic_self_test_summary"),
         "published_benchmark_passed": bool(published_benchmark_passed),
-        "published_benchmark_summary": require_hit(published_benchmark_summary, "calibration_gate.published_benchmark_summary"),
+        "published_benchmark_summary": pub_sum,
     }
 
 

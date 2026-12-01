@@ -194,6 +194,7 @@ def _audit_phase6_output_contracts(
     4. Phase 8+ outputs enforce verbatim `citations_verified` PMID/DOI title parity against `schemas/verified_citations_lock.json`.
     """
     phase_name = fp.parent.parent.name
+    is_p9 = bool(re.match(r"^phase(?:9|[1-9]\d)_", phase_name))
     is_p8 = bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
     is_p7 = phase_name == "phase7_post_v21" or is_p8
     if phase_name != "phase6_post_v20" and not is_p7:
@@ -273,7 +274,15 @@ def _audit_phase6_output_contracts(
         p7_fdr_re = re.compile(
             r"^(?:fdr|padj|q_value|fdr_bh.*|.*(?:_bh_fdr|_fdr|_padj|_p_adj|_q_s11|_q_port|_q_bh))$"
         )
-        sent_key_re = re.compile(r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment)(?:_|$)", re.I)
+        sent_key_re = re.compile(
+            r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment|vif|lod|cmax|ic50|ec50|auc|t_half)(?:_|$)"
+            if is_p9
+            else r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment)(?:_|$)",
+            re.I,
+        )
+        hardcoded_rank_re = re.compile(r"\bEALS-\d+[^\"'\n]{0,20}#\d+")
+        prose_none_stat_re = re.compile(r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr|l2fc)\s*=\s*None\b", re.I)
+        small_reg_col_re = re.compile(r"^(?:beta|p_value|beta_.*|p_.*|.*_beta|.*_p)$", re.I)
         py_repr_re = re.compile(r"^\s*(?:\{\s*'[A-Za-z0-9_]+'\s*:|\[\s*\{\s*'[A-Za-z0-9_]+'\s*:)")
         double_eq_stat_re = re.compile(r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr)==-?\d", re.I)
         raw_html_tag_re = re.compile(r"</?(?:i|b|sup|sub|em|strong|p|br)\b[^>]*>", re.I)
@@ -317,10 +326,12 @@ def _audit_phase6_output_contracts(
 
         def _check_table_all_null(rows: list[dict[str, Any]], tpath: str) -> None:
             min_rows = 8 if is_p8 else 20
-            if not is_p7 or len(rows) < min_rows:
+            small_reg_mode = bool(is_p9 and 4 <= len(rows) < min_rows)
+            if not is_p7 or (len(rows) < min_rows and not small_reg_mode):
                 return
             if any(tok in tpath for tok in all_null_skip_paths):
                 return
+            eff_min = 4 if small_reg_mode else min_rows
             key_counts: dict[str, int] = {}
             non_null_counts: dict[str, int] = {}
             for r in rows:
@@ -328,16 +339,37 @@ def _audit_phase6_output_contracts(
                     key_counts[rk] = key_counts.get(rk, 0) + 1
                     if rv is not None:
                         non_null_counts[rk] = non_null_counts.get(rk, 0) + 1
+            blocked_statuses = {"BLOCKED_HIGH_VIF", "BLOCKED_RANK_DEFICIENT", "ZERO_VARIANCE_RESPONSE"}
             for rk, n_present in key_counts.items():
-                if n_present < min_rows or non_null_counts.get(rk, 0) > 0:
+                if n_present < eff_min or non_null_counts.get(rk, 0) > 0:
                     continue
                 rk_low = str(rk).lower()
                 if rk_low in all_null_optional_keys or rk_low.endswith(all_null_optional_suffixes):
                     continue
-                errors.append(
-                    f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
-                    f"(dead/unwired feature column; fix upstream loader/key or remove column)"
-                )
+                if small_reg_mode:
+                    if not small_reg_col_re.match(str(rk)):
+                        continue
+                    # Exempt blocked regression columns when rows explicitly emit a blocked status
+                    has_blocked = all(
+                        any(
+                            isinstance(sv, str) and sv in blocked_statuses
+                            for sk, sv in r.items()
+                            if sk == "status" or str(sk).endswith("_status") or str(sk).startswith("status_")
+                        )
+                        for r in rows
+                        if rk in r
+                    )
+                    if has_blocked:
+                        continue
+                    errors.append(
+                        f"ALL_NULL_SMALL_REGRESSION_TABLE: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
+                        f"without an explicit BLOCKED_HIGH_VIF/BLOCKED_RANK_DEFICIENT status (emit VIF-clean fallback or remove dead column)"
+                    )
+                else:
+                    errors.append(
+                        f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
+                        f"(dead/unwired feature column; fix upstream loader/key or remove column)"
+                    )
 
         def _check_str_hygiene(val: str, spath: str) -> None:
             if not is_p7:
@@ -366,11 +398,64 @@ def _audit_phase6_output_contracts(
                     f"ESCAPED_CTGOV_MARKDOWN_LEAK: {rel}@{spath}={val[:80]!r} "
                     f"(sanitize raw CT.gov '\\<' / '\\>' / '\\&' escapes via carbon_als.public_apis.sanitize_ctgov_results)"
                 )
+            if is_p9 and hardcoded_rank_re.search(val):
+                errors.append(
+                    f"HARDCODED_PORTFOLIO_RANK_IN_WORK_JSON: {rel}@{spath}={val[:80]!r} "
+                    f"(never hardcode portfolio rank '#N' beside EALS IDs; use stable IDs/symbols or interpolate dynamically)"
+                )
+            if is_p9 and "\u00a0" in val:
+                errors.append(
+                    f"NBSP_UNICODE_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(normalize U+00A0 non-breaking spaces to regular ASCII spaces before persisting)"
+                )
+            if is_p9 and prose_none_stat_re.search(val):
+                errors.append(
+                    f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
+                    f"(never interpolate None into 'p='/'beta='/'DRR=' prose; verify upstream extraction & fail loud)"
+                )
 
         def _walk_numeric_hygiene(obj: Any, path: str = "") -> None:
             if isinstance(obj, dict):
+                if is_p9 and not any(tok in path for tok in ("self_check", "self_test", "synthetic")):
+                    # Catch U+00A0 NBSP leaks inside dictionary keys (e.g. Excel row headers like 'Triton\xa0X-100')
+                    for k_raw in obj.keys():
+                        if isinstance(k_raw, str) and "\u00a0" in k_raw:
+                            errors.append(
+                                f"NBSP_UNICODE_LEAK: {rel}@{path}.{k_raw!r} "
+                                f"(normalize U+00A0 non-breaking spaces in dict keys before persisting)"
+                            )
+                    # Catch concordance gates claiming passed=True when p >= 0.05 or same_sign_pct <= 50%
+                    conc_gate_keys = [
+                        gk for gk, gv in obj.items()
+                        if isinstance(gv, bool) and gv is True and "concordance" in str(gk).lower()
+                        and any(tok in str(gk).lower() for tok in ("pass", "gate", "concordant"))
+                    ]
+                    if conc_gate_keys:
+                        p_candidates = [
+                            (pk, obj[pk]) for pk in obj
+                            if str(pk).lower() in ("ponpc_degs_spearman_p", "spearman_p", "concordance_p", "p_value")
+                            and (obj[pk] is None or (isinstance(obj[pk], (int, float)) and not isinstance(obj[pk], bool)))
+                        ]
+                        ss_candidates = [
+                            (sk, obj[sk]) for sk in obj
+                            if "same_sign" in str(sk).lower()
+                            and (obj[sk] is None or (isinstance(obj[sk], (int, float)) and not isinstance(obj[sk], bool)))
+                        ]
+                        bad_p = [(pk, pv) for pk, pv in p_candidates if pv is None or float(pv) >= 0.05]
+                        bad_ss = [(sk, sv) for sk, sv in ss_candidates if sv is None or float(sv) <= 50.0]
+                        if bad_p or bad_ss:
+                            errors.append(
+                                f"CONCORDANCE_GATE_POLARITY_BUG: {rel}@{path}: {conc_gate_keys[0]}=True "
+                                f"despite bad_p={bad_p} / bad_same_sign={bad_ss} (require p < 0.05 AND same_sign_pct > 50%)"
+                            )
+                    # Catch non-basic neutral molecules mistakenly scored with basic pka_base in medchem output
+                    nb_warn = obj.get("non_basic_pka_warning")
+                    if isinstance(nb_warn, str) and nb_warn.strip():
+                        errors.append(
+                            f"NON_BASIC_PKA_BASE_MISMATCH: {rel}@{path}: {nb_warn}"
+                        )
                 if is_p7:
-                    min_tbl_n = 8 if is_p8 else 20
+                    min_tbl_n = 4 if is_p9 else (8 if is_p8 else 20)
                     if len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj.values()):
                         _check_table_all_null(list(obj.values()), path)
                     # Catch BH-FDR < raw p monotonicity violation (caused by rounding FDR below p!)
@@ -445,7 +530,7 @@ def _audit_phase6_output_contracts(
                     elif isinstance(v, (dict, list)):
                         _walk_numeric_hygiene(v, nxt)
             elif isinstance(obj, list):
-                min_tbl_n = 8 if is_p8 else 20
+                min_tbl_n = 4 if is_p9 else (8 if is_p8 else 20)
                 if is_p7 and len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj):
                     _check_table_all_null(obj, path)
                 if is_p8 and any(tok in path.lower() for tok in ("strict_non_essential", "clean_non_essential")):
@@ -563,6 +648,17 @@ def _audit_phase6_output_contracts(
         )
         if not cg_ok:
             errors.append(f"MISSING_CALIBRATION_GATE: {rel} (Wave 3+ requires calibration_gate with synthetic_self_test_passed=True and published_benchmark_passed=True)")
+        elif is_p9 and isinstance(cg.get("published_benchmark_summary"), dict):
+            leaked_syn = [
+                str(k) for k in cg["published_benchmark_summary"]
+                if "synthetic" in str(k).lower() or "self_test" in str(k).lower()
+            ]
+            if leaked_syn:
+                cg_ok = False
+                errors.append(
+                    f"SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK: {rel}@calibration_gate.published_benchmark_summary "
+                    f"contains synthetic/self_test key(s): {leaked_syn}"
+                )
 
         sd = data.get("status_digest")
         sc = data.get("sanity_checks")
@@ -621,7 +717,8 @@ def _audit_phase6_output_contracts(
             pm_map_all = citations_lock.get("pmids") or {}
             nct_map_all = citations_lock.get("ncts") or {}
             blob_all = json.dumps(data, ensure_ascii=False)
-            unlocked_p = sorted({p for p in re.findall(r"\bPMID:\s*(\d{7,9})\b", blob_all) if p not in pm_map_all})
+            found_pmids = sorted(set(re.findall(r"\bPMID:\s*(\d{7,9})\b", blob_all)))
+            unlocked_p = [p for p in found_pmids if p not in pm_map_all]
             unlocked_n = sorted({n for n in re.findall(r"\b(NCT\d{8})\b", blob_all) if n not in nct_map_all and not n.startswith("NCT0000")})
             if unlocked_p or unlocked_n:
                 cit_hygiene_ok = False
@@ -629,6 +726,58 @@ def _audit_phase6_output_contracts(
                     f"UNLOCKED_CITATION_IN_JSON: {rel} contains unlocked citation token(s) outside verified_citations_lock.json "
                     f"(pmids={unlocked_p[:5]}, ncts={unlocked_n[:5]})"
                 )
+            # Phase 9+ Retracted-Citation Guard: if a cited PMID is flagged retracted=True in lock, require its retraction notice PMID too!
+            if is_p9:
+                locked_cits_pmids = {
+                    str(v.get("pmid")).strip()
+                    for v in (cits.values() if isinstance(cits, dict) else [])
+                    if isinstance(v, dict) and v.get("pmid")
+                }
+                all_seen_pmids = set(found_pmids) | locked_cits_pmids
+                for pid_r in sorted(all_seen_pmids):
+                    pm_rec = pm_map_all.get(pid_r)
+                    if isinstance(pm_rec, dict) and pm_rec.get("retracted") is True:
+                        notice_p = str(pm_rec.get("retraction_notice_pmid") or "").strip()
+                        if not notice_p or notice_p not in all_seen_pmids:
+                            cit_hygiene_ok = False
+                            errors.append(
+                                f"RETRACTED_CITATION_UNFLAGGED: {rel} cites retracted PMID:{pid_r} without locking its "
+                                f"retraction notice PMID:{notice_p or '?'} (never gate primary triage on retracted metrics)"
+                            )
+        # Phase 9+ Programmatic XML-Verification Guard: every `*_primary_xml` dict must have a valid `xml_verification`
+        # block ({file, bytes > 0, sha256_prefix16, checks}) either inside itself or on an enclosing ancestor dict.
+        if is_p9:
+            def _is_valid_xml_verif(xv: Any) -> bool:
+                return (
+                    isinstance(xv, dict)
+                    and bool(xv.get("file"))
+                    and isinstance(xv.get("bytes"), int)
+                    and xv["bytes"] > 0
+                    and isinstance(xv.get("sha256_prefix16"), str)
+                    and len(xv["sha256_prefix16"]) >= 16
+                    and isinstance(xv.get("checks"), dict)
+                    and len(xv["checks"]) >= 1
+                )
+
+            def _check_primary_xml_blocks(o: Any, pth: str = "", ancestor_has_xv: bool = False) -> None:
+                if isinstance(o, dict):
+                    here_has_xv = ancestor_has_xv or _is_valid_xml_verif(o.get("xml_verification"))
+                    for kk, vv in o.items():
+                        nxt = f"{pth}.{kk}" if pth else str(kk)
+                        if str(kk).endswith("_primary_xml") and isinstance(vv, dict):
+                            if not (here_has_xv or _is_valid_xml_verif(vv.get("xml_verification"))):
+                                errors.append(
+                                    f"UNVERIFIED_PRIMARY_XML_BLOCK: {rel}@{nxt} claims primary XML summary without "
+                                    f"programmatic xml_verification (use carbon_als.io_guards.verify_xml_substrings)"
+                                )
+                        if isinstance(vv, (dict, list)):
+                            _check_primary_xml_blocks(vv, nxt, here_has_xv)
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        if isinstance(vv, (dict, list)):
+                            _check_primary_xml_blocks(vv, f"{pth}[{ii}]", ancestor_has_xv)
+
+            _check_primary_xml_blocks(data)
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True

@@ -53,7 +53,7 @@ def build_exec_and_transition_md(
         "",
         "## 1. Executive Summary & Portfolio Partition",
         "",
-        f"Across four staged computational and clinical-evidence phases plus living-evidence target intake (`55` reproducible runs in `registries/analysis_runs.csv` across `45` SHA-256-locked open-access resources [`43` external accessions + `2` repo-bundled reference maps]), `ExploreALS` evaluates `33` published clinical, genetic, and neuropathological ALS programs (`C001–C024`, `S01–S09`), `18` complex/panel subunits and selectivity comparators, `19` systematic multi-omic screen nominations (`DN-01–DN-19`), and `{n_liv}` living-evidence molecular target intakes (`L01` `CGAS`, `L02` `NADSYN1`, `L03` `CYFIP2`, `L04` `DNAJC7`) (**`{n_port}` unified hypotheses total**):",
+        f"Across four staged computational and clinical-evidence phases plus living-evidence target intake (`56` reproducible runs in `registries/analysis_runs.csv` across `45` SHA-256-locked open-access resources [`43` external accessions + `2` repo-bundled reference maps]), `ExploreALS` evaluates `33` published clinical, genetic, and neuropathological ALS programs (`C001–C024`, `S01–S09`), `18` complex/panel subunits and selectivity comparators, `19` systematic multi-omic screen nominations (`DN-01–DN-19`), and `{n_liv}` living-evidence molecular target intakes (`L01` `CGAS`, `L02` `NADSYN1`, `L03` `CYFIP2`, `L04` `DNAJC7`) (**`{n_port}` unified hypotheses total**):",
         "",
         f"| Scientific Actionability & Decision Partition | Curated Clinical & Genetic (`33`) | Multi-Omic Screen (`19`) | Living Intake (`{n_liv}`) | Unified Total (`{n_port}`) | Epistemic State & Governance Rule |",
         "| :--- | :---: | :---: | :---: | :---: | :--- |",
