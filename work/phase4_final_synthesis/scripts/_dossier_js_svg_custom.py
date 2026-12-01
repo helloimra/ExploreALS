@@ -122,7 +122,7 @@ function renderIl2StratSvg(){
     <text x="295" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">Both &le;p80</text>
     <text x="295" y="184" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">49/77 DIA</text>
     <rect x="352" y="132" width="102" height="76" rx="6" fill="var(--background)" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="3,2"/>
-    <text x="403" y="162" text-anchor="middle" font-size="12.2" font-weight="600" fill="var(--warning)">High NEFL</text>
+    <text x="403" y="162" text-anchor="middle" font-size="12.2" font-weight="600" fill="var(--warning)">NEFL Only</text>
     <text x="403" y="184" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">12/77 DIA</text>
     <text x="349" y="248" text-anchor="middle" font-size="12.2" fill="var(--muted-foreground)">31.2% P80 discordance (MS)</text>
   </svg>`;

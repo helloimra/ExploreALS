@@ -2076,6 +2076,19 @@ def main() -> None:
         ds_rows=_ds64, run_rows=_run64, idx_html=_idx64, monograph_htmls=_monos64, lbl="test64_idset", synth_text=None,
     )
     assert any("ID_SET_DRIFT[DATA_UPDATES_ids]" in e for e in _e64_idset), _e64_idset
+    # Unit-regex corruption guard (A3SS->Å³SS) + boundary-safe polish_evergreen_prose check
+    import sys as _sys64
+    _p4_scripts = str(ROOT / "work" / "phase4_final_synthesis" / "scripts")
+    if _p4_scripts not in _sys64.path:
+        _sys64.path.insert(0, _p4_scripts)
+    from _public_taxonomy import polish_evergreen_prose as _pep64
+    _pep_out = _pep64("Intron-26 cryptic A3SS extension; TDP-43 A315T; cavity 201.2 A3 and 170.9 A^3.")
+    assert "A3SS" in _pep_out and "A315T" in _pep_out and "Å³SS" not in _pep_out and "Å³15T" not in _pep_out, _pep_out
+    assert "201.2 Å³" in _pep_out and "170.9 Å³" in _pep_out, _pep_out
+    _idx64_unit = _idx64.replace("Intron-26 cryptic A3SS", "Intron-26 cryptic \\u00c5\\u00b3SS", 1) if "Intron-26 cryptic A3SS" in _idx64 else _idx64.replace("Barretto 2026", "cryptic \\u00c5\\u00b3SS", 1)
+    _e64_unit = _p4g64.check_rendered_prose_and_tier4_integrity(_idx64_unit, "test64_unit")
+    assert any("corrupted unit-symbol" in e for e in _e64_unit), _e64_unit
+
     assert not _p4g64.check_signed_stat_and_denom_concordance(
         "MTC_L5 SCFD1 log2FC=+0.020; 0/70 genes passed; N=1,362 donors.",
         [

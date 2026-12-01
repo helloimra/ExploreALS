@@ -82,6 +82,7 @@ RAW_PROSE_TOKEN_RE = re.compile(
 )
 SELF_DUP_ACC_RE = re.compile(r"\b(EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\b")
 UNEXPANDED_DS_TOKEN_RE = re.compile(r"\bDS\d{3}\b")
+UNIT_REGEX_CORRUPTION_RE = re.compile(r"(?:Å³|°C|\\u00c5\\u00b3|\\u00b0C)[A-Za-z0-9]")
 CIT_ID_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}")
 _ENGLISH_SHORT_HURDLE_WORDS = frozenset({
     "VS", "OF", "IN", "TO", "OR", "BY", "ON", "AT", "AS", "NO", "AN", "IS", "BE", "UP", "DO", "GO", "IF", "SO", "DE",
@@ -145,8 +146,15 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
         ds_hits = sorted(set(UNEXPANDED_DS_TOKEN_RE.findall(blob)))
         if ds_hits:
             errs.append(f"{lbl} {surface} leaks unexpanded internal dataset shorthand: {ds_hits}")
+        unit_hits = sorted(set(UNIT_REGEX_CORRUPTION_RE.findall(blob)))
+        if unit_hits:
+            errs.append(f"{lbl} {surface} contains corrupted unit-symbol token(s) (e.g., A3SS->Å³SS): {unit_hits}")
 
     druns = _extract_inline_json(htxt, "DATA_RUNS") or []
+    for r_ent in dport:
+        u_phits = sorted(set(UNIT_REGEX_CORRUPTION_RE.findall(json.dumps(r_ent, ensure_ascii=False))))
+        if u_phits:
+            errs.append(f"{lbl} DATA_PORT[{r_ent.get('id')}] contains corrupted unit-symbol token(s): {u_phits}")
     for aid, entry in dsum.items():
         _scan_raw(f"DATA_SUM[{aid}]", json.dumps(entry))
     for aid, entry in dmono.items():
