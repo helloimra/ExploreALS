@@ -51,16 +51,24 @@ function renderRepInspector(isEmpty=false){
     const r = DATA_RUNS.find(x => x.id === selectedRepKey) || DATA_RUNS[0];
     if(!r){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching run.</div>'; return; }
     const sLinks = r.script.split(';').filter(Boolean).map(sp => `<div><a href="https://github.com/helloimra/ExploreALS/blob/main/${esc(sp)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono break-all">${esc(sp)} &nearr;</a></div>`).join('');
+    const isLivSynth = /^RUN-P4-0(?:07|08|09|10)$/.test(r.id);
+    const scopeChip = isLivSynth
+      ? '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the 45 core staged datasets">Living-Log Registry Synthesis</span>'
+      : '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs whitespace-nowrap">Executable Core Pipeline</span>';
     const dsChips = r.ds ? r.ds.split(';').filter(Boolean).map(d => `<button type="button" data-open-rep-ds="${esc(d)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">${esc(d)} &rarr;</button>`).join(' ') : '<span class="text-[var(--muted-foreground)] font-mono">Cached API / Portfolio Synthesis</span>';
-    const cChips = r.cands ? r.cands.split(';').filter(Boolean).slice(0,18).map(c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)}</button>`).join(' ') : '';
+    const allCands = r.cands ? r.cands.split(';').filter(Boolean) : [];
+    const mkCandChip = c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)}</button>`;
+    const cChips = allCands.length > 18
+      ? allCands.slice(0, 18).map(mkCandChip).join(' ') + `<details class="w-full mt-1"><summary class="cursor-pointer font-mono text-xs text-[var(--link)] select-none">Show all ${allCands.length} backed candidates (+${allCands.length - 18} more)</summary><div class="flex flex-wrap gap-1 mt-1.5">${allCands.slice(18).map(mkCandChip).join(' ')}</div></details>`
+      : allCands.map(mkCandChip).join(' ');
     const cmd = r.script.split(';').filter(Boolean).map(sp => `uv run python ${sp.trim()}`).join(' && ');
     box.innerHTML = `${retBar}
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-        <div><div class="font-mono font-bold text-sm">${esc(r.id)} <span class="font-normal text-xs text-[var(--success)]">&#10003; Verified</span></div><div class="text-[var(--muted-foreground)] text-xs mt-0.5">${esc(r.grp)}</div></div>
+        <div><div class="flex flex-wrap items-center gap-1.5"><span class="font-mono font-bold text-sm">${esc(r.id)}</span> <span class="font-normal text-xs text-[var(--success)]">&#10003; Verified</span> ${scopeChip}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5">${esc(r.grp)}</div></div>
         <button type="button" data-copy-cmd="${esc(cmd)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy Run Cmd</button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Repository Script Path(s)</div><div class="space-y-1 leading-normal">${sLinks}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Repository Script Path(s)</div><div class="space-y-1 leading-normal">${sLinks}</div>${isLivSynth ? '<div class="text-[var(--muted-foreground)] mt-1.5 leading-snug">Scope note: compiles Living Research Log registry records from verified primary-source extractions; external 2025&ndash;2026 GEO, ClinicalTrials.gov, and PDB cohorts cited in the log sit outside the 45 core staged datasets.</div>' : ''}</div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Staged Input Datasets (Click to Inspect SHA-256)</div><div class="flex flex-wrap gap-1">${dsChips}</div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Verified Output Artifact(s)</div><div class="font-mono break-words leading-normal">${esc(r.out)}</div></div>
         <div><div class="font-semibold text-[var(--foreground)] mb-1">Computational Scope &amp; Statistical Method:</div>${formatProseParas(r.sum, '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
@@ -173,7 +181,7 @@ function exportRegistryBlob(which){
       interval_id:c.iv, chrom:c.chr, grch38_start:c.lo, grch38_end:c.hi, strand:c.strd,
       length_bp:c.len, splicing_mode:humanizeEnum(c.mode), gc_pct:c.gc, tm_phys_pops_c:c.tm,
       dg37_kcal:c.dg, max_avi_phred:c.avi, spliced_0_1_wobble:c.sp, premRNA_6tier:c.pm,
-      premRNA_1mm_sense_genes:c.pm1_all, flagged_constrained_neuronal_hits:c.flags,
+      premRNA_1mm_sense_genes:c.pm1_all, flagged_constrained_neuronal_hits:(typeof formatCisFlagsPlain === 'function' ? formatCisFlagsPlain(c.flags) : c.flags),
       offtarget_safety_status:humanizeEnum(c.st)
     }))],
     subnodes: ['exploreals_subunit_dissection.csv', () => DATA_SUB.map(s => ({
@@ -223,7 +231,7 @@ function initSandboxes(){
       <div class="font-mono font-semibold text-[var(--foreground)]">1. KCNQ2 ER Co-Trapping &amp; 2:2 Heteromers (#3 EALS-006)</div>
       <label class="block"><span>RNA Exon-5 Skip (&Delta;PSI): <strong id="sb-k-p-val" class="font-mono">0.214</strong></span><input id="sb-k-p" aria-label="KCNQ2 RNA Exon-5 Skip fraction" type="range" min="0.05" max="0.50" step="0.005" value="0.214" class="w-full mt-0.5"/></label>
       <label class="block"><span>2:2 Kv7.2:Kv7.3 Heteromer Share (&theta;): <strong id="sb-k-h-val" class="font-mono">1.00 (2:2 Heteromer)</strong></span><input id="sb-k-h" aria-label="Kv7.2 to Kv7.3 heteromer share" type="range" min="0" max="1" step="0.05" value="1" class="w-full mt-0.5"/></label>
-      <label class="block"><span>Mutant Surface Escape (&alpha;_esc): <strong id="sb-k-a-val" class="font-mono">0.15</strong></span><input id="sb-k-a" aria-label="Mutant subunit surface escape" type="range" min="0" max="1" step="0.05" value="0.15" class="w-full mt-0.5"/></label>
+      <label class="block"><span>Mutant Surface Escape (&alpha;<sub>esc</sub>): <strong id="sb-k-a-val" class="font-mono">0.15</strong></span><input id="sb-k-a" aria-label="Mutant subunit surface escape" type="range" min="0" max="1" step="0.05" value="0.15" class="w-full mt-0.5"/></label>
       <div id="sb-k-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
@@ -232,8 +240,8 @@ function initSandboxes(){
         <option value="bliss">Mode 1 (Default): Parallel Bliss Independence (Krus 2022)</option>
         <option value="mwc">Mode 2: Hypothetical Indirect L_eff Shift (Unproven in Mice)</option>
       </select>
-      <label class="block"><span>Oral Washout Ratio ([I]/Kd): <strong id="sb-s-u-val" class="font-mono">0.20x</strong></span><input id="sb-s-u" aria-label="Inhibitor over Kd washout ratio" aria-valuetext="0.20x Kd" type="range" min="-2.0" max="1.3" step="0.05" value="-0.70" class="w-full mt-0.5"/></label>
-      <label class="block"><span>Allosteric L_eff: <strong id="sb-s-l-val" class="font-mono">2.5 (Low-Reserve Prior)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L_eff" type="range" min="2.0" max="65.0" step="0.5" value="2.5" class="w-full mt-0.5"/></label>
+      <label class="block"><span>Oral Washout Ratio ([I]/K<sub>d</sub>): <strong id="sb-s-u-val" class="font-mono">0.20x</strong></span><input id="sb-s-u" aria-label="Inhibitor over Kd washout ratio" aria-valuetext="0.20x Kd" type="range" min="-2.0" max="1.3" step="0.05" value="-0.70" class="w-full mt-0.5"/></label>
+      <label class="block"><span>Allosteric L<sub>eff</sub>: <strong id="sb-s-l-val" class="font-mono">2.5 (Low-Reserve Prior)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L_eff" type="range" min="2.0" max="65.0" step="0.5" value="2.5" class="w-full mt-0.5"/><span class="block text-[var(--muted-foreground)] mt-0.5">Regime switch at L<sub>eff</sub> = 4.0 (&lt;4: 6-site low-reserve; &ge;4: 8-mer MWC)</span></label>
       <div id="sb-s-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
@@ -261,7 +269,7 @@ function updateSandboxes(){
   const ns = (1-th)*Math.pow(1-p+al*p,4) + th*Math.pow(1-p+al*p,2);
   const erTrap = Math.max(0, 1 - ns), surfDead = Math.max(0, ns - im);
   const poisPct = ns > 0 ? (100 * surfDead / ns).toFixed(0) : '0';
-  document.getElementById('sb-k-out').innerHTML = `<div>WT Functional M-Current: <strong class="text-[var(--warning)]">${(100*im).toFixed(1)}%</strong> (${(100*(1-im)).toFixed(1)}% loss)</div><div>ER-Trapped: <strong>${(100*erTrap).toFixed(1)}%</strong> &middot; Surface Pore-Dead: <strong>${(100*surfDead).toFixed(1)}%</strong></div><div class="text-[var(--muted-foreground)]">Joseph Fig. 3h (1:1 CHO-KCNQ3): 56.2% I_WT (43.8% loss: 117.3 vs 208.6 pA/pF)</div>`;
+  document.getElementById('sb-k-out').innerHTML = `<div>WT Functional M-Current: <strong class="text-[var(--warning)]">${(100*im).toFixed(1)}%</strong> (${(100*(1-im)).toFixed(1)}% loss)</div><div>ER-Trapped: <strong>${(100*erTrap).toFixed(1)}%</strong> &middot; Surface Pore-Dead: <strong>${(100*surfDead).toFixed(1)}%</strong></div><div class="text-[var(--muted-foreground)]">Joseph Fig. 3h (1:1 CHO-KCNQ3): 56.2% I<sub>WT</sub> (43.8% loss: 117.3 vs 208.6 pA/pF)</div>`;
 
   const sm = document.getElementById('sb-s-mode').value;
   const suEl = document.getElementById('sb-s-u');
@@ -278,7 +286,7 @@ function updateSandboxes(){
   const aTlock = Math.pow(1 + u/6.5, 8) / (l0*Math.pow(1+u, 8) + Math.pow(1+u/6.5, 8));
   const rB = aBexi / base, rT = aTlock / base;
   const fRatio = ((1 + l0) / (1 + 8)).toFixed(1);
-  const combLine = sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L_eff 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x (unproven)`;
+  const combLine = sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L<sub>eff</sub> 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x (unproven)`;
   document.getElementById('sb-s-out').innerHTML = `<div>BEXi (Base-Exchange) vs Base: <strong class="${rB>1.05?'text-[var(--error)]':'text-[var(--success)]'}">${rB.toFixed(2)}x</strong> ${rB>1.05?'(Washout Spike!)':''}</div><div>T-Lock (ARM&ndash;TIR) vs Base: <strong class="text-[var(--success)]">${rT.toFixed(2)}x</strong> (Monotonic &le;1.0x)</div><div class="text-[var(--muted-foreground)]">${combLine}</div>`;
 
   const hr = parseFloat(document.getElementById('sb-m-hr').value), p0 = parseFloat(document.getElementById('sb-m-p0').value);

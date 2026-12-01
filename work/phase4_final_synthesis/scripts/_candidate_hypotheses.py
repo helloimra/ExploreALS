@@ -76,7 +76,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C019": (
         "EALS-019 evaluates two distinct JAK/TYK2 arms. Arm A (oral baricitinib 2-4 mg QD, CHEMBL2105759) is excluded on CNS PK and safety limits (3.804 nM ALS CSF vs. ~35-50 nM cellular IC50, ~90% modeled peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
-        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, PD-only NCT06976268 with 0 ALS trials as of Nov 2026) gated on preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
+        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, Parkinson-only NCT06976268 with 0 ALS trials as of Dec 2026) gated on preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
         "Apilimod (CHEMBL4297643; clinical dimesylate salt AIT-101) is a potent lipid kinase inhibitor of endolysosomal PIKfyve (ENSG00000115020), which synthesizes PI(3,5)P2 to regulate autophagosome-lysosome fusion and unconventional secretory clearance. "

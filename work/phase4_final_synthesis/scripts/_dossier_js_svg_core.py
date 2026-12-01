@@ -38,7 +38,7 @@ const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL3752910','CHEMBL3989871','CHEMBL41355','CHEMBL4297372','CHEMBL4297643','CHEMBL4297672','CHEMBL4448176','CHEMBL5189857','CHEMBL5653589','CHEMBL589',
   'CHEMBL621','CHEMBL744','CHEMBL778','CHEMBL807','CHEMBL83','CHEMBL866'
 ]);
-const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB\\s+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E|5NRO|6ZYJ|7ALV|8EJ4|9XGR|9XHG|5HK1|6DJZ|9QYM|8F7L|8IVU|9IWT)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM\\s+(\\d{6})|AF-([A-Z0-9]{6,10})-F\\d+|((?:O14490|O14522|O15498|O43526|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P02768|P02769|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.1)?|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
+const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB\\s+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E|5NRO|6ZYJ|7ALV|8EJ4|9XGR|9XHG|5HK1|6DJZ|9QYM|8F7L|8IVU|9IWT)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM[:\\s]+(\\d{6})|AF-([A-Z0-9]{6,10})(?:-F\\d+)?|((?:O14490|O14522|O15498|O43526|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P02768|P02769|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.\\d+)*|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
 
 function mkExtA(url, lbl){
   return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid">${lbl}</a>`;
@@ -117,7 +117,7 @@ function linkifyAcc(escapedStr, geneCtx){
 const GLOSSARY_ABBR = {
   'CLSI EP09c': 'Clinical and Laboratory Standards Institute guideline for method-comparison and bias estimation across assays',
   'ALSFRS-R': 'ALS Functional Rating Scale - Revised (0-48 clinical motor function score)',
-  'TT-SICI': 'Threshold-tracking short-interval intracortical inhibition (cortical motor excitability TMS metric)',
+  'TT-SICI': 'Threshold-tracking short-interval intracortical inhibition (transcranial magnetic stimulation measure of cortical motor inhibition)',
   'LOEUF': 'Loss-of-function observed/expected upper-bound fraction (gnomAD gene intolerance; below 0.35 indicates strong constraint)',
   'Kp,uu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
   'Kpuu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
@@ -135,9 +135,9 @@ const GLOSSARY_ABBR = {
   'pNfH': 'Phosphorylated neurofilament heavy chain (axonal injury biofluid biomarker)',
   'sST2': 'Soluble ST2 (secreted decoy isoform of IL1RL1 that sequesters IL-33)',
   'ST2L': 'Transmembrane ST2L (signaling IL-33 receptor isoform on regulatory T cells and glia)',
-  'NMD': 'Nonsense-mediated mRNA decay (cellular surveillance pathway degrading PTC-bearing transcripts)',
-  'EJC': 'Exon junction complex (protein mark deposited ~20-24 nt upstream of splice junctions that triggers NMD)',
-  'PTC': 'Premature termination codon (early stop codon causing truncation or NMD)',
+  'NMD': 'Nonsense-mediated mRNA decay (cellular surveillance pathway degrading mRNAs that carry an early stop codon)',
+  'EJC': 'Exon junction complex (protein mark deposited ~20-24 nt upstream of splice junctions that triggers nonsense-mediated mRNA decay)',
+  'PTC': 'Premature termination codon (early stop codon causing protein truncation or mRNA decay)',
   'SSO': 'Splice-switching oligonucleotide (steric-blocking antisense oligo that redirects pre-mRNA splicing without RNA cleavage)',
   'ASO': 'Antisense oligonucleotide',
   'pLI': 'Probability of being loss-of-function intolerant (gnomAD metric; 0.90 or higher indicates strong haploinsufficiency constraint)',
@@ -147,7 +147,7 @@ const GLOSSARY_ABBR = {
   'PAS': 'Polyadenylation signal (hexamer such as AATAAA directing transcript cleavage)',
   'DSE': 'Downstream sequence element (GU/U-rich motif downstream of a polyadenylation site)',
   'ALE': 'Alternative last exon (cryptic or alternative terminal exon ending a transcript)',
-  'LSV': 'Local splicing variation (set of alternative splice junctions sharing a reference exon in MAJIQ)',
+  'LSV': 'Local splicing variation (set of alternative splice junctions sharing a reference exon in splicing quantification)',
   'AVI': 'AlphaGenome Variant Impact score (in silico regulatory/splicing perturbation metric)',
   'MWC': 'Monod-Wyman-Changeux concerted allosteric model (applied here to the 8-protomer SARM1 octamer)',
   'DRF': 'Dose-range-finding study phase',
@@ -159,6 +159,55 @@ const GLOSSARY_ABBR = {
   'NfL': 'Neurofilament light chain (axonal injury biofluid biomarker)',
   'VTE': 'Venous thromboembolism (deep-vein thrombosis or pulmonary embolism)',
   'FVC': 'Forced vital capacity (respiratory spirometry metric)',
+  'SVC': 'Slow vital capacity (respiratory lung-volume measure tracked in ALS clinical trials)',
+  'HHD': 'Hand-held dynamometry (quantitative limb muscle-strength measurement)',
+  'FEV1': 'Forced expiratory volume in 1 second (airway spirometry metric reflecting obstructive airflow rather than ALS respiratory weakness)',
+  'ETCO2': 'End-tidal carbon dioxide (exhaled CO2 marker of ventilatory sufficiency)',
+  'LSM': 'Least-squares mean (covariate-adjusted treatment-arm mean from a mixed model)',
+  'ITT': 'Intention-to-treat (clinical trial analysis including all randomized participants in their assigned arm)',
+  'SAP': 'Statistical Analysis Plan (prespecified clinical trial analysis protocol)',
+  'NRTI': 'Nucleoside/nucleotide reverse transcriptase inhibitor (antiretroviral drug class blocking viral or retrotransposon cDNA synthesis)',
+  'TAF': 'Tenofovir alafenamide (prodrug nucleotide reverse transcriptase inhibitor with low CNS penetration)',
+  'HML-2': 'Human endogenous retrovirus-K HML-2 subfamily (endogenous retroviral elements occasionally derepressed in ALS)',
+  'L1HS': 'Human-specific LINE-1 retrotransposon subfamily (autonomous mobile DNA element repressed by nuclear TDP-43)',
+  'ORF1p': 'LINE-1 open reading frame 1 RNA-binding protein (marker of retrotransposon translation)',
+  'ORF2p': 'LINE-1 open reading frame 2 endonuclease and reverse transcriptase protein',
+  'ISR': 'Integrated stress response (cellular pathway that pauses general protein synthesis via eIF2alpha phosphorylation)',
+  'eIF2B': 'Eukaryotic translation initiation factor 2B (guanine nucleotide exchange factor that releases the integrated stress response)',
+  'cADPR': 'Cyclic ADP-ribose (enzymatic product of SARM1 NADase activity used as a target-engagement biomarker)',
+  'GLAST': 'Glutamate-aspartate transporter EAAT1 (astrocyte surface marker used to enrich astrocyte-derived extracellular vesicles)',
+  'ACSA-1': 'Astrocyte cell surface antigen-1 (antibody epitope targeting astrocytic GLAST/EAAT1 for vesicle capture)',
+  'tSTMN2': 'Truncated STMN2 mRNA (cryptic exon-2a transcript produced upon nuclear TDP-43 loss)',
+  'pTDP-43': 'Phosphorylated TDP-43 (pathological Ser409/410-phosphorylated protein aggregates in ALS/FTD)',
+  'GFAP': 'Glial fibrillary acidic protein (astrocyte reactivity and injury biomarker in CSF and blood)',
+  'CRISPRi': 'CRISPR interference (catalytically dead Cas9 repression of a gene promoter without cutting DNA)',
+  'CRISPRa': 'CRISPR activation (catalytically dead Cas9 transcriptional activation of a gene promoter)',
+  'scFv': 'Single-chain variable fragment (compact engineered antibody binding domain lacking an Fc tail)',
+  'LRT': 'Likelihood-ratio test (statistical comparison of nested models by log-likelihood difference)',
+  'EEVD': 'C-terminal glutamate-glutamate-valine-aspartate motif on HSP70/HSP90 that binds TPR co-chaperones',
+  'NBD': 'Nucleotide-binding domain (ATPase catalytic domain of HSP70 chaperones)',
+  'LUBAC': 'Linear ubiquitin chain assembly complex (E3 ligase complex regulating NF-kB and cell-death signaling)',
+  'NACHT': 'Central nucleotide-binding and oligomerization ATPase domain of NLR inflammasome sensors such as NLRP3',
+  'dHMN2': 'Distal hereditary motor neuropathy type 2 (Mendelian motor-neuron disorder linked to recessive DNAJB2 loss of function)',
+  'LCA9': 'Leber congenital amaurosis type 9 (recessive childhood retinal degeneration caused by biallelic NMNAT1 loss of function)',
+  'HLE': 'Half-life-extended (engineered biologic modified for slower clearance or longer CNS residence)',
+  'L2G': 'Open Targets Locus-to-Gene score (machine-learning probability linking a genome-wide association locus to a causal gene)',
+  'EEJ': 'Exon-exon junction (boundary between two spliced exons in mature mRNA)',
+  'LLOQ': 'Lower limit of quantification (lowest analyte concentration measured with acceptable accuracy and precision)',
+  'NPX': 'Normalized Protein eXpression (Olink log2-scale relative protein abundance unit)',
+  'mNETT': 'Modified Nerve Excitability Threshold Tracking (peripheral motor-nerve excitability assay for Kv7 target engagement)',
+  'RMT': 'Resting motor threshold (minimum transcranial magnetic stimulation intensity evoking a motor response)',
+  'ISI': 'Interstimulus interval (delay in milliseconds between paired transcranial magnetic stimulation pulses)',
+  'LCM': 'Laser-capture microdissection (microscope-guided isolation of specific cells such as spinal motor neurons from tissue sections)',
+  'ONT': 'Oxford Nanopore Technologies long-read sequencing',
+  'MEA': 'Multi-electrode array (extracellular recording grid measuring spontaneous electrical firing of cultured neurons)',
+  'mEPSC': 'Miniature excitatory postsynaptic current (spontaneous single-vesicle synaptic release event)',
+  'eEPSC': 'Evoked excitatory postsynaptic current (action-potential-triggered synaptic release event)',
+  'KIM-1': 'Kidney injury molecule-1 (urinary biomarker of renal proximal tubular toxicity)',
+  'LNA': 'Locked nucleic acid (high-affinity bridged-ribose antisense oligonucleotide chemistry)',
+  'PMO': 'Phosphorodiamidate morpholino oligomer (charge-neutral steric-blocking splice-switching oligonucleotide chemistry)',
+  'DEE7': 'Developmental and epileptic encephalopathy type 7 (severe neonatal epilepsy caused by KCNQ2 loss-of-function variants)',
+  'DDI': 'Drug-drug interaction (pharmacokinetic or pharmacodynamic interaction between co-administered drugs)',
   'cis-pQTL': 'Cis-acting protein quantitative trait locus (genetic variant near a gene that alters its encoded protein abundance)',
   'pQTL': 'Protein quantitative trait locus (genetic variant associated with protein abundance)',
   'eQTL': 'Expression quantitative trait locus (genetic variant associated with mRNA expression)',
@@ -172,7 +221,6 @@ const GLOSSARY_ABBR = {
   'pLDDT': 'Predicted local distance difference test (AlphaFold per-residue structural confidence score from 0 to 100)',
   'IFNAR': 'Type I interferon alpha/beta receptor (IFNAR1/IFNAR2 signaling complex)',
   'JH2': 'Janus kinase pseudokinase domain (allosteric regulatory domain targeted by selective TYK2 inhibitors)',
-  'ISGs': 'Interferon-stimulated genes (transcriptional response signature downstream of interferon signaling)',
   'cART': 'Combination antiretroviral therapy',
   'TPSA': 'Topological polar surface area (medicinal chemistry predictor of membrane and blood-brain barrier permeability)',
   'CNS MPO': 'Central Nervous System Multiparameter Optimization score (0-6 physicochemical blood-brain barrier predictor)',
@@ -181,7 +229,7 @@ const GLOSSARY_ABBR = {
   'Olink': 'Proximity extension assay (PEA) antibody-based multiplexed proteomics platform',
   'TMTpro': 'Tandem Mass Tag pro (isobaric multiplexed quantitative mass spectrometry proteomics)',
   'PP.H4': 'Colocalization posterior probability H4 (probability that two traits share the same causal genetic variant)',
-  'HEIDI': 'Heterogeneity in dependent instruments test (SMR filter distinguishing shared causality from linkage confounding)',
+  'HEIDI': 'Heterogeneity in dependent instruments test (genetic filter distinguishing shared causal variants from linkage confounding)',
   'ssAAV': 'Single-stranded adeno-associated virus gene-delivery vector (~4.7 kb packaging capacity)',
   'scAAV': 'Self-complementary adeno-associated virus gene-delivery vector (~2.2 kb packaging capacity)',
   'DRG': 'Dorsal root ganglion (sensory nerve cell cluster susceptible to intrathecal ASO and AAV toxicity)',
@@ -200,8 +248,8 @@ const GLOSSARY_ABBR = {
   'COMT': 'Catechol-O-methyltransferase (enzyme that metabolizes catecholamines and catechol-containing small molecules)',
   'ADEV': 'Astrocyte-derived extracellular vesicle isolated from plasma or CSF',
   'LOCF': 'Last observation carried forward (missing-data imputation method vulnerable to bias under high trial attrition)',
-  'PWAS': 'Proteome-wide association study (integrating genetic pQTL weights with GWAS summary statistics)',
-  'SMR': 'Summary-data-based Mendelian randomization (integrates QTL and GWAS summary statistics to test pleiotropic association)',
+  'PWAS': 'Proteome-wide association study (integrating genetic protein-level weights with genome-wide association summary statistics)',
+  'SMR': 'Summary-data-based Mendelian randomization (integrates expression/protein quantitative trait and genome-wide association statistics to test shared genetic effects)',
   'PMR-Egger': 'Probabilistic Mendelian randomization with Egger pleiotropy adjustment',
   'RUVg': 'Remove Unwanted Variation using negative-control genes (latent technical batch factor adjustment)',
   'LLPS': 'Liquid-liquid phase separation (biomolecular condensate assembly, as seen in TDP-43 low-complexity domains)',
@@ -221,12 +269,12 @@ const GLOSSARY_ABBR = {
   'PONPC': '1-palmitoyl-2-(9-oxononanoyl)-sn-glycero-3-phosphocholine (bioactive oxidized phospholipid species)',
   'PC-OxPL': 'Phosphocholine-containing oxidized phospholipids (pro-inflammatory lipid peroxidation products)',
   'PUFA': 'Polyunsaturated fatty acid (omega-3/omega-6 membrane lipid with dual neuronal-support and peroxidation roles)',
-  'TSS': 'Transcription start site (genomic coordinate where RNA transcription initiates; CRISPRi/a target site)',
+  'TSS': 'Transcription start site (genomic position where RNA transcription begins; target site for gene activation or repression screens)',
   'RMSD': 'Root-mean-square deviation (3D structural distance in Angstroms between aligned atomic coordinates)',
   'ISG': 'Interferon-stimulated gene (transcriptional response gene downstream of interferon signaling)',
 };
 const GLOSSARY_PLURAL_OK = new Set([
-  'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN'
+  'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN','NRTI','EEJ','mEPSC','eEPSC'
 ]);
 const GLOSSARY_RE = new RegExp(
   '(?<![A-Za-z0-9_])(?:' +
@@ -533,8 +581,9 @@ function cautionSummary(c){
     bdgToks.push('lncRNA 18-mer');
     tipParts.push('1 deep-intronic non-coding lncRNA 18-nt sub-core match' + flg + ' (0 protein-coding <=1-mm/wobble/25bp-SS/18-mer hits)');
   }
-  let shortBody = svgToks.join(' + ');
-  if(shortBody.length > 18) shortBody = svgToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+');
+  const visToks = svgToks.length > 2 ? [...svgToks.slice(0, 2), '+\\u2026'] : svgToks;
+  let shortBody = visToks.join(' + ');
+  if(shortBody.length > 18) shortBody = visToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+');
   const short = shortBody ? ('Caution (' + shortBody + ')') : 'Caution (non-CNS hit)';
   const badge = bdgToks.length ? ('Caution &middot; ' + bdgToks.slice(0, 2).join(' + ')) : 'Caution &middot; Non-CNS Hit';
   const tip = (tipParts.length ? tipParts.join('; ') : 'Non-constrained reference match') + ' (zero constrained CNS pLI >= 0.9 hits' + (pmAll ? '; ' + pmAll : '') + '); empirical microwalk required';

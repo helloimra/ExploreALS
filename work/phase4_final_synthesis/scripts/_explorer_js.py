@@ -130,6 +130,8 @@ function updBorderCls(cat){
   if(cat==='LITERATURE_INGESTION') return 'border-l-[var(--primary)]';
   return 'border-l-[var(--warning)]';
 }
+let updReturnDossier = '';
+let updReturnTab = '';
 function renderUpdatesLog(){
   const feed = document.getElementById('upd-feed');
   if(!feed || typeof DATA_UPDATES === 'undefined') return;
@@ -153,7 +155,10 @@ function renderUpdatesLog(){
   });
   const cntEl = document.getElementById('upd-count');
   if(cntEl) cntEl.textContent = `${rows.length} / ${DATA_UPDATES.length}`;
-  feed.innerHTML = rows.length ? rows.map(u => {
+  const updRetBar = (updReturnDossier && q)
+    ? `<div class="p-2 rounded bg-[var(--background)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs font-mono"><span>Filtered updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(updReturnDossier)} in Triage Table</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(updReturnDossier)} Report</button>`}</div>`
+    : '';
+  feed.innerHTML = updRetBar + (rows.length ? rows.map(u => {
     const gCtx = u.ids.find(x => x !== 'PORTFOLIO_WIDE' && !x.includes('.')) || 'EALS-001';
     const makeIdPill = aid => {
       if(aid === 'PORTFOLIO_WIDE') return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">All ${DATA_PORT.length} Hypotheses</span>`;
@@ -211,9 +216,11 @@ function renderUpdatesLog(){
         </div>
       </details>
     </div>`;
-  }).join('') : `<div class="p-6 rounded bg-[var(--background)] border border-[var(--card-border)] text-center text-[var(--muted-foreground)] text-xs">No research updates match active filter. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>`;
+  }).join('') : `<div class="p-6 rounded bg-[var(--background)] border border-[var(--card-border)] text-center text-[var(--muted-foreground)] text-xs">No research updates match active filter. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>`);
 }
-function jumpToUpdates(query, updateHash=true){
+function jumpToUpdates(query, updateHash=true, fromDossier='', fromTab=''){
+  if(fromDossier){ updReturnDossier = fromDossier; updReturnTab = fromTab || 'dossiers'; }
+  else if(!query){ updReturnDossier = ''; updReturnTab = ''; }
   activeUpdCat = 'ALL';
   const qEl = document.getElementById('upd-search');
   if(qEl) qEl.value = query || '';
@@ -553,7 +560,7 @@ function renderDetail(selHidden=false){
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
           <div class="text-[var(--muted-foreground)] font-mono">Development Stage &amp; Next Step</div>
-          <div class="font-mono font-semibold">${esc(humanizeEnum(r.trl))}</div>
+          <div class="font-mono font-semibold">${isDrop ? 'Excluded Regimen (N/A)' : esc(humanizeEnum(r.trl))}</div>
           <div class="text-[var(--muted-foreground)] leading-relaxed">${esc(humanizeEnum(r.gate))}</div>
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
@@ -677,9 +684,10 @@ function parseCisFlags(rawFlags){
     const meta = parts.slice(1).map(p => {
       if(CIS_CELL_LBL[p]) return CIS_CELL_LBL[p];
       if(p === 'lncRNA') return 'non-coding lncRNA';
-      if(p.startsWith('dSS=')) return 'splice dist ' + p.slice(4);
-      if(p.startsWith('dEEJ=')) return 'EEJ dist ' + p.slice(5);
-      if(p.startsWith('d=')) return 'splice dist ' + p.slice(2);
+      if(p.startsWith('dSS=')) return 'splice-site distance ' + p.slice(4).replace(/bp\\b/g, 'nt');
+      if(p.startsWith('dEEJ=')) return 'exon-exon junction distance ' + p.slice(5).replace(/bp\\b/g, 'nt');
+      if(p.startsWith('d=')) return 'splice-site distance ' + p.slice(2).replace(/bp\\b/g, 'nt');
+      if(/Ex4-6 skip/i.test(p)) return p.replace(/Ex4-6 skip/i, 'Exon 4-6 skipping').replace(/\\brel\\b/i, 'relative');
       return p;
     });
     if(!byGene.has(gene)) byGene.set(gene, {gene: gene, hits: [], meta: []});
@@ -688,6 +696,16 @@ function parseCisFlags(rawFlags){
     meta.forEach(m => { if(!rec.meta.includes(m)) rec.meta.push(m); });
   });
   return {items: Array.from(byGene.values()), extraNote: extraNote};
+}
+function formatCisFlagsPlain(rawFlags){
+  const pf = parseCisFlags(rawFlags);
+  if(!pf.items.length && !pf.extraNote) return 'None';
+  const parts = pf.items.map(it => {
+    const detail = [...it.hits, ...it.meta].join(', ');
+    return detail ? `${it.gene} (${detail})` : it.gene;
+  });
+  if(pf.extraNote) parts.push(pf.extraNote);
+  return parts.join('; ');
 }
 function ivStatusRank(st){
   const s = String(st || '');
@@ -1090,9 +1108,9 @@ document.addEventListener('click', e => {
   const ucBtn = tgt.closest('[data-upd-cat]');
   if(ucBtn){ e.preventDefault(); const nextUc = ucBtn.getAttribute('data-upd-cat') || 'ALL'; activeUpdCat = (nextUc !== 'ALL' && activeUpdCat === nextUc) ? 'ALL' : nextUc; renderUpdatesLog(); commitHistory('replace'); return; }
   const ruBtn = tgt.closest('[data-reset-updates]');
-  if(ruBtn){ e.preventDefault(); activeUpdCat = 'ALL'; const uq = document.getElementById('upd-search'); if(uq) uq.value = ''; renderUpdatesLog(); commitHistory('replace', '#home'); return; }
+  if(ruBtn){ e.preventDefault(); activeUpdCat = 'ALL'; updReturnDossier = ''; updReturnTab = ''; const uq = document.getElementById('upd-search'); if(uq) uq.value = ''; renderUpdatesLog(); commitHistory('replace', '#home'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
-  if(juBtn){ e.preventDefault(); e.stopPropagation(); jumpToUpdates(juBtn.getAttribute('data-jump-updates')); return; }
+  if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : ''); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
   const hfBtn = tgt.closest('[data-home-flagships]');
   if(hfBtn){ e.preventDefault(); dossierSlice = 'T12'; dossierLens = 'ALL'; openDossier('EALS-001'); return; }
   const hcBtn = tgt.closest('[data-home-contrasts]');
@@ -1245,7 +1263,7 @@ document.addEventListener('keydown', e => {
   if(e.key !== 'Enter' && e.key !== ' ') return;
   const raw = e.target;
   const dgBtn = raw && raw.closest ? raw.closest('[data-rep-dag]') : null;
-  if(dgBtn && raw === dgBtn){ e.preventDefault(); const [m,f] = dgBtn.getAttribute('data-rep-dag').split('|'); const rfEl = document.getElementById('rep-filter'); const nextF = (m === repMode && f !== 'ALL' && rfEl && rfEl.value === f) ? 'ALL' : f; setRepMode(m, false, true); if(rfEl) rfEl.value = nextF; renderReplicationWorkbench(); scrollViewportTo('rep-workbench-bar', true); return; }
+  if(dgBtn && raw === dgBtn){ e.preventDefault(); const actVal = dgBtn.getAttribute('data-rep-dag'); const [m,f] = actVal.split('|'); const rfEl = document.getElementById('rep-filter'); const nextF = (m === repMode && f !== 'ALL' && rfEl && rfEl.value === f) ? 'ALL' : f; setRepMode(m, false, true); if(rfEl) rfEl.value = nextF; renderReplicationWorkbench(); const rfDag = document.querySelector('[data-rep-dag="' + actVal + '"]'); if(rfDag && rfDag.focus) rfDag.focus(); scrollViewportTo('rep-workbench-bar', true); return; }
   const rsRow = raw && raw.closest ? raw.closest('tr[data-rep-select]') : null;
   if(rsRow && raw === rsRow){ e.preventDefault(); selectedRepKey = rsRow.getAttribute('data-rep-select'); renderReplicationWorkbench(); return; }
   const cRow = raw && raw.closest ? raw.closest('tr[data-select-cand]') : null;
@@ -1273,14 +1291,16 @@ const updS = document.getElementById('upd-search');
 if(updS) updS.addEventListener('input', () => { renderUpdatesLog(); commitHistory('replace'); });
 const sbBody = document.getElementById('sandbox-body');
 if(sbBody){
-  sbBody.addEventListener('input', e => {
+  const onSbEvent = e => {
     if(e.target && e.target.id === 'sb-m-pre') document.getElementById('sb-m-p0').value = e.target.value;
+    if(e.target && e.target.id === 'sb-s-mode' && e.target.value === 'mwc'){
+      const slEl = document.getElementById('sb-s-l');
+      if(slEl && parseFloat(slEl.value) < 8) slEl.value = '65';
+    }
     updateSandboxes();
-  });
-  sbBody.addEventListener('change', e => {
-    if(e.target && e.target.id === 'sb-m-pre') document.getElementById('sb-m-p0').value = e.target.value;
-    updateSandboxes();
-  });
+  };
+  sbBody.addEventListener('input', onSbEvent);
+  sbBody.addEventListener('change', onSbEvent);
 }
 window.addEventListener('popstate', e => {
   isRestoringHistory = true;

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 RUN_P4_007_ROW: dict[str, str] = {
     "analysis_run_id": "RUN-P4-007",
-    "phase_batch": "Phase4_Living_Evidence_v2_1",
+    "phase_batch": "Phase4_Final_Synthesis",
     "script_relpath": (
         "work/phase4_final_synthesis/scripts/03b_apply_nov2026_retrospective_registries.py;"
         "work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py"

@@ -415,6 +415,7 @@ def polish_evergreen_prose(txt: str) -> str:
     swaps = (
         ("[Extrapolation: plasma-membrane laser injury]", "(extrapolated from plasma-membrane laser injury)"),
         ("[Extrapolation: plasma membrane]", "(extrapolated from plasma membrane)"),
+        ("([Ligand-Analog Inferred from PMX-53 in PDB 6C1R, PMID:29867214]", "(binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214"),
         ("[Ligand-Analog Inferred from PMX-53 in PDB 6C1R, PMID:29867214]", "(binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214)"),
         ("[Ortholog/Detergent-Analog Inferred]", "(ortholog detergent-analog inference)"),
         ("[Homology-Inferred]", "(homology-inferred)"),
@@ -473,6 +474,29 @@ def polish_evergreen_prose(txt: str) -> str:
         ("isEssential=True", "essential"),
         ("isEssential=TRUE", "essential"),
         ("isEssential=False", "non-essential"),
+        ("DepMap CATASTROPHIC PAN-ESSENTIAL essential", "Strongly pan-essential in DepMap CRISPR screens"),
+        ("DepMap PAN-ESSENTIAL essential", "Pan-essential in DepMap CRISPR screens"),
+        ("auth_seq_id 127-849", "residues 127-849"),
+        ("cardiac Purkinje IVF liability", "cardiac Purkinje idiopathic ventricular fibrillation liability"),
+        ("mis_z ", "missense Z "),
+        ("Pr(>F)=", "omnibus ANOVA p="),
+        ("((binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214))", "(binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214)"),
+        ("; (binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214))", "; binding mode inferred from analog PMX-53 in PDB 6C1R, PMID:29867214)"),
+        ("collapses in NYGC cervical M3 (p=0.1735)", "collapses in NYGC cervical spinal cord after glial-proportion adjustment (p=0.1735)"),
+        ("only unadj Pineda BA9", "only unadjusted Pineda BA9"),
+        ("Four-bucket ", "Four-state "),
+        ("4-bucket ", "4-state "),
+        ("4-Bucket ", "4-State "),
+        ("sub-nodes", "subunits"),
+        ("sub-node", "subunit"),
+        ("was TERMINATED", "was terminated"),
+        ("significantly WORSENED", "significantly worsened"),
+        ("ALREADY depleted", "already depleted"),
+        ("Living CSF", "Antemortem CSF"),
+        ("living-CSF", "antemortem CSF"),
+        ("PD-only ", "Parkinson-only "),
+        ("PD 7p15", "Parkinson 7p15"),
+        ("3D clustering NULL ", "3D clustering null "),
         ("Arm 2A donor KO max downstream donor prob=0.00044", "in silico donor knockout max downstream splice-donor probability=0.00044"),
         ("OpenTargets SM High-Quality Ligand/Pocket=True", "Open Targets flags a high-quality small-molecule ligand and pocket"),
         ("CovOLS ", "covariate-adjusted OLS "),
@@ -481,18 +505,19 @@ def polish_evergreen_prose(txt: str) -> str:
         ("Synapt p=", "synaptosome p="),
         ("NYGC M3 beta=", "NYGC glial-adjusted cord beta="),
         ("cord M3 p=", "glial-adjusted cord p="),
-        ("Zero clinical trials (NCT=0).", "Zero clinical trials (NCT=0 as of Nov 2026)."),
-        ("NCT06205121; 0 ALS trials", "NCT06205121; 0 ALS trials as of Nov 2026"),
+        ("Zero clinical trials (NCT=0).", "Zero clinical trials (NCT=0 as of Dec 2026)."),
+        ("NCT06205121; 0 ALS trials", "NCT06205121; 0 ALS trials as of Dec 2026"),
         ("int p=0.0011", "interaction p=0.0011"),
         ("pNfH x trt dChi2=14.24", "pNfH-by-treatment delta-chi-squared=14.24"),
+        ("TRICALS x trt dChi2=4.76", "TRICALS-by-treatment delta-chi-squared=4.76"),
         ("q_BH=", "BH-FDR="),
         ("bh_fdr=", "BH-FDR="),
         ("adj_p=", "adjusted p="),
         ("padj=", "adjusted p="),
         ("1485bp CDS", "1,485-bp coding sequence"),
         ("Preiss-Handler NAD Flux", "Preiss-Handler NAD+ Flux"),
-        ("ALS Ph1 NYR", "ALS Phase 1 Not yet recruiting as of Nov 2026"),
-        ("(NYR, Nov 2026)", "(Not yet recruiting, Nov 2026)"),
+        ("ALS Ph1 NYR", "ALS Phase 1 Not yet recruiting as of Dec 2026"),
+        ("(NYR, Nov 2026)", "(Not yet recruiting, Dec 2026)"),
         ("Ph1 HV ", "Phase 1 healthy-volunteer "),
         ("HV plasma cADPR", "healthy-volunteer plasma cADPR"),
         ("Per the Untested != Falsified triage rule, flat postmortem bulk/snRNA-seq mRNA and cell-free CSF non-detection cannot measure nuclear-pore retention and do not falsify EALS-014.",
@@ -500,8 +525,17 @@ def polish_evergreen_prose(txt: str) -> str:
     )
     for old, new in swaps:
         s = s.replace(old, new)
+    s = re.sub(r"\bBEIs\b", "BEXi", s)
+    s = re.sub(r"(?<![A-Za-z0-9_.-])(\d+\.\d+)A\b", r"\1 Å", s)
+    s = re.sub(r"(?<!-)(<=|>=|<|>|~|within\s+)([1-9]\d?)A\b", r"\1\2 Å", s)
+    s = s.replace(" A3", " Å³").replace(" A^3", " Å³")
+    s = re.sub(r"((?:Tm\s*[=~]\s*|~)\d+(?:\.\d+)?)C\b", r"\1°C", s)
+    s = re.sub(r"\b(p\s*=\s*[0-9.eE+-]+)\s+NS\b", r"\1", s)
     s = re.sub(r"\)\s*\(preprint\)", ", preprint)", s)
-    s = re.sub(r"(?<!L2/3 )\bExc_LINC00507\b(?! neurons)", "L2/3 Exc_LINC00507 neurons", s)
+    s = s.replace("L2/3 excitatory neurons [L2/3 Exc_LINC00507 neurons]", "L2/3 excitatory neurons (LINC00507+ subtype)")
+    s = s.replace("L2/3 Exc_LINC00507 cortical excitatory nuclei", "L2/3 excitatory cortical nuclei (LINC00507+ subtype)")
+    s = s.replace("L2/3 Exc_LINC00507 neurons", "L2/3 excitatory neurons (LINC00507+ subtype)")
+    s = re.sub(r"\bExc_LINC00507\b", "L2/3 excitatory neurons (LINC00507+ subtype)", s)
     s = re.sub(r"[ \t]{2,}", " ", s)
     return s.strip()
 
@@ -526,8 +560,17 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
             ("Phase 4 NYGC 3-region & safety synthesis (RUN-P4-001/RUN-P3B-004): ", "NYGC 3-region and safety synthesis: "),
             ("(noting initial #1-#3 remain retired)", "(with Windows #1-#3 excluded)"),
             ("noting initial #1-#3 remain retired", "with Windows #1-#3 excluded"),
-            ("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Nov 2026)"),
-            ("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Nov 2026)"),
+            ("plus ongoing OLE Day-421", "plus OLE Day-421 (ongoing as of Dec 2026)"),
+            ("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Dec 2026)"),
+            ("as of Nov 2026", "as of Dec 2026"),
+            ("recruiting NCT07414212 (N=90)", "NCT07414212 (N=90, recruiting as of Dec 2026)"),
+            ("completed OLE NCT04313166 (N=55 actual) have no posted results", "completed OLE NCT04313166 (N=55 actual) have no posted ClinicalTrials.gov results as of Dec 2026"),
+            ("PMID:43045849, EV-P4-007", "PMID:43045849"),
+            ("UNC13A #2 chr19:", "UNC13A Window #2 chr19:"),
+            ("STMN2 #2 chr8:", "STMN2 Window #2 chr8:"),
+            ("anchor #5 chr20:", "anchor Window #5 chr20:"),
+            ("and #4 18-nt ASO 13 trim", "and Window #4 18-nt ASO 13 trim"),
+            ("SALS ", "sALS "),
             ("EALS-019 unbundles two distinct JAK/TYK2 arms:", "EALS-019 evaluates two distinct JAK/TYK2 arms:"),
             ("neur-adj ", "neuron-adjusted "),
             ("PD&MS bank", "Parkinson's/MS brain bank"),

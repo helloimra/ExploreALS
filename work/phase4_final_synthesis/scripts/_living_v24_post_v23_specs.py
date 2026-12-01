@@ -23,16 +23,16 @@ RUN_P4_010_ROW: dict[str, str] = {
     "reproduced_verified": "yes",
     "run_timestamp_utc": "2026-12-01T17:15:00Z",
     "summary": (
-        "ExploreALS v2.4.0 living-evidence synthesis adding 6 Living Research Log entries "
-        "(UPD-2026-12-01-01 through UPD-2026-12-01-06; 29 to 35 updates) across brain MS cis-pQTLs "
-        "(Wingo 2025), LD-clumped MetaBrain MR, NYGC batch/deconvolution structure, Hop 2026 exome hits "
-        "and DNAJC7 Hsp70-relay structures, Scramble-masked TARDBP-SFPQ intron retention, Koide/Ikegami "
-        "cryptic splicing ceilings, SLITRK2 FUS-ALS scoping, XL20/JRMS TDP-43 small-molecule and 6-PDB NAMPT "
-        "homodimer audits, human spinal microglial NLRP3 vs. rival NLRC4 and STING 9XGR/9XHG structures, "
-        "GSE324010 small-RNA batch collapse, multi-TSS ferroptosis and SIGMAR1/VAPB calibration, living "
-        "GLAST+ EV/CSF confounding and TMT constant-sum closure, and late-2026 clinical trial archaeology "
-        "(ADORE, MT-1186-A02, LIGHTHOUSE II, NCT02437110, Fosigotifator PMC13794046 ERO, KETO-ALS, Mecasin, "
-        "and 6 active trials), while preserving all 56 hypotheses with 0 rank, tier, or decision changes."
+        "Compiled six Living Research Log entries (UPD-2026-12-01-01 through UPD-2026-12-01-06; 35 total entries) "
+        "while preserving all 56 hypothesis ranks, tiers, and triage verdicts. Analyses span brain mass-spectrometry "
+        "cis-pQTLs (Wingo 2025), LD-clumped MetaBrain Mendelian randomization, NYGC batch/deconvolution structure, "
+        "Hop 2026 exome hits and DNAJC7 Hsp70-relay structures, Scramble-masked TARDBP-SFPQ intron retention, "
+        "Koide/Ikegami cryptic splicing ceilings, SLITRK2 FUS-ALS scoping, XL20/JRMS TDP-43 small-molecule and "
+        "6-PDB NAMPT homodimer evaluations, human spinal microglial NLRP3 vs. rival NLRC4 and STING 9XGR/9XHG "
+        "structures, GSE324010 small-RNA batch collapse, multi-TSS ferroptosis and SIGMAR1/VAPB calibration, "
+        "antemortem GLAST+ EV/CSF confounding and TMT constant-sum closure, and late-2026 clinical trial reviews "
+        "(ADORE, MT-1186-A02, LIGHTHOUSE II, NCT02437110, Fosigotifator PMC13794046 regimen-only analysis, "
+        "KETO-ALS, Mecasin, and 6 newly surfaced 2026 studies)."
     ),
 }
 
@@ -50,7 +50,7 @@ V24_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "and Ann Neurol Nov 2026 non-randomized HML-2 cART trial (PMID:43104703); gates MN vs glial TPN-101-TP phosphorylation & ALS-validated ORF1p/L1HS enrichment.",
-                "while Phase 3 LIGHTHOUSE II (NCT05193994, N=419, terminated for unstratified Triumeq survival futility) and the single-arm NIH 4-drug cART study (NCT02437110, PMID:43104703: 30 treated, 33.3% on-drug attrition [3 AE, 3 protocol violation, 4 withdrawal], -30.7% peripheral HML-2 RNA drop p=0.0001 with null serum NfL, GFAP, cytokines, and ALSFRS-R alongside exploratory uncontrolled serum NDE HML-2 [p=0.02] and TDP-43 [p=0.03] shifts) refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS LINE-1 ORF2p blockade (Censavudine/TPN-101); gates MN vs glial TPN-101-TP phosphorylation & ALS-validated ORF1p/L1HS enrichment.",
+                "while Phase 3 LIGHTHOUSE II (NCT05193994, N=419, terminated for unstratified Triumeq survival futility) and the single-arm NIH 4-drug cART study (NCT02437110, PMID:43104703: 30 treated, 33.3% on-drug attrition [3 AE, 3 protocol violation, 4 withdrawal], -30.7% peripheral HML-2 RNA drop p=0.0001 with null serum NfL, GFAP, cytokines, and ALSFRS-R alongside exploratory uncontrolled 24-week reductions in serum NDE HML-2 RNA [p=0.02] and NDE TDP-43 [p=0.03]) refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS LINE-1 ORF2p blockade (Censavudine/TPN-101); gates MN vs glial TPN-101-TP phosphorylation & ALS-validated ORF1p/L1HS enrichment.",
             ),
         ],
     },

@@ -44,8 +44,8 @@ function renderMwcSarm1Svg(){
     <line x1="${xL}" y1="${yAB}" x2="${xR}" y2="${yAB}" stroke="var(--border)" stroke-width="1.2"/>
     <line x1="${xL}" y1="${y1x}" x2="${xR}" y2="${y1x}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,3"/>
     <text x="${xL-5}" y="${mapYA(44.8).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--error)">45x</text>
-    <text x="${xL-5}" y="${mapYA(2.83).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--primary)">2.8x</text>
-    <text x="${xL-5}" y="${y1x}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">1x</text>
+    <text x="${xL-5}" y="${(mapYA(2.83)-3.2).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--primary)">2.8x</text>
+    <text x="${xL-5}" y="${(Number(y1x)+0.8).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--muted-foreground)">1x</text>
     <text x="${xL-5}" y="${mapYA(0.1).toFixed(1)}" dominant-baseline="middle" text-anchor="end" font-size="12.4" font-family="monospace" fill="var(--success)">0.1x</text>
     <polyline fill="none" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="2,2" points="${ptsH.join(' ')}"/>
     <polyline fill="none" stroke="var(--primary)" stroke-width="2.1" points="${ptsEmp.join(' ')}"/>
@@ -86,7 +86,7 @@ function renderIl2StratSvg(){
     {lbl:'Unadjusted ITT', hr:0.81, lo:0.54, hi:1.22, col:'var(--muted-foreground)'},
     {lbl:'&le;3.7k (n=173)', hr:0.57, lo:0.33, hi:0.97, col:'var(--success)'},
     {lbl:'750-3.7k (n=154)', hr:0.52, lo:0.30, hi:0.89, col:'var(--success)'},
-    {lbl:'pNfH=0 (N=220)', hr:0.32, lo:0.14, hi:0.73, col:'var(--primary)'},
+    {lbl:'Model @ 0 (N=220)', hr:0.32, lo:0.14, hi:0.73, col:'var(--primary)'},
     {lbl:'&gt;3.7k (n=47, NS)', hr:1.37, lo:0.68, hi:2.75, col:'var(--warning)'},
   ];
   const xMap = v => 136 + ((Math.log10(v) - Math.log10(0.12)) / (Math.log10(3.0) - Math.log10(0.12))) * 94;
@@ -122,7 +122,7 @@ function renderIl2StratSvg(){
     <text x="295" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">Both &le;p80</text>
     <text x="295" y="184" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">49/77 DIA</text>
     <rect x="352" y="132" width="102" height="76" rx="6" fill="var(--background)" stroke="var(--warning)" stroke-width="1.2" stroke-dasharray="3,2"/>
-    <text x="403" y="162" text-anchor="middle" font-size="12.2" font-weight="600" fill="var(--warning)">High NEFL Only</text>
+    <text x="403" y="162" text-anchor="middle" font-size="12.2" font-weight="600" fill="var(--warning)">High NEFL</text>
     <text x="403" y="184" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">12/77 DIA</text>
     <text x="349" y="248" text-anchor="middle" font-size="12.2" fill="var(--muted-foreground)">31.2% P80 discordance (MS)</text>
   </svg>`;

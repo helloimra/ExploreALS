@@ -8,7 +8,7 @@ from __future__ import annotations
 
 RUN_P4_008_ROW: dict[str, str] = {
     "analysis_run_id": "RUN-P4-008",
-    "phase_batch": "Phase4_Living_Evidence_v2_2",
+    "phase_batch": "Phase4_Final_Synthesis",
     "script_relpath": (
         "work/phase4_final_synthesis/scripts/03b_apply_nov2026_retrospective_registries.py;"
         "work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py"
@@ -28,15 +28,14 @@ RUN_P4_008_ROW: dict[str, str] = {
     "reproduced_verified": "yes",
     "run_timestamp_utc": "2026-11-30T02:20:00Z",
     "summary": (
-        "Integrated 5 post-v2.1 empirical checkpoints (CP-1 through CP-5): appended 6 GENCODE v46 + AlphaGenome "
-        "verified GRCh38 cis-regulatory windows (35 windows total: 9 Pass Clean, 16 Caution, 5 Warn, 5 Fail; "
-        "12 promoted Clean/Caution leads incl. KCNQ2 #5, DNAJB2 #1, and ELK1 steric distal-PAS #3, plus backup "
-        "Pass-Clean 19-mers for UNC13A #4 and STMN2 #4 and KCNQ2 ASO 13 trim #4), applied v2.2.0 EALS-019 Arm A/B "
-        "unbundling (retiring oral Baricitinib 2-4 mg QD as PK/safety-falsified while keeping brain-penetrant "
-        "JAK2-sparing JAK1/TYK2 in Tier 4 Parked), corrected the v2.1 CTR20253552 erratum (SIR4156 NAMPT activator "
-        "vs SIR2501 ACTRN12626000441314/NCT07765446), logged YKT6 p.Y64C LoF restoration-only and DNAJC7 "
-        "chaperone-augmentation Living Research Log watch updates, and recorded UPD-2026-11-30-01..05 across "
-        "Cryo-EM, European/muscle proteomics, GSE330224 Visium, non-NYGC snRNA, and late-2026 clinical/preprint audits."
+        "Verified 6 GENCODE v46 and AlphaGenome GRCh38 cis-regulatory windows across 35 scanned intervals "
+        "(9 Pass Clean, 16 Caution, 5 Warn, 5 Fail; 12 promoted leads including KCNQ2 Window #5, DNAJB2 Window #1, "
+        "ELK1 steric distal-PAS Window #3, backup 19-mers UNC13A Window #4 and STMN2 Window #4, and KCNQ2 ASO 13 "
+        "trim Window #4). Separated EALS-019 into oral baricitinib 2-4 mg daily (excluded on CNS PK and thrombotic "
+        "safety) versus brain-penetrant JAK2-sparing JAK1/TYK2 inhibitors (Tier 4 Parked), corrected the CTR20253552 "
+        "registry mapping (SIR4156 NAMPT activator versus SIR2501 ACTRN12626000441314/NCT07765446), and recorded "
+        "UPD-2026-11-30-01 through UPD-2026-11-30-05 across cryo-EM, European/muscle proteomics, GSE330224 Visium, "
+        "non-NYGC snRNA-seq, YKT6 p.Y64C restoration, DNAJC7 chaperone augmentation, and late-2026 clinical reviews."
     ),
 }
 

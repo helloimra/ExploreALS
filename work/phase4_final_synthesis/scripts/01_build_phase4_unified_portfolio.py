@@ -351,7 +351,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "gtex-database;opentargets-database;gnomad-database;tooluniverse-gene-liability;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_1_ts,
-        "summary": f"Unified all {len(rows)} ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + {len(liv_cands)} living-evidence single-gene additions), 18 subunit/comparator dissections, and {len(cis_rows)} coordinate-only GRCh38 cis-regulatory intervals under pure scientific actionability and causal evidence basis with CELF5 NYGC/GTEx/liability profile and dossier sync.",
+        "summary": f"Unified all {len(rows)} ALS hypotheses (33 curated clinical/genetic/pathology programs + 19 systematic multi-omic screen nominations + {len(liv_cands)} living-evidence single-gene additions), 18 subunit/comparator dissections, and {len(cis_rows)} coordinate-only GRCh38 cis-regulatory intervals under pure scientific actionability and causal evidence basis with CELF5 NYGC/GTEx/liability profile and synchronized candidate dossiers.",
     }
     runs = (
         [p4_run if r["analysis_run_id"] == "RUN-P4-001" else r for r in runs]

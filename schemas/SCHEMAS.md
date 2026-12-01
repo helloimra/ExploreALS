@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `56` reproducible computational, genomic, structural, and statistical scripts executed across Phases 1–4 (`CAR-RUN-000` through `RUN-P4-010`).
+Logs all `56` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-010`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `64`-pipeline Replication Workbench).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -53,7 +53,7 @@ Coordinate-only (`GRCh38` 1-based closed, zero synthetic oligomer sequences) cis
 `candidate_id,gene_symbol,multiplex_tier,rank_within_gene,interval_id,chrom,grch38_start,grch38_end,strand,length_bp,mode,gc_pct,tm_moe_c,tm_phys_pops_c,dg37_kcal,cpg_dinucs,max_self_stem_bp,iss_motifs,ese_motifs,tdp43_ug_dinucs,wt_bystander_sponge_flag,mean_avi_phred,max_avi_phred,boundary_dist_bp,composite_score,analysis_run_id`
 
 ## 8. `registries/phase3_sso_offtarget_audit.csv`
-Exhaustive human spliced-transcriptome (`DS_GENCODE_V46_TX` x `DS_GENCODE_V46_COMP_GTF` exon-exon junction & `CDS` coordinates) and genome-wide nascent pre-mRNA (`GGGenome hg38` ungapped `0–2 mm` + `1-nt` bulge + `18-bp` sub-core x internal splice boundaries x 7-lineage CNS expression x `DS_GNOMAD_V41_CONSTRAINT`) off-target hybridization screen across all `12` Phase 2 splice intervals.
+Exhaustive human spliced-transcriptome (`GENCODE v46` transcripts, exon-exon junctions, and coding coordinates) and genome-wide nascent pre-mRNA (`GGGenome hg38` ungapped `0–2 mm`, `1-nt` bulge, and `18-bp` sub-core scans crossed against internal splice boundaries, 7-lineage CNS expression, and `gnomAD v4.1` gene constraint) off-target hybridization screen across all `12` core splice intervals.
 
 **Columns:**
 `candidate_id,gene_symbol,rank_within_gene,interval_id,length_bp,tm_phys_pops_c,gggenome_max_mm_queried,spliced_0mm_genes,spliced_1mm_genes,spliced_2mm_pc_genes,spliced_wobble_only_pc_genes,premRNA_0mm_sense_genes,premRNA_1mm_sense_genes,premRNA_1mm_splice50bp_genes,premRNA_wobble_only_splice50bp_pc_genes,premRNA_2mm_splice25bp_pc_genes,bulge_1nt_steric_pc_genes,sub18_core_steric_pc_genes,flagged_constrained_neuronal_hits,offtarget_safety_status,analysis_run_id`
@@ -61,7 +61,7 @@ Exhaustive human spliced-transcriptome (`DS_GENCODE_V46_TX` x `DS_GENCODE_V46_CO
 ## 9. `registries/phase3_execution_readiness.csv`
 Scientific actionability & experimental-gate staging (separating causal human genetics/pathology anchor strength from clinical `TRL` readiness), atomic 1-domain-per-token hurdle decomposition, sequential single-to-multiplex IND staging, empirical (`MEASURED_*`) vs. modeled-estimate (`COARSE_PRIOR_ONLY:*`) separation, and backup-modality symmetry across the `17` non-dropped curated survivors (`4 KEEP_CORE` + `13 KEEP_EXPLORATORY_UNPROVEN`).
 
-> **Source-Ledger vs. Canonical-View Architecture:** Upstream Phase 1–3B ledgers (`candidate_decisions.csv`, `phase3_execution_readiness.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3b_denovo_candidates.csv`, and `phase3b_denovo_sso_intervals.csv`) are preserved as immutable provenance snapshots (`0` row overwrites). For current portfolio adjudications, active promoted `GRCh38` cis-regulatory windows, trial registry clarifications (including `CTR20253552` SIR4156 vs. `SIR2501` `ACTRN12626000441314`), and `EALS-019` Arm A/B arm separation, always consult the active canonical views: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `evidence_ledger.csv`, and `living_evidence_updates.csv`.
+> **Immutable Source Ledgers vs. Active Canonical Views:** Upstream intake and screening ledgers (`candidate_decisions.csv`, `phase3_execution_readiness.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3b_denovo_candidates.csv`, and `phase3b_denovo_sso_intervals.csv`) are preserved as immutable provenance snapshots (`0` row overwrites). For current portfolio adjudications, active promoted `GRCh38` cis-regulatory windows, and post-intake trial or evidence revisions, always consult the active canonical views: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `evidence_ledger.csv`, and `living_evidence_updates.csv`.
 
 **Columns:**
 `priority_rank_overall,candidate_id,gene_or_drug,primary_modality_specific,phase2_decision_tier,epistemic_state,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,regulatory_ind_staging,phase3a_safety_or_generalization_gate,backup_modality,backup_class_warning,backup_delivery_pk_hurdle,backup_lost_target,scientific_actionability_tier,analysis_run_id`
@@ -127,7 +127,7 @@ Dedicated post-freeze living-evidence candidate intake ledger (`L01`–`L04`, st
 `living_id,origin_subcohort,gene_or_drug,candidate_type,primary_modality_specific,mechanism_summary,causal_vs_reactive_assessment,epistemic_state,decision,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,scientific_actionability_tier,factual_justification,discriminating_next_test,supporting_living_evidence_ids,analysis_run_id`
 
 ## 20. `registries/living_evidence_candidate_evidence.csv`
-Atomic, single-contrast primary quantitative and structural/safety evidence rows (`EV-LIV-*`) backing `living_evidence_candidates.csv`, validated under the identical `provenance_gates.py` rules (`p_value <= fdr_or_adjusted_p`, no `"NA"`/`"0.99"` placeholders, donor-level `sample_size_n`) and 1-to-1 SHA-256 `statistical_models_and_contrasts.csv` bijection as `evidence_ledger.csv` and `phase3b_denovo_evidence.csv`.
+Atomic, single-contrast primary quantitative and structural/safety evidence rows (`8` `EV-LIV-*` rows) backing `living_evidence_candidates.csv`, validated under the identical `provenance_gates.py` rules (`p_value <= fdr_or_adjusted_p`, no `"NA"`/`"0.99"` placeholders, donor-level `sample_size_n`) and 1-to-1 SHA-256 `statistical_models_and_contrasts.csv` bijection as `evidence_ledger.csv` and `phase3b_denovo_evidence.csv`.
 
 **Columns:**
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`

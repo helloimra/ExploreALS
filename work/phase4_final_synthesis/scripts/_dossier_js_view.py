@@ -357,12 +357,54 @@ function topDepths(s){
 function renderBoldMarkup(linked){
   return String(linked || '').replace(/\\*\\*([^<>\\*]{1,80})\\*\\*/g, (_m, g1) => '<strong class="font-semibold text-[var(--foreground)]">' + g1 + '</strong>');
 }
+function splitTopSentences(s){
+  const txt = String(s || '').trim();
+  if(!txt) return [];
+  const dp = topDepths(txt);
+  const out = [];
+  let start = 0;
+  for(let i = 0; i < txt.length - 2; i++){
+    if(txt[i] === '.' && dp[i] === 0 && txt[i + 1] === ' ' && /[A-Z0-9]/.test(txt[i + 2])){
+      const pre = txt.slice(Math.max(start, i - 14), i);
+      if(/(?:^|[\\s(])(?:et al|vs|Fig|Figs|Suppl|Table|No|Dr|St|e\\.g|i\\.e)$/i.test(pre) || /(?:^|[\\s(])[A-Z]$/.test(pre)) continue;
+      const seg = txt.slice(start, i + 1).trim();
+      if(seg.length >= 30){
+        out.push(seg);
+        start = i + 2;
+      }
+    }
+  }
+  const tail = txt.slice(start).trim();
+  if(tail){
+    if(out.length && tail.length < 40) out[out.length - 1] += ' ' + tail;
+    else out.push(tail);
+  }
+  return out;
+}
+function findTopColon(s, maxLen){
+  const dp = topDepths(s);
+  const lim = Math.min(maxLen, s.length - 4);
+  for(let k = 2; k <= lim; k++){
+    if(s[k] === ':' && dp[k] === 0 && /\\s/.test(s[k + 1])){
+      const headCand = s.slice(0, k);
+      if(/\\b(?:PMID|DOI|CID|OMIM|HGNC|MGI|NCT|https?)$/i.test(headCand)) continue;
+      const cleanHead = headCand.replace(/\\b(?:et al|vs|Fig|Figs|Suppl|Table|No|Dr|St|e\\.g|i\\.e)\\.\\s+/gi, '');
+      if(/\\.\\s+[A-Z]/.test(cleanHead)) return -1;
+      return k;
+    }
+  }
+  return -1;
+}
 function formatBulletBody(rawBody, ctx){
   const stripped = String(rawBody || '').replace(/^\\*\\*([^:\\*]{2,80}:)\\*\\*\\s*/, (_m, g1) => g1 + ' ').trim();
   const body = ensurePeriod(capClause(stripped));
-  const cm = /^([^:]{2,78}:)\\s+([\\s\\S]+)$/.exec(body);
-  if(cm && (cm[1].match(/\\(/g)||[]).length === (cm[1].match(/\\)/g)||[]).length && !/\\b(?:PMID|DOI|CID|OMIM|HGNC|MGI|NCT)$/i.test(cm[1].slice(0, -1))){
-    return `<strong class="font-semibold text-[var(--foreground)]">${renderBoldMarkup(escLink(cm[1], ctx))}</strong> ${renderBoldMarkup(escLink(cm[2], ctx))}`;
+  const cPos = findTopColon(body, 128);
+  if(cPos > 0){
+    const head = body.slice(0, cPos + 1);
+    const rest = body.slice(cPos + 1).trim();
+    if(rest){
+      return `<strong class="font-semibold text-[var(--foreground)]">${renderBoldMarkup(escLink(head, ctx))}</strong> ${renderBoldMarkup(escLink(rest, ctx))}`;
+    }
   }
   return renderBoldMarkup(escLink(body, ctx));
 }
@@ -394,15 +436,12 @@ function formatProseParas(raw, ctx, gapCls='space-y-2', toneCls='text-[var(--for
       const m = /^\\(([0-9]+)\\)\\s*(.+)$/.exec(it.trim());
       const num = m ? m[1] : '&bull;';
       const rawBody = m ? m[2] : it;
-      if(rawBody.length >= 360){
-        const dpB = topDepths(rawBody);
-        let hdrColon = -1;
-        for(let k = 8; k <= Math.min(92, rawBody.length - 40); k++){
-          if(rawBody[k] === ':' && dpB[k] === 0 && rawBody[k + 1] === ' '){ hdrColon = k; break; }
-        }
+      if(rawBody.length >= 340){
+        const hdrColon = findTopColon(rawBody, Math.min(128, rawBody.length - 40));
         const hdr = hdrColon > 0 ? rawBody.slice(0, hdrColon + 1).trim() : '';
         const remB = hdrColon > 0 ? rawBody.slice(hdrColon + 1).trim() : rawBody;
-        const subs = splitTopClauses(remB, /;\\s+/);
+        const semiSubs = splitTopClauses(remB, /;\\s+/);
+        const subs = semiSubs.length >= 2 ? semiSubs : splitTopSentences(remB);
         if(subs.length >= 2){
           return `<li class="flex items-baseline gap-2"><span class="font-mono font-semibold text-[var(--primary)] shrink-0">(${num})</span><div class="min-w-0 break-words">${hdr ? `<strong class="font-semibold text-[var(--foreground)]">${escLink(hdr, ctx)}</strong>` : ''}<ul class="list-disc pl-4 space-y-1 mt-1">${subs.map(sb => `<li class="break-words">${formatBulletBody(sb, ctx)}</li>`).join('')}</ul></div></li>`;
         }
@@ -1016,7 +1055,7 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
-    const RELATED_TRIAGE = {'EALS-056':['EALS-022'],'EALS-022':['EALS-056'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
@@ -1104,8 +1143,8 @@ function renderDossierMain(){
           ${updPill}
           ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Tab 4 &rarr;</button>` : ''}
           ${(typeof window !== 'undefined' && window.PUBLIC_WEB_EXPORT && isFullExplorer) ? `<a href="./monographs/${esc(r.id)}.html" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs" title="Open lightweight standalone monograph page">Standalone Page &nearr;</a>` : ''}
-          <button type="button" data-open-dossier="${prevId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Previous candidate ([ key)">&larr; ${esc(prevLbl)}</button>
-          <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Next candidate (] key)">${esc(nextLbl)} &rarr;</button>
+          <button type="button" data-open-dossier="${prevId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Previous candidate ([ key)' : 'Previous monograph ([ key)'}">&larr; ${esc(prevLbl)}</button>
+          <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Next candidate (] key)' : 'Next monograph (] key)'}">${esc(nextLbl)} &rarr;</button>
         </div>
       </div>
       ${secJumpBar}

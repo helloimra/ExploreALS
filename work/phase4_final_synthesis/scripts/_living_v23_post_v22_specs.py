@@ -21,12 +21,13 @@ RUN_P4_009_ROW: dict[str, str] = {
     "reproduced_verified": "yes",
     "run_timestamp_utc": "2026-11-30T21:15:00Z",
     "summary": (
-        "ExploreALS v2.3.0 living-evidence intake and multi-cohort synthesis adding single-gene DNAJC7 "
-        "(EALS-056, ENSG00000168259, AF-Q99615-F1, 1,485 bp CDS AAV chaperone augmentation) to Tier 3 "
-        "Exploratory Discovery alongside 4 Living Research Log updates (UPD-2026-11-30-06 through UPD-2026-11-30-09) "
-        "covering NAMPT/NAD+/SARM1 3-PDBs, cryptic-IFN/CD8/JAK1-TYK2 tradeoffs, multi-platform cis-pQTL MR and "
-        "SCFD1 confounders, 4-platform CSF BCSFB/Big-tau physics, 8-axis/10-gene Mendelian delivery triage, "
-        "pan-RBP/ferroptosis/retrotransposon/non-ASO modalities, and 20-trial cross-modality clinical benchmarks."
+        "Evaluated and registered single-gene DNAJC7 (EALS-056, ENSG00000168259, AF-Q99615-F1, 1,485-bp coding "
+        "sequence for AAV chaperone augmentation) in Tier 3 Exploratory Discovery. Recorded four Living Research "
+        "Log updates (UPD-2026-11-30-06 through UPD-2026-11-30-09) spanning NAMPT/NAD+/SARM1 3-PDB structural "
+        "analysis, cryptic-interferon and JAK1/TYK2 trade-offs, multi-platform cis-pQTL Mendelian randomization "
+        "and SCFD1 confounders, four-platform CSF barrier and peripheral Big-tau physics, 8-axis (10-gene) "
+        "Mendelian delivery triage, pan-RBP/ferroptosis/retrotransposon/non-ASO modalities, and 20-trial "
+        "cross-modality clinical benchmarks."
     ),
 }
 

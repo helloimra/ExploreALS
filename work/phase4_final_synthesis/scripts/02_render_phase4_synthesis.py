@@ -264,11 +264,11 @@ def main() -> None:
     p4_r2 = {
         "analysis_run_id": "RUN-P4-002", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/02_render_phase4_synthesis.py",
-        "output_artifacts": "reports/CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md;reports/CARBON_ALS_INTERACTIVE_EXPLORER.html;reports/monographs;reports/github_pages",
+        "output_artifacts": "docs/index.html;docs/monographs",
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Programmatically compiled unified {len(port_rows)}-hypothesis ExploreALS v2.4 Explorer (0 Tier 1, 6 Tier 2 + 2 Tier 3 Deep-Dive Translational Monographs, {t3_cnt} Tier 3 Discovery [incl. EALS-056 DNAJC7], {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, {len(js_updates)} Living Research Log entries [including Dec 2026 brain MS cis-pQTLs, LD-clumped MetaBrain MR, Hop 2026 exomes and DNAJC7 relay, Scramble-masked TARDBP-SFPQ intron retention, XL20/JRMS and 6-PDB NAMPT homodimers, spinal microglial NLRP3 vs. rival NLRC4 and STING 9XGR/9XHG structures, GSE324010 small-RNA batch collapse, living GLAST+ EV/CSF confounding and TMT closure, and late-2026 clinical trial archaeology], Replication & Verification workbench, {len(stat_rows)}/{len(stat_rows)} 64-char SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets [{len(ds_rows) - 2} external + 2 bundled], 8-group cohort overlap & donor accounting & 3 sensitivity sandboxes) and zero-CDN GitHub Pages bundle across {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.4 Explorer and zero-CDN GitHub Pages bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 cis-pQTL, splicing, inflammasome, EV/TMT physics, and clinical trial analyses). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), 8 cohort-overlap donor accounting groups, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

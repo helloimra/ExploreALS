@@ -98,16 +98,32 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
         drug = (
             "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
             "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
-            "(head-only, PDB 1PK6, 1.85A) or IT microglial C1QA/C1QB 2'-O-MOE ASO/di-siRNA (head + collagen-like stalk, "
+            "(head-only, PDB 1PK6, 1.85 Å) or IT microglial C1QA/C1QB 2'-O-MOE ASO/di-siRNA (head + collagen-like stalk, "
             "AF-P02746-F1 mature stalk aa 28-114)."
         )
     elif gene == "C1QC":
         drug = (
             "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
             "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
-            "(head-only, PDB 1PK6, 1.85A) or IT microglial C1q subunit ASO/di-siRNA (head + collagen-like stalk, "
+            "(head-only, PDB 1PK6, 1.85 Å) or IT microglial C1q subunit ASO/di-siRNA (head + collagen-like stalk, "
             "AF-P02747-F1 mature stalk aa 29-112)."
         )
+
+    if gene in {"C1QB", "C1QC"}:
+        vbody = re.sub(
+            r"MERIDIAN \(C3 SC pegcetacoplan ~43\.5 kDa, <0\.1% BBB entry\) did not falsify CNS C1q due to \(a\) peripheral/BBB barrier vs anterior horn and \(b\) C3-independent neuronal C1q RNP/polysome LLPS biology \(Scott-Hewitt et al\., Cell 2024, 10\.1016/j\.cell\.2024\.05\.058 \+ LRP1/CALR\); gated on Lobsiger et al\. \(PNAS 2013, PMID:24170856\) C-bouton safety\.",
+            "Shares the EALS-018.1 (C1QA) MERIDIAN BBB-exclusion, C3-independent neuronal C1q RNP/LLPS biology (Scott-Hewitt et al. 2024), and Lobsiger 2013 C-bouton safety gates.",
+            vbody,
+        )
+    vbody = (
+        vbody.replace("Spillman MOESM1 cortex DIA protein", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        .replace("Spillman MOESM1/MOESM3", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        .replace("Spillman MOESM1", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        .replace("MOESM2 RNA-seq", "matched RNA-seq")
+        .replace("1111 purity", "4-SNP risk-haplotype purity")
+        .replace("xAnc", "cross-ancestry")
+        .replace("x-anc", "cross-ancestry")
+    )
 
     out = {
         "id": legacy_to_accession(s["subnode_id"]),

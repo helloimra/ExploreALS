@@ -159,7 +159,8 @@ def clean_prose(txt: str) -> str:
         s = s.replace(k, v)
     s = re.sub(r"\(\s*;\s*", "(", s)
     for old_seg, new_seg in (
-        ("human clinical efficacy proof yet, and STMN2 exon-2a steric", "human clinical efficacy proof yet. STMN2 exon-2a steric"),
+        ("human clinical efficacy proof yet, and STMN2 exon-2a steric", "human clinical efficacy proof as of Dec 2026. STMN2 exon-2a steric"),
+        ("human clinical efficacy proof yet.", "human clinical efficacy proof as of Dec 2026."),
         ("ceiling on small-molecule Kv7 openers, serving both as", "ceiling on small-molecule Kv7 openers. It serves both as"),
         ("relative to ALS-Ox, but extension to sporadic ALS-TE", "relative to ALS-Ox. However, extension to sporadic ALS-TE"),
         ("prenylation pathology, while extreme pan-essentiality", "prenylation pathology. Extreme pan-essentiality"),
@@ -207,7 +208,7 @@ DN_VERDICT_HEADLINES: dict[str, str] = {
     "DN-01": "Lead transcriptome-wide TDP-43 cryptic-splicing target (Rank #{rk}/{n_port} · Tier 2): human Ribo-seq depletion, C9-FTD homogenate protein loss, and in vivo Atg4b-KO acceleration support preclinical SSO Window #2 rescue alongside early pre-inclusion (partially nuclear-TDP-43-depleted) cervical alpha-MN duplex BaseScope ISH.",
     "DN-02": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}): published cortical iNeuron 2'-MOE/PS ASO rescue & FTD-MND Layer-2 BaseScope (Guo et al. 2026, PMID:42234776; Stanford docket S25-325 / Trace Neuroscience co-authors, ASO sequences withheld), 70% C9-FTD cortical Intron-53 splicing, and Pass (>=2 mismatches) SSO Window #1 support cortical biology.\n\n- Key Caveats: Zero ALS GWAS loci map to rs2173852, adult cervical spinal cord expression is low (1.50 TPM), and downstream alt-3'SS shunting risk remains open.",
     "DN-03": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}): Ribo-seq and C9-FTD cortical homogenate PTPRT loss accompany null synaptosome DIA and FDR-non-significant CSF ectodomain trends (PMID:40375307). Newton et al. 2026's published 737-base Intron-26 5'-extended exon at chr20:42098553-42099289(-) and A3SS chr20:42099289-42102124(-) (DOI:10.1186/s44477-025-00013-w; predicted codon-10 TAA NMD candidate) support Pass (>=2 mismatches) Window #1 chr20:42099262-42099281(-).\n\n- Validation Requirements: Cellular origin, adult spinal motor-neuron penetrance, and net functional balance (pSTAT3-Tyr705 dephosphorylation vs. Neuroligin synaptic adhesion).",
-    "DN-04": "Top Tier 3 Exploratory Discovery neuron-specific splicing-factor lead (Rank #{rk}/{n_port} · Standalone Deep-Dive Monograph):\n\n- Human Splicing & Protein Loss: LeafCutter cluster splicing in Australian ID-MND sporadic ALS patient iPSC-MNs (clu_25763_+ Table 6 row 228, padj=0.0090, coordinates unreported pending RT-PCR; Newton 2026 cord/BA4 qPCR; nominal BA4 p=0.0133, FDR=0.136) accompanies i3Neuron CELF5 protein depletion (-1.72 log2FC, padj=0.0087, PMID:38277467; Kozareva PMID:41256508, preprint; Spillman MOESM1 row 6733 cortical DIA null) and Zeng 2025 NMD-inhibition rescue (24.8% to 44.6%, FDR=0.0235).\n- Next Validation Step: Synthetic 2'-O-MOE Window #1 (Caution: zero protein-coding <=1-mm/wobble/25bp-SS hits, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant; inside UCL/KCL U7 patent WO2023237638A1 SEQ ID NOs: 451 & 463, 0 wet-lab CELF5 rescue data as of Nov 2026) requires endogenous Exon 1-7+ Nanopore phasing of the conditional 108-nt frame plus early pre-inclusion cervical alpha-MN BaseScope ISH.",
+    "DN-04": "Top Tier 3 Exploratory Discovery neuron-specific splicing-factor lead (Rank #{rk}/{n_port} · Standalone Deep-Dive Monograph):\n\n- Human Splicing & Protein Loss: LeafCutter cluster splicing in Australian ID-MND sporadic ALS patient iPSC-MNs (clu_25763_+ Table 6 row 228, padj=0.0090, coordinates unreported pending RT-PCR; Newton 2026 cord/BA4 qPCR; nominal BA4 p=0.0133, FDR=0.136) accompanies i3Neuron CELF5 protein depletion (-1.72 log2FC, padj=0.0087, PMID:38277467; Kozareva PMID:41256508, preprint; Spillman MOESM1 row 6733 cortical DIA null) and Zeng 2025 NMD-inhibition rescue (24.8% to 44.6%, FDR=0.0235).\n- Next Validation Step: Synthetic 2'-O-MOE Window #1 (Caution: zero protein-coding <=1-mm/wobble/25bp-SS hits, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant; inside UCL/KCL U7 patent WO2023237638A1 SEQ ID NOs: 451 & 463, 0 wet-lab CELF5 rescue data as of Dec 2026) requires endogenous Exon 1-7+ Nanopore phasing of the conditional 108-nt frame plus early pre-inclusion cervical alpha-MN BaseScope ISH.",
     "DN-05": "High-priority Tier 3 Exploratory Discovery target (Rank #{rk}/{n_port}): surviving cervical MN-niche 55-um Visium RNA (-1.23 log2FC, Seurat MAST spot FDR=0.019, N=18), Kozareva Table S15 reanalysis of Guise 2024 staged single-LCM ALS spinal MN PRUNE2 protein loss (PMID:38183652: non -2.37, mod -3.65, cell-level padj=1.8e-6 across 3 ALS donors / 75 cells vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss (-0.49, p=0.0068, FDR=0.212; LOEUF=0.689) require Exon 11-12 Nanopore RT-PCR and cervical alpha-MN BaseScope ISH. Shifted interior seed chr9:76641908-76641927(-) is excluded after AlphaGenome flagged ESS-like cryptic derepression (+117% to +255%) and physiological 9-bp microexon loss (-6.13% and -7.73%).",
     "DN-06": "Lower-priority Tier 3 Exploratory Discovery target (Rank #{rk}/{n_port}): chr10:3099557-3099819(+) maps to endogenous GENCODE NMD poison exon ENSE00004576209 with >10% baseline inclusion in control human motor cortex and spinal cord (PMID:41332610, preprint). Low heterozygous LoF constraint (LOEUF=1.286), opposite-direction NYGC mRNA (+0.42, p=1.45e-6), and neuronal pentose phosphate pathway (PPP) NADPH/GSH redox risk (PMID:19448625) constrain priority; lead Window #1 is Pass (>=2 mismatches), whereas backup Window #2 fails on a full-length pre-mRNA 0-mm hit.",
     "DN-07": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}): gene-level Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0%) acts as an internal 13-exon cassette, and unlocalized sALS iPSC-MN cluster clu_29117_+ splicing (Table 6 row 280, padj=0.015; coordinates unreported) support exploratory study. High basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP, PMID:41120751; isoform-resolved full-length protein loss unverified) on a recessive gene (LOEUF=1.192, OMIM 617669) with null cortical DIA limits priority; Pass (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07C; flanking CLIP 11-bp distance caveat) serves as the lead over Window #1.",
@@ -217,16 +218,16 @@ DN_VERDICT_HEADLINES: dict[str, str] = {
     "DN-11": "Classified as a Candidate CSF Somatodendritic Attrition Marker (Pre-Validation · Rank #{rk}/{n_port}): Emory DIA CSF (-0.32, FDR=0.044) and BA4 excitatory DPP10 reduction parallel paralogous DPP6 loss on a non-catalytic Kv4 subunit (canonical Q8N608 Gly651; isoform Q8N608-3 Gly655), pending PRM bridging for MS2-TMTpro and WashU MWU sensitivity.",
     "DN-12": "Classified as a Candidate CSF Cytoskeletal Injury Marker (Pre-Validation · Rank #{rk}/{n_port}, 3 validation checks): ALS CSF pan-Cofilin-1 elevation across Emory/WashU DIA (corroborated in overlapping Emory TMTpro and surviving erythrocyte/platelet lysis OLS controls) pairs with postmortem sALS spinal MN Ser3 hyperphosphorylation and model TDP-43 aggregation (PMID:41804798) on a pan-essential gene.",
     "DN-13": "Deprioritized following randomized human ALS clinical trials (Rank #{rk}/{n_port} · Drop): postmortem MAOB elevation is consistent with reactive astrogliosis, and PET-saturated (>85–90% in N=3 HV) selective MAOB inhibition failed three double-blind placebo-controlled ALS RCTs plus one open-label trial.",
-    "DN-14": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}, 4 hurdles): cyclic hexapeptide PMX 205 (ALS-205, PubChem CID:6918845; Woodruff/UQ hSOD1-G93A rescue PMID:28128456; completed subcutaneous Phase 1a/1b ACTRN12622000927729 incl. N=8 ALS single-dose Ph1b; Fung et al. 2025 DOI:10.1016/j.imbio.2025.153003; intrahelical Site-2 analog PMX-53 in PDB 6C1R PMID:29867214) has zero completed ALS efficacy trials as of Nov 2026 despite upstream C5/C3 failures (HEALEY zilucoplan DRR=1.08 PMID:39960672).\n\n- Key Caveat: Monocultures lacking exogenous C5/C5a make ligand-independent 2.5 uM off-target activity a primary alternative hypothesis pending C5AR1-knockout target validation.",
+    "DN-14": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}, 4 hurdles): cyclic hexapeptide PMX 205 (ALS-205, PubChem CID:6918845; Woodruff/UQ hSOD1-G93A rescue PMID:28128456; completed subcutaneous Phase 1a/1b ACTRN12622000927729 incl. N=8 ALS single-dose Ph1b; Fung et al. 2025 DOI:10.1016/j.imbio.2025.153003; intrahelical Site-2 analog PMX-53 in PDB 6C1R PMID:29867214) has zero completed ALS efficacy trials as of Dec 2026 despite upstream C5/C3 failures (HEALEY zilucoplan DRR=1.08 PMID:39960672).\n\n- Key Caveat: Monocultures lacking exogenous C5/C5a make ligand-independent 2.5 uM off-target activity a primary alternative hypothesis pending C5AR1-knockout target validation.",
     "DN-15": "Deprioritized in tested oral human ALS trials (Rank #{rk}/{n_port} · Drop): sub-FDR 2.5 uM survival (+0.90d, FDR=0.070) failed human ALS CSF glutamate/aspartate/BCAA and 4-scale clinical testing at 300 mg/d (Ryberg 2003 PMID:12807386, N=30 crossover completers) alongside 100 mg/d Eisen 1993 (PMID:7906190, N=67).\n\n- Comparator Na+ Channel Trials: Neither mexiletine (PMID:26911633, N=60; reduced muscle cramps without slowing ALSFRS-R/SVC) nor flecainide (FANS PMID:26844270, N=54; less secondary neurophysiological-index decline p=0.02 without slowing primary ALSFRS-R slope p=0.50) slowed ALSFRS-R decline.",
     "DN-16": "Deprioritized as fixed-dose Triumeq in Phase 3 human ALS testing (Rank #{rk}/{n_port} · Drop): LIGHTHOUSE II Triumeq interim survival futility (NCT05193994, N=419; fixed-dose 3-drug regimen does not isolate dolutegravir alone).\n\n- Single-Agent PK & Mechanism: Dolutegravir alone faces a 58–263x measured total HIV CSF PK gap (9.5–42.9 nM, PMID:24944232) and autonomous human LINE-1 encodes zero integrase (preserving EALS-033 Censavudine in ALS-TE).",
-    "DN-17": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}): sub-FDR 2.5 uM survival (+0.95d, FDR=0.094) may reflect extracellular thiol buffering and NCT07414212 co-doses low-dose 600 mg/d oral NAC with 1,800 mg/d EH301, yet Louwerse 1995 (50 mg/kg/d SC, N=110: HR=0.74 [0.41–1.33]; limb 0.50 vs bulbar 1.66) was underpowered and 70 mg/kg oral BID NAC reaches 9.26 uM human CSF (PMID:25765302), motivating high-dose CNS GSH target-engagement testing.",
+    "DN-17": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}): sub-FDR 2.5 uM survival (+0.95d, FDR=0.094) may reflect extracellular thiol buffering and NCT07414212 (recruiting as of Dec 2026) co-doses low-dose 600 mg/d oral NAC with 1,800 mg/d EH301, yet Louwerse 1995 (50 mg/kg/d SC, N=110: HR=0.74 [0.41–1.33]; limb 0.50 vs bulbar 1.66) was underpowered and 70 mg/kg oral BID NAC reaches 9.26 uM human CSF (PMID:25765302), motivating high-dose CNS GSH target-engagement testing.",
     "DN-18": "Deprioritized following randomized human ALS clinical testing (Rank #{rk}/{n_port} · Drop): sub-FDR in vitro survival (+0.74d, FDR=0.183) failed in Phase II QALS at 2,700 mg/day (NCT00243932, N=185 / Stage 2 n=150: primary p=0.14 driven by 1 CoQ10 vs 5 placebo Month-9 deaths coded as ALSFRS-R=0; prespecified death=16 sensitivity p=0.025 < 0.10 futile; Table 2 GI absorption plateau).",
-    "DN-19": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}): adding 2.5 uM L-serine shifts ~400 uM basal BrainPhys/DMEM-F12 media serine concentration by only +0.625% (survival +0.71d, p=0.0419, FDR=0.1707), and zero placebo-controlled sporadic ALS RCTs have completed as of Nov 2026 (randomized blinded 4-dose Ph1 NCT01835782 used historical controls; open-label Ph2a NCT03580616 posted 12/37, or 32.4%, all-cause SAEs without a concurrent placebo arm).\n\n- Genetic Safeguard: Variant-specific SPTLC1/SPTLC2 GoF ceramide overproduction supports a proposed prospective genetic and sphingolipid screening safeguard (PMID:34059824; PMID:43025655).",
-    "L01": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): single-gene human CGAS is prioritized over direct STING1 (4 common HAQ/H232 coding alleles up to 41.5% EAS; high vascular/lung GTEx expression) and excluded TBK1 (ALSFTD4 haploinsufficiency; neuronal monomeric TDP-43 clearance, PMID:42834122). It combines spinal ALS-Glia upregulation (+0.48 log2CPM, adj p=1.7e-6, n=168), LoF tolerance (LOEUF=1.529), and 2.41A active-site crystallography (PDB 6MJW, PMID:31113940).\n\n- Validation Requirements: Disentangle catalytic 2'3'-cGAMP synthesis from reactive cord microgliosis across PCR-confirmed C9orf72-negative sALS (adj p=0.091 vs. SOD1 gliosis), and bridge 3/13 PDB 6MJW human-mouse pocket divergences (Tyr248/Ser434/Asn482 vs. rodent TDI-6570; PMID:41809005, preprint). Establish human CNS Kp,uu (lupus Phase 2a VENT-03 NCT07260877 includes 0 CSF endpoints as of Nov 2026) plus head-to-head CGAS vs. IFI16 vs. STING1 epistasis.",
+    "DN-19": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #{rk}/{n_port}): adding 2.5 uM L-serine shifts ~400 uM basal BrainPhys/DMEM-F12 media serine concentration by only +0.625% (survival +0.71d, p=0.0419, FDR=0.1707), and zero placebo-controlled sporadic ALS RCTs have completed as of Dec 2026 (randomized blinded 4-dose Ph1 NCT01835782 used historical controls; open-label Ph2a NCT03580616 posted 12/37, or 32.4%, all-cause SAEs without a concurrent placebo arm).\n\n- Genetic Safeguard: Variant-specific SPTLC1/SPTLC2 GoF ceramide overproduction supports a proposed prospective genetic and sphingolipid screening safeguard (PMID:34059824; PMID:43025655).",
+    "L01": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): single-gene human CGAS is prioritized over direct STING1 (4 common HAQ/H232 coding alleles up to 41.5% EAS; high vascular/lung GTEx expression) and excluded TBK1 (ALSFTD4 haploinsufficiency; neuronal monomeric TDP-43 clearance, PMID:42834122). It combines spinal ALS-Glia upregulation (+0.48 log2CPM, adj p=1.7e-6, n=168), LoF tolerance (LOEUF=1.529), and 2.41A active-site crystallography (PDB 6MJW, PMID:31113940).\n\n- Validation Requirements: Disentangle catalytic 2'3'-cGAMP synthesis from reactive cord microgliosis across PCR-confirmed C9orf72-negative sALS (adj p=0.091 vs. SOD1 gliosis), and bridge 3/13 PDB 6MJW human-mouse pocket divergences (Tyr248/Ser434/Asn482 vs. rodent TDI-6570; PMID:41809005, preprint). Establish human CNS Kp,uu (lupus Phase 2a VENT-03 NCT07260877 includes 0 CSF endpoints as of Dec 2026) plus head-to-head CGAS vs. IFI16 vs. STING1 epistasis.",
     "L02": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): human sALS shows pan-CNS NADSYN1 protein depletion across all four Spiteri 2025 regions (mean per-region -0.561 log2FC; sum contrast -2.244, adj p=0.0052, PMID:41028049) alongside covariate-adjusted NYGC motor cortex loss (-0.255, adj p=3.81e-4, n=212). These findings align with Brown 2022 TDP-43 Intron-15 retention (+0.426 deltaPSI, source MAJIQ 'FDR'=6.85e-20) directly upstream of Exon 16 (six catalytic <=4.0A NaAD+/AMP contacts in 2.84A PDB 6OFB, PMID:31911602), autosomal recessive VCRL3 congenital NAD deficiency (OMIM 618845), Tian 2021 neuronal survival sensitivity (-2.92), and open SSO IP (0 claims in WO2023237638A1 / WO2023222858A1).\n\n- Validation Requirements: Confirm postmortem human Intron-15 retention and Exon 15-16 protein loss, and test steric Intron-15 rescue under physiological low-nicotinamide media with defined Preiss-Handler and de novo biosynthesis precursor controls against NAMPT-to-NMNAT2 salvage redundancy upstream of EALS-030 (SARM1).",
     "L03": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): CYFIP2 combines extreme human genetic constraint (gnomAD v4.1 MANE pLI=1.000, LOEUF=0.274, missense Z=6.94; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WAVE regulatory complex PDB 3P8C, 2.29A, PMID:21107423) with severe Brown Ribo-seq translation collapse (-1.374, adj p=1.68e-14). Protein loss replicates across Kozareva 2025 (preprint) S1 iNeurons (-0.468, adj p=0.0204, with postmortem cryptic-exon confirmation), Spiteri motor cortex (-0.304, adj p=0.0476), and Miedema FTLD-TDP-C (-0.360, q=3.02e-8), alongside Dargan neurite loss (-0.784, p=1.11e-4), NYGC lumbar Visium ventral horn reduction (DESeq2 non-MT -0.719, p=0.00143, q=0.0083; neuronal-mass-adjusted -0.345, p=0.0180), and bulk cord OLS depletion (-0.128, adj p=0.00224).\n\n- Validation Requirements: Map exact NMD-sensitive cryptic coordinates across full 2,692-bp Intron 19 by SMG1-inhibitor / cycloheximide long-read ONT sequencing and test whether reciprocal endogenous CYFIP1 upregulation (+0.929 Kozareva S1; +0.264 Miedema) buffers WAVE regulatory complex synaptic rescue within physiological DEE65 dosage bounds.",
-    "L04": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): rare loss-of-function variants in DNAJC7 establish exome-wide ALS susceptibility (Hop et al. 2026, PMID:41917433; Farhan 2019, PMID:31768050) and disrupt Hsp70 ATPase relay via E425K while preserving TPR holdase binding (Elmaleh 2026, PMID:41531269). Its 494-aa open reading frame (AF-Q99615-F1 Glu425 pLDDT=92.12) fits standard AAV gene replacement cleanly, with a nominal Layer-5 motor cortex downward trend in Barretto Visium (-0.163, permutation p=0.020) and zero active ALS trials as of Nov 2026.\n\n- Validation Requirements: Unchanged postmortem sporadic CNS protein (Spiteri p=0.723; Guise BH q=0.797) and elevated non-carrier expression (Nakayama et al. 2026, PMID:42362484) require testing PTV/E425K carrier versus sporadic TDP-43 rescue, chaperone stoichiometry toxicity limits, adult AAV DRG safety, and antemortem CSF/EV target-engagement biomarkers.",
+    "L04": "Tier 3 Exploratory Discovery (Rank #{rk}/{n_port}, 4 hurdles): rare loss-of-function variants in DNAJC7 establish exome-wide ALS susceptibility (Hop et al. 2026, PMID:41917433; Farhan 2019, PMID:31768050) and disrupt Hsp70 ATPase relay via E425K while preserving TPR holdase binding (Elmaleh 2026, PMID:41531269; J-domain/Hsc70 structural lobe shift 2.374-3.965 Å across PDB 5NRO/6ZYJ; CASA co-chaperones barred from inhibition). Its 494-aa open reading frame (AF-Q99615-F1 Glu425 pLDDT=92.12) fits standard AAV gene replacement cleanly, with a nominal Layer-5 motor cortex downward trend in Barretto Visium (-0.163, permutation p=0.020) and zero active ALS trials as of Dec 2026.\n\n- Validation Requirements: Unchanged postmortem sporadic CNS protein (Spiteri p=0.723; Guise BH q=0.797), elevated non-carrier expression (Nakayama et al. 2026, PMID:42362484), and single-donor GSE289053 iPSC-MN differentiation drift require testing PTV/E425K carrier versus sporadic TDP-43 rescue, chaperone stoichiometry toxicity limits, adult AAV DRG safety, and antemortem CSF/EV target-engagement biomarkers.",
 }
 
 DN_TOP_SPLIT_RE = re.compile(
@@ -289,8 +290,8 @@ def build_summary_dossiers(
                     "Open-label NADALS recorded 1 PE SAE, 1 Hypersensitivity SAE, 1 DVT AE (binomial p=0.087 for k=1 if "
                     "concurrent DVT+PE in 1 patient, or p=0.0035 for k=2 if 2 distinct patients), 4/9 (44%) non-completion, "
                     "flat CSF NfL/CCL2, null Dellar CSF CXCL10 (plate-adjusted p=0.643), and null Ruf neuronal ISGs. "
-                    "Arm B (brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1; BHV-8000 remains PD-only in "
-                    "NCT06976268 with 0 ALS trials as of Nov 2026) is parked on the Tier 4 Watchlist gated on Sakai 2026 "
+                    "Arm B (brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1; BHV-8000 remains Parkinson-only in "
+                    "NCT06976268 with 0 ALS trials as of Dec 2026) is parked on the Tier 4 Watchlist gated on Sakai 2026 "
                     "(PMID:42834122) neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 turnover."
                 )
             elif pid == "C022":
@@ -342,7 +343,7 @@ def build_summary_dossiers(
                 proves = "Bye 2025 iPSC-MN screen Rank #12/107 at 2.5 uM (+0.9458d across 15 sALS lines, nominal p=0.02013, Wilcoxon p=0.00671), underpowered subcutaneous NAC survival signals in Louwerse et al. 1995 (PMID:7763202, 50 mg/kg/d SC, N=110: overall HR=0.74 [95% CI 0.41-1.33], p=0.31; limb-onset HR=0.50 [0.24-1.04], p=0.06), and high-dose oral NAC human CSF penetration (70 mg/kg BID -> 9.26 +/- 1.62 uM CSF NAC, p<0.001, Katz et al. 2015 PMID:25765302)."
                 disproves = (
                     "- Media Buffering Caveat: Misses 107-drug screen FDR (q_BH=0.09364), where 2.5 uM reactive thiol can buffer extracellular media cystine/ROS independently of neuronal glutathione synthesis.\n"
-                    "- Low-Dose Oral Bioavailability Gap: Phase 2 NCT07414212 (N=90) co-administers 600 mg/d effervescent NAC with 1,800 mg/d EH301 (1,500 mg NR + 300 mg PTER) + riluzole (5.83x lower mass than 3,500 mg/d SC at 70 kg; ALSUntangled #82 PMID:41777232), and oral NAC undergoes ~90-94% first-pass gut/hepatic deacetylation vs neutral BBB-permeable N-acetylcysteine amide (NACA/AD4)."
+                    "- Low-Dose Oral Bioavailability Gap: Phase 2 NCT07414212 (N=90, recruiting as of Dec 2026) co-administers 600 mg/d effervescent NAC with 1,800 mg/d EH301 (1,500 mg NR + 300 mg PTER) + riluzole (5.83x lower mass than 3,500 mg/d SC at 70 kg; ALSUntangled #82 PMID:41777232), and oral NAC undergoes ~90-94% first-pass gut/hepatic deacetylation vs neutral BBB-permeable N-acetylcysteine amide (NACA/AD4)."
                 )
             elif pid == "DN-18":
                 proves = "Bye 2025 iPSC-MN screen Rank #19/107 at 2.5 uM (+0.7430d across 16 sALS lines, nominal p=0.04951) and mitochondrial Complex I-III electron-transport rationale."
@@ -353,7 +354,7 @@ def build_summary_dossiers(
             elif pid == "DN-19":
                 proves = "Bye 2025 iPSC-MN screen Rank #20/107 at 2.5 uM (+0.7117d survival shift across 16 sALS lines, unadjusted paired p=0.04190) and randomized double-blind 4-dose Phase 1 tolerability up to 15 g BID (30 g/d) oral dosing vs historical controls (NCT01835782 N=20, Levine et al. 2017 PMID:27589995; motivated historically by Cox/Dunlop BMAA-displacement rationale)."
                 disproves = (
-                    "- Basal Media Dilution & Uncontrolled Trial History: Fixed 2.5 uM library addition increases L-serine molar concentration by only +0.625% atop ~400 uM basal BrainPhys/DMEM-F12 L-serine and misses 107-drug FDR (q_BH=0.17067). Zero placebo-controlled sporadic ALS efficacy RCTs have completed as of Nov 2026 (randomized blinded 4-dose Ph1 NCT01835782 used historical controls; open-label NCT03580616 N=43 terminated for IRB noncompliance; historical BMAA rationale remains unconfirmed in sporadic ALS).\n"
+                    "- Basal Media Dilution & Uncontrolled Trial History: Fixed 2.5 uM library addition increases L-serine molar concentration by only +0.625% atop ~400 uM basal BrainPhys/DMEM-F12 L-serine and misses 107-drug FDR (q_BH=0.17067). Zero placebo-controlled sporadic ALS efficacy RCTs have completed as of Dec 2026 (randomized blinded 4-dose Ph1 NCT01835782 used historical controls; open-label NCT03580616 N=43 terminated for IRB noncompliance; historical BMAA rationale remains unconfirmed in sporadic ALS).\n"
                     "- Monogenic SPTLC1/SPTLC2 Safeguard: Specific rare SPTLC1/SPTLC2 GoF ALS variants overproduce canonical C18-C22 sphingolipids under ORMDL feedback loss, supporting a proposed prospective genetic/sphingolipid screening safeguard (PMID:34059824; PMID:43025655; intrathecal SPTLC1 ASO LTX-002 NCT07660614)."
                 )
             else:
@@ -367,40 +368,54 @@ def build_summary_dossiers(
         verdict = sanitize_public_prose(re.sub(r"\bReclassified as\b", "Classified as", verdict))
         disproves = re.sub(r"\bStepped down across 4 hurdles:", "Constrained by 4 open hurdles:", disproves, flags=re.I)
         disproves = re.sub(r"\bRecalibrated to Tier 3 Exploratory Discovery across 3 motor-ALS hurdles:", "Constrained across 3 motor-ALS hurdles:", disproves, flags=re.I)
+        if acc_id == "EALS-017":
+            sub = "Candidate Microglial Chitinase & Lysosomal CSF Staging Panel (Not an Inhibition Target)"
+            verdict = verdict.replace(
+                "- Why Inhibiting This Axis Fails Target Criteria: human genetic",
+                "- Why Inhibiting This Axis Fails Target Criteria: Human genetic",
+            )
+        elif acc_id == "EALS-015":
+            sub = "Opposite-Direction Motor-Neuron vs. Microglial SCFD1 Regulation at chr14q12"
+        elif acc_id == "EALS-043":
+            sub = "Inactive Kv4.2 Auxiliary Subunit · Candidate CSF Attrition Marker"
+        elif acc_id == "EALS-044":
+            sub = "Inactive Kv4 Auxiliary Subunit · Candidate CSF Attrition Marker"
+        elif acc_id == "EALS-045":
+            sub = "Actin-Severing Cofilin-1 · Candidate CSF Cytoskeletal Injury Marker"
         if acc_id == "EALS-030":
-            verdict = verdict.replace("[ALS Ph1 Not Yet Recruiting;", "[ALS Ph1 Not Yet Recruiting as of Nov 2026;")
+            verdict = verdict.replace("[ALS Ph1 Not Yet Recruiting;", "[ALS Ph1 Not Yet Recruiting as of Dec 2026;")
             disproves = (
                 f"{disproves}\n- Null Common/Exome Genetics, 3D Seam Clustering & Resolution-Confounded Cavities: "
                 "GRCh38 EUR GWAS colocalization is null (PP.H4=0.106), Hop et al. 2026 rare-variant burden is null "
                 "(P=0.8592, PMID:41917433), 3D seam-clustering of ALS GoF variants is null after multiplicity "
                 "(MWU p=0.0534, BH q=0.0783; missense p=0.1285, q=0.1713), and 10-structure primary ARM-TIR cavity "
-                "volumes (62.4-201.2 A^3) are resolution- and refinement-confounded, requiring NAD+-stripped apo MD."
+                "volumes (62.4-201.2 Å³) are resolution- and refinement-confounded, requiring NAD+-stripped apo MD."
             )
         elif acc_id == "EALS-031":
-            disproves = disproves.replace("Active, not recruiting,", "Active, not recruiting as of Nov 2026,")
+            disproves = disproves.replace("Active, not recruiting,", "Active, not recruiting as of Dec 2026,")
         elif acc_id == "EALS-008":
-            verdict = verdict.replace("prespecified NCT02118727 blood tau unposted", "prespecified NCT02118727 blood tau unposted as of Nov 2026")
+            verdict = verdict.replace("prespecified NCT02118727 blood tau unposted", "prespecified NCT02118727 blood tau unposted as of Dec 2026")
         elif acc_id == "EALS-007":
             proves = proves.replace("non-C9 sALS +3.5877", "non-C9 sALS +3.1067 (n=28: 21 vs. 7 Ctrl, min>=10 nuclei)")
             disproves = (
                 f"{disproves}\n- Independent Null Postmortem Endothelial Cohorts & Fluid cis-pQTL Polarity: Omar et al. "
-                "2025 BA10 cortical vascular nuclei show null Capillary (+1.071, p=0.194 NS, q=0.765; PMID:40087396), "
-                "and Barretto et al. 2026 lumbar spinal cord multiome shows null Endothelial IL1RL1 (-0.999, p=0.494 NS, "
+                "2025 BA10 cortical vascular nuclei show null Capillary (+1.071, p=0.194, q=0.765; PMID:40087396), "
+                "and Barretto et al. 2026 lumbar spinal cord multiome shows null Endothelial IL1RL1 (-0.999, p=0.494, "
                 "GSE330130, preprint). Multi-platform cis-pQTL Wald MR shows concordant nominal protective fluid polarity "
                 "across four tables (Western CSF -0.023 p=0.026, Sun Plasma -0.040 p=0.017, sub-FDR), flagging an "
                 "isoform sST2-vs-ST2L sign-inversion hazard requiring CNS isoform colocalization."
             )
         elif acc_id == "EALS-009":
             verdict = verdict.replace(
-                "Negative Phase 2/3 outcomes and ~8-9% blood NfL increases observed with the named selective eIF2B activators ABBV-CLS-7262 (Dose 1 p=0.0253; Dose 2 p=0.1364, NCT05740813) and DNL343 (p=0.03, NCT05842941)",
-                "Negative Phase 2/3 clinical outcomes observed with selective eIF2B activators fosigotifator (ABBV-CLS-7262, NCT05740813, PMID:43071379, PMC13794046, N=310: 120 mg DRR=1.06 and 240 mg DRR=0.96 despite CSF FGF21 lowering) and DNL343 (NCT05842941, PMID:42771346: peer-reviewed DRR=1.04 / CT.gov DRR=1.05). In fosigotifator, shared-placebo serum NfL rose in both arms with overlapping 95% CIs (120 mg ratio 1.092 [1.011-1.179], p=0.0253, regimen-only +11.29%, p=0.01; smaller n=78 240 mg ratio 1.073 [0.978-1.175], p=0.1364), refuting an inverted dose-response, while DNL343's shared-placebo NfL shift (p=0.03) collapses to null regimen-only (+0.058, p=0.15) after removing 126/139 (90.6%) shared-placebo overlap (analytic rho=0.5349/0.4471)",
+                "Negative Phase 2/3 outcomes and ~8-9% blood NfL increases observed with the named selective eIF2B activators ABBV-CLS-7262 (Dose 1 p=0.0253; Dose 2 p=0.1364, NCT05740813) and DNL343 (p=0.03, NCT05842941) at their tested regimens",
+                "Two brain-penetrant eIF2B activators missed primary progression endpoints in Phase 2/3 HEALEY trials at their tested regimens: fosigotifator (ABBV-CLS-7262, NCT05740813, PMID:43071379, PMC13794046, N=310: 120 mg DRR=1.06, 240 mg DRR=0.96 despite CSF FGF21 lowering) and DNL343 (NCT05842941, PMID:42771346: peer-reviewed DRR=1.04; CT.gov DRR=1.05). In fosigotifator, shared-placebo serum NfL rose in both arms with overlapping 95% CIs (120 mg ratio 1.092 [1.011-1.179], p=0.0253; regimen-only +11.29%, p=0.01; smaller n=78 240 mg ratio 1.073 [0.978-1.175], p=0.1364), refuting an inverted dose-response, while removing 126/139 (90.6%) shared-placebo overlap (analytic rho=0.5349/0.4471) collapses DNL343's shared-placebo NfL shift (p=0.03) to null regimen-only (+0.058, p=0.15)",
             )
             disproves = disproves.replace(
                 "Regimen G (DNL343 NCT05842941, N=249 randomized [N=325 shared-placebo efficacy cohort]: DRR=1.05 [0.84, 1.31], Pr<1=0.37, log-NfL +0.081 p=0.03)",
                 "Regimen G (DNL343 NCT05842941, PMID:42771346, N=249 randomized [N=325 shared-placebo efficacy cohort]: peer-reviewed DRR=1.04 [0.83, 1.32] / CT.gov DRR=1.05 [0.84, 1.31], Pr<1=0.37; shared-placebo log-NfL +0.081 p=0.03 collapses to null independent regimen-only NfL +0.058, p=0.15 once 90.6% shared-placebo overlap with Regimen F [PMID:43071379] is removed)",
             ).replace(
                 "Dose 1 DRR=1.06, Serum NfL GMR=1.092 p=0.0253; Dose 2 DRR=0.96 [0.753, 1.220], Serum NfL p=0.1364",
-                "120 mg DRR=1.06, Serum NfL GMR=1.092 [1.011-1.179] p=0.0253 (regimen-only +11.29% p=0.01); 240 mg DRR=0.96 [0.753, 1.220], Serum NfL GMR=1.073 [0.978-1.175] p=0.1364 (n=78; overlapping CIs refute an inverted dose-response; PMID:43071379)",
+                "120 mg DRR=1.06, Serum NfL GMR=1.092 [1.011-1.179] p=0.0253 [regimen-only +11.29% p=0.01]; 240 mg DRR=0.96 [0.753, 1.220], Serum NfL GMR=1.073 [0.978-1.175] p=0.1364 [n=78; overlapping CIs refute an inverted dose-response; PMID:43071379]",
             )
         elif acc_id == "EALS-033":
             disproves = (
@@ -413,8 +428,9 @@ def build_summary_dossiers(
                 "Phase 3 LIGHTHOUSE II (NCT05193994, N=419, terminated for unstratified Triumeq survival futility) "
                 "and single-arm NIH 4-drug cART (NCT02437110, Garcia-Montojo et al. 2026, PMID:43104703: 30 treated, "
                 "33.3% on-drug attrition, -30.7% peripheral HML-2 drop p=0.0001 with null serum NfL, GFAP, and "
-                "ALSFRS-R alongside exploratory uncontrolled serum NDE HML-2 [p=0.02] and TDP-43 [p=0.03] shifts) "
-                "refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS LINE-1 ORF2p blockade."
+                "ALSFRS-R alongside exploratory uncontrolled 24-week reductions in serum NDE HML-2 RNA [p=0.02] and "
+                "NDE TDP-43 [p=0.03]) refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS "
+                "LINE-1 ORF2p blockade."
             )
         elif acc_id == "EALS-019":
             disproves = (
@@ -431,8 +447,8 @@ def build_summary_dossiers(
                 "lacks experimentally validated ISS/intronic-polyadenylation (IPA) cis-elements (in silico Window #1 maps 2 candidate hnRNP A1/A2 + PTBP1 ISS motifs pending wet-lab validation)",
             )
         if acc_id == "EALS-006":
-            verdict = verdict.replace("NCT=0 active KCNQ2 ASO trials", "0 active KCNQ2 ASO clinical trials as of Nov 2026")
-            disproves = disproves.replace("0 active KCNQ2 ASO clinical trials yet", "0 active KCNQ2 ASO clinical trials as of Nov 2026")
+            verdict = verdict.replace("NCT=0 active KCNQ2 ASO trials", "0 active KCNQ2 ASO clinical trials as of Dec 2026")
+            disproves = disproves.replace("0 active KCNQ2 ASO clinical trials yet", "0 active KCNQ2 ASO clinical trials as of Dec 2026")
             disproves = disproves.replace(
                 "Modeled one-sided WT-context signed AlphaGenome predict_variant shows #3 63442302:C>G increases Exon 4-6 skipping +35.2% (+0.1930) vs #2 Intron-4 UG (-0.0522), flagging a putative Intron-5 ISE hazard requiring empirical microwalk resolution.",
                 "Initial exploratory KCNQ2 Splice Windows #1-#3 are excluded on PPA2/18-mer Fail, PTCH1 Warn, and 3/3 WT Intron-5 ISE shifts. Evaluation of all 17 Joseph 2025 smASOs (PMID:41174170) shows functional ASO 2 fails 65 pre-mRNA 0-mm genes and ASO 9 triggers a -4.31% WT ISE drop resolved by shifted 16-mer chr20:63442383-63442398(-). Pass-Clean anchor Window #5 at chr20:63442048-63442065(-) (WT-neutral -0.35%, hnRNP A1/A2 ISS, CLIP-free; pending cellular potency proof) advances as lead alongside Window #4 at chr20:63442120-63442137(-) (18-nt ASO 13 trim, Caution, WT-neutral -0.18%).",
@@ -440,7 +456,7 @@ def build_summary_dossiers(
         elif acc_id == "EALS-030":
             disproves = disproves.replace(
                 "clinical SARM1 space now spans three Ph1/2 programs: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590 [Ph1 Not Yet Recruiting], PMID:33406435), oral reversible orthosteric inhibitor Nura/TRICALS NB-4746 (NCT07369076, undisclosed structure), and Sironax oral allosteric inhibitor SIR2501",
-                "clinical SARM1 space spans four clinical-stage programs as of Nov 2026: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590, Phase 1 ALS + 5-drug CYP450 DDI cocktail, Not Yet Recruiting as of Nov 2026; PMID:33406435), Nura/TRICALS reversible orthosteric NB-4746 (NCT07369076) plus Phase 1 healthy-volunteer covalent allosteric NB-9402 (ACTRN12626000650392), and Sironax oral allosteric SIR2501",
+                "clinical SARM1 space spans four clinical-stage programs as of Dec 2026: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590, Phase 1 ALS + 5-drug CYP450 DDI cocktail, Not Yet Recruiting as of Dec 2026; PMID:33406435), Nura/TRICALS reversible orthosteric NB-4746 (NCT07369076) plus Phase 1 healthy-volunteer covalent allosteric NB-9402 (ACTRN12626000650392), and Sironax oral allosteric SIR2501",
             )
         elif acc_id == "EALS-037":
             proves = proves.replace(
@@ -450,49 +466,49 @@ def build_summary_dossiers(
         elif acc_id == "EALS-040":
             proves = proves.replace(
                 "- Polypyrimidine-Shifted Window #1: 20-nt polypyrimidine-shifted #1 chr2:3457774-3457793(+) achieves Caution: non-constrained 1-mm/wobble or <=25-bp 2-mm (0 constrained hits, modeled 2'-MOE PO/PS Tm=49.97C depressed by weak poly-rU:dA 3'SS hybridization, 18-nt sub-core=6, solving #2 chr2:3457779-3457796(+) SRPK2/TENM2 Warn: constrained CNS gene hit).",
-                "- Long-Read Cassette Phasing & Clean Lead Window #3: Long-read BambuTx8770 confirmed the 721-bp cryptic exon (+42.0%) functions as an internal 13-exon cassette. Pass-Clean (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07C; flanking CLIP 11-bp distance caveat) provides cleaner off-target and stability margins than Caution Window #1 at chr2:3457774-3457793(+) (Tm=49.97C, 18-nt core=6) and Warn Window #2.",
+                "- Long-Read Cassette Phasing & Clean Lead Window #3: Long-read BambuTx8770 confirmed the 721-bp cryptic exon (+42.0%) functions as an internal 13-exon cassette. Pass-Clean (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07°C; flanking CLIP 11-bp distance caveat) provides cleaner off-target and stability margins than Caution Window #1 at chr2:3457774-3457793(+) (Tm=49.97°C, 18-nt core=6) and Warn Window #2.",
             )
         elif acc_id == "EALS-041":
             proves = proves.replace(
                 "- Intronic Pre-mRNA Off-Target Screen: Intronic RNase-H pre-mRNA scanning caught ERBB4/KCND3/DAB1 on #2 chrX:47631788-47631805(-) (Warn: constrained CNS gene hit) and verified #1 chrX:47631681-47631698(-) achieves Caution: non-constrained 1-mm/wobble or <=25-bp 2-mm (pm0=0, spliced 1mm=0, 1mm sense pre-mRNA=2 non-constrained, flags=NONE).",
-                "- Steric Distal-PAS Lead Window #3 vs. Excluded RNase H1 Gapmers: RNase H1 all-distance off-target rules exclude gapmer Windows #1 (CTNNB1/GTF3C1/XPO4 Warn) and #2 (ERBB4/KCND3/DAB1 Warn). Instead, 19-nt steric distal-PAS/DSE Window #3 at chrX:47631600-47631618(-) (Pass-Clean >=2 mismatches, Tm=65.29C, max AVI=14.55, CLIP-free, RNA_SEQ-neutral; 0/9 clean/caution steric windows directly overlap ATTAAA/AATAAA hexamers, requiring 3'-RACE and Exon 1-6 counter-screens) advances alongside cytoplasmic 3'-Ext siRNA.",
+                "- Steric Distal-PAS Lead Window #3 vs. Excluded RNase H1 Gapmers: RNase H1 all-distance off-target rules exclude gapmer Windows #1 (CTNNB1/GTF3C1/XPO4 Warn) and #2 (ERBB4/KCND3/DAB1 Warn). Instead, 19-nt steric distal-PAS/DSE Window #3 at chrX:47631600-47631618(-) (Pass-Clean >=2 mismatches, Tm=65.29°C, max AVI=14.55, CLIP-free, RNA_SEQ-neutral; 0/9 clean/caution steric windows directly overlap ATTAAA/AATAAA hexamers, requiring 3'-RACE and Exon 1-6 counter-screens) advances alongside cytoplasmic 3'-Ext siRNA.",
             )
             disproves = disproves.replace("mandating canonical Exon 1-6", "requiring canonical Exon 1-6")
         elif acc_id == "EALS-001":
             verdict = verdict.replace(
                 "UNC13A has not yet completed Phase 2/3 human clinical efficacy proof",
-                "UNC13A has not completed Phase 2/3 human clinical efficacy proof as of Nov 2026",
+                "UNC13A has not completed Phase 2/3 human clinical efficacy proof as of Dec 2026",
             )
             disproves = disproves.replace(
                 "across 4 registry protocols:",
-                "across 4 registry protocols as of Nov 2026:",
+                "across 4 registry protocols as of Dec 2026:",
             ).replace(
                 "none yet with completed Phase 2/3 efficacy proof",
-                "none with completed Phase 2/3 efficacy proof as of Nov 2026",
+                "none with completed Phase 2/3 efficacy proof as of Dec 2026",
             )
         elif acc_id == "EALS-003":
             disproves = disproves.replace(
                 "XEN1101 & BHV-7000 have 0 ALS trials,",
-                "XEN1101 & BHV-7000 have 0 ALS trials as of Nov 2026,",
+                "XEN1101 & BHV-7000 have 0 ALS trials as of Dec 2026,",
             )
         elif acc_id == "EALS-016":
             verdict = verdict.replace(
                 "FAIR-ALS II NCT03293069 outcomes remain unreported, no posted ClinicalTrials.gov results",
-                "FAIR-ALS II NCT03293069 outcomes remain unreported as of Nov 2026 (no posted ClinicalTrials.gov results)",
+                "FAIR-ALS II NCT03293069 outcomes remain unreported as of Dec 2026 (no posted ClinicalTrials.gov results)",
             )
             disproves = disproves.replace(
                 "FAIR-ALS II (NCT03293069, N=372, 30 mg/kg/d) remains unreported (no posted ClinicalTrials.gov results",
-                "FAIR-ALS II (NCT03293069, N=372, 30 mg/kg/d) remains unreported as of Nov 2026 (no posted ClinicalTrials.gov results",
+                "FAIR-ALS II (NCT03293069, N=372, 30 mg/kg/d) remains unreported as of Dec 2026 (no posted ClinicalTrials.gov results",
             )
         elif acc_id == "EALS-031":
             disproves = disproves.replace(
                 "gated on calibrated CSF pNfH <=3,700 pg/mL have completed.",
-                "gated on calibrated CSF pNfH <=3,700 pg/mL have completed as of Nov 2026.",
+                "gated on calibrated CSF pNfH <=3,700 pg/mL have completed as of Dec 2026.",
             )
         elif acc_id == "EALS-032":
             disproves = disproves.replace(
                 "remains unapproved by FDA/EMA (0 active US/EU Phase 3 trials",
-                "remains unapproved by FDA/EMA as of Nov 2026 (0 active US/EU Phase 3 trials",
+                "remains unapproved by FDA/EMA as of Dec 2026 (0 active US/EU Phase 3 trials",
             )
         elif acc_id == "EALS-033":
             disproves = disproves.replace(
@@ -502,7 +518,7 @@ def build_summary_dossiers(
         elif acc_id == "EALS-047":
             proves = proves.replace(
                 "zero completed randomized ALS efficacy trials",
-                "zero completed randomized ALS efficacy trials as of Nov 2026",
+                "zero completed randomized ALS efficacy trials as of Dec 2026",
             )
         item = {
             "hyp": polish_evergreen_prose(hyp),
