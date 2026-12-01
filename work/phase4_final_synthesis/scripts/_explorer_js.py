@@ -892,7 +892,11 @@ function restoreHistorySnapshot(snap){
   activeUpdCat = snap.activeUpdCat || 'ALL';
   if(typeof activeUpdScope !== 'undefined') activeUpdScope = snap.activeUpdScope || 'ALL';
   if(typeof activeUpdRel !== 'undefined') activeUpdRel = snap.activeUpdRel || 'ALL';
-  if(typeof selectedUpdId !== 'undefined' && snap.selectedUpdId) selectedUpdId = snap.selectedUpdId;
+  if(typeof selectedUpdId !== 'undefined' && snap.selectedUpdId){
+    selectedUpdId = snap.selectedUpdId;
+    const hitU = (typeof DATA_UPDATES !== 'undefined') ? DATA_UPDATES.find(x => x.id === selectedUpdId) : null;
+    if(hitU && typeof expandedUpdReleases !== 'undefined') expandedUpdReleases[hitU.tag] = true;
+  }
   if(typeof updReturnDossier !== 'undefined') updReturnDossier = snap.updReturnDossier || '';
   if(typeof updReturnTab !== 'undefined') updReturnTab = snap.updReturnTab || '';
   setValOf('upd-search', snap.updSearch ?? '');
@@ -1011,17 +1015,28 @@ document.addEventListener('click', e => {
   const usBtn = tgt.closest('[data-upd-scope]');
   if(usBtn){ e.preventDefault(); const nextSc = usBtn.getAttribute('data-upd-scope') || 'ALL'; activeUpdScope = (nextSc !== 'ALL' && activeUpdScope === nextSc) ? 'ALL' : nextSc; if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); return; }
   const ousBtn = tgt.closest('[data-open-upd-scope]');
-  if(ousBtn){ e.preventDefault(); resetUpdatesFilters(false); activeUpdScope = ousBtn.getAttribute('data-open-upd-scope') || 'ALL'; const m0 = getFilteredUpdates(); if(m0.length) selectedUpdId = m0[0].id; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
+  if(ousBtn){ e.preventDefault(); resetUpdatesFilters(false); activeUpdScope = ousBtn.getAttribute('data-open-upd-scope') || 'ALL'; const m0 = getFilteredUpdates(); if(m0.length){ selectedUpdId = m0[0].id; expandedUpdReleases[m0[0].tag] = true; } pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
   const ourBtn = tgt.closest('[data-open-upd-rel]');
   if(ourBtn){ e.preventDefault(); const relTag = ourBtn.getAttribute('data-open-upd-rel') || 'ALL'; resetUpdatesFilters(false); activeUpdRel = relTag; expandedUpdReleases[relTag] = true; const m0 = getFilteredUpdates(); if(m0.length) selectedUpdId = m0[0].id; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
+  const ouOldBtn = tgt.closest('[data-open-upd-older]');
+  if(ouOldBtn){
+    e.preventDefault();
+    resetUpdatesFilters(false);
+    if(typeof DATA_RELEASE_META !== 'undefined'){ DATA_RELEASE_META.slice(4).forEach(r => { expandedUpdReleases[r.tag] = true; }); }
+    const v20Row = (DATA_UPDATES || []).find(x => x.tag === 'v2.0.0');
+    if(v20Row) selectedUpdId = v20Row.id;
+    pendingScrollId = 'upd-filter-bar';
+    switchTab('updates', 'push', '#updates');
+    return;
+  }
   const ouidBtn = tgt.closest('[data-open-upd-id]');
   if(ouidBtn){ e.preventDefault(); jumpToUpdates(ouidBtn.getAttribute('data-open-upd-id') || '', true, '', 'home'); return; }
   const turBtn = tgt.closest('[data-toggle-upd-rel]');
-  if(turBtn){ e.preventDefault(); const rTag = turBtn.getAttribute('data-toggle-upd-rel') || ''; const isF = Boolean(valOf('upd-search').trim() || activeUpdScope !== 'ALL' || activeUpdRel !== 'ALL' || activeUpdCat !== 'ALL'); const wasOpen = isF ? (expandedUpdReleases[rTag] !== false) : Boolean(expandedUpdReleases[rTag]); expandedUpdReleases[rTag] = !wasOpen; renderUpdatesWorkbench(); return; }
+  if(turBtn){ e.preventDefault(); const rTag = turBtn.getAttribute('data-toggle-upd-rel') || ''; const isF = Boolean(valOf('upd-search').trim() || activeUpdScope !== 'ALL' || activeUpdRel !== 'ALL' || activeUpdCat !== 'ALL'); const wasOpen = isF ? (expandedUpdReleases[rTag] !== false) : Boolean(expandedUpdReleases[rTag]); expandedUpdReleases[rTag] = !wasOpen; renderUpdatesWorkbench(); const nf = document.querySelector('[data-toggle-upd-rel="' + rTag + '"]'); if(nf && nf.focus) nf.focus(); return; }
   const uRow = tgt.closest('[data-select-upd]');
-  if(uRow){ e.preventDefault(); selectUpdate(uRow.getAttribute('data-select-upd') || '', true); return; }
+  if(uRow){ e.preventDefault(); const uv = uRow.getAttribute('data-select-upd') || ''; const fromList = Boolean(uRow.closest('#upd-list')); selectUpdate(uv, true); if(fromList){ const uf = document.querySelector('#upd-list [data-select-upd="' + uv + '"]'); if(uf && uf.focus) uf.focus(); } return; }
   const utaBtn = tgt.closest('[data-upd-toggle-all]');
-  if(utaBtn){ e.preventDefault(); updSubExpandAll = !updSubExpandAll; renderUpdateDetail(getFilteredUpdates()); return; }
+  if(utaBtn){ e.preventDefault(); updSubMode = utaBtn.getAttribute('data-upd-toggle-all') || 'all'; renderUpdateDetail(getFilteredUpdates()); const tf = document.querySelector('[data-upd-toggle-all]'); if(tf && tf.focus) tf.focus(); return; }
   const ruBtn = tgt.closest('[data-reset-updates]');
   if(ruBtn){ e.preventDefault(); resetUpdatesFilters(true); commitHistory('replace', '#updates'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
@@ -1044,7 +1059,7 @@ document.addEventListener('click', e => {
   const retIvBtn = tgt.closest('[data-return-intervals]');
   if(retIvBtn){ e.preventDefault(); jumpToIntervals(retIvBtn.getAttribute('data-return-intervals')||''); return; }
   const retUpdBtn = tgt.closest('[data-return-updates]');
-  if(retUpdBtn){ e.preventDefault(); pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push'); return; }
+  if(retUpdBtn){ e.preventDefault(); if(typeof repReturnDossier !== 'undefined') repReturnDossier = ''; if(typeof repReturnTab !== 'undefined') repReturnTab = 'dossiers'; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push'); return; }
   const rmBtn = tgt.closest('[data-rep-mode]');
   if(rmBtn){
     e.preventDefault();
@@ -1204,7 +1219,7 @@ document.addEventListener('keydown', e => {
   const ivRow = raw && raw.closest ? raw.closest('tr[data-select-iv]') : null;
   if(ivRow && raw === ivRow){ e.preventDefault(); selectInterval(ivRow.getAttribute('data-select-iv'), true); return; }
   const uRowK = raw && raw.closest ? raw.closest('[data-select-upd]') : null;
-  if(uRowK && raw === uRowK){ e.preventDefault(); selectUpdate(uRowK.getAttribute('data-select-upd') || '', true); }
+  if(uRowK && raw === uRowK){ e.preventDefault(); const uv = uRowK.getAttribute('data-select-upd') || ''; const fromList = Boolean(uRowK.closest('#upd-list')); selectUpdate(uv, true); if(fromList){ const uf = document.querySelector('#upd-list [data-select-upd="' + uv + '"]'); if(uf && uf.focus) uf.focus(); } }
 });
 ['p-search','p-origin','p-dec','p-tier','p-sort'].forEach(id => {
   const el = document.getElementById(id);
@@ -1223,7 +1238,16 @@ if(repS) repS.addEventListener('input', () => { renderReplicationWorkbench(); co
 const repF = document.getElementById('rep-filter');
 if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); commitHistory('replace'); });
 const updS = document.getElementById('upd-search');
-if(updS) updS.addEventListener('input', () => { if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); });
+if(updS) updS.addEventListener('input', () => {
+  const qNow = valOf('upd-search').trim();
+  if(typeof updReturnDossier !== 'undefined' && updReturnDossier && qNow.toUpperCase() !== updReturnDossier.toUpperCase()){
+    updReturnDossier = '';
+    updReturnTab = '';
+  }
+  if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides();
+  renderUpdatesWorkbench();
+  commitHistory('replace');
+});
 const updRel = document.getElementById('upd-release');
 if(updRel) updRel.addEventListener('change', e => { activeUpdRel = e.target.value || 'ALL'; if(activeUpdRel !== 'ALL') expandedUpdReleases[activeUpdRel] = true; renderUpdatesWorkbench(); commitHistory('replace'); });
 const updCat = document.getElementById('upd-cat');

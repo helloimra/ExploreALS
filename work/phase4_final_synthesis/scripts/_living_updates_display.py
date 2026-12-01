@@ -89,8 +89,8 @@ RELEASE_META: list[dict[str, object]] = [
         "tag": "v1.2.3",
         "dt": "2026-11-19",
         "scope": "CONFIRMED_AUDIT",
-        "badge": "6-Lead Compute Gates",
-        "summary": "Locked AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray gates across 6 top leads.",
+        "badge": "6-Candidate Compute",
+        "summary": "Locked AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray gates across 6 portfolio candidates.",
     },
     {
         "tag": "v1.2.1",
@@ -106,12 +106,12 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Oral Edaravone and HIV cART Fail Phase 3; Zero Portfolio Triggers Flip",
         "dlt": ["0/26 Triggers", "51 Trials Audited", "2 Anchors Synced"],
-        "tk": "Late-2026 randomized trials falsify broad daily oral edaravone (ADORE) and unstratified HIV antiretrovirals (LIGHTHOUSE II), while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged pending posted Phase 2/3 readouts.",
+        "tk": "Phase 3 ADORE (late 2026) and LIGHTHOUSE II (stopped 2025, paired with late-2026 single-arm NIH cART data) falsify broad daily oral edaravone and unstratified HIV antiretrovirals, while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged with 0/26 portfolio trial triggers flipped.",
         "plbl": "Prior Clinical Questions",
         "sv": [
             "Oral Edaravone Class Review: Phase 3 ADORE & MT-1186-A02 Falsify Broad Daily Oral Regimens",
             "HIV cART Futility vs. EALS-033: LIGHTHOUSE II Fails; CNS LINE-1 Blockade Stays Exploratory",
-            "Fosigotifator (EALS-009): Overlapping 120/240 mg NfL CIs Refute Inverted Dose-Response",
+            "Fosigotifator (EALS-009 ISR Anchor): Overlapping 120/240 mg NfL CIs Refute Inverted Dose-Response",
             "Late-2026 Metabolic/Botanical Readouts & 51-Trial Refresh: 0/26 Portfolio Triggers Flipped",
         ],
     },
@@ -132,7 +132,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Small-RNA Batch Adjustment Nullifies PC-OxPL; Ferroptosis and SIGMAR1 Stay Watchlisted",
         "dlt": ["0 Additions", "PC-OxPL Batch Null", "Multi-TSS Lethality"],
-        "tk": "Adjusting for small-RNA technical batch collapses the reported hE06 oxidized-phospholipid transcriptomic reversal to null (r=+0.0438), while multi-TSS CRISPRi checks expose ferroptosis and lipid-desaturase lethality hazards. PC-OxPL, NFE2L2/ferroptosis, and SIGMAR1/VAPB remain off-portfolio watches pending multi-donor human motor-neuron proof.",
+        "tk": "Adjusting for small-RNA technical batch collapses the reported hE06 oxidized-phospholipid transcriptomic reversal to null (r=+0.0438), while multi-TSS CRISPRi/a checks expose ferroptosis and lipid-desaturase lethality hazards. PC-OxPL, NFE2L2/ferroptosis, and SIGMAR1/VAPB remain off-portfolio watches pending multi-donor human motor-neuron proof.",
         "plbl": "Prior Preclinical Signals",
         "sv": [
             "GSE324010 Small-RNA Batch Collapse: RUVg Adjustment Nullifies hE06/SOD1 Reversal",
@@ -144,12 +144,12 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Human Spinal Microglia Favor NLRC4 Over NLRP3; STING, BTK, and GRM5 Held",
         "dlt": ["0 Additions", "NLRC4 Up vs NLRP3 Null", "9XGR/9XHG Split"],
-        "tk": "Across 8 human CNS cohorts, spinal microglial NLRP3 is null and NEK7 drops while rival inflammasome sensor NLRC4 rises significantly, flagging a clinical bypass risk for UNITE-ALS. STING 9XGR polyphenol vs. 9XHG structures, BTK, and spinal-MN GRM5 remain exploratory watches with all 56 verdicts preserved.",
+        "tk": "Across 8 human CNS cohorts, spinal microglial NLRP3 mRNA is null or down and NEK7 drops while rival inflammasome sensor NLRC4 rises significantly, flagging a clinical bypass risk for UNITE-ALS. STING 9XGR polyphenol vs. 9XHG structures, BTK, and spinal-MN GRM5 remain exploratory watches with all 56 verdicts preserved.",
         "plbl": "Prior Neuroinflammation Nominations",
         "sv": [
             "Human Spinal Inflammasomes (8 Cohorts): NLRP3 Null & NEK7 Down While Rival NLRC4 Rises",
-            "STING1 9XGR vs. 9XHG, BTK & RIPK1: Separates Taxifolin Artifact From Head-to-Head Glue",
-            "Spinal MN GRM5 Discordance & GPNMB/HIPK2: Unreplicated Human MN Signal Confirms EALS-017",
+            "STING1 9XGR vs. 9XHG, BTK & RIPK1: Separates Taxifolin PAINS Polyphenol From 9XHG Ligand",
+            "Spinal MN GRM5 Discordance & GPNMB/HIPK2: Unreplicated GRM5; VCP Microglia Reinforce EALS-017",
         ],
     },
     "UPD-2026-12-01-02": {
@@ -160,7 +160,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "plbl": "Prior Splicing & Small-Molecule Questions",
         "sv": [
             "TARDBP-SFPQ & Cryptic RT-qPCR: Intron Retention Holds; STMN2 42x vs. UNC13A 1.1x Ceiling",
-            "SLITRK2 Scoped Strictly to FUS-ALS: No Sporadic TDP-43 Elevation Across Human Cohorts",
+            "SLITRK2 Scoped Strictly to FUS-ALS: Fails Sporadic TDP-43 Replication Across Human Cohorts",
             "XL20, JRMS/KPNB1 & 6-PDB NAMPT: Unproven Human Splice Rescue & Obligate Homodimer Physics",
         ],
     },
@@ -168,7 +168,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Brain pQTL, MetaBrain MR, and Hop Exomes Yield Zero New Drug Targets",
         "dlt": ["0 Additions", "0 Brain-MS Targets", "4 Clumped MR Hits"],
-        "tk": "Multi-ancestry brain mass-spectrometry cis-pQTLs (N=1,362) nominate zero clean druggable inhibition targets, and LD-clumped MetaBrain MR retains 4 druggable-genome survivors (including SARM1) without formal colocalization. Hop 2026 single-variant exome hits and DNAJC7 Hsp70-relay structures refine existing bounds across 6 portfolio targets without new additions.",
+        "tk": "Multi-ancestry brain mass-spectrometry cis-pQTLs (N=1,362) nominate zero clean druggable inhibition targets, while deduplicated MetaBrain MR yields 8 Lead-SNP and 4 1000G-clumped druggable-genome survivors (including SARM1). Hop 2026 single-variant exome hits and Hsp70/Hsc70 (5NRO/6ZYJ) relay comparisons refine existing bounds across 6 portfolio targets without new additions.",
         "plbl": "Prior Genetic Discovery Questions",
         "sv": [
             "Wingo 2025 Brain MS cis-pQTLs (N=1,362): 0 Clean Tractable Inhibition Targets",
@@ -185,18 +185,18 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sv": [
             "20-Trial Cross-Modality Review: NfL Drop Benchmarks Are Modality-Scoped, Not Universal",
             "HEALEY eIF2B Shared Placebos: 90.6% Placebo Overlap Explains Coupled Regimen F/G Signals",
-            "PrimeC, DAZALS & Medchem Reviews: Highlights Attrition, Crossover Bias & CNS Exposure Limits",
-            "Nov 30 Live Trial Sweep: 0/26 Portfolio Triggers Flipped Across 9 Pipeline & 4 Late-2026 Trials",
+            "PrimeC, DAZALS & Medchem Reviews: Unreported Biomarker/SAEs, Crossover Bias & CNS MPO Limits",
+            "Nov 30 Live Trial Sweep: 0/26 Portfolio Triggers Flipped; Logs 9 Pipeline & 4 Late-2026 Trials",
         ],
     },
     "UPD-2026-11-30-08": {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "DNAJC7 (EALS-056) Added at #24/56 in Tier 3 After 8-Axis Mendelian Review",
         "dlt": ["Portfolio 55\u219256", "+EALS-056 DNAJC7", "#1-#23 Unchanged"],
-        "tk": "Symmetric comparison across 8 Mendelian ALS axes promotes single-gene DNAJC7 (EALS-056) to Tier 3 Exploratory on rare-variant genetics, NMR-proven Hsp70 uncoupling, and compact AAV-compatible size (1,485 bp). Seven other Mendelian genes, pan-RBP/glial screens, and 5 non-ASO modalities remain watchlisted without promotion.",
+        "tk": "Symmetric comparison across 8 Mendelian ALS axes promotes single-gene DNAJC7 (EALS-056) to Tier 3 Exploratory on rare-variant genetics, NMR-proven Hsp70 uncoupling, and compact AAV-compatible size (1,485 bp). Seven other Mendelian axes, pan-RBP/glial screens, and 5 non-ASO modalities remain watchlisted without promotion.",
         "plbl": "Prior Mendelian Review State",
         "sv": [
-            "DNAJC7 (EALS-056) Added at #24/56: Advances Over NEK1 on Genetics, NMR Mechanism & AAV Size",
+            "DNAJC7 (EALS-056) Added at #24/56: Advances Over NEK1 on AAV Size, NMR Mechanism & Polarity",
             "7 Other Mendelian Axes Held: KIF5A, NEK1, GRN/TMEM106B, SPTLC1/2, NUP50, EPHA4 & VCP",
             "Pan-RBP, Ferroptosis, Glial & Cortical TE Screens: Logged as Pre-Validation Watch Items",
             "Non-ASO Upstream Modalities: XL20, M102, VTx-002, tU7 & U1 Tracked Against Core ASOs",
@@ -206,14 +206,14 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Fluid cis-pQTL MR Flags IL1RL1 Polarity; Refutes SCFD1 Sequestration and CSF Bimodality",
         "dlt": ["0 Verdict Flips", "0/5 CSF Bimodal", "Big-Tau p-tau217"],
-        "tk": "Multi-platform fluid cis-pQTL MR flags an IL1RL1 protein-sign hazard across 4 tables, while Feneberg proteomics refutes SCFD1 solubility sequestration and 0/5 CSF cohorts support discrete Alpha/Beta subtypes. Re-analysis also traces serum p-tau217 elevation in ALS to peripheral skeletal-muscle Big-tau leakage rather than CNS tauopathy.",
+        "tk": "Multi-platform fluid cis-pQTL MR flags an IL1RL1 protein-sign hazard across 4 tables, while Feneberg proteomics refutes SCFD1 solubility sequestration and 0/5 CSF cohorts support discrete Alpha/Beta subtypes. Re-analysis also traces serum p-tau217 elevation in ALS to peripheral skeletal-muscle and/or lower-motor-neuron Big-tau rather than CNS tauopathy.",
         "plbl": "Prior Fluid Proteomics Hypotheses",
         "sv": [
-            "Multi-Platform cis-pQTL Wald MR: Screens 954 CSF & Plasma Proteins Against ALS GWAS",
+            "Multi-Platform cis-pQTL Wald MR: Screens 954 CSF, 1,456 Plasma & Yang Brain/Fluid Proteins",
             "IL1RL1 (EALS-007) Fluid Polarity: Sole Portfolio Gene With 4-Table Opposite-Sign Flag",
             "SCFD1 (EALS-015) Confounder Review: Refutes Solubility Sequestration; Gates on 14q12 Editing",
             "4-Platform CSF & BCSFB Axis: Hartigan Dip Rejects Discrete Alpha/Beta Subtypes (0/5 Cohorts)",
-            "Serum p-tau217 Origin: Traces ALS Blood Signal to Peripheral Skeletal-Muscle Big-Tau",
+            "Serum p-tau217 Origin: Traces ALS Blood Signal to Peripheral Muscle / LMN Big-Tau",
         ],
     },
     "UPD-2026-11-30-06": {
@@ -258,10 +258,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "European CSF DIA Replicates Glial Chitinases; Flags Hemolysis and Muscle Leakage",
         "dlt": ["0 Blind Additions", "UK CSF CHIT1/GPNMB", "Muscle Plasma OR=3.38"],
-        "tk": "Independent UK 4-arm CSF DIA replicates symptomatic CHIT1/GPNMB/CHI3L1/CHI3L2 elevation alongside null CSF CXCL10, reinforcing EALS-017 and EALS-019 Arm A retirement. Sorted-nuclei length controls, Spanish CSF hemolysis checks, and muscle-origin plasma filters (OR=3.38) yield zero blind target promotions.",
+        "tk": "Independent UK 4-arm CSF DIA replicates symptomatic CHIT1/GPNMB/CHI3L1/CHI3L2 elevation alongside null CSF CXCL10, reinforcing EALS-017 and EALS-019 Arm A retirement. Sorted-nuclei UMI/layer controls, Spanish CSF hemolysis checks, and muscle-origin plasma filters (OR=3.38) yield zero blind target promotions.",
         "plbl": "Prior Cross-Cohort Replication Gaps",
         "sv": [
-            "Ruf 2026 Sorted Nuclei & Blind Proteomes: Exposes Long-Gene Bias & SCFD1 Sign Discordance",
+            "Ruf 2026 Sorted Nuclei & Blind Proteomes: Exposes UMI/Layer Inflation & SCFD1 Sign Discordance",
             "Dellar 2025 UK 4-Arm CSF DIA (N=140): Replicates Glial CHIT1/GPNMB; Null CSF CXCL10",
             "Roca-Pereira CSF & PXD060425 Muscle Filter: Flags Orthopedic Hemolysis & Muscle Plasma Bias",
         ],
@@ -275,7 +275,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sv": [
             "EALS-019 Arm A/B Split: Oral Baricitinib Retired on CNS PK/VTE; JAK1/TYK2 Kept Parked",
             "SARM1 4-State 10-Structure Cryo-EM: Separates Resolution Confounding From Secondary Seam",
-            "BEXi Washout Dwell & GoF Clustering: 15/15 Lundback Tri-Chain Bridge; 3D Seam Null",
+            "BEXi Washout Dwell, Isolated TIR & GoF: 15 Lundback/122 Leahey BEXi; 1- vs. 3-Chain TIR; Seam Null",
         ],
     },
     "UPD-2026-11-30-01": {
@@ -293,8 +293,8 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-29-04": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Blind QTL, Exome, Multiome, and TBK1 Screens Yield Zero New Targets",
-        "dlt": ["0 Additions", "SCFD1 Sole eQTL", "TBK1 Maturation Bias"],
-        "tk": "Exact GRCh38 EUR colocalization, blind CRISPRi-by-exome screening, adult spinal snATAC multiome, and TBK1 phosphoproteomics nominate zero new targets. SCFD1 stands as the sole modality-pure opposite-direction eQTL, SARM1 common/exome signals stay null, and TBK1 shifts reflect cortical iNeuron maturation confounding.",
+        "dlt": ["0 Additions", "SCFD1 Opposite eQTL", "TBK1 Maturation Bias"],
+        "tk": "Exact GRCh38 EUR colocalization, blind CRISPRi-by-exome screening, adult spinal snATAC multiome, and TBK1 phosphoproteomics nominate zero new targets. SCFD1 stands as the sole modality-pure opposite-direction eQTL, SARM1 common/exome signals stay null, and broad TBK1 shifts reflect iNeuron maturation confounding while OPTN-dependent RAB7A pS72 impairment persists across 4 edited lines.",
         "plbl": "Prior Blind-Discovery Questions",
         "sv": [
             "GRCh38 EUR COLOC/SuSiE/HEIDI & CRISPRi x Hop: 0 New Targets; SCFD1 Sole Opposite-Sign eQTL",
@@ -331,7 +331,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-29-01": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Multi-Registry Trial Check Holds Tier 4 Drugs; Separates Autopsy vs. CSF HDGFL2",
-        "dlt": ["6/6 Tier 4 Held", "HDGFL2 Attribution Fixed", "SARM1 Two-Seam MD"],
+        "dlt": ["6/6 Tier 4 Held", "HDGFL2 Attribution Fixed", "SARM1 2-Seam Gate"],
         "tk": "Live US and international registry checks retain all 6 Tier 4 Parked drugs (separating continuous VRG50635 NfL rises from untested pulsed PIKfyve dosing and bounding NADALS baricitinib CSF). Primary inspection also separates Citrano 2026 autopsy frontal-cortex HDGFL2 from Irwin 2024 antemortem CSF assays and refines SARM1 two-seam Cryo-EM gates.",
         "plbl": "Prior Registry & Assay Questions",
         "sv": [
@@ -362,7 +362,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "plbl": "Prior Non-Flagship Verification Gaps",
         "sv": [
             "PRUNE2 (#9) Microexon & MYT1L Gate: Minus-Strand Extraction Flags Constrained Sub-Core",
-            "TRAPPC12 (#15) Dual-Site ALE: Maps Intron-3 Cleavage & WT AlphaGenome Substitution Safety",
+            "TRAPPC12 (#15) Dual-Site ALE: Blocks Primary + 4-bp Shunt 3'SS; Clean Window Screen",
             "DLGAP1 524-kb Window & PFKP Note: Expands AlphaGenome Span Across 146-kb Locus",
             "INAFM1-C5AR1 Readthrough Chimeras: PacBio Iso-Seq Bounds Exploratory Fusion Reads",
             "Cervical Astrocyte Collinearity & Ceftriaxone: Bounds Multi-Lineage snRNA & Trial Scope",
@@ -379,7 +379,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
             "Three TDP-43 Splicing Regimes: Separates Nuclear Truncation, Cytoplasmic NMD & In-Frame Loss",
             "WT AlphaGenome Polarity (ATG4B & CELF5): Confirms Canonical-Safe Interior & Splice-Site Guards",
             "IL1RL1/sST2 Iso-Seq vs. Antemortem CSF: Bounds Postmortem PolyA Reads vs. Biofluid Detection",
-            "SARM1 & Aldesleukin Cross-Checks: Integrates FTLD-TDP-C Proteomics & PBMC/CSF Constraints",
+            "SARM1 & Aldesleukin Cross-Checks: Integrates FTLD-TDP-C Proteomics & PBMC/Plasma Constraints",
         ],
     },
     "UPD-2026-11-28-01": {
@@ -402,7 +402,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "tk": "Multi-cohort human CNS proteomics, PacBio Iso-Seq, and lumbar spatial data promote two atomic Tier 3 targets: NADSYN1 (EALS-054, #17/55) and CYFIP2 (EALS-055, #18/55). Ranks #1-#16 remain untouched, prior #17-#53 shift by +2, and non-promoted screen hits such as AKR1B1 are logged with explicit exclusion reasons.",
         "plbl": "Prior TDP-43 Discovery Scope",
         "sv": [
-            "EALS-054 (NADSYN1, #17/55): Depleted Across 4 Human CNS Proteomes; 4 Validation Hurdles",
+            "EALS-054 (NADSYN1, #17/55): Depleted Across 4 Spiteri CNS Regions; 4 Validation Hurdles",
             "EALS-055 (CYFIP2, #18/55): Extreme Human Constraint & TDP-43 Splicing Signal; 4 Hurdles",
             "Explicitly Not Promoted: Logs AKR1B1 & Non-Qualifying Screen Hits Without Portfolio Bloat",
         ],
@@ -415,7 +415,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "plbl": "Prior Core-Manifest Scope",
         "sv": [
             "33-Cohort Specificity Benchmark: 0/16 Excluded Regimens Re-Emerge Across 5 Modalities",
-            "EALS-007 (IL1RL1/sST2): Pan 2026 Olink Confirms Symptomatic Plasma Elevation (+0.41)",
+            "EALS-007 (IL1RL1/sST2): Pan 2026 Symptomatic Plasma +0.41 vs. Null CSF, UKB & Endothelial OLS",
             "EALS-031 (IL-2) & EALS-053 (CGAS): Cross-Checks Plasma IL2RA & Microglial DNA-Sensing",
             "EALS-015 (SCFD1/G2E3): Logs Nominal Hop 2026 Rare-Variant Exome Burden",
         ],
@@ -428,7 +428,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "plbl": "Prior Cytosolic DNA-Sensing Ambiguity",
         "sv": [
             "Target Selection: Single-Gene Human CGAS Selected Over Polymorphic STING1 & Excluded TBK1",
-            "Multi-Cohort ALS Omics: NYGC ALS-Glia Spinal Cord Elevates CGAS Pathway Activity",
+            "Multi-Cohort ALS Omics: NYGC ALS-Glia Cord Elevates CGAS mRNA (C9-Neg Attenuates)",
             "3D Ortholog & CNS PK Bounds: Flags 3/13 Human-vs-Mouse Pocket Substitutions in PDB 6MJW",
         ],
     },
@@ -452,7 +452,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "plbl": "Prior Metadata & Annotation Gaps",
         "sv": [
             "Splicing, Modality & Constraint Remediation: Separates Stem-Cell KD From Postmortem Cohorts",
-            "Haplotype & 3D Structural Remediation: Resolves chr14q12 LD & Exact PDB Chain Bounds",
+            "Haplotype & 3D Structural Remediation: Locks chr14q12 iMGL Donor N & Exact PDB Chain Bounds",
             "Benchmark & Clinical-Trial Remediation: Locks Exact Riluzole & Comparator Denominators",
             "Provenance & Workbench Remediation: Harmonizes All 202 Checksum-Anchored Contrasts",
         ],
@@ -473,17 +473,17 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-19-01": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Six-Lead Compute Synthesis Locks 3D, Haplotype, and Splicing Gates",
-        "dlt": ["6/6 Leads Held", "Intron-31 Ceiling", "chr14q12 H4=0.958"],
-        "tk": "Deep AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray compute confirms all 6 lead verdicts while locking UNC13A's Intron-31 rescue ceiling, SARM1 octamer-vs-Cys311 variant classes, DNAJB2 internal Intron-9 targeting, chr14q12 SCFD1 knockdown polarity hazards, and C1q dual-assay gates.",
+        "shdr": "Six-Candidate Compute Synthesis Locks 3D, Haplotype, and Splicing Gates",
+        "dlt": ["6/6 Targets Held", "Intron-31 Ceiling", "chr14q12 H4=0.958"],
+        "tk": "Deep AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray compute confirms all 6 candidate verdicts while locking UNC13A's Intron-31 rescue ceiling, SARM1 octamer-vs-Cys311 variant classes, DNAJB2 internal Intron-9 targeting, chr14q12 SCFD1 knockdown polarity hazards, and C1q dual-assay gates.",
         "plbl": "Prior Single-Junction & Monomer Models",
         "sv": [
-            "SARM1 (EALS-030): Full-Length Octamers 7ANW/7DJT Separate Latch vs. Cys311 Variants",
+            "SARM1 (EALS-030): Near-Full-Length Octamers 7ANW/7DJT Separate Latch vs. Cys311 Variants",
             "UNC13A (EALS-001): Intron-31 Retention Sets Theoretical Intron-20-Only Rescue Ceiling",
             "DNAJB2 (EALS-022): 0/6 TDP-43 Cryptic Events; Favors Intron-9 ISS/IPA or cDNA",
             "KCNQ2 (EALS-006): WT AlphaGenome Flags Window #3 ISE Hazard for Microwalk Testing",
             "chr14q12 (EALS-015): SuSiE-inf Confirms H4=0.958 & Flags Pan-CNS SCFD1 Knockdown Risk",
-            "C1q (EALS-018): PDB 1PK6 Heterotrimer Bounds gC1q Stoichiometry & Dual-Assay Gates",
+            "C1q (EALS-018): Separates 1PK6 gC1q Globular Head From AFDB Cationic CLR Stalk & Dual Gates",
         ],
     },
     "UPD-2026-11-18-05": {
@@ -493,7 +493,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "tk": "ANQUR Phase 1 dose-dissociation (3 mg vs. 10 mg CSF pNfH) and FDA clearance of the pivotal CONQUR IND calibrate multiplex intrathecal ASO dosing to 6-9 mg (<=3 mg/strand) instead of unvalidated 24-48 mg loads. KCNQ2 (EALS-006) moves to Tier 2 Validation Gate behind a dense Intron-5 microwalk.",
         "plbl": "Prior Multiplex Dosing Assumptions",
         "sv": [
-            "QRL-201 ANQUR (NCT05633459): Separates 3 mg vs. 10 mg pNfH Dissociation & OLE Attrition",
+            "QRL-201 ANQUR (NCT05633459): Separates 3 mg vs. 10 mg pNfH Dissociation & Post-Hoc NfL Tertile",
             "CONQUR IND & KCNQ2 Gate: Sets 6-9 mg Total ASO Margin & Moves KCNQ2 to Tier 2",
         ],
     },
@@ -512,7 +512,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "tk": "Mechanistic bounding anchors STMN2+SARM1 synergy at a 1.0x parallel Bliss floor, quantifies a ~30-40% residual NADase ceiling in rare ARM-GoF carriers, and shows ecto-CD38 generates >90-95% of cell-free plasma cADPR. EALS-030 stays Keep · Core with Cys311Ala, GoF exclusion, CD38 counter-screen, and CSF trough PK gates.",
         "plbl": "Prior Synergy & cADPR Assumptions",
         "sv": [
-            "Parallel Bliss Floor: 1.0x SARM1 Potency Shift Under SARM1-Independent STMN2 Outgrowth",
+            "Parallel Bliss Floor vs. MWC Bound: 1.0x SARM1-Independent Floor vs. ~2-7x NMNAT2 Coupling",
             "Rare ARM-GoF Ceiling: ~30-40% Residual NADase Floor at 100x Kd Requires Carrier Exclusion",
             "Ecto-CD38 Background: >90-95% Plasma cADPR Origin Bars Bulk Plasma Drops as Selective PD",
         ],

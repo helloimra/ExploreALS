@@ -71,8 +71,8 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
-abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; cursor: help; }
-abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--foreground); }
+abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
+abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--primary); }
 mark.upd-hit { background-color: var(--hit-bg); color: var(--foreground); border-radius: 2px; padding: 0 2px; }
 b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
@@ -293,7 +293,7 @@ svg { display: block; vertical-align: middle; }
 .pointer-events-none {pointer-events:none}
 .select-none {user-select:none}
 .divide-y > :not([hidden]) ~ :not([hidden]) {border-top-width:1px}
-.divide-\[var\(--card-border\)\] > :not([hidden]) ~ :not([hidden]) {border-color:var(--card-border)}
+.divide-\[var\(--card-border\)\] > :not([hidden]) ~ :not([hidden]) {border-top-color:var(--card-border)}
 .last\:border-b-0:last-child {border-bottom-width:0px}
 .hover\:border-\[var\(--primary\)\]:hover {border-color:var(--primary)}
 .focus\:bg-\[var\(--content\)\]:focus {background-color:var(--content)}
@@ -1587,7 +1587,7 @@ function splitTopClauses(raw, sepRe){
 }
 function capClause(c){
   if(!c) return '';
-  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\d|tSTMN2|sST2|sALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|hSOD1|hUNC13A|rASO|rhIL)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
+  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|siRNA|lncRNA|miRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
 }
 function formatGateList(rawStr, ctx, isKill){
   const raw = String(rawStr || '').trim();
@@ -2001,8 +2001,8 @@ function renderSummaryDomainPanels(r){
     const isNygcCand = /^EALS-0(?:3[4-9]|4[0-2])$/.test(r.id);
     if(isSubCand || isNygcCand){
       const panelNote = isSubCand
-        ? 'Interactive single-gene subunit cards are available in the full 5-view Explorer.'
-        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 5-view Explorer.';
+        ? 'Interactive single-gene subunit cards are available in the full 6-view Explorer.'
+        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 6-view Explorer.';
       out += `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex items-center justify-between gap-2 flex-wrap text-xs">
         <span class="text-[var(--muted-foreground)]">${panelNote}</span>
         <a href="../index.html#dossier/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono cursor-pointer">Open in Full Explorer &rarr;</a>
@@ -2533,7 +2533,7 @@ function renderDossierMain(){
 }
 
 let activeTab = 'dossiers'; let selectedId = 'EALS-037'; dossierId = 'EALS-037';
-if(location.protocol==='about:'){ const bl = document.getElementById('explorer-back-link'); if(bl){ bl.removeAttribute('href'); bl.className='text-[var(--muted-foreground)] font-mono text-xs'; bl.textContent='Standalone Preview (Open Full ExploreALS Explorer for all 5 views)'; } }
+if(location.protocol==='about:'){ const bl = document.getElementById('explorer-back-link'); if(bl){ bl.removeAttribute('href'); bl.className='text-[var(--muted-foreground)] font-mono text-xs'; bl.textContent='Standalone Preview (Open Full ExploreALS Explorer for all 6 views)'; } }
 function openDossier(rawId){ if(!rawId) return; const res = resolveCandidateId(rawId); const id = res ? res.id : String(rawId).replace(/\.[0-9]+$/, ''); const pObj = DATA_PORT.find(x=>x.id===id); if(!pObj) return; if(location.protocol==='about:'){ dossierId=id; selectedId=id; try { document.title = 'ExploreALS Dossier: #' + pObj.rk + ' ' + pObj.name + ' (' + pObj.id + ')'; } catch(_e) {} renderDossierMain(); return; } const hashId = (res && res.sub) ? res.sub : id; location.href = DATA_MONOGRAPHS[id] ? './' + id + '.html' : '../index.html#dossier/' + hashId; }
 document.addEventListener('click', e => { const raw = e.target; const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null); if(!el || !el.closest) return; const bt = el.closest('[data-back-to-top]'); if(bt){ e.preventDefault(); try{ window.scrollTo({top:0,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,0); } return; } const sc = el.closest('[data-scroll-sec]'); if(sc){ e.preventDefault(); const tEl = document.getElementById(sc.getAttribute('data-scroll-sec')||''); if(tEl && tEl.getBoundingClientRect){ const pad = (window.innerWidth && window.innerWidth < 768) ? 64 : 10; const ty = Math.max(0, Math.round(tEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - pad)); try{ window.scrollTo({top:ty,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,ty); } } return; } const b = el.closest('[data-open-dossier]'); if(b){ e.preventDefault(); openDossier(b.getAttribute('data-open-dossier')); return; } const ws = el.closest('[data-dossier-slice]'); if(ws){ e.preventDefault(); setDossierSlice(ws.getAttribute('data-dossier-slice')); return; } const rdn = el.closest('[data-reset-d-nav]'); if(rdn){ e.preventDefault(); resetDossierNav(); return; } const tr = el.closest('[data-toggle-d-rail]'); if(tr){ e.preventDefault(); toggleDossierRail(); return; } const rc = el.closest('[data-jump-rep-cand]'); if(rc && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/cand/' + rc.getAttribute('data-jump-rep-cand'); return; } const rr = el.closest('[data-open-rep-run]'); if(rr && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rr.getAttribute('data-open-rep-run'); return; } const rd = el.closest('[data-open-rep-ds]'); if(rd && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rd.getAttribute('data-open-rep-ds'); return; } const cs = el.closest('[data-copy-sha]'); if(cs){ e.preventDefault(); const v = cs.getAttribute('data-copy-sha')||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v); } const orig = (cs.dataset&&(cs.dataset.orig||(cs.dataset.orig=cs.textContent)))||cs.textContent; cs.textContent='Copied \u2713'; setTimeout(()=>{ cs.textContent = orig; }, 1400); return; } const ji = el.closest('[data-jump-intervals]'); if(ji && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#intervals/' + (ji.getAttribute('data-jump-intervals')||dossierId); return; } const j = el.closest('[data-jump-subnodes],[data-switch-tab]'); if(j && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#dossier/' + dossierId; } });
 document.addEventListener('keydown', e => { const tag = e.target && e.target.tagName ? e.target.tagName : ''; if(!e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && !e.target.closest('select') && tag !== 'TEXTAREA' && (e.key === '[' || e.key === ']')){ const pIdx = MONOGRAPH_ORDER.indexOf(dossierId); if(pIdx >= 0){ e.preventDefault(); openDossier(MONOGRAPH_ORDER[(pIdx + (e.key === '[' ? -1 : 1) + MONOGRAPH_ORDER.length) % MONOGRAPH_ORDER.length]); } } });

@@ -7,7 +7,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <title>ExploreALS v2.4: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
-  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}mark.upd-hit{background:var(--hit-bg,#fef08a);color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
+  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}details>summary.flex>span:first-child::before{content:"\25B8\00A0"}details[open]>summary.flex>span:first-child::before{content:"\25BE\00A0"}mark.upd-hit{background:var(--hit-bg,color-mix(in srgb,var(--warning) 24%,transparent));color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
@@ -489,7 +489,8 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       </div>
       <div id="upd-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
-          <div id="upd-list" role="listbox" aria-label="Living Research Log entries" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto"></div>
+          <div id="upd-ret-slot" class="shrink-0"></div>
+          <nav id="upd-list" aria-label="Living Research Log entries" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto"></nav>
         </div>
         <div id="upd-detail" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden"></div>
       </div>
@@ -499,7 +500,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--foreground)]">Author, Correspondence &amp; Open-Science Attribution</div>
-          <p>Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; Correspondence, inquiries &amp; error reporting: <a href="mailto:helloimra@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">helloimra@proton.me</a> &middot; Repository: <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">github.com/helloimra/ExploreALS &nearr;</a>.</p>
+          <p>Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; Correspondence, inquiries &amp; error reporting: <a href="mailto:helloimra@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">helloimra@proton.me</a> &middot; Repository: <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a>.</p>
           <p>Primary data &amp; tool attributions: Google DeepMind AlphaGenome (v1 API &amp; Atlas AVI; non-commercial research use only), NIH GTEx (v8 / v10), Open Targets (v4), gnomAD (v4.1 / v4.1.1), Ensembl/GENCODE (v46), ChEMBL (v34), UniProt, RCSB PDB, and ClinicalTrials.gov.</p>
         </div>
         <div class="space-y-1">
@@ -544,6 +545,9 @@ def render_explorer_html_shell(
     n_upd_chg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "PORTFOLIO_CHANGE")
     n_upd_reg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "REGISTRY_GATE")
     n_upd_aud = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "CONFIRMED_AUDIT")
+    assert n_upd_chg + n_upd_reg + n_upd_aud == n_updates, (
+        f"UPDATES_DISPLAY scope total ({n_upd_chg}+{n_upd_reg}+{n_upd_aud}) != n_updates ({n_updates})"
+    )
 
     ordered = sorted(port_rows, key=lambda r: int(r["unified_rank"]))
     rk_by_acc = {r["accession_id"]: r["unified_rank"] for r in ordered}

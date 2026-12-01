@@ -300,7 +300,7 @@ function splitTopClauses(raw, sepRe){
 }
 function capClause(c){
   if(!c) return '';
-  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\\d|tSTMN2|sST2|sALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|hSOD1|hUNC13A|rASO|rhIL)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
+  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|siRNA|lncRNA|miRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
 }
 function formatGateList(rawStr, ctx, isKill){
   const raw = String(rawStr || '').trim();
@@ -714,8 +714,8 @@ function renderSummaryDomainPanels(r){
     const isNygcCand = /^EALS-0(?:3[4-9]|4[0-2])$/.test(r.id);
     if(isSubCand || isNygcCand){
       const panelNote = isSubCand
-        ? 'Interactive single-gene subunit cards are available in the full 5-view Explorer.'
-        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 5-view Explorer.';
+        ? 'Interactive single-gene subunit cards are available in the full 6-view Explorer.'
+        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 6-view Explorer.';
       out += `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex items-center justify-between gap-2 flex-wrap text-xs">
         <span class="text-[var(--muted-foreground)]">${panelNote}</span>
         <a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono cursor-pointer">Open in Full Explorer &rarr;</a>

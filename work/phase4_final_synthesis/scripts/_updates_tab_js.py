@@ -7,10 +7,20 @@ let activeUpdRel = 'ALL';
 let selectedUpdId = (typeof DATA_UPDATES !== 'undefined' && DATA_UPDATES.length) ? DATA_UPDATES[0].id : '';
 let updReturnDossier = '';
 let updReturnTab = '';
-let updSubExpandAll = false;
+let updSubMode = 'auto';
 let lastDetailUpdId = '';
 let lastDetailUpdQuery = '';
-const expandedUpdReleases = { 'v2.4.0': true, 'v2.3.0': true };
+const expandedUpdReleases = {};
+function initDefaultExpandedReleases(){
+  Object.keys(expandedUpdReleases).forEach(k => delete expandedUpdReleases[k]);
+  if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
+    DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
+  } else {
+    expandedUpdReleases['v2.4.0'] = true;
+    expandedUpdReleases['v2.3.0'] = true;
+  }
+}
+initDefaultExpandedReleases();
 
 function updScopeBadge(sc, compact=false){
   if(sc === 'PORTFOLIO_CHANGE'){
@@ -50,10 +60,24 @@ function updShortSymOnly(aid){
 function clearClosedReleaseOverrides(){
   Object.keys(expandedUpdReleases).forEach(k => { if(expandedUpdReleases[k] === false) delete expandedUpdReleases[k]; });
 }
+const UPD_BIO_PREFIX_EXTRAS = {
+  STMN2: ['tSTMN2'], 'TDP-43': ['pTDP-43'], TARDBP: ['TDP-43', 'pTDP-43'],
+  IL1RL1: ['sST2', 'ST2L'], NEFH: ['pNfH'], NEFL: ['NfL'],
+  SARM1: ['cADPR'], ALDESLEUKIN: ['IL-2', 'ld-IL-2'], 'IL-2': ['ld-IL-2', 'Aldesleukin'],
+  NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
+};
 function getQueryHighlightTerms(q){
   const raw = String(q || '').trim();
   if(!raw || raw.length < 2) return [];
   const terms = new Set([raw]);
+  if(/\s/.test(raw)){
+    raw.split(/\s+/).forEach(w => { if(w.length >= 3) terms.add(w); });
+  }
+  const addExtras = tok => {
+    const ext = UPD_BIO_PREFIX_EXTRAS[String(tok || '').toUpperCase()];
+    if(ext) ext.forEach(x => terms.add(x));
+  };
+  addExtras(raw);
   const res = (typeof resolveCandidateId === 'function') ? resolveCandidateId(raw) : null;
   if(res && res.id){
     terms.add(res.id);
@@ -62,19 +86,27 @@ function getQueryHighlightTerms(q){
       if(cp.sym){
         if(cp.sym.length >= 2) terms.add(cp.sym);
         cp.sym.split(/[()/,]+/).map(s => s.trim()).forEach(tok => {
-          if(tok.length >= 3 && !/^(?:Low-Dose|Ultrahigh-Dose|Stage-Gated|Oral|High-Dose|Anti|Axis|Panel|Complex)$/i.test(tok)) terms.add(tok);
+          if(tok.length >= 3 && !/^(?:Low-Dose|Ultrahigh-Dose|Stage-Gated|Oral|High-Dose|Anti|Axis|Panel|Complex)$/i.test(tok)){
+            terms.add(tok);
+            addExtras(tok);
+          }
         });
       }
       const firstW = cp.name.replace(/^(?:Low-Dose|Ultrahigh-Dose|Stage-Gated)\s+/i, '').split(/[\s(/]/)[0];
-      if(firstW && firstW.length >= 3) terms.add(firstW);
+      if(firstW && firstW.length >= 3){ terms.add(firstW); addExtras(firstW); }
     }
   }
   return Array.from(terms).filter(t => t.length >= 2).sort((a, b) => b.length - a.length);
 }
 function buildTermRegex(terms, globalFlag=true){
   if(!terms || !terms.length) return null;
-  const alt = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  return new RegExp('\\b(?:' + alt + ')\\b', globalFlag ? 'gi' : 'i');
+  const parts = terms.map(t => {
+    const escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pre = /^[A-Za-z0-9_]/.test(t) ? '\\b' : '(?<!\\w)';
+    const suf = /[A-Za-z0-9_]$/.test(t) ? '\\b' : '';
+    return pre + escT + suf;
+  });
+  return new RegExp('(?:' + parts.join('|') + ')', globalFlag ? 'gi' : 'i');
 }
 function highlightHtmlTerms(html, terms){
   const rx = buildTermRegex(terms, true);
@@ -114,8 +146,9 @@ function parseUpdateSubFindings(rawPost, svArr){
     const fullBody = m ? m[2].trim() : it.trim();
     const hdrColon = findTopColon(fullBody, Math.min(130, fullBody.length - 25));
     const parsedHdr = hdrColon > 0 ? fullBody.slice(0, hdrColon).trim() : '';
-    const content = hdrColon > 0 ? fullBody.slice(hdrColon + 1).trim() : fullBody;
-    const svTitle = (Array.isArray(svArr) && svArr[idx]) ? svArr[idx] : (parsedHdr || `Finding ${num}`);
+    const hasSv = Boolean(Array.isArray(svArr) && svArr[idx]);
+    const svTitle = hasSv ? svArr[idx] : (parsedHdr || `Finding ${num}`);
+    const content = (!hasSv && hdrColon > 0) ? fullBody.slice(hdrColon + 1).trim() : fullBody;
     return {num, title: svTitle, rawHdr: parsedHdr, body: content, fullText: fullBody};
   });
   return {intro, items};
@@ -124,21 +157,26 @@ function formatSubFindingBullets(content, ctx, hlTerms){
   const raw = String(content || '').trim();
   if(!raw) return '';
   const semiSubs = splitTopClauses(raw, /;\s+/);
-  const chunks = [];
+  const rawChunks = [];
   if(semiSubs.length >= 2){
     for(const ss of semiSubs){
       if(ss.length >= 240){
         const sents = splitTopSentences(ss);
-        if(sents.length >= 2) chunks.push(...sents);
-        else chunks.push(ss);
+        if(sents.length >= 2) rawChunks.push(...sents);
+        else rawChunks.push(ss);
       } else {
-        chunks.push(ss);
+        rawChunks.push(ss);
       }
     }
   } else {
     const sents = splitTopSentences(raw);
-    if(sents.length >= 2) chunks.push(...sents);
-    else chunks.push(raw);
+    if(sents.length >= 2) rawChunks.push(...sents);
+    else rawChunks.push(raw);
+  }
+  const chunks = [];
+  for(const ch of rawChunks){
+    if(chunks.length && ch.length < 28) chunks[chunks.length - 1] += '; ' + ch;
+    else chunks.push(ch);
   }
   if(chunks.length === 1){
     return `<p class="text-sm leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
@@ -148,8 +186,9 @@ function formatSubFindingBullets(content, ctx, hlTerms){
 function groupUpdateSources(srcs){
   const pubs = [], trials = [], other = [];
   (srcs || []).forEach(s => {
-    if(/^(?:NCT\d|ACTRN\d|ISRCTN\d|CTR\d|ANZCTR)/i.test(s)) trials.push(s);
-    else if(/^(?:PMID:|PMC\d|10\.|DOI:|AAN2026-)/i.test(s)) pubs.push(s);
+    if(/^(?:NCT\d|ACTRN\d|ISRCTN\d|CTR\d|ANZCTR|EUCTR|EudraCT|EUCT\d|jRCT|UMIN|DRKS|ChiCTR)/i.test(s)) trials.push(s);
+    else if(/^(?:10\.(?:5281\/zenodo|6084\/m9\.figshare|5061\/dryad|7303\/syn|2210\/pdb)|DOI:10\.(?:5281\/zenodo|6084\/m9\.figshare|5061\/dryad|7303\/syn|2210\/pdb))/i.test(s)) other.push(s);
+    else if(/^(?:PMID:|PMC\d|10\.|DOI:|AAN2026-|SfN\d|NEALS|ENCALS|bioRxiv:|medRxiv:)/i.test(s)) pubs.push(s);
     else other.push(s);
   });
   return {pubs, trials, other};
@@ -258,8 +297,8 @@ function renderHomeReleaseDigest(){
     </div>
     <div class="space-y-2">${relCards}</div>
     <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--card-border)]">
-      ${v20 ? `<button type="button" data-open-upd-rel="v2.0.0" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] font-mono cursor-pointer text-left">Earlier (${olderCount} releases incl. v2.0.0 Tier Reset &amp; v1.2.1&ndash;v1.6.0) &rarr;</button>` : ''}
-      <button type="button" data-switch-tab="updates" class="px-3 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer transition ml-auto">Browse All ${DATA_UPDATES.length} Living Research Log Entries &rarr;</button>
+      ${v20 ? `<button type="button" data-open-upd-older="1" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] font-mono cursor-pointer text-left">Earlier (${olderCount} releases incl. v2.0.0 Tier Reset &amp; v1.2.1&ndash;v1.6.0) &rarr;</button>` : ''}
+      <button type="button" data-switch-tab="updates" class="px-3 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer ml-auto">Browse All ${DATA_UPDATES.length} Living Research Log Entries &rarr;</button>
     </div>`;
 }
 
@@ -272,20 +311,23 @@ function renderUpdateDetail(rows){
   }
   const u = rows.find(x => x.id === selectedUpdId) || rows[0];
   selectedUpdId = u.id;
-  if(lastDetailUpdId !== u.id){ updSubExpandAll = false; }
+  const q = valOf('upd-search').trim();
+  if(lastDetailUpdId !== u.id || lastDetailUpdQuery !== q){ updSubMode = 'auto'; }
   const idxInRows = rows.findIndex(x => x.id === u.id);
   const prevU = rows[(idxInRows - 1 + rows.length) % rows.length];
   const nextU = rows[(idxInRows + 1) % rows.length];
-  const gCtx = u.ids.find(x => x !== 'PORTFOLIO_WIDE' && !x.includes('.')) || 'EALS-001';
-  const q = valOf('upd-search').trim();
+  const rawCtx = u.ids.find(x => x !== 'PORTFOLIO_WIDE') || 'EALS-001';
+  const gCtx = rawCtx.replace(/\.[0-9]+$/, '');
   const hlTerms = getQueryHighlightTerms(q);
   const hlRx = buildTermRegex(hlTerms, false);
 
   const deltaHtml = (u.dlt || []).map(d => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] whitespace-nowrap">${esc(d)}</span>`).join('');
   const orderedIds = q ? [...u.ids].sort((a, b) => {
     const ca = DATA_PORT.find(x => x.id === a), cb = DATA_PORT.find(x => x.id === b);
-    const ma = queryMatchesIdOrText([a], q, a + ' ' + (ca ? ca.name + ' ' + (ca.sym || '') : '')) ? 0 : 1;
-    const mb = queryMatchesIdOrText([b], q, b + ' ' + (cb ? cb.name + ' ' + (cb.sym || '') : '')) ? 0 : 1;
+    const sa = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === a) : null;
+    const sb = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === b) : null;
+    const ma = queryMatchesIdOrText([a], q, a + ' ' + (ca ? ca.name + ' ' + (ca.sym || '') : '') + ' ' + (sa ? sa.gene : '')) ? 0 : 1;
+    const mb = queryMatchesIdOrText([b], q, b + ' ' + (cb ? cb.name + ' ' + (cb.sym || '') : '') + ' ' + (sb ? sb.gene : '')) ? 0 : 1;
     return ma - mb;
   }) : u.ids;
   const mkIdPill = aid => {
@@ -301,15 +343,23 @@ function renderUpdateDetail(rows){
   const parsed = parseUpdateSubFindings(u.post, u.sv || []);
   let findingsHtml = '';
   if(parsed.items.length){
-    const hitFlags = parsed.items.map(it => Boolean(hlRx && hlRx.test(it.title + ' ' + it.fullText)));
+    const hitFlags = parsed.items.map(it => Boolean(hlRx && hlRx.test(it.title + ' ' + it.body)));
     const anySubHit = hitFlags.some(Boolean);
+    const openFlags = parsed.items.map((it, i) => {
+      if(updSubMode === 'all') return true;
+      if(updSubMode === 'none') return false;
+      return anySubHit ? hitFlags[i] : (i === 0 || parsed.items.length <= 2);
+    });
+    const allOpen = openFlags.every(Boolean);
+    const nextToggleAction = allOpen ? 'none' : 'all';
+    const nextToggleLbl = allOpen ? 'Collapse all' : ('Expand all ' + parsed.items.length);
     const itemsHtml = parsed.items.map((it, i) => {
       const isHit = hitFlags[i];
-      const isOpen = updSubExpandAll ? true : (anySubHit ? isHit : (i === 0 || parsed.items.length <= 2));
+      const isOpen = openFlags[i];
       const hitPill = isHit ? '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono font-semibold text-xs shrink-0">Match</span>' : '';
       return `<details${isOpen ? ' open' : ''} class="rounded-lg border ${isHit ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] px-3.5 py-2.5">
         <summary class="cursor-pointer flex items-start justify-between gap-2 select-none">
-          <span class="min-w-0 flex items-baseline gap-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] shrink-0">(${esc(it.num)})</span><span class="min-w-0 break-words">${highlightHtmlTerms(esc(it.title), hlTerms)}</span></span>
+          <span class="min-w-0 text-xs sm:text-sm font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(esc(it.title), hlTerms)}</span>
           ${hitPill}
         </summary>
         <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2">${formatSubFindingBullets(it.body, gCtx, hlTerms)}</div>
@@ -318,8 +368,8 @@ function renderUpdateDetail(rows){
     findingsHtml = `
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS (${parsed.items.length})${anySubHit ? ' &middot; <span class="text-[var(--primary)]">Auto-expanded matching sections</span>' : ''}</div>
-          <button type="button" data-upd-toggle-all="1" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${updSubExpandAll ? 'Reset collapse' : 'Expand all ' + parsed.items.length}</button>
+          <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS (${parsed.items.length})${(anySubHit && updSubMode === 'auto') ? ' &middot; <span class="text-[var(--primary)]">Auto-expanded matching sections</span>' : ''}</div>
+          <button type="button" data-upd-toggle-all="${nextToggleAction}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${nextToggleLbl}</button>
         </div>
         ${parsed.intro ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${highlightHtmlTerms(escLink(parsed.intro, gCtx), hlTerms)}</p>` : ''}
         <div class="space-y-2">${itemsHtml}</div>
@@ -328,15 +378,16 @@ function renderUpdateDetail(rows){
     findingsHtml = `
       <div class="space-y-1.5">
         <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS</div>
-        <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-sm leading-relaxed">${highlightHtmlTerms(formatProseParas(u.post, gCtx, 'space-y-2', 'text-[var(--foreground)]'), hlTerms)}</div>
+        <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">${formatSubFindingBullets(u.post, gCtx, hlTerms)}</div>
       </div>`;
   }
 
   const grpSrc = groupUpdateSources(u.srcs);
   const ancPills = (u.ancs || []).map(anc => {
-    const attr = anc.startsWith('EV-') ? `data-open-rep-ev="${esc(anc)}"` : `data-open-rep-run="${esc(anc)}"`;
+    const attr = anc.startsWith('EV-') ? `data-open-rep-ev="${esc(anc)}"` : (anc.startsWith('DS') ? `data-open-rep-ds="${esc(anc)}"` : `data-open-rep-run="${esc(anc)}"`);
     return `<button type="button" ${attr} class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] whitespace-nowrap cursor-pointer" title="Inspect statistical model &amp; code in Tab 4">${esc(anc)} &rarr;</button>`;
   }).join(' ');
+  const showConsCard = Boolean(u.cons && u.cons.trim() && u.cons.trim() !== (u.tk || '').trim());
 
   const prevBody = document.getElementById('upd-detail-body');
   const sameContext = Boolean(prevBody && lastDetailUpdId === u.id && lastDetailUpdQuery === q);
@@ -355,7 +406,7 @@ function renderUpdateDetail(rows){
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <button type="button" data-scroll-sec="upd-filter-bar" class="lg:hidden px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--link)] cursor-pointer">&uarr; List</button>
-          ${rows.length > 1 ? `<button type="button" data-select-upd="${esc(prevU.id)}" title="Previous update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&larr;</button><button type="button" data-select-upd="${esc(nextU.id)}" title="Next update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&rarr;</button>` : ''}
+          ${rows.length > 1 ? `<button type="button" data-select-upd="${esc(prevU.id)}" aria-label="Previous update" title="Previous update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&larr;</button><button type="button" data-select-upd="${esc(nextU.id)}" aria-label="Next update" title="Next update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&rarr;</button>` : ''}
         </div>
       </div>
       <h2 class="text-base font-bold text-[var(--foreground)] leading-snug break-words">${highlightHtmlTerms(annotateAcronyms(esc(u.shdr || u.hdr)), hlTerms)}</h2>
@@ -367,10 +418,10 @@ function renderUpdateDetail(rows){
         <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs text-[var(--muted-foreground)]">Affected:</span> ${idPillsHtml}</div>
       </div>
       ${findingsHtml}
-      <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+      ${showConsCard ? `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
         <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">PORTFOLIO &amp; VALIDATION GATE IMPACT</div>
         <div class="text-xs leading-relaxed text-[var(--foreground)]">${highlightHtmlTerms(formatProseParas(u.cons, gCtx, 'space-y-1.5', 'text-[var(--foreground)]'), hlTerms)}</div>
-      </div>
+      </div>` : ''}
       ${u.pre ? `<details class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3 py-2">
         <summary class="cursor-pointer font-mono text-xs text-[var(--muted-foreground)] select-none">${esc(u.plbl || 'Prior Context / Open Question')}</summary>
         <div class="pt-2 mt-2 border-t border-[var(--card-border)] text-xs leading-relaxed text-[var(--muted-foreground)]">${highlightHtmlTerms(formatProseParas(u.pre, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]'), hlTerms)}</div>
@@ -383,7 +434,7 @@ function renderUpdateDetail(rows){
         ${renderSourceGroupRow('Publications', grpSrc.pubs, gCtx)}
         ${renderSourceGroupRow('Clinical Trials', grpSrc.trials, gCtx)}
         ${renderSourceGroupRow('Datasets, Structures & Patents', grpSrc.other, gCtx)}
-        <div class="flex flex-wrap items-center gap-1 pt-1"><span class="text-[var(--muted-foreground)] font-semibold">Verify in Tab 4:</span> ${ancPills}</div>
+        ${ancPills ? `<div class="flex flex-wrap items-center gap-1 pt-1"><span class="text-[var(--muted-foreground)] font-semibold">Verify in Tab 4:</span> ${ancPills}</div>` : ''}
       </div>
     </div>`;
   const nextBody = document.getElementById('upd-detail-body');
@@ -417,11 +468,13 @@ function renderUpdatesWorkbench(){
   const q = valOf('upd-search').trim();
   const isFiltered = Boolean(q || activeUpdScope !== 'ALL' || activeUpdRel !== 'ALL' || activeUpdCat !== 'ALL');
   const updRetBar = (updReturnDossier && q)
-    ? `<div class="p-2 mb-2 rounded bg-[var(--background)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs font-mono"><span>Updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Triage Table</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; ${esc(updReturnDossier)} Report</button>`}</div>`
+    ? `<div class="p-2 border-b border-[var(--primary)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs font-mono"><span>Updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Triage Table</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; ${esc(updReturnDossier)} Report</button>`}</div>`
     : '';
+  const retSlot = document.getElementById('upd-ret-slot');
+  if(retSlot) retSlot.innerHTML = updRetBar;
 
   if(!rows.length){
-    listEl.innerHTML = updRetBar + '<div class="p-4 text-center text-[var(--muted-foreground)] text-xs">No matching updates. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>';
+    listEl.innerHTML = (retSlot ? '' : updRetBar) + '<div class="p-4 text-center text-[var(--muted-foreground)] text-xs">No matching updates. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>';
     renderUpdateDetail(rows);
     return;
   }
@@ -432,7 +485,7 @@ function renderUpdatesWorkbench(){
     byRel.get(u.tag).push(u);
   });
   const relMetaMap = new Map((typeof DATA_RELEASE_META !== 'undefined' ? DATA_RELEASE_META : []).map(r => [r.tag, r]));
-  let html = updRetBar;
+  let html = retSlot ? '' : updRetBar;
   byRel.forEach((relRows, tag) => {
     const rm = relMetaMap.get(tag) || {tag, dt: relRows[0].dt, badge: `${relRows.length} entries`, scope: 'CONFIRMED_AUDIT'};
     const open = isFiltered ? (expandedUpdReleases[tag] !== false) : Boolean(expandedUpdReleases[tag]);
@@ -445,18 +498,18 @@ function renderUpdatesWorkbench(){
       html += '<div class="divide-y divide-[var(--card-border)]">' + relRows.map(u => {
         const on = u.id === selectedUpdId;
         const syms = u.ids.slice(0, 2).map(updShortSymOnly).join(', ') + (u.ids.length > 2 ? ` +${u.ids.length - 2}` : '');
-        const subN = (u.sv && u.sv.length) ? u.sv.length : 1;
-        return `<div role="option" tabindex="0" aria-selected="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="px-3 py-2 cursor-pointer border-l-2 ${on ? 'bg-[var(--content)] border-l-[var(--primary)]' : 'bg-[var(--background)] border-l-[var(--background)] hover:bg-[var(--content)]'} space-y-1">
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1.5 min-w-0">${updScopeBadge(u.sc, true)} ${updCatChip(u.cat)}</div>
+        const subN = parseUpdateSubFindings(u.post, u.sv || []).items.length || 1;
+        return `<button type="button" aria-current="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="w-full text-left block px-3 py-2 cursor-pointer border-l-2 ${on ? 'bg-[var(--content)] border-l-[var(--primary)]' : 'bg-[var(--background)] border-l-[var(--background)] hover:bg-[var(--content)]'} space-y-1">
+          <span class="flex items-center justify-between gap-1.5">
+            <span class="flex items-center gap-1.5 min-w-0">${updScopeBadge(u.sc, true)} ${updCatChip(u.cat)}</span>
             <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">${esc(u.dt.slice(5))}</span>
-          </div>
-          <div class="text-xs font-medium text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || u.hdr)}</div>
-          <div class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
+          </span>
+          <span class="block text-xs font-medium text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || u.hdr)}</span>
+          <span class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
             <span class="truncate">${esc(syms)}</span>
             <span class="shrink-0">${subN} ${subN === 1 ? 'finding' : 'findings'} &middot; ${u.srcs.length} src</span>
-          </div>
-        </div>`;
+          </span>
+        </button>`;
       }).join('') + '</div>';
     }
     html += '</div>';
@@ -475,6 +528,7 @@ function selectUpdate(id, userClick=false){
   const hit = (DATA_UPDATES || []).find(u => u.id === id);
   if(hit) expandedUpdReleases[hit.tag] = true;
   renderUpdatesWorkbench();
+  if(typeof scrollRowInPane === 'function') scrollRowInPane('upd-list', '[data-select-upd="' + id + '"]');
   if(userClick){
     commitHistory('replace');
     if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('upd-detail', true);
@@ -487,9 +541,9 @@ function resetUpdatesFilters(redraw=true){
   activeUpdCat = 'ALL';
   updReturnDossier = '';
   updReturnTab = '';
-  clearClosedReleaseOverrides();
-  expandedUpdReleases['v2.4.0'] = true;
-  expandedUpdReleases['v2.3.0'] = true;
+  updSubMode = 'auto';
+  initDefaultExpandedReleases();
+  if(typeof DATA_UPDATES !== 'undefined' && DATA_UPDATES.length) selectedUpdId = DATA_UPDATES[0].id;
   setValOf('upd-search', '');
   setValOf('upd-release', 'ALL');
   setValOf('upd-cat', 'ALL');
@@ -502,7 +556,7 @@ function jumpToUpdates(query, updateHash=true, fromDossier='', fromTab=''){
   activeUpdRel = 'ALL';
   clearClosedReleaseOverrides();
   if(fromDossier){ updReturnDossier = fromDossier; updReturnTab = fromTab || 'dossiers'; }
-  else if(!query){ updReturnDossier = ''; updReturnTab = ''; }
+  else { updReturnDossier = ''; updReturnTab = ''; }
   const rawQ = String(query || '').trim();
   const exactUpd = rawQ ? (DATA_UPDATES || []).find(u => u.id === rawQ) : null;
   if(exactUpd){

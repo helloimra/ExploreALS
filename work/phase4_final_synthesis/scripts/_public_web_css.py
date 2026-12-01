@@ -66,8 +66,8 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
-abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; cursor: help; }
-abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--foreground); }
+abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
+abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--primary); }
 mark.upd-hit { background-color: var(--hit-bg); color: var(--foreground); border-radius: 2px; padding: 0 2px; }
 b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
@@ -201,7 +201,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         if kind == "border-l":
             return 48, "", f"border-left-color:{var}"
         if kind == "divide":
-            return 81, " > :not([hidden]) ~ :not([hidden])", f"border-color:{var}"
+            return 81, " > :not([hidden]) ~ :not([hidden])", f"border-top-color:{var}"
         if kind == "accent":
             return 77, "", f"accent-color:{var}"
         return 72, "", f"--tw-ring-color:{var}"
