@@ -55,12 +55,7 @@ function valOf(id, fb=''){ const el = document.getElementById(id); return el ? S
 function setValOf(id, v){ const el = document.getElementById(id); if(el && v !== undefined && v !== null) el.value = v; }
 
 function defaultHashForCurrentState(){
-  if(activeTab === 'home'){
-    const uq = valOf('upd-search').trim();
-    if(uq) return '#updates/' + encodeURIComponent(uq);
-    if(activeUpdCat !== 'ALL') return '#updates';
-    return '#home';
-  }
+  if(activeTab === 'home') return '#home';
   if(activeTab === 'portfolio') return '#portfolio';
   if(activeTab === 'dossiers') return '#dossier/' + encodeURIComponent((typeof dossierId !== 'undefined' && dossierId) ? dossierId : (selectedId || 'EALS-001'));
   if(activeTab === 'intervals'){
@@ -72,6 +67,14 @@ function defaultHashForCurrentState(){
     if(typeof repMode !== 'undefined' && repMode === 'evidence' && rq) return '#replication/cand/' + encodeURIComponent(rq);
     if(typeof selectedRepKey !== 'undefined' && selectedRepKey && selectedRepKey !== 'FLAGSHIP-EALS-001') return '#replication/' + encodeURIComponent(selectedRepKey);
     return '#replication';
+  }
+  if(activeTab === 'updates'){
+    const uq = valOf('upd-search').trim();
+    if(uq) return '#updates/' + encodeURIComponent(uq);
+    if(typeof selectedUpdId !== 'undefined' && selectedUpdId && typeof DATA_UPDATES !== 'undefined' && DATA_UPDATES.length && selectedUpdId !== DATA_UPDATES[0].id){
+      return '#updates/' + encodeURIComponent(selectedUpdId);
+    }
+    return '#updates';
   }
   return '#home';
 }
@@ -88,7 +91,13 @@ function buildHistorySnapshot(targetHash){
     activeQuick: activeQuick, activeEpi: activeEpi, activeLens: activeLens,
     pSearch: valOf('p-search'), pOrigin: valOf('p-origin','ALL'), pDec: valOf('p-dec','ALL'), pTier: valOf('p-tier','ALL'), pSort: valOf('p-sort','rank'),
     contrastsOpen: Boolean(dr && dr.open),
-    activeUpdCat: activeUpdCat, updSearch: valOf('upd-search'),
+    activeUpdCat: activeUpdCat,
+    activeUpdScope: (typeof activeUpdScope !== 'undefined' ? activeUpdScope : 'ALL'),
+    activeUpdRel: (typeof activeUpdRel !== 'undefined' ? activeUpdRel : 'ALL'),
+    selectedUpdId: (typeof selectedUpdId !== 'undefined' ? selectedUpdId : ''),
+    updReturnDossier: (typeof updReturnDossier !== 'undefined' ? updReturnDossier : ''),
+    updReturnTab: (typeof updReturnTab !== 'undefined' ? updReturnTab : ''),
+    updSearch: valOf('upd-search'),
     ivSearch: valOf('iv-search'), ivStatus: valOf('iv-status','ALL'), ivOrigin: valOf('iv-origin','ALL'), ivLeads: Boolean(ivL && ivL.checked), selectedIvOrd: selectedIvOrd,
     repMode: (typeof repMode !== 'undefined' ? repMode : 'runs'),
     selectedRepKey: (typeof selectedRepKey !== 'undefined' ? selectedRepKey : 'FLAGSHIP-EALS-001'),
@@ -118,123 +127,6 @@ function commitHistory(mode='push', explicitHash=''){
       historyInitialized = true;
     }
   } catch(_e) {}
-}
-
-function updCatBadge(cat){
-  if(cat==='CLINICAL_TRIAL') return '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono font-semibold text-xs whitespace-nowrap">&bull; Clinical / Trial</span>';
-  if(cat==='LITERATURE_INGESTION') return '<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs whitespace-nowrap">&#9670; New Literature</span>';
-  return '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono font-semibold text-xs whitespace-nowrap">&#9671; Model / Re-Analysis</span>';
-}
-function updBorderCls(cat){
-  if(cat==='CLINICAL_TRIAL') return 'border-l-[var(--success)]';
-  if(cat==='LITERATURE_INGESTION') return 'border-l-[var(--primary)]';
-  return 'border-l-[var(--warning)]';
-}
-let updReturnDossier = '';
-let updReturnTab = '';
-function renderUpdatesLog(){
-  const feed = document.getElementById('upd-feed');
-  if(!feed || typeof DATA_UPDATES === 'undefined') return;
-  document.querySelectorAll('[data-upd-cat]').forEach(b => {
-    const on = b.getAttribute('data-upd-cat') === activeUpdCat;
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.className = 'px-2 py-1 rounded border font-mono text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:border-[var(--primary)]');
-  });
-  const qEl = document.getElementById('upd-search');
-  const q = (qEl ? qEl.value : '').trim();
-  const rows = DATA_UPDATES.filter(u => {
-    if(activeUpdCat !== 'ALL' && u.cat !== activeUpdCat) return false;
-    if(!q) return true;
-    const cNames = u.ids.map(aid => {
-      const cp = DATA_PORT.find(x => x.id === aid);
-      const sn = DATA_SUB.find(x => x.id === aid);
-      return (cp ? cp.name + ' ' + (cp.sym || '') : '') + ' ' + (sn ? sn.gene : '');
-    }).join(' ');
-    const hay = [u.id || '', u.tag || '', u.dt, u.cat, u.ids.join(' '), cNames, u.imp, u.hdr, u.pre, u.post, u.cons, u.srcs.join(' '), u.ancs.join(' ')].join(' ');
-    return queryMatchesIdOrText(u.ids, q, hay);
-  });
-  const cntEl = document.getElementById('upd-count');
-  if(cntEl) cntEl.textContent = `${rows.length} / ${DATA_UPDATES.length}`;
-  const updRetBar = (updReturnDossier && q)
-    ? `<div class="p-2 rounded bg-[var(--background)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs font-mono"><span>Filtered updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(updReturnDossier)} in Triage Table</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(updReturnDossier)} Report</button>`}</div>`
-    : '';
-  feed.innerHTML = updRetBar + (rows.length ? rows.map(u => {
-    const gCtx = u.ids.find(x => x !== 'PORTFOLIO_WIDE' && !x.includes('.')) || 'EALS-001';
-    const makeIdPill = aid => {
-      if(aid === 'PORTFOLIO_WIDE') return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">All ${DATA_PORT.length} Hypotheses</span>`;
-      if(aid.includes('.')){
-        const sn = DATA_SUB.find(x => x.id === aid);
-        return `<button type="button" data-open-dossier="${esc(aid)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-xs text-[var(--link)] cursor-pointer">${sn ? esc(sn.gene) + ' &middot; ' : ''}${esc(aid)} &rarr;</button>`;
-      }
-      const cp = DATA_PORT.find(x => x.id === aid);
-      const shortNm = cp ? (cp.sym || cp.name.replace(/^(?:Low-Dose|Ultrahigh-Dose|Stage-Gated)\\s+/i,'').split(/[\\s(/]/)[0]) : '';
-      return `<button type="button" data-open-dossier="${esc(aid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cp.id + ')') : esc(aid)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-xs text-[var(--link)] cursor-pointer">${cp ? '#' + cp.rk + ' ' : ''}${shortNm ? esc(shortNm) + ' &middot; ' : ''}${esc(aid)} &rarr;</button>`;
-    };
-    const orderedIds = q ? [...u.ids].sort((a, b) => {
-      const ca = DATA_PORT.find(x => x.id === a), cb = DATA_PORT.find(x => x.id === b);
-      const ma = queryMatchesIdOrText([a], q, a + ' ' + (ca ? ca.name + ' ' + (ca.sym || '') : '')) ? 0 : 1;
-      const mb = queryMatchesIdOrText([b], q, b + ' ' + (cb ? cb.name + ' ' + (cb.sym || '') : '')) ? 0 : 1;
-      return ma - mb;
-    }) : u.ids;
-    const idPills = orderedIds.length > 12
-      ? orderedIds.slice(0, 10).map(makeIdPill).join(' ') + `<details class="w-full mt-0.5"><summary class="cursor-pointer font-mono text-xs text-[var(--link)] select-none">Show all ${orderedIds.length} affected programs (+${orderedIds.length - 10} more)</summary><div class="flex flex-wrap items-center gap-1 mt-1.5">${orderedIds.slice(10).map(makeIdPill).join(' ')}</div></details>`
-      : orderedIds.map(makeIdPill).join(' ');
-    const ancPills = u.ancs.map(anc => {
-      const attr = anc.startsWith('EV-') ? `data-open-rep-ev="${esc(anc)}"` : `data-open-rep-run="${esc(anc)}"`;
-      return `<button type="button" ${attr} class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer" title="Inspect statistical model &amp; code in Tab 4">${esc(anc)} &rarr;</button>`;
-    }).join(' ');
-    const openDet = q ? ' open' : '';
-    return `<div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${updBorderCls(u.cat)} space-y-2 text-xs">
-      <div class="flex flex-wrap items-center gap-1.5">
-        ${updCatBadge(u.cat)}
-        <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(u.dt)}${u.tag ? ' &middot; ' + esc(u.tag) : ''}${u.id ? ' &middot; ' + esc(u.id) : ''}</span>
-      </div>
-      <h3 class="font-semibold text-sm text-[var(--foreground)] leading-snug">${annotateAcronyms(esc(u.hdr))}</h3>
-      <div class="flex flex-wrap items-center gap-1">${idPills}</div>
-      <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1">
-        <div class="font-mono font-semibold text-xs text-[var(--foreground)]">NET PORTFOLIO &amp; VALIDATION IMPACT</div>
-        ${u.imp ? `<div class="font-mono text-xs text-[var(--foreground)] leading-snug">${escLink(u.imp, gCtx)}</div>` : ''}
-        ${formatProseParas(u.cons, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]')}
-      </div>
-      <details${openDet} class="rounded bg-[var(--card)] border border-[var(--card-border)] px-3 py-2.5">
-        <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare Conventional / Single-Assay View vs. Multi-Modal Re-Analysis &amp; Primary Sources</span><span class="text-[var(--muted-foreground)]">${u.srcs.length} Source${u.srcs.length===1?'':'s'} &middot; ${u.ancs.length} Record${u.ancs.length===1?'':'s'}</span></summary>
-        <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2.5">
-          <div class="space-y-2">
-            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
-              <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">CONVENTIONAL / SINGLE-ASSAY VIEW</div>
-              ${formatProseParas(u.pre, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]')}
-            </div>
-            <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-2 border-l-[var(--primary)] space-y-1.5">
-              <div class="font-mono font-semibold text-xs text-[var(--foreground)] border-b border-[var(--card-border)] pb-1">&rarr; MULTI-MODAL RE-ANALYSIS</div>
-              ${formatProseParas(u.post, gCtx, 'space-y-2', 'text-[var(--foreground)]')}
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs leading-relaxed">
-            <div class="break-words"><span class="text-[var(--muted-foreground)]">Primary Sources:</span> ${escLink(u.srcs.join(' \u00b7 '), gCtx)}</div>
-            <div class="flex flex-wrap items-center gap-1"><span class="text-[var(--muted-foreground)]">Verify:</span> ${ancPills}</div>
-          </div>
-        </div>
-      </details>
-    </div>`;
-  }).join('') : `<div class="p-6 rounded bg-[var(--background)] border border-[var(--card-border)] text-center text-[var(--muted-foreground)] text-xs">No research updates match active filter. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>`);
-}
-function jumpToUpdates(query, updateHash=true, fromDossier='', fromTab=''){
-  if(fromDossier){ updReturnDossier = fromDossier; updReturnTab = fromTab || 'dossiers'; }
-  else if(!query){ updReturnDossier = ''; updReturnTab = ''; }
-  activeUpdCat = 'ALL';
-  const qEl = document.getElementById('upd-search');
-  if(qEl) qEl.value = query || '';
-  const uf = document.getElementById('upd-feed');
-  if(uf) uf.scrollTop = 0;
-  const targetH = query ? ('#updates/' + encodeURIComponent(query)) : '#updates';
-  if(activeTab === 'home'){
-    renderUpdatesLog();
-    scrollViewportTo('upd-card', true);
-    if(updateHash) commitHistory('push', targetH);
-    return;
-  }
-  pendingScrollId = 'upd-card';
-  switchTab('home', updateHash ? 'push' : 'none', targetH);
 }
 
 function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -926,14 +818,14 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     try { history.replaceState(Object.assign({}, history.state, {scrollY: outgoingY}), ''); } catch(_e) {}
   }
   activeTab = tab;
-  ['home','portfolio','dossiers','intervals','replication'].forEach(t => {
+  ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
     if(el) el.classList.toggle('hidden', t!==tab);
   });
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const on = btn.dataset.tab === tab;
     const isHome = btn.dataset.tab === 'home';
-    const layoutCls = isHome ? 'col-span-2 flex items-center gap-1.5 ' : '';
+    const layoutCls = isHome ? 'flex items-center gap-1.5 ' : '';
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
     btn.setAttribute('tabindex', on ? '0' : '-1');
     btn.className = 'tab-btn ' + layoutCls + 'px-2.5 py-1.5 rounded border font-medium text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
@@ -948,7 +840,7 @@ function switchTab(tab, historyMode='push', explicitHash=''){
       ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5'
       : (tab === 'home' ? 'hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2.5' : 'hidden');
   }
-  if(tab==='home' && typeof renderUpdatesLog === 'function') renderUpdatesLog();
+  if(tab==='home' && typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
   if(tab==='portfolio'){
     renderPortfolio();
     scrollRowInPane('p-tbody', 'tr[data-select-cand="'+selectedId+'"]');
@@ -959,6 +851,10 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     scrollRowInPane('iv-tbody', 'tr[data-select-iv="'+selectedIvOrd+'"]');
   }
   if(tab==='replication' && typeof renderReplicationWorkbench === 'function') renderReplicationWorkbench();
+  if(tab==='updates' && typeof renderUpdatesWorkbench === 'function'){
+    renderUpdatesWorkbench();
+    scrollRowInPane('upd-list', '[data-select-upd="'+selectedUpdId+'"]');
+  }
   syncKpiHighlight();
   const secId = (tab === 'dossiers' && pendingDossierSec) ? pendingDossierSec : '';
   pendingDossierSec = '';
@@ -994,7 +890,14 @@ function restoreHistorySnapshot(snap){
   const dr = document.getElementById('contrasts-drawer');
   if(dr) dr.open = Boolean(snap.contrastsOpen);
   activeUpdCat = snap.activeUpdCat || 'ALL';
+  if(typeof activeUpdScope !== 'undefined') activeUpdScope = snap.activeUpdScope || 'ALL';
+  if(typeof activeUpdRel !== 'undefined') activeUpdRel = snap.activeUpdRel || 'ALL';
+  if(typeof selectedUpdId !== 'undefined' && snap.selectedUpdId) selectedUpdId = snap.selectedUpdId;
+  if(typeof updReturnDossier !== 'undefined') updReturnDossier = snap.updReturnDossier || '';
+  if(typeof updReturnTab !== 'undefined') updReturnTab = snap.updReturnTab || '';
   setValOf('upd-search', snap.updSearch ?? '');
+  setValOf('upd-release', snap.activeUpdRel || 'ALL');
+  setValOf('upd-cat', snap.activeUpdCat || 'ALL');
   setValOf('iv-search', snap.ivSearch ?? '');
   setValOf('iv-status', snap.ivStatus || 'ALL');
   setValOf('iv-origin', snap.ivOrigin || 'ALL');
@@ -1022,11 +925,11 @@ function restoreHistorySnapshot(snap){
 
 function syncFromHash(fromPop=false){
   const h = location.hash || '';
-  if(fromPop && (h === '' || h === '#')){ activeUpdCat = 'ALL'; setValOf('upd-search', ''); switchTab('home', 'none'); return true; }
-  if(h === '#home' || h === '#updates'){
-    if(h === '#home'){ activeUpdCat = 'ALL'; setValOf('upd-search', ''); }
-    else { pendingScrollId = 'upd-card'; }
-    switchTab('home', 'none');
+  if(fromPop && (h === '' || h === '#')){ switchTab('home', 'none'); return true; }
+  if(h === '#home'){ switchTab('home', 'none'); return true; }
+  if(h === '#updates'){
+    if(typeof resetUpdatesFilters === 'function') resetUpdatesFilters(false);
+    switchTab('updates', 'none');
     return true;
   }
   const mu = /^#updates[/](.+)$/.exec(h);
@@ -1105,17 +1008,29 @@ document.addEventListener('click', e => {
   if(csBtn){ e.preventDefault(); const v = csBtn.getAttribute('data-copy-sha')||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v); } const orig = (csBtn.dataset&&(csBtn.dataset.orig||(csBtn.dataset.orig=csBtn.textContent)))||csBtn.textContent; csBtn.textContent='Copied \u2713'; setTimeout(()=>{ csBtn.textContent = orig; }, 1400); return; }
   const btBtn = tgt.closest('[data-back-to-top]');
   if(btBtn){ e.preventDefault(); try { window.scrollTo({top: 0, left: 0, behavior: 'smooth'}); } catch(_e) { window.scrollTo(0, 0); } return; }
-  const ucBtn = tgt.closest('[data-upd-cat]');
-  if(ucBtn){ e.preventDefault(); const nextUc = ucBtn.getAttribute('data-upd-cat') || 'ALL'; activeUpdCat = (nextUc !== 'ALL' && activeUpdCat === nextUc) ? 'ALL' : nextUc; renderUpdatesLog(); commitHistory('replace'); return; }
+  const usBtn = tgt.closest('[data-upd-scope]');
+  if(usBtn){ e.preventDefault(); const nextSc = usBtn.getAttribute('data-upd-scope') || 'ALL'; activeUpdScope = (nextSc !== 'ALL' && activeUpdScope === nextSc) ? 'ALL' : nextSc; if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); return; }
+  const ousBtn = tgt.closest('[data-open-upd-scope]');
+  if(ousBtn){ e.preventDefault(); resetUpdatesFilters(false); activeUpdScope = ousBtn.getAttribute('data-open-upd-scope') || 'ALL'; const m0 = getFilteredUpdates(); if(m0.length) selectedUpdId = m0[0].id; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
+  const ourBtn = tgt.closest('[data-open-upd-rel]');
+  if(ourBtn){ e.preventDefault(); const relTag = ourBtn.getAttribute('data-open-upd-rel') || 'ALL'; resetUpdatesFilters(false); activeUpdRel = relTag; expandedUpdReleases[relTag] = true; const m0 = getFilteredUpdates(); if(m0.length) selectedUpdId = m0[0].id; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
+  const ouidBtn = tgt.closest('[data-open-upd-id]');
+  if(ouidBtn){ e.preventDefault(); jumpToUpdates(ouidBtn.getAttribute('data-open-upd-id') || '', true, '', 'home'); return; }
+  const turBtn = tgt.closest('[data-toggle-upd-rel]');
+  if(turBtn){ e.preventDefault(); const rTag = turBtn.getAttribute('data-toggle-upd-rel') || ''; const isF = Boolean(valOf('upd-search').trim() || activeUpdScope !== 'ALL' || activeUpdRel !== 'ALL' || activeUpdCat !== 'ALL'); const wasOpen = isF ? (expandedUpdReleases[rTag] !== false) : Boolean(expandedUpdReleases[rTag]); expandedUpdReleases[rTag] = !wasOpen; renderUpdatesWorkbench(); return; }
+  const uRow = tgt.closest('[data-select-upd]');
+  if(uRow){ e.preventDefault(); selectUpdate(uRow.getAttribute('data-select-upd') || '', true); return; }
+  const utaBtn = tgt.closest('[data-upd-toggle-all]');
+  if(utaBtn){ e.preventDefault(); updSubExpandAll = !updSubExpandAll; renderUpdateDetail(getFilteredUpdates()); return; }
   const ruBtn = tgt.closest('[data-reset-updates]');
-  if(ruBtn){ e.preventDefault(); activeUpdCat = 'ALL'; updReturnDossier = ''; updReturnTab = ''; const uq = document.getElementById('upd-search'); if(uq) uq.value = ''; renderUpdatesLog(); commitHistory('replace', '#home'); return; }
+  if(ruBtn){ e.preventDefault(); resetUpdatesFilters(true); commitHistory('replace', '#updates'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
   if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : ''); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
   const hfBtn = tgt.closest('[data-home-flagships]');
   if(hfBtn){ e.preventDefault(); dossierSlice = 'T12'; dossierLens = 'ALL'; openDossier('EALS-001'); return; }
   const hcBtn = tgt.closest('[data-home-contrasts]');
   if(hcBtn){ e.preventDefault(); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); return; }
-  const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : ''));
+  const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : (activeTab==='updates' ? 'Updates' : '')));
   const reBtn = tgt.closest('[data-open-rep-ev]');
   if(reBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ev', reBtn.getAttribute('data-open-rep-ev'), curRepFrom(), activeTab); return; }
   const rrBtn = tgt.closest('[data-open-rep-run]');
@@ -1129,7 +1044,7 @@ document.addEventListener('click', e => {
   const retIvBtn = tgt.closest('[data-return-intervals]');
   if(retIvBtn){ e.preventDefault(); jumpToIntervals(retIvBtn.getAttribute('data-return-intervals')||''); return; }
   const retUpdBtn = tgt.closest('[data-return-updates]');
-  if(retUpdBtn){ e.preventDefault(); pendingScrollId = 'upd-card'; switchTab('home', 'push', defaultHashForCurrentState() === '#home' ? '#updates' : ''); return; }
+  if(retUpdBtn){ e.preventDefault(); pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push'); return; }
   const rmBtn = tgt.closest('[data-rep-mode]');
   if(rmBtn){
     e.preventDefault();
@@ -1214,7 +1129,7 @@ document.addEventListener('keydown', e => {
   const act = document.activeElement;
   const tag = act && act.tagName ? String(act.tagName).toUpperCase() : '';
   if(act && act.dataset && act.dataset.tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){
-    const tabs = ['home','portfolio','dossiers','intervals','replication'];
+    const tabs = ['home','portfolio','dossiers','intervals','replication','updates'];
     const ti = tabs.indexOf(act.dataset.tab);
     if(ti >= 0){
       e.preventDefault();
@@ -1259,6 +1174,24 @@ document.addEventListener('keydown', e => {
     if(moveRow('data-select-cand', 'p-tbody', v => selectCand(v, false))) return;
     if(moveRow('data-select-iv', 'iv-tbody', v => selectInterval(v, false))) return;
     if(moveRow('data-rep-select', 'rep-tbody', v => { selectedRepKey = v; renderReplicationWorkbench(); commitHistory('replace'); })) return;
+    const uOpt = rawA && rawA.closest ? rawA.closest('[data-select-upd]') : null;
+    if(uOpt && rawA === uOpt){
+      const ul = document.getElementById('upd-list');
+      if(ul){
+        const uList = Array.from(ul.querySelectorAll('[data-select-upd]'));
+        const ui = uList.indexOf(uOpt);
+        const uNext = ui >= 0 ? uList[ui + step] : null;
+        if(uNext){
+          e.preventDefault();
+          const uv = uNext.getAttribute('data-select-upd');
+          selectUpdate(uv, false);
+          commitHistory('replace');
+          const uf = ul.querySelector('[data-select-upd="' + uv + '"]');
+          if(uf && uf.focus) uf.focus();
+          return;
+        }
+      }
+    }
   }
   if(e.key !== 'Enter' && e.key !== ' ') return;
   const raw = e.target;
@@ -1269,7 +1202,9 @@ document.addEventListener('keydown', e => {
   const cRow = raw && raw.closest ? raw.closest('tr[data-select-cand]') : null;
   if(cRow && raw === cRow){ e.preventDefault(); selectCand(cRow.getAttribute('data-select-cand'), true); return; }
   const ivRow = raw && raw.closest ? raw.closest('tr[data-select-iv]') : null;
-  if(ivRow && raw === ivRow){ e.preventDefault(); selectInterval(ivRow.getAttribute('data-select-iv'), true); }
+  if(ivRow && raw === ivRow){ e.preventDefault(); selectInterval(ivRow.getAttribute('data-select-iv'), true); return; }
+  const uRowK = raw && raw.closest ? raw.closest('[data-select-upd]') : null;
+  if(uRowK && raw === uRowK){ e.preventDefault(); selectUpdate(uRowK.getAttribute('data-select-upd') || '', true); }
 });
 ['p-search','p-origin','p-dec','p-tier','p-sort'].forEach(id => {
   const el = document.getElementById(id);
@@ -1288,7 +1223,11 @@ if(repS) repS.addEventListener('input', () => { renderReplicationWorkbench(); co
 const repF = document.getElementById('rep-filter');
 if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); commitHistory('replace'); });
 const updS = document.getElementById('upd-search');
-if(updS) updS.addEventListener('input', () => { renderUpdatesLog(); commitHistory('replace'); });
+if(updS) updS.addEventListener('input', () => { if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); });
+const updRel = document.getElementById('upd-release');
+if(updRel) updRel.addEventListener('change', e => { activeUpdRel = e.target.value || 'ALL'; if(activeUpdRel !== 'ALL') expandedUpdReleases[activeUpdRel] = true; renderUpdatesWorkbench(); commitHistory('replace'); });
+const updCat = document.getElementById('upd-cat');
+if(updCat) updCat.addEventListener('change', e => { activeUpdCat = e.target.value || 'ALL'; if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); });
 const sbBody = document.getElementById('sandbox-body');
 if(sbBody){
   const onSbEvent = e => {

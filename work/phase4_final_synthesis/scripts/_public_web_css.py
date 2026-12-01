@@ -18,6 +18,7 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
   --success: #166534;
   --warning: #92400e;
   --error: #b91c1c;
+  --hit-bg: #fef08a;
   --tw-ring-color: var(--primary);
 }
 @media (prefers-color-scheme: dark) {
@@ -36,6 +37,7 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
     --success: #34d399;
     --warning: #fbbf24;
     --error: #f87171;
+    --hit-bg: rgba(250, 204, 21, 0.28);
     --tw-ring-color: var(--primary);
   }
 }
@@ -54,6 +56,7 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
   --success: #34d399;
   --warning: #fbbf24;
   --error: #f87171;
+  --hit-bg: rgba(250, 204, 21, 0.28);
   --tw-ring-color: var(--primary);
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
@@ -63,7 +66,9 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
-abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 2px; cursor: help; }
+abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; cursor: help; }
+abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--foreground); }
+mark.upd-hit { background-color: var(--hit-bg); color: var(--foreground); border-radius: 2px; padding: 0 2px; }
 b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
 button, select { text-transform: none; }
@@ -96,7 +101,7 @@ def _esc_sel(cls: str) -> str:
 def _rule_for_base(b: str) -> tuple[int, str, str]:
     """Return (priority_order, suffix_selector, declarations) or raise ValueError."""
     static_map: dict[str, tuple[int, str]] = {
-        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""),
+        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "upd-hit": (1, ""),
         "antialiased": (5, "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale"),
         "block": (10, "display:block"), "inline": (10, "display:inline"), "inline-block": (10, "display:inline-block"),
         "flex": (10, "display:flex"), "grid": (10, "display:grid"), "table-cell": (10, "display:table-cell"),
@@ -128,12 +133,13 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "max-h-[calc(100vh-1.5rem)]": (26, "max-height:calc(100vh - 1.5rem)"),
         "overflow-hidden": (28, "overflow:hidden"), "overflow-x-auto": (28, "overflow-x:auto"), "overflow-y-auto": (28, "overflow-y:auto"),
         "truncate": (28, "overflow:hidden;text-overflow:ellipsis;white-space:nowrap"),
+        "line-clamp-2": (28, "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"),
         "break-words": (28, "overflow-wrap:break-word"), "break-all": (28, "word-break:break-all"), "whitespace-nowrap": (28, "white-space:nowrap"),
         "list-disc": (29, "list-style-type:disc"),
         "rounded-sm": (40, "border-radius:0.125rem"), "rounded": (40, "border-radius:0.25rem"),
         "rounded-lg": (40, "border-radius:0.5rem"), "rounded-full": (40, "border-radius:9999px"),
         "border": (42, "border-width:1px"), "border-2": (43, "border-width:2px"),
-        "border-t": (44, "border-top-width:1px"), "border-r": (44, "border-right-width:1px"), "border-b": (44, "border-bottom-width:1px"),
+        "border-t": (44, "border-top-width:1px"), "border-r": (44, "border-right-width:1px"), "border-b": (44, "border-bottom-width:1px"), "border-l": (44, "border-left-width:1px"),
         "border-b-0": (45, "border-bottom-width:0px"), "border-l-2": (45, "border-left-width:2px"), "border-l-4": (45, "border-left-width:4px"),
         "border-dashed": (46, "border-style:dashed"), "border-collapse": (46, "border-collapse:collapse"),
         "font-mono": (55, 'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace'),

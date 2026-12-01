@@ -441,7 +441,20 @@ function formatProseParas(raw, ctx, gapCls='space-y-2', toneCls='text-[var(--for
         const hdr = hdrColon > 0 ? rawBody.slice(0, hdrColon + 1).trim() : '';
         const remB = hdrColon > 0 ? rawBody.slice(hdrColon + 1).trim() : rawBody;
         const semiSubs = splitTopClauses(remB, /;\\s+/);
-        const subs = semiSubs.length >= 2 ? semiSubs : splitTopSentences(remB);
+        let subs = [];
+        if(semiSubs.length >= 2){
+          for(const ss of semiSubs){
+            if(ss.length >= 260){
+              const sents = splitTopSentences(ss);
+              if(sents.length >= 2) subs.push(...sents);
+              else subs.push(ss);
+            } else {
+              subs.push(ss);
+            }
+          }
+        } else {
+          subs = splitTopSentences(remB);
+        }
         if(subs.length >= 2){
           return `<li class="flex items-baseline gap-2"><span class="font-mono font-semibold text-[var(--primary)] shrink-0">(${num})</span><div class="min-w-0 break-words">${hdr ? `<strong class="font-semibold text-[var(--foreground)]">${escLink(hdr, ctx)}</strong>` : ''}<ul class="list-disc pl-4 space-y-1 mt-1">${subs.map(sb => `<li class="break-words">${formatBulletBody(sb, ctx)}</li>`).join('')}</ul></div></li>`;
         }

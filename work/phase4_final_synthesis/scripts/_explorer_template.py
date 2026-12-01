@@ -7,7 +7,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <title>ExploreALS v2.4: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
-  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
+  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}mark.upd-hit{background:var(--hit-bg,#fef08a);color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
@@ -21,18 +21,19 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           </div>
           <div id="hdr-sub">
             <p class="text-[var(--muted-foreground)] text-xs mt-1">Independent computational triage of __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across __N_DATASETS__ open human &amp; preclinical datasets<span class="hidden sm:inline"> (Mendelian/GWAS genetics, TDP-43 cryptic splicing &amp; polyadenylation, spatial/snRNA/subcellular omics, CSF proteomics, clinical trial subgroups &amp; patient iPSC-MN screens)</span> &middot; __N_SUB__ complex/panel subunits &middot; __N_CIS__ 1-based GRCh38 cis-regulatory target windows</p>
-            <p class="text-[var(--muted-foreground)] text-xs mt-1">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:helloimra@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">helloimra@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">github.com/helloimra/ExploreALS &nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
+            <p class="text-[var(--muted-foreground)] text-xs mt-1">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:helloimra@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">helloimra@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0"><!-- THEME_TOGGLE_SLOT --></div>
       </div>
       <div class="pt-2 border-t border-[var(--card-border)]">
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto" id="tab-bar" role="tablist" aria-label="Explorer Views">
-          <button id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="view-home" data-tab="home" class="tab-btn col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home &middot; Updates</span></button>
+          <button id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="view-home" data-tab="home" class="tab-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
           <button id="tab-btn-portfolio" type="button" role="tab" aria-selected="false" aria-controls="view-portfolio" data-tab="portfolio" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">1. Triage Table (__N_PORT__)</button>
           <button id="tab-btn-dossiers" type="button" role="tab" aria-selected="false" aria-controls="view-dossiers" data-tab="dossiers" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">2. Candidate Reports (__N_PORT__)</button>
           <button id="tab-btn-intervals" type="button" role="tab" aria-selected="false" aria-controls="view-intervals" data-tab="intervals" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">3. Splice Windows (__N_CIS__)</button>
           <button id="tab-btn-replication" type="button" role="tab" aria-selected="false" aria-controls="view-replication" data-tab="replication" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">4. Replication</button>
+          <button id="tab-btn-updates" type="button" role="tab" aria-selected="false" aria-controls="view-updates" data-tab="updates" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">5. Research Log (__N_UPD__)</button>
         </div>
       </div>
     </div>
@@ -115,29 +116,7 @@ __HOME_MONO_PILLS__
           </div>
         </div>
 
-        <div id="upd-card" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-sm font-semibold text-[var(--foreground)]">Living Research Log &middot; Trial &amp; Literature Updates</h2>
-                <span id="upd-count" role="status" aria-live="polite" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
-              </div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Chronological record of post-release clinical trial readouts, newly published studies, and quantitative PK-PD/survival model revisions. <em>Historical entries preserve point-in-time ranks; program pills show current portfolio ranks.</em></p>
-            </div>
-            <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] shrink-0 cursor-pointer">&darr; Updates (CSV)</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-upd-cat="ALL" class="px-2 py-1 rounded border font-mono text-xs cursor-pointer">All</button>
-            <button type="button" data-upd-cat="CLINICAL_TRIAL" class="px-2 py-1 rounded border font-mono text-xs cursor-pointer">&bull; Clinical / Trial</button>
-            <button type="button" data-upd-cat="LITERATURE_INGESTION" class="px-2 py-1 rounded border font-mono text-xs cursor-pointer">&#9670; New Literature</button>
-            <button type="button" data-upd-cat="MODEL_REVISION" class="px-2 py-1 rounded border font-mono text-xs cursor-pointer">&#9671; Model / Re-Analysis</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="upd-search" aria-label="Search living research updates" type="text" placeholder="Filter by ID (e.g. EALS-030, EALS-001), gene, trial NCT, PMID..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[180px] text-[var(--foreground)]" />
-            <button type="button" data-reset-updates="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
-          </div>
-          <div id="upd-feed" class="space-y-2.5 max-h-[74vh] overflow-y-auto pr-1"></div>
-        </div>
+        <div id="home-upd-digest" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3"></div>
       </div>
     </div>
 
@@ -365,7 +344,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <span class="font-mono font-semibold text-xs text-[var(--warning)]">LEVEL 3 &middot; REBUILD EXPLORER &amp; MONOGRAPHS</span>
             <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">Zero-CDN</span>
           </div>
-          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 5-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
+          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 6-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
             <span class="truncate">uv run python scripts/build_explorer.py --public-docs-only</span>
             <button type="button" data-copy-cmd="uv run python scripts/build_explorer.py --public-docs-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
@@ -478,6 +457,44 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       </details>
     </div>
 
+    <div id="view-updates" role="tabpanel" aria-labelledby="tab-btn-updates" class="hidden space-y-3">
+      <div id="upd-filter-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by outcome scope">
+            <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Outcome:</span>
+            <button type="button" data-upd-scope="ALL" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">All (__N_UPD__)</button>
+            <button type="button" data-upd-scope="PORTFOLIO_CHANGE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9733; Portfolio Changes (__N_UPD_CHG__)</button>
+            <button type="button" data-upd-scope="REGISTRY_GATE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9672; Catalog &amp; Fixes (__N_UPD_REG__)</button>
+            <button type="button" data-upd-scope="CONFIRMED_AUDIT" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9675; Audits &amp; Watches (__N_UPD_AUD__)</button>
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            <span id="upd-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
+            <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">&darr; Updates (CSV)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search ID (e.g. EALS-030, EALS-001), gene, trial NCT, PMID..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+          <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+            <option value="ALL">Release: All (__N_UPD__)</option>
+          </select>
+          <select id="upd-cat" aria-label="Filter by update source type" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+            <option value="ALL">Source: All</option>
+            <option value="CLINICAL_TRIAL">Clinical / Trial</option>
+            <option value="LITERATURE_INGESTION">New Literature</option>
+            <option value="MODEL_REVISION">Model / Re-Analysis</option>
+          </select>
+          <button type="button" data-reset-updates="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">Living Research Log &middot; <span class="italic">Historical entries preserve point-in-time snapshot ranks; clickable program chips reflect current portfolio ranks.</span></div>
+      </div>
+      <div id="upd-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
+          <div id="upd-list" role="listbox" aria-label="Living Research Log entries" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto"></div>
+        </div>
+        <div id="upd-detail" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden"></div>
+      </div>
+    </div>
+
     <section aria-label="Attribution, AI Methodology and Research Disclaimer" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="space-y-1">
@@ -521,7 +538,12 @@ def render_explorer_html_shell(
     ds_rows: list[dict[str, str]] | None = None,
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
+    from _living_updates_display import UPDATES_DISPLAY
     from _public_taxonomy import EVIDENCE_COHORT_BY_EALS, resolve_cis_mechanism
+
+    n_upd_chg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "PORTFOLIO_CHANGE")
+    n_upd_reg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "REGISTRY_GATE")
+    n_upd_aud = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "CONFIRMED_AUDIT")
 
     ordered = sorted(port_rows, key=lambda r: int(r["unified_rank"]))
     rk_by_acc = {r["accession_id"]: r["unified_rank"] for r in ordered}
@@ -606,6 +628,9 @@ def render_explorer_html_shell(
         "<!-- __SHA12_STAMP__ -->": f"<!-- {sha_stamp} -->",
         "__UPD_COUNT__": f"{n_updates} / {n_updates}",
         "__N_UPD__": str(n_updates),
+        "__N_UPD_CHG__": str(n_upd_chg),
+        "__N_UPD_REG__": str(n_upd_reg),
+        "__N_UPD_AUD__": str(n_upd_aud),
         "__N_PORT__": str(n_port),
         "__N_NON_DROP__": str(n_port - n_drop),
         "__N_SUB__": str(n_sub),

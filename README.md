@@ -1,6 +1,6 @@
 # ExploreALS v2.4: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
 
-**Live Interactive Explorer (5 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
+**Live Interactive Explorer (6 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
 **Author:** Ricardo Agoga · [helloimra@proton.me](mailto:helloimra@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
@@ -27,7 +27,7 @@ uv run python scripts/reproduce_all.py --flagship-only
 uv run python scripts/fetch_open_datasets.py --list
 uv run python scripts/fetch_open_datasets.py --source release
 
-# Level 3 (~2s): Rebuild zero-CDN 5-view Explorer & 8 Monographs into docs/
+# Level 3 (~2s): Rebuild zero-CDN 6-view Explorer & 8 Monographs into docs/
 uv run python scripts/build_explorer.py --public-docs-only
 ```
 

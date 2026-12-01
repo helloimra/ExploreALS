@@ -958,8 +958,9 @@ def verify_phase4_gates(
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
-                'id="tab-btn-home"', 'id="view-home"', "const DATA_UPDATES =", "Living Research Log",
-                "CONVENTIONAL / SINGLE-ASSAY VIEW", "MULTI-MODAL RE-ANALYSIS",
+                'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
+                "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
+                "5. Research Log (35)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; VALIDATION GATE IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:

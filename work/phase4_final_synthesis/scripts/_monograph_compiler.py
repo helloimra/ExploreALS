@@ -135,7 +135,7 @@ def write_standalone_monographs(
             f"<!-- {sha_stamp} -->",
             '<html lang="en"><head><meta charset="UTF-8" />',
             f"<title>ExploreALS Monograph: #{r['rk']} {r['name']} ({cid})</title>",
-            "<style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}</style>",
+            "<style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}</style>",
             '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script></head>',
             '<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">',
             '  <div class="max-w-[1440px] mx-auto pb-4">',

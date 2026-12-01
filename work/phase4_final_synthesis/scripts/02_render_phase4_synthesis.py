@@ -36,6 +36,8 @@ from _monograph_compiler import compile_monograph_bundle, write_standalone_monog
 from _dossier_js_svg_core import DOSSIER_JS_SVG_CORE  # noqa: E402
 from _dossier_js_svg_custom import DOSSIER_JS_SVG_CUSTOM  # noqa: E402
 from _dossier_js_view import DOSSIER_JS_VIEW  # noqa: E402
+from _living_updates_display import RELEASE_META, UPDATES_DISPLAY  # noqa: E402
+from _updates_tab_js import UPDATES_TAB_JS  # noqa: E402
 from _replication_payload_builder import build_replication_payloads  # noqa: E402
 from _replication_sandboxes_js import REPLICATION_SANDBOXES_JS  # noqa: E402
 from _replication_tab_js import REPLICATION_TAB_JS  # noqa: E402
@@ -233,23 +235,33 @@ def main() -> None:
     stat_rows = _read_csv("statistical_models_and_contrasts.csv")
     ovl_rows = _read_csv("cohort_overlap_map.csv")
     upd_rows = _read_csv("living_evidence_updates.csv")
-    js_updates = [
-        {
-            "id": u["update_id"],
-            "dt": u["date_iso"],
-            "tag": u["release_tag"],
-            "cat": u["update_category"],
-            "ids": [legacy_to_accession(x.strip()) for x in u["affected_ids"].split(";") if x.strip()],
-            "imp": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["decision_impact"]))),
-            "hdr": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["headline"]))),
-            "pre": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["prior_state_or_assumption"]))),
-            "post": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["new_evidence_or_revision"]))),
-            "cons": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["portfolio_and_gate_consequence"]))),
-            "srcs": [x.strip() for x in u["primary_sources"].split(";") if x.strip()],
-            "ancs": [x.strip() for x in u["verification_anchor"].split(";") if x.strip()],
-        }
-        for u in upd_rows
-    ]
+    js_updates = []
+    for u in upd_rows:
+        uid = u["update_id"]
+        disp = UPDATES_DISPLAY.get(uid)
+        assert disp is not None, f"Missing display projection in _living_updates_display.py for {uid}"
+        js_updates.append(
+            {
+                "id": uid,
+                "dt": u["date_iso"],
+                "tag": u["release_tag"],
+                "cat": u["update_category"],
+                "sc": disp["sc"],
+                "shdr": disp["shdr"],
+                "dlt": disp["dlt"],
+                "tk": disp["tk"],
+                "plbl": disp["plbl"],
+                "sv": disp["sv"],
+                "ids": [legacy_to_accession(x.strip()) for x in u["affected_ids"].split(";") if x.strip()],
+                "imp": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["decision_impact"]))),
+                "hdr": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["headline"]))),
+                "pre": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["prior_state_or_assumption"]))),
+                "post": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["new_evidence_or_revision"]))),
+                "cons": polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(u["portfolio_and_gate_consequence"]))),
+                "srcs": [x.strip() for x in u["primary_sources"].split(";") if x.strip()],
+                "ancs": [x.strip() for x in u["verification_anchor"].split(";") if x.strip()],
+            }
+        )
 
     runs = _read_csv("analysis_runs.csv")
     run_cols = list(runs[0].keys())
@@ -307,6 +319,7 @@ def main() -> None:
         f"const DATA_FORMULAS = {_safe_json_for_script(js_formulas)};",
         f"const DATA_OVERLAP = {_safe_json_for_script(js_overlap)};",
         f"const DATA_UPDATES = {_safe_json_for_script(js_updates)};",
+        f"const DATA_RELEASE_META = {_safe_json_for_script(RELEASE_META)};",
     ])
     st = summary["registry_sha12"]
     sha_stamp = (
@@ -335,6 +348,7 @@ def main() -> None:
         + DOSSIER_JS_SVG_CORE
         + DOSSIER_JS_SVG_CUSTOM
         + DOSSIER_JS_VIEW
+        + UPDATES_TAB_JS
         + REPLICATION_TAB_JS
         + REPLICATION_SANDBOXES_JS
         + EXPLORER_JS_TABS234

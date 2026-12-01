@@ -37,7 +37,7 @@ function renderRepInspector(isEmpty=false){
       ? `<button type="button" data-return-portfolio="${esc(repReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(repReturnDossier)} in Triage Table</button>`
       : (repReturnTab === 'intervals'
         ? `<button type="button" data-return-intervals="${esc(repReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(repReturnDossier)} in Splice Windows</button>`
-        : (repReturnTab === 'home'
+        : ((repReturnTab === 'home' || repReturnTab === 'updates')
           ? `<button type="button" data-return-updates="1" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to Living Research Log</button>`
           : `<button type="button" data-open-dossier="${esc(repReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Return to ${esc(repReturnDossier)} Report</button>`)))
     : '';
@@ -119,7 +119,7 @@ function renderRepInspector(isEmpty=false){
 
 function openReplicationTarget(kind, key, fromDossier='', fromTab='', historyMode='push'){
   if(fromTab !== 'replication'){
-    if(fromTab === 'home'){ repReturnDossier = 'Updates'; repReturnTab = 'home'; }
+    if(fromTab === 'home' || fromTab === 'updates'){ repReturnDossier = 'Updates'; repReturnTab = 'updates'; }
     else if(fromDossier){ repReturnDossier = fromDossier; repReturnTab = fromTab || 'dossiers'; }
     else { repReturnDossier = ''; repReturnTab = 'dossiers'; }
   }
@@ -157,11 +157,11 @@ function rowsToCsv(rows){
 function exportRegistryBlob(which){
   const builders = {
     updates: ['exploreals_living_updates.csv', () => (typeof DATA_UPDATES !== 'undefined' ? DATA_UPDATES : []).map(u => ({
-      update_id:u.id, release_tag:u.tag, date_iso:u.dt, category:u.cat, affected_ids:u.ids.join(';'),
+      update_id:u.id, date_iso:u.dt, release_tag:u.tag, update_category:u.cat, affected_ids:u.ids.join(';'),
       decision_impact:u.imp, headline:u.hdr,
-      conventional_view:u.pre, multimodal_reanalysis:u.post,
-      portfolio_impact:u.cons, primary_sources:u.srcs.join(';'),
-      verification_anchors:u.ancs.join(';')
+      prior_state_or_assumption:u.pre, new_evidence_or_revision:u.post,
+      portfolio_and_gate_consequence:u.cons, primary_sources:u.srcs.join(';'),
+      verification_anchor:u.ancs.join(';')
     }))],
     portfolio: ['exploreals_triage_portfolio.csv', () => DATA_PORT.map(r => ({
       priority_rank:r.rk, evidence_rank:r.brk, accession_id:r.id, primary_symbol:r.sym,
