@@ -79,6 +79,7 @@ button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; ba
 button, select { text-transform: none; }
 input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+details > summary.flex::-webkit-details-marker { display: none; }
 details > summary.flex > span:first-child::before { content: "\25B8\00A0"; }
 details[open] > summary.flex > span:first-child::before { content: "\25BE\00A0"; }
 table { border-collapse: collapse; width:100%; text-indent: 0; border-color: inherit; }
@@ -239,7 +240,6 @@ svg { display: block; vertical-align: middle; }
 .border-\[var\(--primary\)\] {border-color:var(--primary)}
 .border-\[var\(--success\)\] {border-color:var(--success)}
 .border-\[var\(--warning\)\] {border-color:var(--warning)}
-.border-l-\[var\(--background\)\] {border-left-color:var(--background)}
 .border-l-\[var\(--error\)\] {border-left-color:var(--error)}
 .border-l-\[var\(--muted-foreground\)\] {border-left-color:var(--muted-foreground)}
 .border-l-\[var\(--primary\)\] {border-left-color:var(--primary)}
@@ -319,7 +319,7 @@ svg { display: block; vertical-align: middle; }
   .sm\:col-span-2 {grid-column:span 2 / span 2}
   .sm\:w-auto {width:auto}
   .sm\:pb-0 {padding-bottom:0px}
-  .sm\:text-base {font-size:1rem;line-height:1.5rem}
+  .sm\:text-lg {font-size:1.125rem;line-height:1.75rem}
   .sm\:text-sm {font-size:0.875rem;line-height:1.25rem}
 }
 @media (min-width: 768px) {
@@ -338,7 +338,9 @@ svg { display: block; vertical-align: middle; }
   .lg\:hidden {display:none}
   .lg\:absolute {position:absolute}
   .lg\:relative {position:relative}
+  .lg\:sticky {position:sticky}
   .lg\:inset-0 {inset:0px}
+  .lg\:top-3 {top:0.75rem}
   .lg\:flex-1 {flex:1 1 0%}
   .lg\:flex-col {flex-direction:column}
   .lg\:items-start {align-items:flex-start}
@@ -351,6 +353,7 @@ svg { display: block; vertical-align: middle; }
   .lg\:col-span-8 {grid-column:span 8 / span 8}
   .lg\:min-h-0 {min-height:0px}
   .lg\:min-w-0 {min-width:0px}
+  .lg\:max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
   .lg\:min-h-\[520px\] {min-height:520px}
   .lg\:max-h-none {max-height:none}
   .lg\:overflow-hidden {overflow:hidden}
@@ -1590,7 +1593,7 @@ function splitTopClauses(raw, sepRe){
 }
 function capClause(c){
   if(!c) return '';
-  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|siRNA|lncRNA|miRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
+  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|i3LMN|iNeuron|iMGL|iMicroglia|cADPR|cART|cfDNA|cGAS|cis-|altSFPQ|dHNN|dHMN|eIF2B|eEPSC|mEPSC|mNETT|mRNA|snRNA|snATAC|siRNA|lncRNA|miRNA|mtDNA|mSOD1|gC1q|hE06|hiPSC|ld-IL|p-tau|pQTL|mQTL|pLDDT|pSer|sCD25|sGPNMB|scAAV|ssAAV|scFv|smASO|smKCNQ2|tU7|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|chr[0-9XY]|p\.[A-Z]|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
 }
 function formatGateList(rawStr, ctx, isKill){
   const raw = String(rawStr || '').trim();
@@ -1656,7 +1659,7 @@ function splitTopSentences(s){
   for(let i = 0; i < txt.length - 2; i++){
     if(txt[i] === '.' && dp[i] === 0 && txt[i + 1] === ' ' && /[A-Z0-9]/.test(txt[i + 2])){
       const pre = txt.slice(Math.max(start, i - 14), i);
-      if(/(?:^|[\s(])(?:et al|vs|Fig|Figs|Suppl|Table|No|Dr|St|e\.g|i\.e)$/i.test(pre) || /(?:^|[\s(])[A-Z]$/.test(pre)) continue;
+      if(/(?:^|[\s(])(?:et al|vs|cf|incl|approx|Fig|Figs|Suppl|Table|No|Dr|St|e\.g|i\.e)$/i.test(pre) || /(?:^|[\s(])[A-Z]$/.test(pre)) continue;
       const seg = txt.slice(start, i + 1).trim();
       if(seg.length >= 30){
         out.push(seg);

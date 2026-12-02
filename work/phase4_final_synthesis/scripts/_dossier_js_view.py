@@ -300,7 +300,7 @@ function splitTopClauses(raw, sepRe){
 }
 function capClause(c){
   if(!c) return '';
-  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|iNeuron|iMGL|cADPR|mRNA|snRNA|siRNA|lncRNA|miRNA|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
+  return (/^[a-z]/.test(c) && !/^(?:pLI|q48|rs\\d|tSTMN2|sST2|sALS|fALS|iPSC|i3Neuron|i3LMN|iNeuron|iMGL|iMicroglia|cADPR|cART|cfDNA|cGAS|cis-|altSFPQ|dHNN|dHMN|eIF2B|eEPSC|mEPSC|mNETT|mRNA|snRNA|snATAC|siRNA|lncRNA|miRNA|mtDNA|mSOD1|gC1q|hE06|hiPSC|ld-IL|p-tau|pQTL|mQTL|pLDDT|pSer|sCD25|sGPNMB|scAAV|ssAAV|scFv|smASO|smKCNQ2|tU7|dPSI|ddPCR|dPCR|qPCR|eQTL|sQTL|pNfH|pTDP-43|pSTAT|hSOD1|hUNC13A|rASO|rhIL|chr[0-9XY]|p\\.[A-Z]|[npqr]=)/.test(c)) ? (c[0].toUpperCase() + c.slice(1)) : c;
 }
 function formatGateList(rawStr, ctx, isKill){
   const raw = String(rawStr || '').trim();
@@ -366,7 +366,7 @@ function splitTopSentences(s){
   for(let i = 0; i < txt.length - 2; i++){
     if(txt[i] === '.' && dp[i] === 0 && txt[i + 1] === ' ' && /[A-Z0-9]/.test(txt[i + 2])){
       const pre = txt.slice(Math.max(start, i - 14), i);
-      if(/(?:^|[\\s(])(?:et al|vs|Fig|Figs|Suppl|Table|No|Dr|St|e\\.g|i\\.e)$/i.test(pre) || /(?:^|[\\s(])[A-Z]$/.test(pre)) continue;
+      if(/(?:^|[\\s(])(?:et al|vs|cf|incl|approx|Fig|Figs|Suppl|Table|No|Dr|St|e\\.g|i\\.e)$/i.test(pre) || /(?:^|[\\s(])[A-Z]$/.test(pre)) continue;
       const seg = txt.slice(start, i + 1).trim();
       if(seg.length >= 30){
         out.push(seg);

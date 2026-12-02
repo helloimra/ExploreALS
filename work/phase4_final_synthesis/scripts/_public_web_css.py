@@ -74,6 +74,7 @@ button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; ba
 button, select { text-transform: none; }
 input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+details > summary.flex::-webkit-details-marker { display: none; }
 details > summary.flex > span:first-child::before { content: "\\25B8\\00A0"; }
 details[open] > summary.flex > span:first-child::before { content: "\\25BE\\00A0"; }
 table { border-collapse: collapse; width:100%; text-indent: 0; border-color: inherit; }
@@ -141,6 +142,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "border": (42, "border-width:1px"), "border-2": (43, "border-width:2px"),
         "border-t": (44, "border-top-width:1px"), "border-r": (44, "border-right-width:1px"), "border-b": (44, "border-bottom-width:1px"), "border-l": (44, "border-left-width:1px"),
         "border-b-0": (45, "border-bottom-width:0px"), "border-l-2": (45, "border-left-width:2px"), "border-l-4": (45, "border-left-width:4px"),
+        "border-l-transparent": (48, "border-left-color:transparent"),
         "border-dashed": (46, "border-style:dashed"), "border-collapse": (46, "border-collapse:collapse"),
         "font-mono": (55, 'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace'),
         "text-xs": (56, "font-size:0.75rem;line-height:1.125rem"), "text-sm": (56, "font-size:0.875rem;line-height:1.25rem"),

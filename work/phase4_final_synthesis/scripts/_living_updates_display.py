@@ -13,7 +13,7 @@ RELEASE_META: list[dict[str, object]] = [
         "dt": "2026-12-01",
         "scope": "CONFIRMED_AUDIT",
         "badge": "0 Tier Changes",
-        "summary": "6 late-2026 trial, brain pQTL, splicing, inflammasome, and EV/TMT physics audits; all 56 verdicts held.",
+        "summary": "6 late-2026 trial, brain pQTL, splicing, inflammasome, and EV/TMT assay-artifact audits; all 56 verdicts held.",
     },
     {
         "tag": "v2.3.0",
@@ -26,8 +26,8 @@ RELEASE_META: list[dict[str, object]] = [
         "tag": "v2.2.0",
         "dt": "2026-11-30",
         "scope": "PORTFOLIO_CHANGE",
-        "badge": "+6 Windows · Arm A Retired",
-        "summary": "Expanded splice windows (29\u219235), retired Baricitinib Arm A, scoped YKT6 restoration-only, fixed CTR20253552.",
+        "badge": "+6 Windows · Baricitinib Retired",
+        "summary": "Expanded splice windows (29\u219235), retired oral baricitinib (2-4 mg), scoped YKT6 to restoration only, corrected trial ID CTR20253552 (SIR4156 vs. SIR2501).",
     },
     {
         "tag": "v2.1.0",
@@ -117,7 +117,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-12-01-05": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Plasma GLAST+ EV Bias, TMT Closure Physics, and 6-Regime PD Matrix",
+        "shdr": "Plasma GLAST+ EV Bias, TMT Normalization Closure, and 6-Regime PD Matrix",
         "dlt": ["EV Batch Confounded", "3/3 CSF CHIT1", "6-Regime PD Matrix"],
         "tk": "Re-analysis uncovers severe biorepository batch confounding and CD81 denominator collapse in plasma GLAST+ EV assays, alongside constant-sum reporter closure in TMT CSF proteomics. CSF CHIT1 and CHI3L2 replicate 3/3 across sex and albumin models while cross-sectional MS NPTX2 remains heterogeneous, reinforcing EALS-017 and EALS-031 while barring unvalidated EV ratios as standalone CNS surrogates.",
         "plbl": "Prior Biomarker Assumptions",
@@ -161,7 +161,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sv": [
             "TARDBP-SFPQ & Cryptic RT-qPCR: Intron Retention Holds; STMN2 42x vs. UNC13A 1.1x Ceiling",
             "SLITRK2 Scoped Strictly to FUS-ALS: Unreplicated in Sporadic Bulk/Exomes (Ruf Nominal Only)",
-            "XL20, JRMS/KPNB1 & 6-PDB NAMPT: Unproven Human Splice Rescue & Obligate Homodimer Physics",
+            "XL20, JRMS/KPNB1 & 6-PDB NAMPT: Unproven Human Splice Rescue & Obligate Homodimer Geometry",
         ],
     },
     "UPD-2026-12-01-01": {
@@ -178,7 +178,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-30-09": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "20-Trial Cross-Modality Benchmark Calibrates NfL and Shared-Placebo Physics",
+        "shdr": "20-Trial Cross-Modality Benchmark Calibrates NfL and Shared-Placebo Overlap",
         "dlt": ["0/26 Trial Shifts", "20 Trials Benchmarked", "9 Pipeline Watches"],
         "tk": "Benchmarking 20 ALS Phase 2/3 trials separates modality-specific NfL responses from shared-placebo overlap (90.6% between HEALEY Regimens F and G) and crossover bias in open-label survival claims. Zero of 26 monitored clinical trials changed status as of Nov 30, 2026, syncing DNL343 regimen-only NfL onto EALS-009.",
         "plbl": "Prior Clinical Calibration Gaps",
@@ -220,7 +220,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "3-PDB NAMPT and 6-Receptor JAK1/TYK2 Reviews Hold NAD+ and EALS-019 Bounds",
         "dlt": ["0 Tier Changes", "3-PDB NAMPT Map", "JAK1/TYK2 Trade-Off"],
-        "tk": "Three-structure NAMPT crystallography and multi-omic salvage checks keep intracellular NAMPT activation exploratory behind axonal NMNAT2/SARM1 coupling tests, following CNM-Au8 HEALEY futility. Six-receptor neuroimmune profiling frames EALS-019 Arm B around an explicit JAK1 vs. TYK2 IFNAR-PSMB8 safety trade-off without tier changes.",
+        "tk": "Three-structure NAMPT crystallography and multi-omic salvage checks keep intracellular NAMPT activation exploratory behind axonal NMNAT2/SARM1 coupling tests, following CNM-Au8 HEALEY futility. Six-receptor neuroimmune profiling frames selective brain-penetrant JAK1/TYK2 (EALS-019) around an explicit IFNAR-PSMB8 safety trade-off without tier changes.",
         "plbl": "Prior NAD+ & Neuroimmune Questions",
         "sv": [
             "NAD+ Clinical Calibration: CNM-Au8 Futility Sets Bar for Bioenergetic Modulators",
@@ -251,14 +251,14 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sv": [
             "GSE330224 Visium QC & Non-MT DESeq2: Retracts MTC L5 Inflation; Preserves Lumbar Signals",
             "Takeuchi & Zelic Non-NYGC snRNA: 0/1,580 Perm-FDR Hits; Capillary-to-Venule Zonation Shift",
-            "BBB OATP1A2/ABCC5 Transport Physics: Retires mRNA Shifts as Active Oral-Drug PK Barrier",
+            "BBB OATP1A2/ABCC5 Transport Limits: Retires mRNA Shifts as Active Oral-Drug PK Barrier",
         ],
     },
     "UPD-2026-11-30-03": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "European CSF DIA Replicates Glial Chitinases; Flags Hemolysis and Muscle Leakage",
         "dlt": ["0 Blind Additions", "UK CSF CHIT1/GPNMB", "Muscle Plasma OR=3.38"],
-        "tk": "Independent UK 4-arm CSF DIA replicates symptomatic CHIT1/GPNMB/CHI3L1/CHI3L2 elevation alongside null CSF CXCL10, reinforcing EALS-017 and EALS-019 Arm A retirement. Sorted-nuclei UMI/layer controls, Spanish CSF hemolysis checks, and muscle-origin plasma filters (OR=3.38) yield zero blind target promotions.",
+        "tk": "Independent UK 4-arm CSF DIA replicates symptomatic CHIT1/GPNMB/CHI3L1/CHI3L2 elevation alongside null CSF CXCL10, reinforcing EALS-017 and the retirement of oral baricitinib (EALS-019). Sorted-nuclei UMI/layer controls, Spanish CSF hemolysis checks, and muscle-origin plasma filters (OR=3.38) yield zero blind target promotions.",
         "plbl": "Prior Cross-Cohort Replication Gaps",
         "sv": [
             "Ruf 2026 Sorted Nuclei & Blind Proteomes: Exposes UMI/Layer Inflation & SCFD1 Sign Discordance",
@@ -268,12 +268,12 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-30-02": {
         "sc": "PORTFOLIO_CHANGE",
-        "shdr": "EALS-019 Split Retires Oral Baricitinib Arm A; SARM1 10-Structure Cryo-EM Calibrated",
-        "dlt": ["Arm A Retired", "Arm B Tier 4 Parked", "10-PDB SARM1 Map"],
-        "tk": "Unbundling EALS-019 formally retires oral baricitinib (2-4 mg QD Arm A) on unbound CNS exposure (3.80 nM CSF) and VTE safety limits while keeping brain-penetrant JAK2-sparing JAK1/TYK2 (Arm B) parked in Tier 4. Ten-structure SARM1 cryo-EM alignment separates resolution confounding and demotes 3D GoF seam clustering to null after multiplicity controls.",
+        "shdr": "EALS-019 Scope Split Retires Oral Baricitinib; SARM1 10-Structure Cryo-EM Calibrated",
+        "dlt": ["Baricitinib Retired", "JAK1/TYK2 Parked", "10-PDB SARM1 Map"],
+        "tk": "Unbundling EALS-019 formally retires oral baricitinib (2-4 mg QD) on unbound CNS exposure (3.80 nM CSF) and VTE safety limits while keeping brain-penetrant JAK2-sparing JAK1/TYK2 inhibitors parked in Tier 4. Ten-structure SARM1 cryo-EM alignment separates resolution confounding and demotes 3D GoF seam clustering to null after multiplicity controls.",
         "plbl": "Prior Bundling & Structural Questions",
         "sv": [
-            "EALS-019 Arm A/B Split: Oral Baricitinib Retired on CNS PK/VTE; JAK1/TYK2 Kept Parked",
+            "EALS-019 Scope Split: Oral Baricitinib Retired on CNS PK/VTE; Selective JAK1/TYK2 Kept Parked",
             "SARM1 4-State 10-Structure Cryo-EM: Separates Resolution Confounding From Secondary Seam",
             "BEXi Washout Dwell, Isolated TIR & GoF: 15 Lundback/122 Leahey BEXi; 1- vs. 3-Chain TIR; Seam Null",
         ],
@@ -461,10 +461,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "52/52 Primary Audit Inverts EALS-007 Modality and Reclassifies NAC and L-Serine",
         "dlt": ["52/52 Audited", "EALS-007 Inverted", "NAC/L-Serine Moved"],
-        "tk": "Primary-source verification across all 52 hypotheses inverts EALS-007 (IL1RL1/sST2) to neurovascular-shuttled RNA suppression based on PDB 4KC3 disulfide physics, reclassifies NAC and L-Serine to Tier 3 Exploratory, splits benchmark roles, and expands verified statistical contrasts to 202/202.",
+        "tk": "Primary-source verification across all 52 hypotheses inverts EALS-007 (IL1RL1/sST2) to neurovascular-shuttled RNA suppression based on PDB 4KC3 disulfide geometry, reclassifies NAC and L-Serine to Tier 3 Exploratory, splits benchmark roles, and expands verified statistical contrasts to 202/202.",
         "plbl": "Prior Pre-Audit Portfolio State",
         "sv": [
-            "Top 8 Monographs (#1-#8): PDB 4KC3 Disulfide Physics Inverts EALS-007; Benchmarks ATG4B & CELF5",
+            "Top 8 Monographs (#1-#8): PDB 4KC3 Disulfide Geometry Inverts EALS-007; Benchmarks ATG4B & CELF5",
             "Cryptic Splicing & APA (#9, #11-#16): Maps KALRN MANE Coordinates & Re-Orders #13-#16",
             "Isoform, Neuroimmune & Metabolic (#10, #17-#29): Reclassifies NAC/L-Serine; Pivots FBXL5",
             "Benchmarks & CSF Markers (#30-#36): Splits Benchmark Badges Into 4 Explicit Sub-Roles",

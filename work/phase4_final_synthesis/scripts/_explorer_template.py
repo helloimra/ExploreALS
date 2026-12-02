@@ -7,7 +7,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <title>ExploreALS v2.4: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
-  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}details>summary.flex>span:first-child::before{content:"\25B8\00A0"}details[open]>summary.flex>span:first-child::before{content:"\25BE\00A0"}mark.upd-hit{background:var(--hit-bg,color-mix(in srgb,var(--warning) 24%,transparent));color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
+  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}details>summary.flex::-webkit-details-marker{display:none}details>summary.flex>span:first-child::before{content:"\25B8\00A0"}details[open]>summary.flex>span:first-child::before{content:"\25BE\00A0"}mark.upd-hit{background:var(--hit-bg,color-mix(in srgb,var(--warning) 24%,transparent));color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
@@ -473,26 +473,26 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-sm flex-1 min-w-[200px] text-[var(--foreground)]" />
+          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
           <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Release: All (__N_UPD__)</option>
           </select>
-          <select id="upd-cat" aria-label="Filter by update source type" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
-            <option value="ALL">Source: All</option>
-            <option value="CLINICAL_TRIAL">Clinical / Trial</option>
-            <option value="LITERATURE_INGESTION">New Literature</option>
+          <select id="upd-cat" aria-label="Filter by update type" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+            <option value="ALL">Type: All</option>
+            <option value="CLINICAL_TRIAL">Clinical Trial</option>
+            <option value="LITERATURE_INGESTION">Literature / Cohort</option>
             <option value="MODEL_REVISION">Model / Re-Analysis</option>
           </select>
           <button type="button" data-reset-updates="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)]">Research Log &middot; <span class="italic">Each entry preserves its original date and historical rank; clickable candidate chips open the current rank and report.</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">Research Log &middot; <span class="italic">Each entry preserves its original date and historical rank; clickable candidate links open the current rank and report.</span></div>
       </div>
-      <div id="upd-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
+      <div id="upd-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:sticky lg:top-3 lg:flex lg:flex-col lg:max-h-[calc(100vh-1.5rem)] overflow-hidden">
           <div id="upd-ret-slot" class="shrink-0"></div>
           <nav id="upd-list" aria-label="Living Research Log entries" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto"></nav>
         </div>
-        <div id="upd-detail" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden"></div>
+        <div id="upd-detail" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden"></div>
       </div>
     </div>
 
