@@ -460,12 +460,12 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
     <div id="view-updates" role="tabpanel" aria-labelledby="tab-btn-updates" class="hidden space-y-3">
       <div id="upd-filter-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by outcome scope">
-            <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Outcome:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter updates by category">
+            <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Show:</span>
             <button type="button" data-upd-scope="ALL" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">All (__N_UPD__)</button>
-            <button type="button" data-upd-scope="PORTFOLIO_CHANGE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9733; Portfolio Changes (__N_UPD_CHG__)</button>
-            <button type="button" data-upd-scope="REGISTRY_GATE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9672; Catalog &amp; Fixes (__N_UPD_REG__)</button>
-            <button type="button" data-upd-scope="CONFIRMED_AUDIT" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9675; Audits &amp; Watches (__N_UPD_AUD__)</button>
+            <button type="button" data-upd-scope="PORTFOLIO_CHANGE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9733; Portfolio Updates (__N_UPD_CHG__)</button>
+            <button type="button" data-upd-scope="REGISTRY_GATE" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9672; Splice &amp; Data Updates (__N_UPD_REG__)</button>
+            <button type="button" data-upd-scope="CONFIRMED_AUDIT" class="px-2.5 py-1 rounded border font-mono text-xs cursor-pointer whitespace-nowrap">&#9675; Evidence Reviews (__N_UPD_AUD__)</button>
           </div>
           <div class="flex items-center gap-2 ml-auto">
             <span id="upd-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
@@ -473,7 +473,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search ID (e.g. EALS-030, EALS-001), gene, trial NCT, PMID..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-sm flex-1 min-w-[200px] text-[var(--foreground)]" />
           <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Release: All (__N_UPD__)</option>
           </select>
@@ -485,7 +485,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </select>
           <button type="button" data-reset-updates="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)]">Living Research Log &middot; <span class="italic">Historical entries preserve point-in-time snapshot ranks; clickable program chips reflect current portfolio ranks.</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">Research Log &middot; <span class="italic">Each entry preserves its original date and historical rank; clickable candidate chips open the current rank and report.</span></div>
       </div>
       <div id="upd-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">

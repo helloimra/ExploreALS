@@ -960,7 +960,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (35)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; VALIDATION GATE IMPACT",
+                "5. Research Log (35)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:

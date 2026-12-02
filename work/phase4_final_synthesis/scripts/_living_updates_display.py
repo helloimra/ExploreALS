@@ -27,20 +27,20 @@ RELEASE_META: list[dict[str, object]] = [
         "dt": "2026-11-30",
         "scope": "PORTFOLIO_CHANGE",
         "badge": "+6 Windows · Arm A Retired",
-        "summary": "Expanded splice catalog (29\u219235), retired Baricitinib Arm A, scoped YKT6 restoration-only, fixed CTR20253552.",
+        "summary": "Expanded splice windows (29\u219235), retired Baricitinib Arm A, scoped YKT6 restoration-only, fixed CTR20253552.",
     },
     {
         "tag": "v2.1.0",
         "dt": "2026-11-29",
         "scope": "REGISTRY_GATE",
-        "badge": "Splice Catalog 28\u219229",
-        "summary": "Retired Warn/Fail KCNQ2 & ELK1 windows, promoted TRAPPC12 Window #3, and verified 4 multi-omic confounders.",
+        "badge": "Splice Windows 28\u219229",
+        "summary": "Retired flagged KCNQ2 & ELK1 off-target windows, promoted TRAPPC12 Window #3, and verified 4 multi-omic confounders.",
     },
     {
         "tag": "v2.0.0",
         "dt": "2026-11-28",
         "scope": "PORTFOLIO_CHANGE",
-        "badge": "Tier Governance Reset",
+        "badge": "Portfolio Tier Reset",
         "summary": "Set 0 Tier 1, ordered 6 Tier 2 leads, and parked 6 stalled drugs in Tier 4 Watchlist (0 new Drops).",
     },
     {
@@ -48,7 +48,7 @@ RELEASE_META: list[dict[str, object]] = [
         "dt": "2026-11-28",
         "scope": "CONFIRMED_AUDIT",
         "badge": "0 Tier Changes",
-        "summary": "Cross-checked all 8 flagships, 47 non-flagships, and NADSYN1/CYFIP2 across spatial and long-read cohorts.",
+        "summary": "Cross-checked all 8 full monographs, 47 triage candidates, and NADSYN1/CYFIP2 across spatial and long-read cohorts.",
     },
     {
         "tag": "v1.5.0",
@@ -75,8 +75,8 @@ RELEASE_META: list[dict[str, object]] = [
         "tag": "v1.3.0",
         "dt": "2026-11-23",
         "scope": "REGISTRY_GATE",
-        "badge": "202-Contrast Audit",
-        "summary": "Synchronized primary-source denominators, 3D chain bounds, and 202 SHA-256 contrasts (0 verdict shifts).",
+        "badge": "202 Verified Contrasts",
+        "summary": "Synchronized primary-source denominators, 3D chain bounds, and 202 verified statistical contrasts (0 verdict shifts).",
     },
     {
         "tag": "v1.2.4",
@@ -89,30 +89,30 @@ RELEASE_META: list[dict[str, object]] = [
         "tag": "v1.2.3",
         "dt": "2026-11-19",
         "scope": "CONFIRMED_AUDIT",
-        "badge": "6-Candidate Compute",
-        "summary": "Locked AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray gates across 6 portfolio candidates.",
+        "badge": "6-Candidate Review",
+        "summary": "Locked AlphaGenome, SuSiE haplotype, and 3D cryo-EM/X-ray checks across 6 portfolio candidates.",
     },
     {
         "tag": "v1.2.1",
         "dt": "2026-11-18",
         "scope": "PORTFOLIO_CHANGE",
         "badge": "KCNQ2 \u2192 Tier 2",
-        "summary": "Atomic single-target reviews: KCNQ2 Tier 2 gate, UNC13A rescue, SARM1 Bliss/CD38, MIROCALS, PIKfyve CASM.",
+        "summary": "Single-target reviews: KCNQ2 Tier 2 validation, UNC13A rescue, SARM1 Bliss/CD38, MIROCALS, PIKfyve CASM.",
     },
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-12-01-06": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Oral Edaravone and HIV cART Fail Phase 3; Zero Portfolio Triggers Flip",
-        "dlt": ["0/26 Triggers", "51 Trials Audited", "2 Anchors Synced"],
-        "tk": "Phase 3 ADORE (late 2026) and LIGHTHOUSE II (stopped 2025, paired with late-2026 single-arm NIH cART data) falsify broad daily oral edaravone and unstratified HIV antiretrovirals, while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged with 0/26 portfolio trial triggers flipped.",
+        "shdr": "Oral Edaravone and HIV cART Fail Phase 3; No Candidate Verdicts Change",
+        "dlt": ["0/26 Verdict Changes", "51 Trials Audited", "2 Trials Synced"],
+        "tk": "Phase 3 ADORE (late 2026) and LIGHTHOUSE II (stopped 2025, paired with late-2026 single-arm NIH cART data) falsify broad daily oral edaravone and unstratified HIV antiretrovirals, while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged across 26 monitored clinical trials.",
         "plbl": "Prior Clinical Questions",
         "sv": [
             "Oral Edaravone Class Review: Phase 3 ADORE & MT-1186-A02 Falsify Broad Daily Oral Regimens",
             "HIV cART Futility vs. EALS-033: LIGHTHOUSE II Fails; CNS LINE-1 Blockade Stays Exploratory",
             "Fosigotifator (EALS-009 ISR Anchor): Overlapping 120/240 mg NfL CIs Refute Inverted Dose-Response",
-            "Late-2026 Metabolic/Botanical Readouts & 51-Trial Refresh: 0/26 Portfolio Triggers Flipped",
+            "Late-2026 Metabolic/Botanical Readouts & 51-Trial Refresh: 0/26 Monitored Trials Shift Verdicts",
         ],
     },
     "UPD-2026-12-01-05": {
@@ -179,14 +179,14 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-30-09": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "20-Trial Cross-Modality Benchmark Calibrates NfL and Shared-Placebo Physics",
-        "dlt": ["0/26 Trial Flips", "20 Trials Benchmarked", "9 Pipeline Watches"],
-        "tk": "Benchmarking 20 ALS Phase 2/3 trials separates modality-specific NfL responses from shared-placebo overlap (90.6% between HEALEY Regimens F and G) and crossover bias in open-label survival claims. Zero of 26 portfolio trial triggers flipped as of Nov 30, 2026, syncing DNL343 regimen-only NfL onto EALS-009.",
+        "dlt": ["0/26 Trial Shifts", "20 Trials Benchmarked", "9 Pipeline Watches"],
+        "tk": "Benchmarking 20 ALS Phase 2/3 trials separates modality-specific NfL responses from shared-placebo overlap (90.6% between HEALEY Regimens F and G) and crossover bias in open-label survival claims. Zero of 26 monitored clinical trials changed status as of Nov 30, 2026, syncing DNL343 regimen-only NfL onto EALS-009.",
         "plbl": "Prior Clinical Calibration Gaps",
         "sv": [
             "20-Trial Cross-Modality Review: NfL Drop Benchmarks Are Modality-Scoped, Not Universal",
             "HEALEY eIF2B Shared Placebos: 90.6% Placebo Overlap Explains Coupled Regimen F/G Signals",
             "PrimeC, DAZALS & Medchem Reviews: Unreported Biomarker/SAEs, Crossover Bias & CNS MPO Limits",
-            "Nov 30 Live Trial Sweep: 0/26 Portfolio Triggers Flipped; Logs 9 Pipeline & 4 Late-2026 Trials",
+            "Nov 30 Live Trial Sweep: 0/26 Monitored Trials Shifted; Logs 9 Pipeline & 4 Late-2026 Trials",
         ],
     },
     "UPD-2026-11-30-08": {
@@ -205,7 +205,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-30-07": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Fluid cis-pQTL MR Flags IL1RL1 Polarity; Refutes SCFD1 Sequestration and CSF Bimodality",
-        "dlt": ["0 Verdict Flips", "0/5 CSF Bimodal", "Big-Tau p-tau217"],
+        "dlt": ["0 Verdict Changes", "0/5 CSF Bimodal", "Big-Tau p-tau217"],
         "tk": "Multi-platform fluid cis-pQTL MR flags an IL1RL1 protein-sign hazard across 4 tables, while Feneberg proteomics refutes SCFD1 solubility sequestration and 0/5 CSF cohorts support discrete Alpha/Beta subtypes. Re-analysis also traces serum p-tau217 elevation in ALS to peripheral skeletal-muscle and/or lower-motor-neuron Big-tau rather than CNS tauopathy.",
         "plbl": "Prior Fluid Proteomics Hypotheses",
         "sv": [
@@ -231,22 +231,22 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-30-05": {
         "sc": "REGISTRY_GATE",
-        "shdr": "CTR20253552 Erratum Fixed, YKT6 Restricted to Restoration-Only, 0/34 Screen Hits Pass",
-        "dlt": ["Erratum Fixed", "YKT6 Restoration-Only", "0/34 Docking Pass"],
-        "tk": "Primary registry checks reassign CTR20253552 to NAMPT activator SIR4156 (not SARM1 inhibitor SIR2501), while human biallelic p.Y64C disease linkage restricts YKT6 (EALS-023) strictly to restoration. Zero of 34 pre-docking screen candidates pass safety/MPO triage, and 0 of 20 tracked trials flipped status.",
+        "shdr": "CTR20253552 Trial Corrected, YKT6 Scoped to Restoration, 0/34 Screen Hits Pass",
+        "dlt": ["Trial ID Fixed", "YKT6 Restoration-Only", "0/34 Screen Pass"],
+        "tk": "Primary registry checks reassign CTR20253552 to NAMPT activator SIR4156 (not SARM1 inhibitor SIR2501), while human biallelic p.Y64C disease linkage restricts YKT6 (EALS-023) strictly to restoration. Zero of 34 small-molecule screen candidates pass safety and CNS exposure filters, and 0 of 20 tracked trials changed status.",
         "plbl": "Prior Registry & Safety Gaps",
         "sv": [
-            "Registry Erratum Fixed: CTR20253552 Is SIR4156 (NAMPT), Not SIR2501 (SARM1)",
+            "Trial ID Correction: CTR20253552 Is SIR4156 (NAMPT), Not SIR2501 (SARM1)",
             "YKT6 (EALS-023) Restoration-Only & DNAJC7 Watch: Human p.Y64C LoF Contraindicates Inhibition",
-            "Pre-Docking Triage of 34 Screen Hits: 0/34 Pass Essentiality, 3D Pocket & CNS MPO Gates",
-            "Nov 30 Clinical/Preprint Delta: 0/20 Tracked Trials Flipped; Logged Late-2026 Preprints",
+            "Small-Molecule Screen Triage (34 Hits): 0/34 Pass Essentiality, 3D Pocket & CNS MPO Checks",
+            "Nov 30 Clinical/Preprint Delta: 0/20 Tracked Trials Changed; Logged Late-2026 Preprints",
         ],
     },
     "UPD-2026-11-30-04": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Visium Non-MT QC Retracts Cortical Inflation; Preserves Lumbar Cord Signals",
-        "dlt": ["0 Verdict Flips", "MTC L5 Retracted", "0/7 Oral BBB Hits"],
-        "tk": "Applying Barretto Table S5 array exclusions and DESeq2 non-mitochondrial normalization retracts raw-CPM motor-cortex Layer 5 inflation (0 FDR<0.05) while preserving lumbar ventral-horn STMN2, CYFIP2, CHIT1, and GPNMB signals. Non-NYGC snRNA confirms venular remodeling in Zelic endothelium and retires OATP1A2/ABCC5 mRNA as a PK block for oral portfolio drugs.",
+        "dlt": ["0 Verdict Changes", "MTC L5 Retracted", "0/7 Oral BBB Hits"],
+        "tk": "Applying Barretto quality-control array exclusions and DESeq2 non-mitochondrial normalization retracts raw-CPM motor-cortex Layer 5 inflation (0 FDR<0.05) while preserving lumbar ventral-horn STMN2, CYFIP2, CHIT1, and GPNMB signals. Non-NYGC snRNA confirms venular remodeling in Zelic endothelium and retires OATP1A2/ABCC5 mRNA as a PK block for oral portfolio drugs.",
         "plbl": "Prior Spatial & Vascular Uncertainties",
         "sv": [
             "GSE330224 Visium QC & Non-MT DESeq2: Retracts MTC L5 Inflation; Preserves Lumbar Signals",
@@ -280,12 +280,12 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-30-01": {
         "sc": "REGISTRY_GATE",
-        "shdr": "Splice Catalog Expanded to 35 Windows; Clean Anchors Added for KCNQ2, DNAJB2, ELK1",
+        "shdr": "Splice Windows Expanded to 35; Clean Targets Added for KCNQ2, DNAJB2, ELK1",
         "dlt": ["Windows 29\u219235", "12 Clean/Caution Leads", "4/4 ATG4B 3'SS Cut"],
-        "tk": "Screening all 17 Joseph 2025 KCNQ2 smASOs and a 40-window microwalk promotes Pass-Clean anchors for KCNQ2 (Window #5), DNAJB2 (Window #1), and steric distal-PAS ELK1 (Window #3), plus Pass-Clean 19-mer backups for UNC13A and STMN2. Full-Intron-10 MaxEntScan excludes 4/4 ATG4B 3'SS backups while keeping all 55 portfolio ranks unchanged.",
+        "tk": "Screening all 17 Joseph 2025 KCNQ2 smASOs and a 40-window tiling screen promotes clean target windows for KCNQ2 (Window #5), DNAJB2 (Window #1), and steric distal-PAS ELK1 (Window #3), plus clean 19-mer backups for UNC13A and STMN2. Full-Intron-10 MaxEntScan excludes 4/4 ATG4B 3'SS backups while keeping all 55 candidate ranks unchanged.",
         "plbl": "Prior Splice-Window Gaps",
         "sv": [
-            "KCNQ2 All-17 smASO & 40-Window Microwalk: Promotes Pass-Clean Window #5 & ASO 13 Trim Window #4",
+            "KCNQ2 All-17 smASO & 40-Window Tiling Screen: Promotes Clean Window #5 & ASO 13 Trim Window #4",
             "DNAJB2, ELK1 & Backup 19-Mers: Adds Clean Windows for DNAJB2 Window #1, ELK1 Window #3, UNC13A Window #4, STMN2 Window #4",
             "ATG4B Intron-10 MaxEntScan: Excludes 4/4 Cryptic 3'SS Windows; Confirms 5'SS Lead Window #2",
         ],
@@ -305,8 +305,8 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-29-03": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Four Multi-Omic Confounder Reviews Bound Retroelements, Vascular Labels, PBMC, and cfDNA",
-        "dlt": ["0 Verdict Flips", "Omar Labels Fixed", "Unimodal Spinal TE"],
-        "tk": "Confounder audits show spinal retroelements are unimodal rather than a discrete bimodal subgroup, fix swapped AD/ALS labels in Omar vascular tables, reconcile Itou PBMC Treg proportions against within-Treg FOXP3, and expose OND/PLS sub-cohort confounding in Caggiano plasma cfDNA. All 55 portfolio verdicts hold with tighter assay boundaries.",
+        "dlt": ["0 Verdict Changes", "Omar Labels Fixed", "Unimodal Spinal TE"],
+        "tk": "Confounder audits show spinal retroelements are unimodal rather than a discrete bimodal subgroup, fix swapped AD/ALS labels in Omar vascular tables, reconcile Itou PBMC Treg proportions against within-Treg FOXP3, and expose OND/PLS sub-cohort confounding in Caggiano plasma cfDNA. All 55 candidate verdicts hold with tighter assay boundaries.",
         "plbl": "Prior Multi-Omic Assumptions",
         "sv": [
             "NYGC Spinal Retroelements (GSE272626): Unimodal Distribution; Reverse-Causality Bound",
@@ -318,8 +318,8 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-29-02": {
         "sc": "REGISTRY_GATE",
         "shdr": "Harmonized Off-Target Rules Retire KCNQ2 Windows #1/#3 and ELK1 Window #1; Promote TRAPPC12 Window #3",
-        "dlt": ["Windows 28\u219229", "Warn/Fail Leads Barred", "PRUNE2 Framing Fixed"],
-        "tk": "Extending 18-mer sub-core and all-distance gapmer rules across 25 active splice windows fails and retires KCNQ2 Windows #1/#3, warns and retires ELK1 Window #1, promotes Pass-Clean TRAPPC12 Window #3, and retracts PRUNE2's 'rescued' framing. All 55 portfolio ranks hold under a permanent release gate barring Warn/Fail leads.",
+        "dlt": ["Windows 28\u219229", "Flagged Leads Barred", "PRUNE2 Framing Fixed"],
+        "tk": "Extending 18-mer sub-core and all-distance gapmer rules across 25 active splice windows fails and retires KCNQ2 Windows #1/#3, flags and retires ELK1 Window #1, promotes clean TRAPPC12 Window #3, and retracts PRUNE2's 'rescued' framing. All 55 candidate ranks hold under a permanent safety rule barring flagged off-target leads.",
         "plbl": "Prior Off-Target Screening Scope",
         "sv": [
             "Long-Read Isoform Phasing (GSE310723): Verifies Full-Length Cryptic Transcript Structure",
@@ -343,10 +343,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-28-04": {
         "sc": "PORTFOLIO_CHANGE",
-        "shdr": "v2.0.0 Governance Reset Sets Zero Tier 1 Leads and Creates Tier 4 Watchlist",
+        "shdr": "Portfolio Tier Reset Sets Zero Tier 1 Leads and Creates Tier 4 Watchlist",
         "dlt": ["0 Tier 1", "6 Tier 2 Ordered", "6 Tier 4 Parked"],
-        "tk": "Governance calibration sets Tier 1 to 0/55 (requiring cleared human PK/PD or assay bridging), orders 6 Tier 2 leads (#1 UNC13A through #6 ATG4B), moves CELF5 (#7) and IL1RL1 (#22) to Tier 3, and parks 6 stalled repurposing drugs in Tier 4 without adding any new Drops.",
-        "plbl": "Prior v1.6.0 Tier Structure",
+        "tk": "Portfolio calibration sets Tier 1 to 0/55 (requiring cleared human PK/PD or assay bridging), orders 6 Tier 2 leads (#1 UNC13A through #6 ATG4B), moves CELF5 (#7) and IL1RL1 (#22) to Tier 3, and parks 6 stalled repurposing drugs in Tier 4 without adding any new Drops.",
+        "plbl": "Prior Tier Structure",
         "sv": [
             "Zero Tier 1 Actionable Programs: Moves SARM1 (#4) & Aldesleukin (#5) Behind Human PD/Bridging",
             "Core Tier 2 Ordering: Ranks #1 UNC13A > #2 STMN2 > #3 KCNQ2 > #4 SARM1 > #5 IL-2 > #6 ATG4B",
@@ -356,10 +356,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-28-03": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Non-Flagship Deep Audit Locks Microexon, Dual-Site ALE, and Glial Ambient Bounds",
+        "shdr": "47-Candidate Deep Audit Locks Microexon, Dual-Site ALE, and Glial Ambient Bounds",
         "dlt": ["47/47 Held", "PRUNE2 MYT1L Gate", "5-Lineage Ambient"],
-        "tk": "Deep verification across all 47 non-flagship entries preserves every rank and verdict while locking exact microexon-protection and MYT1L sub-core gates on PRUNE2, dual-site ALE boundaries on TRAPPC12, PacBio readthrough-chimera checks on C5AR1, and 5-lineage glial ambient controls.",
-        "plbl": "Prior Non-Flagship Verification Gaps",
+        "tk": "Deep verification across all 47 remaining triage candidates preserves every rank and verdict while locking exact microexon-protection and MYT1L sub-core checks on PRUNE2, dual-site ALE boundaries on TRAPPC12, PacBio readthrough-chimera checks on C5AR1, and 5-lineage glial ambient controls.",
+        "plbl": "Prior Triage Verification Gaps",
         "sv": [
             "PRUNE2 (#9) Microexon & MYT1L Gate: Minus-Strand Extraction Flags Constrained Sub-Core",
             "TRAPPC12 (#15) Dual-Site ALE: Blocks Primary + 4-bp Shunt 3'SS; Clean Window Screen",
@@ -371,10 +371,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-28-02": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Multi-Cohort Validation Syncs All 8 Flagship Monographs Without Rank Changes",
-        "dlt": ["8/8 Flagships Held", "3 Splicing Regimes", "Iso-Seq sST2 Bounds"],
-        "tk": "Depth-filtered Soma-vs-Neurite RNA-seq, FTLD-TDP-C proteomics, WT AlphaGenome v1 substitution polarity, and BA46 PacBio Iso-Seq cross-check all 8 flagship programs. Every flagship rank and verdict holds, with updated compartment and assay boundaries written directly into the 8 standalone monographs.",
-        "plbl": "Prior Flagship Validation Gaps",
+        "shdr": "Multi-Cohort Validation Syncs All 8 Full Monographs Without Rank Changes",
+        "dlt": ["8/8 Monographs Held", "3 Splicing Regimes", "Iso-Seq sST2 Bounds"],
+        "tk": "Depth-filtered Soma-vs-Neurite RNA-seq, FTLD-TDP-C proteomics, WT AlphaGenome v1 substitution polarity, and BA46 PacBio Iso-Seq cross-check all 8 full-monograph candidates. Every rank and verdict holds, with updated compartment and assay boundaries written directly into the 8 standalone monographs.",
+        "plbl": "Prior Monograph Validation Gaps",
         "sv": [
             "Three TDP-43 Splicing Regimes: Separates Nuclear Truncation, Cytoplasmic NMD & In-Frame Loss",
             "WT AlphaGenome Polarity (ATG4B & CELF5): Confirms Canonical-Safe Interior & Splice-Site Guards",
@@ -392,7 +392,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
             "Spatial Neuronal-Mass Residualization (GSE330224): Separates Genuine Loss From Neuron Dropout",
             "Droplet Ambient-RNA Control (GSE330130): Tests Lumbar Microglial Signal Against Ambient Contamination",
             "WT AlphaGenome Directional Polarity: Replaces Unsigned Peak Magnitude With WT Safety Guard",
-            "Exploratory GRCh38 Off-Target Screen: Retains 4 Clean Exploratory Windows Outside Main Catalog",
+            "Exploratory GRCh38 Off-Target Screen: Retains 4 Clean Exploratory Windows Outside Main Window List",
         ],
     },
     "UPD-2026-11-27-02": {
@@ -404,7 +404,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sv": [
             "EALS-054 (NADSYN1, #17/55): Depleted Across 4 Spiteri CNS Regions; 4 Validation Hurdles",
             "EALS-055 (CYFIP2, #18/55): Extreme Human Constraint & TDP-43 Splicing Signal; 4 Hurdles",
-            "Explicitly Not Promoted: Logs AKR1B1 & Non-Qualifying Screen Hits Without Portfolio Bloat",
+            "Explicitly Not Promoted: Logs AKR1B1 & Non-Qualifying Screen Hits Without Adding Weak Targets",
         ],
     },
     "UPD-2026-11-27-01": {
@@ -412,7 +412,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "shdr": "33-Cohort External Benchmark Confirms 0/16 Excluded-Regimen False Positives",
         "dlt": ["33 External Cohorts", "0/16 False Positives", "53/53 Held"],
         "tk": "A five-modality validation screen across 33 external 2025-2026 ALS/FTD cohorts preserves 100% of verdicts across all 53 prior hypotheses with 0/16 excluded-regimen false positives. Biofluid, endothelial, PBMC, and rare-variant checks further refine prospective assay gates for EALS-007, EALS-031, EALS-053, and EALS-015.",
-        "plbl": "Prior Core-Manifest Scope",
+        "plbl": "Prior Core Dataset Scope",
         "sv": [
             "33-Cohort Specificity Benchmark: 0/16 Excluded Regimens Re-Emerge Across 5 Modalities",
             "EALS-007 (IL1RL1/sST2): Pan 2026 Symptomatic Plasma +0.41 vs. Null CSF, UKB & Endothelial OLS",
@@ -446,25 +446,25 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-23-01": {
         "sc": "REGISTRY_GATE",
-        "shdr": "Cross-Portfolio Retrospective Remediates Splicing, 3D Bounds, Trial N, and 202 Contrasts",
-        "dlt": ["52/52 Verdicts Held", "202 SHA-256 Contrasts", "v1.3.0 Provenance"],
-        "tk": "A full primary-source retrospective confirms all 52 triage verdicts, ranks, and 28 cis-regulatory classifications while synchronizing exact trial denominators, assay modalities, structural chain bounds, and 202/202 SHA-256 contrast classifications across all registries, monographs, and the Replication Workbench.",
+        "shdr": "Cross-Portfolio Review Remediates Splicing, 3D Bounds, Trial N, and 202 Contrasts",
+        "dlt": ["52/52 Verdicts Held", "202 Verified Contrasts", "Data Verification"],
+        "tk": "A full primary-source retrospective confirms all 52 triage verdicts, ranks, and 28 cis-regulatory classifications while synchronizing exact trial denominators, assay modalities, structural chain bounds, and all 202 verified statistical contrasts across all tables, full monographs, and the Replication view.",
         "plbl": "Prior Metadata & Annotation Gaps",
         "sv": [
             "Splicing, Modality & Constraint Remediation: Separates Stem-Cell KD From Postmortem Cohorts",
             "Haplotype & 3D Structural Remediation: Locks chr14q12 iMGL Donor N & Exact PDB Chain Bounds",
             "Benchmark & Clinical-Trial Remediation: Locks Exact Riluzole & Comparator Denominators",
-            "Provenance & Workbench Remediation: Harmonizes All 202 Checksum-Anchored Contrasts",
+            "Data & Replication Sync: Harmonizes All 202 Verified Statistical Contrasts",
         ],
     },
     "UPD-2026-11-22-01": {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "52/52 Primary Audit Inverts EALS-007 Modality and Reclassifies NAC and L-Serine",
         "dlt": ["52/52 Audited", "EALS-007 Inverted", "NAC/L-Serine Moved"],
-        "tk": "Primary-source verification across all 52 hypotheses inverts EALS-007 (IL1RL1/sST2) to neurovascular-shuttled RNA suppression based on PDB 4KC3 disulfide physics, reclassifies NAC and L-Serine to Tier 3 Exploratory, splits benchmark roles, and expands SHA-256-anchored contrasts to 202/202.",
+        "tk": "Primary-source verification across all 52 hypotheses inverts EALS-007 (IL1RL1/sST2) to neurovascular-shuttled RNA suppression based on PDB 4KC3 disulfide physics, reclassifies NAC and L-Serine to Tier 3 Exploratory, splits benchmark roles, and expands verified statistical contrasts to 202/202.",
         "plbl": "Prior Pre-Audit Portfolio State",
         "sv": [
-            "Flagship Precision (#1-#8): PDB 4KC3 Disulfide Physics Inverts EALS-007; Benchmarks ATG4B & CELF5",
+            "Top 8 Monographs (#1-#8): PDB 4KC3 Disulfide Physics Inverts EALS-007; Benchmarks ATG4B & CELF5",
             "Cryptic Splicing & APA (#9, #11-#16): Maps KALRN MANE Coordinates & Re-Orders #13-#16",
             "Isoform, Neuroimmune & Metabolic (#10, #17-#29): Reclassifies NAC/L-Serine; Pivots FBXL5",
             "Benchmarks & CSF Markers (#30-#36): Splits Benchmark Badges Into 4 Explicit Sub-Roles",

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 UPDATES_TAB_JS = r"""
+let homeDigestFilter = 'ALL';
 let activeUpdScope = 'ALL';
 let activeUpdRel = 'ALL';
 let selectedUpdId = (typeof DATA_UPDATES !== 'undefined' && DATA_UPDATES.length) ? DATA_UPDATES[0].id : '';
@@ -24,12 +25,48 @@ initDefaultExpandedReleases();
 
 function updScopeBadge(sc, compact=false){
   if(sc === 'PORTFOLIO_CHANGE'){
-    return `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-mono font-semibold text-xs whitespace-nowrap" title="Adds, re-tiers, splits, or inverts a portfolio candidate">&#9733; ${compact ? 'Change' : 'Portfolio Change'}</span>`;
+    return `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-mono font-semibold text-xs whitespace-nowrap" title="Adds a candidate, shifts a priority tier, or splits a candidate's scope">&#9733; ${compact ? 'Update' : 'Portfolio Update'}</span>`;
   }
   if(sc === 'REGISTRY_GATE'){
-    return `<span class="px-1.5 py-0.5 rounded border border-[var(--muted-foreground)] bg-[var(--background)] text-[var(--foreground)] font-mono font-semibold text-xs whitespace-nowrap" title="Updates GRCh38 splice-window catalog, safety scope, or registry errata">&#9672; ${compact ? 'Catalog/Fix' : 'Catalog &amp; Fix'}</span>`;
+    return `<span class="px-1.5 py-0.5 rounded border border-[var(--muted-foreground)] bg-[var(--background)] text-[var(--foreground)] font-mono font-semibold text-xs whitespace-nowrap" title="Updates GRCh38 splice windows, safety rules, or record corrections">&#9672; ${compact ? 'Splice/Data' : 'Splice &amp; Data Update'}</span>`;
   }
-  return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="Evidence audit, trial readout, or confounder check; portfolio tiers held">&#9675; ${compact ? 'Audit/Watch' : 'Confirmed &middot; Audit/Watch'}</span>`;
+  return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="New studies or trials reviewed; all candidate verdicts unchanged">&#9675; ${compact ? 'Review' : 'Evidence Review &middot; Verdicts Held'}</span>`;
+}
+function humanizeUpdateProse(raw){
+  return String(raw || '')
+    .replace(/\bMOESM(\d+)\b/g, (_m, n) => 'Suppl. Data ' + n)
+    .replace(/\bTRL_5\b/g, 'Human PK/PD Stage')
+    .replace(/\bTRL_(\d)\b/g, (_m, n) => 'Stage ' + n)
+    .replace(/\boutside the 28 frozen Tab 3 catalog windows\b/gi, 'outside the 28 existing Splice Windows')
+    .replace(/\bTab\s*3\b/g, 'Splice Windows')
+    .replace(/\bTab\s*4\b/g, 'Replication')
+    .replace(/\bPass[- ]Clean\b/g, 'Clean')
+    .replace(/\bWarn\/Fail\b/g, 'flagged off-target')
+    .replace(/\bnon-flagship\b/gi, 'other triage')
+    .replace(/\bFlagship Monographs\b/g, 'Full Monographs')
+    .replace(/\bFlagship Monograph\b/g, 'Full Monograph')
+    .replace(/\bflagship monographs\b/g, 'full monographs')
+    .replace(/\bTier 1\+2 flagships\b/g, 'Tier 1+2 monographs')
+    .replace(/\bFlagship Tier-1 & Tier-2 Programs\b/g, 'Top Monograph Programs')
+    .replace(/\bFlagship Precision\b/g, 'Top 8 Monographs')
+    .replace(/\bexecutable flagship assertions\b/gi, 'automated verification checks')
+    .replace(/\bflagship assertions\b/gi, 'automated verification checks')
+    .replace(/\bReplication Workbench\b/g, 'Replication view')
+    .replace(/\bWorkbench Display\b/g, 'Replication Display')
+    .replace(/\bWorkbench Remediation\b/g, 'Replication Sync')
+    .replace(/\bdedicated living-evidence registries\b/gi, 'updated candidate tables')
+    .replace(/\bliving-evidence registries\b/gi, 'updated candidate tables')
+    .replace(/\bInitial living-evidence evaluation\b/gi, 'Initial evaluation')
+    .replace(/\bportfolio tier or decision triggers flipped\b/gi, 'candidate verdicts or tiers changed')
+    .replace(/\bmonitored portfolio trial triggers\b/gi, 'monitored clinical trials')
+    .replace(/\bactive portfolio triggers\b/gi, 'monitored clinical trials')
+    .replace(/\bTier 1 promotion triggers\b/gi, 'Tier 1 promotion candidates')
+    .replace(/\bportfolio anchors\b/gi, 'portfolio verdicts')
+    .replace(/\bfrozen registries\b/gi, 'existing tables')
+    .replace(/\ball 18 registries\b/gi, 'all 18 data tables')
+    .replace(/\bwindow registry\b/gi, 'splice-window catalog')
+    .replace(/\bPre-Docking Triage\b/gi, 'Small-Molecule Triage')
+    .replace(/\bPre-Docking\b/gi, 'Pre-Screening');
 }
 function updCatChip(cat){
   if(cat === 'CLINICAL_TRIAL') return '<span class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Trial</span>';
@@ -146,44 +183,120 @@ function parseUpdateSubFindings(rawPost, svArr){
     const m = /^\(([0-9]+)\)\s*([\s\S]+)$/.exec(it.trim());
     const num = m ? m[1] : String(idx + 1);
     const fullBody = m ? m[2].trim() : it.trim();
-    const hdrColon = findTopColon(fullBody, Math.min(130, fullBody.length - 25));
+    const hdrColon = findTopColon(fullBody, Math.min(160, fullBody.length - 25));
     const parsedHdr = hdrColon > 0 ? fullBody.slice(0, hdrColon).trim() : '';
+    const bodyNoHdr = hdrColon > 0 ? fullBody.slice(hdrColon + 1).trim() : fullBody;
     const hasSv = Boolean(Array.isArray(svArr) && svArr[idx]);
     const svTitle = hasSv ? svArr[idx] : (parsedHdr || `Finding ${num}`);
-    const content = (!hasSv && hdrColon > 0) ? fullBody.slice(hdrColon + 1).trim() : fullBody;
-    return {num, title: svTitle, rawHdr: parsedHdr, body: content, fullText: fullBody};
+    return {num, title: svTitle, rawHdr: parsedHdr, bodyNoHdr, body: fullBody, fullText: fullBody};
   });
   return {intro, items};
 }
+function splitAtDepth0Matches(str, rx, minL, minR, stripLeadFn){
+  const s = String(str || '').trim();
+  const dp = topDepths(s);
+  const cuts = [];
+  let m;
+  while((m = rx.exec(s)) !== null){
+    const chkIdx = m[0][0] === ')' ? (m.index + 1) : m.index;
+    if(dp[chkIdx] === 0) cuts.push({idx: m.index, len: m[0].length, txt: m[0]});
+  }
+  if(!cuts.length) return [s];
+  const out = [];
+  let start = 0;
+  for(const c of cuts){
+    const leftLen = c.idx - start;
+    const remStart = stripLeadFn(c);
+    const rightLen = s.length - remStart;
+    if(leftLen >= minL && rightLen >= minR){
+      const piece = s.slice(start, c.idx + (c.txt[0] === ')' ? 1 : 0)).trim();
+      if(piece) out.push(piece);
+      start = remStart;
+    }
+  }
+  const tail = s.slice(start).trim();
+  if(tail) out.push(tail);
+  return out.length >= 2 ? out : [s];
+}
+function splitLongClauseAtPivots(str){
+  const s = String(str || '').trim();
+  if(s.length < 255) return [s];
+  const pivotRx = /,\s+(?:(?:and\s+)?(?:reclassifies|pivots|anchors|restricts|separates|decouples|locks|bounds|reconciles|clarifies|confirms|preserves|removes|upgrades|adds|maps|flags|shows|notes|keeps|sets|pairs|links|documents|shifts|marks|moves|retains|excludes|verifies|audits|aligns|tracks|benchmarks|calibrates|replaces|retracts|assigns|logs|expands|promotes|retires|reduces|resolves|identifies|establishes|demonstrates|elevates|maintains|limits|blocks|integrates|re-orders|refutes|caps|updates|extends|synchronizes)\b|(?:while(?!\s+[a-z]+ing\b)|whereas|although|however)\b|and\s+(?=(?:[A-Z0-9]|all\s+|zero\s+|none\s+|both\s+|neither\s+|every\s+|each\s+|no\s+|only\s+|prior\s+|across\s+|within\s+|between\s+|under\s+|after\s+|without\s+|despite\s+|human\s+|mouse\s+|plasma\s+|serum\s+|spinal\s+|lumbar\s+|cortical\s+|motor\s+|non-|single-|full-|peer-)))/g;
+  const pass1 = splitAtDepth0Matches(s, pivotRx, 65, 55, c => /^,\s+and\s+/i.test(c.txt) ? (c.idx + c.txt.match(/^,\s+and\s+/i)[0].length) : (c.idx + 1));
+  const pass2 = [];
+  for(const p of pass1){
+    if(p.length >= 240){
+      const itemRx = /\),\s+(?:(?:and|&)\s+)?(?=[A-Z0-9][^(),;]{2,48}\()/g;
+      const items = splitAtDepth0Matches(p, itemRx, 55, 50, c => c.idx + c.len);
+      pass2.push(...items);
+    } else {
+      pass2.push(p);
+    }
+  }
+  const pass3 = [];
+  for(const p of pass2){
+    if(p.length >= 270){
+      const softRx = /,\s+(?:but|yet|where|with|and\s+(?=a\s+|the\s+|its\s+|their\s+|this\s+|these\s+))\b/g;
+      const subs = splitAtDepth0Matches(p, softRx, 85, 75, c => /^,\s+and\s+/i.test(c.txt) ? (c.idx + c.txt.match(/^,\s+and\s+/i)[0].length) : (c.idx + 1));
+      pass3.push(...subs);
+    } else {
+      pass3.push(p);
+    }
+  }
+  return pass3;
+}
 function formatSubFindingBullets(content, ctx, hlTerms){
-  const raw = String(content || '').trim();
+  const raw = humanizeUpdateProse(content).trim();
   if(!raw) return '';
   const semiSubs = splitTopClauses(raw, /;\s+/);
-  const rawChunks = [];
+  const stage1 = [];
   if(semiSubs.length >= 2){
     for(const ss of semiSubs){
-      if(ss.length >= 240){
+      if(ss.length >= 190){
         const sents = splitTopSentences(ss);
-        if(sents.length >= 2) rawChunks.push(...sents);
-        else rawChunks.push(ss);
+        if(sents.length >= 2) stage1.push(...sents);
+        else stage1.push(ss);
       } else {
-        rawChunks.push(ss);
+        stage1.push(ss);
       }
     }
   } else {
     const sents = splitTopSentences(raw);
-    if(sents.length >= 2) rawChunks.push(...sents);
-    else rawChunks.push(raw);
+    if(sents.length >= 2) stage1.push(...sents);
+    else stage1.push(raw);
+  }
+  const rawChunks = [];
+  for(const st of stage1){
+    if(st.length >= 255){
+      rawChunks.push(...splitLongClauseAtPivots(st));
+    } else {
+      rawChunks.push(st);
+    }
   }
   const chunks = [];
   for(const ch of rawChunks){
-    if(chunks.length && ch.length < 28) chunks[chunks.length - 1] += '; ' + ch;
-    else chunks.push(ch);
+    const cleanCh = ch.replace(/^(?:and|&)\s+/i, '').trim();
+    if(!cleanCh) continue;
+    if(chunks.length && cleanCh.length < 32) chunks[chunks.length - 1] += '; ' + cleanCh;
+    else chunks.push(cleanCh);
   }
   if(chunks.length === 1){
     return `<p class="text-sm leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
   }
-  return `<ul class="list-disc pl-4 space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
+  return `<ul class="list-disc pl-4 space-y-2 text-sm leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
+}
+function formatUpdatePriorContext(rawPre, ctx, hlTerms){
+  const cleaned = humanizeUpdateProse(rawPre).trim();
+  if(!cleaned) return '';
+  const parsedPre = parseUpdateSubFindings(cleaned, []);
+  if(parsedPre.items.length >= 2){
+    const introHtml = parsedPre.intro
+      ? `<p class="text-sm leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedPre.intro, ctx), hlTerms)}</p>`
+      : '';
+    const listHtml = `<ul class="space-y-2 text-sm leading-relaxed text-[var(--foreground)]">${parsedPre.items.map(it => `<li class="flex items-baseline gap-2"><span class="font-mono font-semibold text-[var(--primary)] shrink-0">(${esc(it.num)})</span><span class="min-w-0 break-words">${highlightHtmlTerms(formatBulletBody(it.fullText, ctx), hlTerms)}</span></li>`).join('')}</ul>`;
+    return introHtml + listHtml;
+  }
+  return formatSubFindingBullets(cleaned, ctx, hlTerms);
 }
 function groupUpdateSources(srcs){
   const pubs = [], trials = [], other = [];
@@ -238,37 +351,85 @@ function renderHomeReleaseDigest(){
   const nChg = DATA_UPDATES.filter(u => u.sc === 'PORTFOLIO_CHANGE').length;
   const nReg = DATA_UPDATES.filter(u => u.sc === 'REGISTRY_GATE').length;
   const nAud = DATA_UPDATES.filter(u => u.sc === 'CONFIRMED_AUDIT').length;
+  const cardCls = sc => {
+    const on = homeDigestFilter === sc;
+    return 'text-left p-2.5 rounded cursor-pointer border ' + (on
+      ? 'bg-[var(--content)] border-[var(--primary)] ring-2 ring-[var(--primary)]'
+      : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]');
+  };
   const topRels = DATA_RELEASE_META.slice(0, 4);
-  const relCards = topRels.map((rm, rIdx) => {
-    const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
-    const hiLimit = rIdx < 2 ? 2 : 1;
-    const picks = [...relRows].sort((a, b) => {
-      const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
-      return rankSc(a.sc) - rankSc(b.sc);
-    }).slice(0, hiLimit);
-    const hiLinks = picks.map(u => `
-      <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer">
-        <span class="min-w-0 truncate text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${esc(u.shdr || u.hdr)}</span>
-        <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
-      </button>`).join('');
-    const badgeCls = rm.scope === 'PORTFOLIO_CHANGE'
-      ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold'
-      : (rm.scope === 'REGISTRY_GATE' ? 'border-[var(--muted-foreground)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]');
-    return `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-1.5">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="font-mono font-bold text-xs text-[var(--foreground)]">${esc(rm.tag)}</span>
-          <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(rm.dt)}</span>
-          <span class="px-1.5 py-0.5 rounded border font-mono text-xs whitespace-nowrap ${badgeCls}">${esc(rm.badge)}</span>
-        </div>
-        <button type="button" data-open-upd-rel="${esc(rm.tag)}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${relRows.length} ${relRows.length === 1 ? 'entry' : 'entries'} &rarr;</button>
-      </div>
-      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(rm.summary)}</p>
-      <div class="space-y-1">${hiLinks}</div>
-    </div>`;
-  }).join('');
   const v20 = DATA_RELEASE_META.find(r => r.tag === 'v2.0.0');
   const olderCount = DATA_RELEASE_META.length - topRels.length;
+  let bodyContent = '';
+  if(homeDigestFilter === 'ALL'){
+    const relCards = topRels.map((rm, rIdx) => {
+      const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
+      const hiLimit = rIdx < 2 ? 2 : 1;
+      const picks = [...relRows].sort((a, b) => {
+        const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
+        return rankSc(a.sc) - rankSc(b.sc);
+      }).slice(0, hiLimit);
+      const hiLinks = picks.map(u => `
+        <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer">
+          <span class="min-w-0 truncate text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${esc(u.shdr || u.hdr)}</span>
+          <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
+        </button>`).join('');
+      const badgeCls = rm.scope === 'PORTFOLIO_CHANGE'
+        ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold'
+        : (rm.scope === 'REGISTRY_GATE' ? 'border-[var(--muted-foreground)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]');
+      return `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono font-bold text-xs text-[var(--foreground)]">${esc(rm.tag)}</span>
+            <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(rm.dt)}</span>
+            <span class="px-1.5 py-0.5 rounded border font-mono text-xs whitespace-nowrap ${badgeCls}">${esc(rm.badge)}</span>
+          </div>
+          <button type="button" data-open-upd-rel="${esc(rm.tag)}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${relRows.length} ${relRows.length === 1 ? 'entry' : 'entries'} &rarr;</button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(rm.summary)}</p>
+        <div class="space-y-1">${hiLinks}</div>
+      </div>`;
+    }).join('');
+    bodyContent = `<div class="space-y-2">${relCards}</div>`;
+  } else {
+    const scopeNames = {
+      PORTFOLIO_CHANGE: '&#9733; Portfolio Updates',
+      REGISTRY_GATE: '&#9672; Splice &amp; Data Updates',
+      CONFIRMED_AUDIT: '&#9675; Evidence Reviews',
+    };
+    const matched = DATA_UPDATES.filter(u => u.sc === homeDigestFilter);
+    const maxHomeShow = 8;
+    const shown = matched.slice(0, maxHomeShow);
+    const listHtml = shown.map(u => {
+      const chip0 = (u.dlt && u.dlt[0]) ? `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">${esc(u.dlt[0])}</span>` : '';
+      return `<button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-start justify-between gap-2 cursor-pointer">
+        <span class="min-w-0 space-y-1">
+          <span class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">${esc(u.tag)}</strong>
+            <span>&middot; ${esc(u.dt)}</span>
+            <span>&middot;</span>
+            ${updCatChip(u.cat)}
+            ${chip0}
+          </span>
+          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug">${esc(u.shdr || u.hdr)}</span>
+        </span>
+        <span class="font-mono text-xs text-[var(--link)] shrink-0 mt-1">&rarr;</span>
+      </button>`;
+    }).join('');
+    const moreBtn = matched.length > maxHomeShow
+      ? `<button type="button" data-open-upd-scope="${esc(homeDigestFilter)}" class="w-full px-3 py-2 rounded border border-dashed border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--content)] font-mono font-semibold text-xs cursor-pointer">View all ${matched.length} ${scopeNames[homeDigestFilter]} in Research Log &rarr;</button>`
+      : '';
+    bodyContent = `
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--border)] text-xs">
+        <span class="font-mono text-[var(--foreground)]">Showing <strong>${scopeNames[homeDigestFilter]}</strong> (${shown.length < matched.length ? ('latest ' + shown.length + ' of ' + matched.length) : (matched.length + ' of ' + DATA_UPDATES.length)})</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-home-upd-filter="ALL" class="font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Show latest releases</button>
+          <button type="button" data-open-upd-scope="${esc(homeDigestFilter)}" class="font-mono font-semibold text-[var(--link)] hover:underline cursor-pointer">Open in Research Log &rarr;</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">${listHtml}</div>
+      ${moreBtn}`;
+  }
   box.innerHTML = `
     <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
       <div>
@@ -276,31 +437,34 @@ function renderHomeReleaseDigest(){
           <h2 class="text-sm font-semibold text-[var(--foreground)]">What&apos;s New &middot; Release Digest</h2>
           <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">${DATA_UPDATES.length} Entries &middot; ${DATA_RELEASE_META.length} Releases</span>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Scannable summary of what actually changed in the portfolio versus evidence audits where verdicts held.</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Click a category below to filter updates here, or open the full Research Log.</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" data-dl-reg="updates" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; CSV</button>
         <button type="button" data-switch-tab="updates" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">Full Log &rarr;</button>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <button type="button" data-open-upd-scope="PORTFOLIO_CHANGE" class="text-left p-2.5 rounded bg-[var(--background)] border border-[var(--primary)] cursor-pointer">
-        <div class="font-mono text-xs text-[var(--primary)] font-semibold">&#9733; Portfolio Changes</div>
-        <div class="text-sm font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">${nChg} <span class="text-xs font-normal text-[var(--muted-foreground)]">add / tier / split</span></div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Filter recent updates by category">
+      <button type="button" data-home-upd-filter="PORTFOLIO_CHANGE" aria-pressed="${homeDigestFilter === 'PORTFOLIO_CHANGE' ? 'true' : 'false'}" class="${cardCls('PORTFOLIO_CHANGE')}">
+        <div class="font-mono text-xs text-[var(--primary)] font-semibold">&#9733; Portfolio Updates</div>
+        <div class="mt-0.5"><span class="text-base font-bold font-mono tabular-nums text-[var(--foreground)]">${nChg}</span> <span class="text-xs text-[var(--muted-foreground)]">entries</span></div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">New targets, tier shifts, or scope splits</div>
       </button>
-      <button type="button" data-open-upd-scope="REGISTRY_GATE" class="text-left p-2.5 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
-        <div class="font-mono text-xs text-[var(--foreground)] font-semibold">&#9672; Catalog &amp; Fixes</div>
-        <div class="text-sm font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">${nReg} <span class="text-xs font-normal text-[var(--muted-foreground)]">windows / errata</span></div>
+      <button type="button" data-home-upd-filter="REGISTRY_GATE" aria-pressed="${homeDigestFilter === 'REGISTRY_GATE' ? 'true' : 'false'}" class="${cardCls('REGISTRY_GATE')}">
+        <div class="font-mono text-xs text-[var(--foreground)] font-semibold">&#9672; Splice &amp; Data Updates</div>
+        <div class="mt-0.5"><span class="text-base font-bold font-mono tabular-nums text-[var(--foreground)]">${nReg}</span> <span class="text-xs text-[var(--muted-foreground)]">entries</span></div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">Splice-window catalog &amp; data fixes</div>
       </button>
-      <button type="button" data-open-upd-scope="CONFIRMED_AUDIT" class="text-left p-2.5 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
-        <div class="font-mono text-xs text-[var(--muted-foreground)] font-semibold">&#9675; Audits &amp; Watches</div>
-        <div class="text-sm font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">${nAud} <span class="text-xs font-normal text-[var(--muted-foreground)]">0 tier flips</span></div>
+      <button type="button" data-home-upd-filter="CONFIRMED_AUDIT" aria-pressed="${homeDigestFilter === 'CONFIRMED_AUDIT' ? 'true' : 'false'}" class="${cardCls('CONFIRMED_AUDIT')}">
+        <div class="font-mono text-xs text-[var(--muted-foreground)] font-semibold">&#9675; Evidence Reviews</div>
+        <div class="mt-0.5"><span class="text-base font-bold font-mono tabular-nums text-[var(--foreground)]">${nAud}</span> <span class="text-xs text-[var(--muted-foreground)]">entries</span></div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">New studies reviewed; verdicts unchanged</div>
       </button>
     </div>
-    <div class="space-y-2">${relCards}</div>
+    ${bodyContent}
     <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--card-border)]">
       ${v20 ? `<button type="button" data-open-upd-older="1" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] font-mono cursor-pointer text-left">Earlier (${olderCount} releases incl. v2.0.0 Tier Reset &amp; v1.2.1&ndash;v1.6.0) &rarr;</button>` : ''}
-      <button type="button" data-switch-tab="updates" class="px-3 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer ml-auto">Browse All ${DATA_UPDATES.length} Living Research Log Entries &rarr;</button>
+      <button type="button" data-switch-tab="updates" class="px-3 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer ml-auto">Browse All ${DATA_UPDATES.length} Research Log Entries &rarr;</button>
     </div>`;
 }
 
@@ -333,7 +497,7 @@ function renderUpdateDetail(rows){
     return ma - mb;
   }) : u.ids;
   const mkIdPill = aid => {
-    if(aid === 'PORTFOLIO_WIDE') return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">All ${DATA_PORT.length} Hypotheses</span>`;
+    if(aid === 'PORTFOLIO_WIDE') return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">All ${DATA_PORT.length} Candidates</span>`;
     const cp = !aid.includes('.') ? DATA_PORT.find(x => x.id === aid) : null;
     const tip = cp ? `#${cp.rk} ${cp.name} (${cp.id})` : aid;
     return `<button type="button" data-open-dossier="${esc(aid)}" title="${esc(tip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-xs text-[var(--link)] whitespace-nowrap cursor-pointer">${esc(updShortCandLabel(aid))} &rarr;</button>`;
@@ -359,26 +523,34 @@ function renderUpdateDetail(rows){
       const isHit = hitFlags[i];
       const isOpen = openFlags[i];
       const hitPill = isHit ? '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono font-semibold text-xs shrink-0">Match</span>' : '';
+      const normCmp = x => String(x || '').replace(/\u2013/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+      const humHdr = it.rawHdr ? humanizeUpdateProse(it.rawHdr) : '';
+      const hasDistinctHdr = Boolean(it.rawHdr && it.bodyNoHdr);
+      const showScopeBar = Boolean(hasDistinctHdr && !normCmp(it.title).includes(normCmp(humHdr)));
+      const scopeBar = showScopeBar
+        ? `<div class="text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded px-2.5 py-1.5 leading-relaxed break-words"><span class="font-mono font-semibold text-[var(--foreground)] mr-1">Scope:</span>${highlightHtmlTerms(escLink(humHdr, gCtx), hlTerms)}</div>`
+        : '';
+      const bodySource = hasDistinctHdr ? it.bodyNoHdr : it.fullText;
       return `<details${isOpen ? ' open' : ''} class="rounded-lg border ${isHit ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] px-3.5 py-2.5">
         <summary class="cursor-pointer flex items-start justify-between gap-2 select-none">
-          <span class="min-w-0 text-xs sm:text-sm font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(esc(it.title), hlTerms)}</span>
+          <span class="min-w-0 text-sm sm:text-base font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(esc(it.title), hlTerms)}</span>
           ${hitPill}
         </summary>
-        <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2">${formatSubFindingBullets(it.body, gCtx, hlTerms)}</div>
+        <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2.5">${scopeBar}${formatSubFindingBullets(bodySource, gCtx, hlTerms)}</div>
       </details>`;
     }).join('');
     findingsHtml = `
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS (${parsed.items.length})${(anySubHit && updSubMode === 'auto') ? ' &middot; <span class="text-[var(--primary)]">Auto-expanded matching sections</span>' : ''}</div>
           <button type="button" data-upd-toggle-all="${nextToggleAction}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${nextToggleLbl}</button>
         </div>
-        ${parsed.intro ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${highlightHtmlTerms(escLink(parsed.intro, gCtx), hlTerms)}</p>` : ''}
-        <div class="space-y-2">${itemsHtml}</div>
+        ${parsed.intro ? `<p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${highlightHtmlTerms(escLink(humanizeUpdateProse(parsed.intro), gCtx), hlTerms)}</p>` : ''}
+        <div class="space-y-2.5">${itemsHtml}</div>
       </div>`;
   } else {
     findingsHtml = `
-      <div class="space-y-1.5">
+      <div class="space-y-2">
         <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS</div>
         <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">${formatSubFindingBullets(u.post, gCtx, hlTerms)}</div>
       </div>`;
@@ -387,7 +559,8 @@ function renderUpdateDetail(rows){
   const grpSrc = groupUpdateSources(u.srcs);
   const ancPills = (u.ancs || []).map(anc => {
     const attr = anc.startsWith('EV-') ? `data-open-rep-ev="${esc(anc)}"` : (anc.startsWith('DS') ? `data-open-rep-ds="${esc(anc)}"` : `data-open-rep-run="${esc(anc)}"`);
-    return `<button type="button" ${attr} class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] whitespace-nowrap cursor-pointer" title="Inspect statistical model &amp; code in Tab 4">${esc(anc)} &rarr;</button>`;
+    const ancLbl = anc.startsWith('FLAGSHIP-') ? ('Report ' + anc.slice(9)) : anc;
+    return `<button type="button" ${attr} class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] whitespace-nowrap cursor-pointer" title="Inspect statistical model and code in Replication">${esc(ancLbl)} &rarr;</button>`;
   }).join(' ');
   const showConsCard = Boolean(u.cons && u.cons.trim() && u.cons.trim() !== (u.tk || '').trim());
 
@@ -398,7 +571,7 @@ function renderUpdateDetail(rows){
   lastDetailUpdQuery = q;
 
   box.innerHTML = `
-    <div class="shrink-0 p-3.5 pb-2.5 border-b border-[var(--card-border)] bg-[var(--card)] space-y-2">
+    <div class="shrink-0 p-4 pb-3 border-b border-[var(--card-border)] bg-[var(--card)] space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           ${updScopeBadge(u.sc, false)}
@@ -411,32 +584,32 @@ function renderUpdateDetail(rows){
           ${rows.length > 1 ? `<button type="button" data-select-upd="${esc(prevU.id)}" aria-label="Previous update" title="Previous update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&larr;</button><button type="button" data-select-upd="${esc(nextU.id)}" aria-label="Next update" title="Next update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&rarr;</button>` : ''}
         </div>
       </div>
-      <h2 class="text-base font-bold text-[var(--foreground)] leading-snug break-words">${highlightHtmlTerms(annotateAcronyms(esc(u.shdr || u.hdr)), hlTerms)}</h2>
+      <h2 class="text-lg font-bold text-[var(--foreground)] leading-snug break-words">${highlightHtmlTerms(annotateAcronyms(esc(u.shdr || u.hdr)), hlTerms)}</h2>
       ${deltaHtml ? `<div class="flex flex-wrap items-center gap-1.5">${deltaHtml}</div>` : ''}
     </div>
-    <div id="upd-detail-body" class="p-4 pt-3 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
-      <div class="space-y-2 pb-2.5 border-b border-[var(--card-border)]">
-        <p class="text-sm text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(u.tk || u.imp, gCtx), hlTerms)}</p>
+    <div id="upd-detail-body" class="p-4 pt-3.5 space-y-3.5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+      <div class="space-y-2.5 pb-3 border-b border-[var(--card-border)]">
+        <p class="text-base text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
         <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs text-[var(--muted-foreground)]">Affected:</span> ${idPillsHtml}</div>
       </div>
       ${findingsHtml}
-      ${showConsCard ? `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
-        <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">PORTFOLIO &amp; VALIDATION GATE IMPACT</div>
-        <div class="text-xs leading-relaxed text-[var(--foreground)]">${highlightHtmlTerms(formatProseParas(u.cons, gCtx, 'space-y-1.5', 'text-[var(--foreground)]'), hlTerms)}</div>
+      ${showConsCard ? `<div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+        <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">PORTFOLIO &amp; NEXT-STEP IMPACT</div>
+        ${formatSubFindingBullets(u.cons, gCtx, hlTerms)}
       </div>` : ''}
-      ${u.pre ? `<details class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3 py-2">
-        <summary class="cursor-pointer font-mono text-xs text-[var(--muted-foreground)] select-none">${esc(u.plbl || 'Prior Context / Open Question')}</summary>
-        <div class="pt-2 mt-2 border-t border-[var(--card-border)] text-xs leading-relaxed text-[var(--muted-foreground)]">${highlightHtmlTerms(formatProseParas(u.pre, gCtx, 'space-y-1.5', 'text-[var(--muted-foreground)]'), hlTerms)}</div>
+      ${u.pre ? `<details class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5">
+        <summary class="cursor-pointer font-mono text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] select-none">${esc(u.plbl || 'Prior Context / Open Question')}</summary>
+        <div class="pt-2.5 mt-2 border-t border-[var(--card-border)]">${formatUpdatePriorContext(u.pre, gCtx, hlTerms)}</div>
       </details>` : ''}
-      <div class="pt-2.5 border-t border-[var(--card-border)] space-y-1.5 font-mono text-xs">
+      <div class="pt-3 border-t border-[var(--card-border)] space-y-1.5 font-mono text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[var(--muted-foreground)]">
-          <span class="font-semibold">PROVENANCE &middot; ${esc(u.id)} &middot; ${esc(u.tag)}</span>
+          <span class="font-semibold">SOURCES &amp; RECORD &middot; ${esc(u.id)}</span>
           <span>${u.srcs.length} Primary Source${u.srcs.length === 1 ? '' : 's'}</span>
         </div>
         ${renderSourceGroupRow('Publications', grpSrc.pubs, gCtx)}
         ${renderSourceGroupRow('Clinical Trials', grpSrc.trials, gCtx)}
         ${renderSourceGroupRow('Datasets, Structures & Patents', grpSrc.other, gCtx)}
-        ${ancPills ? `<div class="flex flex-wrap items-center gap-1 pt-1"><span class="text-[var(--muted-foreground)] font-semibold">Verify in Tab 4:</span> ${ancPills}</div>` : ''}
+        ${ancPills ? `<div class="flex flex-wrap items-center gap-1 pt-1"><span class="text-[var(--muted-foreground)] font-semibold">Verify Data &amp; Code:</span> ${ancPills}</div>` : ''}
       </div>
     </div>`;
   const nextBody = document.getElementById('upd-detail-body');
@@ -492,7 +665,7 @@ function renderUpdatesWorkbench(){
     const rm = relMetaMap.get(tag) || {tag, dt: relRows[0].dt, badge: `${relRows.length} entries`, scope: 'CONFIRMED_AUDIT'};
     const open = isFiltered ? (expandedUpdReleases[tag] !== false) : Boolean(expandedUpdReleases[tag]);
     html += `<div class="mb-2">
-      <button type="button" data-toggle-upd-rel="${esc(tag)}" aria-expanded="${open ? 'true' : 'false'}" class="sticky top-0 z-10 w-full text-left px-2.5 py-1.5 bg-[var(--card)] border-t border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-[var(--content)]">
+      <button type="button" data-toggle-upd-rel="${esc(tag)}" aria-expanded="${open ? 'true' : 'false'}" class="sticky top-0 z-10 w-full text-left px-3 py-2 bg-[var(--card)] border-t border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs sm:text-sm cursor-pointer hover:bg-[var(--content)]">
         <span class="min-w-0 flex items-center gap-1.5 font-mono"><span class="text-[var(--muted-foreground)]">${open ? '&#9662;' : '&#9656;'}</span><strong class="text-[var(--foreground)]">${esc(tag)}</strong><span class="text-[var(--muted-foreground)]">&middot; ${esc(rm.dt)}</span><span class="hidden sm:inline truncate text-[var(--muted-foreground)]">&middot; ${esc(rm.badge)}</span></span>
         <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">(${relRows.length})</span>
       </button>`;
@@ -501,15 +674,15 @@ function renderUpdatesWorkbench(){
         const on = u.id === selectedUpdId;
         const syms = u.ids.slice(0, 2).map(updShortSymOnly).join(', ') + (u.ids.length > 2 ? ` +${u.ids.length - 2}` : '');
         const subN = parseUpdateSubFindings(u.post, u.sv || []).items.length || 1;
-        return `<button type="button" aria-current="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="w-full text-left block px-3 py-2 cursor-pointer border-l-2 ${on ? 'bg-[var(--content)] border-l-[var(--primary)]' : 'bg-[var(--background)] border-l-[var(--background)] hover:bg-[var(--content)]'} space-y-1">
+        return `<button type="button" aria-current="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="w-full text-left block px-3 py-2.5 cursor-pointer border-l-2 ${on ? 'bg-[var(--content)] border-l-[var(--primary)]' : 'bg-[var(--background)] border-l-[var(--background)] hover:bg-[var(--content)]'} space-y-1.5">
           <span class="flex items-center justify-between gap-1.5">
             <span class="flex items-center gap-1.5 min-w-0">${updScopeBadge(u.sc, true)} ${updCatChip(u.cat)}</span>
             <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">${esc(u.dt.slice(5))}</span>
           </span>
-          <span class="block text-xs font-medium text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || u.hdr)}</span>
+          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || u.hdr)}</span>
           <span class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
             <span class="truncate">${esc(syms)}</span>
-            <span class="shrink-0">${subN} ${subN === 1 ? 'finding' : 'findings'} &middot; ${u.srcs.length} src</span>
+            <span class="shrink-0">${subN} ${subN === 1 ? 'finding' : 'findings'} &middot; ${u.srcs.length} ${u.srcs.length === 1 ? 'source' : 'sources'}</span>
           </span>
         </button>`;
       }).join('') + '</div>';

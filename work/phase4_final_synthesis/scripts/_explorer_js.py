@@ -1014,6 +1014,8 @@ document.addEventListener('click', e => {
   if(btBtn){ e.preventDefault(); try { window.scrollTo({top: 0, left: 0, behavior: 'smooth'}); } catch(_e) { window.scrollTo(0, 0); } return; }
   const usBtn = tgt.closest('[data-upd-scope]');
   if(usBtn){ e.preventDefault(); const nextSc = usBtn.getAttribute('data-upd-scope') || 'ALL'; activeUpdScope = (nextSc !== 'ALL' && activeUpdScope === nextSc) ? 'ALL' : nextSc; if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides(); renderUpdatesWorkbench(); commitHistory('replace'); return; }
+  const hufBtn = tgt.closest('[data-home-upd-filter]');
+  if(hufBtn){ e.preventDefault(); const nextHf = hufBtn.getAttribute('data-home-upd-filter') || 'ALL'; if(typeof homeDigestFilter !== 'undefined'){ homeDigestFilter = (nextHf !== 'ALL' && homeDigestFilter === nextHf) ? 'ALL' : nextHf; renderHomeReleaseDigest(); } return; }
   const ousBtn = tgt.closest('[data-open-upd-scope]');
   if(ousBtn){ e.preventDefault(); resetUpdatesFilters(false); activeUpdScope = ousBtn.getAttribute('data-open-upd-scope') || 'ALL'; const m0 = getFilteredUpdates(); if(m0.length){ selectedUpdId = m0[0].id; expandedUpdReleases[m0[0].tag] = true; } pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push', '#updates'); return; }
   const ourBtn = tgt.closest('[data-open-upd-rel]');
