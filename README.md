@@ -1,7 +1,7 @@
 # ExploreALS v2.4: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
 
 **Live Interactive Explorer (6 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
-**Author:** Ricardo Agoga · [helloimra@proton.me](mailto:helloimra@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
+**Author:** Ricardo Agoga · [ricardo.agoga@proton.me](mailto:ricardo.agoga@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
 `ExploreALS v2.4` is an independent computational triage resource evaluating **56 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-056` across Mendelian/GWAS genetics, TDP-43 cryptic splicing & polyadenylation, human CNS spatial/snRNA/subcellular omics, antemortem CSF proteomics & physiology, clinical trial subgroups, and patient iPSC-MN phenotypic screening), **18 subunit & selectivity dissections** (`EALS-014.1`–`EALS-023.6` across 5 multi-gene loci/complexes: `EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`), and **35 1-based GRCh38 Cis-Regulatory Target Windows** evaluated against `254,070` GENCODE v46 transcripts (harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP safety criteria; 12 promoted Clean/Caution leads).
