@@ -105,8 +105,8 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-12-01-06": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Oral Edaravone and HIV cART Fail Phase 3; No Candidate Verdicts Change",
-        "dlt": ["0/26 Verdict Changes", "51 Trials Audited", "2 Trials Synced"],
-        "tk": "Phase 3 ADORE (late 2026) and LIGHTHOUSE II (stopped 2025, paired with late-2026 single-arm NIH cART data) falsify broad daily oral edaravone and unstratified HIV antiretrovirals, while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged across 26 monitored clinical trials.",
+        "dlt": ["0/26 Verdict Changes", "51 Trials Audited", "2 Dossiers Updated"],
+        "tk": "Phase 3 ADORE (late 2026) and LIGHTHOUSE II (stopped 2025, paired with late-2026 single-arm NIH cART data) falsify broad daily oral edaravone and unstratified HIV antiretrovirals, while peer-reviewed fosigotifator data refute an inverted NfL dose-response. All 6 Tier 2 leads, EALS-033 (censavudine), and EALS-056 (DNAJC7) remain unchanged, with 0 of 26 monitored portfolio trials shifting verdicts.",
         "plbl": "Prior Clinical Questions",
         "sv": [
             "Oral Edaravone Class Review: Phase 3 ADORE & MT-1186-A02 Falsify Broad Daily Oral Regimens",

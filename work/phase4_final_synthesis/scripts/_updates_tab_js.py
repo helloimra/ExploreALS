@@ -60,8 +60,8 @@ function humanizeUpdateProse(raw){
     .replace(/\bportfolio tier or decision triggers flipped\b/gi, 'candidate verdicts or tiers changed')
     .replace(/\bmonitored portfolio trial triggers\b/gi, 'monitored clinical trials')
     .replace(/\bactive portfolio triggers\b/gi, 'monitored clinical trials')
-    .replace(/\bTier 1 promotion triggers\b/gi, 'Tier 1 promotion candidates')
-    .replace(/\bportfolio anchors\b/gi, 'portfolio verdicts')
+    .replace(/\bTier 1 promotion triggers\b/gi, 'Tier 1-gating trials')
+    .replace(/\bportfolio anchors\b/gi, 'candidate records')
     .replace(/\bcorrected across all active surfaces \(while preserving frozen historical archive tables untouched\)/gi, 'corrected across active candidate reports (historical archive tables unchanged)')
     .replace(/\bactive (EALS-\d{3}) surfaces\b/g, (_m, cid) => 'active ' + cid + ' reports')
     .replace(/\bactive surfaces\b/gi, 'active reports')
@@ -234,7 +234,15 @@ function stripDepth0Parens(s){
 }
 function hasClauseVerb(str){
   const bare = stripDepth0Parens(String(str || ''));
-  return /\b(?:is|are|was|were|be|been|has|have|had|does|do|did|can|cannot|will|would|may|might|must|stays?|holds?|remains?|shows?|confirms?|proves?|fails?|falsif(?:y|ies)|refutes?|retracts?|reverses?|collapses?|drops?|rises?|elevates?|increases?|decreases?|attenuates?|survives?|replicates?|misses?|separates?|decouples?|locks?|bounds?|reconciles?|clarifies?|preserves?|removes?|upgrades?|adds?|maps?|flags?|notes?|keeps?|sets?|pairs?|links?|documents?|shifts?|marks?|moves?|retains?|excludes?|verifies?|audits?|aligns?|tracks?|benchmarks?|calibrates?|replaces?|assigns?|logs?|expands?|promotes?|retires?|reduces?|resolves?|identifies?|establishes?|demonstrates?|maintains?|limits?|blocks?|integrates?|caps?|updates?|extends?|synchronizes?|reclassif(?:y|ies)|pivots?|anchors?|restricts?|yields?|passes?|bars?|frames?|leaves?|requires?|causes?|contrasts?|spares?|nominates?|lacks?|exceeds?|places?|supports?|differ(?:s|ed)?|reached|achieved|lowered|confirmed|verified|reported|uncovered|triggered|restored|eliminated|tested|screened|excluded|retained|moved|parked|added|retired|shifted|changed|failed|missed|attenuated)\b/i.test(bare);
+  return /\b(?:is|are|was|were|be|been|has|have|had|does|do|did|can|cannot|will|would|may|might|must|stays?|holds?|remains?|shows?|confirms?|proves?|fails?|falsif(?:y|ies)|refutes?|retracts?|reverses?|collapses?|drops?|rises?|elevates?|increases?|decreases?|attenuates?|survives?|replicates?|misses?|separates?|decouples?|locks?|bounds?|reconciles?|clarifies?|preserves?|removes?|upgrades?|adds?|maps?|flags?|notes?|keeps?|sets?|pairs?|links?|documents?|shifts?|marks?|moves?|retains?|excludes?|verifies?|audits?|aligns?|tracks?|benchmarks?|calibrates?|replaces?|assigns?|logs?|expands?|promotes?|retires?|reduces?|resolves?|identifies?|establishes?|demonstrates?|maintains?|limits?|blocks?|integrates?|caps?|updates?|extends?|synchronizes?|reclassif(?:y|ies)|pivots?|anchors?|restricts?|yields?|passes?|bars?|frames?|leaves?|requires?|causes?|contrasts?|spares?|nominates?|lacks?|exceeds?|places?|supports?|carr(?:y|ies|ied)|differ(?:s|ed)?|reached|achieved|lowered|confirmed|verified|reported|uncovered|triggered|restored|eliminated|tested|screened|excluded|retained|moved|parked|added|retired|shifted|changed|failed|missed|attenuated)\b/i.test(bare);
+}
+function firstTopSegment(str){
+  const s = String(str || '');
+  const dp = topDepths(s);
+  for(let i = 0; i < s.length; i++){
+    if(dp[i] === 0 && (s[i] === ',' || s[i] === ';')) return s.slice(0, i);
+  }
+  return s;
 }
 function splitAtDepth0Matches(str, rx, minL, minR, stripLeadFn, validateFn=null){
   const s = String(str || '').trim();
@@ -288,8 +296,15 @@ function splitLongClauseAtPivots(str){
   const pass2 = [];
   for(const p of pass1){
     if(p.length >= 260 && !/\)\s+(?:yield|pass|are|rise|fail|remain|show|confirm|stay|hold|have|were|had)\b/i.test(p)){
-      const itemRx = /\),\s+(?:(?:and|&)\s+)?(?=[A-Z0-9][^(),;]{2,48}\()/g;
-      const items = splitAtDepth0Matches(p, itemRx, 55, 50, c => c.idx + c.len, (piece) => hasClauseVerb(piece));
+      const itemRx = /\),\s+and\s+(?=[A-Z0-9][^(),;]{2,48}\()/g;
+      const items = splitAtDepth0Matches(
+        p,
+        itemRx,
+        55,
+        50,
+        c => c.idx + c.len,
+        (piece, rem) => hasClauseVerb(piece) && hasClauseVerb(firstTopSegment(rem))
+      );
       pass2.push(...items);
     } else {
       pass2.push(p);
@@ -594,7 +609,7 @@ function renderUpdateDetail(rows){
     const allOpen = openFlags.every(Boolean);
     const nextToggleAction = allOpen ? 'none' : 'all';
     const nextToggleLbl = allOpen ? 'Collapse all' : ('Expand all ' + parsed.items.length);
-    const SCOPE_ACC_RE = /\b(?:PMID:\d{5,9}|PMC\d{6,9}|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|GSE\d{5,7}|PXD\d{6}|10\.\d{4,9}\/[^\s,;)]+|PDB\s+[0-9][A-Za-z0-9]{3})\b/gi;
+    const SCOPE_ACC_RE = /\b(?:PMID:\d{5,9}|PMC\d{6,9}|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|GSE\d{5,7}|GSM\d{6,8}|PRJNA\d{5,9}|PXD\d{6}|GCST\d{6,9}|AF-[A-Z0-9-]+|OMIM[:\s]\d{6}|ENSG\d{11}|rs\d{4,10}|CHEMBL\d+|WO\d{10}|10\.\d{4,9}\/[^\s,;)]+|PDB\s+[0-9][A-Za-z0-9]{3})\b/gi;
     const normCmp = x => String(x || '').replace(/\u2013/g, '-').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim().toLowerCase();
     const itemsHtml = parsed.items.map((it, i) => {
       const isHit = hitFlags[i];
