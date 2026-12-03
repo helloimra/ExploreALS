@@ -116,9 +116,13 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
             vbody,
         )
     vbody = (
-        vbody.replace("Spillman MOESM1 cortex DIA protein", "Spillman 2026 C9-FTD cortical DIA proteomics")
-        .replace("Spillman MOESM1/MOESM3", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        vbody.replace("Spillman MOESM1/MOESM3 cortex/synaptosome DIA protein", "Spillman 2026 C9-FTD cortical/synaptosome DIA proteomics")
+        .replace("Spillman MOESM1 cortex DIA protein", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        .replace("Spillman MOESM1/MOESM3", "Spillman 2026 C9-FTD cortical/synaptosome DIA proteomics")
+        .replace("Spillman MOESM1 DIA proteomics", "Spillman 2026 C9-FTD cortical DIA proteomics")
         .replace("Spillman MOESM1", "Spillman 2026 C9-FTD cortical DIA proteomics")
+        .replace("DIA proteomics DIA proteomics", "DIA proteomics")
+        .replace("cortical DIA proteomics cortex/synaptosome DIA protein", "cortical/synaptosome DIA proteomics")
         .replace("MOESM2 RNA-seq", "matched RNA-seq")
         .replace("1111 purity", "4-SNP risk-haplotype purity")
         .replace("xAnc", "cross-ancestry")

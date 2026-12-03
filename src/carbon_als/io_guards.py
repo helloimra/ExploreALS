@@ -321,20 +321,33 @@ def build_study_design_context(
     return ctx
 
 
-def verify_xml_substrings(xml_path: str | Path, patterns: dict[str, str]) -> dict[str, Any]:
+def verify_xml_substrings(
+    xml_path: str | Path,
+    patterns: dict[str, str],
+    *,
+    required_conjunctive_groups: dict[str, list[str]] | None = None,
+    fail_on_conjunctive_miss: bool = True,
+) -> dict[str, Any]:
     """Programmatically open a staged PMC JATS XML and verify literal patterns/regex hit counts.
 
-    Prevents prose-only `*_primary_xml` summaries that never actually open or inspect staged XML files.
+    Prevents prose-only `*_primary_xml` summaries that never actually open or inspect staged XML files,
+    classifies `xml_scope` as `FULLTEXT_PMC_XML` (has `<body>` and >= 15 KB) vs `ABSTRACT_STUB_XML`,
+    and optionally enforces conjunctive (AND) claim-parity groups so swapped citations cannot pass on
+    a single broad OR-synonym hit alone.
     """
     xp = Path(xml_path)
     if not xp.is_file():
         raise FileNotFoundError(f"MISSING_STAGED_XML: {xp}")
     raw_bytes = xp.read_bytes()
-    if len(raw_bytes) == 0:
+    n_bytes = len(raw_bytes)
+    if n_bytes == 0:
         raise ValueError(f"EMPTY_STAGED_XML: {xp}")
     sha16 = hashlib.sha256(raw_bytes).hexdigest()[:16]
+    raw_decoded = raw_bytes.decode("utf-8", errors="replace")
+    has_body = bool(re.search(r"<body\b", raw_decoded, flags=re.IGNORECASE))
+    xml_scope = "FULLTEXT_PMC_XML" if (has_body and n_bytes >= 15_000) else "ABSTRACT_STUB_XML"
     import html as _html
-    txt = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_bytes.decode("utf-8", errors="replace"))))
+    txt = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", raw_decoded))).strip()
     hits: dict[str, dict[str, Any]] = {}
     for key, pat in patterns.items():
         ms = re.findall(pat, txt, flags=re.IGNORECASE)
@@ -342,12 +355,380 @@ def verify_xml_substrings(xml_path: str | Path, patterns: dict[str, str]) -> dic
             "n_hits": len(ms),
             "sample_match": str(ms[0])[:160] if ms else None,
         }
-    return {
+    out: dict[str, Any] = {
         "file": xp.name,
-        "bytes": len(raw_bytes),
+        "bytes": n_bytes,
+        "file_bytes": n_bytes,
+        "has_body_tag": has_body,
+        "xml_scope": xml_scope,
         "sha256_prefix16": sha16,
         "checks": hits,
     }
+    if required_conjunctive_groups:
+        grp_res: dict[str, dict[str, Any]] = {}
+        failed_grps: list[str] = []
+        for gname, req_keys in required_conjunctive_groups.items():
+            missing = [rk for rk in req_keys if rk not in hits or hits[rk]["n_hits"] <= 0]
+            passed_g = len(missing) == 0
+            grp_res[str(gname)] = {"required_keys": list(req_keys), "missing_keys": missing, "passed": passed_g}
+            if not passed_g:
+                failed_grps.append(f"{gname}(missing={missing})")
+        out["conjunctive_claim_parity"] = grp_res
+        if fail_on_conjunctive_miss and failed_grps:
+            raise ValueError(f"XML_CONJUNCTIVE_CLAIM_PARITY_FAILED[{xp.name}]: {', '.join(failed_grps)}")
+    return out
+
+
+_TOXCAST_NON_ADVERSE_GO_EVENTS = frozenset({
+    "regulation of catalytic activity",
+    "catalytic activity",
+    "molecular function",
+})
+
+CRITICAL_ORGAN_GTEX_KEYS = (
+    "brain_cortex_tpm",
+    "brain_frontal_ba9_tpm",
+    "brain_spinal_cord_c1_tpm",
+    "pituitary_tpm",
+    "whole_blood_tpm",
+    "muscle_skeletal_tpm",
+    "liver_tpm",
+    "heart_left_ventricle_tpm",
+    "kidney_cortex_tpm",
+    "lung_tpm",
+    "nerve_tibial_tpm",
+)
+
+
+def classify_mouse_lethality_tier(
+    n_mouse_phenotypes: int,
+    key_mouse_phenotypes: list[str] | None = None,
+) -> tuple[int | None, str]:
+    """Negation-safe mammalian KO severity tiering (0-25 scale).
+
+    Uses word-boundary matching (`\\bcomplete penetrance\\b` excluding `'incomplete'`) so
+    `'preweaning lethality, incomplete penetrance'` never triggers complete-penetrance lethality (25).
+    """
+    if n_mouse_phenotypes <= 0:
+        return None, "UNAVAILABLE"
+    key_mps = [str(m).lower() for m in (key_mouse_phenotypes or [])]
+    has_complete_lethal = any(
+        (bool(re.search(r"\bcomplete penetrance\b", m)) and "incomplete" not in m)
+        or (any(w in m for w in ("embryonic lethal", "perinatal lethal", "postnatal lethal")) and "incomplete" not in m)
+        for m in key_mps
+    )
+    has_incomplete_lethal = any("incomplete" in m and "lethal" in m for m in key_mps)
+    severe_kws = (
+        "myopath", "neuro", "axon", "motor", "seizure", "ataxia",
+        "aging", "proger", "mortality", "survival", "heart", "liver", "kidney", "retinal", "brain",
+    )
+    non_lethal_severe = [m for m in key_mps if "incomplete" not in m and any(w in m for w in severe_kws)]
+    if has_complete_lethal:
+        return 25, "COMPLETE_PENETRANCE_LETHAL"
+    if non_lethal_severe:
+        return 18, "SEVERE_ORGAN_OR_NEURO_KO"
+    if has_incomplete_lethal:
+        return 12, "INCOMPLETE_PENETRANCE_LETHAL"
+    if key_mps:
+        return 6, "MILD_KEY_PHENOTYPE"
+    return 0, "NO_CRITICAL_KO_PHENOTYPE"
+
+
+def filter_adverse_safety_liabilities(
+    raw_liabilities: list[dict[str, Any]] | None,
+) -> tuple[list[dict[str, Any]], int]:
+    """Filter generic non-adverse ToxCast GO biological-process tags from OpenTargets safetyLiabilities."""
+    raw = list(raw_liabilities or [])
+    adverse = [
+        s for s in raw
+        if not (
+            str(s.get("datasource", "")).strip().lower() == "toxcast"
+            and str(s.get("event", "")).strip().lower() in _TOXCAST_NON_ADVERSE_GO_EVENTS
+        )
+    ]
+    return adverse, len(raw) - len(adverse)
+
+
+def score_gene_liability_5dim(
+    sym: str,
+    *,
+    gnomad_rec: dict[str, Any] | None,
+    gtex_rec: dict[str, Any] | None,
+    ot_rec: dict[str, Any] | None,
+    curated_human_on_target: tuple[int, str, str] | None = None,
+    curated_mammalian_ko_override: tuple[int, str, str] | None = None,
+    gof_hazard_assessment: dict[str, Any] | None = None,
+    modality: str = "systemic_inhibition_or_degradation",
+) -> dict[str, Any]:
+    """Modality-safe 5-dimension gene-liability scorer (human-only Dim 4, negation-safe Dim 2, flat GTEx Dim 3, categorical rubric_mode)."""
+    def _sfloat(v: Any) -> float | None:
+        if v is None or isinstance(v, bool):
+            return None
+        try:
+            fv = float(v)
+            return fv if math.isfinite(fv) else None
+        except (TypeError, ValueError):
+            return None
+
+    dims: dict[str, dict[str, Any]] = {}
+    pts_earned = 0
+    avail_wt = 0
+
+    # Dim 1: Human genetic constraint (25)
+    pli = _sfloat((gnomad_rec or {}).get("pLI"))
+    loeuf = _sfloat((gnomad_rec or {}).get("LOEUF"))
+    if gnomad_rec and (loeuf is not None or pli is not None):
+        if (pli is not None and pli >= 0.90) and (loeuf is not None and loeuf <= 0.35):
+            p1 = 25
+        elif (pli is not None and pli >= 0.90) or (loeuf is not None and loeuf <= 0.50):
+            p1 = 15
+        elif loeuf is not None and loeuf <= 0.70:
+            p1 = 5
+        else:
+            p1 = 0
+        dims["human_genetic_constraint"] = {
+            "points": p1, "max_weight": 25, "tier": "T1",
+            "evidence": f"gnomAD v4.1 pLI={pli}, LOEUF={loeuf}, mis_z={(gnomad_rec or {}).get('mis_z')}",
+        }
+        pts_earned += p1
+        avail_wt += 25
+    else:
+        dims["human_genetic_constraint"] = {"points": None, "max_weight": 25, "tier": "UNAVAILABLE", "evidence": "Not retrieved"}
+
+    # Dim 2: Mammalian knockout phenotype (25)
+    if curated_mammalian_ko_override is not None:
+        p2, tier2, ev2 = curated_mammalian_ko_override
+        dims["mammalian_knockout_phenotype"] = {"points": p2, "max_weight": 25, "tier": tier2, "evidence": ev2}
+        pts_earned += p2
+        avail_wt += 25
+    elif ot_rec is not None:
+        p2_val, ko_cls = classify_mouse_lethality_tier(
+            int(ot_rec.get("n_mouse_phenotypes") or 0),
+            ot_rec.get("key_mouse_phenotypes"),
+        )
+        if p2_val is not None:
+            dims["mammalian_knockout_phenotype"] = {
+                "points": p2_val, "max_weight": 25, "tier": "T2", "severity_class": ko_cls,
+                "evidence": f"OpenTargets/MGI n_phenotypes={ot_rec.get('n_mouse_phenotypes')}; key={(ot_rec.get('key_mouse_phenotypes') or [])[:4]}",
+            }
+            pts_earned += p2_val
+            avail_wt += 25
+        else:
+            dims["mammalian_knockout_phenotype"] = {"points": None, "max_weight": 25, "tier": "UNAVAILABLE", "evidence": "No MGI knockout records"}
+    else:
+        dims["mammalian_knockout_phenotype"] = {"points": None, "max_weight": 25, "tier": "UNAVAILABLE", "evidence": "No OpenTargets record"}
+
+    # Dim 3: Critical-organ GTEx v10 expression (20)
+    crit_map: dict[str, float] = {}
+    if isinstance(gtex_rec, dict):
+        if isinstance(gtex_rec.get("critical_organs_tpm"), dict) and gtex_rec["critical_organs_tpm"]:
+            for k, v in gtex_rec["critical_organs_tpm"].items():
+                fv = _sfloat(v)
+                if fv is not None:
+                    crit_map[str(k)] = fv
+        else:
+            for k in CRITICAL_ORGAN_GTEX_KEYS:
+                fv = _sfloat(gtex_rec.get(k))
+                if fv is not None:
+                    crit_map[k] = fv
+    if crit_map:
+        vals = list(crit_map.values())
+        high_n = sum(1 for v in vals if v >= 30.0)
+        mod_n = sum(1 for v in vals if v >= 10.0)
+        p3 = 20 if high_n >= 4 else (12 if (high_n >= 1 or mod_n >= 4) else (6 if mod_n >= 1 else 0))
+        dims["critical_organ_expression"] = {
+            "points": p3, "max_weight": 20, "tier": "T3", "n_critical_organs_checked": len(crit_map),
+            "evidence": f"GTEx v10 ({len(crit_map)} critical organs): ge30_tpm={high_n}, ge10_tpm={mod_n}, max_crit_tpm={round(max(vals), 2)}",
+        }
+        pts_earned += p3
+        avail_wt += 20
+    else:
+        dims["critical_organ_expression"] = {"points": None, "max_weight": 20, "tier": "UNAVAILABLE", "evidence": "No critical-organ GTEx TPM values"}
+
+    # Dim 4: Human-only clinical/Mendelian on-target effects (20)
+    adverse_sl, n_filtered_go = filter_adverse_safety_liabilities((ot_rec or {}).get("safety_liabilities"))
+    if curated_human_on_target is not None:
+        p4, tier4, ev4 = curated_human_on_target
+        dims["observed_on_target_effects"] = {
+            "points": p4, "max_weight": 20, "tier": tier4,
+            "n_filtered_non_adverse_toxcast_go_tags": n_filtered_go,
+            "evidence": ev4,
+        }
+        pts_earned += p4
+        avail_wt += 20
+    elif adverse_sl:
+        evts = [f"{s.get('datasource')}:{s.get('event')}" for s in adverse_sl[:4]]
+        dims["observed_on_target_effects"] = {
+            "points": 10, "max_weight": 20, "tier": "T2",
+            "n_filtered_non_adverse_toxcast_go_tags": n_filtered_go,
+            "evidence": f"OpenTargets filtered safetyLiabilities n={len(adverse_sl)} ({evts}); excluded {n_filtered_go} generic ToxCast GO tags",
+        }
+        pts_earned += 10
+        avail_wt += 20
+    else:
+        dims["observed_on_target_effects"] = {
+            "points": None, "max_weight": 20, "tier": "UNAVAILABLE",
+            "n_filtered_non_adverse_toxcast_go_tags": n_filtered_go,
+            "evidence": f"No human clinical/Mendelian on-target inhibition events (excluded {n_filtered_go} generic ToxCast GO tags; mouse KO scored strictly in Dim 2)",
+        }
+
+    # Dim 5: DepMap cellular essentiality (10)
+    dm = _sfloat((ot_rec or {}).get("depmap_median_gene_effect"))
+    if dm is not None:
+        p5 = 10 if dm <= -0.80 else (5 if dm <= -0.35 else 0)
+        dims["cellular_essentiality_depmap"] = {
+            "points": p5, "max_weight": 10, "tier": "T3",
+            "evidence": f"DepMap median geneEffect={dm} across n={(ot_rec or {}).get('depmap_n_screens')} cancer lines",
+        }
+        pts_earned += p5
+        avail_wt += 10
+    else:
+        dims["cellular_essentiality_depmap"] = {"points": None, "max_weight": 10, "tier": "UNAVAILABLE", "evidence": "No DepMap score"}
+
+    coverage_pct = float(avail_wt)
+    if coverage_pct >= 60.0:
+        lof_score: float | None = round(100.0 * float(pts_earned) / float(avail_wt), 1)
+        lof_band = "VERY_HIGH" if lof_score >= 75.0 else "HIGH" if lof_score >= 50.0 else "MODERATE" if lof_score >= 25.0 else "LOW"
+    else:
+        lof_score = None
+        lof_band = "INSUFFICIENT_EVIDENCE"
+
+    is_gof_or_rep = any(tok in modality.lower() for tok in ("gof", "overexpression", "replacement", "augmentation"))
+    res: dict[str, Any] = {
+        "gene": sym,
+        "ensembl_id": (ot_rec or {}).get("ensembl_id") or (gtex_rec or {}).get("ensembl_id"),
+        "modality_assumed": modality,
+        "rubric_mode": "GOF_OR_REPLACEMENT_ASSESSMENT" if is_gof_or_rep else "LOF_INHIBITION_RUBRIC",
+        "liability_score_0_100": None if is_gof_or_rep else lof_score,
+        "liability_band": "MODALITY_GOF_OR_REPLACEMENT_SEE_GOF_ASSESSMENT" if is_gof_or_rep else lof_band,
+        "lof_inhibition_reference_score_0_100": lof_score,
+        "lof_inhibition_reference_band": lof_band,
+        "evidence_coverage_pct": coverage_pct,
+        "points_earned": pts_earned,
+        "available_weight": avail_wt,
+        "dimensions": dims,
+        "disclaimer": "This is a research risk assessment, not a clinical safety determination.",
+    }
+    if is_gof_or_rep:
+        res["gof_or_stoichiometry_hazard_assessment"] = gof_hazard_assessment or {
+            "note": "LoF-inhibition rubric does not score exogenous overexpression/replacement hazards; evaluate stoichiometry and ectopic-tissue containment directly."
+        }
+    return res
+
+
+def nyholt_meff_ddof1(corr: Any) -> float:
+    """Exact Nyholt (2004, Eq. 2) effective number of independent tests using sample variance (ddof=1).
+
+    Mathematical boundary invariants:
+      - Perfectly correlated matrix (all ones, rho=1) -> M_eff == 1.0
+      - Identity matrix I_k (rho=0) -> M_eff == float(k)
+    """
+    import numpy as np
+
+    mat = np.asarray(corr, dtype=np.float64)
+    if mat.ndim != 2 or mat.shape[0] != mat.shape[1] or mat.shape[0] == 0:
+        raise ValueError(f"INVALID_CORR_MATRIX_FOR_NYHOLT: shape={mat.shape}")
+    k = int(mat.shape[0])
+    if k == 1:
+        return 1.0
+    eigvals = np.maximum(np.linalg.eigvalsh(0.5 * (mat + mat.T)), 0.0)
+    var_eig = float(np.var(eigvals, ddof=1))
+    return float(1.0 + (k - 1.0) * (1.0 - var_eig / float(k)))
+
+
+def cojo_condition_summary_stats(
+    bx: Any,
+    by: Any,
+    sy: Any,
+    R_sub: Any,
+    R_ic: Any,
+    R_cc: Any,
+    z_vec: Any,
+    *,
+    reg_eps: float = 0.01,
+) -> dict[str, Any]:
+    """Exact mtCOJO/COJO conditional rescaling + correlated Burgess LD-IVW (FE & MRE) with monotonic SE inflation.
+
+    Rescales each instrument i with squared multiple correlation h_i^2 = R_{i,C} R_{CC}^{-1} R_{C,i}:
+      - beta_{y|C,i} = (b_{y,i} - (R_{i,C} R_{CC}^{-1} z_C)_i * s_{y,i}) / (1 - h_i^2)
+      - SE_{y|C,i}   = s_{y,i} / sqrt(1 - h_i^2)   [strictly inflates SE when h_i^2 > 0]
+      - P_{ij|C}     = (R_{sub,ij} - (R_{i,C} R_{CC}^{-1} R_{C,j})) / sqrt((1 - h_i^2)(1 - h_j^2)) [unit diagonal]
+    """
+    import numpy as np
+    from scipy import stats
+
+    bx_a = np.asarray(bx, dtype=np.float64)
+    by_a = np.asarray(by, dtype=np.float64)
+    sy_a = np.asarray(sy, dtype=np.float64)
+    R_s = np.asarray(R_sub, dtype=np.float64)
+    R_i = np.asarray(R_ic, dtype=np.float64)
+    R_c = np.asarray(R_cc, dtype=np.float64)
+    z_a = np.asarray(z_vec, dtype=np.float64)
+
+    def _burgess(b_x: Any, b_y: Any, s_y: Any, R_m: Any) -> dict[str, Any]:
+        k = int(len(b_x))
+        R_reg = (1.0 - reg_eps) * R_m + reg_eps * np.eye(k)
+        Omega = np.outer(s_y, s_y) * R_reg
+        Omega_inv = np.linalg.inv(Omega)
+        denom = float(b_x @ Omega_inv @ b_x)
+        beta = float((b_x @ Omega_inv @ b_y) / denom)
+        resid = b_y - beta * b_x
+        q_stat = float(resid @ Omega_inv @ resid)
+        df = max(k - 1, 1)
+        p_q = float(stats.chi2.sf(q_stat, df)) if k > 1 else None
+        phi_mre = max(1.0, q_stat / df) if k > 1 else 1.0
+        se_fe = float(math.sqrt(1.0 / denom))
+        se_mre = float(math.sqrt(phi_mre / denom))
+        return {
+            "n_snps": k,
+            "beta": round(beta, 5),
+            "se_fe": round(se_fe, 5),
+            "p_fe": float(2.0 * stats.norm.sf(abs(beta / se_fe))),
+            "cochran_q": round(q_stat, 3),
+            "cochran_df": df,
+            "cochran_q_p": p_q,
+            "phi_mre": round(phi_mre, 3),
+            "se_mre": round(se_mre, 5),
+            "p_mre": float(2.0 * stats.norm.sf(abs(beta / se_mre))),
+        }
+
+    uncond = _burgess(bx_a, by_a, sy_a, R_s)
+    R_cc_inv_R_ci = np.linalg.solve(R_c, R_i.T)
+    R_resid = R_s - R_i @ R_cc_inv_R_ci
+    h2 = np.clip(np.diag(R_i @ R_cc_inv_R_ci), 0.0, 0.999)
+    one_minus_h2 = 1.0 - h2
+    sqrt_omh2 = np.sqrt(one_minus_h2)
+    by_cond = (by_a - (R_i @ np.linalg.solve(R_c, z_a)) * sy_a) / one_minus_h2
+    sy_cond = sy_a / sqrt_omh2
+    P_cond = R_resid / np.outer(sqrt_omh2, sqrt_omh2)
+    np.fill_diagonal(P_cond, 1.0)
+    cond = _burgess(bx_a, by_cond, sy_cond, P_cond)
+    if cond["se_fe"] < uncond["se_fe"] - 1e-5:
+        raise AssertionError(
+            f"COJO_VARIANCE_SHRINKAGE_VIOLATION: cond se_fe={cond['se_fe']} < uncond se_fe={uncond['se_fe']}"
+        )
+    cond["max_anchor_r2_h2"] = round(float(np.max(h2)), 4)
+    cond["min_se_inflation_factor"] = round(float(np.min(1.0 / sqrt_omh2)), 4)
+    cond["max_se_inflation_factor"] = round(float(np.max(1.0 / sqrt_omh2)), 4)
+    cond["unconditioned_se_fe"] = uncond["se_fe"]
+    return cond
+
+
+def rank_top_percentile(rank_1based: int, n_total: int) -> float:
+    """Return top-percentage position (1-based rank / n_total * 100): rank 1 of 100 -> top 1.0% (never inverted 99.0%)."""
+    if n_total <= 0 or rank_1based < 1 or rank_1based > n_total:
+        raise ValueError(f"INVALID_RANK_PERCENTILE_ARGS: rank_1based={rank_1based}, n_total={n_total}")
+    return round(100.0 * float(rank_1based) / float(n_total), 2)
+
+
+def compute_mde_80(se: float | None, z_sum: float = 2.801585) -> float | None:
+    """Return two-sided alpha=0.05, 80%-power Minimum Detectable Effect (MDE80 = (z_0.975 + z_0.80) * SE)."""
+    if se is None:
+        return None
+    fse = float(se)
+    if not math.isfinite(fse) or fse < 0.0:
+        raise ValueError(f"INVALID_SE_FOR_MDE80: se={se}")
+    return round(z_sum * fse, 4)
 
 
 def build_calibration_gate(
@@ -375,6 +756,164 @@ def build_calibration_gate(
         "published_benchmark_passed": bool(published_benchmark_passed),
         "published_benchmark_summary": pub_sum,
     }
+
+
+def classify_numeric_concordance(
+    anchor_val: float | None,
+    observed_val: float | None,
+    *,
+    exact_tol_pct: float = 5.0,
+    minor_tol_pct: float = 15.0,
+) -> dict[str, Any]:
+    """Quantitatively classify cross-release numeric concordance without over-claiming 'EXACT' on >5% drift.
+
+    Returns a structured dict with `anchor_value`, `observed_value`, `abs_diff`, `rel_diff_pct`,
+    and `concordance_class` in:
+      - `MISSING_ANCHOR_OR_OBSERVATION`
+      - `EXACT_OR_WITHIN_5PCT` (when |rel_diff_pct| <= exact_tol_pct)
+      - `MINOR_RELEASE_DRIFT` (when exact_tol_pct < |rel_diff_pct| <= minor_tol_pct)
+      - `MATERIAL_RELEASE_SHIFT` (when |rel_diff_pct| > minor_tol_pct)
+    """
+    if anchor_val is None or observed_val is None:
+        return {
+            "anchor_value": anchor_val,
+            "observed_value": observed_val,
+            "abs_diff": None,
+            "rel_diff_pct": None,
+            "concordance_class": "MISSING_ANCHOR_OR_OBSERVATION",
+        }
+    anc = float(anchor_val)
+    obs = float(observed_val)
+    abs_diff = round(obs - anc, 6)
+    if anc == 0.0:
+        rel_pct = 0.0 if obs == 0.0 else None
+        cls = "EXACT_OR_WITHIN_5PCT" if obs == 0.0 else "MATERIAL_RELEASE_SHIFT"
+    else:
+        rel_pct = round(100.0 * (obs - anc) / abs(anc), 2)
+        if abs(rel_pct) <= float(exact_tol_pct):
+            cls = "EXACT_OR_WITHIN_5PCT"
+        elif abs(rel_pct) <= float(minor_tol_pct):
+            cls = "MINOR_RELEASE_DRIFT"
+        else:
+            cls = "MATERIAL_RELEASE_SHIFT"
+    return {
+        "anchor_value": round(anc, 6),
+        "observed_value": round(obs, 6),
+        "abs_diff": abs_diff,
+        "rel_diff_pct": rel_pct,
+        "concordance_class": cls,
+    }
+
+
+def evaluate_candidate_ballot_row(
+    *,
+    candidate: str,
+    modality: str,
+    gwas_p: float | None = None,
+    urv_p: float | None = None,
+    urv_same_direction: bool = False,
+    replication_same_sign: bool,
+    ld_or_mhc_resolved: bool,
+    plof_polarity_concordant: bool,
+    cns_beta: float | None = None,
+    cns_p: float | None = None,
+    splice_or_stoichiometry_consistent: bool | None = None,
+    safety_and_oe_controls_clear: bool,
+    primary_source_verified_open: bool,
+    open_flip_side_hurdles: list[str] | None = None,
+    gwas_alpha: float = 5e-8,
+    urv_alpha: float = 0.005,
+    cns_alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Symmetric, polarity-signed, modality-aware Option 2 expansion-ballot gate with zero gene-name hardcoding.
+
+    Enforces:
+      - Symmetric primary genetic threshold (`gwas_p <= 5e-8` OR concordant rare-variant burden `urv_p <= 0.005`).
+      - Modality-signed CNS pathology matching:
+          * inhibition/knockdown/antagonist -> requires upregulated ALS CNS expression (`cns_beta > 0`, `cns_p < 0.05`);
+            a downregulated gene (`cns_beta < 0`) FAILS the inhibition pathology gate.
+          * restoration/replacement/gof/augmentation -> requires downregulated ALS CNS expression
+            (`cns_beta < 0`, `cns_p < 0.05`) OR explicit `splice_or_stoichiometry_consistent=True`.
+          * splice_rescue -> requires `splice_or_stoichiometry_consistent=True`.
+      - Mandatory `open_flip_side_hurdles` (>=1) on any surviving `GOF_OR_REPLACEMENT_ASSESSMENT` candidate.
+    """
+    sym = str(candidate or "").strip()
+    if not sym:
+        raise ValueError("INVALID_BALLOT_CANDIDATE: candidate symbol must be non-empty")
+    mod_low = str(modality or "").strip().lower()
+    is_gof_or_rep = any(tok in mod_low for tok in ("gof", "overexpression", "replacement", "restoration", "augmentation"))
+    is_splice = "splice" in mod_low
+    is_inhib = any(tok in mod_low for tok in ("inhib", "knockdown", "kd", "antag", "degrad", "silenc"))
+    rubric_mode = "GOF_OR_REPLACEMENT_ASSESSMENT" if is_gof_or_rep else "LOF_INHIBITION_RUBRIC"
+
+    gwas_pass = gwas_p is not None and math.isfinite(float(gwas_p)) and float(gwas_p) <= float(gwas_alpha)
+    urv_pass = (
+        bool(urv_same_direction)
+        and urv_p is not None
+        and math.isfinite(float(urv_p))
+        and float(urv_p) <= float(urv_alpha)
+    )
+    genetics_pass = bool(gwas_pass or urv_pass)
+
+    cns_sig = (
+        cns_beta is not None
+        and cns_p is not None
+        and math.isfinite(float(cns_beta))
+        and math.isfinite(float(cns_p))
+        and float(cns_p) < float(cns_alpha)
+    )
+    if is_splice:
+        cns_pathology_consistent = bool(splice_or_stoichiometry_consistent)
+    elif is_gof_or_rep and not is_inhib:
+        cns_pathology_consistent = bool((cns_sig and float(cns_beta) < 0.0) or splice_or_stoichiometry_consistent is True)
+    else:
+        # Inhibition / knockdown / antagonist modality requires upregulated disease expression
+        cns_pathology_consistent = bool(cns_sig and float(cns_beta) > 0.0)
+
+    gates: dict[str, bool] = {
+        "genetics_or_pathology_primary_verified": genetics_pass,
+        "independent_replication_same_sign": bool(replication_same_sign),
+        "ld_and_mhc_confounding_resolved": bool(ld_or_mhc_resolved),
+        "plof_polarity_concordant": bool(plof_polarity_concordant),
+        "human_cns_pathology_consistent": cns_pathology_consistent,
+        "safety_and_overexpression_controls_clear": bool(safety_and_oe_controls_clear),
+        "primary_source_verified_open": bool(primary_source_verified_open),
+    }
+    hurdles = [str(h).strip() for h in (open_flip_side_hurdles or []) if str(h).strip()]
+    failed_gates = [gk for gk, gv in gates.items() if not gv]
+    if not failed_gates and rubric_mode == "GOF_OR_REPLACEMENT_ASSESSMENT" and not hurdles:
+        failed_gates.append("gof_or_replacement_missing_open_flip_side_hurdles")
+
+    return {
+        "candidate": sym,
+        "modality": modality,
+        "rubric_mode": rubric_mode,
+        "gates": gates,
+        "failed_gates": failed_gates,
+        "eligible": len(failed_gates) == 0,
+        "open_flip_side_hurdles": hurdles,
+    }
+
+
+def write_safe_cache_json(
+    path: str | Path,
+    payload: Any,
+    *,
+    indent: int = 2,
+) -> Path:
+    """Write a cache JSON with strict RFC-8259 sanitization and pre-flush SEQ_GUARD_RE biosecurity enforcement.
+
+    Prevents published >=15-nt CRISPR sgRNA / primer sequences from ever entering `work/*/cache/*.json`.
+    """
+    out_fp = Path(path)
+    txt = json.dumps(_sanitize_strict(payload), indent=indent, allow_nan=False)
+    if SEQ_GUARD_RE.search(txt):
+        raise AssertionError(
+            f"BIOSECURITY_GUARD_CACHE_TRIGGERED: raw >=15-nt nucleotide sequence detected before writing cache {out_fp.name}!"
+        )
+    out_fp.parent.mkdir(parents=True, exist_ok=True)
+    out_fp.write_text(txt, encoding="utf-8")
+    return out_fp
 
 
 def write_work_json(

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (35 rows, 13 releases).
+"""Clean display projection for Living Research Log entries (47 rows, 14 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.5.0",
+        "dt": "2026-12-03",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "+1 Target (CFAP410) · 21 CSVs",
+        "summary": "Added CFAP410 (EALS-057, #27/57), published a 192-trial clinical ledger, expanded donor-overlap tracking (8\u219214 clusters), and logged 12 focused evidence reviews.",
+    },
     {
         "tag": "v2.4.0",
         "dt": "2026-12-01",
@@ -102,6 +109,138 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-03-12": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "Add CFAP410 as Tier 3 Target After 17-Gene Expansion Review",
+        "dlt": ["+1 Target (#27/57)", "1/17 Eligible", "0 Prior Shifts"],
+        "tk": "CFAP410 (EALS-057) is the sole promoted candidate across 17 evaluated non-portfolio genes, backed by GWAS rs75087725, concordant pLoF burden, 3-region CNS downregulation, and a 768-bp ssAAV coding sequence. Three mandatory ciliopathy, p.V58L stoichiometry, and single-motor-neuron hurdles keep it in Tier 3 while barring EHMT2, UNC13C, CAPN2, and altSFPQ.",
+        "plbl": "Prior Expansion Nominations",
+        "sv": [
+            "CFAP410 (EALS-057, #27/57): GWAS, pLoF, 8AXR/AF-O43822-F1, and Three Open Hurdles",
+            "Barred 16/17 Targets: EHMT2 MHC-LD, UNC13C Flip, CAPN2/AMX0114, and altSFPQ",
+        ],
+    },
+    "UPD-2026-12-03-11": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Publish 192-Trial Clinical Ledger and Review 63 Catalyst Trials",
+        "dlt": ["20\u219221 Public CSVs", "192 Locked NCTs", "0 Verdict Shifts"],
+        "tk": "Compiled the machine-readable 192-trial clinical ledger directly from the verified citation lock (64 active/recruiting and 43 with posted results as of Dec 2026) with automated one-to-one cross-checks. Reviewing 63 ALS catalyst trials leaves EALS-026 CuATSM parked (status unknown on ClinicalTrials.gov, no posted results) and shifts 0 existing tiers.",
+        "plbl": "Prior Clinical Registry Gap",
+        "sv": [
+            "Deterministic 192-Trial Registry: Single Source of Truth From Citation Lock",
+            "63-Trial Live Catalyst Review: AMX0114, FUSION, NI112, and EALS-026 Status",
+        ],
+    },
+    "UPD-2026-12-03-10": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Expand Cohort Overlap Registry to 14 Verified Donor Clusters",
+        "dlt": ["8\u219214 Overlap Clusters", "8 Prior Clusters Intact", "Small-N Floors Locked"],
+        "tk": "Added 6 anti-double-counting clusters covering ROSMAP/Banner QTLs, CReATe/Pre-fALS, Ulm/DZNE, Guise nanoPOTS (minimum p 0.10-0.20), MIROCALS N=220, and HEALEY 90.65% shared placebo controls while keeping all 8 prior clusters unchanged. Locked spinal ALS-Glia-cord at 68.88% donor prevalence versus 9.24% cortical ALS-Glia.",
+        "plbl": "Prior Cohort Accounting Scope",
+        "sv": [
+            "Six New Overlap Clusters: Shared Biobanks, Single-Motor-Neuron Floors, and Platform Placebos",
+            "Locked O'Neill Subtype Denominators: Spinal Cord Versus Cortical Prevalence",
+        ],
+    },
+    "UPD-2026-12-03-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Deconvolution Nullifies Blood SIGLEC1; Biofluid Mimics and cfDNA Reviewed",
+        "dlt": ["SIGLEC1 p=0.526", "5/21 CSF Aptamers", "cfDNA AUC 0.600"],
+        "tk": "Five-lineage leukocyte deconvolution collapses whole-blood SIGLEC1 (p=0.526) and IFN-I (p=0.158) while exposing neutrophil-to-lymphocyte ratio as the cluster driver (p=2.2e-11). Longitudinal SomaScan replicates 5/21 CSF markers while missing MS synaptic hits, and serum cfDNA CpG-island methylation yields 0/24,874 Welch FDR hits.",
+        "plbl": "Prior Biofluid Surrogate Claims",
+        "sv": [
+            "Whole-Blood RNA (GSE234297): NLR Drives Clusters While SIGLEC1 Collapses",
+            "Longitudinal SomaScan & Serum cfDNA: Mimic, Hemolysis, Riluzole, and Overfitting Bounds",
+        ],
+    },
+    "UPD-2026-12-03-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Bulk NADSYN1 Fails Intron-15 Proxy; Genome-Wide Sex Interactions Null",
+        "dlt": ["0 Genome-Wide Sex Hits", "RNA vs Intron-15 Split", "Muscle HDGFL2 Unproven"],
+        "tk": "Spinal ALS-Glia NADSYN1 depletion collapses after 4-cell composition adjustment while TDP-43 loss pushes total NADSYN1 RNA up opposite to Intron-15 retention, barring bulk gene proxies. Skeletal-muscle HDGFL2-CE leakage stays unproven on junction-blind data, and genome-wide sex-by-diagnosis testing yields 0 GC-corrected FDR hits.",
+        "plbl": "Prior Subtype & Sex-Stratification Claims",
+        "sv": [
+            "NADSYN1 Subtypes & HDGFL2-CE Ceiling: Composition Collapse and Junction Blindness",
+            "Genome-Wide Sex-by-Diagnosis Review: Zero GC-Corrected Survivors Across Three CNS Regions",
+        ],
+    },
+    "UPD-2026-12-03-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Tighten MIROCALS Shrinkage, SARM1 Co-Primary Sizing, and NPTX2 Trial Bounds",
+        "dlt": ["SARM1 IUT N=152 Total", "MIROCALS 249 Deaths", "5 NPTX2 Dossiers"],
+        "tk": "Refined Phase 2/3 power models quantify MIROCALS winner's-curse shrinkage (61.75% power at HR=0.75), SARM1 decoupled-NfL false-go inflation (96.4-99.97%, requiring co-primary intersection-union sizing N=152 total enrolled), and PRO-ACT external-control Type-I error inflation (26.5-94.4%). Downgraded CSF NPTX2 to exploratory across all 5 affected dossiers.",
+        "plbl": "Prior Trial Sizing Assumptions",
+        "sv": [
+            "MIROCALS Shrinkage & SARM1 Co-Primary Sizing: Exact Group-Sequential and IUT Bounds",
+            "CSF NPTX2 Downgrade & External Controls: SOD1 Divergence and PRO-ACT Inflation",
+        ],
+    },
+    "UPD-2026-12-03-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Block UNC13A Common 5'-Donor Window and Retire scAAV for ssAAV",
+        "dlt": ["0/5 Clean 5'-Donor", "35 Windows Unchanged", "ssAAV Standardized"],
+        "tk": "All 5 windows spanning the proposed UNC13A common 5'-donor fail 6-tier off-target screening on NOX3 0-mismatch and exonic DNAL1 hits, keeping the 35-window registry unchanged. Packaging and TLR9/snapback immunology reviews standardize DNAJC7 and DNAJB2a on 4.0-4.4 kb CpG-free ssAAV while preserving Tier 2 #1-#3.",
+        "plbl": "Prior Delivery & Splicing Proposals",
+        "sv": [
+            "UNC13A 5'-Donor Off-Target Failure & Mouse Spinal-Motor-Neuron Sufficiency Context",
+            "ssAAV Standardization: Retiring scAAV on DNAJC7 and DNAJB2a",
+        ],
+    },
+    "UPD-2026-12-03-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Hold Toxic Cryptic Peptide PKN1-5a1 and Guo 2026 Targets on Watch",
+        "dlt": ["0 Additions", "AAV-PKFL Confound", "CC BY-NC-ND 4.0"],
+        "tk": "Resolved Yang 2026's coordinate typo to PKN1 Intron 4 chr19:14450088-14450214(+) and found a clean shifted-3'SS pre-screen window, but wild-type AAV-PKFL toxicity, absent human ALS brain protein tissue, and CC BY-NC-ND licensing hold PKN1-5a1 alongside Guo 2026 RAP1GAP and SYT7 strictly on watch.",
+        "plbl": "Prior Gain-of-Function Splicing Signals",
+        "sv": [
+            "PKN1-5a1 / PKN207 Review: Coordinate Fix, 5'SS Shunting, and Wild-Type Toxicity Confound",
+            "Guo 2026 Watch: Paywalled RAP1GAP Null Ribo-seq and SYT7 In-Frame NMD Escape",
+        ],
+    },
+    "UPD-2026-12-03-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Map CGAS 9MDC/9C8T Shift; Hold LYPLA1, HDAC6, SYT13, and A-005",
+        "dlt": ["CGAS Thr321 2.62 \u00c5", "No Retracted MPO v2", "4 Watchlist Holds"],
+        "tk": "Human CGAS structures 9MDC and 9C8T reveal ATP-to-GTP ligand relocation contacting Thr321 (2.62 \u00c5), while basal TBK1-KO iNeurons leave ATG4B unchanged and A-005 lacks posted human CSF PK. Paywalled Xu 2026, HDAC6 Exon-22 depletion, and single-lab SYT13 rescue keep all three targets off-portfolio.",
+        "plbl": "Prior Structural & Target Nominations",
+        "sv": [
+            "CGAS 9MDC/9C8T, A-005 TYK2-JH2, and Smeyers TBK1-KO ATG4B Context",
+            "Barred Watch Nominations: LYPLA1 Paywall, HDAC6 Inversion, and SYT13 Scope",
+        ],
+    },
+    "UPD-2026-12-03-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Scope DNAJC7 Carriers, DNAJB2 Isoforms, and Four Portfolio Drug Interactions",
+        "dlt": ["4 Portfolio DDIs", "DNAJC7 <1% Carriers", "chr2q35 LD Mapped"],
+        "tk": "Bounded EALS-056 DNAJC7 to <1% rare-variant carriers with Hsp90 stoichiometry caution and verified EALS-022 DNAJB2a/2b sparse long reads and shared chr2q35 LD. Reviewed four direct portfolio collisions: NR/NMN activating SARM1, prescription CBD CYP1A2/UGT1A9 interaction with riluzole, HDAC6 PROTAC ZnF-UBP/SBF1 harm, and VRG50635 versus LAM-002A.",
+        "plbl": "Prior Chaperone & DDI Questions",
+        "sv": [
+            "Chaperone Scoping: DNAJC7 Carrier Context and DNAJB2a/2b Isoform Bounds",
+            "Four Portfolio Drug Collisions: NR/NMN, Prescription CBD, HDAC6 PROTAC, and VRG50635",
+        ],
+    },
+    "UPD-2026-12-03-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Keep C5AR1 and PIKfyve Parked; Confirm 10 Tier 3 Targets Unchanged",
+        "dlt": ["10/10 Tier 3 Match", "EALS-047/020 Parked", "GTEx v10 / v4.1.1"],
+        "tk": "Both EALS-047 (C5AR1; local C3 bypass, 3 failed systemic complement RCTs, Drager library gap) and EALS-020 (PIKfyve; FIG4 induction and CLCN7 p.Y715C vacuolation trade-off) stay parked in Tier 4. All 10 reviewed Tier 3 exploratory hypotheses show 100% hurdle and rank concordance under live GTEx v10 and gnomAD v4.1.1.",
+        "plbl": "Prior Tier-4 & Tier-3 Checks",
+        "sv": [
+            "Tier-4 Parking Confirmed: EALS-047 Complement Bypass and EALS-020 FIG4/CLCN7 Trade-Off",
+            "10/10 Tier 3 Exploratory Targets & SLC12A5: Live GTEx v10 / gnomAD v4.1.1 Parity",
+        ],
+    },
+    "UPD-2026-12-03-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Consolidate Safety Benchmarks, Portfolio Cross-Links, and Cell-of-Origin Controls",
+        "dlt": ["5-Tier Safety Split", "7 Cross-Links", "9 Controls + 5 Safeguards"],
+        "tk": "Partitioned 13 negative benchmarks across 5 epistemic tiers separating uncontrolled NfL stops (EXPERTS-ALS) from clinical futility, consolidated 7 portfolio cross-links (including MTRR to EALS-032 and NMRK1 to EALS-054), and locked 9 cell-of-origin controls plus 5 unproven watchlist safeguards without adding unvalidated candidates.",
+        "plbl": "Prior Negative-Control & Cross-Link Scope",
+        "sv": [
+            "Symmetric 5-Tier Safety Benchmarks & Seven Portfolio Cross-Links",
+            "Nine Multi-Cohort Cell-of-Origin Controls & Five Unproven Watchlist Safeguards",
+        ],
+    },
     "UPD-2026-12-01-06": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Oral Edaravone and HIV cART Fail Phase 3; No Candidate Verdicts Change",

@@ -43,7 +43,7 @@ EVIDENCE_COHORT_BY_EALS: dict[str, str] = {
     "EALS-050": "IPSC_PHENOTYPIC_SCREEN", "EALS-051": "IPSC_PHENOTYPIC_SCREEN",
     "EALS-052": "IPSC_PHENOTYPIC_SCREEN", "EALS-053": "CNS_TISSUE_OMICS",
     "EALS-054": "TDP43_SPLICING_APA", "EALS-055": "TDP43_SPLICING_APA",
-    "EALS-056": "GENETICS_MENDELIAN_GWAS",
+    "EALS-056": "GENETICS_MENDELIAN_GWAS", "EALS-057": "GENETICS_MENDELIAN_GWAS",
 }
 
 
@@ -288,7 +288,7 @@ def sanitize_public_prose(txt: str) -> str:
     s = re.sub(r"\(0 chemically modified synthesis-ready ASO sequences\)", "(1-based GRCh38 target coordinates)", s)
     s = s.replace("selective=False:", "non-selective:").replace("selective=False)", "non-selective)")
     s = s.replace(" (annot_status=annotated) as non-selective (non-selective:", " (annotated) as non-selective (")
-    s = s.replace("hasResults=false", "no posted ClinicalTrials.gov results")
+    s = s.replace("hasResults=false", "no posted ClinicalTrials.gov results").replace("hasResults=False", "no posted ClinicalTrials.gov results")
     s = s.replace("ACTIVE_NOT_RECRUITING", "Active, not recruiting").replace("NOT_YET_RECRUITING", "Not yet recruiting")
     s = s.replace("Wk24 OG000 ", "Wk24 open-label extension ")
     s = s.replace("is NOT_IN_TABLE (null) in Zhang 6i_TDP43", "was not detected in Zhang 2026 TDP-43+ spinal Visium")
@@ -565,7 +565,10 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
             ("plus ongoing N=41 OLE Day-421", "plus N=41 OLE Day-421 (ongoing as of Dec 2026)"),
             ("as of Nov 2026", "as of Dec 2026"),
             ("recruiting NCT07414212 (N=90)", "NCT07414212 (N=90, recruiting as of Dec 2026)"),
+            ("completed OLE NCT04313166 (N=55 actual) have no posted results (no posted ClinicalTrials.gov results)", "completed OLE NCT04313166 (N=55 actual) have no posted ClinicalTrials.gov results as of Dec 2026"),
             ("completed OLE NCT04313166 (N=55 actual) have no posted results", "completed OLE NCT04313166 (N=55 actual) have no posted ClinicalTrials.gov results as of Dec 2026"),
+            ("have no posted ClinicalTrials.gov results as of Dec 2026 (no posted ClinicalTrials.gov results)", "have no posted ClinicalTrials.gov results as of Dec 2026"),
+            ("remains unreported as of Dec 2026 (no posted ClinicalTrials.gov results, no posted ClinicalTrials.gov results)", "remains unreported as of Dec 2026 (no posted ClinicalTrials.gov results)"),
             ("PMID:43045849, EV-P4-007", "PMID:43045849"),
             ("UNC13A #2 chr19:", "UNC13A Window #2 chr19:"),
             ("STMN2 #2 chr8:", "STMN2 Window #2 chr8:"),

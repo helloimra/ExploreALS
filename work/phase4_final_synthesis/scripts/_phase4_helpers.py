@@ -53,7 +53,7 @@ DROP_MODEL_PRIOR_MAP: dict[str, str] = {
 
 # Curated editorial biological-evidence priority list across non-dropped entries (human genetics/pathology > multi-omic > CSF > screen)
 BIO_EVIDENCE_PRIORITY: list[str] = [
-    "C001", "C002", "S06", "C006", "S07", "DN-01", "C022", "C023", "L04", "C015",
+    "C001", "C002", "S06", "C006", "S07", "DN-01", "C022", "C023", "L04", "L05", "C015",
     "DN-04", "DN-05", "C014", "C007", "DN-02", "DN-03", "DN-09",
     "DN-08", "DN-07", "DN-06", "L02", "L03", "S09", "C018", "C016", "L01",
     "C019", "C020", "S02", "DN-14", "DN-17", "DN-19",
@@ -96,6 +96,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L02": "0 ALS Trials (0 Claims in WO2023237638A1 / WO2023222858A1)",
     "L03": "0 Chemical-SSO Trials (U7 Genus-Listed in WO2023237638A1)",
     "L04": "0 Active ALS Trials",
+    "L05": "0 Active ALS Trials",
 }
 
 EXPLORE_BENCHMARK_SPECS: dict[str, tuple[str, str, str, str, int, str]] = {
@@ -123,7 +124,7 @@ PHASE3A_NEXT_TEST_OVERRIDES: dict[str, str] = {
     ),
     "S07": (
         "(1) Complete pre-Phase-3 CLSI EP09c (N>=40 paired ALS CSFs spanning the measuring interval) Passing-Bablok analytical bridging from MIROCALS BioVendor ELISA CSF pNfH (~79th percentile, <=3,700 pg/mL: unadjusted ITT HR=0.81 p=0.33, reference-conditional interaction-model adj HR=0.32 p=0.0070 [int p=0.0011]; cutoffs described via mmc1.pdf baseline distribution split and 2024 patent WO2024121173A1 iterative survival exploration: n=173/220 randomized [78.6% LP; 173/304 = 56.9% of all 304 screened, i.e., screened participants randomized with baseline CSF pNfH <=3,700 pg/mL; n=19 <750 LLOQ with 0 deaths + n=154 750-3,700 HR=0.52 p=0.016], pooled HR=0.57 p=0.037 vs >3,700 n=47 [33/90 deaths] HR=1.37 p=0.38; ALSFRS-R slope interaction F=3.95 p=0.048, PMID:40354799) to automated CLIA immunoassays (Ella/Euroimmun/Simoa/MSD; resolving ~1.8x-4.5x inter-platform calibrator offsets, PMID:31251725, PMID:29054919; cf. MSD ECLIA cited in Al Khleifat et al. 2026 J Neurol PMID:42836993 where TRICALS shares r^2=12.7% with CSF pNfH and nested pNfH x trt dChi2=14.24 vs TRICALS x trt dChi2=4.76), plus paired immunoassay validation before substituting blood NfL or pNfH for CSF pNfH (noting Trautwig 2025 PMC12082929 tryptic CSF MS NEFL-NEFH r=0.278 across n=77 DIA / n=51 overlapping Emory TMT vs clinical immunoassay serum NfL-CSF pNfH rho=0.64-0.71 PMID:38683209 and serum NfL outperforming serum pNfH on ALSFRS-R slope PMID:32385188; post-hoc NX210c SEALS NCT06365216 NfL<=95 pg/mL p=0.062); "
-        "(2) Treat Phase 2/3 ALSTARS (NCT07161999, N=137 enrolled, prospectively stratified across 3 baseline serum NfL tiers on 24-wk ALSFRS-R) as mechanistically distinct because COYA 302 pairs 1 MIU rhIL-2 with 125 mg CTLA4-Ig (q14d synchronous Regimen 2 PMID:38915796 vs q28d staggered Regimen 1; <0.5% BBB entry, CD28 blockade PMID:30683697/PMID:36920087 vs IL-2 STAT5 rescue PMID:42086904; note MIROCALS sustained Day-112 trough Tregs p<0.0001 and plasma CCL2 p<0.05 [p<0.0001 at Days 8 & 120] across a 23-d IL-2-free cycle) without baseline CSF pNfH exclusion or a single-agent IL-2 comparator arm; "
+        "(2) Treat Phase 2/3 ALSTARS (NCT07161999, N=137 sponsor-reported enrolled [ClinicalTrials.gov lists N=120 estimated as of Oct 2026], prospectively stratified across 3 baseline serum NfL tiers on 24-wk ALSFRS-R) as mechanistically distinct because COYA 302 pairs 1 MIU rhIL-2 with 125 mg CTLA4-Ig (q14d synchronous Regimen 2 PMID:38915796 vs q28d staggered Regimen 1; <0.5% BBB entry, CD28 blockade PMID:30683697/PMID:36920087 vs IL-2 STAT5 rescue PMID:42086904; note MIROCALS sustained Day-112 trough Tregs p<0.0001 and plasma CCL2 p<0.05 [p<0.0001 at Days 8 & 120] across a 23-d IL-2-free cycle) without baseline CSF pNfH exclusion or a single-agent IL-2 comparator arm; "
         "(3) Execute an event-driven biomarker-enriched Phase 3 ALS survival RCT powered for 247 deaths at assumed true HR=0.70 (80% two-sided alpha=0.05 superiority power, critical boundary HR_crit=0.779 [50% probability of observed HR<=0.70 at true HR=0.70]; 138 deaths at HR=0.62 [MODEL_PRIOR]; N~650-750 over 36-42 mo variable follow-up or N~850-1,050 at 24 mo, <5% vital-status censoring, accounting for 0 deaths in <750 pg/mL n=19/220 MIROCALS LLOQ floor and pre-specifying complementary TRICALS + log[CSF pNfH] covariates — whereas hypothetical unbridged 1.8x-4.5x lower-reading CSF cutoffs admit 74-99% of >3,700 pg/mL patients and reduce 247-death two-sided alpha=0.05 [one-sided alpha=0.025] directional superiority power to ~43-50% if HR_high=1.00 or ~14-23% if HR_high=1.37 [MODEL_PRIOR]) with longitudinal Treg TSDR (PMID:17694575), CD56bright NK, and serum sCD25 (PMID:32651161; PMID:22343569) monitoring."
     ),
     "C022": (
@@ -210,7 +211,8 @@ def portfolio_sort_key(row: dict[str, str], p3a_rank_map: dict[str, int], dn_idx
             is_mendelian_cis = 0 if pid == "C022" else 1
             cis_watchlist_order = {"DN-02": 1, "DN-03": 2, "DN-09": 3, "DN-08": 4, "DN-07": 5, "DN-06": 6, "L02": 7, "L03": 8}.get(pid, 9)
             return (t_ord, 0, 0, is_celf5_top, is_spinal_mn_cryptic, is_mendelian_cis, h_cnt, cis_watchlist_order, pid)
-        return (t_ord, is_screen_rep, 1, 0, h_cnt, ev_ord, src_ord, 0, pid)
+        is_living_v25 = 1 if pid == "L05" else 0
+        return (t_ord, is_screen_rep, 1, is_living_v25, h_cnt, ev_ord, src_ord, 0, pid)
     if t_ord == 4:
         parked_order = {"C020": 1, "C019": 2, "S02": 3, "DN-14": 4, "DN-17": 5, "DN-19": 6}
         return (t_ord, parked_order.get(pid, 99), int(row["unsolved_hurdle_count"]), ev_ord, src_ord, 0, 0, pid)

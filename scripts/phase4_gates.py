@@ -51,7 +51,7 @@ EXP_CIS_COLS = [
 SITE_WORK_PATH_RE = re.compile(r"work/[A-Za-z0-9_/-]+\.(?:py|json|csv)")
 SITE_EMDASH_RE = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
 SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
-STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55)\b")
+STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
     r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L0[1-9])(?![A-Za-z0-9])|"
@@ -112,7 +112,7 @@ _HURDLE_KEEP_PREFIX_RE = re.compile(
     r"^(?:#|<=|>=|<|>|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
-    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)"
+    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)"
 )
 
 
@@ -344,14 +344,14 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
-    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010"):
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011"):
         r_sub = runs.get(p4_sub)
         if not r_sub:
             continue
         t_sub = r_sub.get("run_timestamp_utc", "")
         if t_p4_1 and t_sub and t_p4_1 < t_sub:
             errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
-        if p4_sub == "RUN-P4-010":
+        if p4_sub in {"RUN-P4-010", "RUN-P4-011"}:
             for fld in ("script_relpath", "output_artifacts"):
                 for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
                     if not (carbon_root / rel).exists():
@@ -645,6 +645,7 @@ def verify_phase4_gates(
     from _living_v22_post_v21_specs import V22_NEW_CIS_ROWS, V22_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v23_post_v22_specs import V23_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v24_post_v23_specs import V24_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v25_post_v24_specs import V25_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -728,6 +729,7 @@ def verify_phase4_gates(
                     **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V24_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V25_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -837,7 +839,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.4.0", "exploreals_v2_4_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.5.0", "exploreals_v2_5_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -911,6 +913,7 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v2.1.0)", "ExploreALS v2.1 ", "SIR2501 CTR20253552", "CTR20253552 China ALS",
                 "Updated Nov 2026 (v2.2.0)", "ExploreALS v2.2 ", "208 / 208", "1. Triage Table (55)", "2. Candidate Reports (55)",
                 "Updated Nov 2026 (v2.3.0)", "ExploreALS v2.3 ",
+                "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -922,21 +925,23 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.4", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.5", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.4.0)", "210 / 210", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.5.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
                 "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05",
                 "UPD-2026-11-30-06", "UPD-2026-11-30-07", "UPD-2026-11-30-08", "UPD-2026-11-30-09",
                 "UPD-2026-12-01-01", "UPD-2026-12-01-02", "UPD-2026-12-01-03", "UPD-2026-12-01-04", "UPD-2026-12-01-05", "UPD-2026-12-01-06",
+                "UPD-2026-12-03-01", "UPD-2026-12-03-02", "UPD-2026-12-03-03", "UPD-2026-12-03-04", "UPD-2026-12-03-05", "UPD-2026-12-03-06",
+                "UPD-2026-12-03-07", "UPD-2026-12-03-08", "UPD-2026-12-03-09", "UPD-2026-12-03-10", "UPD-2026-12-03-11", "UPD-2026-12-03-12",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
-                "Human ALS Genetics: Mendelian &amp; GWAS (6)",
+                "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
                 "Patient iPSC-MN Phenotypic Screen (11)",
@@ -944,23 +949,23 @@ def verify_phase4_gates(
                 "LOEUF = 0.258", "LOEUF = 0.344", "LOEUF = 0.261", "107 bp upstream of rs12973192",
                 "Primary Evidence &amp; Reproducibility Table", "Right Target", "Right Modality & Exposure",
                 "const DATA_NYGC_META =", "const DATA_FUNNEL =", "const DATA_DROPS =", "const DATA_SUM =",
-                "const DATA_LENSES =", "const DATA_CONTRASTS =",
+                "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
-                "1. Triage Table (56)", "2. Candidate Reports (56)",
+                "1. Triage Table (57)", "2. Candidate Reports (57)",
                 "3. Splice Windows (35)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
-                "Subunit &amp; Selectivity", "210 / 210 (100%) 64-char SHA-256",
+                "Subunit &amp; Selectivity", "212 / 212 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
                 "PMID:40354799", "PMID:37267913", "'EALS-016':'ENSG00000118564'", "'EALS-053':'ENSG00000164430'",
-                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "FLAGSHIP-EALS-030",
+                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "FLAGSHIP-EALS-030",
                 "resolveCandidateId", "matchCandidateQuery",
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (35)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "5. Research Log (47)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1008,7 +1013,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -1022,7 +1027,7 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V24_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V25_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1090,6 +1095,18 @@ def verify_phase4_gates(
             dupd_live = _extract_inline_json(gh_idx_txt, "DATA_UPDATES") or []
             v24_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-01-")])
             errors.extend(check_signed_stat_and_denom_concordance(v24_blob, v24_live_anchors))
+            v25_live_anchors = [
+                {"label": "UPD12_cfap_beta", "kind": "signed_float", "regex": r"rs75087725\s+\(p\.V58L,\s+beta=([+-]?[0-9.]+)", "expected": 0.4179, "tol": 0.0005},
+                {"label": "UPD12_cfap_or", "kind": "signed_float", "regex": r"pLoF\s+burden\s+\(OR=([0-9.]+)", "expected": 7.17, "tol": 0.01},
+                {"label": "UPD11_trials_192", "kind": "exact_int", "regex": r"(\d+)\s+verified\s+NCTs", "expected": 192},
+                {"label": "UPD10_glia_228_331", "kind": "fraction", "regex": r"donor-level\s+\((\d+)/(\d+)\)", "expected_num": 228, "expected_den": 331},
+                {"label": "UPD09_nlr_beta", "kind": "signed_float", "regex": r"Neutrophil-to-lymphocyte\s+ratio\s+rises\s+\(beta=([+-]?[0-9.]+)", "expected": 0.503, "tol": 0.002},
+                {"label": "UPD09_cfdna_0_24874", "kind": "fraction", "regex": r"yields\s+(\d+)/([0-9,]+)\s+Welch\s+FDR\s+hits", "expected_num": 0, "expected_den": 24874},
+                {"label": "UPD07_mirocals_dmax", "kind": "exact_int", "regex": r"150\s+interim\s+and\s+(\d+)\s+final\s+deaths", "expected": 249},
+                {"label": "UPD07_sarm1_iut_nt", "kind": "exact_int", "regex": r"exact-t\s+N=(\d+)\s+total\s+enrolled", "expected": 152},
+            ]
+            v25_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-03-")])
+            errors.extend(check_signed_stat_and_denom_concordance(v25_blob, v25_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"

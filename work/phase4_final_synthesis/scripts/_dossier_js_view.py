@@ -139,6 +139,7 @@ const HURDLE_TOK = {
   RNA:'RNA', VRG50635:'VRG50635', '600MG':'600 mg', '1DEOXYSPL':'1-deoxysphingolipid', A:'A', B:'B', TYK2:'TYK2',
   WINDOW5:'Window #5', ASO13:'ASO 13', PV:'PV+', '3RACE':"3'-RACE",
   JDOMAIN:'J-domain', HSP70:'Hsp70', ATPASE:'ATPase', AAV:'AAV', '1485BP':'1,485-bp', CDS:'CDS',
+  V58L:'p.V58L', FBXO3:'FBXO3', NEK1:'NEK1', NYGC:'NYGC',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -198,7 +199,7 @@ function formatHurdle(code){
     return w.toLowerCase();
   });
   const out = words.join(' ');
-  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
+  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
 }
 function formatPrior(code){
   if(!code || code === 'NONE') return 'Empirical data (no quantitative PK-PD or biophysical model)';
@@ -264,6 +265,7 @@ function formatModality(s){
     .replace(/NON_CARRIER/g, 'non-carrier')
     .replace(/_/g, ' '))
     .replace(/\\b1485bp\\b/g, '1,485-bp')
+    .replace(/\\b768bp\\b/g, '768-bp')
     .replace(/\\bIntron15\\b/g, 'Intron-15')
     .replace(/\\bPreissHandler\\b/g, 'Preiss-Handler');
   return out
@@ -1068,7 +1070,7 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
-    const RELATED_TRIAGE = {'EALS-056':['EALS-022'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
@@ -1077,7 +1079,7 @@ function renderDossierMain(){
       <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap"><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-xs" title="Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Genetic & Pathology Evidence Rank #${r.brk}/${DATA_PORT.length}">Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk}) &middot; ${esc(r.id)}</span> ${decBadge(r.dec, r.id)} <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span> <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs">Structured Triage Dossier</span> ${crowdPill}</div>
-          <h2 class="text-base font-bold mt-1.5 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${escLink(s ? s.sub : humanizeEnum(r.sub), r.id)}</span></h2>
+          <${isFullExplorer?'h2':'h1'} class="text-base font-bold mt-1.5 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${escLink(s ? s.sub : humanizeEnum(r.sub), r.id)}</span></${isFullExplorer?'h2':'h1'}>
           <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">${!isDrop && r.trl !== 'PROTOCOL_COMPANION_NA' ? esc(humanizeEnum(r.trl)) + ' &middot; ' : ''}${esc(humanizeEnum(r.basis))}${gPills?' &middot; '+gPills:''}</div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap min-w-0">
@@ -1148,7 +1150,7 @@ function renderDossierMain(){
             <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span>
             ${(r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : ''}
           </div>
-          <h2 class="text-base font-bold mt-1 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${esc(w.subtitle)}</span></h2>
+          <${isFullExplorer?'h2':'h1'} class="text-base font-bold mt-1 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${esc(w.subtitle)}</span></${isFullExplorer?'h2':'h1'}>
           <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">${esc(humanizeEnum(r.trl))} &middot; ${esc(humanizeEnum(r.gate))} &middot; ${esc(humanizeEnum(r.basis))}${mGPills ? ' &middot; ' + mGPills : ''}</div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap min-w-0">
@@ -1196,14 +1198,14 @@ function renderDossierMain(){
       ${renderCausalGrid(w.causal, r.id)}
     </div>
 
-    <div id="sec-evidence-viz" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    <div id="sec-evidence-viz" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+      <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</h3><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
         ${renderEvidenceMatrix(w.ev_matrix, r.id)}
       </div>
-      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+      <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
         <h3 class="text-sm font-semibold">${esc(w.sig_fig.title)}</h3>
-        <div class="overflow-x-auto"><div class="min-w-[380px] lg:min-w-0 max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
+        <div class="overflow-x-auto"><div class="min-w-[380px] xl:min-w-0 max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
         <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">${escLink(w.sig_fig.caption, r.id)}</p>
         ${atlasBtns?`<div class="flex flex-wrap gap-1.5 pt-1">${atlasBtns}</div>`:''}
       </div>

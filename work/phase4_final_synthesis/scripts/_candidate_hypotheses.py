@@ -224,6 +224,10 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "L04": (
         "DNAJC7 (ENSG00000168259, UniProt Q99615) encodes the Hsp40/J-domain co-chaperone TPR2 (three tetratricopeptide repeats plus a C-terminal J-domain) that hands misfolded clients between Hsp70 and Hsp90, with rare heterozygous truncating and missense variants conferring exome-wide ALS risk (Farhan 2019 PMID:31768050; Hop et al. 2026 PMID:41917433; Elmaleh 2026 PMID:41531269). "
-        "This exploratory gene-augmentation hypothesis tests whether graded intrathecal AAV restoration of wild-type DNAJC7 (494 aa) clears TDP-43 proteotoxic stress in both variant carriers and sporadic motor neurons without triggering J-domain stoichiometry toxicity."
+        "This exploratory gene-augmentation hypothesis tests whether graded intrathecal ssAAV restoration of wild-type DNAJC7 (494 aa) clears TDP-43 proteotoxic stress in both variant carriers and sporadic motor neurons without triggering J-domain stoichiometry toxicity."
+    ),
+    "L05": (
+        "CFAP410 (C21ORF2, ENSG00000160226, UniProt O43822) encodes a compact 256-aa ciliary basal-body and DNA-damage-response adaptor partnering with NEK1; replicated EUR ALS GWAS rs75087725 (p.V58L) and concordant ultra-rare pLoF burden anchor its human genetic link alongside 3-region NYGC CNS downregulation. "
+        "This exploratory restoration hypothesis tests whether graded intrathecal CpG-free ssAAV delivery of the 768-bp CFAP410 coding sequence rescues primary cilia and DNA-damage repair in motor neurons while clearing the p.V58L hyper-stabilization stoichiometry and autosomal-recessive ciliopathy safety boundaries."
     ),
 }

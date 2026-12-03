@@ -2398,5 +2398,23 @@
         "sha256": "513c1aed2b88ed6ecb1ff9e235e645b794ee48eda9a07fef9cb7f665250e1c84"
       }
     ]
+  },
+  "DS_PDB_CFAP410": {
+    "local_relpath": "data/pharmacology_structures/phase10_cfap410",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "f3a5fbd695a6efa35897afb764144ff9e5c07c3b700e152010109576c569b4d4",
+    "files": [
+      {
+        "rel": "8AXR.cif",
+        "size_bytes": 151780,
+        "sha256": "f0c09d6ad566a2dd66b53d3cf8b66c59af1a5aa4a2f4464f29a06d0681f3d2bb"
+      },
+      {
+        "rel": "AF-O43822-F1-model_v6.cif",
+        "size_bytes": 240594,
+        "sha256": "1b92bc1bfe576f76f9665719b5c0087f04f1a7b384171dc74a3912548dc90b7a"
+      }
+    ]
   }
 }

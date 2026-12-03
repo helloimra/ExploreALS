@@ -469,3 +469,181 @@ def verify_mmcif_cocrystal_gate(
         "expected_polymer_verified": poly_ok,
         "passed": bool(exp_lig_ok and poly_ok and len(struct.polymer_atoms) > 0),
     }
+
+
+def parse_mmcif_organisms(cif_path: Path) -> list[str]:
+    """Parse organism scientific names from both `loop_` and key-value `_entity_src_gen` / `_entity_src_nat` blocks.
+
+    Rejects missing tokens (`?`, `.`) and any `_`-prefixed mmCIF header tag so multi-column `loop_`
+    headers can never leak column names into `organisms_detected`.
+    """
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    organisms: set[str] = set()
+    target_tags = {
+        "_entity_src_gen.pdbx_gene_src_scientific_name",
+        "_entity_src_nat.pdbx_organism_scientific",
+    }
+
+    i = 0
+    while i < n:
+        s = lines[i].strip()
+        if s == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            t_idxs = [idx for idx, c in enumerate(cols) if c in target_tags]
+            if cols and t_idxs:
+                k = j
+                while k < n:
+                    st = lines[k].strip()
+                    if lines[k].startswith(";"):
+                        k += 1
+                        while k < n and not lines[k].startswith(";"):
+                            k += 1
+                        k += 1
+                        continue
+                    if st.startswith("#") or st == "loop_" or st.startswith("_") or st.startswith("data_"):
+                        break
+                    k += 1
+                toks = _tokenize_cif_block(lines, j, k)
+                width = len(cols)
+                for off in range(0, len(toks) - (len(toks) % width), width):
+                    row = toks[off : off + width]
+                    for ti in t_idxs:
+                        val = row[ti].strip()
+                        if val and val not in ("?", ".") and not val.startswith("_"):
+                            organisms.add(val)
+                i = k
+                continue
+        elif any(s.startswith(tag) for tag in target_tags):
+            toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(s)]
+            if len(toks) >= 2 and toks[0] in target_tags:
+                val = toks[1].strip()
+                if val and val not in ("?", ".") and not val.startswith("_"):
+                    organisms.add(val)
+            elif i + 1 < n and lines[i + 1].startswith(";"):
+                buf = [lines[i + 1][1:]]
+                m = i + 2
+                while m < n and not lines[m].startswith(";"):
+                    buf.append(lines[m])
+                    m += 1
+                val = " ".join(x.strip() for x in buf if x.strip())
+                if val and val not in ("?", ".") and not val.startswith("_"):
+                    organisms.add(val)
+                i = m + 1
+                continue
+        i += 1
+    return sorted(organisms)
+
+
+def select_primary_ligand_instance(
+    struct: ParsedMMCIF,
+    ligand_comp_id: str,
+    *,
+    contact_cutoff_a: float = 4.5,
+    highlight_residues: list[int] | None = None,
+) -> dict[str, Any]:
+    """Select a single primary ASU ligand instance by maximum heavy-atom polymer contact count.
+
+    Prevents pooling multi-copy ASU instances across chains and annotates closest heavy-atom pair
+    chemistry (distinguishing polar H-bonds from close hydrophobic or steric contacts).
+    """
+    lig_key = ligand_comp_id.upper()
+    all_lig = [a for a in struct.ligand_atoms if a.comp_id == lig_key]
+    asu_total = len(all_lig)
+    if not all_lig or not struct.polymer_atoms:
+        return {
+            "primary_ligand_inspected": lig_key,
+            "primary_ligand_instance": None,
+            "n_asu_ligand_copies": 0,
+            "primary_copy_heavy_atoms": 0,
+            "asu_total_ligand_heavy_atoms": asu_total,
+            "closest_atom_pair": None,
+            "n_contact_residues": 0,
+            "top_contact_residues": [],
+            "highlight_residue_distances": {},
+        }
+
+    by_inst: dict[tuple[str, int], list[AtomRecord]] = {}
+    for a in all_lig:
+        by_inst.setdefault((a.chain_id, a.seq_id), []).append(a)
+
+    poly_xyz = np.array([a.coord for a in struct.polymer_atoms], dtype=np.float64)
+    best_key: tuple[str, int] | None = None
+    best_cnt = -1
+    for (lch, lseq), latoms in sorted(by_inst.items()):
+        lxyz = np.array([a.coord for a in latoms], dtype=np.float64)
+        n_cnt = int(np.sum(np.linalg.norm(lxyz[:, None, :] - poly_xyz[None, :, :], axis=2) <= contact_cutoff_a))
+        if n_cnt > best_cnt:
+            best_cnt = n_cnt
+            best_key = (lch, lseq)
+    assert best_key is not None
+
+    lig_atoms = by_inst[best_key]
+    lig_xyz = np.array([a.coord for a in lig_atoms], dtype=np.float64)
+    rgroups = struct.residue_groups(include_modified=True)
+    contact_residues: list[dict[str, Any]] = []
+    highlight_dists: dict[str, dict[str, Any]] = {}
+    closest_pair: dict[str, Any] | None = None
+    best_d = 999.0
+
+    for (ch, seq, rcomp), ratoms in rgroups.items():
+        rxyz = np.array([a.coord for a in ratoms], dtype=np.float64)
+        dmat = np.linalg.norm(lig_xyz[:, None, :] - rxyz[None, :, :], axis=2)
+        dmin = float(dmat.min())
+        n_cnt = int(np.sum(dmat <= contact_cutoff_a))
+        if dmin < best_d:
+            best_d = dmin
+            li_i, ri_i = np.unravel_index(int(np.argmin(dmat)), dmat.shape)
+            la, ra = lig_atoms[li_i], ratoms[ri_i]
+            polar = la.element in ("O", "N", "S") and ra.element in ("O", "N", "S")
+            if polar and 2.0 <= dmin <= 3.5:
+                chem_note = "Canonical polar H-bond / catalytic polar contact (not a carbon-carbon steric clash)"
+            elif dmin < 2.2 and not polar:
+                chem_note = "Potential non-polar steric clash (<2.2 A)"
+            else:
+                chem_note = "Close hydrophobic/van der Waals contact"
+            closest_pair = {
+                "ligand_atom": f"{la.chain_id}:{la.comp_id}.{la.atom_name}({la.element})",
+                "protein_atom": f"{ra.chain_id}:{ra.comp_id}{ra.seq_id}.{ra.atom_name}({ra.element})",
+                "distance_A": round(dmin, 3),
+                "is_polar_pair": bool(polar),
+                "chemistry_note": chem_note,
+            }
+        if dmin <= contact_cutoff_a:
+            contact_residues.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "min_heavy_dist_A": round(dmin, 3),
+                "n_contacts_le_cutoff": n_cnt,
+            })
+        if highlight_residues and seq in highlight_residues and ch == best_key[0]:
+            highlight_dists[f"{ch}:{rcomp}{seq}"] = {"min_heavy_dist_A": round(dmin, 3), "n_contacts_le_cutoff": n_cnt}
+
+    contact_residues.sort(key=lambda r: (-r["n_contacts_le_cutoff"], r["min_heavy_dist_A"]))
+    if highlight_residues and not highlight_dists and contact_residues:
+        primary_poly_ch = contact_residues[0]["chain"]
+        for (ch, seq, rcomp), ratoms in rgroups.items():
+            if seq in highlight_residues and ch == primary_poly_ch:
+                rxyz = np.array([a.coord for a in ratoms], dtype=np.float64)
+                dmat = np.linalg.norm(lig_xyz[:, None, :] - rxyz[None, :, :], axis=2)
+                highlight_dists[f"{ch}:{rcomp}{seq}"] = {
+                    "min_heavy_dist_A": round(float(dmat.min()), 3),
+                    "n_contacts_le_cutoff": int(np.sum(dmat <= contact_cutoff_a)),
+                }
+
+    return {
+        "primary_ligand_inspected": lig_key,
+        "primary_ligand_instance": f"{best_key[0]}:{lig_key}{best_key[1]}",
+        "n_asu_ligand_copies": len(by_inst),
+        "primary_copy_heavy_atoms": len(lig_atoms),
+        "asu_total_ligand_heavy_atoms": asu_total,
+        "closest_atom_pair": closest_pair,
+        "n_contact_residues": len(contact_residues),
+        "top_contact_residues": contact_residues[:18],
+        "highlight_residue_distances": highlight_dists,
+    }

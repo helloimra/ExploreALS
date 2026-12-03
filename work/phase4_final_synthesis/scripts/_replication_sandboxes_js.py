@@ -22,6 +22,11 @@ const REP_ENUM_LABELS = {
   DETERMINISTIC_SENSITIVITY_MODEL: 'Deterministic Sensitivity Model',
   CLINICAL_TRIAL_ENDPOINT: 'Clinical Trial Endpoint',
   SCHEMA_CONCORDANCE_INVARIANT: 'Cross-Portfolio Concordance Check',
+  PORTFOLIO_CATALYST: 'Active Portfolio Catalyst',
+  PORTFOLIO_BENCHMARK_OR_HISTORY: 'Portfolio Benchmark / Historical Trial',
+  SAFETY_OR_FUTILITY_BENCHMARK: 'Safety / Futility Benchmark',
+  EXTERNAL_WATCHLIST: 'External Watchlist Trial',
+  HISTORICAL_OR_COMPARATOR_REFERENCE: 'Historical / Comparator Reference',
 };
 function fmtRepEnum(v){
   if(!v) return '';
@@ -51,9 +56,9 @@ function renderRepInspector(isEmpty=false){
     const r = DATA_RUNS.find(x => x.id === selectedRepKey) || DATA_RUNS[0];
     if(!r){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching run.</div>'; return; }
     const sLinks = r.script.split(';').filter(Boolean).map(sp => `<div><a href="https://github.com/helloimra/ExploreALS/blob/main/${esc(sp)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono break-all">${esc(sp)} &nearr;</a></div>`).join('');
-    const isLivSynth = /^RUN-P4-0(?:07|08|09|10)$/.test(r.id);
+    const isLivSynth = /^RUN-P4-0(?:07|08|09|10|11)$/.test(r.id);
     const scopeChip = isLivSynth
-      ? '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the 45 core staged datasets">Living-Log Registry Synthesis</span>'
+      ? `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the ${DATA_DATASETS.length} core staged datasets">Living-Log Registry Synthesis</span>`
       : '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs whitespace-nowrap">Executable Core Pipeline</span>';
     const dsChips = r.ds ? r.ds.split(';').filter(Boolean).map(d => `<button type="button" data-open-rep-ds="${esc(d)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">${esc(d)} &rarr;</button>`).join(' ') : '<span class="text-[var(--muted-foreground)] font-mono">Cached API / Portfolio Synthesis</span>';
     const allCands = r.cands ? r.cands.split(';').filter(Boolean) : [];
@@ -68,7 +73,7 @@ function renderRepInspector(isEmpty=false){
         <button type="button" data-copy-cmd="${esc(cmd)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy Run Cmd</button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Repository Script Path(s)</div><div class="space-y-1 leading-normal">${sLinks}</div>${isLivSynth ? '<div class="text-[var(--muted-foreground)] mt-1.5 leading-snug">Scope note: compiles Living Research Log registry records from verified primary-source extractions; external 2025&ndash;2026 GEO, ClinicalTrials.gov, and PDB cohorts cited in the log sit outside the 45 core staged datasets.</div>' : ''}</div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Repository Script Path(s)</div><div class="space-y-1 leading-normal">${sLinks}</div>${isLivSynth ? `<div class="text-[var(--muted-foreground)] mt-1.5 leading-snug">Scope note: compiles Living Research Log registry records from verified primary-source extractions; external 2025&ndash;2026 GEO, ClinicalTrials.gov, and PDB cohorts cited in the log sit outside the ${DATA_DATASETS.length} core staged datasets.</div>` : ''}</div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Staged Input Datasets (Click to Inspect SHA-256)</div><div class="flex flex-wrap gap-1">${dsChips}</div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Verified Output Artifact(s)</div><div class="font-mono break-words leading-normal">${esc(r.out)}</div></div>
         <div><div class="font-semibold text-[var(--foreground)] mb-1">Computational Scope &amp; Statistical Method:</div>${formatProseParas(r.sum, '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
@@ -84,14 +89,40 @@ function renderRepInspector(isEmpty=false){
         <button type="button" data-copy-sha="${esc(d.sha)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy 64-Char SHA-256</button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Full 64-Character SHA-256 Digest</div><div class="font-mono break-words text-[var(--foreground)]">${esc(d.sha)}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Full 64-Character SHA-256 Digest</div><div class="font-mono break-all text-[var(--foreground)]">${esc(d.sha)}</div></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Local Staging Path</div><div class="font-mono break-words mt-0.5">${esc(d.rel)}</div></div>
+          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Local Staging Path</div><div class="font-mono break-all mt-0.5">${esc(d.rel)}</div></div>
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Primary Accession / DOI</div><div class="font-mono break-words mt-0.5 leading-normal">${escLink(d.acc, '')}</div></div>
         </div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Canonical Retrieval URL / Fetcher Rule</div><div class="font-mono break-words text-[var(--muted-foreground)] leading-normal">${esc(d.url)}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Canonical Retrieval URL / Fetcher Rule</div><div class="font-mono break-all text-[var(--muted-foreground)] leading-normal">${esc(d.url)}</div></div>
         <div><div class="font-semibold mb-1">Cohort Description:</div>${formatProseParas(d.desc, '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
         ${consRuns ? `<div class="border-t border-[var(--card-border)] pt-2"><div class="text-[var(--muted-foreground)] font-mono mb-1">Consuming Analysis Runs:</div><div class="flex flex-wrap gap-1">${consRuns}</div></div>` : ''}
+      </div>`;
+  } else if(repMode === 'trials'){
+    const trAll = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
+    const t = trAll.find(x => x.nct === selectedRepKey) || trAll[0];
+    if(!t){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching clinical trial.</div>'; return; }
+    const eChips = (t.eals && t.eals !== 'EXTERNAL_WATCH')
+      ? t.eals.split(';').filter(Boolean).map(c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)} Dossier &rarr;</button>`).join(' ')
+      : '<span class="text-[var(--muted-foreground)] font-mono">External Watch / Comparator Reference</span>';
+    const ctUrl = 'https://clinicaltrials.gov/study/' + encodeURIComponent(t.nct);
+    box.innerHTML = `${retBar}
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(t.st.replace(/_/g, ' '))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; Phase: ${esc(t.ph)}</div></div>
+        <button type="button" data-copy-sha="${esc(t.nct)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy NCT ID</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Official ClinicalTrials.gov Title</div><div class="font-medium leading-relaxed text-[var(--foreground)]">${esc(t.ttl)}</div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal">${esc(t.sp || 'Not specified')}</div></div>
+          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="font-mono mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="mt-0.5">${esc(t.pcd || 'N/A')}</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="mt-0.5">${esc(t.cd || 'N/A')}</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">CT.gov Last Update</div><div class="mt-0.5">${esc(t.lup || 'N/A')}</div></div>
+        </div>
+        <div class="border-t border-[var(--card-border)] pt-2"><div class="text-[var(--muted-foreground)] font-mono mb-1">Linked ExploreALS Candidate Dossiers:</div><div class="flex flex-wrap gap-1">${eChips}</div></div>
       </div>`;
   } else {
     const f = DATA_FORMULAS.find(x => x.eid === selectedRepKey) || DATA_FORMULAS[0];
@@ -112,7 +143,7 @@ function renderRepInspector(isEmpty=false){
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Model Equation / Statistical Test &amp; Exclusion Rule</div><div class="font-mono text-[var(--foreground)] break-words leading-relaxed">${esc(f.mod)}</div><div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">Rule: ${esc(f.excl)} &middot; Overlap: <span class="font-mono">${esc(f.ovl)}</span></div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono leading-relaxed"><span class="text-[var(--muted-foreground)]">Covariate vs. Multiplicity Split:</span> unadjusted p=${esc(f.up||'N/A')} &middot; covariate-adjusted p=${esc(f.cp||'N/A')} &middot; multiplicity-adjusted p=${esc(f.mp||'N/A')} (${esc(f.mfam)})</div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono break-words leading-normal"><span class="text-[var(--muted-foreground)]">Source File (<button type="button" data-open-rep-run="${esc(f.run)}" class="text-[var(--link)] hover:underline cursor-pointer">${esc(f.run)}</button>):</span> ${esc(f.arel)}<div class="text-[var(--muted-foreground)] mt-0.5">${esc(f.sha)}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono break-all leading-normal"><span class="text-[var(--muted-foreground)]">Source File (<button type="button" data-open-rep-run="${esc(f.run)}" class="text-[var(--link)] hover:underline cursor-pointer">${esc(f.run)}</button>):</span> ${esc(f.arel)}<div class="text-[var(--muted-foreground)] mt-0.5">${esc(f.sha)}</div></div>
       </div>`;
   }
 }
@@ -128,6 +159,7 @@ function openReplicationTarget(kind, key, fromDossier='', fromTab='', historyMod
   if(kind === 'run'){ setRepMode('runs', false, true); selectedRepKey = key; }
   else if(kind === 'ds'){ setRepMode('datasets', false, true); selectedRepKey = key; }
   else if(kind === 'ev'){ setRepMode('evidence', false, true); selectedRepKey = key; }
+  else if(kind === 'trials'){ setRepMode('trials', false, true); if(key && key !== 'trials') selectedRepKey = key; }
   else if(kind === 'cand'){ setRepMode('evidence', false, true); document.getElementById('rep-search').value = key; }
   const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
   const targetEl = (isMob && kind !== 'cand') ? 'rep-detail' : 'rep-workbench-bar';
@@ -211,16 +243,25 @@ function exportRegistryBlob(which){
     overlap: ['exploreals_cohort_overlaps.csv', () => DATA_OVERLAP.map(o => ({
       overlap_group_id:o.id, cluster_name:o.name, datasets_involved:o.ds,
       donor_accounting_rule:o.rule, canonical_model_formula:o.formula
+    }))],
+    trials: ['exploreals_clinical_trials_ledger.csv', () => (typeof DATA_TRIALS !== 'undefined' ? DATA_TRIALS : []).map(t => ({
+      nct_id:t.nct, official_title:t.ttl, overall_status:t.st, phases:t.ph,
+      enrollment:t.enr, has_results:t.res, primary_completion_date:t.pcd,
+      completion_date:t.cd, last_update_post_date:t.lup, sponsor:t.sp,
+      affected_eals_ids:t.eals, trial_role:t.role, lock_schema_version:t.ver
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.4.0'};
+    const outObj = {version:'2.5.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_4_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_5_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];
-  if(hit) downloadBlob(hit[0], 'text/csv;charset=utf-8', rowsToCsv(hit[1]()));
+  if(hit){
+    const outRows = hit[1]();
+    if(outRows && outRows.length) downloadBlob(hit[0], 'text/csv;charset=utf-8', rowsToCsv(outRows));
+  }
 }
 
 function initSandboxes(){
@@ -232,7 +273,7 @@ function initSandboxes(){
       <label class="block"><span>RNA Exon-5 Skip (&Delta;PSI): <strong id="sb-k-p-val" class="font-mono">0.214</strong></span><input id="sb-k-p" aria-label="KCNQ2 RNA Exon-5 Skip fraction" type="range" min="0.05" max="0.50" step="0.005" value="0.214" class="w-full mt-0.5"/></label>
       <label class="block"><span>2:2 Kv7.2:Kv7.3 Heteromer Share (&theta;): <strong id="sb-k-h-val" class="font-mono">1.00 (2:2 Heteromer)</strong></span><input id="sb-k-h" aria-label="Kv7.2 to Kv7.3 heteromer share" type="range" min="0" max="1" step="0.05" value="1" class="w-full mt-0.5"/></label>
       <label class="block"><span>Mutant Surface Escape (&alpha;<sub>esc</sub>): <strong id="sb-k-a-val" class="font-mono">0.15</strong></span><input id="sb-k-a" aria-label="Mutant subunit surface escape" type="range" min="0" max="1" step="0.05" value="0.15" class="w-full mt-0.5"/></label>
-      <div id="sb-k-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
+      <div id="sb-k-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
       <div class="font-mono font-semibold text-[var(--foreground)]">2. SARM1 Washout: Orthosteric BEXi vs T-Lock (#4 EALS-030)</div>
@@ -242,7 +283,7 @@ function initSandboxes(){
       </select>
       <label class="block"><span>Oral Washout Ratio ([I]/K<sub>d</sub>): <strong id="sb-s-u-val" class="font-mono">0.20x</strong></span><input id="sb-s-u" aria-label="Inhibitor over Kd washout ratio" aria-valuetext="0.20x Kd" type="range" min="-2.0" max="1.3" step="0.05" value="-0.70" class="w-full mt-0.5"/></label>
       <label class="block"><span>Allosteric L<sub>eff</sub>: <strong id="sb-s-l-val" class="font-mono">2.5 (Low-Reserve Prior)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L_eff" type="range" min="2.0" max="65.0" step="0.5" value="2.5" class="w-full mt-0.5"/><span class="block text-[var(--muted-foreground)] mt-0.5">Regime switch at L<sub>eff</sub> = 4.0 (&lt;4: 6-site low-reserve; &ge;4: 8-mer MWC)</span></label>
-      <div id="sb-s-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
+      <div id="sb-s-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
       <div class="font-mono font-semibold text-[var(--foreground)]">3. MIROCALS Phase 3 Survival &amp; Assay Sizing (#5 EALS-031)</div>
@@ -253,7 +294,7 @@ function initSandboxes(){
       </select>
       <label class="block"><span>Target Hazard Ratio (HR): <strong id="sb-m-hr-val" class="font-mono">0.70</strong></span><input id="sb-m-hr" aria-label="Target hazard ratio" type="range" min="0.52" max="0.80" step="0.01" value="0.70" class="w-full mt-0.5"/></label>
       <label class="block"><span>Control Event Probability P0(T) &middot; Censoring 5% &middot; Lumbar-Puncture Yield 78.6%: <strong id="sb-m-p0-val" class="font-mono">0.41</strong></span><input id="sb-m-p0" aria-label="Control cumulative mortality P0" type="range" min="0.22" max="0.50" step="0.01" value="0.41" class="w-full mt-0.5"/></label>
-      <div id="sb-m-out" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
+      <div id="sb-m-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>`;
   updateSandboxes();
 }

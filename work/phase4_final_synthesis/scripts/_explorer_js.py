@@ -298,7 +298,8 @@ function renderPortfolio(){
       matchedSub.length ? `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Includes: ${esc(matchedSub.join(', '))}</span>` : (subCnt ? `<span class="px-1 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${subCnt} Subunits</span>` : ''),
       hasNygc ? '<span class="px-1 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">NYGC 3-Region</span>' : ''
     ].filter(Boolean).join(' ');
-    return `<tr tabindex="0" data-select-cand="${esc(r.id)}" aria-selected="${r.id===selectedId?'true':'false'}" class="cursor-pointer focus:bg-[var(--content)] ${active}">
+    const isSelCand = r.id === selectedId;
+    return `<tr tabindex="${isSelCand?'0':'-1'}" data-select-cand="${esc(r.id)}"${isSelCand?' aria-current="true"':''} class="cursor-pointer focus:bg-[var(--content)] ${active}">
       <td class="py-2 px-2 font-mono tabular-nums whitespace-nowrap text-[var(--muted-foreground)]" title="Translational Priority #${r.rk} · Genetic & Pathology Evidence #${r.brk}"><div>${rkPrimary}</div>${rkSecondary}<div class="sm:hidden text-xs text-[var(--muted-foreground)]">${esc(r.id)}</div></td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="ExploreALS Accession ${esc(r.id)}">${esc(r.id)}</td>
       <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))}</div></td>
@@ -775,7 +776,7 @@ function renderIntervals(){
         : ((c.flags && /lncRNA/i.test(c.flags)) ? 'lncRNA 18-mer' : (pf.items.length ? `Note: ${pf.items[0].gene}` : (cShort || 'Non-CNS only'))));
     const shortMode = SHORT_CIS_MODE[c.mode] || humanizeEnum(c.mode);
     const chemSub = c.is_gap ? 'RNase-H Gapmer ASO' : "Steric 2'-MOE SSO";
-    return `<tr tabindex="0" data-select-iv="${c.ord}" aria-selected="${isSel?'true':'false'}" class="cursor-pointer focus:bg-[var(--content)] align-top ${activeCls}">
+    return `<tr tabindex="${isSel?'0':'-1'}" data-select-iv="${c.ord}"${isSel?' aria-current="true"':''} class="cursor-pointer focus:bg-[var(--content)] align-top ${activeCls}">
       <td class="py-1.5 px-1.5 font-mono tabular-nums text-[var(--muted-foreground)]">${c.ord}</td>
       <td class="py-1.5 px-2 whitespace-nowrap"><div class="font-mono"><strong class="font-bold text-[var(--foreground)]">${esc(c.gene)} &middot; #${c.rk}</strong> ${c.lead ? '<span class="text-[var(--success)] font-bold text-xs" title="Promoted Lead Window">&#9733; Lead</span>' : '<span class="text-[var(--muted-foreground)] text-xs">Alt</span>'}</div><div class="font-mono text-xs text-[var(--muted-foreground)]">${esc(c.sc)} &middot; ${esc(SHORT_CIS_ROLE[c.role] || humanizeEnum(c.role))}</div></td>
       <td class="py-1.5 px-2 font-mono whitespace-nowrap"><div class="text-[var(--foreground)]">${esc(c.iv)}</div><div class="text-[var(--muted-foreground)] text-xs tabular-nums">${c.len}bp &middot; ${c.tm}&deg;C &middot; AVI ${c.avi}</div></td>
@@ -997,7 +998,7 @@ function syncFromHash(fromPop=false){
       const cKey = rc ? rc.id : decodeURIComponent(mr[1]);
       openReplicationTarget('cand', cKey, cKey, 'dossiers', 'none');
     }
-    else if(mr[2]){ openReplicationTarget(mr[2].startsWith('DS') ? 'ds' : (mr[2].startsWith('EV-') ? 'ev' : 'run'), mr[2], '', '', 'none'); }
+    else if(mr[2]){ openReplicationTarget((mr[2]==='trials' || /^NCT\\d{8}$/.test(mr[2])) ? 'trials' : (mr[2].startsWith('DS') ? 'ds' : (mr[2].startsWith('EV-') ? 'ev' : 'run')), mr[2], '', '', 'none'); }
     else { switchTab('replication', 'none'); }
     return true;
   }
@@ -1103,6 +1104,8 @@ document.addEventListener('click', e => {
   if(reBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ev', reBtn.getAttribute('data-open-rep-ev'), curRepFrom(), activeTab); return; }
   const rrBtn = tgt.closest('[data-open-rep-run]');
   if(rrBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('run', rrBtn.getAttribute('data-open-rep-run'), curRepFrom(), activeTab); return; }
+  const rtBtn = tgt.closest('[data-open-rep-trials]');
+  if(rtBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('trials', rtBtn.getAttribute('data-open-rep-trials') || 'trials', curRepFrom(), activeTab); return; }
   const rdBtn = tgt.closest('[data-open-rep-ds]');
   if(rdBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ds', rdBtn.getAttribute('data-open-rep-ds'), curRepFrom(), activeTab); return; }
   const rcBtn = tgt.closest('[data-jump-rep-cand]');
@@ -1137,6 +1140,13 @@ document.addEventListener('click', e => {
     if(rfEl) rfEl.value = (nextF !== 'ALL' && rfEl.value === nextF) ? 'ALL' : nextF;
     renderReplicationWorkbench();
     commitHistory('replace');
+    return;
+  }
+  const srtTrBtn = tgt.closest('[data-sort-rep-trials]');
+  if(srtTrBtn){
+    e.preventDefault();
+    repTrialSort = repTrialSort === 'nct' ? 'date_desc' : (repTrialSort === 'date_desc' ? 'date_asc' : 'nct');
+    renderReplicationWorkbench();
     return;
   }
   const rsRow = tgt.closest('[data-rep-select]');

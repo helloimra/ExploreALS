@@ -44,6 +44,8 @@ from _living_v23_post_v22_specs import LIVING_V23_STAT_SPECS, RUN_P4_009_ROW  # 
 from _living_v23_updates_specs import V23_LIVING_UPDATES  # noqa: E402
 from _living_v24_post_v23_specs import RUN_P4_010_ROW  # noqa: E402
 from _living_v24_updates_specs import V24_LIVING_UPDATES  # noqa: E402
+from _living_v25_post_v24_specs import LIVING_V25_STAT_SPECS, RUN_P4_011_ROW  # noqa: E402
+from _living_v25_updates_specs import V25_LIVING_UPDATES  # noqa: E402
 from _public_taxonomy import deaudit_prose, sanitize_active_csv_prose  # noqa: E402
 from _retrospective_tbk1_specs import UPD_2026_11_26_01  # noqa: E402
 from _retrospective_v1_3_specs import UPD_2026_11_23_01  # noqa: E402
@@ -53,7 +55,7 @@ from verify_carbon_als import sha256_anchor  # noqa: E402
 ALL_NEW_EVIDENCE_ROWS = [*NEW_EVIDENCE_ROWS, *WAVE_B_NEW_EVIDENCE_ROWS, *WAVE_C_NEW_EVIDENCE_ROWS]
 ALL_NEW_STAT_SPECS = [
     *NEW_STAT_SPECS, *WAVE_B_NEW_STAT_SPECS, *WAVE_C_NEW_STAT_SPECS,
-    *LIVING_STAT_SPECS, *LIVING_V15_STAT_SPECS, *LIVING_V23_STAT_SPECS,
+    *LIVING_STAT_SPECS, *LIVING_V15_STAT_SPECS, *LIVING_V23_STAT_SPECS, *LIVING_V25_STAT_SPECS,
 ]
 
 TS = "2026-11-19T03:56:00Z"
@@ -80,10 +82,11 @@ def _append_ev(cur: str, new_eid: str) -> str:
 
 
 def main() -> None:
-    # 1. analysis_runs.csv (insert RUN-P4-003..010 right before RUN-P4-001)
+    # 1. analysis_runs.csv (insert RUN-P4-003..011 right before RUN-P4-001)
     r_cols, r_rows = _load("analysis_runs.csv")
-    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010"}]
+    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011"}]
     idx_p4 = next((i for i, r in enumerate(r_rows) if r["analysis_run_id"] == "RUN-P4-001"), len(r_rows))
+    r_rows.insert(idx_p4, dict(RUN_P4_011_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_010_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_009_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_008_ROW))
@@ -95,13 +98,14 @@ def main() -> None:
         if r["analysis_run_id"] == "RUN-P4-002":
             r["summary"] = (
                 r["summary"]
-                .replace("188/188", "210/210")
-                .replace("194/194", "210/210")
-                .replace("197/197", "210/210")
-                .replace("199/199", "210/210")
-                .replace("202/202", "210/210")
-                .replace("204/204", "210/210")
-                .replace("208/208", "210/210")
+                .replace("188/188", "212/212")
+                .replace("194/194", "212/212")
+                .replace("197/197", "212/212")
+                .replace("199/199", "212/212")
+                .replace("202/202", "212/212")
+                .replace("204/204", "212/212")
+                .replace("208/208", "212/212")
+                .replace("210/210", "212/212")
             )
         elif r["analysis_run_id"] == "RUN-P2-T3-002":
             r["run_timestamp_utc"] = "2026-11-20T00:05:00Z"
@@ -316,7 +320,8 @@ def main() -> None:
     u_cols, u_rows = _load("living_evidence_updates.csv")
     v23_upd_ids = {x["update_id"] for x in V23_LIVING_UPDATES}
     v24_upd_ids = {x["update_id"] for x in V24_LIVING_UPDATES}
-    u_rows = [u for u in u_rows if u["update_id"] not in ({"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04", "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05"} | v23_upd_ids | v24_upd_ids)]
+    v25_upd_ids = {x["update_id"] for x in V25_LIVING_UPDATES}
+    u_rows = [u for u in u_rows if u["update_id"] not in ({"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04", "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05"} | v23_upd_ids | v24_upd_ids | v25_upd_ids)]
     for u in u_rows:
         uid = u["update_id"]
         if uid == "UPD-2026-11-18-05":
@@ -366,6 +371,8 @@ def main() -> None:
         u_rows.insert(0, dict(_vu))
     for _vu24 in reversed(V24_LIVING_UPDATES):
         u_rows.insert(0, dict(_vu24))
+    for _vu25 in reversed(V25_LIVING_UPDATES):
+        u_rows.insert(0, dict(_vu25))
     def _map_anchor_tok(tok: str) -> str:
         t = tok.strip()
         if t.startswith("FLAGSHIP-") and not t.startswith("FLAGSHIP-EALS-"):

@@ -65,6 +65,12 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC BY 4.0 (AlphaFold DB v6)",
         "AlphaFold DB v6 predicted 3D structure of human Hsp40/J-domain co-chaperone DNAJC7 (UniProt Q99615, 494 aa; TPR1-3 + J-domain with ALS E425K Hsp70-uncoupling residue at pLDDT 92.12)",
     ),
+    "DS_PDB_CFAP410": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/8AXR.cif ; https://alphafold.ebi.ac.uk/files/AF-O43822-F1-model_v6.cif",
+        "CC0 1.0 / CC BY 4.0",
+        "Experimental 1.50A X-ray structure of human CFAP410 C-terminal basal-body tetrameric helical bundle (PDB 8AXR, aa 214-244, PMID:39255848) paired with AlphaFold DB v6 full-length CFAP410 (AF-O43822-F1, UniProt O43822, 256 aa, Val58 pLDDT 94.00)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
@@ -131,5 +137,53 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "WITHIN_DONOR_PAIRED_REGIONS_AND_SPOT_WITHIN_DONOR_SPATIAL_NESTING",
         "donor_accounting_and_anti_pseudoreplication_rule": "Prudencio 2015 (DS014_PRUD, GSE67196) pairs Frontal Cortex and Cerebellum within the same N=15 donors (paired Frontal minus Cerebellar difference). Zhang 2026 (DS031_ZHANG, GSE288365) tests 55-um multicellular Visium spots nested across N=14-18 cervical spinal cord donors via MAST with cellular detection rate covariate: spot-level BH-FDR p-values are explicitly tagged visium_55um_spot with true donor N alongside so spot counts are never misread as independent human subjects.",
         "canonical_model_formula": "Paired within-donor OLS (DS014 N=15) & MAST spot-level DE with cellular detection rate nested in N=14-18 donors (DS031 MOESM8)",
+    },
+    {
+        "overlap_group_id": "OVL_ROSMAP_BANNER_DLPFC",
+        "cluster_name": "ROSMAP & Banner DLPFC Postmortem Proteomics / QTL / snRNA-seq Pool",
+        "datasets_involved": "DS026_FUJITA;EXT:Wingo2025_MOESM3;EXT:terKuile2026_Zenodo19135141",
+        "overlap_mechanism": "SHARED_ROSMAP_AND_BANNER_DLPFC_DONORS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Wingo 2025 DLPFC mass-spectrometry cis-pQTLs (PMID:40921788), ter Kuile 2026 ROSMAP/Banner/MetaBrain Cortex instruments, and Fujita 2024 ROSMAP snRNA-seq (DS026_FUJITA) share overlapping ROSMAP and Banner DLPFC donors and are treated as one correlated cortical pool rather than independent replications (MetaBrain Spinal Cord is anatomically distinct).",
+        "canonical_model_formula": "Cortical cis-pQTL / eQTL Mendelian randomization & LD-conditioned COJO treated as one correlated DLPFC cluster",
+    },
+    {
+        "overlap_group_id": "OVL_CREATE_BENATAR_PREFALS",
+        "cluster_name": "CReATe Consortium / Benatar Longitudinal Biofluid & Pre-fALS Cohort",
+        "datasets_involved": "EXT:PMC12894501_Dergai2026;EXT:Ran2026_PreFALS_Olink",
+        "overlap_mechanism": "SHARED_UNIVERSITY_OF_MIAMI_CREATE_AND_PREFALS_SITES",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Dergai 2026 longitudinal SomaScan v4.1 biofluid proteomics (PMID:41020397, PMC12894501) and Ran 2026 Pre-fALS serial Olink cohorts draw from overlapping University of Miami / CReATe longitudinal enrollment sites; concordance across them is reported as partially overlapping platform validation rather than independent external replication.",
+        "canonical_model_formula": "Published summary-level biofluid slope/baseline cross-checks flagged as partially overlapping CReATe/Pre-fALS sites",
+    },
+    {
+        "overlap_group_id": "OVL_ULM_DZNE_BIOMARKERS",
+        "cluster_name": "Ulm University / DZNE Postmortem, CSF & cfDNA Cohort Pool",
+        "datasets_involved": "EXT:PMC13221225_Michels2026;EXT:Feneberg2025_CSF;EXT:Ruf2026_FANS;EXT:Steffke2025_PMID40781905",
+        "overlap_mechanism": "SHARED_ULM_DZNE_CLINICAL_AND_AUTOPSY_CENTER",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Michels/Ruf 2026 cfDNA EM-seq (PMID:42222887, PMC13221225), Ruf 2026 sorted-nuclei FANS (PMID:41803120), Feneberg 2025 CSF/tissue proteomics, and Steffke 2025 tofersen CSF proteomics (PMID:40781905) originate from Ulm University / DZNE clinical and autopsy biobanks; single-center overlap is flagged whenever cross-validating.",
+        "canonical_model_formula": "Donor-level permutation and covariate-adjusted models with single-center Ulm/DZNE overlap accounting",
+    },
+    {
+        "overlap_group_id": "OVL_GUISE_2024_NANOPOTS",
+        "cluster_name": "Guise 2024 Single-MN nanoPOTS Proteomics (Pilot 3v3 & TDP-43 3v2)",
+        "datasets_involved": "EXT:Guise2024_PMID38183652_mmc2_Pilot;EXT:Guise2024_PMID38183652_mmc3_TDP43",
+        "overlap_mechanism": "SHARED_DONORS_ALS1_ALS3_AND_CELL_PSEUDOREPLICATION",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Guise 2024 (PMID:38183652) Pilot arm (mmc2: 3 ALS vs 3 Ctrl, 36 unique MNs, donor exact permutation floor p_min=0.10, +9.33 yr age gap) and TDP-43 inclusion arm (mmc3-mmc7: 3 ALS vs 2 Ctrl, 100 MNs, p_min=0.20, +26.67 yr age gap) share ALS #1 and ALS #3 donors; both sit below donor-level p<0.05 permutation feasibility and are treated strictly as exploratory single-MN proteomics.",
+        "canonical_model_formula": "Donor-collapsed exploratory summary bounded by exact two-sided donor permutation floor (p_min >= 0.10-0.20)",
+    },
+    {
+        "overlap_group_id": "OVL_MIROCALS_N220",
+        "cluster_name": "MIROCALS Phase 2b Low-Dose IL-2 Trial Cohort (N=220)",
+        "datasets_involved": "EXT:MIROCALS_NCT03039673_PMID40354799;EXT:AlKhleifat2026_PMID42836993",
+        "overlap_mechanism": "SINGLE_RANDOMIZED_TRIAL_COHORT_REANALYZED_ACROSS_PUBLICATIONS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Bensimon et al. 2025 Lancet (PMID:40354799, NCT03039673; 304 riluzole run-in, N=220 randomized, 90 deaths) and Al Khleifat et al. 2026 J Neurol (PMID:42836993; TRICALS vs CSF pNfH Cox comparison) analyze the exact same N=220 MIROCALS randomized cohort and must never be counted as two independent clinical replications.",
+        "canonical_model_formula": "Single N=220 trial Cox proportional hazards & Schoenfeld survival power sensitivity across CSF pNfH strata",
+    },
+    {
+        "overlap_group_id": "OVL_HEALEY_SHARED_PLACEBO",
+        "cluster_name": "HEALEY ALS Platform Trial Shared-Placebo Master Pool",
+        "datasets_involved": "EXT:HEALEY_NCT05740813_RegF;EXT:HEALEY_NCT05842941_RegG;EXT:HEALEY_NCT04436497_RegA",
+        "overlap_mechanism": "SHARED_CONCURRENT_PLACEBO_CONTROLS_ACROSS_PLATFORM_REGIMENS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt M_eff=2.534); cross-regimen comparisons must report independent regimen-only (ERO) contrasts alongside shared-placebo estimates.",
+        "canonical_model_formula": "Independent regimen-only (ERO) contrasts + analytic shared-placebo correlation rho and ddof=1 Nyholt M_eff",
     },
 ]

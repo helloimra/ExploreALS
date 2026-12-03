@@ -1,4 +1,4 @@
-"""Compile verified Dossier Standard v3 Monograph payloads (8 Deep-Dive Monographs + 56-hypothesis FAIR evidence map) & emit standalone reports/monographs/*.html."""
+"""Compile verified Dossier Standard v3 Monograph payloads (8 Deep-Dive Monographs + 57-hypothesis FAIR evidence map) & emit standalone reports/monographs/*.html."""
 from __future__ import annotations
 
 import json
@@ -139,10 +139,11 @@ def write_standalone_monographs(
             '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script></head>',
             '<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">',
             '  <div class="max-w-[1440px] mx-auto pb-4">',
-            '    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
-            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.4 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
+            '    <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
+            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.5 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
             f'      <div class="flex flex-wrap items-center gap-3"><a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication/cand/{cid}" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><a id="explorer-back-link" href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/{cid}" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full {len(js_port)}-Hypothesis Explorer</a></div>',
-            "    </div>",
+            "    </header>",
+            '    <main>',
             '    <div class="md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">',
             f'      <button id="d-mobile-prev" type="button" data-open-dossier="{prev_cid}" aria-label="Previous monograph" title="Previous monograph ([ key)" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr;</button>',
             '      <select id="d-mobile-select" aria-label="Select Candidate Dossier" class="flex-1 min-w-0 truncate bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs font-medium text-[var(--foreground)]"></select>',
@@ -162,6 +163,7 @@ def write_standalone_monographs(
             "      </aside>",
             '      <div id="d-content" class="min-w-0 space-y-3"></div>',
             "    </div>",
+            "    </main>",
             '    <section aria-label="Attribution, AI Methodology and Research Disclaimer" class="mt-3 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">',
             '      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">',
             '        <div class="space-y-1">',
@@ -171,8 +173,8 @@ def write_standalone_monographs(
             "        </div>",
             '        <div class="space-y-1">',
             '          <div class="font-mono font-semibold text-[var(--warning)]">Preclinical Research Notice &amp; AI-Assisted Workflow Disclosure</div>',
-            '          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.4 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>',
-            '          <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 45 open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>',
+            '          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.5 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>',
+            '          <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 46 open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>',
             "        </div>",
             "      </div>",
             "    </section>",

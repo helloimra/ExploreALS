@@ -67,6 +67,97 @@ EXP_LIV_EV_COLS = [
 ALLOWED_UPDATE_CATEGORIES = {
     "CLINICAL_TRIAL", "LITERATURE_INGESTION", "MODEL_REVISION",
 }
+EXP_TRIALS_COLS = [
+    "nct_id", "official_title", "overall_status", "phases", "enrollment", "has_results",
+    "primary_completion_date", "completion_date", "last_update_post_date", "sponsor",
+    "affected_eals_ids", "trial_role", "lock_schema_version",
+]
+ALLOWED_TRIAL_ROLES = {
+    "PORTFOLIO_CATALYST",
+    "PORTFOLIO_BENCHMARK_OR_HISTORY",
+    "EXTERNAL_WATCHLIST",
+    "SAFETY_OR_FUTILITY_BENCHMARK",
+    "HISTORICAL_OR_COMPARATOR_REFERENCE",
+}
+OPTION_C_BANNED_JARGON_RE = re.compile(
+    r"\b(?:MeshALS|DefyALS|ShieldALS|ObserveALS|EnterALS|RewindALS|ForgeALS|CP-[0-5]|V25-Q\d+|G-1|Option\s+[12C])\b",
+    re.IGNORECASE,
+)
+
+
+def _semver_tuple(tag: str) -> tuple[int, int, int]:
+    m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", (tag or "").strip())
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
+
+
+def verify_option_c_atomic_update(ur: dict[str, str]) -> list[str]:
+    """Enforce V25-C1 Option C atomicity & plain-English length caps strictly on release_tag >= v2.5.0."""
+    if _semver_tuple(ur.get("release_tag", "")) < (2, 5, 0):
+        return []
+    errs: list[str] = []
+    uid = ur.get("update_id", "?")
+    hdr_words = len(ur.get("headline", "").split())
+    imp_words = len(ur.get("decision_impact", "").split())
+    rev_words = len(ur.get("new_evidence_or_revision", "").split())
+    if hdr_words == 0 or hdr_words > 14:
+        errs.append(f"{uid}: V25-C1 Option C headline must be 1..14 words (got {hdr_words})")
+    if imp_words == 0 or imp_words > 50:
+        errs.append(f"{uid}: V25-C1 Option C decision_impact must be 1..50 words (got {imp_words})")
+    if rev_words == 0 or rev_words > 260:
+        errs.append(f"{uid}: V25-C1 Option C new_evidence_or_revision exceeds 260-word atomic cap (got {rev_words})")
+    sub_pts = re.findall(r"(?:^|[\s;.(])\((\d+)\)\s", ur.get("new_evidence_or_revision", ""))
+    if sub_pts and max(int(x) for x in sub_pts) > 2:
+        errs.append(f"{uid}: V25-C1 Option C atomic entry may contain at most 2 sub-points (found up to ({max(int(x) for x in sub_pts)}))")
+    joined = " ".join(str(v) for v in ur.values())
+    m_bad = OPTION_C_BANNED_JARGON_RE.search(joined)
+    if m_bad:
+        errs.append(f"{uid}: V25-C1 Option C leaked internal sibling/plan token '{m_bad.group(0)}'")
+    return errs
+
+
+def verify_clinical_trials_ledger(
+    rows: list[dict[str, str]],
+    cite_lock: dict,
+    valid_acc_ids: set[str],
+) -> list[str]:
+    """Enforce V25-C2 deterministic bijection between registries/clinical_trials_ledger.csv and verified_citations_lock.json."""
+    errs: list[str] = []
+    if not rows:
+        return ["clinical_trials_ledger.csv must contain at least 1 row"]
+    if list(rows[0].keys()) != EXP_TRIALS_COLS:
+        return [f"Schema header mismatch in clinical_trials_ledger.csv: {list(rows[0].keys())}"]
+    lock_ncts: dict[str, dict] = cite_lock.get("ncts", {})
+    got_ids = [r["nct_id"].strip() for r in rows]
+    if len(got_ids) != len(set(got_ids)) or set(got_ids) != set(lock_ncts):
+        errs.append(
+            f"clinical_trials_ledger.csv NCT bijection failed: {len(got_ids)} rows vs {len(lock_ncts)} locked NCTs"
+        )
+    if got_ids != sorted(got_ids):
+        errs.append("clinical_trials_ledger.csv must be sorted ascending by nct_id")
+    valid_aff = valid_acc_ids | {"EXTERNAL_WATCH", "PORTFOLIO_WIDE"}
+    for r in rows:
+        nid = r["nct_id"].strip()
+        rec = lock_ncts.get(nid)
+        if not rec:
+            continue
+        exp_title = re.sub(r"\s+", " ", str(rec.get("title") or "")).strip()
+        exp_status = re.sub(r"\s+", " ", str(rec.get("overall_status") or rec.get("status") or "")).strip()
+        exp_res = "true" if rec.get("has_results") is True else ("false" if rec.get("has_results") is False else "")
+        exp_enr = "" if rec.get("enrollment") is None else str(rec["enrollment"])
+        if r["official_title"].strip() != exp_title:
+            errs.append(f"clinical_trials_ledger.csv {nid}: official_title drift vs verified_citations_lock.json")
+        if r["overall_status"].strip() != exp_status:
+            errs.append(f"clinical_trials_ledger.csv {nid}: overall_status '{r['overall_status']}' != lock '{exp_status}'")
+        if r["has_results"].strip() != exp_res:
+            errs.append(f"clinical_trials_ledger.csv {nid}: has_results '{r['has_results']}' != lock '{exp_res}'")
+        if r["enrollment"].strip() != exp_enr:
+            errs.append(f"clinical_trials_ledger.csv {nid}: enrollment '{r['enrollment']}' != lock '{exp_enr}'")
+        if r["trial_role"].strip() not in ALLOWED_TRIAL_ROLES:
+            errs.append(f"clinical_trials_ledger.csv {nid}: invalid trial_role '{r['trial_role']}'")
+        affs = [x.strip() for x in r["affected_eals_ids"].split(";") if x.strip()]
+        if not affs or any(a not in valid_aff for a in affs):
+            errs.append(f"clinical_trials_ledger.csv {nid}: invalid affected_eals_ids '{r['affected_eals_ids']}'")
+    return errs
 FLAGSHIP_RUN_IDS = {
     "FLAGSHIP-EALS-030", "FLAGSHIP-EALS-006", "FLAGSHIP-EALS-031", "FLAGSHIP-EALS-001",
     "FLAGSHIP-EALS-002", "FLAGSHIP-EALS-007", "FLAGSHIP-EALS-034", "FLAGSHIP-EALS-037",
@@ -254,12 +345,17 @@ def verify_all(
     ovl_rows = load_csv("cohort_overlap_map.csv")
     if ovl_rows and list(ovl_rows[0].keys()) != EXP_OVERLAP_COLS:
         errors.append(f"Schema header mismatch in cohort_overlap_map.csv: {list(ovl_rows[0].keys())}")
-    if len(ovl_rows) != 8:
-        errors.append(f"cohort_overlap_map.csv must define 8 overlap clusters (got {len(ovl_rows)})")
+    if len(ovl_rows) != 14:
+        errors.append(f"cohort_overlap_map.csv must define 14 overlap clusters (got {len(ovl_rows)})")
     ovl_ids = {r["overlap_group_id"] for r in ovl_rows}
     for r in ovl_rows:
         for tok in filter(None, r["datasets_involved"].split(";")):
-            base_ds = tok.split(":")[0].strip()
+            tok_s = tok.strip()
+            if tok_s.startswith("EXT:"):
+                if len(tok_s) <= 4:
+                    errors.append(f"cohort_overlap_map.csv {r['overlap_group_id']} has empty EXT: reference")
+                continue
+            base_ds = tok_s.split(":")[0].strip()
             if base_ds not in ds_ids:
                 errors.append(f"cohort_overlap_map.csv {r['overlap_group_id']} cites unknown dataset_id '{base_ds}'")
 
@@ -620,8 +716,21 @@ def verify_all(
                 or re.search(r"\bwave\b", joined_txt, re.IGNORECASE)
             ):
                 errors.append(f"{uid}: banned nomenclature leaked in living_evidence_updates.csv")
+            errors.extend(verify_option_c_atomic_update(ur))
         if sort_keys != sorted(sort_keys, reverse=True):
             errors.append("living_evidence_updates.csv must be sorted reverse-chronologically by (date_iso, update_id)")
+
+        cite_lock_fp = CARBON_ROOT / "schemas" / "verified_citations_lock.json"
+        if cite_lock_fp.is_file():
+            cite_lock_obj = json.loads(cite_lock_fp.read_text(encoding="utf-8"))
+            trials_rows = load_csv("clinical_trials_ledger.csv")
+            errors.extend(verify_clinical_trials_ledger(trials_rows, cite_lock_obj, acc_ids))
+            for tr in trials_rows:
+                tr_blob = " ".join(tr.values())
+                if RAW_OLIGO_SEQ_RE.search(tr_blob) or GAPPED_OLIGO_RE.search(tr_blob):
+                    errors.append(f"{tr['nct_id']}: biosecurity oligomer sequence guard failed in clinical_trials_ledger.csv")
+                if CAPITAL_DOLLAR_LEAK_RE.search(tr_blob):
+                    errors.append(f"{tr['nct_id']}: financial/capital token leaked in clinical_trials_ledger.csv")
 
         errors.extend(verify_phase3a_gates(CARBON_ROOT, p2_rows, decisions, run_ids, load_csv, mode=mode))
         errors.extend(verify_phase3b_gates(CARBON_ROOT, intake, subnodes, runs, load_csv, mode=mode))
@@ -679,12 +788,12 @@ def run_selftest(mode: str = "full") -> None:
     assert any("Cannot DROP an UNPROVEN_UNTESTED" in e for e in errs_p4_epi), "Phase 4 self-test failed to block UNPROVEN DROP!"
     assert re.search(r"\((EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\)", "bad (EALS-053 / EALS-053) token"), "Self-test duplicate EALS regex failed!"
     assert SITE_BAD_PDB_RE.search("PDB NADS") and not SITE_BAD_PDB_RE.search("PDB 6OFB"), "Self-test bad PDB regex failed!"
-    assert STALE_RANK_DENOM_RE.search("#17/55") and not STALE_RANK_DENOM_RE.search("#17/56"), "Self-test stale rank regex failed!"
+    assert STALE_RANK_DENOM_RE.search("#17/56") and not STALE_RANK_DENOM_RE.search("#17/57"), "Self-test stale rank regex failed!"
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.4 registries, 64-char SHA-256 anchors, & gates.")
+    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.5 registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
     eff_mode = resolve_mode(args.mode)
@@ -709,7 +818,7 @@ def main() -> None:
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
         f"{n_ds} dataset manifest entries, {n_port}-hypothesis/{n_cis}-interval portfolio, "
-        "ExploreALS v2.4 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        "ExploreALS v2.5 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 

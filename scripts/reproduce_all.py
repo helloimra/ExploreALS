@@ -1,4 +1,4 @@
-"""Orchestrator for ExploreALS v2.4 computational replication (Level 1 Cached, 8 Flagship, or Full 56-Run DAG)."""
+"""Orchestrator for ExploreALS v2.5 computational replication (Level 1 Cached, 8 Flagship, or Full 57-Run DAG)."""
 from __future__ import annotations
 
 import argparse
@@ -37,10 +37,10 @@ def _ordered_canonical_runs(runs: list[dict[str, str]]) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Reproduce ExploreALS v2.4 gates, 8 flagship claims, or all 56 runs.")
-    ap.add_argument("--cached-gates", action="store_true", help="Level 1 (<10s): verify 20 CSVs, SHA-256s, & loaders.")
+    ap = argparse.ArgumentParser(description="Reproduce ExploreALS v2.5 gates, 8 flagship claims, or all 57 runs.")
+    ap.add_argument("--cached-gates", action="store_true", help="Level 1 (<10s): verify 21 CSVs, SHA-256s, & loaders.")
     ap.add_argument("--flagship-only", action="store_true", help="Run all 8 Flagship Monograph Reproducers (6 Tier 2 + 2 Tier 3 Deep-Dive).")
-    ap.add_argument("--all-canonical", action="store_true", help="Execute all 54 non-bootstrap canonical runs (requires staged data/).")
+    ap.add_argument("--all-canonical", action="store_true", help="Execute all 55 non-bootstrap canonical runs (requires staged data/).")
     args = ap.parse_args()
 
     if not (args.cached_gates or args.flagship_only or args.all_canonical):
@@ -76,6 +76,7 @@ def main() -> None:
                     "work/phase4_final_synthesis/scripts/06_register_living_intake_eals053.py",
                     "work/phase4_final_synthesis/scripts/08_register_living_intake_v15.py",
                     "work/phase4_final_synthesis/scripts/10_register_living_intake_v23.py",
+                    "work/phase4_final_synthesis/scripts/12_register_living_intake_v25.py",
                     "work/phase4_final_synthesis/scripts/03b_apply_nov2026_retrospective_registries.py",
                 ):
                     if (ROOT / patch_s).is_file():
@@ -86,9 +87,11 @@ def main() -> None:
                     continue
                 extra = ["--public-docs-only"] if (is_public_export and s.endswith("02_render_phase4_synthesis.py")) else None
                 _run_py(s, extra)
+            if rid == "RUN-P4-001" and (ROOT / "scripts" / "build_clinical_trials_ledger.py").is_file():
+                _run_py("scripts/build_clinical_trials_ledger.py")
         _run_py("scripts/verify_carbon_als.py", ["--mode", "cached" if is_public_export else "full"])
 
-    print("PASS: ExploreALS v2.4 replication sequence completed with 0 errors.")
+    print("PASS: ExploreALS v2.5 replication sequence completed with 0 errors.")
 
 
 if __name__ == "__main__":

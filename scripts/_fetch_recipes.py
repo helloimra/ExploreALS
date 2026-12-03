@@ -58,4 +58,8 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
         ("AF-Q6IA69-F1-model_v6.cif", "https://alphafold.ebi.ac.uk/files/AF-Q6IA69-F1-model_v6.cif"),
         ("AF-Q96F07-F1-model_v6.cif", "https://alphafold.ebi.ac.uk/files/AF-Q96F07-F1-model_v6.cif"),
     ],
+    "DS_PDB_CFAP410": [
+        ("8AXR.cif", "https://files.rcsb.org/download/8AXR.cif"),
+        ("AF-O43822-F1-model_v6.cif", "https://alphafold.ebi.ac.uk/files/AF-O43822-F1-model_v6.cif"),
+    ],
 }

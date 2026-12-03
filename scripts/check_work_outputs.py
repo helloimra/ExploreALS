@@ -21,6 +21,7 @@ from pathlib import Path
 import re
 import sys
 from typing import Any
+import unicodedata
 
 SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTUacgtu]{15,}(?![A-Za-z0-9_])")
 ARCHIVED_PREFIXES = ("phase1_", "phase1c_", "phase1d_", "phase2_")
@@ -146,6 +147,59 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
         is_p7 = phase_name == "phase7_post_v21" or bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
         is_wave2_plus = is_p7 or (not sfp.name.startswith(("01_", "02_", "03")))
         is_wave4_plus = is_p7 or bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
+        is_p10_script = bool(re.match(r"^phase[1-9]\d_", phase_name))
+        ballot_cand_vars = frozenset({"g", "gene", "sym", "symbol", "cand", "candidate", "target", "drug", "agent", "gene_symbol"})
+        ballot_gene_lit_re = re.compile(r"^[A-Z][A-Z0-9-]{2,11}$")
+        ballot_enum_words = frozenset({
+            "OK", "PASS", "FAIL", "NULL", "NONE", "TRUE", "FALSE", "HIGH", "LOW", "POS", "NEG",
+            "MTC", "CSC", "LSC", "ALS", "CTL", "CTRL", "FTD", "CSF", "BBB", "CNS", "RNA", "DNA",
+            "GWAS", "EQTL", "SQTL", "PQTL", "SNRNA", "BULK", "MALE", "FEMALE", "UNKNOWN", "COMPLETED",
+            "TERMINATED", "WITHDRAWN", "ACTIVE", "RECRUITING", "EXACT", "MODERATE", "STRICT", "CLEAN",
+            "WARN", "CAUTION", "DROP", "KEEP", "WATCH", "PARKED", "INHIBITION", "ACTIVATION",
+            "RESTORATION", "REPLACEMENT", "STABILIZATION", "GOF", "LOF", "NMD", "PTC", "UTR", "CDS",
+            "TSS", "TES", "SNP", "INDEL", "CNV", "TPM", "CPM", "UMI", "UMIS", "UP", "DOWN", "FLAT",
+            "MIXED", "BOTH", "ALL", "ANY", "YES", "NO", "TBD", "PENDING", "VERIFIED", "UNVERIFIED",
+            "CONCORDANT", "DISCORDANT", "ELIGIBLE", "INELIGIBLE", "BLOCKED", "DEFERRED", "PROMOTED",
+            "RETIRED", "ARCHIVED", "EXCLUDED", "INCLUDED", "PRESENT", "ABSENT", "SENSE", "ANTISENSE",
+            "PRIMARY", "SECONDARY", "EXPLORATORY", "CONFIRMATORY", "DISCOVERY", "REPLICATION",
+        })
+
+        def _check_ballot_hardcoded_cmp(cmp_node: ast.Compare, ctx_label: str) -> None:
+            if len(cmp_node.ops) != 1 or not isinstance(cmp_node.ops[0], (ast.Eq, ast.NotEq, ast.In, ast.NotIn)):
+                return
+            if not (isinstance(cmp_node.left, ast.Name) and cmp_node.left.id.lower() in ballot_cand_vars):
+                return
+            rhs = cmp_node.comparators[0]
+            lits: list[str] = []
+            if isinstance(rhs, ast.Constant) and isinstance(rhs.value, str):
+                lits = [rhs.value]
+            elif isinstance(rhs, (ast.Tuple, ast.List, ast.Set)):
+                lits = [e.value for e in rhs.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+            bad_lits = [lv for lv in lits if ballot_gene_lit_re.match(lv) and lv not in ballot_enum_words]
+            if bad_lits:
+                errors.append(
+                    f"HARDCODED_CANDIDATE_BALLOT_BRANCH: {rel_s}:L{cmp_node.lineno} in {ctx_label} compares "
+                    f"{cmp_node.left.id} against literal candidate symbol(s) {bad_lits} "
+                    f"(evaluate ballot gates symmetrically via carbon_als.io_guards.evaluate_candidate_ballot_row)"
+                )
+
+        if is_p10_script and not sfp.name.startswith("_pass2_"):
+            for fn in ast.walk(tree):
+                if isinstance(fn, ast.FunctionDef):
+                    fn_low = fn.name.lower()
+                    if any(tok in fn_low for tok in ("ballot", "triage", "eligible", "promotion_gate")) and not any(
+                        tok in fn_low for tok in ("self_test", "synthetic", "test_")
+                    ):
+                        for sub in ast.walk(fn):
+                            if isinstance(sub, ast.Compare):
+                                _check_ballot_hardcoded_cmp(sub, fn.name)
+                elif isinstance(fn, ast.Assign):
+                    t_names_b = [t.id.lower() for t in fn.targets if isinstance(t, ast.Name)]
+                    if any(any(tok in tn for tok in ("ballot", "gate_checks", "triage_gates")) for tn in t_names_b) and isinstance(fn.value, ast.Dict):
+                        for sub in ast.walk(fn.value):
+                            if isinstance(sub, ast.Compare):
+                                _check_ballot_hardcoded_cmp(sub, t_names_b[0])
+
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
                 for kw in node.keywords:
@@ -194,6 +248,9 @@ def _audit_phase6_output_contracts(
     4. Phase 8+ outputs enforce verbatim `citations_verified` PMID/DOI title parity against `schemas/verified_citations_lock.json`.
     """
     phase_name = fp.parent.parent.name
+    is_p11 = bool(re.match(r"^phase(?:1[1-9]|[2-9]\d)_", phase_name))
+    is_p10 = bool(re.match(r"^phase[1-9]\d_", phase_name))
+    is_p10_w3b_plus = is_p11 or (is_p10 and bool(re.match(r"^cp(?:3b|[4-9])_", fp.name.lower())))
     is_p9 = bool(re.match(r"^phase(?:9|[1-9]\d)_", phase_name))
     is_p8 = bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
     is_p7 = phase_name == "phase7_post_v21" or is_p8
@@ -261,6 +318,13 @@ def _audit_phase6_output_contracts(
             )
         else:
             contracts_checked["adversarial_ledgers"] += 1
+        if is_p10 and fp.name.lower().startswith("cp"):
+            empty_req = [bk for bk in ("adjusted_nulls", "opposite_or_companion_arms") if not adv.get(bk)]
+            if empty_req:
+                errors.append(
+                    f"EMPTY_ADVERSARIAL_BUCKET: {rel}@contradictions_and_exclusions has empty required bucket(s) {empty_req} "
+                    f"(Phase 10+ empirical checkpoint outputs must populate both adjusted_nulls and opposite_or_companion_arms)"
+                )
     elif is_w2_plus:
         errors.append(f"MISSING_ADVERSARIAL_LEDGER: {rel} (Wave 2+ outputs must emit non-empty top-level contradictions_and_exclusions)")
 
@@ -274,6 +338,17 @@ def _audit_phase6_output_contracts(
         p7_fdr_re = re.compile(
             r"^(?:fdr|padj|q_value|fdr_bh.*|.*(?:_bh_fdr|_fdr|_padj|_p_adj|_q_s11|_q_port|_q_bh))$"
         )
+        p10_zero_p_re = re.compile(
+            r"^(?:p_kruskal|p_fisher|p_spearman|p_pearson|p_gc|q_gc|p_nb|p_val|"
+            r".*_(?:p_kruskal|p_fisher|p_spearman|p_pearson|p_gc|q_gc|p_nb|p_val|p_value))$",
+            re.I,
+        )
+        p10_stat_siblings = {"rho", "r", "tau", "stat", "t", "z", "beta", "log2_fc", "or", "hr"}
+        bool_join_col_re = re.compile(
+            r"(?:^|_)(?:detected|matched|found|present|populated|joined|overlap|in_proteome|in_dataset|in_cohort|in_panel)(?:_|$)",
+            re.I,
+        )
+        bool_join_exempt_suffixes = ("_expected_all_false", "_sentinel", "_negative_control")
         sent_key_re = re.compile(
             r"(?:^|_)(?:log2|l2fc|fold|ratio|beta|enrichment|vif|lod|cmax|ic50|ec50|auc|t_half)(?:_|$)"
             if is_p9
@@ -282,6 +357,9 @@ def _audit_phase6_output_contracts(
         )
         hardcoded_rank_re = re.compile(r"\bEALS-\d+[^\"'\n]{0,20}#\d+")
         prose_none_stat_re = re.compile(r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr|l2fc)\s*=\s*None\b", re.I)
+        wide_prose_none_re = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]{0,24})\s*=\s*None\b|\(None\)")
+        wide_prose_none_exempt_p10 = frozenset({"PMC", "PMCID", "dG"})
+        wide_prose_none_exempt_p11 = frozenset({"PMC", "PMCID"})
         small_reg_col_re = re.compile(r"^(?:beta|p_value|beta_.*|p_.*|.*_beta|.*_p)$", re.I)
         py_repr_re = re.compile(r"^\s*(?:\{\s*'[A-Za-z0-9_]+'\s*:|\[\s*\{\s*'[A-Za-z0-9_]+'\s*:)")
         double_eq_stat_re = re.compile(r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr)==-?\d", re.I)
@@ -370,6 +448,19 @@ def _audit_phase6_output_contracts(
                         f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
                         f"(dead/unwired feature column; fix upstream loader/key or remove column)"
                     )
+            if is_p10 and len(rows) >= 5:
+                for rk, n_present in key_counts.items():
+                    if n_present < 5:
+                        continue
+                    rk_low = str(rk).lower()
+                    if rk_low.endswith(bool_join_exempt_suffixes) or not bool_join_col_re.search(rk_low):
+                        continue
+                    vals_b = [r.get(rk) for r in rows if rk in r]
+                    if all(v is False for v in vals_b):
+                        errors.append(
+                            f"ALL_FALSE_BOOLEAN_JOIN_COL: {rel}@{tpath}.{rk} is False across all {n_present}/{len(rows)} rows "
+                            f"(dead/unwired join or detection column; assert >=1 hit or tag *_expected_all_false)"
+                        )
 
         def _check_str_hygiene(val: str, spath: str) -> None:
             if not is_p7:
@@ -413,6 +504,16 @@ def _audit_phase6_output_contracts(
                     f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
                     f"(never interpolate None into 'p='/'beta='/'DRR=' prose; verify upstream extraction & fail loud)"
                 )
+            elif is_p10:
+                wm = wide_prose_none_re.search(val)
+                if wm is not None:
+                    ident = wm.group(1)
+                    exempt_set = wide_prose_none_exempt_p11 if is_p11 else wide_prose_none_exempt_p10
+                    if ident is None or ident not in exempt_set:
+                        errors.append(
+                            f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
+                            f"(never interpolate None into '{wm.group(0)}' prose; emit structured null or verify upstream extraction)"
+                        )
 
         def _walk_numeric_hygiene(obj: Any, path: str = "") -> None:
             if isinstance(obj, dict):
@@ -523,8 +624,15 @@ def _audit_phase6_output_contracts(
                             errors.append(f"NEGATIVE_ZERO_FLOAT: {rel}@{nxt}=-0.0 (normalize -0.0 -> 0.0 before writing JSON)")
                         if fv == 0.0 and (p_key_re.match(str(k)) or (is_p7 and p7_fdr_re.match(str(k)))):
                             errors.append(f"ROUNDED_P_ZERO_UNDERFLOW: {rel}@{nxt}=0.0 (format small p/q in scientific notation; never round to 0.0)")
+                        elif is_p10 and fv == 0.0 and (
+                            p10_zero_p_re.match(str(k))
+                            or (str(k) == "p" and any(sk in obj for sk in p10_stat_siblings))
+                        ):
+                            errors.append(f"EXACT_ZERO_PVAL_FIELD: {rel}@{nxt}=0.0 (skip self-pairs and guard underflows with null + flag; never emit p=0.0)")
                         if is_w4 and sent_key_re.search(str(k)) and abs(fv) in (99.0, 999.0, 9999.0):
                             errors.append(f"NUMERIC_SENTINEL_LEAK: {rel}@{nxt}={v} (use null + explicit boolean flag instead of numeric sentinel)")
+                        if is_p10 and "vif" in str(k).lower() and abs(fv) >= 1e5:
+                            errors.append(f"LARGE_NUMERIC_VIF_SENTINEL: {rel}@{nxt}={v} (emit null + vif_infinite_flag instead of >=1e5 numeric sentinel)")
                     elif isinstance(v, str) and is_p7:
                         _check_str_hygiene(v, nxt)
                     elif isinstance(v, (dict, list)):
@@ -697,6 +805,25 @@ def _audit_phase6_output_contracts(
                 if cv.get("pmid") and not j_str.strip():
                     cit_hygiene_ok = False
                     errors.append(f"CITATION_MISSING_JOURNAL: {rel}@citations_verified.{ck} PMID:{cv.get('pmid')} has empty/null journal")
+                if is_p10 and cv.get("pmid"):
+                    pd_str = str(cv.get("pubdate") or "").strip()
+                    if ("pubdate" in cv and not pd_str) or (is_p10_w3b_plus and not pd_str):
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"CITATION_MISSING_PUBDATE: {rel}@citations_verified.{ck} PMID:{cv.get('pmid')} has empty/null pubdate "
+                            f"(populate via NCBI esummary into verified_citations_lock.json)"
+                        )
+                if is_p10 and (not cv.get("pmid")) and cv.get("doi"):
+                    req_doi_fields = ("first_author", "year", "journal")
+                    miss_doi_f = [
+                        dfk for dfk in req_doi_fields
+                        if ((dfk in cv and not str(cv.get(dfk) or "").strip()) or (is_p10_w3b_plus and not str(cv.get(dfk) or "").strip()))
+                    ]
+                    if miss_doi_f:
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"CITATION_DOI_INCOMPLETE_METADATA: {rel}@citations_verified.{ck} DOI:{cv.get('doi')} missing {miss_doi_f}"
+                        )
                 if is_p8 and isinstance(citations_lock, dict):
                     pm_map = citations_lock.get("pmids") or {}
                     doi_ci = {dk.lower(): dv for dk, dv in (citations_lock.get("dois") or {}).items()}
@@ -743,6 +870,291 @@ def _audit_phase6_output_contracts(
                             errors.append(
                                 f"RETRACTED_CITATION_UNFLAGGED: {rel} cites retracted PMID:{pid_r} without locking its "
                                 f"retraction notice PMID:{notice_p or '?'} (never gate primary triage on retracted metrics)"
+                            )
+            # Phase 10+ Wave-0 Retrospective Guards:
+            # (a) ERRATUM_PMID_UNLOCKED: every linked PubMed ErratumIn notice reported in pmids_with_errata / erratum_in_pmids
+            #     must also be verified & locked in schemas/verified_citations_lock.json.
+            # (b) PROGRAM_LABEL_MISMATCH_UNRESOLVED: zero unresolved program_label_concordant=False or n_program_label_mismatches > 0.
+            if is_p10:
+                def _audit_p10_wave0_guards(o: Any, pth: str = "") -> None:
+                    nonlocal cit_hygiene_ok
+                    if any(tok in pth for tok in ("self_check", "self_test", "synthetic")):
+                        return
+                    if isinstance(o, dict):
+                        if o.get("program_label_concordant") is False:
+                            errors.append(
+                                f"PROGRAM_LABEL_MISMATCH_UNRESOLVED: {rel}@{pth} emitted program_label_concordant=False "
+                                f"(nct={o.get('nct_id')!r}, program={o.get('program')!r})"
+                            )
+                        n_mm = o.get("n_program_label_mismatches")
+                        if isinstance(n_mm, int) and not isinstance(n_mm, bool) and n_mm > 0:
+                            errors.append(
+                                f"PROGRAM_LABEL_MISMATCH_UNRESOLVED: {rel}@{pth}.n_program_label_mismatches={n_mm} (>0)"
+                            )
+                        pwe = o.get("pmids_with_errata")
+                        if isinstance(pwe, dict):
+                            for src_pid, err_list in pwe.items():
+                                if isinstance(err_list, list):
+                                    for ep in err_list:
+                                        ep_s = re.sub(r"^PMID[:\s]*", "", str(ep or "").strip(), flags=re.I)
+                                        if ep_s.isdigit() and ep_s not in pm_map_all:
+                                            cit_hygiene_ok = False
+                                            errors.append(
+                                                f"ERRATUM_PMID_UNLOCKED: {rel}@{pth}.pmids_with_errata[{src_pid!r}] "
+                                                f"lists erratum PMID {ep_s} absent from verified_citations_lock.json"
+                                            )
+                        eim = o.get("erratum_in_pmids")
+                        if isinstance(eim, list):
+                            for ep in eim:
+                                ep_s = re.sub(r"^PMID[:\s]*", "", str(ep or "").strip(), flags=re.I)
+                                if ep_s.isdigit() and ep_s not in pm_map_all:
+                                    cit_hygiene_ok = False
+                                    errors.append(
+                                        f"ERRATUM_PMID_UNLOCKED: {rel}@{pth}.erratum_in_pmids lists erratum PMID {ep_s} "
+                                        f"absent from verified_citations_lock.json"
+                                    )
+                        for kk, vv in o.items():
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave0_guards(vv, f"{pth}.{kk}" if pth else str(kk))
+                    elif isinstance(o, list):
+                        for ii, vv in enumerate(o):
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave0_guards(vv, f"{pth}[{ii}]")
+
+                _audit_p10_wave0_guards(data)
+
+                # Phase 10+ Wave-2 Retrospective Guards:
+                # (a) COJO_CONDITIONAL_SE_SHRINKAGE: conditioning on correlated anchors must inflate/preserve se_fe (>= uncond - 1e-5).
+                # (b) ALPHAGENOME_CLAMPED_ZERO_MISSING_SIGNED_RANGE: worst_canonical_rel_pct == 0.0 must emit signed tile range [min, max].
+                # (c) XML_ABSTRACT_STUB_CLAIMED_FULLTEXT: ABSTRACT_STUB_XML must not be claimed as full-text without acknowledging abstract/stub.
+                # (d) STATUS_DIGEST_WORKFLOW_TOKEN_LEAK: ban CP-[0-5], Pass-2, cold-audit, v1.1/v2 remediation, non-trial Wave 0-4 in status_digest.summary.
+                sd_sum_p10 = str((data.get("status_digest") or {}).get("summary") or "") if isinstance(data.get("status_digest"), dict) else ""
+                wf_tok_re = re.compile(r"\b(?:CP-[0-5]|Pass[- ]?2|cold[- ]?audit|v1\.1|v2\s+remediat|(?<!HEALEY\s)Wave\s*[0-4])\b", re.I)
+                if sd_sum_p10 and wf_tok_re.search(sd_sum_p10):
+                    errors.append(
+                        f"STATUS_DIGEST_WORKFLOW_TOKEN_LEAK: {rel}@status_digest.summary contains execution-plan workflow token "
+                        f"({wf_tok_re.search(sd_sum_p10).group(0)!r})"
+                    )
+
+                def _audit_p10_wave2_guards(o: Any, pth: str = "") -> None:
+                    if isinstance(o, dict):
+                        # (a) COJO conditional SE shrinkage detector
+                        u_blk = o.get("ld_adjusted_ivw_unconditioned")
+                        if isinstance(u_blk, dict) and isinstance(u_blk.get("se_fe"), (int, float)) and not isinstance(u_blk.get("se_fe"), bool):
+                            u_se = float(u_blk["se_fe"])
+                            for ck, cv in o.items():
+                                if str(ck).startswith("ld_adjusted_ivw_cond_") and isinstance(cv, dict):
+                                    c_se = cv.get("se_fe")
+                                    if isinstance(c_se, (int, float)) and not isinstance(c_se, bool) and float(c_se) < u_se - 1e-5:
+                                        errors.append(
+                                            f"COJO_CONDITIONAL_SE_SHRINKAGE: {rel}@{pth}.{ck}.se_fe={c_se} < "
+                                            f"unconditioned se_fe={u_se} (use carbon_als.io_guards.cojo_condition_summary_stats)"
+                                        )
+                        # (b) AlphaGenome clamped 0.0% drop missing signed tile bounds
+                        for wkey in ("worst_canonical_rel_pct", "wt_alphagenome_worst_rel_pct"):
+                            wv = o.get(wkey)
+                            if isinstance(wv, (int, float)) and not isinstance(wv, bool) and float(wv) == 0.0:
+                                sr = o.get("tile_signed_rel_pct_range") or o.get("wt_alphagenome_signed_range_pct")
+                                if not (isinstance(sr, list) and len(sr) == 2):
+                                    errors.append(
+                                        f"ALPHAGENOME_CLAMPED_ZERO_MISSING_SIGNED_RANGE: {rel}@{pth}.{wkey}=0.0 "
+                                        f"omits sibling signed tile range (tile_signed_rel_pct_range / wt_alphagenome_signed_range_pct)"
+                                    )
+                        # (c) Abstract XML stub claimed as full-text without acknowledgment
+                        if o.get("xml_scope") == "ABSTRACT_STUB_XML":
+                            claimed_ft = o.get("claimed_fulltext") is True or (
+                                "fulltext" in pth.lower() and "correction" not in pth.lower() and "stub" not in pth.lower()
+                            )
+                            digest_misclaims = bool(
+                                sd_sum_p10
+                                and re.search(r"full[- ]?text", sd_sum_p10, re.I)
+                                and not re.search(r"abstract[- ]?(?:stub|only)", sd_sum_p10, re.I)
+                            )
+                            if claimed_ft or digest_misclaims:
+                                errors.append(
+                                    f"XML_ABSTRACT_STUB_CLAIMED_FULLTEXT: {rel}@{pth} is ABSTRACT_STUB_XML "
+                                    f"({o.get('file')!r}, {o.get('file_bytes') or o.get('bytes')} B) but claimed as full-text without stub/abstract acknowledgment"
+                                )
+                        for kk, vv in o.items():
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave2_guards(vv, f"{pth}.{kk}" if pth else str(kk))
+                    elif isinstance(o, list):
+                        for ii, vv in enumerate(o):
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave2_guards(vv, f"{pth}[{ii}]")
+
+                _audit_p10_wave2_guards(data)
+
+                # Phase 10+ Wave-3A Retrospective Guards:
+                # (a) LITERAL_NAN_OR_NONE_STRING: reject stringified "nan" / Python "None" values in JSON fields.
+                # (b) HIGH_NULLNESS_SCORING_DIMENSION: reject >=80%-null dimensions.*.points across multi-gene scoring panels (>=5 rows).
+                # (c) MMCIF_RAW_TAG_IN_ORGANISM: reject '_'-prefixed raw mmCIF column header tags leaked into organisms_detected.
+                _structured_scalar_keys_w3a = frozenset({
+                    "chromosome", "gene", "symbol", "ensembl_id", "transcript",
+                    "pmid", "pmcid", "nct_id", "doi", "status", "verdict",
+                })
+
+                def _audit_p10_wave3a_guards(o: Any, pth: str = "") -> None:
+                    if any(tok in pth for tok in ("self_check", "self_test", "synthetic")):
+                        return
+                    if isinstance(o, dict):
+                        orgs = o.get("organisms_detected")
+                        if isinstance(orgs, list):
+                            bad_orgs = [str(x) for x in orgs if isinstance(x, str) and x.strip().startswith("_")]
+                            if bad_orgs:
+                                errors.append(
+                                    f"MMCIF_RAW_TAG_IN_ORGANISM: {rel}@{pth}.organisms_detected contains raw mmCIF header tag(s) "
+                                    f"{bad_orgs} (use carbon_als.mmcif_parser.parse_mmcif_organisms)"
+                                )
+                        for kk, vv in o.items():
+                            nxt = f"{pth}.{kk}" if pth else str(kk)
+                            if isinstance(vv, str):
+                                sv = vv.strip()
+                                if sv.lower() == "nan" or sv == "None" or (sv.lower() == "none" and str(kk).lower() in _structured_scalar_keys_w3a):
+                                    errors.append(
+                                        f"LITERAL_NAN_OR_NONE_STRING: {rel}@{nxt}={vv!r} emitted stringified NaN/None (emit JSON null instead)"
+                                    )
+                            elif isinstance(vv, (dict, list)):
+                                _audit_p10_wave3a_guards(vv, nxt)
+                    elif isinstance(o, list):
+                        # (b) Multi-gene scoring panel high-nullness dimension check (>=5 rows with nested dimensions.*.points)
+                        if len(o) >= 5 and all(isinstance(r, dict) for r in o):
+                            dim_rows = [r["dimensions"] for r in o if isinstance(r.get("dimensions"), dict)]
+                            if len(dim_rows) >= 5:
+                                dim_keys = sorted({dk for dr in dim_rows for dk in dr.keys()})
+                                for dk in dim_keys:
+                                    if str(dk).endswith(("_expected_null", "_sentinel")):
+                                        continue
+                                    pts_list = [
+                                        dr[dk].get("points") if isinstance(dr.get(dk), dict) else None
+                                        for dr in dim_rows
+                                    ]
+                                    n_null = sum(1 for pv in pts_list if pv is None)
+                                    if (n_null / len(dim_rows)) >= 0.80:
+                                        errors.append(
+                                            f"HIGH_NULLNESS_SCORING_DIMENSION: {rel}@{pth}[*].dimensions.{dk}.points "
+                                            f"is null in {n_null}/{len(dim_rows)} rows (>=80%; check upstream schema/key wiring)"
+                                        )
+                        for ii, vv in enumerate(o):
+                            nxt = f"{pth}[{ii}]"
+                            if isinstance(vv, str):
+                                sv = vv.strip()
+                                if sv.lower() == "nan" or sv == "None":
+                                    errors.append(
+                                        f"LITERAL_NAN_OR_NONE_STRING: {rel}@{nxt}={vv!r} emitted stringified NaN/None (emit JSON null instead)"
+                                    )
+                            elif isinstance(vv, (dict, list)):
+                                _audit_p10_wave3a_guards(vv, nxt)
+
+                _audit_p10_wave3a_guards(data)
+
+                # Phase 10+ Wave-3B Retrospective Guards:
+                # (a) CONCORDANCE_LABEL_DRIFT_MISMATCH: reject "EXACT" concordance labels paired with >10% relative drift.
+                # (b) ALL_EMPTY_NESTED_DICT_COLUMN: reject nested dict/list fields that are uniformly empty ({} / []) across >=4 panel rows.
+                # (c) UNCITED_ORPHAN_CITATION (Phase 11+, non-wave0): every citations_verified entry must be referenced in JSON body by ID or first-author surname.
+                _exact_conc_re = re.compile(r"(?<!NOT_)(?<!NON_)\bEXACT\b")
+                _pct_in_str_re = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+                _empty_exempt_exact = frozenset({
+                    "warnings", "notes", "flags", "caveats", "errors", "issues", "hits", "matches",
+                    "outliers", "mismatches", "conflicts", "exclusions", "pmids_with_errata",
+                    "erratum_in_pmids", "extra_flags", "open_flip_side_hurdles", "blocked_reasons",
+                    "fail_reasons", "failed_gates",
+                })
+                _empty_exempt_suffixes = (
+                    "_expected_empty", "_warnings", "_notes", "_flags", "_caveats", "_errors",
+                    "_note", "_warning", "_caveat", "_reason", "_reasons", "_hits", "_matches",
+                    "_outliers", "_excluded", "_mismatches", "_conflicts", "_fails", "_failures",
+                    "_issues", "_hurdles", "_exclusions", "_leaks",
+                )
+                _empty_skip_paths = (
+                    "self_check", "self_test", "synthetic", "citations_verified",
+                    "contradictions_and_exclusions", "study_design_context",
+                )
+
+                def _check_empty_nested_panel(rows: list[dict[str, Any]], tpath: str) -> None:
+                    if len(rows) < 4 or not all(isinstance(r, dict) for r in rows):
+                        return
+                    if any(tok in tpath for tok in _empty_skip_paths):
+                        return
+                    col_n: dict[str, int] = {}
+                    col_empty: dict[str, int] = {}
+                    for r in rows:
+                        for rk, rv in r.items():
+                            if isinstance(rv, (dict, list)):
+                                col_n[rk] = col_n.get(rk, 0) + 1
+                                if len(rv) == 0:
+                                    col_empty[rk] = col_empty.get(rk, 0) + 1
+                    for rk, n_seen in col_n.items():
+                        if n_seen >= 4 and col_empty.get(rk, 0) == n_seen:
+                            rk_low = str(rk).lower()
+                            if rk_low in _empty_exempt_exact or rk_low.endswith(_empty_exempt_suffixes):
+                                continue
+                            errors.append(
+                                f"ALL_EMPTY_NESTED_DICT_COLUMN: {rel}@{tpath}[*].{rk} is uniformly empty ({{}}/[]) "
+                                f"across all {n_seen}/{len(rows)} rows (check upstream packet key wiring or suffix *_expected_empty)"
+                            )
+
+                def _audit_p10_wave3b_guards(o: Any, pth: str = "") -> None:
+                    if any(tok in pth for tok in ("self_check", "self_test", "synthetic")):
+                        return
+                    if isinstance(o, dict):
+                        if len(o) >= 4 and all(isinstance(v, dict) for v in o.values()):
+                            _check_empty_nested_panel(list(o.values()), pth)
+                        for kk, vv in o.items():
+                            nxt = f"{pth}.{kk}" if pth else str(kk)
+                            if "concordance" in str(kk).lower() and isinstance(vv, str) and _exact_conc_re.search(vv):
+                                bad_pcts = [float(m.group(1)) for m in _pct_in_str_re.finditer(vv) if abs(float(m.group(1))) > 10.0]
+                                sib_pcts = [
+                                    (sk, float(sv))
+                                    for sk, sv in o.items()
+                                    if any(t in str(sk).lower() for t in ("rel_diff_pct", "pct_diff", "drift_pct", "pct_change"))
+                                    and isinstance(sv, (int, float))
+                                    and not isinstance(sv, bool)
+                                    and abs(float(sv)) > 10.0
+                                ]
+                                if bad_pcts or sib_pcts:
+                                    errors.append(
+                                        f"CONCORDANCE_LABEL_DRIFT_MISMATCH: {rel}@{nxt}={vv[:80]!r} claims EXACT despite >10% drift "
+                                        f"(inline_pcts={bad_pcts}, sibling={sib_pcts}; use carbon_als.io_guards.classify_numeric_concordance)"
+                                    )
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave3b_guards(vv, nxt)
+                    elif isinstance(o, list):
+                        if len(o) >= 4 and all(isinstance(r, dict) for r in o):
+                            _check_empty_nested_panel(o, pth)
+                        for ii, vv in enumerate(o):
+                            if isinstance(vv, (dict, list)):
+                                _audit_p10_wave3b_guards(vv, f"{pth}[{ii}]")
+
+                _audit_p10_wave3b_guards(data)
+
+                if is_p11 and not fp.name.lower().startswith("wave0") and isinstance(cits, dict):
+                    def _fold_ascii(s: str) -> str:
+                        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+                    def _extract_surname(fa: str) -> str:
+                        parts = (fa or "").strip().split()
+                        if not parts:
+                            return ""
+                        if len(parts) >= 2 and len(parts[-1]) <= 3 and parts[-1].replace(".", "").isupper():
+                            return _fold_ascii(" ".join(parts[:-1]))
+                        return _fold_ascii(parts[0])
+
+                    body_no_cits = _fold_ascii(json.dumps({k: v for k, v in data.items() if k != "citations_verified"}, ensure_ascii=False))
+                    for ck, cv in cits.items():
+                        if not isinstance(cv, dict):
+                            continue
+                        id_tok = str(cv.get("pmid") or cv.get("nct_id") or cv.get("doi") or "").strip().lower()
+                        sur = _extract_surname(str(cv.get("first_author") or ""))
+                        ck_low = _fold_ascii(str(ck))
+                        hit_id = bool(id_tok and id_tok in body_no_cits)
+                        hit_sur = bool(sur and len(sur) >= 3 and re.search(r"(?<![a-z])" + re.escape(sur) + r"(?![a-z])", body_no_cits))
+                        hit_key = bool(not ck_low.startswith(("pmid:", "doi:", "nct")) and len(ck_low) >= 4 and ck_low in body_no_cits)
+                        if not (hit_id or hit_sur or hit_key):
+                            cit_hygiene_ok = False
+                            errors.append(
+                                f"UNCITED_ORPHAN_CITATION: {rel}@citations_verified.{ck} ({id_tok or ck}) is never referenced "
+                                f"by ID or first-author surname ({sur!r}) in the JSON body"
                             )
         # Phase 9+ Programmatic XML-Verification Guard: every `*_primary_xml` dict must have a valid `xml_verification`
         # block ({file, bytes > 0, sha256_prefix16, checks}) either inside itself or on an enclosing ancestor dict.

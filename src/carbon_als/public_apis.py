@@ -283,3 +283,80 @@ def build_primary_source_card(
         "model_system_and_age": str(model_system_and_age).strip(),
         "flip_side_symmetry": {k: str(flip_side_symmetry[k]).strip() for k in req_flip},
     }
+
+
+def assert_ctgov_program_concordance(
+    program_label: str,
+    expect_regex: str,
+    normalized_study: dict[str, Any],
+    *,
+    fail_loud: bool = False,
+) -> dict[str, Any]:
+    """Verify a human drug/program label matches live CT.gov title + interventions (catches swapped NCT IDs)."""
+    import re as _re
+
+    nct_id = str(normalized_study.get("nct_id") or "").strip().upper()
+    title = str(normalized_study.get("title") or "")
+    ivs = [str(x) for x in (normalized_study.get("interventions") or []) if x]
+    haystack = f"{title} {' '.join(ivs)}".strip()
+    m = _re.search(expect_regex, haystack, flags=_re.I)
+    ok = bool(m)
+    res = {
+        "nct_id": nct_id,
+        "program": str(program_label),
+        "expect_regex": str(expect_regex),
+        "concordant": ok,
+        "matched_token": m.group(0) if m else None,
+        "title_excerpt": title[:120],
+        "interventions_excerpt": ivs[:4],
+    }
+    if fail_loud and not ok:
+        raise ValueError(
+            f"CTGOV_PROGRAM_LABEL_MISMATCH: {nct_id} labeled {program_label!r} (expect /{expect_regex}/i) "
+            f"did not match live CT.gov title={title!r} / interventions={ivs[:4]}"
+        )
+    return res
+
+
+def compute_lock_delta_vs_baseline(
+    current_lock: dict[str, Any],
+    frozen_baseline_lock: dict[str, Any],
+) -> dict[str, Any]:
+    """Compute idempotent citation-lock deltas strictly against a frozen release baseline (never in-place mutated state)."""
+    cur_pm = set((current_lock.get("pmids") or {}).keys())
+    base_pm = set((frozen_baseline_lock.get("pmids") or {}).keys())
+    cur_doi = {str(k).lower() for k in (current_lock.get("dois") or {}).keys()}
+    base_doi = {str(k).lower() for k in (frozen_baseline_lock.get("dois") or {}).keys()}
+    cur_nct = current_lock.get("ncts") or {}
+    base_nct = frozen_baseline_lock.get("ncts") or {}
+    cur_ban = set(current_lock.get("banned_mismatched_ids") or [])
+    base_ban = set(frozen_baseline_lock.get("banned_mismatched_ids") or [])
+
+    def _nct_gaps(nmap: dict[str, Any]) -> dict[str, int]:
+        return {
+            "n_ncts": len(nmap),
+            "missing_title": sum(1 for v in nmap.values() if not isinstance(v, dict) or not v.get("title")),
+            "missing_overall_status": sum(1 for v in nmap.values() if not isinstance(v, dict) or not v.get("overall_status")),
+            "missing_has_results": sum(1 for v in nmap.values() if not isinstance(v, dict) or "has_results" not in v),
+        }
+
+    legacy_backfilled = sum(
+        1
+        for nid, old in base_nct.items()
+        if not isinstance(old, dict) or not old.get("title") or not old.get("overall_status") or "has_results" not in old
+    )
+    return {
+        "added_pmids": len(cur_pm - base_pm),
+        "added_dois": len(cur_doi - base_doi),
+        "added_ncts": len(set(cur_nct.keys()) - set(base_nct.keys())),
+        "added_banned": len(cur_ban - base_ban),
+        "legacy_ncts_backfilled": legacy_backfilled,
+        "before_nct_gaps": _nct_gaps(base_nct),
+        "after_nct_gaps": _nct_gaps(cur_nct),
+        "totals": {
+            "pmids": len(cur_pm),
+            "dois": len(cur_doi),
+            "ncts": len(cur_nct),
+            "banned": len(cur_ban),
+        },
+    }

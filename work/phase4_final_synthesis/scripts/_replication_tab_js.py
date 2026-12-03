@@ -6,6 +6,7 @@ let repMode = 'runs';
 let selectedRepKey = 'FLAGSHIP-EALS-001';
 let repReturnDossier = '';
 let repReturnTab = 'dossiers';
+let repTrialSort = 'nct';
 
 function renderRepDag(){
   const box = document.getElementById('rep-dag-box');
@@ -51,10 +52,15 @@ function renderRepDag(){
 function renderRepOverlap(){
   const tb = document.getElementById('rep-overlap-tbody');
   if(!tb || typeof DATA_OVERLAP === 'undefined') return;
+  const dsSet = new Set((typeof DATA_DATASETS !== 'undefined' ? DATA_DATASETS : []).map(x => x.id));
   tb.innerHTML = DATA_OVERLAP.map(o => {
-    const dsPills = o.ds.split(';').map(d => {
+    const dsPills = o.ds.split(';').map(x => x.trim()).filter(Boolean).map(d => {
       const base = d.split(':')[0];
-      return `<button type="button" data-open-rep-ds="${esc(base)}" class="text-[var(--link)] hover:underline font-mono text-xs cursor-pointer mr-1">${esc(d)}</button>`;
+      if(dsSet.has(base)){
+        return `<button type="button" data-open-rep-ds="${esc(base)}" class="text-[var(--link)] hover:underline font-mono text-xs cursor-pointer mr-1">${esc(d)}</button>`;
+      }
+      const cleanExt = d.replace(/^EXT:/, '').replace(/_/g, ' ');
+      return `<span class="inline-block px-1 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] font-mono text-xs text-[var(--muted-foreground)] mr-1 mb-0.5">${escLink(cleanExt, '')}</span>`;
     }).join('');
     return `<tr class="align-top">
       <td class="py-2 px-2"><div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div><div class="mt-0.5">${dsPills}</div></td>
@@ -94,6 +100,24 @@ function getRepFilterDefs(mode){
         {v:'TIER_A_OPEN_REDISTRIBUTABLE', opt:`Tier A · Open Redistributable (${aCnt})`, pill:`Tier A · Open (${aCnt})`},
         {v:'TIER_B_PUBLISHER_HTTPS_FETCH', opt:`Tier B · Direct Publisher/EuropePMC HTTPS (${bCnt})`, pill:`Tier B · HTTPS (${bCnt})`},
         {v:'TIER_C_DUA_OR_BASELINE', opt:`Tier C · Registered Synapse Access (${cCnt})`, pill:`Tier C · Synapse (${cCnt})`}
+      ]
+    };
+  }
+  if(mode === 'trials'){
+    const tr = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
+    const activeSet = new Set(['RECRUITING', 'NOT_YET_RECRUITING', 'ACTIVE_NOT_RECRUITING', 'ENROLLING_BY_INVITATION', 'AVAILABLE']);
+    const actCnt = tr.filter(t => activeSet.has(t.st)).length;
+    const resCnt = tr.filter(t => t.res === 'true').length;
+    const catCnt = tr.filter(t => t.role === 'PORTFOLIO_CATALYST').length;
+    const futCnt = tr.filter(t => t.role === 'SAFETY_OR_FUTILITY_BENCHMARK').length;
+    return {
+      lbl: 'Trial Filter:',
+      opts: [
+        {v:'ALL', opt:`Clinical Trials: All (${tr.length})`, pill:`All Trials (${tr.length})`},
+        {v:'ACTIVE', opt:`Active / Recruiting (${actCnt})`, pill:`Active / Recruiting (${actCnt})`},
+        {v:'RESULTS', opt:`Posted Results (${resCnt})`, pill:`Posted Results (${resCnt})`},
+        {v:'PORTFOLIO_CATALYST', opt:`Portfolio Catalysts (${catCnt})`, pill:`Portfolio Catalysts (${catCnt})`},
+        {v:'SAFETY_OR_FUTILITY_BENCHMARK', opt:`Safety / Futility Benchmarks (${futCnt})`, pill:`Safety / Futility (${futCnt})`}
       ]
     };
   }
@@ -211,7 +235,7 @@ function renderReplicationWorkbench(){
     tb.innerHTML = items.length ? items.map(r => {
       const sel = r.id === selectedRepKey;
       const badge = r.flag ? '<span class="px-1 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs mr-1">Flagship</span>' : '';
-      return `<tr data-rep-select="${esc(r.id)}" tabindex="0" aria-selected="${sel?'true':'false'}" class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
+      return `<tr data-rep-select="${esc(r.id)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
         <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(r.id)}</td>
         <td class="py-1.5 px-2">${badge}<span class="text-[var(--muted-foreground)]">${esc(r.grp)}</span></td>
         <td class="py-1.5 px-2 font-mono text-xs break-words">${esc(r.script.split(';')[0].split('/').slice(-1)[0])}${r.script.includes(';') ? ' (+' + (r.script.split(';').filter(Boolean).length - 1) + ')' : ''}</td>
@@ -232,13 +256,74 @@ function renderReplicationWorkbench(){
     tb.innerHTML = items.length ? items.map(d => {
       const sel = d.id === selectedRepKey;
       const tShort = d.tier.startsWith('TIER_A') ? '<span class="text-[var(--success)]">Tier A · Open</span>' : (d.tier.startsWith('TIER_B') ? '<span class="text-[var(--primary)]">Tier B · HTTPS</span>' : '<span class="text-[var(--warning)]">Tier C · Synapse</span>');
-      return `<tr data-rep-select="${esc(d.id)}" tabindex="0" aria-selected="${sel?'true':'false'}" class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
+      return `<tr data-rep-select="${esc(d.id)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
         <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(d.id)}</td>
         <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${esc(d.dom)} &middot; <span class="font-mono">${esc(d.mb)}</span></td>
         <td class="py-1.5 px-2 font-mono text-xs whitespace-nowrap">${tShort}</td>
         <td class="py-1.5 px-2 font-mono text-xs text-[var(--muted-foreground)]">${esc(d.sha.slice(0,10))}&hellip;</td>
       </tr>`;
     }).join('') : emptyDsRow;
+  } else if(repMode === 'trials'){
+    const trAll = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
+    const activeSet = new Set(['RECRUITING', 'NOT_YET_RECRUITING', 'ACTIVE_NOT_RECRUITING', 'ENROLLING_BY_INVITATION', 'AVAILABLE']);
+    items = trAll.filter(t => {
+      if(fv === 'ACTIVE' && !activeSet.has(t.st)) return false;
+      else if(fv === 'RESULTS' && t.res !== 'true') return false;
+      else if((fv === 'PORTFOLIO_CATALYST' || fv === 'SAFETY_OR_FUTILITY_BENCHMARK') && t.role !== fv) return false;
+      if(!q) return true;
+      const eIds = (t.eals && t.eals !== 'EXTERNAL_WATCH') ? t.eals.split(';').filter(Boolean) : [];
+      return queryMatchesIdOrText(eIds, q, t.nct+' '+t.ttl+' '+t.st+' '+t.ph+' '+t.sp+' '+t.eals+' '+t.role+' '+(t.pcd||'')+' '+(t.cd||''));
+    });
+    const normDt = d => {
+      const s = String(d || '').trim();
+      if(!s) return '';
+      return s.length === 7 ? s + '-01' : (s.length === 4 ? s + '-01-01' : s);
+    };
+    const dateKey = t => normDt(t.pcd || t.cd || '');
+    if(repTrialSort === 'date_desc' || repTrialSort === 'date_asc'){
+      items = items.slice().sort((a, b) => {
+        const ka = dateKey(a), kb = dateKey(b);
+        if(!ka && !kb) return a.nct.localeCompare(b.nct);
+        if(!ka) return 1;
+        if(!kb) return -1;
+        const cmp = repTrialSort === 'date_desc' ? kb.localeCompare(ka) : ka.localeCompare(kb);
+        return cmp || a.nct.localeCompare(b.nct);
+      });
+    }
+    if(!items.some(x=>x.nct===selectedRepKey) && items.length) selectedRepKey = items[0].nct;
+    document.getElementById('rep-count').textContent = `${items.length} / ${trAll.length}`;
+    const sArr = repTrialSort === 'date_desc' ? ' &darr;' : (repTrialSort === 'date_asc' ? ' &uarr;' : ' &#8597;');
+    const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
+    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 px-2.5 font-medium">NCT ID</th><th class="py-2 px-2 font-medium">Status &amp; Phase</th><th class="py-2 px-2 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout${sArr}</button></th><th class="py-2 px-2 font-medium">Linked Targets &middot; Role</th><th class="py-2 px-2 font-medium text-right">N</th></tr>`;
+    const emptyTrRow = '<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching clinical trials. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
+    tb.innerHTML = items.length ? items.map(t => {
+      const sel = t.nct === selectedRepKey;
+      const isAct = activeSet.has(t.st);
+      const stCls = isAct ? 'text-[var(--success)]' : (t.st === 'TERMINATED' || t.st === 'WITHDRAWN' ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]');
+      const rawDt = t.pcd || t.cd || '';
+      const isFuture = Boolean(rawDt && normDt(rawDt) >= '2026-12-01');
+      const cdFuture = Boolean(t.cd && normDt(t.cd) >= '2026-12-01');
+      const dtDisp = rawDt ? ((isAct && isFuture && t.res !== 'true') ? 'Est. ' + rawDt : rawDt) : (isAct ? 'TBD' : 'N/A');
+      const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'}`;
+      let resSub = '<span class="text-[var(--muted-foreground)]">Unposted</span>';
+      if(t.res === 'true'){
+        resSub = '<span class="px-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>';
+      } else if(isAct){
+        if(isFuture) resSub = `<span class="text-[var(--success)]">${t.pcd ? 'Primary est.' : 'Study est.'}</span>`;
+        else if(cdFuture && t.cd !== rawDt) resSub = `<span class="text-[var(--success)]">Study est. ${esc(t.cd)}</span>`;
+        else if(rawDt) resSub = '<span class="text-[var(--warning)]">Readout pending</span>';
+        else resSub = '<span class="text-[var(--muted-foreground)]">Ongoing</span>';
+      }
+      const eLbl = t.eals === 'EXTERNAL_WATCH' ? '<span class="text-[var(--muted-foreground)]">External Watch</span>' : `<span class="text-[var(--primary)]">${esc(t.eals.replace(/;/g, ', '))}</span>`;
+      const rShort = t.role === 'PORTFOLIO_CATALYST' ? 'Catalyst' : (t.role === 'SAFETY_OR_FUTILITY_BENCHMARK' ? 'Futility/Safety' : (t.role === 'PORTFOLIO_BENCHMARK_OR_HISTORY' ? 'History' : 'Watch'));
+      return `<tr data-rep-select="${esc(t.nct)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
+        <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(t.nct)}</td>
+        <td class="py-1.5 px-2 font-mono text-xs"><span class="${stCls}">${esc(t.st.replace(/_/g, ' '))}</span> &middot; ${esc(t.ph)}</td>
+        <td class="py-1.5 px-2 font-mono tabular-nums text-xs whitespace-nowrap" title="${esc(dtTip)}"><div class="text-[var(--foreground)]">${esc(dtDisp)}</div><div class="mt-0.5">${resSub}</div></td>
+        <td class="py-1.5 px-2 font-mono text-xs">${eLbl} &middot; <span class="text-[var(--muted-foreground)]">${rShort}</span></td>
+        <td class="py-1.5 px-2 font-mono tabular-nums text-xs text-right text-[var(--muted-foreground)] whitespace-nowrap">${esc(t.enr || 'N/A')}</td>
+      </tr>`;
+    }).join('') : emptyTrRow;
   } else {
     items = DATA_FORMULAS.filter(f => {
       if(fv !== 'ALL' && f.anc !== fv) return false;
@@ -252,7 +337,7 @@ function renderReplicationWorkbench(){
     tb.innerHTML = items.length ? items.map(f => {
       const sel = f.eid === selectedRepKey;
       const pDisp = formatRepPDisp(f);
-      return `<tr data-rep-select="${esc(f.eid)}" tabindex="0" aria-selected="${sel?'true':'false'}" class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
+      return `<tr data-rep-select="${esc(f.eid)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
         <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(f.eid)}</td>
         <td class="py-1.5 px-2 font-mono text-xs whitespace-nowrap"><span class="text-[var(--primary)]">${esc(f.cid || 'Portfolio')}</span> &middot; ${esc(f.run)}</td>
         <td class="py-1.5 px-2 font-mono text-xs text-[var(--muted-foreground)]">${esc(f.unit)} (${esc(f.ndon||'N/A')})</td>

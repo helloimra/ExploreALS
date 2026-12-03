@@ -1,20 +1,20 @@
 {
   "analysis_run_id": "RUN-P4-001",
-  "total_unified_candidates": 56,
+  "total_unified_candidates": 57,
   "counts_by_origin_phase": {
     "CURATED_CLINICAL_33": 33,
     "PHASE3B_DENOVO_19": 19,
-    "LIVING_EVIDENCE_INTAKE": 4
+    "LIVING_EVIDENCE_INTAKE": 5
   },
   "counts_by_decision": {
     "KEEP_CORE": 4,
-    "KEEP_EXPLORATORY_UNPROVEN": 29,
+    "KEEP_EXPLORATORY_UNPROVEN": 30,
     "RECLASSIFY_BENCHMARK_OR_BIOMARKER": 7,
     "DROP": 16
   },
   "counts_by_scientific_tier": {
     "TIER_2_FOCUSED_GATE_FIRST": 6,
-    "TIER_3_EXPLORATORY_DISCOVERY": 20,
+    "TIER_3_EXPLORATORY_DISCOVERY": 21,
     "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 6,
     "COMPANION_PROTOCOL_ONLY": 1,
     "BIOMARKER_BENCHMARK_ONLY": 7,
@@ -22,7 +22,7 @@
   },
   "counts_by_epistemic_state": {
     "SUPPORTED": 4,
-    "UNPROVEN_UNTESTED": 29,
+    "UNPROVEN_UNTESTED": 30,
     "ESTABLISHED_BENCHMARK": 7,
     "FALSIFIED_CLINICAL": 9,
     "FALSIFIED_PK_SAFETY": 7
@@ -44,7 +44,7 @@
       "DROPPED_FALSIFIED_EXCLUDED": 4
     },
     "LIVING_EVIDENCE_INTAKE": {
-      "TIER_3_EXPLORATORY_DISCOVERY": 4
+      "TIER_3_EXPLORATORY_DISCOVERY": 5
     }
   },
   "explore_tier_to_carbon_decision": {
@@ -779,13 +779,13 @@
     }
   },
   "registry_sha12": {
-    "candidate_accessions": "7212071ec1e5",
-    "phase4_unified_portfolio": "2017c2e4314e",
+    "candidate_accessions": "de91361e0b3b",
+    "phase4_unified_portfolio": "5eb3529ac63c",
     "phase4_unified_cis_intervals": "a8ee13219804",
     "phase3_sso_offtarget_audit": "84fbbcd5b9e2",
     "phase3_execution_readiness": "0d6ff12817d2",
     "phase3b_denovo_candidates": "836d4e47ebd4",
     "phase3b_denovo_sso_intervals": "d7477c8657b0",
-    "living_evidence_candidates": "f99df1f46cdf"
+    "living_evidence_candidates": "667e75b93eb9"
   }
 }

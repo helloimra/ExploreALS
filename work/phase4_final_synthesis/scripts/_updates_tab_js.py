@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
+    expandedUpdReleases['v2.5.0'] = true;
     expandedUpdReleases['v2.4.0'] = true;
-    expandedUpdReleases['v2.3.0'] = true;
   }
 }
 initDefaultExpandedReleases();
@@ -661,9 +661,13 @@ function renderUpdateDetail(rows){
   };
   const allAncs = u.ancs || [];
   const ancCap = 6;
-  const ancPills = allAncs.length > ancCap
+  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 192;
+  const trialsChip = (u.id === 'UPD-2026-12-03-11')
+    ? ` <button type="button" data-open-rep-trials="trials" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial clinical ledger in Replication">Browse Clinical Trials (${trCnt}) &rarr;</button>`
+    : '';
+  const ancPills = (allAncs.length > ancCap
     ? allAncs.slice(0, ancCap).map(mkAncPill).join(' ') + ` <details class="inline"><summary class="inline cursor-pointer px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap select-none">+${allAncs.length - ancCap} more</summary><div class="flex flex-wrap items-center gap-1 mt-1.5">${allAncs.slice(ancCap).map(mkAncPill).join(' ')}</div></details>`
-    : allAncs.map(mkAncPill).join(' ');
+    : allAncs.map(mkAncPill).join(' ')) + trialsChip;
   const showConsCard = Boolean(u.cons && u.cons.trim() && u.cons.trim() !== (u.tk || '').trim());
 
   lastDetailUpdId = u.id;

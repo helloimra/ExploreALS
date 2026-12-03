@@ -14,7 +14,7 @@ FLAGSHIP_DEFS = [
     ("FLAGSHIP-EALS-031", "Monograph #5 · Aldesleukin (EALS-031)", "pipelines/flagship/reproduce_EALS_031_aldesleukin.py", "DS045_TRAUT", "EALS-031", "Verifies MIROCALS BioVendor ELISA <=3,700 pg/mL strata (n=173/220 LP; 173/304 screened), Trautwig tryptic CSF MS NEFL vs NEFH r=0.278 (n=51 Emory TMT nested in n=77 DIA), and proportional-hazards Schoenfeld Phase 3 sizing (247 events at HR=0.70, critical HR=0.779)."),
     ("FLAGSHIP-EALS-034", "Monograph #6 · ATG4B (EALS-034)", "pipelines/flagship/reproduce_EALS_034_atg4b.py", "DS029_SPILL;DS001_COUNTS;DS_PDB_2Z0D;DS_GENCODE_V46_TX", "EALS-034", "Verifies Spillman C9-FTD homogenate ATG4B -0.4905 log2FC (p=0.0227, FDR=0.148, PMID:42789089), NYGC cervical RIN+GC OLS beta=-0.1642, PDB 2Z0D Val319 27 LC3B contacts, and Lead Window #2 chr2:241668970-241668987(+) vs Torres 16-nt 6-LNA ASO 3J (spliced 1-mm 10 to 0, 50-bp splice-proximal 1-mm 18 to 0, constrained pLI flags 5 to 0, 1-mm heuristic Tm=74.09 °C)."),
     ("FLAGSHIP-EALS-037", "Monograph #7 · CELF5 (EALS-037 · Tier 3 Deep-Dive)", "pipelines/flagship/reproduce_EALS_037_celf5.py", "DS001_COUNTS;DS005_BYE;DS_GENCODE_V46_TX;DS_PDB_3NMR;DS_AF_Q8N6W0", "EALS-037", "Verifies NYGC cervical RIN+GC beta=-0.4020, strongest neuronal-mass-adjusted tSTMN2 coupling (1.90% cervical / 0.14% lumbar tail), gnomAD v4.1 MANE LOEUF=0.248 (Open Targets=0.216), conditional 108-nt cryptic-exon model (AF-Q8N6W0 / CELF1 homolog PDB 3NMR RRM2 beta4 truncation + 18-nt NMD EJC gap), Brown Ribo-seq 38.6% residual & Zeng 2025 NMD-inhibited cryptic-exon PSI 44.6%, and Caution Lead Window #1 chr19:3278299-3278318(+) (0 protein-coding hits; 1 lncRNA ENSG00000257060 18-mer)."),
-    ("FLAGSHIP-EALS-007", "Monograph 8/8 · IL1RL1 (EALS-007 · Tier 3 Deep-Dive)", "pipelines/flagship/reproduce_EALS_007_il1rl1.py", "DS_EDIN_PB;DS031_ZHANG;DS_PDB_4KC3;DS_GENCODE_V46_TX", "EALS-007", "Verifies Edinburgh UMI-pooled endothelial +3.107 log2CPM (p=0.00698, n=28: 21 ALS vs. 7 controls, PMID:42551425), Zhang 55-um Visium +3.76 (N=14/18 sections), PDB 4KC3 D1-D3 (aa 21-317) 5 closed disulfides + sequence-deduced 11th Cys327, and Intron-8 PAS Window #1 chr2:102346045-102346062(+) (0 spliced / 0 splice-proximal 1-mm hits; Caution on 25-bp splice-proximal 2-mm=1)."),
+    ("FLAGSHIP-EALS-007", "Monograph #8 · IL1RL1 (EALS-007 · Tier 3 Deep-Dive)", "pipelines/flagship/reproduce_EALS_007_il1rl1.py", "DS_EDIN_PB;DS031_ZHANG;DS_PDB_4KC3;DS_GENCODE_V46_TX", "EALS-007", "Verifies Edinburgh UMI-pooled endothelial +3.107 log2CPM (p=0.00698, n=28: 21 ALS vs. 7 controls, PMID:42551425), Zhang 55-um Visium +3.76 (N=14/18 sections), PDB 4KC3 D1-D3 (aa 21-317) 5 closed disulfides + sequence-deduced 11th Cys327, and Intron-8 PAS Window #1 chr2:102346045-102346062(+) (0 spliced / 0 splice-proximal 1-mm hits; Caution on 25-bp splice-proximal 2-mm=1)."),
 ]
 
 STAGE_LABELS = {
@@ -31,7 +31,7 @@ STAGE_LABELS = {
     "Phase2_Track4_CellType_Isoform_Resolution": "3D & PK-PD · Vascular & Subunit Isoforms",
     "Phase3B_DeNovo_Discovery": "Multi-Omic Triage · Transcriptome, CSF & Screen",
     "Phase3A_Execution_Safety": "Hybridization Safety · 254,070-tx GRCh38 Scan",
-    "Phase4_Final_Synthesis": "Portfolio Synthesis · 56-Hypothesis Integration",
+    "Phase4_Final_Synthesis": "Portfolio Synthesis · Unified Integration",
 }
 
 
@@ -72,6 +72,9 @@ def clean_rep_text(txt: str) -> str:
     s = re.sub(r"(?:5D\s*(?:Liability)?|gene-liability|liability)\s*=\s*[0-9.]+/100(?:\s*\([^)]*\))?[;,\s]*", "", s, flags=re.I)
     s = re.sub(r"[;,\s]*\([^)]*[0-9.]+/100[^)]*\)", "", s)
     s = s.replace("pm1_50", "50bp-SS 1mm").replace("pm2_25", "25bp-SS 2mm").replace("sp0;", "spliced 0mm;")
+    s = s.replace("assert_unique_donors", "unique-donor check").replace("exclude_pure_ftd=True", "excluding pure FTD")
+    s = s.replace("assert_modality", "modality-lock check").replace("assert_contrast_pair", "matched-contrast check")
+    s = s.replace("OVERLAPPING_PLATFORM_VALIDATION", "overlapping-platform validation")
     return polish_evergreen_prose(sanitize_public_prose(translate_legacy_tokens_in_prose(re.sub(r"\s{2,}", " ", s).strip())))
 
 

@@ -235,6 +235,25 @@ def main() -> None:
     stat_rows = _read_csv("statistical_models_and_contrasts.csv")
     ovl_rows = _read_csv("cohort_overlap_map.csv")
     upd_rows = _read_csv("living_evidence_updates.csv")
+    trials_rows = _read_csv("clinical_trials_ledger.csv")
+    js_trials = [
+        {
+            "nct": t["nct_id"],
+            "ttl": t["official_title"],
+            "st": t["overall_status"],
+            "ph": t["phases"],
+            "enr": t["enrollment"],
+            "res": t["has_results"],
+            "pcd": t["primary_completion_date"],
+            "cd": t["completion_date"],
+            "lup": t["last_update_post_date"],
+            "sp": t["sponsor"],
+            "eals": t["affected_eals_ids"],
+            "role": t["trial_role"],
+            "ver": t["lock_schema_version"],
+        }
+        for t in trials_rows
+    ]
     js_updates = []
     for u in upd_rows:
         uid = u["update_id"]
@@ -268,9 +287,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-12-01T17:16:00Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-12-03T11:31:00Z"])
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     p4_r2 = {
@@ -280,7 +299,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.4 Explorer and zero-CDN GitHub Pages bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 cis-pQTL, splicing, inflammasome, EV/TMT physics, and clinical trial analyses). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), 8 cohort-overlap donor accounting groups, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.5 Explorer and zero-CDN GitHub Pages bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7 and EALS-057 CFAP410, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 biofluid deconvolution, trial-design physics, cis-regulatory off-target, structural pharmacology, and 17-gene expansion analyses). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]
@@ -320,6 +339,7 @@ def main() -> None:
         f"const DATA_OVERLAP = {_safe_json_for_script(js_overlap)};",
         f"const DATA_UPDATES = {_safe_json_for_script(js_updates)};",
         f"const DATA_RELEASE_META = {_safe_json_for_script(RELEASE_META)};",
+        f"const DATA_TRIALS = {_safe_json_for_script(js_trials)};",
     ])
     st = summary["registry_sha12"]
     sha_stamp = (
@@ -339,6 +359,7 @@ def main() -> None:
         ovl_rows=ovl_rows,
         stat_rows=stat_rows,
         ds_rows=ds_rows,
+        n_trials=len(trials_rows),
     )
     html_text = (
         html_head_stamped

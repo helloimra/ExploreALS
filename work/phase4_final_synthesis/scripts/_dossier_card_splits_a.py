@@ -19,7 +19,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Korhonen et al. 2019 PMID:30705990), the Untested != Falsified triage rule mandates", "Korhonen et al. 2019 PMID:30705990.\n- Normoxic & Isoform Validation Gate: The Untested != Falsified triage rule mandates"),
     ],
     ("EALS-038", "verdict"): [
-        ("High-priority Tier 3 Exploratory Discovery target (Rank #8/56): surviving", "- Spatial & Single-MN Proteomics (Rank #8/56, #2 Tier 3): Surviving"),
+        ("High-priority Tier 3 Exploratory Discovery target (Rank #8/57): surviving", "- Spatial & Single-MN Proteomics (Rank #8/57, #2 Tier 3): Surviving"),
         ("vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss", "vs 2 CTL donors / 25 cells).\n- Synaptosomal Depletion & Validation Gate: C9-FTD synaptosomal loss"),
     ],
     ("EALS-038", "proves"): [
@@ -229,7 +229,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("C5b-9/C5L2), alongside peer-reviewed unbound", "C5b-9/C5L2); obtain peer-reviewed unbound"),
     ],
     ("EALS-050", "verdict"): [
-        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #31/56): sub-FDR", "- Screen Thiol Buffering & Low-Dose Oral Trial (Tier 4 Parked · Rank #31/56): Sub-FDR"),
+        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #32/57): sub-FDR", "- Screen Thiol Buffering & Low-Dose Oral Trial (Tier 4 Parked · Rank #32/57): Sub-FDR"),
         ("1,800 mg/d EH301, yet Louwerse 1995", "1,800 mg/d EH301.\n- Underpowered Subcutaneous Trial & High-Dose CSF Penetration: Louwerse 1995"),
     ],
     ("EALS-053", "proves"): [
@@ -270,6 +270,14 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-056", "disproves"): [
         ("Bulk sporadic ALS CNS protein is unchanged", "- Unchanged Sporadic CNS Proteomics, Non-Mutated Elevation & RNA Nulls: Bulk sporadic ALS CNS protein is unchanged"),
         ("exact p=0.555) are null, ClinGen GCEP stood at Limited", "exact p=0.555) are null.\n- Panel Absence, Zero Small-Molecule Pockets & Stoichiometry Toxicity: ClinGen GCEP stood at Limited"),
+    ],
+    ("EALS-057", "proves"): [
+        ("Anchored by genome-wide significant European ALS GWAS", "- Replicated GWAS & Exome pLoF Anchor: Anchored by genome-wide significant European ALS GWAS"),
+        ("leucine-rich repeat domain P=0.00476), consistent 3-region", "leucine-rich repeat domain P=0.00476).\n- 3-Region CNS Downregulation, 768-bp ssAAV Payload & 3D Structures: Consistent 3-region"),
+        ("AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62 / CA-mean 77.65), human iPSC motor-neuron", "AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62 / CA-mean 77.65).\n- Ciliary/DDR Motor-Neuron Links & Heterozygous Tolerance: Human iPSC motor-neuron"),
+    ],
+    ("EALS-057", "disproves"): [
+        ("Three mandatory biological hurdles bar premature advancement", "- Three Open Biological & Stoichiometry Hurdles: Three mandatory biological hurdles bar premature advancement"),
     ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
