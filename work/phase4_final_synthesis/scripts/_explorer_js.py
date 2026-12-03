@@ -65,6 +65,11 @@ function defaultHashForCurrentState(){
   if(activeTab === 'replication'){
     const rq = valOf('rep-search').trim();
     if(typeof repMode !== 'undefined' && repMode === 'evidence' && rq) return '#replication/cand/' + encodeURIComponent(rq);
+    if(typeof repMode !== 'undefined' && repMode === 'trials'){
+      const hasHit = Boolean(document.querySelector('#rep-tbody tr[data-rep-select]'));
+      if(hasHit && typeof selectedRepKey !== 'undefined' && /^NCT\\d{8}$/.test(selectedRepKey)) return '#replication/' + encodeURIComponent(selectedRepKey);
+      return '#replication/trials';
+    }
     if(typeof selectedRepKey !== 'undefined' && selectedRepKey && selectedRepKey !== 'FLAGSHIP-EALS-001') return '#replication/' + encodeURIComponent(selectedRepKey);
     return '#replication';
   }
@@ -105,6 +110,7 @@ function buildHistorySnapshot(targetHash){
     repMode: (typeof repMode !== 'undefined' ? repMode : 'runs'),
     selectedRepKey: (typeof selectedRepKey !== 'undefined' ? selectedRepKey : 'FLAGSHIP-EALS-001'),
     repSearch: valOf('rep-search'), repFilter: valOf('rep-filter','ALL'),
+    repTrialSort: (typeof repTrialSort !== 'undefined' ? repTrialSort : 'nct'),
     repReturnDossier: (typeof repReturnDossier !== 'undefined' ? repReturnDossier : ''),
     repReturnTab: (typeof repReturnTab !== 'undefined' ? repReturnTab : 'dossiers'),
     scrollY: (typeof window !== 'undefined' ? Math.round(window.scrollY || window.pageYOffset || 0) : 0),
@@ -926,6 +932,7 @@ function restoreHistorySnapshot(snap){
     });
   }
   if(typeof selectedRepKey !== 'undefined' && snap.selectedRepKey) selectedRepKey = snap.selectedRepKey;
+  if(typeof repTrialSort !== 'undefined') repTrialSort = snap.repTrialSort || 'nct';
   setValOf('rep-search', snap.repSearch ?? '');
   setValOf('rep-filter', snap.repFilter || 'ALL');
   if(typeof repReturnDossier !== 'undefined') repReturnDossier = snap.repReturnDossier || '';
@@ -1095,8 +1102,6 @@ document.addEventListener('click', e => {
   if(ruBtn){ e.preventDefault(); resetUpdatesFilters(true); commitHistory('replace', '#updates'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
   if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : ''); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
-  const hfBtn = tgt.closest('[data-home-flagships]');
-  if(hfBtn){ e.preventDefault(); dossierSlice = 'T12'; dossierLens = 'ALL'; openDossier('EALS-001'); return; }
   const hcBtn = tgt.closest('[data-home-contrasts]');
   if(hcBtn){ e.preventDefault(); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); return; }
   const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : (activeTab==='updates' ? 'Updates' : '')));
@@ -1147,6 +1152,9 @@ document.addEventListener('click', e => {
     e.preventDefault();
     repTrialSort = repTrialSort === 'nct' ? 'date_desc' : (repTrialSort === 'date_desc' ? 'date_asc' : 'nct');
     renderReplicationWorkbench();
+    commitHistory('replace');
+    const nf = document.querySelector('[data-sort-rep-trials]');
+    if(nf && nf.focus) nf.focus();
     return;
   }
   const rsRow = tgt.closest('[data-rep-select]');
@@ -1165,7 +1173,19 @@ document.addEventListener('click', e => {
     return;
   }
   const rrpBtn = tgt.closest('[data-reset-rep]');
-  if(rrpBtn){ e.preventDefault(); repReturnDossier=''; repReturnTab='dossiers'; document.getElementById('rep-search').value=''; setRepMode('runs'); commitHistory('replace', '#replication'); return; }
+  if(rrpBtn){
+    e.preventDefault();
+    repReturnDossier = '';
+    repReturnTab = 'dossiers';
+    const rsEl = document.getElementById('rep-search');
+    if(rsEl) rsEl.value = '';
+    const rfEl = document.getElementById('rep-filter');
+    if(rfEl) rfEl.value = 'ALL';
+    if(typeof repTrialSort !== 'undefined') repTrialSort = 'nct';
+    renderReplicationWorkbench();
+    commitHistory('replace', repMode === 'trials' ? '#replication/trials' : '#replication');
+    return;
+  }
   const dlBtn = tgt.closest('[data-dl-reg]');
   if(dlBtn){ e.preventDefault(); exportRegistryBlob(dlBtn.getAttribute('data-dl-reg')); return; }
   const dsBtn = tgt.closest('[data-open-dossier-sec]');

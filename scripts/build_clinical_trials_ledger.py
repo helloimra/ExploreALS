@@ -1,8 +1,8 @@
 """Deterministically compile registries/clinical_trials_ledger.csv from schemas/verified_citations_lock.json.
 
-Single source of truth (V25-C2): every NCT title, overall_status, phase, enrollment, has_results,
-completion dates, and sponsor is read verbatim from schemas/verified_citations_lock.json["ncts"],
-cross-indexed against active ExploreALS registries for affected_eals_ids and trial_role.
+Every NCT title, overall_status, phase, enrollment, has_results, completion dates, and sponsor is read
+verbatim from schemas/verified_citations_lock.json["ncts"], cross-indexed against active ExploreALS
+registries for affected_eals_ids, trial_role, and indication_scope.
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ LOCK_PATH = ROOT / "schemas" / "verified_citations_lock.json"
 REG_DIR = ROOT / "registries"
 OUT_CSV = REG_DIR / "clinical_trials_ledger.csv"
 
+VERIFIED_AS_OF_DATE = "2026-12-03"
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 LEDGER_COLS = [
     "nct_id",
@@ -37,77 +38,107 @@ LEDGER_COLS = [
     "sponsor",
     "affected_eals_ids",
     "trial_role",
-    "lock_schema_version",
+    "indication_scope",
+    "verified_as_of_date",
 ]
+
+ALS_TITLE_RE = re.compile(
+    r"\b(?:ALS|amyotrophic|motor\s+neurone?\s+disease|MND|SOD1|FUS|"
+    r"HEALEY|MIROCALS|EXPERTS-ALS|MND-SMART|COURAGE-ALS|PHOENIX|ADORE|ANQUR|CONQUR|"
+    r"ALSTARS|DAZALS|FUSION|VALOR|ATLAS|LIGHTHOUSE|HIMALAYA|MERIDIAN|CENTAUR|ORARIALS|PRE-fALS|tofersen)\b",
+    re.IGNORECASE,
+)
+HV_TITLE_RE = re.compile(
+    r"\b(?:healthy\s+(?:participants?|volunteers?|adults?|male\s+subjects?|subjects?)|SAD\s+and\s+MAD|"
+    r"Single\s+and\s+Multiple\s+Ascending\s+Doses?)\b",
+    re.IGNORECASE,
+)
+ALS_EXPLICIT_NCTS = {"NCT03070119", "NCT03912987", "NCT06408727", "NCT07088159"}
+NON_ALS_EXPLICIT_NCTS = {"NCT04747431", "NCT05262023", "NCT04834778"}
 
 # Authoritative atomic role & accession overrides (never polluted by multi-topic update joins)
 TRIAL_ROLE_OVERRIDES: dict[str, tuple[str, str]] = {
-    "NCT05633459": ("EALS-002", "PORTFOLIO_CATALYST"),
-    "NCT06395077": ("EALS-002", "PORTFOLIO_CATALYST"),
-    "NCT07855211": ("EALS-002", "PORTFOLIO_CATALYST"),
+    "NCT05633459": ("EALS-002", "ACTIVE_PORTFOLIO_READOUT"),
+    "NCT07855211": ("EALS-002", "ACTIVE_PORTFOLIO_READOUT"),
     "NCT05667779": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06532396": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06681441": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06714396": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06877624": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT07421778": ("EALS-003;EALS-005;EALS-006", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
-    "NCT07161999": ("EALS-031", "PORTFOLIO_CATALYST"),
+    "NCT07161999": ("EALS-031", "ACTIVE_PORTFOLIO_READOUT"),
     "NCT03039673": ("EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT02059759": ("EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT03241784": ("EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT04952155": ("EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06307301": ("EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
-    "NCT07883590": ("EALS-030", "PORTFOLIO_CATALYST"),
-    "NCT07369076": ("EALS-030", "PORTFOLIO_CATALYST"),
-    "NCT07765446": ("EALS-030", "PORTFOLIO_CATALYST"),
+    "NCT07883590": ("EALS-030", "ACTIVE_PORTFOLIO_READOUT"),
+    "NCT07369076": ("EALS-030", "ACTIVE_PORTFOLIO_READOUT"),
+    "NCT07765446": ("EALS-030", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT05492201": ("EALS-030", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT03489200": ("EALS-030;EALS-054", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT03568968": ("EALS-030;EALS-054", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04562831": ("EALS-030;EALS-054", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT07442149": ("EALS-019", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
-    "NCT06976268": ("EALS-019", "PORTFOLIO_CATALYST"),
+    "NCT06976268": ("EALS-019", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT05189106": ("EALS-019", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
-    "NCT07260877": ("EALS-053", "PORTFOLIO_CATALYST"),
+    "NCT03921554": ("EALS-019", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT07260877": ("EALS-053", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT05163886": ("EALS-020", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT06215755": ("EALS-020", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT06286475": ("EALS-020", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
-    "NCT04082832": ("EALS-026", "PORTFOLIO_CATALYST"),
+    "NCT04082832": ("EALS-026", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT04993755": ("EALS-033", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT04993768": ("EALS-033", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT05613868": ("EALS-033", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT05193994": ("EALS-033;EALS-049", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT06658977": ("EALS-033;EALS-049", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT02437110": ("EALS-033", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT04569435": ("EALS-018", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT04514367": ("EALS-018", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT06510816": ("EALS-018", "PORTFOLIO_CATALYST"),
+    "NCT06510816": ("EALS-018", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT06205121": ("EALS-017", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT05037929": ("EALS-007", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT05595642": ("EALS-007", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT02655315": ("EALS-016", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT00005845": ("EALS-029", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT00005859": ("EALS-029", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT04436497": ("EALS-024;EALS-047", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT04248465": ("EALS-024;EALS-047", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT04579666": ("EALS-024;EALS-047", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT07414212": ("EALS-050;EALS-054", "PORTFOLIO_CATALYST"),
+    "NCT07414212": ("EALS-050;EALS-054", "ACTIVE_PORTFOLIO_READOUT"),
     "NCT05740813": ("EALS-009", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT05842941": ("EALS-009", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT05237284": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT05021536": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT05178810": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT04615923": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT05136885": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT04297683": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT04834778": ("EXTERNAL_WATCH", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
-    "NCT05397665": ("EXTERNAL_WATCH", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
-    "NCT07191912": ("EXTERNAL_WATCH", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
-    "NCT06365216": ("EXTERNAL_WATCH", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
-    "NCT07321860": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07023835": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07875972": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT06665165": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07906665": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07660614": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT04768972": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT05357950": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT04302870": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT05407324": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT05279755": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07050316": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT07322003": ("EXTERNAL_WATCH", "EXTERNAL_WATCHLIST"),
-    "NCT05039268": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT04944784": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
-    "NCT03282916": ("EXTERNAL_WATCH", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04436510": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04414345": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04931862": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT03626012": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04494256": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT05237284": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT05021536": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT05178810": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04615923": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT05136885": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT04297683": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT04834778": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT05397665": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT07191912": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT06365216": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT07321860": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07023835": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07875972": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT06665165": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07906665": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07660614": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT04768972": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT05357950": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT04302870": ("EALS-008;EALS-009", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT05407324": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT05279755": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07050316": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
+    "NCT07322003": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT04944784": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT03282916": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
 }
 
 ACTIVE_STATUSES = {
@@ -165,36 +196,58 @@ def _index_ncts_from_registries() -> dict[str, set[str]]:
     return nct_to_eals
 
 
+def _classify_indication_scope(nct_id: str, title: str) -> str:
+    if nct_id in ALS_EXPLICIT_NCTS:
+        return "ALS_CLINICAL"
+    if nct_id in NON_ALS_EXPLICIT_NCTS:
+        return "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR"
+    if ALS_TITLE_RE.search(title):
+        return "ALS_CLINICAL"
+    if HV_TITLE_RE.search(title):
+        return "HEALTHY_VOLUNTEER_PK_PD"
+    return "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR"
+
+
 def build_ledger() -> list[dict[str, str]]:
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
-    ver = _clean_text(lock.get("schema_version", "2.5.0"))
     ncts_dict: dict[str, dict] = lock.get("ncts", {})
     reg_index = _index_ncts_from_registries()
 
     rows: list[dict[str, str]] = []
     for nct_id in sorted(ncts_dict):
         rec = ncts_dict[nct_id]
+        title = _clean_text(rec.get("title"))
         status = _clean_text(rec.get("overall_status") or rec.get("status"))
         phases_raw = rec.get("phases") or []
         phases = ";".join(_clean_text(p) for p in phases_raw if _clean_text(p)) if isinstance(phases_raw, list) else _clean_text(phases_raw)
         enrollment = "" if rec.get("enrollment") is None else str(rec["enrollment"])
         has_results = "true" if rec.get("has_results") is True else ("false" if rec.get("has_results") is False else "")
 
+        ind_scope = _classify_indication_scope(nct_id, title)
         if nct_id in TRIAL_ROLE_OVERRIDES:
             ov_eals, role = TRIAL_ROLE_OVERRIDES[nct_id]
-            eals_str = "EXTERNAL_WATCH" if ov_eals == "EXTERNAL_WATCH" else ";".join(sorted(set(ov_eals.split(";"))))
+            eals_str = "NONE" if ov_eals == "NONE" else ";".join(sorted(set(ov_eals.split(";"))))
         else:
             linked = sorted(reg_index.get(nct_id, set()))
             if linked:
                 eals_str = ";".join(linked)
-                role = "PORTFOLIO_CATALYST" if status in ACTIVE_STATUSES else "PORTFOLIO_BENCHMARK_OR_HISTORY"
+                role = (
+                    "ACTIVE_PORTFOLIO_READOUT"
+                    if (status in ACTIVE_STATUSES and ind_scope == "ALS_CLINICAL")
+                    else "PORTFOLIO_BENCHMARK_OR_HISTORY"
+                )
             else:
-                eals_str = "EXTERNAL_WATCH"
+                eals_str = "NONE"
                 role = "EXTERNAL_WATCHLIST" if status in ACTIVE_STATUSES else "HISTORICAL_OR_COMPARATOR_REFERENCE"
+
+        if role in {"ACTIVE_PORTFOLIO_READOUT", "EXTERNAL_WATCHLIST"}:
+            assert status in ACTIVE_STATUSES, f"{nct_id}: active role '{role}' cannot be assigned to status '{status}'"
+        if role == "ACTIVE_PORTFOLIO_READOUT":
+            assert ind_scope == "ALS_CLINICAL", f"{nct_id}: ACTIVE_PORTFOLIO_READOUT requires ALS_CLINICAL (got '{ind_scope}')"
 
         rows.append({
             "nct_id": nct_id,
-            "official_title": _clean_text(rec.get("title")),
+            "official_title": title,
             "overall_status": status,
             "phases": phases or "NA",
             "enrollment": enrollment,
@@ -205,7 +258,8 @@ def build_ledger() -> list[dict[str, str]]:
             "sponsor": _clean_text(rec.get("sponsor")),
             "affected_eals_ids": eals_str,
             "trial_role": role,
-            "lock_schema_version": ver,
+            "indication_scope": ind_scope,
+            "verified_as_of_date": VERIFIED_AS_OF_DATE,
         })
 
     with OUT_CSV.open("w", encoding="utf-8", newline="") as fh:

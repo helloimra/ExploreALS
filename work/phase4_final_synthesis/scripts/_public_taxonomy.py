@@ -7,7 +7,7 @@ COHORT_DEFS: list[tuple[str, str]] = [
     ("GENETICS_MENDELIAN_GWAS", "Human ALS Genetics: Mendelian & GWAS"),
     ("TDP43_SPLICING_APA", "TDP-43 Cryptic Splicing & Polyadenylation"),
     ("CNS_TISSUE_OMICS", "Human CNS Spatial, snRNA & Subcellular Omics"),
-    ("CSF_AND_PHYSIOLOGY", "Living-Patient CSF Proteomics & Physiology"),
+    ("CSF_AND_PHYSIOLOGY", "Antemortem CSF Proteomics & Physiology"),
     ("CLINICAL_TRIALS_SUBGROUPS", "Human ALS Clinical Trials & Subgroups"),
     ("IPSC_PHENOTYPIC_SCREEN", "Patient iPSC-MN Phenotypic Screen (Bye 2025)"),
 ]
@@ -407,7 +407,7 @@ def sanitize_public_prose(txt: str) -> str:
     return (s[0].upper() + s[1:]) if s and s[0].islower() and txt and txt[0].isupper() else s
 
 
-def polish_evergreen_prose(txt: str) -> str:
+def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
     """Post-split evergreen prose polish shared across HTML dossiers, monographs, subunits, and active CSVs."""
     s = str(txt or "")
     if not s:
@@ -421,8 +421,8 @@ def polish_evergreen_prose(txt: str) -> str:
         ("[Homology-Inferred]", "(homology-inferred)"),
         ("[BNIP2-XL BCH paralog observed PMID:18445682; PRUNE2/spinal MN inferred]", "(BNIP2-XL BCH paralog observed PMID:18445682; PRUNE2/spinal MN inferred)"),
         (" [Review]", " (review)"),
-        ("[NOT_POSTED, 0 CSF endpoints planned]", "(unposted as of Nov 2026; 0 CSF endpoints planned)"),
-        ("prespecified NOT_POSTED", "prespecified (unposted as of Nov 2026)"),
+        ("[NOT_POSTED, 0 CSF endpoints planned]", f"(unposted as of {dated_as_of}; 0 CSF endpoints planned)"),
+        ("prespecified NOT_POSTED", f"prespecified (unposted as of {dated_as_of})"),
         ("NCT04494256 TERMINATED", "NCT04494256 (terminated)"),
         ("UNRESOLVED_CELL_TYPE_OPPOSING_EQTL_POLARITY", "unresolved cell-type-opposing eQTL polarity"),
         ("stepped to TRL_3", "placed at Preclinical SSO stage"),
@@ -441,7 +441,7 @@ def polish_evergreen_prose(txt: str) -> str:
         ("Pivoted from unidirectional neuronal IRP2 degradation (opposite-direction OMIM 618451 risk) to a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist.",
          "Scoped as a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist rather than unidirectional neuronal IRP2 degradation, given OMIM 618451 iron-starvation risk."),
         ("both have no posted public clinical results (no posted ClinicalTrials.gov results; sponsor discontinued ALS development)",
-         "neither trial has posted ClinicalTrials.gov results as of Nov 2026 (sponsor discontinued ALS development)"),
+         f"neither trial has posted ClinicalTrials.gov results as of {dated_as_of} (sponsor discontinued ALS development)"),
         ("outside the 28 frozen Tab 3 windows", "outside the 28-window Splice Window catalog"),
         ("Outside Tab 3", "Outside the Splice Window catalog"),
         ("frozen Tab 3 intervals", "Splice Window catalog intervals"),
@@ -541,9 +541,9 @@ def polish_evergreen_prose(txt: str) -> str:
     return s.strip()
 
 
-def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
+def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio", dated_as_of: str = "Dec 2026") -> str:
     """Evergreen cleaner for active canonical CSV prose (zero embedded newlines, 100% citation conservation)."""
-    s = polish_evergreen_prose(sanitize_public_prose(txt))
+    s = polish_evergreen_prose(sanitize_public_prose(txt), dated_as_of=dated_as_of)
     if mode == "portfolio":
         for old, new in (
             ("v2.2 analysis across all 17 Joseph 2025 smASOs (PMID:41174170) & 40-window Intron-4/5 microwalk retains retirement of initial #1-#3 while promoting",
@@ -575,7 +575,7 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
             ("anchor #5 chr20:", "anchor Window #5 chr20:"),
             ("and #4 18-nt ASO 13 trim", "and Window #4 18-nt ASO 13 trim"),
             ("SALS ", "sALS "),
-            ("EALS-019 unbundles two distinct JAK/TYK2 arms:", "EALS-019 evaluates two distinct JAK/TYK2 arms:"),
+            ("EALS-019 unbundles two distinct JAK/TYK2 arms:", "EALS-019 evaluates two distinct JAK/TYK2 approaches:"),
             ("neur-adj ", "neuron-adjusted "),
             ("PD&MS bank", "Parkinson's/MS brain bank"),
             ("chi2 p=", "chi-squared p="),
@@ -622,7 +622,7 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio") -> str:
             ("rep OR=", "replication OR="),
         ):
             s = s.replace(old, new)
-        s = re.sub(r"\s*\(RUN-P4-00[56]\)", "", s)
+        s = re.sub(r"\s*\(RUN-P4-0(?:0[5-9]|1\d)\)", "", s)
         s = re.sub(r"summary metrics locked in RUN-P4-006:", "summary metrics:", s)
         s = re.sub(r"\s+in\s+EV-[A-Z0-9.\-/]+", "", s)
         s = re.sub(r"\s+into\s+EV-[A-Z0-9.\-/]+", "", s)

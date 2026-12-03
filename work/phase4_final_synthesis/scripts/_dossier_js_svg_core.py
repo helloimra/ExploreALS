@@ -30,7 +30,7 @@ const GENE_ENSG = {
   SEC22B:'ENSG00000265808', SLC12A5:'ENSG00000124140', SLCO1A2:'ENSG00000084453', SNPH:'ENSG00000101298', SOD1:'ENSG00000142168', SORCS2:'ENSG00000184985', SPTLC1:'ENSG00000090054', SPTLC2:'ENSG00000100596', SRPK2:'ENSG00000135250', STAT1:'ENSG00000115415', STAT2:'ENSG00000170581',
   STING1:'ENSG00000184584', STMN2:'ENSG00000104435', STX5:'ENSG00000162236', SYF2:'ENSG00000117614', TARDBP:'ENSG00000120948', TBK1:'ENSG00000183735', TENM2:'ENSG00000145934', TFRC:'ENSG00000072274', TMEM106B:'ENSG00000106460', TNIP1:'ENSG00000145901', TRAPPC12:'ENSG00000171853',
   TYK2:'ENSG00000105397', UBA3:'ENSG00000144744', UNC13A:'ENSG00000130477', VAPB:'ENSG00000124164', VCP:'ENSG00000165280', VPS35:'ENSG00000069329', XPO4:'ENSG00000132953', YKT6:'ENSG00000106636', ZFAT:'ENSG00000066827', ZNF783:'ENSG00000204946',
-  ARPP21:'ENSG00000172995', BAG3:'ENSG00000151929', BAG6:'ENSG00000204463', BTK:'ENSG00000010671', CASP1:'ENSG00000137752', CFAP410:'ENSG00000160226', DNAJB6:'ENSG00000105993', EHMT2:'ENSG00000204371', GRM5:'ENSG00000168959', HSPB8:'ENSG00000152137', KPNB1:'ENSG00000108424', NEK7:'ENSG00000151414', NFE2L2:'ENSG00000116044', NLRC4:'ENSG00000091106', NLRP3:'ENSG00000162711', NPTX2:'ENSG00000106236', SFPQ:'ENSG00000116560', SIGMAR1:'ENSG00000147955', SLITRK2:'ENSG00000185985', SPATA2:'ENSG00000158480', TLR4:'ENSG00000136869'
+  ARPP21:'ENSG00000172995', BAG3:'ENSG00000151929', BAG6:'ENSG00000204463', BTK:'ENSG00000010671', C21ORF2:'ENSG00000160226', CASP1:'ENSG00000137752', CFAP410:'ENSG00000160226', DNAJB6:'ENSG00000105993', EHMT2:'ENSG00000204371', GRM5:'ENSG00000168959', HSPB8:'ENSG00000152137', KPNB1:'ENSG00000108424', NEK7:'ENSG00000151414', NFE2L2:'ENSG00000116044', NLRC4:'ENSG00000091106', NLRP3:'ENSG00000162711', NPTX2:'ENSG00000106236', SFPQ:'ENSG00000116560', SIGMAR1:'ENSG00000147955', SLITRK2:'ENSG00000185985', SPATA2:'ENSG00000158480', TLR4:'ENSG00000136869'
 };
 const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL1200798','CHEMBL1201438','CHEMBL1214124','CHEMBL124363','CHEMBL1456','CHEMBL161',
@@ -38,14 +38,14 @@ const CHEMBL_COMPOUNDS = new Set([
   'CHEMBL3752910','CHEMBL3989871','CHEMBL41355','CHEMBL4297372','CHEMBL4297643','CHEMBL4297672','CHEMBL4448176','CHEMBL5189857','CHEMBL5653589','CHEMBL589',
   'CHEMBL621','CHEMBL744','CHEMBL778','CHEMBL807','CHEMBL83','CHEMBL866'
 ]);
-const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB\\s+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E|5NRO|6ZYJ|7ALV|8EJ4|9XGR|9XHG|5HK1|6DJZ|9QYM|8F7L|8IVU|9IWT|8AXR|9MDC|9C8T|6MR5|10AI|5EDU|5SYM|5SYN)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM[:\\s]+(\\d{6})|AF-([A-Z0-9]{6,10})(?:-F\\d+)?|((?:O14490|O14522|O15498|O43526|O43822|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P02768|P02769|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.\\d+)*|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
+const ACC_TOKEN_RE = /(?<![A-Za-z0-9])(?:PMID:(\\d{5,9})|(PMC\\d{6,9})|(?:DOI:\\s*)?(10\\.\\d{4,9}\\/[^\\s,;\\]\\u00b7&<>"]+)|(NCT\\d{8})|(AAN2026-\\d{6})|(ACTRN\\d{14})|ISRCTN(\\d{8})|(CTR\\d{8})|(EUCT(?:R)?(?:[:\\-\\s]+)?\\d{4}-\\d{6}-\\d{2}(?:-\\d{2})?|EudraCT[:\\s]+\\d{4}-\\d{6}-\\d{2})|(jRCTs?\\d{9,10})|(ChiCTR\\d{10}|UMIN\\d{9}|DRKS\\d{8})|((?:WO20\\d{8}|US\\d{7,11}|CA\\d{7})(?:[A-Z]\\d?)?)|PDB[:\\s]+([0-9][A-Za-z0-9]{3})|(7DJT|9TZY|9TZW|7ANW|7NAL|7CM5|7CM6|9UGA|33GI|34BH|9UGJ|10RA|10RB|10RC|9MW1|9MW2|7CR2|4KC3|2Z0D|3NMR|2DNH|6VN8|1XFD|7K2V|3KYQ|6J74|3EGD|3V5Z|6VCD|6C1R|1MQS|1Y9J|1PK6|5O33|2OOQ|5YPO|6TNQ|1DUX|4XYJ|6MJW|6LRC|6NT5|4KSY|6MXE|6OFB|3P8C|8R0J|8R02|8RKS|9Q8M|5UZ0|5UY8|1P4R|1PL0|1PKX|8TM7|9WDD|8Y55|7MO0|7K0M|9T17|9S2E|5NRO|6ZYJ|7ALV|8EJ4|9XGR|9XHG|5HK1|6DJZ|9QYM|8F7L|8IVU|9IWT|8AXR|9MDC|9C8T|6MR5|10AI|5EDU|5SYM|5SYN)|(CHEMBL\\d+)|CID:(\\d+)|(ENS[GT]\\d{11})(?:\\.\\d+)?|HGNC:(\\d+)|MGI:(\\d+)|OMIM[:\\s]+(\\d{6})|AF-([A-Z0-9]{6,10})(?:-F\\d+)?|((?:O14490|O14522|O15498|O43526|O43822|O60229|O60674|O75396|O95249|P02745|P02746|P02747|P02768|P02769|P19419|P23458|P23528|P25686|P27338|P28062|P42658|P42779|P43490|P46459|P50395|P60568|Q01638|Q01813|Q13190|Q16666|Q6IA69|Q6SZW1|Q7L622|Q86WV6|Q8C6L5|Q8N608|Q8N6W0|Q8N884|Q8WUY3|Q8WVM8|Q8WVT3|Q93045|Q96F07|Q99615|Q9UKA1|Q9UPW8|Q9Y4P1)(?:-\\d+)?)|(gnomAD\\s+(?:v4(?:\\.\\d+)*|r4|v2\\.1\\.1))|(GCST\\d{6,9})|(GSE\\d{4,8}|GSM\\d{6,8})|(PXD\\d{5,8})|(PRJNA\\d{5,9})|(syn\\d{6,10})|(rs\\d{3,12})|(mmc[245]\\.xlsx))(?![A-Za-z0-9])/g;
 
 function mkExtA(url, lbl){
   return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid">${lbl}</a>`;
 }
 function linkifyAcc(escapedStr, geneCtx){
   if(!escapedStr) return '';
-  return String(escapedStr).replace(ACC_TOKEN_RE, (full, pmid, pmc, doi, nct, aan, actrn, isrctn, ctr, pat, pdbPref, pdbBare, chembl, cid, ens, hgnc, mgi, omim, af, uniprot, gnomad, gcst, gse, pxd, prjna, syn, rsid, mmc, offset, wholeStr) => {
+  return String(escapedStr).replace(ACC_TOKEN_RE, (full, pmid, pmc, doi, nct, aan, actrn, isrctn, ctr, euct, jrct, ictrp, pat, pdbPref, pdbBare, chembl, cid, ens, hgnc, mgi, omim, af, uniprot, gnomad, gcst, gse, pxd, prjna, syn, rsid, mmc, offset, wholeStr) => {
     if(pmid) return mkExtA('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', full);
     if(pmc) return mkExtA('https://pmc.ncbi.nlm.nih.gov/articles/' + pmc + '/', full);
     if(doi){
@@ -66,6 +66,17 @@ function linkifyAcc(escapedStr, geneCtx){
     if(actrn) return mkExtA('https://www.anzctr.org.au/TrialSearch.aspx?searchTxt=' + actrn, full);
     if(isrctn) return mkExtA('https://www.isrctn.com/ISRCTN' + isrctn, full);
     if(ctr) return mkExtA('https://www.chinadrugtrials.org.cn/clinicaltrials.searchlist.html', full);
+    if(euct){
+      const mC = /\\d{4}-\\d{6}-\\d{2}(?:-\\d{2})?/.exec(euct);
+      if(/^EUCT(?!R)/i.test(euct) && mC) return mkExtA('https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=' + encodeURIComponent(mC[0]), full);
+      const mEu = /\\d{4}-\\d{6}-\\d{2}/.exec(euct);
+      return mkExtA('https://www.clinicaltrialsregister.eu/ctr-search/search?query=' + encodeURIComponent(mEu ? mEu[0] : euct), full);
+    }
+    if(jrct) return mkExtA('https://jrct.mhlw.go.jp/en-latest-detail/' + jrct, full);
+    if(ictrp){
+      if(ictrp.startsWith('DRKS')) return mkExtA('https://drks.de/search/en/trial/' + ictrp, full);
+      return mkExtA('https://trialsearch.who.int/Trial2.aspx?TrialID=' + ictrp, full);
+    }
     if(pat) return mkExtA('https://patents.google.com/patent/' + pat, full);
     if(pdbPref || pdbBare) return mkExtA('https://www.rcsb.org/structure/' + (pdbPref || pdbBare), full);
     if(chembl){
@@ -87,17 +98,18 @@ function linkifyAcc(escapedStr, geneCtx){
       let gid = GENE_ENSG[geneCtx] || '';
       const srcStr = String(wholeStr || ''), pos = Number(offset || 0);
       const aft = srcStr.slice(pos + full.length, pos + full.length + 34);
-      const mAft = /^\\s+(?:MANE(?:\\s+Select)?\\s+)?([A-Z][A-Z0-9]{2,9})\\b/.exec(aft);
-      if(mAft && GENE_ENSG[mAft[1]]) gid = GENE_ENSG[mAft[1]];
+      const mAft = /^\\s+(?:MANE(?:\\s+Select)?\\s+)?([A-Z][A-Z0-9]{2,9}|C\\d+orf\\d+)\\b/.exec(aft);
+      if(mAft && GENE_ENSG[mAft[1].toUpperCase()]) gid = GENE_ENSG[mAft[1].toUpperCase()];
       else {
         const preWin = srcStr.slice(Math.max(0, pos - 120), pos);
         const sentPre = preWin.slice(Math.max(preWin.lastIndexOf('. '), preWin.lastIndexOf('\\n')) + 1);
         const mEnsg = /\\b(ENSG\\d{11})\\b(?![\\s\\S]*\\bENSG\\d{11}\\b)/.exec(sentPre);
         if(mEnsg) gid = mEnsg[1];
         else {
-          const gSyms = sentPre.match(/\\b[A-Z][A-Z0-9]{2,9}\\b/g) || [];
+          const gSyms = sentPre.match(/\\b(?:[A-Z][A-Z0-9]{2,9}|C\\d+orf\\d+)\\b/g) || [];
           for(let gi = gSyms.length - 1; gi >= 0; gi--){
-            if(GENE_ENSG[gSyms[gi]]){ gid = GENE_ENSG[gSyms[gi]]; break; }
+            const gk = gSyms[gi].toUpperCase();
+            if(GENE_ENSG[gk]){ gid = GENE_ENSG[gk]; break; }
           }
         }
       }
@@ -274,20 +286,30 @@ const GLOSSARY_ABBR = {
   'TSS': 'Transcription start site (genomic position where RNA transcription begins; target site for gene activation or repression screens)',
   'RMSD': 'Root-mean-square deviation (3D structural distance in Angstroms between aligned atomic coordinates)',
   'ISG': 'Interferon-stimulated gene (transcriptional response gene downstream of interferon signaling)',
+  'LRR': 'Leucine-rich repeat (curved solenoid protein-interaction domain, as in CFAP410/C21orf2)',
+  'SCF': 'Skp1-Cullin-F-box ubiquitin E3 ligase complex (e.g., SCF-FBXO3 targeting CFAP410 and NEK1)',
+  'DDR': 'DNA damage response (homologous recombination and repair signaling pathway linked to NEK1/CFAP410)',
+  'MAF': 'Minor allele frequency (frequency of the less common allele in a population)',
+  'FAS': 'Full Analysis Set (prespecified primary clinical trial efficacy population)',
+  'MMRM': 'Mixed model for repeated measures (longitudinal clinical trial estimator handling missing visits under missing-at-random assumptions)',
+  'CASM': 'Conjugation of ATG8 to single membranes (non-canonical endolysosomal stress lipidation pathway triggered by PIKfyve inhibition)',
 };
 const GLOSSARY_PLURAL_OK = new Set([
-  'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN','NRTI','EEJ','mEPSC','eEPSC'
+  'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN','NRTI','EEJ','mEPSC','eEPSC','LRR'
 ]);
 const GLOSSARY_RE = new RegExp(
   '(?<![A-Za-z0-9_])(?:' +
   Object.keys(GLOSSARY_ABBR)
     .sort((a,b) => b.length - a.length)
-    .map(k => k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch) + (GLOSSARY_PLURAL_OK.has(k) ? 's?' : ''))
+    .map(k => {
+      const escK = k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch) + (GLOSSARY_PLURAL_OK.has(k) ? 's?' : '');
+      return k === 'MR' ? '(?<!-)MR(?!-)' : escK;
+    })
     .join('|') +
   ')(?![A-Za-z0-9_])',
   'g'
 );
-function annotateAcronyms(html){
+function annotateAcronyms(html, inInteractive=false){
   if(!html) return '';
   const seen = new Set();
   const parts = String(html).split(/(<a\\b[^>]*>[\\s\\S]*?<\\/a>|<[^>]+>)/g);
@@ -299,6 +321,9 @@ function annotateAcronyms(html){
       const def = GLOSSARY_ABBR[base] || GLOSSARY_ABBR[k];
       if(!def || seen.has(k)) return m;
       seen.add(k);
+      if(inInteractive){
+        return '<abbr title="' + esc(def) + '" class="underline decoration-dotted underline-offset-2">' + m + '</abbr>';
+      }
       return '<abbr title="' + esc(def) + '" tabindex="0" class="cursor-help underline decoration-dotted underline-offset-2">' + m + '</abbr>';
     });
   }

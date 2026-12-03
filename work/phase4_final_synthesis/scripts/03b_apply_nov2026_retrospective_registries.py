@@ -388,8 +388,9 @@ def main() -> None:
         u["verification_anchor"] = ";".join(
             _map_anchor_tok(tok) for tok in u["verification_anchor"].split(";") if tok.strip()
         )
+        _as_of = "Nov 2026" if u["date_iso"].startswith("2026-11-") else "Dec 2026"
         for pk in ("decision_impact", "headline", "prior_state_or_assumption", "new_evidence_or_revision", "portfolio_and_gate_consequence"):
-            u[pk] = sanitize_active_csv_prose(translate_legacy_tokens_in_prose(u[pk]), mode="updates")
+            u[pk] = sanitize_active_csv_prose(translate_legacy_tokens_in_prose(u[pk]), mode="updates", dated_as_of=_as_of)
     u_rows.sort(key=lambda x: (x["date_iso"], x["update_id"]), reverse=True)
     _save("living_evidence_updates.csv", u_cols, u_rows)
     print(f"RUN-P4-003 registries updated: {len(r_rows)} runs, {len(e_rows)} evidence, {len(s_rows)} SHA-64 contrasts, {len(u_rows)} living updates.")

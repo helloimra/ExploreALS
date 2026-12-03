@@ -70,14 +70,26 @@ ALLOWED_UPDATE_CATEGORIES = {
 EXP_TRIALS_COLS = [
     "nct_id", "official_title", "overall_status", "phases", "enrollment", "has_results",
     "primary_completion_date", "completion_date", "last_update_post_date", "sponsor",
-    "affected_eals_ids", "trial_role", "lock_schema_version",
+    "affected_eals_ids", "trial_role", "indication_scope", "verified_as_of_date",
 ]
 ALLOWED_TRIAL_ROLES = {
-    "PORTFOLIO_CATALYST",
+    "ACTIVE_PORTFOLIO_READOUT",
     "PORTFOLIO_BENCHMARK_OR_HISTORY",
     "EXTERNAL_WATCHLIST",
     "SAFETY_OR_FUTILITY_BENCHMARK",
     "HISTORICAL_OR_COMPARATOR_REFERENCE",
+}
+ALLOWED_INDICATION_SCOPES = {
+    "ALS_CLINICAL",
+    "HEALTHY_VOLUNTEER_PK_PD",
+    "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR",
+}
+ACTIVE_TRIAL_STATUSES = {
+    "RECRUITING",
+    "NOT_YET_RECRUITING",
+    "ACTIVE_NOT_RECRUITING",
+    "ENROLLING_BY_INVITATION",
+    "AVAILABLE",
 }
 OPTION_C_BANNED_JARGON_RE = re.compile(
     r"\b(?:MeshALS|DefyALS|ShieldALS|ObserveALS|EnterALS|RewindALS|ForgeALS|CP-[0-5]|V25-Q\d+|G-1|Option\s+[12C])\b",
@@ -120,7 +132,7 @@ def verify_clinical_trials_ledger(
     cite_lock: dict,
     valid_acc_ids: set[str],
 ) -> list[str]:
-    """Enforce V25-C2 deterministic bijection between registries/clinical_trials_ledger.csv and verified_citations_lock.json."""
+    """Enforce deterministic 1-to-1 bijection between registries/clinical_trials_ledger.csv and verified_citations_lock.json."""
     errs: list[str] = []
     if not rows:
         return ["clinical_trials_ledger.csv must contain at least 1 row"]
@@ -134,7 +146,7 @@ def verify_clinical_trials_ledger(
         )
     if got_ids != sorted(got_ids):
         errs.append("clinical_trials_ledger.csv must be sorted ascending by nct_id")
-    valid_aff = valid_acc_ids | {"EXTERNAL_WATCH", "PORTFOLIO_WIDE"}
+    valid_aff = valid_acc_ids | {"NONE", "PORTFOLIO_WIDE"}
     for r in rows:
         nid = r["nct_id"].strip()
         rec = lock_ncts.get(nid)
@@ -154,6 +166,18 @@ def verify_clinical_trials_ledger(
             errs.append(f"clinical_trials_ledger.csv {nid}: enrollment '{r['enrollment']}' != lock '{exp_enr}'")
         if r["trial_role"].strip() not in ALLOWED_TRIAL_ROLES:
             errs.append(f"clinical_trials_ledger.csv {nid}: invalid trial_role '{r['trial_role']}'")
+        if r["trial_role"].strip() in {"ACTIVE_PORTFOLIO_READOUT", "EXTERNAL_WATCHLIST"} and r["overall_status"].strip() not in ACTIVE_TRIAL_STATUSES:
+            errs.append(
+                f"clinical_trials_ledger.csv {nid}: active trial_role '{r['trial_role']}' paired with non-active status '{r['overall_status']}'"
+            )
+        if r["trial_role"].strip() == "ACTIVE_PORTFOLIO_READOUT" and r["indication_scope"].strip() != "ALS_CLINICAL":
+            errs.append(
+                f"clinical_trials_ledger.csv {nid}: ACTIVE_PORTFOLIO_READOUT must have indication_scope ALS_CLINICAL (got '{r['indication_scope']}')"
+            )
+        if r["indication_scope"].strip() not in ALLOWED_INDICATION_SCOPES:
+            errs.append(f"clinical_trials_ledger.csv {nid}: invalid indication_scope '{r['indication_scope']}'")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["verified_as_of_date"].strip()):
+            errs.append(f"clinical_trials_ledger.csv {nid}: invalid verified_as_of_date '{r['verified_as_of_date']}'")
         affs = [x.strip() for x in r["affected_eals_ids"].split(";") if x.strip()]
         if not affs or any(a not in valid_aff for a in affs):
             errs.append(f"clinical_trials_ledger.csv {nid}: invalid affected_eals_ids '{r['affected_eals_ids']}'")

@@ -24,11 +24,11 @@ RUN_P4_011_ROW: dict[str, str] = {
     "summary": (
         "Evaluated and registered single-gene CFAP410 (EALS-057, ENSG00000160226, PDB 8AXR + AF-O43822-F1, "
         "768-bp coding sequence for ssAAV ciliary and DNA-damage-response restoration) in Tier 3 Exploratory "
-        "Discovery (#27/57, preserving #1-#26 ranks and 0 tier/decision flips across prior 56 hypotheses). "
-        "Expanded cohort_overlap_map.csv from 8 to 14 clusters, compiled deterministic 192-trial "
-        "clinical_trials_ledger.csv from schemas/verified_citations_lock.json, and recorded 12 atomic Living "
+        "Discovery (#27/57, without altering existing ranks or verdicts). "
+        "Expanded cohort_overlap_map.csv from 8 to 14 verified donor-overlap clusters, compiled a synchronized "
+        "192-trial ClinicalTrials.gov v2 ledger (clinical_trials_ledger.csv), and recorded 12 focused Living "
         "Research Log entries (UPD-2026-12-03-01 through UPD-2026-12-03-12) across biofluid deconvolution, "
-        "trial-design physics, cis-regulatory off-target screens, AAV packaging, structural pharmacology, "
+        "trial-design statistics, cis-regulatory off-target screens, AAV packaging, structural pharmacology, "
         "drug-interaction boundaries, negative safety benchmarks, and cell-of-origin controls."
     ),
 }
@@ -40,13 +40,13 @@ LIVING_CANDIDATE_L05: dict[str, str] = {
     "candidate_type": "GENE_DRUG_AXIS",
     "primary_modality_specific": "Intrathecal_ssAAV_CFAP410_768bp_CDS_Ciliary_DDR_Restoration_or_NEK1_Complex_Stabilizer",
     "mechanism_summary": (
-        "Basal-body ciliary and DNA-damage-response adaptor CFAP410/C21ORF2 (ENSG00000160226.16, "
-        "chr21:44328944-44339402(-), MANE Select ENST00000339818.9, 7 exons, UniProt O43822 256 aa / "
-        "compact 768 bp coding sequence [771 bp with stop], PDB 8AXR 1.50A C-terminal tetrameric helical "
-        "bundle aa 213-245 construct [60 modeled residues across chains A/B; CA aa 214-244], PMID:39255848 "
-        "+ AF-O43822-F1 Val58 pLDDT=94.00; gnomAD v4.1 MANE pLI=0.000, LOEUF=1.453 [gnomAD v4.1.1 live 1.449]) "
-        "interacting with NEK1 in primary cilia and double-strand break repair; ALS risk anchors in replicated "
-        "GWAS rs75087725 (p.V58L) and concordant ultra-rare pLoF burden"
+        "Basal-body ciliary and DNA-damage-response adaptor CFAP410 (C21ORF2; ENSG00000160226.16, "
+        "chr21:44328944-44339402(-), MANE Select ENST00000339818.9, 7 exons, 256 aa, compact 768-bp coding "
+        "sequence [771 bp with stop]) that partners with NEK1 in primary cilia and double-strand break repair. "
+        "ALS risk anchors in replicated GWAS rs75087725 (p.V58L) and concordant ultra-rare pLoF burden "
+        "(PDB 8AXR 1.50 \u00c5 C-terminal tetrameric helical bundle, UniProt aa 213-245 construct, 60 modeled residues across "
+        "chains A/B [UniProt aa 215-245; PDB author 214-244; chain A 215-245, chain B 215-243], PMID:39255848; "
+        "AF-O43822-F1 Val58 pLDDT=94.00; gnomAD v4.1 MANE pLI=1.80e-6, LOEUF=1.453, gnomAD v4.1.1 LOEUF=1.449)."
     ),
     "causal_vs_reactive_assessment": "MENDELIAN_GWAS_AND_URV_PLOF_CILIARY_DDR_DEFICIT_STOICHIOMETRY_OPEN",
     "epistemic_state": "UNPROVEN_UNTESTED",
@@ -63,27 +63,25 @@ LIVING_CANDIDATE_L05: dict[str, str] = {
     ),
     "scientific_actionability_tier": "TIER_3_EXPLORATORY_DISCOVERY",
     "factual_justification": (
-        "[MEASURED] Anchored by genome-wide significant European ALS GWAS rs75087725 (p.V58L, beta=+0.4179, "
-        "SE=0.0627, P=2.65e-11, N_eff=69,810, GCST90027164, PMID:34873335) with independent Hop et al. 2026 "
-        "exome validation (PMID:41917433: concordant ultra-rare high-impact pLoF burden across 7 variants, "
-        "OR=7.17 [95% CI 2.18-24.14], P=0.00169; Suppl. Data 6 gene P=0.00334; leucine-rich repeat domain "
-        "P=0.00476), consistent 3-region NYGC bulk CNS downregulation (cervical cord n=238 delta=-0.428, "
-        "p=6.66e-5; lumbar cord n=223 delta=-0.459, p=1.03e-5; motor cortex n=206 delta=-0.348, p=0.00766), "
-        "compact 768 bp coding sequence (771 bp with stop, 256 aa, cleanly fitting 4.0-4.4 kb CpG-free ssAAV "
-        "cassettes vs 3,777-3,861 bp for partner NEK1), resolved C-terminal basal-body tetrameric crystal "
-        "structure PDB 8AXR (1.50A, aa 213-245 construct, 60 modeled residues across chains A/B [CA aa 214-244], "
-        "Stadler 2024 PMID:39255848) paired with AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62 / CA-mean 77.65), "
-        "human iPSC motor-neuron functional links to NEK1, DNA-damage repair, excitability, primary cilia, and "
-        "C21ORF2 overexpression rescue (Zelina 2024 PMID:39227882; De Decker 2025 PMID:39703094; complemented by "
-        "mouse ESC-derived neuron Cfap410 V20M/R73P Nek1-binding and DDR vulnerability with unchanged cilia "
-        "frequency in Ferguson 2025 PMID:40933646), heterozygous LoF tolerance (gnomAD v4.1 pLI=0.000, "
-        "LOEUF=1.453; gnomAD v4.1.1 LOEUF=1.449; DepMap pan-cancer median=-0.0926 across 1,258 lines, "
-        "0.16% <-1.0), CNS expression (GTEx v10 BA9 20.46, cortex 20.48, cervical cord 16.16 TPM), and 0 "
-        "clinical ALS trials as of Dec 2026, "
-        "YET three mandatory biological hurdles bar premature advancement: (1) biallelic CFAP410 variants cause "
+        "[MEASURED] CFAP410 (C21ORF2) combines genome-wide significant European ALS GWAS risk at rs75087725 "
+        "(p.V58L, beta=+0.4179, SE=0.0627, P=2.65e-11, N_eff=69,810, GCST90027164, PMID:34873335) with "
+        "independent Hop et al. 2026 ultra-rare high-impact pLoF burden (7 variants, OR=7.17 [95% CI "
+        "2.18-24.14], P=0.00169; Suppl. Data 6 gene P=0.00334; leucine-rich repeat domain P=0.00476, "
+        "PMID:41917433) and 3-region NYGC bulk CNS RNA downregulation (cervical cord n=238, -0.428 log2(DESeq2 norm + 1), "
+        "p=6.66e-5; lumbar cord n=223, -0.459, p=1.03e-5; motor cortex n=206, -0.348, p=0.00766). "
+        "Its compact 768-bp coding sequence (771 bp with stop, 256 aa; GTEx v10 BA9 20.46, cortex 20.48, "
+        "cervical cord 16.16 TPM) fits 4.0-4.4 kb CpG-free ssAAV cassettes (vs 3,777-3,861 bp for partner "
+        "NEK1), backed by heterozygous LoF tolerance (gnomAD v4.1 pLI=1.80e-6, LOEUF=1.453; gnomAD v4.1.1 LOEUF=1.449; "
+        "DepMap pan-cancer median=-0.0926 across 1,258 lines, 0.16% <-1.0), crystal structure PDB 8AXR (1.50 \u00c5, "
+        "UniProt aa 213-245 construct, 60 modeled residues across chains A/B [UniProt aa 215-245; PDB author 214-244], "
+        "Stadler 2024 PMID:39255848), AlphaFold AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62), and human iPSC motor-neuron "
+        "NEK1/DNA-damage-repair/cilia rescue (Zelina 2024 PMID:39227882; De Decker 2025 PMID:39703094; "
+        "complemented by mouse ESC-derived neuron Cfap410 V20M/R73P Nek1-binding and DDR vulnerability without "
+        "cilia-frequency loss in Ferguson 2025 PMID:40933646; 0 clinical ALS trials as of Dec 2026). "
+        "Three mandatory biological hurdles bar premature advancement: (1) biallelic CFAP410 variants cause "
         "autosomal-recessive Mendelian ciliopathies including cone-rod retinal dystrophy (Sangermano 2024 "
         "PMID:39516462), axial spondylometaphyseal dysplasia, and Jeune thoracic dystrophy; (2) variant p.V58L "
-        "displays a hybrid LoF versus SCF-FBXO3-resistant NEK1-hyperphosphorylated stabilization risk "
+        "displays hybrid loss-of-function versus SCF-FBXO3-resistant NEK1-hyperphosphorylated stabilization risk "
         "(Watanabe 2020 PMID:32891887), requiring an AAV-overexpression titration counter-screen; and (3) bulk "
         "NYGC downregulation may partly reflect neuronal attrition while acute Ryan 2025 (PMID:40970386) TDP-43 "
         "CRISPRi is null (p=0.18-0.82), leaving single-motor-neuron protein stoichiometry and sporadic rescue unproven."
@@ -116,15 +114,15 @@ LIVING_V25_EVIDENCE_ROWS: list[dict[str, str]] = [
             "GENCODE v46 MANE ENST00000339818.9 + gnomAD v4.1/v4.1.1 + PDB 8AXR & AF-O43822-F1"
         ),
         "assay_and_contrast": (
-            "GWAS rs75087725 (p.V58L) + concordant URV high-impact pLoF burden, GENCODE v46 768-bp CDS, "
-            "gnomAD/DepMap safety, and 1.50A PDB 8AXR + AF-O43822-F1 structural verification"
+            "GWAS rs75087725 (p.V58L) + concordant ultra-rare variant (URV) high-impact pLoF burden, "
+            "GENCODE v46 768-bp CDS, gnomAD/DepMap safety, and 1.50 \u00c5 PDB 8AXR + AF-O43822-F1 structural verification"
         ),
         "effect_direction": "REPLICATED_GWAS_AND_URV_PLOF_RISK_COMPACT_SSAAV_PAYLOAD",
         "effect_estimate": (
             "GWAS rs75087725 beta=+0.4179 (SE=0.0627, P=2.65e-11); Hop 2026 URV high-impact pLoF OR=7.17 "
-            "(95% CI 2.18-24.14, P=0.00169; Suppl. Data 6 gene P=0.00334); gnomAD v4.1 pLI=0.000, LOEUF=1.453 "
-            "(gnomAD v4.1.1 1.449); PDB 8AXR 1.50A (aa 213-245 construct, 60 modeled residues across chains A/B; "
-            "CA aa 214-244) + AF-O43822-F1 Val58 pLDDT=94.00 (768 bp CDS)"
+            "(95% CI 2.18-24.14, P=0.00169; Suppl. Data 6 gene P=0.00334); gnomAD v4.1 pLI=1.80e-6, LOEUF=1.453 "
+            "(gnomAD v4.1.1 1.449); PDB 8AXR 1.50 \u00c5 (UniProt aa 213-245 construct, 60 modeled residues across "
+            "chains A/B; UniProt 215-245 / PDB author 214-244) + AF-O43822-F1 Val58 pLDDT=94.00 (768-bp CDS)"
         ),
         "p_value": "2.65e-11",
         "fdr_or_adjusted_p": "",
@@ -132,15 +130,15 @@ LIVING_V25_EVIDENCE_ROWS: list[dict[str, str]] = [
         "epistemic_weight": "HIGH_GENETIC_STRUCTURAL",
         "notes": (
             "van Rheenen et al. 2021 (PMID:34873335, GCST90027164, N_eff=69,810) identifies rs75087725 "
-            "(CFAP410 p.V58L, EAF=0.0122, beta=+0.4179, SE=0.0627, P=2.65e-11), corroborated in Hop et al. "
-            "2026 (PMID:41917433: 17,919 ALS exomes vs 200,703 controls; concordant URV high-impact pLoF "
-            "7 variants OR=7.17 [2.18-24.14], P=0.00169; Suppl. Data 6 P=0.00334; leucine-rich repeat domain "
-            "P=0.00476). GENCODE v46 verifies ENSG00000160226.16 (chr21:44328944-44339402(-), ENST00000339818.9, "
-            "7 exons, 768 bp CDS without stop / 771 bp with stop, 256 aa). PDB 8AXR (1.50A, Stadler 2024 "
-            "PMID:39255848) resolves the C-terminal basal-body tetrameric helical bundle (aa 213-245 construct, "
-            "60 modeled residues across chains A/B; CA aa 214-244) and AF-O43822-F1 resolves Val58 at "
-            "pLDDT=94.00 (global 77.62 / CA-mean 77.65). Biallelic CFAP410 variants cause autosomal-recessive "
-            "retinal ciliopathy (Sangermano 2024 PMID:39516462), SMDAX, and Jeune thoracic dystrophy."
+            "(CFAP410 p.V58L, effect allele frequency EAF=0.0122, beta=+0.4179, SE=0.0627, P=2.65e-11), corroborated "
+            "in Hop et al. 2026 (PMID:41917433: 17,919 ALS exomes vs 200,703 controls; concordant ultra-rare variant "
+            "[URV] high-impact pLoF 7 variants OR=7.17 [2.18-24.14], P=0.00169; Suppl. Data 6 P=0.00334; leucine-rich "
+            "repeat domain P=0.00476). GENCODE v46 verifies ENSG00000160226.16 (chr21:44328944-44339402(-), "
+            "ENST00000339818.9, 7 exons, 768-bp CDS without stop / 771 bp with stop, 256 aa). PDB 8AXR (1.50 \u00c5, "
+            "Stadler 2024 PMID:39255848) resolves the C-terminal basal-body tetrameric helical bundle (UniProt aa 213-245 "
+            "construct, 60 modeled residues across chains A/B; UniProt 215-245 / PDB author 214-244) and AF-O43822-F1 resolves Val58 at "
+            "pLDDT=94.00 (global 77.62). Biallelic CFAP410 variants cause autosomal-recessive retinal ciliopathy "
+            "(Sangermano 2024 PMID:39516462), axial spondylometaphyseal dysplasia (SMDAX), and Jeune thoracic dystrophy."
         ),
     },
     {
@@ -153,28 +151,29 @@ LIVING_V25_EVIDENCE_ROWS: list[dict[str, str]] = [
             "DS001_COUNTS;DS001_META;PMID:32891887;PMID:39227882;PMID:39703094;PMID:40933646;PMID:40970386"
         ),
         "cohort_and_stratum": (
-            "NYGC postmortem lumbar cord (n=223: 180 ALS vs 43 Ctrl), cervical cord (n=238: 197 vs 41), and "
-            "motor cortex (n=206: 176 vs 30) bulk RNA-seq + Ryan 2025 TDP-43 CRISPRi + human iPSC-MN and mESC studies"
+            "NYGC postmortem lumbar spinal cord (n=223: 180 ALS vs 43 controls), cervical spinal cord (n=238: 197 vs 41), "
+            "and motor cortex (n=206: 176 vs 30) bulk RNA-seq + Ryan 2025 TDP-43 CRISPRi + human iPSC-MN and mESC studies"
         ),
         "assay_and_contrast": (
-            "3-region NYGC CNS ALS vs Control differential expression, Ryan 2025 nuclear-TDP-43 CRISPRi RRA, "
-            "and primary-literature p.V58L LoF vs SCF-FBXO3 stabilization polarity review"
+            "3-region NYGC CNS ALS vs control differential expression, Ryan 2025 nuclear-TDP-43 CRISPRi robust rank "
+            "aggregation (RRA), and primary-literature p.V58L LoF vs SCF-FBXO3 stabilization polarity review"
         ),
         "effect_direction": "THREE_REGION_NYGC_DOWNREGULATION_WITH_V58L_STOICHIOMETRY_OPEN",
         "effect_estimate": (
-            "NYGC LSC n=223 delta=-0.459 (p=1.03e-5), CSC n=238 -0.428 (p=6.66e-5), MTC n=206 -0.348 (p=0.00766); "
-            "Ryan 2025 TDP-43 CRISPRi null (RRA p=0.18-0.82); GTEx v10 BA9 20.46 / C1 16.16 TPM"
+            "NYGC lumbar cord n=223 -0.459 log2(DESeq2 norm + 1) (p=1.03e-5), cervical cord n=238 -0.428 (p=6.66e-5), "
+            "motor cortex n=206 -0.348 (p=0.00766); Ryan 2025 TDP-43 CRISPRi null (RRA p=0.18-0.82); "
+            "GTEx v10 BA9 20.46 / cervical cord C1 16.16 TPM"
         ),
         "p_value": "1.03e-5",
         "fdr_or_adjusted_p": "",
         "sample_size_n": "223",
         "epistemic_weight": "MODERATE",
         "notes": (
-            "NYGC postmortem bulk RNA-seq shows consistent 3-region CFAP410 downregulation across lumbar cord "
-            "(n=223 [180 ALS vs 43 Ctrl], delta=-0.459, Welch p=1.03e-5), cervical cord (n=238 [197 vs 41], "
-            "delta=-0.428, p=6.66e-5), and motor cortex (n=206 [176 vs 30], delta=-0.348, p=0.00766), requiring "
-            "single-motor-neuron protein confirmation against bulk neuronal attrition. Acute nuclear-TDP-43 "
-            "CRISPRi in Ryan 2025 (PMID:40970386) is null (p=0.18-0.82 across both assays). Human iPSC motor-neuron "
+            "NYGC postmortem bulk RNA-seq shows consistent 3-region CFAP410 downregulation across lumbar spinal cord "
+            "(n=223 [180 ALS vs 43 controls], -0.459 log2(DESeq2 norm + 1), Welch p=1.03e-5), cervical spinal cord (n=238 [197 vs 41], "
+            "-0.428, p=6.66e-5), and motor cortex (n=206 [176 vs 30], -0.348, p=0.00766), requiring single-motor-neuron "
+            "protein confirmation against bulk neuronal attrition. Acute nuclear-TDP-43 CRISPRi in Ryan 2025 "
+            "(PMID:40970386) is null (robust rank aggregation p=0.18-0.82 across both assays). Human iPSC motor-neuron "
             "models link C21ORF2/CFAP410 variants to DDR, mitochondrial metabolism, excitability, NEK1, primary "
             "cilia, SHH/CRABP1, and NMJ deficits with C21ORF2 overexpression rescue (Zelina 2024 PMID:39227882; "
             "De Decker 2025 PMID:39703094); mouse ESC-derived neuron knock-in of Cfap410 V20M/R73P independently "
@@ -195,19 +194,19 @@ LIVING_V25_STAT_SPECS: list[dict[str, str]] = [
         "n_unique_donors_or_participants": "69810",
         "exact_contrast": (
             "van Rheenen 2021 EUR ALS GWAS rs75087725 (p.V58L, N_eff=69,810, GCST90027164) & Hop 2026 "
-            "17,919-case URV high-impact pLoF burden + staged DS_GENCODE_V46_COMP_GTF 768-bp CDS, "
+            "17,919-case ultra-rare variant (URV) high-impact pLoF burden + staged DS_GENCODE_V46_COMP_GTF 768-bp CDS, "
             "DS_GNOMAD_V41_CONSTRAINT, and DS_PDB_CFAP410 (8AXR + AF-O43822-F1) verification"
         ),
         "model_formula_or_test": (
             "Published EUR ALS GWAS summary association (PMID:34873335) & rare-variant collapsing burden "
-            "(PMID:41917433) + deterministic GENCODE v46 CDS, gnomAD v4.1 constraint, and mmCIF parsing (RUN-P4-011)"
+            "(PMID:41917433) + deterministic GENCODE v46 CDS, gnomAD v4.1 constraint, and mmCIF parsing"
         ),
         "effect_metric": "gwas_beta_plof_OR_and_AF_pLDDT",
         "effect_estimate": (
             "GWAS rs75087725 beta=+0.4179 (P=2.65e-11); Hop 2026 URV high-impact pLoF OR=7.17 (95% CI "
             "2.18-24.14, P=0.00169; Suppl. Data 6 P=0.00334); gnomAD v4.1 LOEUF=1.453 (gnomAD v4.1.1 1.449); "
-            "PDB 8AXR 1.50A (aa 213-245 construct, 60 modeled residues; CA aa 214-244) + AF-O43822-F1 Val58 "
-            "pLDDT=94.00 (768 bp CDS)"
+            "PDB 8AXR 1.50 \u00c5 (UniProt aa 213-245 construct, 60 modeled residues across chains A/B; UniProt "
+            "215-245 / PDB author 214-244) + AF-O43822-F1 Val58 pLDDT=94.00 (768-bp CDS)"
         ),
         "se_or_ci95": "SE=0.0627 (GWAS); 95% CI [2.18, 24.14] (URV pLoF)",
         "unadjusted_or_primary_nominal_p": "2.65e-11",
@@ -215,9 +214,9 @@ LIVING_V25_STAT_SPECS: list[dict[str, str]] = [
         "multiplicity_adjusted_p": "",
         "multiple_testing_family": "Genome-wide ALS GWAS threshold (P < 5e-8; concordant exome URV pLoF P=0.00169)",
         "missingness_or_exclusion_rule": (
-            "MANE Select ENST00000339818.9 verified 1-based closed against DS_GENCODE_V46_COMP_GTF (768 bp "
-            "CDS without stop / 771 bp with stop) and 256-aa AF-O43822-F1 CA trace; PDB 8AXR verified aa 213-245 "
-            "construct (60 modeled residues across chains A/B; CA aa 214-244)"
+            "MANE Select ENST00000339818.9 verified 1-based closed against DS_GENCODE_V46_COMP_GTF (768-bp "
+            "CDS without stop / 771 bp with stop) and 256-aa AF-O43822-F1 CA trace; PDB 8AXR verified UniProt aa 213-245 "
+            "construct (60 modeled residues across chains A/B; UniProt 215-245 / PDB author 214-244)"
         ),
         "overlap_group_id": "NONE_INDEPENDENT_OR_EXTERNAL",
         "anchor_type": "DETERMINISTIC_MODEL_OUTPUT",
@@ -231,25 +230,26 @@ LIVING_V25_STAT_SPECS: list[dict[str, str]] = [
         "n_statistical_units": "223",
         "n_unique_donors_or_participants": "223",
         "exact_contrast": (
-            "NYGC postmortem donor-unique CNS bulk RNA-seq CFAP410 ALS vs Control in lumbar spinal cord "
-            "(primary contrast n=223: 180 ALS vs 43 Ctrl), cervical cord (n=238: 197 vs 41), and motor cortex "
-            "(n=206: 176 vs 30), corroborated by Ryan 2025 CRISPRi null (PMID:40970386) in RUN-P4-011 JSON"
+            "NYGC postmortem donor-unique CNS bulk RNA-seq CFAP410 ALS vs control in lumbar spinal cord "
+            "(primary contrast n=223: 180 ALS vs 43 controls), cervical spinal cord (n=238: 197 vs 41), and motor "
+            "cortex (n=206: 176 vs 30), corroborated by Ryan 2025 CRISPRi null (PMID:40970386)"
         ),
         "model_formula_or_test": (
-            "Two-sided Welch t-test on unique-donor NYGC log2(CPM+1) expression across LSC (n=223), CSC (n=238), and MTC (n=206)"
+            "Two-sided Welch t-test on unique-donor NYGC log2(DESeq2 median-of-ratios non-MT normalized counts + 1) expression across lumbar cord (n=223), "
+            "cervical cord (n=238), and motor cortex (n=206)"
         ),
         "effect_metric": "donor_mean_log2_diff",
         "effect_estimate": (
-            "NYGC LSC n=223 -0.459 (p=1.03e-5), CSC n=238 -0.428 (p=6.66e-5), MTC n=206 -0.348 (p=0.00766); "
-            "Ryan 2025 nuclear-TDP-43 CRISPRi null (RRA p=0.18-0.82)"
+            "NYGC lumbar cord n=223 -0.459 log2(DESeq2 norm + 1) (p=1.03e-5), cervical cord n=238 -0.428 (p=6.66e-5), "
+            "motor cortex n=206 -0.348 (p=0.00766); Ryan 2025 nuclear-TDP-43 CRISPRi null (RRA p=0.18-0.82)"
         ),
         "se_or_ci95": "",
         "unadjusted_or_primary_nominal_p": "1.03e-5",
         "covariate_adjusted_nominal_p": "",
         "multiplicity_adjusted_p": "",
-        "multiple_testing_family": "Nominal 3-region NYGC CNS replication (LSC n=223, CSC n=238, MTC n=206; single-motor-neuron protein confirmation required)",
+        "multiple_testing_family": "Nominal 3-region NYGC CNS replication (lumbar n=223, cervical n=238, motor cortex n=206; single-motor-neuron protein confirmation required)",
         "missingness_or_exclusion_rule": (
-            "1 observation per unique NYGC ExternalSubjectId per region (assert_unique_donors); bulk CNS "
+            "1 observation per unique NYGC donor per region (deduplicated by donor); bulk CNS "
             "attrition confounding explicitly flagged pending single-motor-neuron verification"
         ),
         "overlap_group_id": "OVL_NYGC_POSTMORTEM",
@@ -258,13 +258,13 @@ LIVING_V25_STAT_SPECS: list[dict[str, str]] = [
     },
 ]
 
-# G1-Q2 approved targeted portfolio precision refinements (0 tier, decision, rank, or hurdle-count changes across existing 56)
+# Targeted v2.5.0 precision annotations for existing portfolio records (tiers, decisions, ranks, and hurdle counts unchanged)
 V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
     "C001": {
         "key_quantitative_anchor_replacements": [
             (
                 "alongside promoted #2 and Nature 2026 Keuss et al. PMID:43015463)",
-                "alongside promoted #2 and Nature 2026 Keuss et al. PMID:43015463; common 5'-donor chr19:17642405-17642423(-) and +/-1-2 nt shifts fail 5/5 on NOX3 0-mm and exonic DNAL1 off-targets; mouse spinal-MN Unc13a-only insufficiency 10.64898/2026.09.11.751082 [preprint] motivates multi-target testing; CSF NPTX2 downgraded to exploratory per PMC12682945 / PMID:40781905)",
+                "alongside promoted #2 and Nature 2026 Keuss et al. PMID:43015463; common 5'-donor chr19:17642405-17642423(-) and +/-1-2 nt shifts fail 5/5 on NOX3 0-mismatch and exonic DNAL1 off-targets; mouse spinal-MN Unc13a-only insufficiency 10.64898/2026.09.11.751082 [preprint] supports multi-target testing; CSF NPTX2 is scoped as an exploratory marker per PMC12682945 / PMID:40781905)",
             ),
         ],
     },
@@ -280,7 +280,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "(prior art: WO2023102548A1 & WO2024206195A1).",
-                "(prior art: WO2023102548A1 & WO2024206195A1; retains Tier 2 on pathology-conditional specificity versus Kv7 openers while CSF NPTX2 is downgraded to exploratory per PMID:40781905).",
+                "(prior art: WO2023102548A1 & WO2024206195A1; offers pathology-conditional specificity over Kv7 openers, with CSF NPTX2 scoped as an exploratory marker per PMID:40781905).",
             ),
         ],
     },
@@ -288,7 +288,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "CD38-aware PD, 48-72h washout, MUNE/CMAP+NPTX2, & <1% GoF sequencing.",
-                "CD38-aware PD, 48-72h washout, co-primary intersection-union sizing (N=152 total enrolled [64/arm]; decoupled NfL-only triggers 96.4-99.97% False-Go, O'Brien-Fleming harm boundary z=2.9626, CSF NPTX2 exploratory per PMID:40781905), <1% GoF sequencing, and NR/NMN-to-SARM1 interaction caution (PMID:39352636; NOPARK PMID:42848371).",
+                "CD38-aware PD, 48-72h washout, co-primary intersection-union sizing (N=152 total enrolled [64 completers/arm]; decoupled NfL-only readouts trigger 96.4-99.97% false-positive go rates, O'Brien-Fleming harm boundary z=2.9626, and CSF NPTX2 is exploratory per PMID:40781905), <1% GoF sequencing, and NR/NMN-to-SARM1 interaction caution (PMID:39352636; NOPARK PMID:42848371).",
             ),
         ],
     },
@@ -296,7 +296,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "higher platforms over-exclude 36-86%)",
-                "higher platforms over-exclude 36-86%; two-look O'Brien-Fleming sizing reproduces 150 interim and 249 final deaths [80.01% power], 38/40 bridging agreement gives 83.08% lower 95% confidence bound, winner's-curse shrinkage cuts power to 61.75% at HR=0.75 and 41.73% at HR=0.80, >3,700 pg/mL HR=1.37 stays an unsolved mechanistic risk, PMID:40354799 & PMID:42836993 share one N=220 cohort, and intrathecal viral-index readouts (Reiber AI_CMV) require polyspecific MRZ negative controls)",
+                "higher platforms over-exclude 36-86%). Two-look O'Brien-Fleming group-sequential sizing requires 150 interim and 249 final deaths (80.01% power at HR=0.70, vs 247 in a single-look design; 38/40 bridging agreement gives 83.08% lower 95% confidence bound), whereas winner's-curse shrinkage cuts final power to 61.75% at HR=0.75 and 41.73% at HR=0.80; baseline CSF pNfH >3,700 pg/mL (HR=1.37) remains an open mechanistic risk, PMID:40354799 and PMID:42836993 analyze the same N=220 cohort, and exploratory intrathecal CMV antibody-index readouts (Reiber AI_CMV) require polyspecific measles-rubella-zoster (MRZ) negative controls",
             ),
         ],
     },
@@ -312,15 +312,15 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "sparing 5'SS, Zone A CDS, and BP/PPT/3'SS chr2:219285940-219285986(+).",
-                "sparing 5'SS, Zone A CDS, and BP/PPT/3'SS chr2:219285940-219285986(+); intrathecal CpG-free ssAAV-DNAJB2a retires scAAV on TLR9/snapback immunology, Bolger i3N Iso-Seq DNAJB2a/2b reads are ultra-sparse (6-14/arm, CPM-discordant), and Wingo 2025 (PMID:40921788) maps shared chr2q35 signals across CYP27A1, DNAJB2, ATG9A, and TUBA4A.",
+                "sparing 5'SS, Zone A CDS, and BP/PPT/3'SS chr2:219285940-219285986(+). Intrathecal CpG-free ssAAV-DNAJB2a is favored over scAAV to avoid TLR9/snapback immunogenicity, Bolger i3Neuron Iso-Seq DNAJB2a/2b reads are too sparse for isoform calls (6-14/arm, CPM-discordant), and Wingo 2025 (PMID:40921788) maps shared chr2q35 signals across CYP27A1, DNAJB2, ATG9A, and TUBA4A.",
             ),
         ],
     },
     "DN-02": {
         "key_quantitative_anchor_replacements": [
             (
-                "shunting risk (predicted acc=0.1396 vs 0.0684).",
-                "shunting risk (predicted acc=0.1396 vs 0.0684); live GTEx v10 updates spinal cord C1 to 1.04 TPM vs BA9 15.45 TPM (preserving a 14.9x cortical-to-spinal gradient).",
+                "low GTEx v8 cervical cord expression (1.50 TPM vs BA9 22.00 TPM; cortical-only FTD-MND BaseScope in Guo 2026)",
+                "low GTEx v10 cervical spinal cord C1 expression (1.04 TPM vs BA9 15.45 TPM, 14.9x cortical-to-spinal gradient; cortical-only FTD-MND BaseScope in Guo 2026)",
             ),
         ],
     },
@@ -336,7 +336,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "leaving metabolic non-redundancy and steric-SSO tractability on intron retention unproven.",
-                "leaving metabolic non-redundancy and steric-SSO tractability on intron retention unproven; NYGC bulk NADSYN1 cord ALS-Glia collapses after 4-cell adjustment (cervical p=0.325, lumbar p=0.629), Brown 2022 total RNA rises (+0.481) opposite to Intron-15 retention (+0.4255), and upstream cord NMRK1 rises (+0.473, dual-substrate NaR vs competing NR-to-SARM1 risk).",
+                "leaving metabolic non-redundancy and steric-SSO tractability on intron retention unproven. In addition, NYGC bulk spinal NADSYN1 ALS-Glia depletion collapses after 4-lineage cell-type composition adjustment (cervical p=0.325, lumbar p=0.629), while upstream cord NMRK1 rises (+0.473, separating dual-substrate nicotinic acid riboside [NaR] from competing NR-to-SARM1 risk).",
             ),
         ],
     },
@@ -344,7 +344,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "risks stoichiometry-dependent Hsp70 ATPase bell-curve toxicity",
-                "risks stoichiometry-dependent Hsp70/Hsp90 ATPase bell-curve toxicity (PMID:12853476; PMID:18620420; <1% rare carrier prevalence, biallelic LoF Yamashita 2025 PMID:40802071)",
+                "risks stoichiometry-dependent Hsp70/Hsp90 ATPase bell-curve toxicity (PMID:12853476; PMID:18620420; alongside <1% rare carrier prevalence and biallelic LoF Yamashita 2025 PMID:40802071)",
             ),
         ],
     },
@@ -352,7 +352,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "and CNS HSV-1 antiviral caution (MGI:4435548, PMID:27830700).",
-                "and CNS HSV-1 antiviral caution (MGI:4435548, PMID:27830700); high-resolution human co-crystals PDB 9MDC (1.25A, Mn2+, PMID:39691514) and 9C8T (1.47A, Mg2+, PMID:40121343, C-alpha RMSD=0.423A) show ATP-to-GTP ligand relocation contacting human-specific Thr321 (2.624A vs 7.634A in 6MJW), while cfDNA CpG-island methylation shows 0/24,874 Welch FDR hits (nested AUC=0.600 vs leaky 0.997, PMID:42222887).",
+                "and CNS HSV-1 antiviral caution (MGI:4435548, PMID:27830700). High-resolution human co-crystals PDB 9MDC (1.25 \u00c5, Mn2+, PMID:39691514) and 9C8T (1.47 \u00c5, Mg2+, PMID:40121343, C-alpha RMSD=0.423 \u00c5) reveal ATP-to-GTP ligand relocation contacting human-specific Thr321 (2.624 \u00c5 vs 7.634 \u00c5 in 6MJW). Separately, peripheral serum cfDNA CpG-island methylation fails as a DNA-damage biomarker (0/24,874 Welch FDR hits; nested AUC=0.600 vs non-nested 0.997, PMID:42222887).",
             ),
         ],
     },
@@ -368,15 +368,19 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "NfL ratio 0.961 p=0.236).",
-                "NfL ratio 0.961 p=0.236); TYK2-JH2 inhibitor A-005 (NCT07442149, N=135 healthy volunteers, completed with no posted ClinicalTrials.gov results as of Dec 2026 and 0 peer-reviewed CSF PK) leaves selective brain-penetrant Arm B parked alongside Drager 2022 (PMID:35953545) nominal TYK2-KD microglial activation/phagocytosis shifts (p=0.039/0.027) and GSE234297 blood SIGLEC1 collapse after 5-lineage leukocyte deconvolution (p=0.526).",
+                "NfL ratio 0.961 p=0.236). TYK2-JH2 inhibitor A-005 (NCT07442149, N=135 healthy volunteers, completed with no posted ClinicalTrials.gov results as of Dec 2026 and 0 peer-reviewed CSF PK) leaves selective brain-penetrant JAK1/TYK2 inhibitors parked alongside Drager 2022 (PMID:35953545) nominal TYK2-KD microglial activation/phagocytosis shifts (p=0.039/0.027) and GSE234297 blood SIGLEC1 collapse after 5-lineage leukocyte deconvolution (p=0.526).",
             ),
         ],
     },
     "DN-14": {
         "key_quantitative_anchor_replacements": [
             (
+                "Fung, Lee & Woodruff 2025 DOI:10.1016/j.imbio.2025.153003,",
+                "Fung, Lee & Woodruff 2025 DOI:10.1016/j.imbio.2025.153003 [conference abstract only],",
+            ),
+            (
                 "PMX-53 in PDB 6C1R, PMID:29867214]) deconvolution.",
-                "PMX-53 in PDB 6C1R, PMID:29867214]) deconvolution; NYGC cord C5AR1 rises (cervical +1.089, lumbar +0.694 vs flat motor cortex p=0.799) amid surging local C3 (75.8 TPM)/C1QB (111.3 TPM) and proximal C3-over-C5 efficacy (PMID:42492371), Drager 2022 LPS stimulation leaves C5AR1 flat (padj=0.407; absent from CRISPRi library), 3 systemic complement RCTs failed (NCT04436497, NCT04248465, NCT04579666), and PMX 205 ACTRN12622000927729 stays conference-abstract-only (DOI:10.1016/j.imbio.2025.153003).",
+                "PMX-53 in PDB 6C1R, PMID:29867214]) deconvolution. Additionally, NYGC spinal cord C5AR1 rises (cervical +1.089, lumbar +0.694 vs flat motor cortex p=0.799) amid surging local C3 (75.8 TPM)/C1QB (111.3 TPM) and proximal C3-over-C5 efficacy (PMID:42492371), Drager 2022 LPS stimulation leaves C5AR1 flat (adjusted p=0.407; absent from CRISPRi library), and a third systemic complement trial failed (pegcetacoplan MERIDIAN NCT04579666).",
             ),
         ],
     },
@@ -392,7 +396,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "CLSI EP09c-bridged CSF NPTX2 (dropping unvalidated CSF GRIA4)",
-                "exploratory CLSI EP09c-bridged CSF NPTX2 (downgraded to exploratory on SOD1 blood-UP vs CSF-DOWN divergence PMC12682945 / PMID:40781905 and SomaScan blindspot; dropping unvalidated CSF GRIA4; paired with T-SICIp/MScanFit PMID:33166726)",
+                "exploratory CLSI EP09c-bridged CSF NPTX2 (scoped as exploratory on SOD1 blood-up versus CSF-down divergence in PMC12682945 / PMID:40781905 and SomaScan platform gaps; excludes unvalidated CSF GRIA4; paired with threshold-tracking SICI / MScanFit PMID:33166726)",
             ),
         ],
     },
@@ -400,7 +404,7 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_replacements": [
             (
                 "did not replicate in Project MinE GWAS (PMID:34873335).",
-                "did not replicate in Project MinE GWAS (PMID:34873335); CSF NPTX2 is downgraded to exploratory (PMID:40781905) and longitudinal SomaScan biofluid proteomics (PMID:41020397, PMC12894501) replicates 5/21 CSF markers while missing MS-replicated NPTX2/UCHL1/CHI3L1.",
+                "did not replicate in Project MinE GWAS (PMID:34873335). Companion synaptic marker CSF NPTX2 is exploratory only (PMID:40781905), and longitudinal SomaScan biofluid proteomics (PMID:41020397, PMC12894501) replicates 5/21 CSF markers while missing MS-replicated NPTX2, UCHL1, and CHI3L1.",
             ),
         ],
     },

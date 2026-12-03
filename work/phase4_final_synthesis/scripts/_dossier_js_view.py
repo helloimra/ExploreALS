@@ -139,7 +139,8 @@ const HURDLE_TOK = {
   RNA:'RNA', VRG50635:'VRG50635', '600MG':'600 mg', '1DEOXYSPL':'1-deoxysphingolipid', A:'A', B:'B', TYK2:'TYK2',
   WINDOW5:'Window #5', ASO13:'ASO 13', PV:'PV+', '3RACE':"3'-RACE",
   JDOMAIN:'J-domain', HSP70:'Hsp70', ATPASE:'ATPase', AAV:'AAV', '1485BP':'1,485-bp', CDS:'CDS',
-  V58L:'p.V58L', FBXO3:'FBXO3', NEK1:'NEK1', NYGC:'NYGC',
+  V58L:'p.V58L', E425K:'p.E425K', FBXO3:'FBXO3', NEK1:'NEK1', NYGC:'NYGC',
+  CFAP410:'CFAP410', C21ORF2:'C21orf2', DNAJC7:'DNAJC7', TPR:'TPR', LRR:'LRR',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -690,8 +691,8 @@ function renderSummaryDomainPanels(r){
       </div>
       <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-          <th class="py-1.5 px-2">Target Window</th><th class="py-1.5 px-2">GRCh38 Coordinate</th><th class="py-1.5 px-2">Cis-Mechanism</th>
-          <th class="py-1.5 px-2" title="Modeled 2'-O-MOE PO/PS Tm, free energy, and max AlphaGenome AVI Phred">Tm / &Delta;G37 / AVI</th><th class="py-1.5 px-2" title="mRNA = spliced 0-mm·1-mm·wobble genes; pre = pre-mRNA 0-mm·1-mm(<=50bp)·wobble·2-mm(<=25bp)·1nt-bulge·18nt-subcore">mRNA &amp; Pre-mRNA Hits</th><th class="py-1.5 px-2">Safety Verdict &amp; Browsers</th>
+          <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
+          <th scope="col" class="py-1.5 px-2" title="Modeled 2'-O-MOE PO/PS Tm, free energy, and max AlphaGenome AVI Phred">Tm / &Delta;G37 / AVI</th><th scope="col" class="py-1.5 px-2" title="mRNA = spliced 0-mm·1-mm·wobble genes; pre = pre-mRNA 0-mm·1-mm(<=50bp)·wobble·2-mm(<=25bp)·1nt-bulge·18nt-subcore">mRNA &amp; Pre-mRNA Hits</th><th scope="col" class="py-1.5 px-2">Safety Verdict &amp; Browsers</th>
         </tr></thead>
         <tbody class="divide-y divide-[var(--card-border)]">${cisRows.map(c => {
           const loP = Math.max(1, Number(c.lo)-250), hiP = Number(c.hi)+250;
@@ -811,8 +812,8 @@ function renderSummaryDomainPanels(r){
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-1 px-2">Gene (ID)</th><th class="py-1 px-2">Cervical &beta; (adj p)</th><th class="py-1 px-2">Cervical SOD1/FUS p</th>
-                <th class="py-1 px-2">Cervical Tail %</th><th class="py-1 px-2">Lumbar &beta; (adj p)</th><th class="py-1 px-2">Motor Cortex &beta; (adj p)</th>
+                <th scope="col" class="py-1 px-2">Gene (ID)</th><th scope="col" class="py-1 px-2">Cervical &beta; (adj p)</th><th scope="col" class="py-1 px-2">Cervical SOD1/FUS p</th>
+                <th scope="col" class="py-1 px-2">Cervical Tail %</th><th scope="col" class="py-1 px-2">Lumbar &beta; (adj p)</th><th scope="col" class="py-1 px-2">Motor Cortex &beta; (adj p)</th>
               </tr></thead>
               <tbody class="divide-y divide-[var(--card-border)]">${cmpRows}</tbody>
             </table>
@@ -995,9 +996,9 @@ function renderDossierMain(){
     </div>
     <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-        <th class="py-1.5 px-2">Primary Source &amp; Accessions</th><th class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
-        <th class="py-1.5 px-2">Cohort &amp; Case/Control N</th><th class="py-1.5 px-2">Assay &amp; Adjusted Contrast</th>
-        <th class="py-1.5 px-2">Effect Estimate</th><th class="py-1.5 px-2">p / Adjusted FDR</th>
+        <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
+        <th scope="col" class="py-1.5 px-2">Cohort &amp; Case/Control N</th><th scope="col" class="py-1.5 px-2">Assay &amp; Adjusted Contrast</th>
+        <th scope="col" class="py-1.5 px-2">Effect Estimate</th><th scope="col" class="py-1.5 px-2">p / Adjusted FDR</th>
       </tr></thead>
       <tbody class="divide-y divide-[var(--card-border)]">${evRows.map(e=>{
         const gCtx = e.gene || r.id;

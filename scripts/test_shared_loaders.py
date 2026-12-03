@@ -2778,8 +2778,8 @@ def main() -> None:
         }
     }
     _ok_tr70 = [
-        {"nct_id": "NCT00000001", "official_title": "T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "PORTFOLIO_CATALYST", "lock_schema_version": "2.5.0"},
-        {"nct_id": "NCT00000002", "official_title": "T2", "overall_status": "COMPLETED", "phases": "PHASE3", "enrollment": "200", "has_results": "true", "primary_completion_date": "2025-12", "completion_date": "2026-01", "last_update_post_date": "2026-11", "sponsor": "S2", "affected_eals_ids": "EALS-057", "trial_role": "PORTFOLIO_BENCHMARK_OR_HISTORY", "lock_schema_version": "2.5.0"},
+        {"nct_id": "NCT00000001", "official_title": "T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"},
+        {"nct_id": "NCT00000002", "official_title": "T2", "overall_status": "COMPLETED", "phases": "PHASE3", "enrollment": "200", "has_results": "true", "primary_completion_date": "2025-12", "completion_date": "2026-01", "last_update_post_date": "2026-11", "sponsor": "S2", "affected_eals_ids": "EALS-057", "trial_role": "PORTFOLIO_BENCHMARK_OR_HISTORY", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"},
     ]
     assert _vctl70(_ok_tr70, _lock70, {"EALS-001", "EALS-057"}) == [], _vctl70(_ok_tr70, _lock70, {"EALS-001", "EALS-057"})
     _bad_tr70 = [dict(_ok_tr70[0], affected_eals_ids="EALS-999")]

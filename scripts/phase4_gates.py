@@ -1098,8 +1098,8 @@ def verify_phase4_gates(
             v25_live_anchors = [
                 {"label": "UPD12_cfap_beta", "kind": "signed_float", "regex": r"rs75087725\s+\(p\.V58L,\s+beta=([+-]?[0-9.]+)", "expected": 0.4179, "tol": 0.0005},
                 {"label": "UPD12_cfap_or", "kind": "signed_float", "regex": r"pLoF\s+burden\s+\(OR=([0-9.]+)", "expected": 7.17, "tol": 0.01},
-                {"label": "UPD11_trials_192", "kind": "exact_int", "regex": r"(\d+)\s+verified\s+NCTs", "expected": 192},
-                {"label": "UPD10_glia_228_331", "kind": "fraction", "regex": r"donor-level\s+\((\d+)/(\d+)\)", "expected_num": 228, "expected_den": 331},
+                {"label": "UPD11_trials_192", "kind": "exact_int", "regex": r"(\d+)\s+verified\s+(?:NCTs|trials)", "expected": 192},
+                {"label": "UPD10_glia_228_331", "kind": "fraction", "regex": r"(?:donor-level|donor\s+prevalence)\s+\((\d+)/(\d+)\)", "expected_num": 228, "expected_den": 331},
                 {"label": "UPD09_nlr_beta", "kind": "signed_float", "regex": r"Neutrophil-to-lymphocyte\s+ratio\s+rises\s+\(beta=([+-]?[0-9.]+)", "expected": 0.503, "tol": 0.002},
                 {"label": "UPD09_cfdna_0_24874", "kind": "fraction", "regex": r"yields\s+(\d+)/([0-9,]+)\s+Welch\s+FDR\s+hits", "expected_num": 0, "expected_den": 24874},
                 {"label": "UPD07_mirocals_dmax", "kind": "exact_int", "regex": r"150\s+interim\s+and\s+(\d+)\s+final\s+deaths", "expected": 249},

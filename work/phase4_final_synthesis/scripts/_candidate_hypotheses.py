@@ -1,4 +1,4 @@
-"""Verified 1-2 sentence Candidate & Biological Hypothesis summaries for all 55 ExploreALS v1.5 portfolio entries."""
+"""Evergreen 1-2 sentence biological hypothesis summaries for all 57 ExploreALS portfolio entries."""
 from __future__ import annotations
 
 CANDIDATE_HYPOTHESES: dict[str, str] = {
@@ -75,8 +75,8 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Distinct from systemic C3/C5 complement blockade, this exploratory hypothesis tests whether CNS-restricted, half-life-extended intrathecal C1q blockade protects vulnerable motor synapses without depleting systemic serum C1q or protective spinal C-boutons."
     ),
     "C019": (
-        "EALS-019 evaluates two distinct JAK/TYK2 arms. Arm A (oral baricitinib 2-4 mg QD, CHEMBL2105759) is excluded on CNS PK and safety limits (3.804 nM ALS CSF vs. ~35-50 nM cellular IC50, ~90% modeled peripheral TPO-JAK2 occupancy, FDA thrombosis boxed warning, and flat NfL/CCL2 in NADALS NCT05189106). "
-        "The active Tier 4 Parked arm (Arm B) tests brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors (e.g., BHV-8000, Parkinson-only NCT06976268 with 0 ALS trials as of Dec 2026) gated on preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
+        "JAK1 and TYK2 mediate pro-inflammatory microglial interferon and cytokine signaling (IL-6, IFN-alpha, IL-23), whereas neuronal JAK2 supports survival and peripheral JAK2 governs thrombopoiesis. "
+        "Separating oral baricitinib (2-4 mg daily, limited by low CSF penetration and thrombosis risk) from untested brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors, this hypothesis tests whether CNS-selective neuroimmune blockade attenuates glial toxicity while preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
         "Apilimod (CHEMBL4297643; clinical dimesylate salt AIT-101) is a potent lipid kinase inhibitor of endolysosomal PIKfyve (ENSG00000115020), which synthesizes PI(3,5)P2 to regulate autophagosome-lysosome fusion and unconventional secretory clearance. "
@@ -148,7 +148,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-04": (
         "CELF5 (ENSG00000161082) encodes a brain- and motor-system-restricted CUGBP Elav-like RNA-binding factor that regulates neuron-specific alternative splicing. "
-        "Depletion of nuclear TDP-43 induces inclusion of a conditional 108-bp nonsense-mediated-decay cryptic exon. Differential CELF5 splicing is also reported at LeafCutter cluster chr19:clu_25763_+ (Table 6 row 228) in Australian ID-MND sporadic ALS patient iPSC motor neurons, where unreported cluster coordinates leave overlap with this specific junction unresolved; intrathecal steric splice-switching aims to prevent secondary RNA-processing collapse downstream of TDP-43 loss."
+        "Depletion of nuclear TDP-43 induces inclusion of a conditional 108-bp nonsense-mediated-decay cryptic exon. Differential CELF5 splicing is also reported at LeafCutter cluster chr19:clu_25763_+ (Bye 2025 Supplementary Table 6) in Australian ID-MND sporadic ALS patient iPSC motor neurons, where unreported cluster coordinates leave overlap with this specific junction unresolved; intrathecal steric splice-switching aims to prevent secondary RNA-processing collapse downstream of TDP-43 loss."
     ),
     "DN-05": (
         "PRUNE2 (ENSG00000106772) encodes a large BNIP2-homology neuronal protein whose C-terminal BCH domain is homologous to RhoA-inhibiting BNIP2-XL in cell-line models (PMID:18445682). "
@@ -160,7 +160,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-07": (
         "TRAPPC12 (ENSG00000171853) encodes an outer subunit of the TRAPPIII tethering complex involved in ER-to-Golgi transport and autophagosome assembly (recessive PEBAS OMIM 617669) upstream of YKT6. "
-        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0% in TDP-43-KD) functions as an internal 13-exon cassette, and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+, Table 6 row 280; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified). Steric dual-site 3'-splice-site blockade via lead Pass-Clean Window #3 at chr2:3457781-3457800(+) tests whether selective full-length trafficking rescue is achievable."
+        "Gene-level TDP-43 Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0% in TDP-43-KD) functions as an internal 13-exon cassette, and an unlocalized sALS iPSC-MN TRAPPC12 splice cluster (chr2:clu_29117_+ in Bye 2025 Supplementary Table 6; coordinates unreported) accompany high basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP baseline, PMID:41120751; isoform-resolved full-length protein loss unverified). Steric dual-site 3'-splice-site blockade via lead Pass-Clean Window #3 at chr2:3457781-3457800(+) tests whether selective full-length trafficking rescue is achievable."
     ),
     "DN-08": (
         "ELK1 (ENSG00000126767, non-PAR Xp11.23) encodes an ERK-responsive ETS transcription factor with compartment-dependent roles: nuclear SRF co-activation supports neuronal survival, whereas dendritic ELK1 translation promotes apoptosis. "
@@ -208,7 +208,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "DN-19": (
         "L-Serine is an obligate substrate of serine palmitoyltransferase proposed to competitively suppress neurotoxic 1-deoxysphingolipids in sporadic ALS, whereas specific gain-of-function SPTLC1/SPTLC2 ALS variants impair ORMDL feedback and motivate a proposed prospective genetic/sphingolipid screening safeguard (PMID:34059824; PMID:43025655). "
-        "Because fixed 2.5 uM library screening adds only +0.625% atop ~400 uM basal media L-serine and zero randomized placebo-controlled sporadic ALS trials have completed as of Nov 2026 (NCT01835782; NCT03580616), this exploratory hypothesis tests physiological low-serine dose-response and biomarker-monitored supplementation."
+        "Because fixed 2.5 uM library screening adds only +0.625% atop ~400 uM basal media L-serine and zero randomized placebo-controlled sporadic ALS trials have completed as of Dec 2026 (NCT01835782; NCT03580616), this exploratory hypothesis tests physiological low-serine dose-response and biomarker-monitored supplementation."
     ),
     "L01": (
         "CGAS (ENSG00000164430, UniProt Q8N884) encodes cyclic GMP-AMP synthase, the upstream cytosolic DNA sensor activated by TDP-43-triggered mitochondrial DNA leakage (PMID:33031745) and nuclear DNA damage/retroelement cDNA to synthesize 2'3'-cGAMP and engage STING1 while sparing cell-autonomous neuronal TBK1-IFN-beta-PSMB8 clearance of monomeric TDP-43 (PMID:42834122). "
@@ -227,7 +227,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "This exploratory gene-augmentation hypothesis tests whether graded intrathecal ssAAV restoration of wild-type DNAJC7 (494 aa) clears TDP-43 proteotoxic stress in both variant carriers and sporadic motor neurons without triggering J-domain stoichiometry toxicity."
     ),
     "L05": (
-        "CFAP410 (C21ORF2, ENSG00000160226, UniProt O43822) encodes a compact 256-aa ciliary basal-body and DNA-damage-response adaptor partnering with NEK1; replicated EUR ALS GWAS rs75087725 (p.V58L) and concordant ultra-rare pLoF burden anchor its human genetic link alongside 3-region NYGC CNS downregulation. "
-        "This exploratory restoration hypothesis tests whether graded intrathecal CpG-free ssAAV delivery of the 768-bp CFAP410 coding sequence rescues primary cilia and DNA-damage repair in motor neurons while clearing the p.V58L hyper-stabilization stoichiometry and autosomal-recessive ciliopathy safety boundaries."
+        "CFAP410 (C21ORF2, ENSG00000160226, UniProt O43822) encodes a compact 256-amino-acid ciliary basal-body and DNA-damage-response adaptor that partners with NEK1 to maintain primary cilia and genome stability. "
+        "Backed by replicated GWAS and ultra-rare loss-of-function ALS genetics, this exploratory hypothesis tests whether titrated intrathecal CpG-free single-stranded AAV delivery of the 768-bp CFAP410 coding sequence rescues motor-neuron ciliary and DNA-repair defects within recessive ciliopathy and p.V58L protein-stabilization dosage limits."
     ),
 }

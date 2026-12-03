@@ -150,11 +150,11 @@ __HOME_MONO_PILLS__
           <table class="w-full text-left border-collapse text-xs">
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-1.5 px-2 font-medium">Dossier(s)</th>
-                <th class="py-1.5 px-2 font-medium">Domain</th>
-                <th class="py-1.5 px-2 font-medium">Standard Field Assumption</th>
-                <th class="py-1.5 px-2 font-medium">Verified Re-Analysis Finding</th>
-                <th class="py-1.5 px-2 font-medium">Prospective Validation Rule</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Dossier(s)</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Domain</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Standard Field Assumption</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Verified Re-Analysis Finding</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Prospective Validation Rule</th>
               </tr>
             </thead>
             <tbody id="contrasts-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
@@ -212,14 +212,14 @@ __HOME_MONO_PILLS__
             <table class="w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th class="py-2 px-2 font-medium whitespace-nowrap"><abbr title="Translational Priority Rank / Genetic &amp; Pathology Evidence Rank">Prio / Evid</abbr></th>
-                  <th class="hidden sm:table-cell py-2 px-1.5 font-medium">ID</th>
-                  <th class="py-2 px-2 font-medium">Program / Gene / Drug</th>
-                  <th class="py-2 px-1.5 font-medium">Verdict</th>
-                  <th class="hidden lg:table-cell py-2 px-1.5 font-medium">Tier</th>
-                  <th class="hidden sm:table-cell py-2 px-1.5 font-medium">Stage</th>
-                  <th class="hidden sm:table-cell py-2 px-1.5 font-medium text-right" title="Open Validation Steps">Steps</th>
-                  <th class="py-2 px-2 font-medium text-right">Report</th>
+                  <th scope="col" class="py-2 px-2 font-medium whitespace-nowrap"><abbr title="Translational Priority Rank / Genetic &amp; Pathology Evidence Rank">Prio / Evid</abbr></th>
+                  <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium">ID</th>
+                  <th scope="col" class="py-2 px-2 font-medium">Program / Gene / Drug</th>
+                  <th scope="col" class="py-2 px-1.5 font-medium">Verdict</th>
+                  <th scope="col" class="hidden lg:table-cell py-2 px-1.5 font-medium">Tier</th>
+                  <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium">Stage</th>
+                  <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium text-right" title="Open Validation Steps">Steps</th>
+                  <th scope="col" class="py-2 px-2 font-medium text-right">Report</th>
                 </tr>
               </thead>
               <tbody id="p-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
@@ -274,11 +274,11 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <table class="w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th class="py-2 px-1.5 font-medium">#</th>
-                  <th class="py-2 px-2 font-medium">Gene &amp; Window</th>
-                  <th class="py-2 px-2 font-medium" title="1-based closed GRCh38 span · length · modeled Tm · max AlphaGenome AVI Phred">GRCh38 Coordinate</th>
-                  <th class="hidden xl:table-cell py-2 px-2 font-medium">Cis-Mechanism</th>
-                  <th class="py-2 px-2 font-medium text-right">Off-Target Verdict</th>
+                  <th scope="col" class="py-2 px-1.5 font-medium">#</th>
+                  <th scope="col" class="py-2 px-2 font-medium">Gene &amp; Window</th>
+                  <th scope="col" class="py-2 px-2 font-medium" title="1-based closed GRCh38 span · length · modeled Tm · max AlphaGenome AVI Phred">GRCh38 Coordinate</th>
+                  <th scope="col" class="hidden xl:table-cell py-2 px-2 font-medium">Cis-Mechanism</th>
+                  <th scope="col" class="py-2 px-2 font-medium text-right">Off-Target Verdict</th>
                 </tr>
               </thead>
               <tbody id="iv-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
@@ -372,9 +372,9 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <table class="w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th class="py-1.5 px-2 font-medium">Cluster &amp; Datasets</th>
-                  <th class="py-1.5 px-2 font-medium">Participant Overlap &amp; Unit Rule</th>
-                  <th class="py-1.5 px-2 font-medium">Canonical Statistical Model</th>
+                  <th scope="col" class="py-1.5 px-2 font-medium">Cluster &amp; Datasets</th>
+                  <th scope="col" class="py-1.5 px-2 font-medium">Participant Overlap &amp; Unit Rule</th>
+                  <th scope="col" class="py-1.5 px-2 font-medium">Canonical Statistical Model</th>
                 </tr>
               </thead>
               <tbody id="rep-overlap-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
@@ -391,7 +391,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Evidence SHA-256 &amp; Formulas</button>
           <button type="button" data-rep-mode="trials" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Clinical Trials (__N_TRIALS__)</button>
         </div>
-        <input id="rep-search" aria-label="Search replication workbench" type="text" placeholder="Search Run ID, Dataset ID, NCT, sponsor, candidate, formula, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="rep-search" aria-label="Search replication workbench" type="text" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         <span id="rep-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PIPELINES__ / __N_PIPELINES__</span>
@@ -428,8 +428,8 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <button type="button" data-dl-reg="datasets" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_DATASETS__ Datasets SHA-256 (CSV)</button>
             <button type="button" data-dl-reg="runs" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_RUNS__ Runs + __N_MONO__ Flagship (CSV)</button>
             <button type="button" data-dl-reg="overlap" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_OVERLAP__ Cohort Overlaps (CSV)</button>
-            <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Updates (__N_UPD__ CSV)</button>
-            <button type="button" data-dl-reg="trials" title="Download all __N_TRIALS__ ClinicalTrials.gov records (NCT ID, title, status, phase, enrollment, results flag, dates, sponsor, linked EALS accessions, and trial role)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Clinical Trials (__N_TRIALS__ CSV)</button>
+            <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Research Log (__N_UPD__ CSV)</button>
+            <button type="button" data-dl-reg="trials" title="Download all __N_TRIALS__ ClinicalTrials.gov records (NCT ID, title, status, phase, enrollment, results flag, dates, sponsor, linked EALS accessions, trial role, indication scope, and verification date)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Clinical Trials (__N_TRIALS__ CSV)</button>
             <button type="button" data-dl-reg="json_all" class="px-2.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">&darr; Full Provenance Bundle (JSON)</button>
           </div>
         </div>
@@ -473,7 +473,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <div class="flex items-center gap-2 ml-auto">
             <span id="upd-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__UPD_COUNT__</span>
-            <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">&darr; Updates (CSV)</button>
+            <button type="button" data-dl-reg="updates" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">&darr; Research Log (CSV)</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -510,7 +510,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--warning)]">Preclinical Research Notice &amp; AI-Assisted Workflow Disclosure</div>
-          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS v2.5 is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
+          <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
           <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across __N_DATASETS__ open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>
         </div>
       </div>
@@ -562,12 +562,12 @@ def render_explorer_html_shell(
     n_cis = len(cis_list) if cis_list else 35
     n_runs_val = n_runs if n_runs is not None else max(0, n_pipelines - 8)
     n_sub = len(sub_rows) if sub_rows is not None else 18
-    n_ovl = len(ovl_rows) if ovl_rows is not None else 8
-    n_ev_stat = len(stat_rows) if stat_rows else 210
-    n_ev_ds = sum(1 for s in stat_rows if s.get("anchor_type") == "STAGED_DATASET") if stat_rows else 139
+    n_ovl = len(ovl_rows) if ovl_rows is not None else 14
+    n_ev_stat = len(stat_rows) if stat_rows else 212
+    n_ev_ds = sum(1 for s in stat_rows if s.get("anchor_type") == "STAGED_DATASET") if stat_rows else 141
     n_ev_api = sum(1 for s in stat_rows if s.get("anchor_type") == "CACHED_API_SNAPSHOT") if stat_rows else 57
     n_ev_mod = sum(1 for s in stat_rows if s.get("anchor_type") == "DETERMINISTIC_MODEL_OUTPUT") if stat_rows else 14
-    n_unique_files = len({s.get("anchor_relpath", "") for s in stat_rows if s.get("anchor_relpath")}) if stat_rows else 50
+    n_unique_files = len({s.get("anchor_relpath", "") for s in stat_rows if s.get("anchor_relpath")}) if stat_rows else 51
     n_bundled_sha = n_ev_api + n_ev_mod
     n_ds_actual = len(ds_rows) if ds_rows else n_datasets
     n_ext_ds = max(0, n_ds_actual - 2)

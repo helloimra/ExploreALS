@@ -1,4 +1,4 @@
-"""Build sanitized JSON payloads (DATA_RUNS [8 Flagship + 50 Runs], DATA_DATASETS [40], DATA_FORMULAS [194], DATA_OVERLAP [8]) for Tab 4."""
+"""Build sanitized JSON payloads (DATA_RUNS [8 Flagship + 57 Runs], DATA_DATASETS [46], DATA_FORMULAS [212], DATA_OVERLAP [14]) for Tab 4."""
 from __future__ import annotations
 
 import re
@@ -111,7 +111,7 @@ def build_replication_payloads(
             run_cands[rid].append(cid)
 
     js_runs: list[dict] = [
-        {"id": fid, "grp": grp, "script": sc, "out": "Terminal verification table (rtol=1e-4)", "ds": ds, "cands": cands, "sum": clean_rep_text(sm), "flag": True}
+        {"id": fid, "grp": grp, "script": sc, "out": "Terminal verification table (rtol=1e-4)", "ds": ds, "cands": cands, "sum": clean_rep_text(sm), "flag": True, "liv": False}
         for fid, grp, sc, ds, cands, sm in FLAGSHIP_DEFS
     ]
     ds_extra_cands: dict[str, list[str]] = {}
@@ -135,6 +135,7 @@ def build_replication_payloads(
             "cands": ";".join(rc_list),
             "sum": clean_rep_text(r["summary"]),
             "flag": False,
+            "liv": bool(re.fullmatch(r"RUN-P4-(?:00[7-9]|0[1-9]\d|[1-9]\d\d)", rid)),
         })
 
     def _merge_ds_cands(ds_id: str, raw_cands: str) -> str:

@@ -17,6 +17,7 @@ for p in (SCRIPTS_DIR, SCRIPT_DIR):
 
 from _living_v25_post_v24_specs import LIVING_CANDIDATE_L05, LIVING_V25_EVIDENCE_ROWS  # noqa: E402
 from _public_taxonomy import deaudit_prose  # noqa: E402
+from _v1_2_manifest_specs import COHORT_OVERLAP_CLUSTERS  # noqa: E402
 from verify_carbon_als import sha256_path  # noqa: E402
 
 LIVING_CAND_COLS = [
@@ -95,10 +96,10 @@ def main() -> None:
         "sha256": f_sha,
         "relevant_candidates": "L05",
         "description": (
-            "Experimental 1.50A X-ray structure of human CFAP410 C-terminal basal-body tetrameric helical "
-            "bundle (PDB 8AXR, aa 213-245 construct, 60 modeled residues across chains A/B [CA aa 214-244], "
-            "PMID:39255848) paired with AlphaFold DB v6 full-length CFAP410 (AF-O43822-F1, UniProt O43822, "
-            "256 aa, Val58 pLDDT 94.00, global 77.62 / CA-mean 77.65)"
+            "Experimental 1.50 \u00c5 X-ray structure of human CFAP410 C-terminal basal-body tetrameric helical "
+            "bundle (PDB 8AXR, UniProt aa 213-245 construct, 60 modeled residues across chains A/B [UniProt "
+            "aa 215-245; PDB author 214-244], PMID:39255848) paired with AlphaFold DB v6 full-length CFAP410 "
+            "(AF-O43822-F1, UniProt O43822, 256 aa, Val58 pLDDT 94.00, global 77.62)"
         ),
         "redistribution_tier": "TIER_A_OPEN_REDISTRIBUTABLE",
         "canonical_fetch_url_or_instructions": "https://files.rcsb.org/download/8AXR.cif ; https://alphafold.ebi.ac.uk/files/AF-O43822-F1-model_v6.cif",
@@ -140,8 +141,13 @@ def main() -> None:
     lev_rows.extend({k: deaudit_prose(v) for k, v in row.items()} for row in LIVING_V25_EVIDENCE_ROWS)
     _write_csv(lev_fp, LIVING_EV_COLS, lev_rows)
 
+    # 5. Synchronize cohort_overlap_map.csv (14 verified participant-overlap clusters)
+    ovl_cols = list(COHORT_OVERLAP_CLUSTERS[0].keys())
+    _write_csv(REG_DIR / "cohort_overlap_map.csv", ovl_cols, COHORT_OVERLAP_CLUSTERS)
+
     print(
         f"PASS 12_register_living_intake_v25: datasets={len(ds_rows)}, "
+        f"overlap_clusters={len(COHORT_OVERLAP_CLUSTERS)}, "
         f"living_candidates={len(lc_rows)}, living_evidence={len(lev_rows)}"
     )
 

@@ -70,6 +70,47 @@ function renderRepOverlap(){
   }).join('');
 }
 
+const TRIAL_STATUS_LABELS = {
+  RECRUITING: 'Recruiting',
+  NOT_YET_RECRUITING: 'Not yet recruiting',
+  ACTIVE_NOT_RECRUITING: 'Active, not recruiting',
+  ENROLLING_BY_INVITATION: 'Enrolling by invitation',
+  COMPLETED: 'Completed',
+  TERMINATED: 'Terminated',
+  WITHDRAWN: 'Withdrawn',
+  SUSPENDED: 'Suspended',
+  UNKNOWN: 'Unknown status',
+  AVAILABLE: 'Available',
+  NO_LONGER_AVAILABLE: 'No longer available',
+};
+function fmtTrialStatus(st){
+  if(!st) return 'Unknown';
+  if(TRIAL_STATUS_LABELS[st]) return TRIAL_STATUS_LABELS[st];
+  const s = String(st).toLowerCase().replace(/_/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function fmtTrialPhase(ph){
+  if(!ph || ph === 'NA' || ph === 'NOT_APPLICABLE') return 'N/A';
+  const parts = String(ph).split(/[;/]+/).map(p => {
+    const t = p.trim();
+    if(!t || t === 'NA' || t === 'NOT_APPLICABLE') return '';
+    if(t === 'EARLY_PHASE1') return 'Early Phase 1';
+    const m = /^PHASE(\d)$/.exec(t);
+    return m ? ('Phase ' + m[1]) : t.replace(/_/g, ' ');
+  }).filter(Boolean);
+  if(!parts.length) return 'N/A';
+  if(parts.length === 2 && parts[0].startsWith('Phase ') && parts[1].startsWith('Phase ')){
+    return 'Phase ' + parts[0].slice(6) + '/' + parts[1].slice(6);
+  }
+  return parts.join(' / ');
+}
+function fmtTrialScope(ind){
+  if(ind === 'ALS_CLINICAL') return 'ALS Clinical';
+  if(ind === 'HEALTHY_VOLUNTEER_PK_PD') return 'Healthy-Volunteer PK/PD';
+  if(ind === 'NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR') return 'Non-ALS Comparator';
+  return ind ? String(ind).replace(/_/g, ' ') : '';
+}
+
 function getRepFilterDefs(mode){
   if(mode === 'runs'){
     const runs = (typeof DATA_RUNS !== 'undefined') ? DATA_RUNS : [];
@@ -107,16 +148,18 @@ function getRepFilterDefs(mode){
     const tr = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
     const activeSet = new Set(['RECRUITING', 'NOT_YET_RECRUITING', 'ACTIVE_NOT_RECRUITING', 'ENROLLING_BY_INVITATION', 'AVAILABLE']);
     const actCnt = tr.filter(t => activeSet.has(t.st)).length;
+    const linkCnt = tr.filter(t => t.eals && t.eals !== 'NONE').length;
     const resCnt = tr.filter(t => t.res === 'true').length;
-    const catCnt = tr.filter(t => t.role === 'PORTFOLIO_CATALYST').length;
+    const rdCnt = tr.filter(t => t.role === 'ACTIVE_PORTFOLIO_READOUT').length;
     const futCnt = tr.filter(t => t.role === 'SAFETY_OR_FUTILITY_BENCHMARK').length;
     return {
       lbl: 'Trial Filter:',
       opts: [
         {v:'ALL', opt:`Clinical Trials: All (${tr.length})`, pill:`All Trials (${tr.length})`},
         {v:'ACTIVE', opt:`Active / Recruiting (${actCnt})`, pill:`Active / Recruiting (${actCnt})`},
+        {v:'PORTFOLIO_LINKED', opt:`Portfolio-Linked (${linkCnt})`, pill:`Portfolio-Linked (${linkCnt})`},
         {v:'RESULTS', opt:`Posted Results (${resCnt})`, pill:`Posted Results (${resCnt})`},
-        {v:'PORTFOLIO_CATALYST', opt:`Portfolio Catalysts (${catCnt})`, pill:`Portfolio Catalysts (${catCnt})`},
+        {v:'ACTIVE_PORTFOLIO_READOUT', opt:`Active Portfolio Readouts (${rdCnt})`, pill:`Portfolio Readouts (${rdCnt})`},
         {v:'SAFETY_OR_FUTILITY_BENCHMARK', opt:`Safety / Futility Benchmarks (${futCnt})`, pill:`Safety / Futility (${futCnt})`}
       ]
     };
@@ -180,7 +223,7 @@ function formatRepMult(f){
 
 function hasPositiveRep3D(f){
   const arel = String(f.arel || '');
-  if(/\.(?:cif|pdb)(?:\.gz)?$/i.test(arel) || /(?:^|\/)(?:pdb|afdb|phase2_pdb|phase3b_pdb|phase4_pdb|phase5_pdb)(?:\/|$)/i.test(arel)) return true;
+  if(/\.(?:cif|pdb)(?:\.gz)?$/i.test(arel) || /(?:^|\/)(?:pdb|afdb|phase\d+[a-z]?_pdb|phase\d+[a-z]?_cfap410)(?:\/|$)/i.test(arel)) return true;
   const meta = String(f.con || '') + ' ' + String(f.mod || '') + ' ' + String(f.est || '');
   return /\bPDB[:\s_]+[0-9][A-Za-z0-9]{3}\b/.test(meta) || /\bAF-[A-Z0-9]{6,10}-F\d+\b/.test(meta) || /\b(?:cryo-em|x-ray\s+crystal|alphafold)\b/i.test(meta);
 }
@@ -230,7 +273,7 @@ function renderReplicationWorkbench(){
     });
     if(!items.some(x=>x.id===selectedRepKey) && items.length) selectedRepKey = items[0].id;
     document.getElementById('rep-count').textContent = `${items.length} / ${DATA_RUNS.length}`;
-    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 px-2.5 font-medium">Run ID</th><th class="py-2 px-2 font-medium">Workflow / Monograph</th><th class="py-2 px-2 font-medium">Canonical Script</th><th class="py-2 px-2 font-medium">Inputs</th></tr>';
+    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2.5 font-medium">Run ID</th><th scope="col" class="py-2 px-2 font-medium">Workflow / Monograph</th><th scope="col" class="py-2 px-2 font-medium">Canonical Script</th><th scope="col" class="py-2 px-2 font-medium">Inputs</th></tr>';
     const emptyRow = '<tr><td colspan="4" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching items. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(r => {
       const sel = r.id === selectedRepKey;
@@ -251,7 +294,7 @@ function renderReplicationWorkbench(){
     });
     if(!items.some(x=>x.id===selectedRepKey) && items.length) selectedRepKey = items[0].id;
     document.getElementById('rep-count').textContent = `${items.length} / ${DATA_DATASETS.length}`;
-    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 px-2.5 font-medium">Dataset ID</th><th class="py-2 px-2 font-medium">Domain &amp; Size</th><th class="py-2 px-2 font-medium">Legal Tier</th><th class="py-2 px-2 font-medium">SHA-256</th></tr>';
+    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2.5 font-medium">Dataset ID</th><th scope="col" class="py-2 px-2 font-medium">Domain &amp; Size</th><th scope="col" class="py-2 px-2 font-medium">Legal Tier</th><th scope="col" class="py-2 px-2 font-medium">SHA-256</th></tr>';
     const emptyDsRow = '<tr><td colspan="4" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching datasets. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(d => {
       const sel = d.id === selectedRepKey;
@@ -268,60 +311,78 @@ function renderReplicationWorkbench(){
     const activeSet = new Set(['RECRUITING', 'NOT_YET_RECRUITING', 'ACTIVE_NOT_RECRUITING', 'ENROLLING_BY_INVITATION', 'AVAILABLE']);
     items = trAll.filter(t => {
       if(fv === 'ACTIVE' && !activeSet.has(t.st)) return false;
+      else if(fv === 'PORTFOLIO_LINKED' && (!t.eals || t.eals === 'NONE')) return false;
       else if(fv === 'RESULTS' && t.res !== 'true') return false;
-      else if((fv === 'PORTFOLIO_CATALYST' || fv === 'SAFETY_OR_FUTILITY_BENCHMARK') && t.role !== fv) return false;
+      else if((fv === 'ACTIVE_PORTFOLIO_READOUT' || fv === 'SAFETY_OR_FUTILITY_BENCHMARK') && t.role !== fv) return false;
       if(!q) return true;
-      const eIds = (t.eals && t.eals !== 'EXTERNAL_WATCH') ? t.eals.split(';').filter(Boolean) : [];
-      return queryMatchesIdOrText(eIds, q, t.nct+' '+t.ttl+' '+t.st+' '+t.ph+' '+t.sp+' '+t.eals+' '+t.role+' '+(t.pcd||'')+' '+(t.cd||''));
+      const eIds = (t.eals && t.eals !== 'NONE') ? t.eals.split(';').filter(Boolean) : [];
+      return queryMatchesIdOrText(eIds, q, t.nct+' '+t.ttl+' '+t.st+' '+fmtTrialStatus(t.st)+' '+t.ph+' '+fmtTrialPhase(t.ph)+' '+t.sp+' '+t.eals+' '+t.role+' '+(t.ind||'')+' '+fmtTrialScope(t.ind)+' '+(t.pcd||'')+' '+(t.cd||''));
     });
-    const normDt = d => {
+    const normDt = (d, forDesc=false) => {
       const s = String(d || '').trim();
       if(!s) return '';
-      return s.length === 7 ? s + '-01' : (s.length === 4 ? s + '-01-01' : s);
+      if(s.length === 7) return s + (forDesc ? '-31' : '-01');
+      if(s.length === 4) return s + (forDesc ? '-12-31' : '-01-01');
+      return s;
     };
-    const dateKey = t => normDt(t.pcd || t.cd || '');
+    const dateKey = (t, forDesc=false) => normDt(t.pcd || t.cd || '', forDesc);
     if(repTrialSort === 'date_desc' || repTrialSort === 'date_asc'){
+      const isDesc = repTrialSort === 'date_desc';
       items = items.slice().sort((a, b) => {
-        const ka = dateKey(a), kb = dateKey(b);
+        if(isDesc){
+          const wa = a.st === 'WITHDRAWN' ? 1 : 0;
+          const wb = b.st === 'WITHDRAWN' ? 1 : 0;
+          if(wa !== wb) return wa - wb;
+        }
+        const ka = dateKey(a, isDesc), kb = dateKey(b, isDesc);
         if(!ka && !kb) return a.nct.localeCompare(b.nct);
         if(!ka) return 1;
         if(!kb) return -1;
-        const cmp = repTrialSort === 'date_desc' ? kb.localeCompare(ka) : ka.localeCompare(kb);
+        const cmp = isDesc ? kb.localeCompare(ka) : ka.localeCompare(kb);
         return cmp || a.nct.localeCompare(b.nct);
       });
     }
     if(!items.some(x=>x.nct===selectedRepKey) && items.length) selectedRepKey = items[0].nct;
     document.getElementById('rep-count').textContent = `${items.length} / ${trAll.length}`;
     const sArr = repTrialSort === 'date_desc' ? ' &darr;' : (repTrialSort === 'date_asc' ? ' &uarr;' : ' &#8597;');
-    const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
-    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 px-2.5 font-medium">NCT ID</th><th class="py-2 px-2 font-medium">Status &amp; Phase</th><th class="py-2 px-2 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout${sArr}</button></th><th class="py-2 px-2 font-medium">Linked Targets &middot; Role</th><th class="py-2 px-2 font-medium text-right">N</th></tr>`;
+    const ariaSort = repTrialSort === 'date_desc' ? 'descending' : (repTrialSort === 'date_asc' ? 'ascending' : 'none');
+    const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (withdrawn trials placed last; click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
+    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col" aria-sort="${ariaSort}" class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout${sArr}</button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
     const emptyTrRow = '<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching clinical trials. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(t => {
       const sel = t.nct === selectedRepKey;
       const isAct = activeSet.has(t.st);
       const stCls = isAct ? 'text-[var(--success)]' : (t.st === 'TERMINATED' || t.st === 'WITHDRAWN' ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]');
       const rawDt = t.pcd || t.cd || '';
-      const isFuture = Boolean(rawDt && normDt(rawDt) >= '2026-12-01');
-      const cdFuture = Boolean(t.cd && normDt(t.cd) >= '2026-12-01');
+      const asofCut = normDt((t.asof || '2026-12-03').slice(0, 7), false);
+      const isFuture = Boolean(rawDt && normDt(rawDt, false) >= asofCut);
+      const cdFuture = Boolean(t.cd && normDt(t.cd, false) >= asofCut);
       const dtDisp = rawDt ? ((isAct && isFuture && t.res !== 'true') ? 'Est. ' + rawDt : rawDt) : (isAct ? 'TBD' : 'N/A');
-      const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'}`;
+      const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'} · Snapshot verified: ${t.asof || '2026-12-03'}`;
       let resSub = '<span class="text-[var(--muted-foreground)]">Unposted</span>';
       if(t.res === 'true'){
         resSub = '<span class="px-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>';
+      } else if(t.st === 'WITHDRAWN'){
+        resSub = '<span class="text-[var(--muted-foreground)]">Withdrawn</span>';
       } else if(isAct){
         if(isFuture) resSub = `<span class="text-[var(--success)]">${t.pcd ? 'Primary est.' : 'Study est.'}</span>`;
         else if(cdFuture && t.cd !== rawDt) resSub = `<span class="text-[var(--success)]">Study est. ${esc(t.cd)}</span>`;
         else if(rawDt) resSub = '<span class="text-[var(--warning)]">Readout pending</span>';
         else resSub = '<span class="text-[var(--muted-foreground)]">Ongoing</span>';
       }
-      const eLbl = t.eals === 'EXTERNAL_WATCH' ? '<span class="text-[var(--muted-foreground)]">External Watch</span>' : `<span class="text-[var(--primary)]">${esc(t.eals.replace(/;/g, ', '))}</span>`;
-      const rShort = t.role === 'PORTFOLIO_CATALYST' ? 'Catalyst' : (t.role === 'SAFETY_OR_FUTILITY_BENCHMARK' ? 'Futility/Safety' : (t.role === 'PORTFOLIO_BENCHMARK_OR_HISTORY' ? 'History' : 'Watch'));
+      const eLbl = (!t.eals || t.eals === 'NONE') ? '<span class="text-[var(--muted-foreground)]">Unlinked</span>' : `<span class="text-[var(--primary)]">${esc(t.eals.replace(/;/g, ', '))}</span>`;
+      const rShort = t.role === 'ACTIVE_PORTFOLIO_READOUT' ? 'Readout' : (t.role === 'SAFETY_OR_FUTILITY_BENCHMARK' ? 'Futility/Safety' : (t.role === 'PORTFOLIO_BENCHMARK_OR_HISTORY' ? 'History' : (t.role === 'EXTERNAL_WATCHLIST' ? 'Watch' : 'Comparator')));
+      const indSub = t.ind === 'NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR'
+        ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">Non-ALS</span></div>'
+        : (t.ind === 'HEALTHY_VOLUNTEER_PK_PD'
+          ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">HV PK/PD</span></div>'
+          : '');
       return `<tr data-rep-select="${esc(t.nct)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
-        <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(t.nct)}</td>
-        <td class="py-1.5 px-2 font-mono text-xs"><span class="${stCls}">${esc(t.st.replace(/_/g, ' '))}</span> &middot; ${esc(t.ph)}</td>
-        <td class="py-1.5 px-2 font-mono tabular-nums text-xs whitespace-nowrap" title="${esc(dtTip)}"><div class="text-[var(--foreground)]">${esc(dtDisp)}</div><div class="mt-0.5">${resSub}</div></td>
-        <td class="py-1.5 px-2 font-mono text-xs">${eLbl} &middot; <span class="text-[var(--muted-foreground)]">${rShort}</span></td>
-        <td class="py-1.5 px-2 font-mono tabular-nums text-xs text-right text-[var(--muted-foreground)] whitespace-nowrap">${esc(t.enr || 'N/A')}</td>
+        <td class="py-1.5 px-2 font-mono font-semibold whitespace-nowrap">${esc(t.nct)}</td>
+        <td class="py-1.5 px-1.5 font-mono text-xs"><div><span class="${stCls}">${esc(fmtTrialStatus(t.st))}</span></div><div class="text-[var(--muted-foreground)] mt-0.5">${esc(fmtTrialPhase(t.ph))}<span class="xl:hidden"> &middot; N=${esc(t.enr || 'N/A')}</span></div></td>
+        <td class="py-1.5 px-1.5 font-mono tabular-nums text-xs whitespace-nowrap" title="${esc(dtTip)}"><div class="text-[var(--foreground)]">${esc(dtDisp)}</div><div class="mt-0.5">${resSub}</div></td>
+        <td class="py-1.5 px-1.5 font-mono text-xs"><div>${eLbl} &middot; <span class="text-[var(--muted-foreground)]">${rShort}</span></div>${indSub}</td>
+        <td class="hidden xl:table-cell py-1.5 px-1.5 font-mono tabular-nums text-xs text-right text-[var(--muted-foreground)] whitespace-nowrap">${esc(t.enr || 'N/A')}</td>
       </tr>`;
     }).join('') : emptyTrRow;
   } else {
@@ -332,7 +393,7 @@ function renderReplicationWorkbench(){
     });
     if(!items.some(x=>x.eid===selectedRepKey) && items.length) selectedRepKey = items[0].eid;
     document.getElementById('rep-count').textContent = `${items.length} / ${DATA_FORMULAS.length}`;
-    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 px-2.5 font-medium">Evidence</th><th class="py-2 px-2 font-medium">Cand &middot; Run</th><th class="py-2 px-2 font-medium">Unit (Donor N)</th><th class="py-2 px-2 font-medium">p / Multiplicity</th></tr>';
+    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2.5 font-medium">Evidence</th><th scope="col" class="py-2 px-2 font-medium">Cand &middot; Run</th><th scope="col" class="py-2 px-2 font-medium">Unit (Donor N)</th><th scope="col" class="py-2 px-2 font-medium">p / Multiplicity</th></tr>';
     const emptyEvRow = '<tr><td colspan="4" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching evidence contrasts. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(f => {
       const sel = f.eid === selectedRepKey;

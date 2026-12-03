@@ -1,4 +1,4 @@
-"""Project frozen registries/subnode_dissection.csv rows into Dossier Standard v3 (NIH IDG TDL + Objective TSA, 0 '/100' scores)."""
+"""Project curated registries/subnode_dissection.csv rows into Dossier Standard v3 (NIH IDG TDL + Objective TSA)."""
 from __future__ import annotations
 
 import re
@@ -40,7 +40,7 @@ SUBNODE_TSA: dict[str, str] = {
 VERDICT_LABELS: dict[str, str] = {
     "KEEP_EXPLORATORY_UNPROVEN": "Keep · Exploratory",
     "KEEP_EXPLORATORY_UNPROVEN (LEAD SUB-NODE)": "Keep · Exploratory (Primary Target)",
-    "KEEP_EXPLORATORY_UNPROVEN (C9-ASYM CLAIM REFUTED)": "Keep · Exploratory (C9-Asym Refuted)",
+    "KEEP_EXPLORATORY_UNPROVEN (C9-ASYM CLAIM REFUTED)": "Keep · Exploratory (C9orf72-Asymmetry Refuted)",
     "KEEP_EXPLORATORY_UNPROVEN_PRIMARY_SUBNODE": "Keep · Exploratory (Primary Subunit)",
     "KEEP_EXPLORATORY_UNPROVEN_SECONDARY_SUBUNIT": "Keep · Exploratory (Secondary Subunit)",
     "RECLASSIFY_BENCHMARK_OR_BIOMARKER": "Reclassify · Fluid Biomarker",
@@ -97,22 +97,22 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
     if gene == "C1QB":
         drug = (
             "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
-            "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
-            "(head-only, PDB 1PK6, 1.85 Å) or IT microglial C1QA/C1QB 2'-O-MOE ASO/di-siRNA (head + collagen-like stalk, "
-            "AF-P02746-F1 mature stalk aa 28-114)."
+            "(serum C1q sink) and unmodified q4w intrathecal Fab washout; advance half-life-extended extracellular-matrix-anchored "
+            "intrathecal anti-globular-C1q Fab/nanobody (head-only, PDB 1PK6, 1.85 \u00c5) or intrathecal microglial C1QA/C1QB "
+            "2'-O-MOE ASO or divalent siRNA (head + collagen-like stalk, AF-P02746-F1 mature stalk aa 28-114)."
         )
     elif gene == "C1QC":
         drug = (
             "Shares the EALS-018.1 (C1QA) CNS C1q delivery and exposure strategy: avoid chronic systemic IV IgG/TfR-IgG "
-            "(serum C1q sink) and unmodified q4w IT Fab washout; advance ECM-anchored HLE IT anti-gC1q Fab/nanobody "
-            "(head-only, PDB 1PK6, 1.85 Å) or IT microglial C1q subunit ASO/di-siRNA (head + collagen-like stalk, "
-            "AF-P02747-F1 mature stalk aa 29-112)."
+            "(serum C1q sink) and unmodified q4w intrathecal Fab washout; advance half-life-extended extracellular-matrix-anchored "
+            "intrathecal anti-globular-C1q Fab/nanobody (head-only, PDB 1PK6, 1.85 \u00c5) or intrathecal microglial C1q subunit "
+            "ASO or divalent siRNA (head + collagen-like stalk, AF-P02747-F1 mature stalk aa 29-112)."
         )
 
     if gene in {"C1QB", "C1QC"}:
         vbody = re.sub(
             r"MERIDIAN \(C3 SC pegcetacoplan ~43\.5 kDa, <0\.1% BBB entry\) did not falsify CNS C1q due to \(a\) peripheral/BBB barrier vs anterior horn and \(b\) C3-independent neuronal C1q RNP/polysome LLPS biology \(Scott-Hewitt et al\., Cell 2024, 10\.1016/j\.cell\.2024\.05\.058 \+ LRP1/CALR\); gated on Lobsiger et al\. \(PNAS 2013, PMID:24170856\) C-bouton safety\.",
-            "Shares the EALS-018.1 (C1QA) MERIDIAN BBB-exclusion, C3-independent neuronal C1q RNP/LLPS biology (Scott-Hewitt et al. 2024), and Lobsiger 2013 C-bouton safety gates.",
+            "Shares the EALS-018.1 (C1QA) MERIDIAN blood-brain-barrier exclusion, C3-independent neuronal C1q ribonucleoprotein phase-separation biology (Scott-Hewitt et al. 2024), and Lobsiger 2013 C-bouton safety gates.",
             vbody,
         )
     vbody = (

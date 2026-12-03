@@ -22,11 +22,14 @@ const REP_ENUM_LABELS = {
   DETERMINISTIC_SENSITIVITY_MODEL: 'Deterministic Sensitivity Model',
   CLINICAL_TRIAL_ENDPOINT: 'Clinical Trial Endpoint',
   SCHEMA_CONCORDANCE_INVARIANT: 'Cross-Portfolio Concordance Check',
-  PORTFOLIO_CATALYST: 'Active Portfolio Catalyst',
+  ACTIVE_PORTFOLIO_READOUT: 'Active Portfolio Readout',
   PORTFOLIO_BENCHMARK_OR_HISTORY: 'Portfolio Benchmark / Historical Trial',
   SAFETY_OR_FUTILITY_BENCHMARK: 'Safety / Futility Benchmark',
   EXTERNAL_WATCHLIST: 'External Watchlist Trial',
   HISTORICAL_OR_COMPARATOR_REFERENCE: 'Historical / Comparator Reference',
+  ALS_CLINICAL: 'ALS Clinical Study',
+  HEALTHY_VOLUNTEER_PK_PD: 'Healthy-Volunteer PK/PD Study',
+  NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR: 'Non-ALS Mechanism / Safety Comparator',
 };
 function fmtRepEnum(v){
   if(!v) return '';
@@ -56,7 +59,7 @@ function renderRepInspector(isEmpty=false){
     const r = DATA_RUNS.find(x => x.id === selectedRepKey) || DATA_RUNS[0];
     if(!r){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching run.</div>'; return; }
     const sLinks = r.script.split(';').filter(Boolean).map(sp => `<div><a href="https://github.com/helloimra/ExploreALS/blob/main/${esc(sp)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono break-all">${esc(sp)} &nearr;</a></div>`).join('');
-    const isLivSynth = /^RUN-P4-0(?:07|08|09|10|11)$/.test(r.id);
+    const isLivSynth = Boolean(r.liv) || /^RUN-P4-(?:00[7-9]|0[1-9]\d|[1-9]\d\d)$/.test(r.id);
     const scopeChip = isLivSynth
       ? `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the ${DATA_DATASETS.length} core staged datasets">Living-Log Registry Synthesis</span>`
       : '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs whitespace-nowrap">Executable Core Pipeline</span>';
@@ -102,13 +105,14 @@ function renderRepInspector(isEmpty=false){
     const trAll = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
     const t = trAll.find(x => x.nct === selectedRepKey) || trAll[0];
     if(!t){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching clinical trial.</div>'; return; }
-    const eChips = (t.eals && t.eals !== 'EXTERNAL_WATCH')
+    const eChips = (t.eals && t.eals !== 'NONE')
       ? t.eals.split(';').filter(Boolean).map(c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)} Dossier &rarr;</button>`).join(' ')
-      : '<span class="text-[var(--muted-foreground)] font-mono">External Watch / Comparator Reference</span>';
+      : '<span class="text-[var(--muted-foreground)] font-mono">Unlinked (External / Comparator Reference)</span>';
     const ctUrl = 'https://clinicaltrials.gov/study/' + encodeURIComponent(t.nct);
+    const scopeChip = t.ind ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${esc(fmtTrialScope(t.ind))}</span>` : '';
     box.innerHTML = `${retBar}
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(t.st.replace(/_/g, ' '))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; Phase: ${esc(t.ph)}</div></div>
+        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}${scopeChip}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; ${esc(fmtTrialPhase(t.ph))} &middot; Verified ${esc(t.asof || '2026-12-03')}</div></div>
         <button type="button" data-copy-sha="${esc(t.nct)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy NCT ID</button>
       </div>
       <div class="space-y-2.5 text-xs">
@@ -248,7 +252,8 @@ function exportRegistryBlob(which){
       nct_id:t.nct, official_title:t.ttl, overall_status:t.st, phases:t.ph,
       enrollment:t.enr, has_results:t.res, primary_completion_date:t.pcd,
       completion_date:t.cd, last_update_post_date:t.lup, sponsor:t.sp,
-      affected_eals_ids:t.eals, trial_role:t.role, lock_schema_version:t.ver
+      affected_eals_ids:t.eals, trial_role:t.role,
+      indication_scope:t.ind, verified_as_of_date:t.asof
     }))]
   };
   if(which === 'json_all'){
@@ -267,16 +272,20 @@ function exportRegistryBlob(which){
 function initSandboxes(){
   const sb = document.getElementById('sandbox-body');
   if(!sb) return;
+  const rkLbl = id => {
+    const p = (typeof DATA_PORT !== 'undefined') ? DATA_PORT.find(x => x.id === id) : null;
+    return p ? ('#' + p.rk + ' ' + id) : id;
+  };
   sb.innerHTML = `
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-      <div class="font-mono font-semibold text-[var(--foreground)]">1. KCNQ2 ER Co-Trapping &amp; 2:2 Heteromers (#3 EALS-006)</div>
+      <div class="font-mono font-semibold text-[var(--foreground)]">1. KCNQ2 ER Co-Trapping &amp; 2:2 Heteromers (${esc(rkLbl('EALS-006'))})</div>
       <label class="block"><span>RNA Exon-5 Skip (&Delta;PSI): <strong id="sb-k-p-val" class="font-mono">0.214</strong></span><input id="sb-k-p" aria-label="KCNQ2 RNA Exon-5 Skip fraction" type="range" min="0.05" max="0.50" step="0.005" value="0.214" class="w-full mt-0.5"/></label>
       <label class="block"><span>2:2 Kv7.2:Kv7.3 Heteromer Share (&theta;): <strong id="sb-k-h-val" class="font-mono">1.00 (2:2 Heteromer)</strong></span><input id="sb-k-h" aria-label="Kv7.2 to Kv7.3 heteromer share" type="range" min="0" max="1" step="0.05" value="1" class="w-full mt-0.5"/></label>
       <label class="block"><span>Mutant Surface Escape (&alpha;<sub>esc</sub>): <strong id="sb-k-a-val" class="font-mono">0.15</strong></span><input id="sb-k-a" aria-label="Mutant subunit surface escape" type="range" min="0" max="1" step="0.05" value="0.15" class="w-full mt-0.5"/></label>
       <div id="sb-k-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-      <div class="font-mono font-semibold text-[var(--foreground)]">2. SARM1 Washout: Orthosteric BEXi vs T-Lock (#4 EALS-030)</div>
+      <div class="font-mono font-semibold text-[var(--foreground)]">2. SARM1 Washout: Orthosteric BEXi vs T-Lock (${esc(rkLbl('EALS-030'))})</div>
       <select id="sb-s-mode" aria-label="STMN2-SARM1 interaction model" class="w-full bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-xs font-mono">
         <option value="bliss">Mode 1 (Default): Parallel Bliss Independence (Krus 2022)</option>
         <option value="mwc">Mode 2: Hypothetical Indirect L_eff Shift (Unproven in Mice)</option>
@@ -286,7 +295,7 @@ function initSandboxes(){
       <div id="sb-s-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-      <div class="font-mono font-semibold text-[var(--foreground)]">3. MIROCALS Phase 3 Survival &amp; Assay Sizing (#5 EALS-031)</div>
+      <div class="font-mono font-semibold text-[var(--foreground)]">3. MIROCALS Phase 3 Survival &amp; Assay Sizing (${esc(rkLbl('EALS-031'))})</div>
       <select id="sb-m-pre" aria-label="MIROCALS follow-up horizon preset" class="w-full bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-xs font-mono">
         <option value="0.41">Preset A: 36–42 mo Event-Driven Follow-Up (P0=0.41)</option>
         <option value="0.37">Preset B: &lt;750 pg/mL Zero-Death Stratum Dilution (P0=0.37)</option>

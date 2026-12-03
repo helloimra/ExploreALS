@@ -130,6 +130,7 @@ const UPD_BIO_PREFIX_EXTRAS = {
   SARM1: ['cADPR', 'SIR2501', 'NB-4746', 'LY3873862'],
   ALDESLEUKIN: ['IL-2', 'ld-IL-2', 'COYA 302'], 'IL-2': ['ld-IL-2', 'Aldesleukin', 'COYA 302'],
   CENSAVUDINE: ['TPN-101'], NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
+  CFAP410: ['C21orf2', 'NEK1', 'FBXO3'], C21ORF2: ['CFAP410', 'NEK1'],
 };
 function getQueryHighlightTerms(q){
   const raw = String(q || '').trim();
@@ -455,7 +456,7 @@ function renderHomeReleaseDigest(){
       }).slice(0, hiLimit);
       const hiLinks = picks.map(u => `
         <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-start justify-between gap-2 text-xs cursor-pointer">
-          <span class="min-w-0 line-clamp-2 leading-snug text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${annotateAcronyms(esc(u.shdr || u.hdr))}</span>
+          <span class="min-w-0 line-clamp-2 leading-snug text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr)), true)}</span>
           <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
         </button>`).join('');
       const badgeCls = rm.scope === 'PORTFOLIO_CHANGE'
@@ -501,7 +502,7 @@ function renderHomeReleaseDigest(){
             ${updCatChip(u.cat)}
             ${chip0}
           </span>
-          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug">${annotateAcronyms(esc(u.shdr || u.hdr))}</span>
+          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug">${annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr)), true)}</span>
         </span>
         <span class="font-mono text-xs text-[var(--link)] shrink-0 mt-1">&rarr;</span>
       </button>`;
@@ -609,7 +610,7 @@ function renderUpdateDetail(rows){
     const allOpen = openFlags.every(Boolean);
     const nextToggleAction = allOpen ? 'none' : 'all';
     const nextToggleLbl = allOpen ? 'Collapse all' : ('Expand all ' + parsed.items.length);
-    const SCOPE_ACC_RE = /\b(?:PMID:\d{5,9}|PMC\d{6,9}|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|GSE\d{5,7}|GSM\d{6,8}|PRJNA\d{5,9}|PXD\d{6}|GCST\d{6,9}|AF-[A-Z0-9-]+|OMIM[:\s]\d{6}|ENSG\d{11}|rs\d{4,10}|CHEMBL\d+|WO\d{10}|10\.\d{4,9}\/[^\s,;)]+|PDB\s+[0-9][A-Za-z0-9]{3})\b/gi;
+    const SCOPE_ACC_RE = /\b(?:PMID:\d{5,9}|PMC\d{6,9}|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|EUCT(?:R)?(?:[:\-\s]+)?\d{4}-\d{6}-\d{2}(?:-\d{2})?|EudraCT[:\s]+\d{4}-\d{6}-\d{2}|jRCTs?\d{9,10}|ChiCTR\d{10}|UMIN\d{9}|DRKS\d{8}|GSE\d{4,8}|GSM\d{6,8}|PRJNA\d{5,9}|PXD\d{5,8}|syn\d{6,10}|GCST\d{6,9}|AF-[A-Z0-9-]+|OMIM[:\s]\d{6}|ENSG\d{11}|rs\d{3,12}|CHEMBL\d+|WO\d{10}|10\.\d{4,9}\/[^\s,;)]+|PDB[:\s]+[0-9][A-Za-z0-9]{3})\b/gi;
     const normCmp = x => String(x || '').replace(/\u2013/g, '-').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim().toLowerCase();
     const itemsHtml = parsed.items.map((it, i) => {
       const isHit = hitFlags[i];
@@ -630,7 +631,7 @@ function renderUpdateDetail(rows){
       const bodySource = hasDistinctHdr ? it.bodyNoHdr : it.fullText;
       return `<details${isOpen ? ' open' : ''} class="rounded-lg border ${isHit ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] px-3.5 py-2.5">
         <summary class="cursor-pointer flex items-start justify-between gap-2 select-none">
-          <span class="min-w-0 text-sm font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(annotateAcronyms(esc(it.title)), hlTerms)}</span>
+          <span class="min-w-0 text-sm font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(annotateAcronyms(esc(it.title), true), hlTerms)}</span>
           ${hitPill}
         </summary>
         <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2.5">${scopeBar}${formatSubFindingBullets(bodySource, gCtx, hlTerms, true)}</div>
@@ -662,8 +663,14 @@ function renderUpdateDetail(rows){
   const allAncs = u.ancs || [];
   const ancCap = 6;
   const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 192;
-  const trialsChip = (u.id === 'UPD-2026-12-03-11')
-    ? ` <button type="button" data-open-rep-trials="trials" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial clinical ledger in Replication">Browse Clinical Trials (${trCnt}) &rarr;</button>`
+  const firstMatchedNct = (typeof DATA_TRIALS !== 'undefined')
+    ? (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && DATA_TRIALS.some(t => t.nct === s))
+    : '';
+  const showTrialsChip = u.id === 'UPD-2026-12-03-11' || u.cat === 'CLINICAL_TRIAL' || Boolean(firstMatchedNct);
+  const trTarget = (u.id === 'UPD-2026-12-03-11' || !firstMatchedNct) ? 'trials' : firstMatchedNct;
+  const trChipLbl = trTarget === 'trials' ? `Browse Clinical Trials (${trCnt})` : `Inspect ${trTarget} in Clinical Trials`;
+  const trialsChip = showTrialsChip
+    ? ` <button type="button" data-open-rep-trials="${esc(trTarget)}" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial clinical ledger in Replication">${esc(trChipLbl)} &rarr;</button>`
     : '';
   const ancPills = (allAncs.length > ancCap
     ? allAncs.slice(0, ancCap).map(mkAncPill).join(' ') + ` <details class="inline"><summary class="inline cursor-pointer px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap select-none">+${allAncs.length - ancCap} more</summary><div class="flex flex-wrap items-center gap-1 mt-1.5">${allAncs.slice(ancCap).map(mkAncPill).join(' ')}</div></details>`
@@ -687,7 +694,7 @@ function renderUpdateDetail(rows){
           ${rows.length > 1 ? `<button type="button" data-select-upd="${esc(prevU.id)}" aria-label="Previous update" title="Previous update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&larr;</button><button type="button" data-select-upd="${esc(nextU.id)}" aria-label="Next update" title="Next update" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer">&rarr;</button>` : ''}
         </div>
       </div>
-      <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug break-words">${highlightHtmlTerms(annotateAcronyms(esc(u.shdr || u.hdr)), hlTerms)}</h2>
+      <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug break-words">${highlightHtmlTerms(annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr))), hlTerms)}</h2>
       ${deltaHtml ? `<div class="flex flex-wrap items-center gap-1.5">${deltaHtml}</div>` : ''}
     </div>
     <div id="upd-detail-body" class="p-4 pt-3.5 space-y-3.5">
@@ -783,7 +790,7 @@ function renderUpdatesWorkbench(){
             <span class="flex items-center gap-1.5 min-w-0">${updScopeBadge(u.sc, true)} ${updCatChip(u.cat)}</span>
             <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">${esc(u.dt.slice(5))}</span>
           </span>
-          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || u.hdr)}</span>
+          <span class="block text-sm font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || humanizeUpdateProse(u.hdr))}</span>
           <span class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
             <span class="truncate">${esc(syms)}</span>
             <span class="shrink-0">${subN} ${subN === 1 ? 'finding' : 'findings'} &middot; ${u.srcs.length} ${u.srcs.length === 1 ? 'source' : 'sources'}</span>

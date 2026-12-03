@@ -1,4 +1,4 @@
-"""Curated faceted-bullet & paragraph splits for Candidate Dossier cards — Part A (Ranks #1–#29)."""
+"""Curated faceted-bullet & paragraph splits for Candidate Dossier cards - Part A (Ranks #1-#29)."""
 from __future__ import annotations
 
 CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
@@ -16,10 +16,10 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Bulk transcriptomic nulls reflect", "- Vascular Dilution & Biofluid Divergence: Bulk transcriptomic nulls reflect"),
         ("Because donor-level Edinburgh", "\n- Endothelial & Spatial Induction: Donor-level Edinburgh"),
         ("tested in ALS (whereas in Alzheimer's disease", "tested in ALS.\n- AD & Preclinical Prior-Art Context: In Alzheimer's disease"),
-        ("Korhonen et al. 2019 PMID:30705990), the Untested != Falsified triage rule mandates", "Korhonen et al. 2019 PMID:30705990.\n- Normoxic & Isoform Validation Gate: The Untested != Falsified triage rule mandates"),
+        ("Korhonen et al. 2019 PMID:30705990), the Untested != Falsified triage rule mandates", "Korhonen et al. 2019 PMID:30705990.\n- Normoxic & Isoform Validation Gate: The unproven-is-not-falsified triage rule requires"),
     ],
     ("EALS-038", "verdict"): [
-        ("High-priority Tier 3 Exploratory Discovery target (Rank #8/57): surviving", "- Spatial & Single-MN Proteomics (Rank #8/57, #2 Tier 3): Surviving"),
+        ("High-priority Tier 3 Exploratory Discovery target", "- Spatial & Single-MN Proteomics: High-priority Tier 3 Exploratory Discovery target"),
         ("vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss", "vs 2 CTL donors / 25 cells).\n- Synaptosomal Depletion & Validation Gate: C9-FTD synaptosomal loss"),
     ],
     ("EALS-038", "proves"): [
@@ -67,8 +67,8 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-042", "proves"): [
         ("#1 Bryce-Smith 2025 ST5 pathology-selective", "- Pathology-Selective NYGC Cryptic ALE: #1 Bryce-Smith 2025 ST5 pathology-selective"),
-        ("\n\nIndependent splicing & proteomic cohorts: Brown MOESM11", "\n- i3Neuron Splicing & Ribo-seq Loss: Brown MOESM11"),
-        ("row padj=0.958), Spillman 2026 C9-FTD MOESM1", "row padj=0.958).\n- Cortical Proteomics & Window #1 Profile: Spillman 2026 C9-FTD MOESM1"),
+        ("\n\nIndependent splicing & proteomic cohorts: Brown et al. 2022 i3Neuron splicing", "\n- i3Neuron Splicing & Ribo-seq Loss: Brown et al. 2022 i3Neuron splicing"),
+        ("row padj=0.958), Spillman 2026 C9-FTD MOESM1", "row adjusted p=0.958).\n- Cortical Proteomics & Window #1 Profile: Spillman 2026 C9-FTD cortical DIA"),
     ],
     ("EALS-041", "proves"): [
         ("TDP-43-selective 3.90-kb 3'Ext increases", "- Neuronal 3'-Extension & Protein Elevation: TDP-43-selective 3.90-kb 3'Ext increases"),
@@ -103,7 +103,6 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-015", "proves"): [
         ("At chr14q12, SCFD1 (EALS-015.1) shows", "- Motor-Neuron eQTL–GWAS Overlap (SCFD1): At chr14q12, SCFD1 (EALS-015.1) shows"),
         ("GTEx BA9 +0.269) AND formal Bayesian colocalization", "GTEx BA9 +0.269).\n- Microglial Colocalization (SCFD1): Formal Bayesian colocalization"),
-        ("Zenodo 21471267), where SCFD1 is the sole", "Zenodo 21471267), where SCFD1 is the sole"),
         ("primary microglia) and the very same rs229143-A allele", "primary microglia).\n- Opposite Microglial Slope & Phagocytosis Screen: The very same rs229143-A allele"),
         ("\n\nAdjacent G2E3 (EALS-015.2) combines", "\n- Adjacent G2E3 Splicing & Cryptic ALE: Adjacent G2E3 (EALS-015.2) combines"),
         ("MAJIQ 'FDR'=2.90e-21). Open Targets SuSiE-inf", "MAJIQ 'FDR'=2.90e-21).\n- Cross-Ancestry Fine-Mapping & Haplotype Purity: Open Targets SuSiE-inf"),
@@ -189,8 +188,8 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("10.26508/lsa.202603939); (2) Pair intracellular", "10.26508/lsa.202603939; (3) Pair intracellular"),
     ],
     ("EALS-019", "verdict"): [
-        ("EALS-019 evaluates two distinct JAK/TYK2 arms. Arm A", "- EALS-019 Arm A (Oral Baricitinib 2-4 mg QD) Excluded on CNS PK/VTE Limits: Arm A"),
-        ("null Ruf neuronal ISGs. Arm B", "null Ruf neuronal ISGs.\n- Arm B (Brain-Penetrant JAK2-Sparing JAK1/TYK2) Tier 4 Parked Watchlist: Arm B"),
+        ("EALS-019 evaluates two distinct JAK/TYK2 approaches. Oral baricitinib", "- EALS-019 · Oral Baricitinib (2-4 mg Daily) Excluded on CNS PK & VTE Limits: Oral baricitinib"),
+        ("null Ruf neuronal ISGs. Untested brain-penetrant", "null Ruf neuronal ISGs.\n- Brain-Penetrant JAK2-Sparing JAK1/TYK2 Watchlist: Untested brain-penetrant"),
     ],
     ("EALS-019", "proves"): [
         ("Rank #2/107 in Bye 2025", "- Patient iPSC-MN Screen & Neuronal JAK2 APA: Rank #2/107 in Bye 2025"),
@@ -209,7 +208,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-026", "verdict"): [
         ("Unreported randomized Phase 2/3 outcomes", "- Unreported Clinical Trials & Underpowered Autopsy Series: Unreported randomized Phase 2/3 outcomes"),
         ("powered RCT futility; EALS-026 (", "powered RCT futility.\n- Tier 4 Parked Watchlist Scope: EALS-026 ("),
-        ("is retained on the low-priority Tier 3 watchlist", "is parked on the Tier 4 Parked Watchlist (Keep · Exploratory; Untested != Falsified)"),
+        ("is retained on the low-priority Tier 3 watchlist", "is parked on the Tier 4 Parked Watchlist (Keep · Exploratory; unproven is not falsified)"),
     ],
     ("EALS-026", "disproves"): [
         ("Randomized Phase 2/3 ALS trial NCT04082832", "- Unreported Phase 2/3 & Discontinued Clinical Program: Randomized Phase 2/3 ALS trial NCT04082832"),
@@ -229,7 +228,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("C5b-9/C5L2), alongside peer-reviewed unbound", "C5b-9/C5L2); obtain peer-reviewed unbound"),
     ],
     ("EALS-050", "verdict"): [
-        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Rank #32/57): sub-FDR", "- Screen Thiol Buffering & Low-Dose Oral Trial (Tier 4 Parked · Rank #32/57): Sub-FDR"),
+        ("Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory", "- Screen Thiol Buffering & Low-Dose Oral Trial: Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory"),
         ("1,800 mg/d EH301, yet Louwerse 1995", "1,800 mg/d EH301.\n- Underpowered Subcutaneous Trial & High-Dose CSF Penetration: Louwerse 1995"),
     ],
     ("EALS-053", "proves"): [
@@ -272,12 +271,11 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("exact p=0.555) are null, ClinGen GCEP stood at Limited", "exact p=0.555) are null.\n- Panel Absence, Zero Small-Molecule Pockets & Stoichiometry Toxicity: ClinGen GCEP stood at Limited"),
     ],
     ("EALS-057", "proves"): [
-        ("Anchored by genome-wide significant European ALS GWAS", "- Replicated GWAS & Exome pLoF Anchor: Anchored by genome-wide significant European ALS GWAS"),
-        ("leucine-rich repeat domain P=0.00476), consistent 3-region", "leucine-rich repeat domain P=0.00476).\n- 3-Region CNS Downregulation, 768-bp ssAAV Payload & 3D Structures: Consistent 3-region"),
-        ("AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62 / CA-mean 77.65), human iPSC motor-neuron", "AF-O43822-F1 (Val58 pLDDT=94.00, global 77.62 / CA-mean 77.65).\n- Ciliary/DDR Motor-Neuron Links & Heterozygous Tolerance: Human iPSC motor-neuron"),
+        ("CFAP410 (C21ORF2) combines genome-wide significant", "- Replicated GWAS, Exome pLoF & 3-Region CNS Downregulation: CFAP410 (C21ORF2) combines genome-wide significant"),
+        ("Its compact 768-bp coding sequence", "\n- 768-bp ssAAV Payload, 3D Structures & Motor-Neuron Links: Its compact 768-bp coding sequence"),
     ],
     ("EALS-057", "disproves"): [
-        ("Three mandatory biological hurdles bar premature advancement", "- Three Open Biological & Stoichiometry Hurdles: Three mandatory biological hurdles bar premature advancement"),
+        ("Three mandatory biological hurdles bar premature advancement:", "- Three Open Biological & Stoichiometry Hurdles: Preclinical advancement is gated on three hurdles:"),
     ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
@@ -312,7 +310,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("5'UTR Intron-2, and spinal motor-neuron penetrance", "5'UTR Intron-2.\n- Unproven Spinal Motor-Neuron Penetrance: Spinal motor-neuron penetrance"),
     ],
     ("EALS-014", "verdict"): [
-        ("Per the Untested != Falsified triage rule,", "- Subcellular Localization vs. Bulk Nulls: Per the Untested != Falsified triage rule,"),
+        ("Per the Untested != Falsified triage rule,", "- Subcellular Localization vs. Bulk Nulls: Under the unproven-is-not-falsified triage rule,"),
         ("do not falsify EALS-014. EALS-014 is retained", "do not falsify EALS-014.\n- Sub-Node Dissection (CHMP7 vs. CHMP2B): EALS-014 is retained"),
     ],
     ("EALS-033", "verdict"): [
@@ -320,7 +318,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("IFNAR2 above Control, yet efficacy in sporadic ALS-TE", "IFNAR2 above Control.\n- Unproven Sporadic ALS-TE Enrichment & Mechanism: Efficacy in sporadic ALS-TE"),
     ],
     ("EALS-018", "verdict"): [
-        ("Per the Untested != Falsified triage rule,", "- Parenchymal C1q vs. Systemic C3 Scope: Per the Untested != Falsified triage rule,"),
+        ("Per the Untested != Falsified triage rule,", "- Parenchymal C1q vs. Systemic C3 Scope: Under the unproven-is-not-falsified triage rule,"),
         ("confounded/null. Completed open-label ALS Phase 2a", "confounded/null.\n- Open-Label ALS Phase 2a vs. HD Systemic Autoimmunity: Completed open-label ALS Phase 2a"),
         ("99.99% (modeled estimate)) and unmodified q4w IT Fab", "99.99% (modeled estimate)).\n- Intrathecal Half-Life & C-Bouton Gate: Because unmodified q4w IT Fab"),
     ],

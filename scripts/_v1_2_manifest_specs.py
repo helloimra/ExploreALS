@@ -141,7 +141,7 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_ROSMAP_BANNER_DLPFC",
         "cluster_name": "ROSMAP & Banner DLPFC Postmortem Proteomics / QTL / snRNA-seq Pool",
-        "datasets_involved": "DS026_FUJITA;EXT:Wingo2025_MOESM3;EXT:terKuile2026_Zenodo19135141",
+        "datasets_involved": "DS026_FUJITA;EXT:Wingo2025_SuppTables;EXT:terKuile2026_Zenodo19135141",
         "overlap_mechanism": "SHARED_ROSMAP_AND_BANNER_DLPFC_DONORS",
         "donor_accounting_and_anti_pseudoreplication_rule": "Wingo 2025 DLPFC mass-spectrometry cis-pQTLs (PMID:40921788), ter Kuile 2026 ROSMAP/Banner/MetaBrain Cortex instruments, and Fujita 2024 ROSMAP snRNA-seq (DS026_FUJITA) share overlapping ROSMAP and Banner DLPFC donors and are treated as one correlated cortical pool rather than independent replications (MetaBrain Spinal Cord is anatomically distinct).",
         "canonical_model_formula": "Cortical cis-pQTL / eQTL Mendelian randomization & LD-conditioned COJO treated as one correlated DLPFC cluster",
@@ -164,11 +164,11 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     },
     {
         "overlap_group_id": "OVL_GUISE_2024_NANOPOTS",
-        "cluster_name": "Guise 2024 Single-MN nanoPOTS Proteomics (Pilot 3v3 & TDP-43 3v2)",
-        "datasets_involved": "EXT:Guise2024_PMID38183652_mmc2_Pilot;EXT:Guise2024_PMID38183652_mmc3_TDP43",
+        "cluster_name": "Guise 2024 Single-Motor-Neuron nanoPOTS Proteomics (Pilot 3 vs 3 & TDP-43 3 vs 2)",
+        "datasets_involved": "EXT:Guise2024_PMID38183652_TableS1_Pilot;EXT:Guise2024_PMID38183652_TableS2_TDP43",
         "overlap_mechanism": "SHARED_DONORS_ALS1_ALS3_AND_CELL_PSEUDOREPLICATION",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Guise 2024 (PMID:38183652) Pilot arm (mmc2: 3 ALS vs 3 Ctrl, 36 unique MNs, donor exact permutation floor p_min=0.10, +9.33 yr age gap) and TDP-43 inclusion arm (mmc3-mmc7: 3 ALS vs 2 Ctrl, 100 MNs, p_min=0.20, +26.67 yr age gap) share ALS #1 and ALS #3 donors; both sit below donor-level p<0.05 permutation feasibility and are treated strictly as exploratory single-MN proteomics.",
-        "canonical_model_formula": "Donor-collapsed exploratory summary bounded by exact two-sided donor permutation floor (p_min >= 0.10-0.20)",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Guise 2024 (PMID:38183652) Pilot arm (Supplementary Table S1 [mmc2]: 3 ALS vs 3 controls, 36 unique motor neurons, donor exact permutation floor minimum exact p=0.10, +9.33 yr age gap) and TDP-43 inclusion arm (Supplementary Tables S2-S6 [mmc3-mmc7]: 3 ALS vs 2 controls, 100 motor neurons, minimum exact p=0.20, +26.67 yr age gap) share ALS #1 and ALS #3 donors; both sit below donor-level p<0.05 permutation feasibility and are treated strictly as exploratory single-motor-neuron proteomics.",
+        "canonical_model_formula": "Donor-collapsed exploratory summary bounded by exact two-sided donor permutation floor (minimum exact p >= 0.10-0.20)",
     },
     {
         "overlap_group_id": "OVL_MIROCALS_N220",
@@ -183,7 +183,7 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "cluster_name": "HEALEY ALS Platform Trial Shared-Placebo Master Pool",
         "datasets_involved": "EXT:HEALEY_NCT05740813_RegF;EXT:HEALEY_NCT05842941_RegG;EXT:HEALEY_NCT04436497_RegA",
         "overlap_mechanism": "SHARED_CONCURRENT_PLACEBO_CONTROLS_ACROSS_PLATFORM_REGIMENS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt M_eff=2.534); cross-regimen comparisons must report independent regimen-only (ERO) contrasts alongside shared-placebo estimates.",
-        "canonical_model_formula": "Independent regimen-only (ERO) contrasts + analytic shared-placebo correlation rho and ddof=1 Nyholt M_eff",
+        "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt effective test count M_eff=2.534); cross-regimen comparisons must report independent regimen-only placebo contrasts alongside shared-placebo estimates.",
+        "canonical_model_formula": "Independent regimen-only placebo contrasts + analytic shared-placebo correlation rho and unbiased (N-1) Nyholt effective test count (M_eff)",
     },
 ]

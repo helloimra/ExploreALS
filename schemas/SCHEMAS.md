@@ -17,7 +17,7 @@ De-bundles multi-subunit complexes, GWAS loci, and biofluid panels (`C014`, `C01
 `subnode_id,parent_carbon_id,gene_symbol,molecular_role,explore_bundled_claim,key_risk_or_taste_question,gnomad_essentiality_check,druggability_check,reanalysis_status,subnode_verdict`
 
 ## 3. `registries/candidate_decisions.csv`
-Canonical Phase 1–4 adjudication table (`33` rows: `4 KEEP_CORE`, `13 KEEP_EXPLORATORY_UNPROVEN`, `4 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `12 DROP`) enforcing the **Untested != Falsified triage rule**.
+Canonical curated-stage adjudication table (`33` rows: `4 KEEP_CORE`, `13 KEEP_EXPLORATORY_UNPROVEN`, `4 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `12 DROP`) enforcing the **unproven-is-not-falsified triage rule**.
 
 **Columns:**
 `carbon_id,name,track,phase1_batch,reanalysis_state,scientific_taste_rating,technical_accuracy_of_explore_claim,causal_vs_reactive_assessment,prior_art_crowding_level,evidence_proves_hypothesis,evidence_disproves_hypothesis,epistemic_state,decision,factual_justification,discriminating_next_test,supporting_evidence_ids,updated_at`
@@ -85,13 +85,13 @@ Atomic, single-contrast primary quantitative and clinical/structural evidence ro
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 13. `registries/phase4_unified_portfolio.csv`
-Canonical cross-phase master portfolio (`57` rows = disjoint union of `33` curated clinical/genetic programs + `19` multi-omic screen nominations + `5` living-evidence intake programs: `4 KEEP_CORE`, `30 KEEP_EXPLORATORY_UNPROVEN`, `7 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `16 DROP`), paired 1-to-1 with immutable `EALS-001`–`EALS-057` accessions and ranked `1..57` across `TIER_1_ACTIONABLE_NOW` (`0`), `TIER_2_FOCUSED_GATE_FIRST` (`6`), `TIER_3_EXPLORATORY_DISCOVERY` (`21`), `TIER_4_PARKED_INSUFFICIENT_EVIDENCE` (`6`, preserving `KEEP_EXPLORATORY_UNPROVEN` / `UNPROVEN_UNTESTED`), `COMPANION_PROTOCOL_ONLY` (`1`), `BIOMARKER_BENCHMARK_ONLY` (`7`), and `DROPPED_FALSIFIED_EXCLUDED` (`16`) under scientific actionability, human causal/pathology evidence basis, the Untested != Falsified triage rule, atomic `;`-delimited hurdles, and promoted `GRCh38` cis-interval off-target statuses (`scripts/phase4_gates.py`).
+Canonical unified master portfolio (`57` rows = disjoint union of `33` curated clinical/genetic programs + `19` multi-omic screen nominations + `5` living-evidence intake programs: `4 KEEP_CORE`, `30 KEEP_EXPLORATORY_UNPROVEN`, `7 RECLASSIFY_BENCHMARK_OR_BIOMARKER`, `16 DROP`), paired 1-to-1 with immutable `EALS-001`–`EALS-057` accessions and ranked `1..57` across `TIER_1_ACTIONABLE_NOW` (`0`), `TIER_2_FOCUSED_GATE_FIRST` (`6`), `TIER_3_EXPLORATORY_DISCOVERY` (`21`), `TIER_4_PARKED_INSUFFICIENT_EVIDENCE` (`6`, preserving `KEEP_EXPLORATORY_UNPROVEN` / `UNPROVEN_UNTESTED`), `COMPANION_PROTOCOL_ONLY` (`1`), `BIOMARKER_BENCHMARK_ONLY` (`7`), and `DROPPED_FALSIFIED_EXCLUDED` (`16`) under scientific actionability, human causal/pathology evidence basis, the unproven-is-not-falsified triage rule, atomic `;`-delimited hurdles, and promoted `GRCh38` cis-interval off-target statuses (`scripts/phase4_gates.py`).
 
 **Columns:**
 `unified_rank,accession_id,portfolio_id,origin_phase,origin_subcohort,track,gene_or_drug,candidate_type,primary_modality_specific,epistemic_state,decision,scientific_actionability_tier,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,lead_cis_interval_id,lead_offtarget_safety_status,key_quantitative_anchor,discriminating_next_test,source_registry_ref,analysis_run_id`
 
 ## 14. `registries/phase4_unified_cis_intervals.csv`
-Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`35` rows across `14` ALS target loci: `12` Phase 2/3A intervals + `16` Phase 3B intervals + `7` extended-microwalk windows across `TRAPPC12`, `KCNQ2`, `UNC13A`, `STMN2`, `ELK1`, and `DNAJB2`) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
+Unified coordinate-only (`GRCh38` 1-based closed, zero raw oligomer nucleotide sequences) cis-regulatory search-window registry (`35` rows across `14` ALS target loci: `12` core splice-rescue intervals + `16` systematic discovery intervals + `7` extended-microwalk windows across `TRAPPC12`, `KCNQ2`, `UNC13A`, `STMN2`, `ELK1`, and `DNAJB2`) paired 1-to-1 with `EALS-NNN` / `EALS-NNN.k` accessions, human spliced-transcriptome (`254,070` `GENCODE v46` transcripts), and `GGGenome hg38` nascent pre-mRNA off-target safety classifications.
 
 **Columns:**
 `unified_interval_order,origin_phase,accession_id,subnode_accession_id,portfolio_id,subnode_or_cand_id,gene_symbol,program_role,rank_within_gene,is_promoted_lead,interval_id,chrom,grch38_start,grch38_end,strand,length_bp,cis_mechanism_or_mode,gc_pct,tm_phys_pops_c,dg37_kcal,cpg_dinucs,max_self_stem_bp,ese_motifs,mean_avi_phred,max_avi_phred,boundary_dist_bp,composite_score,spliced_0mm_genes,spliced_1mm_genes,spliced_2mm_pc_genes,spliced_wobble_only_pc_genes,premRNA_0mm_sense_genes,premRNA_1mm_sense_genes,premRNA_1mm_splice50bp_genes,premRNA_wobble_only_splice50bp_pc_genes,premRNA_2mm_splice25bp_pc_genes,bulge_1nt_steric_pc_genes,sub18_core_steric_pc_genes,flagged_constrained_neuronal_hits,offtarget_safety_status,source_offtarget_run_id,analysis_run_id`
@@ -115,13 +115,13 @@ Chronological living-evidence, clinical-trial readout, and structural/genomic mo
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`
 
 ## 18. `registries/candidate_accessions.csv`
-Canonical immutable ExploreALS accession & fuzzy-alias master ledger (`75` rows = `57` `CANDIDATE` rows `EALS-001`–`EALS-057` in deterministic ledger-ingestion order + `18` `SUBUNIT` rows `EALS-014.1`–`EALS-023.6`), bridging `EALS-NNN` accessions to Phase 1–4 `legacy_id` foreign keys (`C001`–`C024`, `S01`–`S09`, `DN-01`–`DN-19`, `L01`–`L05`, `C014-N1`–`C023-N6`) and curated HGNC/INN search aliases.
+Canonical immutable ExploreALS accession & fuzzy-alias master ledger (`75` rows = `57` `CANDIDATE` rows `EALS-001`–`EALS-057` in deterministic ledger-ingestion order + `18` `SUBUNIT` rows `EALS-014.1`–`EALS-023.6`), bridging `EALS-NNN` accessions to curated-stage `legacy_id` foreign keys (`C001`–`C024`, `S01`–`S09`, `DN-01`–`DN-19`, `L01`–`L05`, `C014-N1`–`C023-N6`) and HGNC/INN search aliases.
 
 **Columns:**
 `accession_id,legacy_id,entity_kind,parent_accession_id,origin_phase,primary_symbol_or_inn,search_aliases`
 
 ## 19. `registries/living_evidence_candidates.csv`
-Dedicated post-freeze living-evidence candidate intake ledger (`L01`–`L05`, strictly `1` atomic HGNC gene or drug per row with `0` overlap against `candidate_intake_ledger.csv`, `subnode_dissection.csv`, and `phase3b_denovo_candidates.csv`), enforcing the Untested != Falsified triage rule (`UNPROVEN_UNTESTED != FALSIFIED`), `TRL` vs scientific actionability separation, and atomic `;`-delimited validation steps without altering frozen historical intake row counts.
+Dedicated post-baseline living-evidence candidate intake ledger (`L01`–`L05`, strictly `1` atomic HGNC gene or drug per row with `0` overlap against `candidate_intake_ledger.csv`, `subnode_dissection.csv`, and `phase3b_denovo_candidates.csv`), enforcing the unproven-is-not-falsified triage rule (`UNPROVEN_UNTESTED != FALSIFIED`), `TRL` vs scientific actionability separation, and atomic `;`-delimited validation steps while preserving immutable archival source tables.
 
 **Columns:**
 `living_id,origin_subcohort,gene_or_drug,candidate_type,primary_modality_specific,mechanism_summary,causal_vs_reactive_assessment,epistemic_state,decision,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,scientific_actionability_tier,factual_justification,discriminating_next_test,supporting_living_evidence_ids,analysis_run_id`
@@ -133,10 +133,10 @@ Atomic, single-contrast primary quantitative and structural/safety evidence rows
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 21. `registries/clinical_trials_ledger.csv`
-Deterministic 1-to-1 ClinicalTrials.gov registry ledger (`192` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, cross-linked to shipped `EALS-NNN` candidate accessions and `UPD-*` Living Research Log entries.
+Deterministic 1-to-1 ClinicalTrials.gov v2 registry ledger (`192` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, cross-linked to shipped `EALS-NNN` candidate accessions (`NONE` when not tied to a portfolio target), tagged by `trial_role` (`ACTIVE_PORTFOLIO_READOUT`, `PORTFOLIO_BENCHMARK_OR_HISTORY`, `SAFETY_OR_FUTILITY_BENCHMARK`, `EXTERNAL_WATCHLIST`, `HISTORICAL_OR_COMPARATOR_REFERENCE`), classified by `indication_scope` (`ALS_CLINICAL`, `HEALTHY_VOLUNTEER_PK_PD`, `NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR`), and anchored by `verified_as_of_date`.
 
 **Columns:**
-`nct_id,official_title,overall_status,phases,enrollment,has_results,primary_completion_date,completion_date,last_update_post_date,sponsor,affected_eals_ids,trial_role,lock_schema_version`
+`nct_id,official_title,overall_status,phases,enrollment,has_results,primary_completion_date,completion_date,last_update_post_date,sponsor,affected_eals_ids,trial_role,indication_scope,verified_as_of_date`
 
 ## 22. JSON Lock Manifests (`schemas/*.json`)
 - **`schemas/dataset_files_lock.json`**: Per-file byte sizes and 64-character SHA-256 checksums across all `46` `datasets_manifest.csv` entries (supporting cross-platform `LF`/`CRLF` text normalization on directory-level reference bundles).
