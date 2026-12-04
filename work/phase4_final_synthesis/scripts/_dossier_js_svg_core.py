@@ -639,7 +639,7 @@ function renderLocusSsoSvg(candId, sig){
   const mapTop = p => L + ((p - sig.win_lo) / Math.max(1, sig.win_hi - sig.win_lo)) * W;
   const mapBot = p => L + ((p - sig.zoom_lo) / Math.max(1, sig.zoom_hi - sig.zoom_lo)) * W;
   const dirTxt = sig.strand === '+' ? "5' \u2192 3' (+ strand)" : "3' \u2190 5' (- strand)";
-  let exSvg = '', snpSvg = '', zoomBandSvg = '', zoomExSvg = '', zoomSnpSvg = '', ssoSvg = '';
+  let exSvg = '', snpSvg = '', zoomBandSvg = '', zoomExSvg = '', zoomSnpLineSvg = '', zoomSnpDotSvg = '', ssoSvg = '';
   sig.exons.forEach((ex, idx) => {
     const x1 = Math.max(L, mapTop(ex.lo)), x2 = Math.min(R, mapTop(ex.hi)), xm = (x1 + x2) / 2;
     const col = ex.kind==='ce' ? 'var(--error)' : (ex.kind==='skip' ? 'var(--warning)' : 'var(--primary)');
@@ -675,7 +675,7 @@ function renderLocusSsoSvg(candId, sig){
     const ty = 105 + slot * 17;
     if(ty > maxSnpY) maxSnpY = ty;
     const bgX = Math.max(L - 2, estL - 3), bgW = Math.min(W + 4, estW + 6);
-    snpSvg += `<line x1="${sx.toFixed(1)}" y1="77" x2="${sx.toFixed(1)}" y2="${tickEnd}" stroke="var(--warning)" stroke-width="1.5"/>
+    snpSvg += `<line x1="${sx.toFixed(1)}" y1="69" x2="${sx.toFixed(1)}" y2="${tickEnd}" stroke="var(--warning)" stroke-width="1.5"/>
       <circle cx="${sx.toFixed(1)}" cy="${dotY}" r="3.2" fill="var(--warning)"/>
       <rect x="${bgX.toFixed(1)}" y="${ty-11}" width="${bgW.toFixed(1)}" height="14" rx="2" fill="var(--card)" fill-opacity="0.88"/>
       <text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${sAnchor}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(sn.lbl)}</text>`;
@@ -763,24 +763,28 @@ function renderLocusSsoSvg(candId, sig){
   snpItems.forEach((sn) => {
     if(sn.pos >= sig.zoom_lo && sn.pos <= sig.zoom_hi){
       const zsx = Math.max(L + 4, Math.min(R - 4, mapBot(sn.pos)));
-      zoomSnpSvg += `<line x1="${zsx.toFixed(1)}" y1="${zoomAxisY-6}" x2="${zsx.toFixed(1)}" y2="${bandBotY}" stroke="var(--warning)" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2,2"/>
-        <circle cx="${zsx.toFixed(1)}" cy="${zoomAxisY}" r="3.0" fill="var(--warning)"/>`;
+      zoomSnpLineSvg += `<line x1="${zsx.toFixed(1)}" y1="${zoomAxisY-6}" x2="${zsx.toFixed(1)}" y2="${bandBotY}" stroke="var(--warning)" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2,2"/>`;
+      zoomSnpDotSvg += `<circle cx="${zsx.toFixed(1)}" cy="${zoomAxisY}" r="3.0" fill="var(--warning)"/>`;
     }
   });
+  const loLbl = sig.zoom_lo.toLocaleString(), hiLbl = sig.zoom_hi.toLocaleString();
+  const loW = loLbl.length * 7.4 + 4, hiW = hiLbl.length * 7.4 + 4;
   const h = baseRowY + 12;
   return `<svg viewBox="0 0 460 ${h}" class="w-full h-auto block select-none" role="img" aria-label="GRCh38 locus and steric SSO coordinate map">
     <text x="${L}" y="15" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${esc(sig.chrom)}:${sig.win_lo.toLocaleString()}-${sig.win_hi.toLocaleString()} \u00b7 ${esc(dirTxt)}</text>
-    <polygon points="${zt1.toFixed(1)},77 ${zt2.toFixed(1)},77 ${R},${zoomPolyY} ${L},${zoomPolyY}" fill="var(--primary)" fill-opacity="0.06" stroke="var(--border)" stroke-dasharray="3,3"/>
+    <polygon points="${zt1.toFixed(1)},69 ${zt2.toFixed(1)},69 ${R},${zoomPolyY} ${L},${zoomPolyY}" fill="var(--primary)" fill-opacity="0.06" stroke="var(--border)" stroke-dasharray="3,3"/>
     <line x1="${L}" y1="69" x2="${R}" y2="69" stroke="var(--border)" stroke-width="2.2"/>
-    ${exSvg}${snpSvg}
-    <text x="${L}" y="${zoomLblY}" font-size="12.4" font-family="monospace" fill="var(--primary)">Zoom: ${esc(sig.chrom)}:${sig.zoom_lo.toLocaleString()}-${sig.zoom_hi.toLocaleString()} (1-based GRCh38)</text>
-    ${zoomBandSvg}
+    ${snpSvg}${exSvg}
+    <text x="${L}" y="${zoomLblY}" font-size="12.4" font-family="monospace" fill="var(--primary)">Zoom: ${esc(sig.chrom)}:${loLbl}-${hiLbl} (1-based GRCh38)</text>
+    ${zoomBandSvg}${zoomSnpLineSvg}
     <line x1="${L}" y1="${zoomAxisY}" x2="${R}" y2="${zoomAxisY}" stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.5"/>
     <line x1="${L}" y1="${zoomAxisY-3}" x2="${L}" y2="${zoomAxisY+3}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
     <line x1="${R}" y1="${zoomAxisY-3}" x2="${R}" y2="${zoomAxisY+3}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
-    <text x="${L}" y="${zoomAxisY+15}" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${sig.zoom_lo.toLocaleString()}</text>
-    <text x="${R}" y="${zoomAxisY+15}" text-anchor="end" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${sig.zoom_hi.toLocaleString()}</text>
-    ${zoomExSvg}${zoomSnpSvg}${ssoSvg}
+    <rect x="${L-2}" y="${zoomAxisY+6}" width="${loW.toFixed(1)}" height="11" rx="2" fill="var(--card)" fill-opacity="0.88"/>
+    <rect x="${(R-hiW+2).toFixed(1)}" y="${zoomAxisY+6}" width="${hiW.toFixed(1)}" height="11" rx="2" fill="var(--card)" fill-opacity="0.88"/>
+    <text x="${L}" y="${zoomAxisY+15}" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${loLbl}</text>
+    <text x="${R}" y="${zoomAxisY+15}" text-anchor="end" font-size="12.0" font-family="monospace" fill="var(--muted-foreground)">${hiLbl}</text>
+    ${zoomExSvg}${zoomSnpDotSvg}${ssoSvg}
   </svg>`;
 }
 """
