@@ -11,7 +11,7 @@ CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*['"]([^'"]+)['"]""")
 JS_QUOTED_STR_RE = re.compile(r"""['"]([A-Za-z0-9_:\-\[\]\(\)\./%]+(?:\s+[A-Za-z0-9_:\-\[\]\(\)\./%]+)*)['"]""")
 TAILWIND_LIKE_RE = re.compile(
     r"^(?:(?:sm|md|lg|xl|hover|focus|last):)?(?:"
-    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
+    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|sec-toc|auto-hide-bar|sl-trunc|tbl-region|mwg-tip|mwg-tip-inner|mwg-hc|mwg-pop|target-current|truncated|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
     r"top-\d+|bottom-\d+|left-0|right-\d+|inset-0|z-\d+|flex-1|flex-col|flex-wrap|flex-nowrap|shrink-0|"
     r"items-(?:start|center|baseline)|justify-between|grid-cols-[^\s]+|col-span-\d+|"
     r"(?:w|h)-(?:full|auto|px|0\.5|1|1\.5|2|2\.5|3|4)|min-[wh]-[^\s]+|max-[wh]-[^\s]+|overflow-[^\s]+|truncate|line-clamp-2|break-words|break-all|whitespace-nowrap|list-disc|"
@@ -48,6 +48,24 @@ def _build_theme_head_init(n_port: int = 57, n_cis: int = 35, description: str |
     )
 
 THEME_BTN_HTML = (
+    '<button id="mwg-guide-btn" type="button" popovertarget="explorer-guide-pop" '
+    'title="Reading tools, keyboard shortcuts &amp; MWG catalog features" '
+    'class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] '
+    'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">'
+    'Shortcuts</button>'
+    '<div id="explorer-guide-pop" popover="auto" class="mwg-pop">'
+    '<div class="p-3 space-y-2 text-xs leading-relaxed">'
+    '<div class="font-mono font-semibold text-[var(--foreground)]">Reading &amp; Navigation Shortcuts</div>'
+    '<ul class="space-y-1 text-[var(--muted-foreground)]">'
+    '<li><strong class="font-mono text-[var(--foreground)]">[ / ]</strong> Previous / next candidate report</li>'
+    '<li><strong class="font-mono text-[var(--foreground)]">&larr; / &rarr;</strong> Switch Explorer tabs when tab bar is focused</li>'
+    '<li><strong class="font-mono text-[var(--foreground)]">&uarr; / &darr;</strong> Step through table rows and research log entries</li>'
+    '<li><strong class="font-mono text-[var(--foreground)]">Ctrl+F</strong> Native find-in-page auto-reveals collapsed sections and visited tabs</li>'
+    '<li><strong class="font-mono text-[var(--foreground)]">Hover / Focus</strong> Acronyms open anchored glossary tooltips; candidate pills open preview cards</li>'
+    '</ul>'
+    '<div class="pt-1.5 border-t border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">'
+    'Progressive web reading tools active &middot; Press Esc or click outside to close'
+    '</div></div></div>'
     '<button id="theme-toggle-btn" type="button" data-cycle-theme="1" aria-label="Color theme: Auto" '
     'title="Switch color theme (System / Light / Dark)" '
     'class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] '
@@ -96,6 +114,227 @@ THEME_BODY_JS = """
       ev.preventDefault();
       applyTheme(memTheme === 'auto' ? 'light' : (memTheme === 'light' ? 'dark' : 'auto'));
     }
+  });
+})();
+
+(function(){
+  /* Modern Web Guidance progressive enhancements: scroll progress fallback, auto-hide mobile bar fallback,
+     anchored popover="hint" glossary tooltips & candidate hovercards, and single-line overflow detection. */
+  if(typeof document === 'undefined' || typeof window === 'undefined') return;
+  const supportsCSS = (p, v) => { try { return Boolean(window.CSS && CSS.supports && CSS.supports(p, v)); } catch(_e) { return false; } };
+
+  // 1. Scroll progress bar fallback (when scroll-driven animations are unsupported)
+  const progEl = document.getElementById('reading-progress');
+  const reduceMot = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(progEl && !reduceMot && !supportsCSS('animation-timeline', 'scroll()')){
+    let pRaf = 0;
+    const updProg = () => {
+      pRaf = 0;
+      const denom = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = denom > 0 ? Math.max(0, Math.min(1, (window.scrollY || 0) / denom)) : 0;
+      progEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', () => { if(!pRaf) pRaf = requestAnimationFrame(updProg); }, { passive: true });
+    updProg();
+  }
+
+  // 2. Auto-hide sticky mobile bar fallback (when container-type: scroll-state is unsupported)
+  if(!supportsCSS('container-type', 'scroll-state')){
+    let lastY = window.scrollY || 0;
+    window.addEventListener('scroll', () => {
+      const bars = document.querySelectorAll('.auto-hide-bar');
+      if(!bars.length) return;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY || 0, maxY));
+      if(y === lastY) return;
+      const down = y > lastY;
+      bars.forEach(bar => bar.classList.toggle('is-hidden', down && y > (bar.offsetHeight || 48)));
+      lastY = y;
+    }, { passive: true });
+  }
+
+  // 3. Single-line overflow fallback (ResizeObserver when scroll-driven animations / style queries unsupported)
+  if(typeof ResizeObserver !== 'undefined' && !supportsCSS('animation-timeline', 'scroll()')){
+    const ro = new ResizeObserver(entries => {
+      for(const ent of entries){
+        const el = ent.target;
+        el.classList.toggle('truncated', el.scrollWidth > el.clientWidth + 1);
+      }
+    });
+    const scanSl = () => document.querySelectorAll('.sl-trunc').forEach(el => {
+      if(!el.dataset.slObs){ el.dataset.slObs = '1'; ro.observe(el); }
+      el.classList.toggle('truncated', el.scrollWidth > el.clientWidth + 1);
+    });
+    scanSl();
+    const moSl = new MutationObserver(scanSl);
+    moSl.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // 4. Safari popover="hint" fallback: downgrade toggletip/hint popovers to auto only when unsupported
+  try {
+    const probe = document.createElement('div');
+    probe.popover = 'hint';
+    if(probe.popover !== 'hint'){
+      document.addEventListener('beforetoggle', ev => {
+        if(ev.newState === 'open' && ev.target && ev.target.getAttribute && ev.target.getAttribute('popover') === 'hint'){
+          ev.target.popover = 'auto';
+        }
+      }, true);
+    }
+  } catch(_e) {}
+
+  // 5. Anchored Glossary Tooltip (#glossary-tip) + Candidate Hovercard (#cand-hovercard)
+  const tipPop = document.getElementById('glossary-tip');
+  const tipInner = document.getElementById('glossary-tip-inner');
+  const hcPop = document.getElementById('cand-hovercard');
+  const hcInner = document.getElementById('cand-hovercard-inner');
+  const hasPopover = Boolean(typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover'));
+  const hasAnchorCss = supportsCSS('position-area', 'block-start');
+  let activeAnchorEl = null;
+  let activePop = null;
+  let showTimer = 0;
+  let hideTimer = 0;
+
+  function setAnchor(el, pop){
+    if(activeAnchorEl && activeAnchorEl !== el){
+      try { activeAnchorEl.style.removeProperty('anchor-name'); } catch(_e) {}
+      if(activeAnchorEl.getAttribute('aria-describedby') === 'glossary-tip' || activeAnchorEl.getAttribute('aria-describedby') === 'cand-hovercard'){
+        activeAnchorEl.removeAttribute('aria-describedby');
+      }
+    }
+    activeAnchorEl = el;
+    if(el && hasAnchorCss){
+      try { el.style.setProperty('anchor-name', '--mwg-anchor'); } catch(_e) {}
+    } else if(el && pop && !hasAnchorCss){
+      const rect = el.getBoundingClientRect();
+      pop.style.position = 'fixed';
+      pop.style.margin = '0';
+      pop.style.left = Math.max(8, Math.min(window.innerWidth - 320, rect.left)) + 'px';
+      pop.style.top = (rect.top > 120 ? Math.max(8, rect.top - 84) : Math.min(window.innerHeight - 90, rect.bottom + 8)) + 'px';
+    }
+  }
+
+  function hideOverlays(){
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    if(activePop && hasPopover){
+      try { if(activePop.matches(':popover-open')) activePop.hidePopover(); } catch(_e) {}
+    }
+    if(activeAnchorEl){
+      try { activeAnchorEl.style.removeProperty('anchor-name'); } catch(_e) {}
+      const d = activeAnchorEl.getAttribute('aria-describedby');
+      if(d === 'glossary-tip' || d === 'cand-hovercard') activeAnchorEl.removeAttribute('aria-describedby');
+      activeAnchorEl = null;
+    }
+    activePop = null;
+  }
+
+  function showGlossary(abbr){
+    if(!tipPop || !tipInner || !hasPopover) return;
+    const def = abbr.getAttribute('data-gloss') || abbr.getAttribute('title') || '';
+    if(!def) return;
+    if(abbr.hasAttribute('title')){ abbr.setAttribute('data-gloss', def); abbr.removeAttribute('title'); }
+    if(activePop && activePop !== tipPop){ try { activePop.hidePopover(); } catch(_e) {} }
+    setAnchor(abbr, tipPop);
+    tipInner.textContent = '';
+    const hdr = document.createElement('div');
+    hdr.className = 'font-mono font-semibold text-[var(--primary)] mb-0.5';
+    hdr.textContent = abbr.textContent.trim();
+    const bdy = document.createElement('div');
+    bdy.className = 'text-[var(--foreground)]';
+    bdy.textContent = def;
+    tipInner.append(hdr, bdy);
+    if(!abbr.hasAttribute('aria-describedby')) abbr.setAttribute('aria-describedby', 'glossary-tip');
+    try { tipPop.showPopover(); activePop = tipPop; } catch(_e) {}
+  }
+
+  function showCandHovercard(btn){
+    if(!hcPop || !hcInner || !hasPopover || typeof DATA_PORT === 'undefined') return;
+    const rawId = btn.getAttribute('data-open-dossier') || '';
+    const baseId = rawId.replace(/\\.[0-9]+$/, '');
+    const p = DATA_PORT.find(x => x.id === baseId);
+    if(!p) return;
+    if(activePop && activePop !== hcPop){ try { activePop.hidePopover(); } catch(_e) {} }
+    setAnchor(btn, hcPop);
+    const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[p.id]) ? DATA_SUM[p.id] : null;
+    const verdict = s ? (s.edge_text || s.verdict || '') : '';
+    const shortV = verdict.length > 200 ? verdict.slice(0, 197) + '...' : verdict;
+    const escFn = (typeof esc === 'function') ? esc : (v => String(v||''));
+    const decHtml = (typeof decBadge === 'function') ? decBadge(p.dec, p.id) : escFn(p.dec);
+    const tierTxt = (typeof humanizeEnum === 'function') ? humanizeEnum(p.tier) : p.tier;
+    hcInner.innerHTML = `<div class="space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="font-mono font-bold text-[var(--foreground)]">#${p.rk} ${escFn(p.id)}</span>${decHtml}</div>
+      <div class="font-semibold text-[var(--foreground)]">${escFn(p.name)}</div>
+      <div class="font-mono text-[var(--muted-foreground)]">${escFn(tierTxt)} &middot; ${escFn(p.mod || '')}</div>
+      ${shortV ? `<div class="text-[var(--muted-foreground)] leading-snug pt-1 border-t border-[var(--card-border)]">${escFn(shortV)}</div>` : ''}
+      <div class="font-mono text-[var(--link)] pt-0.5">Click to open full report &rarr;</div>
+    </div>`;
+    if(!btn.hasAttribute('aria-describedby')) btn.setAttribute('aria-describedby', 'cand-hovercard');
+    try { hcPop.showPopover(); activePop = hcPop; } catch(_e) {}
+  }
+
+  function scheduleShow(fn){
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
+    const delay = activePop ? 0 : 180;
+    showTimer = setTimeout(fn, delay);
+  }
+  function scheduleHide(){
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideOverlays, 160);
+  }
+
+  function findHoverTarget(raw){
+    const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
+    if(!el) return null;
+    const ab = el.closest('abbr[title], abbr[data-gloss]');
+    if(ab) return { kind: 'gloss', el: ab };
+    const hc = el.closest('button[data-open-dossier]');
+    if(hc && !hc.closest('#d-nav') && !hc.closest('#p-tbody') && hc.id !== 'd-mobile-prev' && hc.id !== 'd-mobile-next'){
+      return { kind: 'cand', el: hc };
+    }
+    return null;
+  }
+
+  document.addEventListener('pointerenter', ev => {
+    const t = findHoverTarget(ev.target);
+    if(!t) return;
+    if(t.kind === 'gloss') scheduleShow(() => showGlossary(t.el));
+    else scheduleShow(() => showCandHovercard(t.el));
+  }, true);
+  document.addEventListener('pointerleave', ev => {
+    const t = findHoverTarget(ev.target);
+    if(t && t.el === activeAnchorEl) scheduleHide();
+  }, true);
+  document.addEventListener('focusin', ev => {
+    const t = findHoverTarget(ev.target);
+    if(!t) return;
+    if(t.kind === 'gloss') scheduleShow(() => showGlossary(t.el));
+    else scheduleShow(() => showCandHovercard(t.el));
+  });
+  document.addEventListener('focusout', ev => {
+    const t = findHoverTarget(ev.target);
+    if(t && t.el === activeAnchorEl) scheduleHide();
+  });
+  document.addEventListener('click', ev => {
+    const raw = ev.target;
+    const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
+    const ab = el ? el.closest('abbr[title], abbr[data-gloss]') : null;
+    if(ab && !ab.closest('a, button')){
+      if(activeAnchorEl === ab && activePop === tipPop && tipPop.matches(':popover-open')) hideOverlays();
+      else showGlossary(ab);
+    } else if(el && el.closest('button[data-open-dossier]')){
+      hideOverlays();
+    }
+  });
+  [tipPop, hcPop].forEach(p => {
+    if(!p) return;
+    p.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    p.addEventListener('pointerleave', scheduleHide);
+  });
+  document.addEventListener('keydown', ev => {
+    if(ev.key === 'Escape' && activePop) hideOverlays();
   });
 })();
 """
@@ -276,7 +515,17 @@ def export_public_web_bundle(
     pub_index = agy_head_re.sub(lambda _: head_bundle, agy_explorer_html, count=1)
     pub_index = pub_index.replace("../CARBON_ALS_INTERACTIVE_EXPLORER.html", "./index.html")
     pub_index = pub_index.replace("CARBON_ALS_INTERACTIVE_EXPLORER.html", "index.html")
+    pop_markup = (
+        '<div id="reading-progress" aria-hidden="true"></div>\n'
+        '  <div id="glossary-tip" popover="hint" role="tooltip" class="mwg-tip"><div id="glossary-tip-inner" class="mwg-tip-inner"></div></div>\n'
+        '  <div id="cand-hovercard" popover="hint" role="tooltip" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
+    )
     pub_index = pub_index.replace("<!-- THEME_TOGGLE_SLOT -->", THEME_BTN_HTML, 1)
+    pub_index = pub_index.replace(
+        '<a href="#main-content" class="sr-skip">',
+        pop_markup + '  <a href="#main-content" class="sr-skip">',
+        1,
+    )
     pub_index = pub_index.replace("</script>\n</body>", THEME_BODY_JS + "</script>\n</body>", 1)
     assert "gstatic.com" not in pub_index and "onclick=" not in pub_index.lower() and "wiki" not in pub_index.lower()
     emdash_re = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
@@ -307,6 +556,11 @@ def export_public_web_bundle(
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)
         mpub = mpub.replace("../CARBON_ALS_INTERACTIVE_EXPLORER.html", "../index.html")
+        mpub = mpub.replace(
+            '<a href="#main-content" class="sr-skip">',
+            pop_markup + '  <a href="#main-content" class="sr-skip">',
+            1,
+        )
         mpub = re.sub(
             r'(<a id="explorer-back-link"[^>]+>&larr; Open in Full \d+-Hypothesis Explorer</a>)',
             r'<div class="flex flex-wrap items-center gap-2">\1 ' + THEME_BTN_HTML.replace("py-1.5", "py-1") + "</div>",

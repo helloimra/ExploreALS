@@ -51,7 +51,7 @@
     --success: #34d399;
     --warning: #fbbf24;
     --error: #f87171;
-    --hit-bg: rgba(250, 204, 21, 0.28);
+    --hit-bg: #713f12;
     --tw-ring-color: var(--primary);
   }
 }
@@ -70,12 +70,15 @@
   --success: #34d399;
   --warning: #fbbf24;
   --error: #f87171;
-  --hit-bg: rgba(250, 204, 21, 0.28);
+  --hit-bg: #713f12;
   --tw-ring-color: var(--primary);
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
-html { scrollbar-gutter: stable; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-body { margin: 0; line-height: inherit; }
+html { scrollbar-gutter: stable; container-type: scroll-state; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { margin: 0; line-height: inherit; font-size-adjust: from-font; }
+@supports not (font-size-adjust: from-font) {
+  .font-mono { font-size: 0.96em; }
+}
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
 h1, h2, h3 { text-wrap: balance; }
@@ -114,8 +117,70 @@ table { border-collapse: collapse; width:100%; text-indent: 0; border-color: inh
 th, td { padding: 6px 8px; vertical-align: top; }
 input[type="range"] { accent-color: var(--primary); cursor: pointer; }
 svg { display: block; vertical-align: middle; }
-.gate-clamp[data-clamped="true"] { position: relative; max-height: 7.25rem; overflow: hidden; }
-.gate-clamp[data-clamped="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.75rem; background: linear-gradient(to bottom, transparent, var(--background)); pointer-events: none; }
+.gate-clamp[data-clamped="true"] { position: relative; max-block-size: 7.25rem; overflow: clip; mask-image: linear-gradient(to top, transparent, black 2.5lh); }
+[id^="sec-"], :target { scroll-margin-top: 4rem; }
+::highlight(search-results) { background-color: var(--hit-bg); color: var(--foreground); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 2px; }
+#reading-progress { position: fixed; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%; block-size: 3px; z-index: 70; background: var(--primary); pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes mwg-reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    #reading-progress { animation: mwg-reading-progress auto linear; animation-timeline: scroll(root block); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reading-progress { display: none; }
+}
+.sec-toc { scroll-target-group: auto; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.45rem 0.65rem; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); }
+@media (min-width: 768px) { .sec-toc { position: sticky; top: 0.5rem; z-index: 15; } }
+.sec-toc a { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 0.25rem; border: 1px solid var(--border); color: var(--link); text-decoration: none; }
+.sec-toc a:hover { border-color: var(--primary); }
+.sec-toc a:is(:target-current, .target-current) { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.auto-hide-bar { transition: transform 180ms ease; }
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .auto-hide-bar:not(:focus-within) { transform: translateY(-140%); }
+}
+.auto-hide-bar.is-hidden:not(:focus-within) { transform: translateY(-140%); }
+[popover].mwg-tip, [popover].mwg-hc, [popover].mwg-pop { color: var(--foreground); background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; box-shadow: 0 8px 24px -4px rgba(0,0,0,0.22); max-inline-size: min(24rem, calc(100vw - 1.5rem)); padding: 0; overflow: visible; }
+[popover].mwg-hc { max-inline-size: min(27rem, calc(100vw - 1.5rem)); }
+[popover].mwg-tip, [popover].mwg-hc { opacity: 0; transform: translateY(-4px); }
+[popover].mwg-tip:popover-open, [popover].mwg-hc:popover-open { opacity: 1; transform: translateY(0); }
+@starting-style {
+  [popover].mwg-tip:popover-open, [popover].mwg-hc:popover-open { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [popover].mwg-tip, [popover].mwg-hc { transition: opacity 150ms ease, transform 150ms ease, display 150ms ease, overlay 150ms ease; transition-behavior: allow-discrete; }
+}
+@supports (position-area: block-start) {
+  [popover].mwg-tip, [popover].mwg-hc { position: fixed; position-anchor: --mwg-anchor; inset: auto; margin: 0.35rem 0; position-area: block-start; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; container-type: anchored; }
+  [popover].mwg-pop { position: fixed; inset: auto; margin: 0.35rem 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
+}
+.mwg-tip-inner { position: relative; padding: 0.5rem 0.65rem; font-size: 0.75rem; line-height: 1.45; }
+@supports (container-type: anchored) {
+  .mwg-tip-inner::before { content: "\25BC" / ""; position: absolute; inset-block-end: -0.58rem; inset-inline-start: 0.9rem; font-size: 0.6rem; line-height: 1; color: var(--border); pointer-events: none; }
+  @container anchored(fallback: flip-block) {
+    .mwg-tip-inner::before { content: "\25B2" / ""; inset-block-start: -0.58rem; inset-block-end: auto; }
+  }
+}
+@property --truncated { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.sl-trunc { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: mwg-truncated linear both; animation-timeline: scroll(self inline); }
+@keyframes mwg-truncated { from, to { --truncated: 1; } }
+.sl-trunc.truncated { --truncated: 1; }
+@container style(--truncated: 1) {
+  .sl-trunc > span { text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 2px; }
+}
+.sl-trunc.truncated > span { text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sl-trunc:is(:hover, :focus-visible) { text-overflow: clip; }
+  @container style(--truncated: 1) {
+    .sl-trunc:is(:hover, :focus-visible) > span { display: inline-block; margin-inline-start: 100%; translate: calc(1px - 100%); transition: margin-inline-start 2.2s ease-in, translate 2.2s ease-in; }
+  }
+  .sl-trunc.truncated:is(:hover, :focus-visible) > span { display: inline-block; margin-inline-start: 100%; translate: calc(1px - 100%); transition: margin-inline-start 2.2s ease-in, translate 2.2s ease-in; }
+}
+.tbl-region { container-type: inline-size; }
+@container (width < 580px) {
+  .tbl-region td:first-child, .tbl-region th:first-child { position: sticky; inset-inline-start: 0; background-color: var(--card); z-index: 2; }
+  .tbl-region thead th:first-child { z-index: 12; }
+}
 @media (min-width: 1024px) { .p-workbench { height: clamp(310px, calc(100vh - 13.25rem), 760px); height: clamp(310px, calc(100dvh - 13.25rem), 760px); } }
 @media (min-width: 1280px) { .p-workbench { height: clamp(340px, calc(100vh - 11.75rem), 780px); height: clamp(340px, calc(100dvh - 11.75rem), 780px); } }
 .iv-table-cap { max-height: 420px; }
@@ -423,17 +488,16 @@ svg { display: block; vertical-align: middle; }
   }
   html { scrollbar-gutter: auto; }
   body { background-color: #ffffff; color: #0f172a; padding: 0; }
-  [role="tablist"], search, aside#d-aside, .sr-skip, #theme-toggle-btn, #explorer-back-link,
+  [role="tablist"], search, aside#d-aside, .sr-skip, #theme-toggle-btn, #explorer-back-link, #reading-progress, .sec-toc, [popover],
   [data-cycle-theme], [data-copy-cmd], [data-copy-sha], [data-back-to-top], [data-toggle-detail-gate],
-  [data-dl-reg], [data-toggle-d-rail], #d-mobile-prev, #d-mobile-next, #d-mobile-select,
+  [data-dl-reg], [data-toggle-d-rail], #d-mobile-prev, #d-mobile-next, #d-mobile-select, #mwg-guide-btn,
   #view-dossiers > div.sticky, main > div.sticky { display: none; }
   #view-dossiers > .grid, main > .grid { display: block; }
   .sticky { position: static; }
   .p-workbench, .iv-table-cap, .iv-detail-cap, #d-nav, #upd-list, .overflow-y-auto, .overflow-x-auto {
     height: auto; max-height: none; overflow: visible; position: static;
   }
-  .gate-clamp[data-clamped="true"] { max-height: none; overflow: visible; }
-  .gate-clamp[data-clamped="true"]::after { display: none; }
+  .gate-clamp[data-clamped="true"] { max-block-size: none; max-height: none; overflow: visible; mask-image: none; }
   thead { display: table-header-group; }
   tr, svg, details { break-inside: avoid; }
   h1, h2, h3, h4 { break-after: avoid; }
@@ -441,6 +505,9 @@ svg { display: block; vertical-align: middle; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
+  <div id="reading-progress" aria-hidden="true"></div>
+  <div id="glossary-tip" popover="hint" role="tooltip" class="mwg-tip"><div id="glossary-tip-inner" class="mwg-tip-inner"></div></div>
+  <div id="cand-hovercard" popover="hint" role="tooltip" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>
   <a href="#main-content" class="sr-skip">Skip to main content</a>
   <div class="max-w-[1440px] mx-auto space-y-3.5">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
@@ -455,7 +522,7 @@ svg { display: block; vertical-align: middle; }
             <p class="text-[var(--muted-foreground)] text-xs mt-1">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0"><button id="theme-toggle-btn" type="button" data-cycle-theme="1" aria-label="Color theme: Auto" title="Switch color theme (System / Light / Dark)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">Theme: Auto</button></div>
+        <div class="flex items-center gap-2 shrink-0"><button id="mwg-guide-btn" type="button" popovertarget="explorer-guide-pop" title="Reading tools, keyboard shortcuts &amp; MWG catalog features" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">Shortcuts</button><div id="explorer-guide-pop" popover="auto" class="mwg-pop"><div class="p-3 space-y-2 text-xs leading-relaxed"><div class="font-mono font-semibold text-[var(--foreground)]">Reading &amp; Navigation Shortcuts</div><ul class="space-y-1 text-[var(--muted-foreground)]"><li><strong class="font-mono text-[var(--foreground)]">[ / ]</strong> Previous / next candidate report</li><li><strong class="font-mono text-[var(--foreground)]">&larr; / &rarr;</strong> Switch Explorer tabs when tab bar is focused</li><li><strong class="font-mono text-[var(--foreground)]">&uarr; / &darr;</strong> Step through table rows and research log entries</li><li><strong class="font-mono text-[var(--foreground)]">Ctrl+F</strong> Native find-in-page auto-reveals collapsed sections and visited tabs</li><li><strong class="font-mono text-[var(--foreground)]">Hover / Focus</strong> Acronyms open anchored glossary tooltips; candidate pills open preview cards</li></ul><div class="pt-1.5 border-t border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">Progressive web reading tools active &middot; Press Esc or click outside to close</div></div></div><button id="theme-toggle-btn" type="button" data-cycle-theme="1" aria-label="Color theme: Auto" title="Switch color theme (System / Light / Dark)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">Theme: Auto</button></div>
       </div>
       <div class="pt-2 border-t border-[var(--card-border)]">
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto" id="tab-bar" role="tablist" aria-label="Explorer Views">
@@ -584,7 +651,7 @@ svg { display: block; vertical-align: middle; }
           <span>Nine Key Mechanistic Contrasts &amp; Translational Lessons: Field Assumptions vs. Re-Analyzed Primary Evidence</span>
           <span class="font-mono font-normal text-[var(--muted-foreground)]">9 Cross-Portfolio Insights &middot; Click ID for Dossier</span>
         </summary>
-        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="tbl-region mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <caption class="sr-only">Nine Key Mechanistic Contrasts and Translational Lessons</caption>
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -648,7 +715,7 @@ svg { display: block; vertical-align: middle; }
       </search>
       <div id="p-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
-          <div tabindex="0" role="region" aria-label="ALS Portfolio Triage table" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="ALS Portfolio Triage table" class="tbl-region max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">ALS Therapeutic and Biomarker Portfolio Triage Table</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -710,7 +777,7 @@ svg { display: block; vertical-align: middle; }
       </search>
       <div id="iv-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
         <div class="iv-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg flex flex-col overflow-hidden">
-          <div tabindex="0" role="region" aria-label="GRCh38 Splice Target Windows table" class="min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="GRCh38 Splice Target Windows table" class="tbl-region min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">GRCh38 Cis-Regulatory Splice Target Windows</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -731,7 +798,7 @@ svg { display: block; vertical-align: middle; }
     </div>
 
     <div id="view-dossiers" role="tabpanel" aria-labelledby="tab-btn-dossiers" class="hidden">
-      <div class="md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
+      <div class="auto-hide-bar md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
         <button id="d-mobile-prev" type="button" data-open-dossier="EALS-029" aria-label="Prev candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr; Prev</button>
         <select id="d-mobile-select" aria-label="Select Candidate Dossier" class="flex-1 min-w-0 truncate bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs font-medium text-[var(--foreground)]"></select>
         <button id="d-mobile-next" type="button" data-open-dossier="EALS-002" aria-label="Next candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">Next &rarr;</button>
@@ -768,7 +835,7 @@ svg { display: block; vertical-align: middle; }
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Clones the &lt;18 MB repository, installs pinned Python 3.12 dependencies (<span class="font-mono">uv.lock</span>), and verifies all 21 CSV schemas, foreign keys, primary citations, decision rules, and 212 recorded 64-char SHA-256 digests (<span class="font-mono">51</span> unique source files; <span class="font-mono">73/212</span> bundled in clean checkout, <span class="font-mono">212/212</span> with staged data).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached</span></span>
             <button type="button" data-copy-cmd="git clone https://github.com/helloimra/ExploreALS.git &amp;&amp; cd ExploreALS &amp;&amp; uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -779,7 +846,7 @@ svg { display: block; vertical-align: middle; }
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Runs the 8 single-command Flagship Monograph reproducers immediately, or fetches the 44 external open datasets (<span class="font-mono">683.6 MB</span> across 46 SHA-256-locked resources) to rerun donor-level OLS and 254,070-transcript scans.</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv run python scripts/reproduce_all.py --flagship-only</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/reproduce_all.py --flagship-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/reproduce_all.py --flagship-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -790,7 +857,7 @@ svg { display: block; vertical-align: middle; }
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 6-view Explorer and all 8 standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv run python scripts/build_explorer.py --public-docs-only</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/build_explorer.py --public-docs-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/build_explorer.py --public-docs-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -810,7 +877,7 @@ svg { display: block; vertical-align: middle; }
             <h2 class="text-sm font-semibold">Cohort Participant Overlap &amp; Donor-Accounting Rules (14 Groups)</h2>
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Donor-Level Independence Rules</span>
           </div>
-          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="max-h-[420px] overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="tbl-region max-h-[420px] overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Cohort Participant Overlap and Donor-Accounting Rules</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -847,7 +914,7 @@ svg { display: block; vertical-align: middle; }
 
       <div id="rep-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden lg:relative lg:min-h-[520px]">
-          <div tabindex="0" role="region" aria-label="Replication Workbench table" class="max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Replication Workbench table" class="tbl-region max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Replication Workbench Records</caption>
               <thead id="rep-thead" class="sticky top-0 z-10 bg-[var(--card)] shadow-sm"></thead>
@@ -1299,6 +1366,7 @@ function renderPortfolio(){
   }).join('') : `<tr><td colspan="8" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderDetail(selHidden);
   syncKpiHighlight();
+  syncActiveTabHighlights(activeTab);
 }
 
 function renderExpandableGate(candId, mode, titleHtml, borderCls, rawStr){
@@ -3101,12 +3169,12 @@ function renderSummaryDomainPanels(r){
     const jumpBtn = isFull
       ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 (Splice Windows) &rarr;</button>`
       : (location.protocol !== 'about:' ? `<a href="./index.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : '');
-    out += `<div id="sec-cis" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    out += `<div id="sec-cis" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
-      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="tbl-region overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
@@ -3145,7 +3213,7 @@ function renderSummaryDomainPanels(r){
   }
   const subRows = isFull ? DATA_SUB.filter(x => x.par === r.id) : [];
   if(subRows.length){
-    out += `<div id="sec-subunits" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    out += `<div id="sec-subunits" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <${subH} class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</${subH}>
         <span class="font-mono text-xs text-[var(--muted-foreground)]">gnomAD v4 LOEUF/pLI &middot; DepMap Chronos &middot; 3D Pocket &amp; Single-Gene Rationale</span>
@@ -3202,7 +3270,7 @@ function renderSummaryDomainPanels(r){
           <td class="py-1 px-2 font-mono tabular-nums">${dm.b>=0?'+':''}${dm.b.toFixed(3)} <span class="text-[var(--muted-foreground)]">(p=${dm.p<0.001?dm.p.toExponential(1):dm.p.toFixed(3)})</span></td>
         </tr>`;
       }).join('');
-      out += `<div id="sec-nygc" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+      out += `<div id="sec-nygc" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <${subH} class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</${subH}>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">&#9679; Empirical Donor-Level RIN+GC OLS</span>
@@ -3227,7 +3295,7 @@ function renderSummaryDomainPanels(r){
         }).join('')}</div>
         <details class="rounded bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
-          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="tbl-region pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -3414,7 +3482,7 @@ function renderDossierMain(){
   const evFilterBtn = isFullExplorer
     ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Filter All ${evRows.length} in Tab 4 &rarr;</button>`
     : '';
-  const evTable = evRows.length ? `<div id="sec-ledger" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+  const evTable = evRows.length ? `<div id="sec-ledger" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <${secH} class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</${secH}>
       <div class="flex items-center gap-2 flex-wrap"><span class="font-mono text-xs text-[var(--muted-foreground)]">Linked Scripts &amp; SHA-256 Checksums &middot; Study-Type Categories</span>${evFilterBtn}</div>
@@ -3422,7 +3490,7 @@ function renderDossierMain(){
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
-    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="tbl-region overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
@@ -3467,9 +3535,9 @@ function renderDossierMain(){
   const fromPortBtn = (isFullExplorer && typeof dossierFromPortfolio !== 'undefined' && dossierFromPortfolio)
     ? `<button type="button" data-return-portfolio="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs cursor-pointer">&larr; Triage Table</button>`
     : '';
-  const secJumpBar = `<div class="flex flex-wrap items-center gap-1 pb-1.5 border-b border-[var(--card-border)] text-xs font-mono">
-    <span class="text-[var(--muted-foreground)] mr-0.5">Sections:</span>${jumpSecs.map(([sid, slbl]) => `<button type="button" data-scroll-sec="${sid}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] cursor-pointer">${esc(slbl)}</button>`).join('')}
-  </div>`;
+  const secJumpBar = `<nav aria-label="Report sections" class="sec-toc flex flex-wrap items-center gap-1 text-xs font-mono">
+    <span class="text-[var(--muted-foreground)] mr-0.5">Sections:</span>${jumpSecs.map(([sid, slbl]) => `<a href="#${sid}" data-scroll-sec="${sid}" class="cursor-pointer">${esc(slbl)}</a>`).join('')}
+  </nav>`;
 
   if(!w){
     const isDrop = r.dec === 'DROP';
@@ -3505,7 +3573,7 @@ function renderDossierMain(){
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
       : '';
-    box.innerHTML = `<div id="sec-overview" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    box.innerHTML = `${secJumpBar}<div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap"><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-xs" title="Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Genetic & Pathology Evidence Rank #${r.brk}/${DATA_PORT.length}">Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk}) &middot; ${esc(r.id)}</span> ${decBadge(r.dec, r.id)} <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span> <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs">Structured Triage Dossier</span> ${crowdPill}</div>
@@ -3520,7 +3588,6 @@ function renderDossierMain(){
           <button type="button" data-open-dossier="${nextId}" class="inline-block px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Next candidate (] key)">${esc(nextLbl)} &rarr;</button>
         </div>
       </div>
-      ${secJumpBar}
       ${renderEdgeRibbon(s, r.id)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
         <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-2">
@@ -3538,7 +3605,7 @@ function renderDossierMain(){
         <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1 leading-normal"><div class="text-[var(--muted-foreground)] font-mono">Next Validation &amp; Basis</div><div class="font-mono">${esc(humanizeEnum(r.gate))}</div>${sumPriorLine}</div>
         <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1 leading-normal">${hCell}</div>
       </div>
-      <div id="sec-procon" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div id="sec-procon" tabindex="-1" class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="p-3.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] border-l-4 ${isDrop?'border-l-[var(--muted-foreground)]':'border-l-[var(--success)]'} space-y-2 text-xs">
           <div class="font-mono font-bold ${isDrop?'text-[var(--muted-foreground)]':'text-[var(--success)]'}">${isDrop?'ORIGINATING DISCOVERY / PRECLINICAL SIGNAL':'&#10003; SUPPORTING HUMAN &amp; PRECLINICAL EVIDENCE'}</div>
           ${formatProseParas(s ? s.proves : '', r.id, 'space-y-2')}
@@ -3552,6 +3619,7 @@ function renderDossierMain(){
       <button type="button" data-back-to-top="1" class="px-3 py-1 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">&uarr; Back to Top of Page</button>
       <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${esc(nextLbl)} &rarr;</button>
     </div>`;
+    initDossierScrollspy();
     return;
   }
 
@@ -3571,7 +3639,8 @@ function renderDossierMain(){
   const mGPills = genePortalPills(r.id);
 
   box.innerHTML = `
-    <div id="sec-overview" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    ${secJumpBar}
+    <div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -3592,7 +3661,6 @@ function renderDossierMain(){
           <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Next candidate (] key)' : 'Next monograph (] key)'}">${esc(nextLbl)} &rarr;</button>
         </div>
       </div>
-      ${secJumpBar}
       ${renderEdgeRibbon(s, r.id)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
         <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-2">
@@ -3623,12 +3691,12 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-cascade" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    <div id="sec-cascade" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
       ${renderCausalGrid(w.causal, r.id)}
     </div>
 
-    <div id="sec-evidence-viz" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+    <div id="sec-evidence-viz" tabindex="-1" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
         ${renderEvidenceMatrix(w.ev_matrix, r.id)}
@@ -3641,7 +3709,7 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-safety" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    <div id="sec-safety" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <${secH} class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</${secH}>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-8 space-y-2.5">
@@ -3659,7 +3727,7 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-5rs" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div id="sec-5rs" tabindex="-1" class="grid grid-cols-1 md:grid-cols-2 gap-3">
       ${w.sections.map(([st,body])=>{
         const sp = String(st).split(': ');
         const hdrHtml = sp.length === 2 ? `<span class="font-mono text-xs text-[var(--primary)]">${esc(sp[0])}:</span> ${esc(sp[1])}` : esc(st);
@@ -3675,6 +3743,52 @@ function renderDossierMain(){
       <button type="button" data-back-to-top="1" class="px-3 py-1 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">&uarr; Back to Top of Page</button>
       <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${esc(nextLbl)} &rarr;</button>
     </div>`;
+  initDossierScrollspy();
+}
+
+function initDossierScrollspy(){
+  if(typeof document === 'undefined' || typeof window === 'undefined') return;
+  if(window._mwgSecObs){ try { window._mwgSecObs.disconnect(); } catch(_e) {} window._mwgSecObs = null; }
+  const toc = document.querySelector('#d-content .sec-toc');
+  if(!toc) return;
+  const links = Array.from(toc.querySelectorAll('a[href^="#sec-"]'));
+  if(!links.length) return;
+  const supportsStg = Boolean(window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto'));
+  if(supportsStg){
+    const syncAria = () => {
+      const cur = toc.querySelector('a:target-current') || links[0];
+      links.forEach(a => a.setAttribute('aria-current', a === cur ? 'true' : 'false'));
+    };
+    syncAria();
+    if(!window._mwgStgBound){
+      window._mwgStgBound = true;
+      document.addEventListener('scrollend', () => {
+        const t = document.querySelector('#d-content .sec-toc');
+        if(!t) return;
+        const ls = Array.from(t.querySelectorAll('a[href^="#sec-"]'));
+        const c = t.querySelector('a:target-current') || ls[0];
+        ls.forEach(a => a.setAttribute('aria-current', a === c ? 'true' : 'false'));
+      });
+    }
+    return;
+  }
+  if(typeof IntersectionObserver === 'undefined') return;
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const setAct = id => {
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('target-current', on);
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  };
+  if(secs.length) setAct(secs[0].id);
+  const obs = new IntersectionObserver(entries => {
+    for(const ent of entries){
+      if(ent.isIntersecting){ setAct(ent.target.id); break; }
+    }
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+  secs.forEach(s => obs.observe(s));
+  window._mwgSecObs = obs;
 }
 
 let homeDigestFilter = 'ALL';
@@ -4891,7 +5005,7 @@ function renderReplicationWorkbench(){
     const sArr = repTrialSort === 'date_desc' ? ' &darr;' : (repTrialSort === 'date_asc' ? ' &uarr;' : ' &#8597;');
     const ariaSortAttr = repTrialSort === 'date_desc' ? ' aria-sort="descending"' : (repTrialSort === 'date_asc' ? ' aria-sort="ascending"' : '');
     const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (withdrawn trials placed last; click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
-    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col"${ariaSortAttr} class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout<span aria-hidden="true">${sArr}</span></button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
+    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col"${ariaSortAttr} class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" aria-description="Sortable" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout<span aria-hidden="true">${sArr}</span></button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
     const emptyTrRow = '<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching clinical trials. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(t => {
       const sel = t.nct === selectedRepKey;
@@ -5258,6 +5372,11 @@ function initSandboxes(){
       <label class="block"><span>Target Hazard Ratio (HR): <strong id="sb-m-hr-val" class="font-mono">0.70</strong></span><input id="sb-m-hr" aria-label="Target hazard ratio" type="range" min="0.52" max="0.80" step="0.01" value="0.70" class="w-full mt-0.5"/></label>
       <label class="block"><span>Control Event Probability P0(T) &middot; Censoring 5% &middot; Lumbar-Puncture Yield 78.6%: <strong id="sb-m-p0-val" class="font-mono">0.41</strong></span><input id="sb-m-p0" aria-label="Control cumulative mortality P0" type="range" min="0.22" max="0.50" step="0.01" value="0.41" class="w-full mt-0.5"/></label>
       <div id="sb-m-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
+      <div class="pt-1 flex flex-wrap items-center justify-between gap-1.5">
+        <button id="sb-mc-btn" type="button" data-run-mc-power="1" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--card)] text-[var(--link)] font-mono text-xs cursor-pointer">Run 8,192-Trial Monte Carlo (WebGPU / CPU)</button>
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">Modeled check</span>
+      </div>
+      <div id="sb-mc-out" role="status" aria-live="polite" class="hidden p-2 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
     </div>`;
   updateSandboxes();
 }
@@ -5303,6 +5422,183 @@ function updateSandboxes(){
   const nScrLp = Math.ceil(nRand / (173 / 220));
   const nScrInit = Math.ceil(nRand / (173 / 304));
   document.getElementById('sb-m-out').innerHTML = `<div>Required Deaths (80% power, two-sided &alpha;=0.05): <strong class="text-[var(--primary)]">${dReq}</strong> (critical HR=${hrCrit.toFixed(3)})</div><div>Pooled Event Rate: <strong>${(100*pbar).toFixed(1)}%</strong> &rarr; Randomized N = <strong>${nRand}</strong></div><div class="text-[var(--muted-foreground)]">Lumbar-Puncture Yield (173/220 = 78.6%): <strong>${nScrLp}</strong> &middot; Initial Screen (173/304 = 56.9%): <strong>${nScrInit}</strong></div>`;
+}
+
+let mcGpuRes = undefined;
+let mcRunning = false;
+
+async function getMcGpuResources(){
+  if(mcGpuRes !== undefined) return mcGpuRes;
+  if(typeof navigator === 'undefined' || !('gpu' in navigator)){ mcGpuRes = null; return null; }
+  try {
+    const adapter = await navigator.gpu.requestAdapter();
+    if(!adapter){ mcGpuRes = null; return null; }
+    const device = await adapter.requestDevice();
+    device.addEventListener('uncapturederror', () => { if(mcGpuRes && mcGpuRes.device === device){ try{ device.destroy(); }catch(_e){} mcGpuRes = null; } });
+    device.lost.then(info => { if(info && info.reason !== 'destroyed' && mcGpuRes && mcGpuRes.device === device) mcGpuRes = null; });
+    const wgSize = 64;
+    const shader = device.createShaderModule({
+      code: `
+        struct Params { count: u32, nArm: u32, seed: u32, _pad: u32, lam0: f32, lam1: f32, keepProb: f32, zCrit: f32 };
+        @group(0) @binding(0) var<uniform> params: Params;
+        @group(0) @binding(1) var<storage, read_write> outSig: array<f32>;
+        fn lcg(s: ptr<function, u32>) -> f32 {
+          *s = (*s) * 1664525u + 1013904223u;
+          return (f32((*s) >> 8u) + 0.5) / 16777216.0;
+        }
+        @compute @workgroup_size(${wgSize})
+        fn main(@builtin(global_invocation_id) id: vec3u, @builtin(num_workgroups) groups: vec3u) {
+          let i = id.x + id.y * groups.x * ${wgSize}u;
+          if (i >= params.count) { return; }
+          var st = params.seed ^ (i * 747796405u + 2891336453u);
+          var d0: f32 = 0.0; var s0: f32 = 0.0;
+          var d1: f32 = 0.0; var s1: f32 = 0.0;
+          for (var k: u32 = 0u; k < params.nArm; k++) {
+            let u0 = lcg(&st); let c0 = lcg(&st);
+            let t0 = -log(u0) / params.lam0;
+            let cens0 = select(1.0, lcg(&st), c0 > params.keepProb);
+            if (t0 <= cens0) { d0 += 1.0; s0 += t0; } else { s0 += cens0; }
+            let u1 = lcg(&st); let c1 = lcg(&st);
+            let t1 = -log(u1) / params.lam1;
+            let cens1 = select(1.0, lcg(&st), c1 > params.keepProb);
+            if (t1 <= cens1) { d1 += 1.0; s1 += t1; } else { s1 += cens1; }
+          }
+          var hit: f32 = 0.0;
+          if (d0 >= 1.0 && d1 >= 1.0 && s0 > 0.0 && s1 > 0.0) {
+            let logHr = log((d1 / s1) / (d0 / s0));
+            let se = sqrt(1.0 / d0 + 1.0 / d1);
+            if (abs(logHr / se) >= params.zCrit) { hit = 1.0; }
+          }
+          outSig[i] = hit;
+        }
+      `
+    });
+    const pipeline = await device.createComputePipelineAsync({ layout: 'auto', compute: { module: shader, entryPoint: 'main' } });
+    mcGpuRes = { device, pipeline, wgSize };
+    return mcGpuRes;
+  } catch(_e) {
+    mcGpuRes = null;
+    return null;
+  }
+}
+
+async function runMcOnGpu(res, count, nArm, lam0, lam1, keepProb, zCrit){
+  const { device, pipeline, wgSize } = res;
+  const bytes = count * 4;
+  const maxB = Math.min(device.limits.maxBufferSize, device.limits.maxStorageBufferBindingSize);
+  if(bytes > maxB) throw new Error('Exceeds GPU buffer limit');
+  device.pushErrorScope('out-of-memory');
+  device.pushErrorScope('validation');
+  const paramsBuf = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  const outBuf = device.createBuffer({ size: bytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+  const stageBuf = device.createBuffer({ size: bytes, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+  const bindGroup = device.createBindGroup({
+    layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: paramsBuf } }, { binding: 1, resource: { buffer: outBuf } }]
+  });
+  const valErr = await device.popErrorScope();
+  const oomErr = await device.popErrorScope();
+  if(valErr || oomErr){ paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy(); throw new Error('GPU alloc failed'); }
+  const ab = new ArrayBuffer(32);
+  const u32 = new Uint32Array(ab);
+  const f32 = new Float32Array(ab);
+  u32[0] = count; u32[1] = nArm; u32[2] = 20261204; u32[3] = 0;
+  f32[4] = lam0; f32[5] = lam1; f32[6] = keepProb; f32[7] = zCrit;
+  device.queue.writeBuffer(paramsBuf, 0, ab);
+  const groups = Math.ceil(count / wgSize);
+  const gx = Math.min(groups, device.limits.maxComputeWorkgroupsPerDimension);
+  const gy = Math.ceil(groups / gx);
+  device.pushErrorScope('validation');
+  const enc = device.createCommandEncoder();
+  const pass = enc.beginComputePass();
+  pass.setPipeline(pipeline);
+  pass.setBindGroup(0, bindGroup);
+  pass.dispatchWorkgroups(gx, gy);
+  pass.end();
+  enc.copyBufferToBuffer(outBuf, 0, stageBuf, 0, bytes);
+  device.queue.submit([enc.finish()]);
+  const runErr = await device.popErrorScope();
+  if(runErr){ paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy(); throw new Error('GPU submit failed'); }
+  await stageBuf.mapAsync(GPUMapMode.READ);
+  const vals = new Float32Array(stageBuf.getMappedRange().slice(0));
+  stageBuf.unmap();
+  paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy();
+  return vals;
+}
+
+async function runMcOnCpuChunked(count, nArm, lam0, lam1, keepProb, zCrit){
+  const out = new Float32Array(count);
+  const chunk = 1024;
+  for(let start = 0; start < count; start += chunk){
+    const end = Math.min(count, start + chunk);
+    for(let i = start; i < end; i++){
+      let st = (20261204 ^ (Math.imul(i, 747796405) + 2891336453)) >>> 0;
+      const nextU = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return ((st >>> 8) + 0.5) / 16777216; };
+      let d0 = 0, s0 = 0, d1 = 0, s1 = 0;
+      for(let k = 0; k < nArm; k++){
+        const t0 = -Math.log(nextU()) / lam0;
+        const c0 = nextU() > keepProb ? nextU() : 1.0;
+        if(t0 <= c0){ d0++; s0 += t0; } else { s0 += c0; }
+        const t1 = -Math.log(nextU()) / lam1;
+        const c1 = nextU() > keepProb ? nextU() : 1.0;
+        if(t1 <= c1){ d1++; s1 += t1; } else { s1 += c1; }
+      }
+      if(d0 >= 1 && d1 >= 1 && s0 > 0 && s1 > 0){
+        const logHr = Math.log((d1 / s1) / (d0 / s0));
+        const se = Math.sqrt(1 / d0 + 1 / d1);
+        out[i] = Math.abs(logHr / se) >= zCrit ? 1 : 0;
+      }
+    }
+    if(end < count) await new Promise(r => setTimeout(r, 0));
+  }
+  return out;
+}
+
+async function runMirocalsMonteCarlo(){
+  if(mcRunning) return;
+  const outEl = document.getElementById('sb-mc-out');
+  const btn = document.getElementById('sb-mc-btn');
+  if(!outEl) return;
+  const hr = parseFloat((document.getElementById('sb-m-hr')||{}).value || '0.70');
+  const p0 = parseFloat((document.getElementById('sb-m-p0')||{}).value || '0.41');
+  const dReq = Math.ceil(Math.pow(1.959964 + 0.841621, 2) / (0.25 * Math.pow(Math.log(hr), 2)));
+  const p1 = 1 - Math.pow(1 - p0, hr);
+  const pbar = 0.5 * (p0 + p1);
+  const nRand = 2 * Math.ceil(dReq / (2 * pbar * 0.95));
+  const nArm = Math.max(10, Math.round(nRand / 2));
+  const lam0 = -Math.log(1 - p0);
+  const lam1 = hr * lam0;
+  const count = 8192;
+  mcRunning = true;
+  if(btn) btn.textContent = 'Running 8,192 trials...';
+  outEl.classList.remove('hidden');
+  outEl.textContent = 'Simulating 8,192 two-arm survival trials...';
+  const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  let engine = 'CPU Fallback (Chunked)';
+  let vals = null;
+  try {
+    const gpu = await getMcGpuResources();
+    if(gpu){
+      try {
+        vals = await runMcOnGpu(gpu, count, nArm, lam0, lam1, 0.95, 1.959964);
+        engine = 'WebGPU Compute';
+      } catch(_e) {
+        try { gpu.device.destroy(); } catch(_d) {}
+        mcGpuRes = null;
+      }
+    }
+    if(!vals) vals = await runMcOnCpuChunked(count, nArm, lam0, lam1, 0.95, 1.959964);
+    let hits = 0;
+    for(let i = 0; i < vals.length; i++) hits += vals[i];
+    const simPow = 100 * hits / count;
+    const ms = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0;
+    outEl.innerHTML = `<div><strong class="text-[var(--foreground)]">Simulated Power (8,192 trials, N=${nRand}, HR=${hr.toFixed(2)}):</strong> <strong class="text-[var(--primary)]">${simPow.toFixed(1)}%</strong> (analytical target: 80.0%)</div><div>Engine: <span class="text-[var(--success)]">${engine}</span> &middot; ${ms.toFixed(1)} ms &middot; Modeled exponential survival check (5% dropout)</div>`;
+  } catch(_err) {
+    outEl.textContent = 'Monte Carlo check unavailable in this runtime.';
+  } finally {
+    mcRunning = false;
+    if(btn) btn.textContent = 'Run 8,192-Trial Monte Carlo (WebGPU / CPU)';
+  }
 }
 
 const SHORT_CIS_ROLE = {
@@ -5596,6 +5892,49 @@ function jumpToIntervals(pid){
   switchTab('intervals', 'push', pid ? '#intervals/' + encodeURIComponent(pid) : '#intervals');
 }
 
+const SUPPORTS_UNTIL_FOUND = Boolean(typeof HTMLElement !== 'undefined' && 'onbeforematch' in HTMLElement.prototype);
+
+function applyCssSearchHighlights(rootIds, rawQuery){
+  if(typeof CSS === 'undefined' || !CSS.highlights || typeof Highlight === 'undefined' || typeof Range === 'undefined' || typeof document === 'undefined') return;
+  CSS.highlights.delete('search-results');
+  const q = String(rawQuery || '').trim().toLowerCase();
+  if(q.length < 2) return;
+  const tokens = Array.from(new Set(q.split(/\s+/).filter(t => t.length >= 2))).slice(0, 6);
+  if(!tokens.length) return;
+  const ranges = [];
+  for(const rid of rootIds){
+    const root = document.getElementById(rid);
+    if(!root) continue;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while((node = tw.nextNode()) && ranges.length < 240){
+      const txt = node.textContent;
+      if(!txt || txt.length < 2) continue;
+      const low = txt.toLowerCase();
+      for(const tok of tokens){
+        let pos = low.indexOf(tok);
+        while(pos !== -1 && ranges.length < 240){
+          const r = new Range();
+          r.setStart(node, pos);
+          r.setEnd(node, pos + tok.length);
+          ranges.push(r);
+          pos = low.indexOf(tok, pos + tok.length);
+        }
+      }
+    }
+  }
+  if(ranges.length) CSS.highlights.set('search-results', new Highlight(...ranges));
+}
+
+function syncActiveTabHighlights(tab){
+  if(tab === 'portfolio') applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search'));
+  else if(tab === 'intervals') applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search'));
+  else if(tab === 'dossiers') applyCssSearchHighlights(['d-nav'], valOf('d-search'));
+  else if(tab === 'replication') applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search'));
+  else if(tab === 'updates') applyCssSearchHighlights(['upd-list', 'upd-detail'], valOf('upd-search'));
+  else applyCssSearchHighlights([], '');
+}
+
 function switchTab(tab, historyMode='push', explicitHash=''){
   if(!isRestoringHistory && historyMode === 'push' && historyInitialized && typeof history !== 'undefined' && history.state){
     const outgoingY = (typeof window !== 'undefined') ? Math.round(window.scrollY || window.pageYOffset || 0) : 0;
@@ -5613,7 +5952,14 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
-    if(el) el.classList.toggle('hidden', t!==tab);
+    if(!el) return;
+    if(SUPPORTS_UNTIL_FOUND){
+      el.classList.remove('hidden');
+      if(t === tab) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', 'until-found');
+    } else {
+      el.classList.toggle('hidden', t!==tab);
+    }
   });
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const on = btn.dataset.tab === tab;
@@ -5660,6 +6006,7 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     scrollRowInPane('upd-list', '[data-select-upd="'+selectedUpdId+'"]');
   }
   syncKpiHighlight();
+  syncActiveTabHighlights(activeTab);
   const secId = (tab === 'dossiers' && pendingDossierSec) ? pendingDossierSec : '';
   pendingDossierSec = '';
   const targetId = secId || pendingScrollId;
@@ -6005,10 +6352,15 @@ document.addEventListener('click', e => {
     repTrialSort = repTrialSort === 'nct' ? 'date_desc' : (repTrialSort === 'date_desc' ? 'date_asc' : 'nct');
     renderReplicationWorkbench();
     commitHistory('replace');
+    const dirTxt = repTrialSort === 'date_desc' ? 'descending by completion date' : (repTrialSort === 'date_asc' ? 'ascending by completion date' : 'default NCT order');
+    const trRows = document.querySelectorAll('#rep-tbody tr[data-rep-select]').length;
+    announceCopyStatus(`Sorted Clinical Trials ${dirTxt}, ${trRows} rows`);
     const nf = document.querySelector('[data-sort-rep-trials]');
     if(nf && nf.focus) nf.focus();
     return;
   }
+  const mcBtn = tgt.closest('[data-run-mc-power]');
+  if(mcBtn){ e.preventDefault(); if(typeof runMirocalsMonteCarlo === 'function') runMirocalsMonteCarlo(); return; }
   const rsRow = tgt.closest('[data-rep-select]');
   if(rsRow){ selectedRepKey = rsRow.getAttribute('data-rep-select'); renderReplicationWorkbench(); if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('rep-detail', true); commitHistory('replace'); return; }
   const dgBtn = tgt.closest('[data-rep-dag]');
@@ -6043,7 +6395,14 @@ document.addEventListener('click', e => {
   const dsBtn = tgt.closest('[data-open-dossier-sec]');
   if(dsBtn){ e.preventDefault(); e.stopPropagation(); const [did, sid] = (dsBtn.getAttribute('data-open-dossier-sec')||'').split('|'); dossierFromPortfolio = (activeTab === 'portfolio'); pendingDossierSec = sid || ''; openDossier(did); return; }
   const scBtn = tgt.closest('[data-scroll-sec]');
-  if(scBtn){ e.preventDefault(); scrollViewportTo(scBtn.getAttribute('data-scroll-sec')||'', true); return; }
+  if(scBtn){
+    e.preventDefault();
+    const sid = scBtn.getAttribute('data-scroll-sec') || '';
+    scrollViewportTo(sid, true);
+    const tEl = document.getElementById(sid);
+    if(tEl && tEl.focus){ try { tEl.focus({ preventScroll: true }); } catch(_e) {} }
+    return;
+  }
   const wBtn = tgt.closest('[data-open-dossier]');
   if(wBtn){ e.preventDefault(); e.stopPropagation(); dossierFromPortfolio = (activeTab === 'portfolio' || (activeTab === 'dossiers' && dossierFromPortfolio)); pendingDossierSec = ''; openDossier(wBtn.getAttribute('data-open-dossier')); return; }
   const wsBtn = tgt.closest('[data-dossier-slice]');
@@ -6173,20 +6532,20 @@ function bindDebouncedSearch(el, fn, waitMs=80){
     tid = setTimeout(() => { tid = 0; fn(); }, waitMs);
   });
 }
-bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
 ['p-origin','p-dec','p-tier','p-sort'].forEach(id => {
   const el = document.getElementById(id);
-  if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); commitHistory('replace'); });
+  if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
 });
-['iv-status','iv-origin','iv-leads'].forEach(id => document.getElementById(id).addEventListener('change', () => { renderIntervals(); commitHistory('replace'); }));
-bindDebouncedSearch(document.getElementById('iv-search'), () => { renderIntervals(); commitHistory('replace'); });
-bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSidebar(); commitHistory('replace'); });
+['iv-status','iv-origin','iv-leads'].forEach(id => document.getElementById(id).addEventListener('change', () => { renderIntervals(); applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search')); commitHistory('replace'); }));
+bindDebouncedSearch(document.getElementById('iv-search'), () => { renderIntervals(); applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search')); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSidebar(); applyCssSearchHighlights(['d-nav'], valOf('d-search')); commitHistory('replace'); });
 const dLensEl = document.getElementById('d-lens');
 if(dLensEl) dLensEl.addEventListener('change', e => { setDossierLens(e.target.value); commitHistory('replace'); });
 document.getElementById('d-mobile-select').addEventListener('change', e => openDossier(e.target.value));
-bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });
 const repF = document.getElementById('rep-filter');
-if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); commitHistory('replace'); });
+if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });
 bindDebouncedSearch(document.getElementById('upd-search'), () => {
   const qNow = valOf('upd-search').trim();
   if(typeof updReturnDossier !== 'undefined' && updReturnDossier && qNow.toUpperCase() !== updReturnDossier.toUpperCase()){
@@ -6195,6 +6554,7 @@ bindDebouncedSearch(document.getElementById('upd-search'), () => {
   }
   if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides();
   renderUpdatesWorkbench();
+  applyCssSearchHighlights(['upd-list', 'upd-detail'], qNow);
   commitHistory('replace');
 });
 const updRel = document.getElementById('upd-release');
@@ -6253,6 +6613,16 @@ window.addEventListener('resize', () => {
   if(clampRaf) return;
   clampRaf = requestAnimationFrame(() => { clampRaf = 0; syncDetailClamps(); });
 });
+const mainEl = document.getElementById('main-content');
+if(mainEl && SUPPORTS_UNTIL_FOUND){
+  mainEl.addEventListener('beforematch', e => {
+    const panel = e.target && e.target.closest ? e.target.closest('[role="tabpanel"]') : null;
+    if(panel && panel.id && panel.id.startsWith('view-')){
+      const tabId = panel.id.slice(5);
+      if(tabId && tabId !== activeTab) switchTab(tabId, 'push');
+    }
+  });
+}
 if(!syncFromHash(false)) switchTab('home', 'none');
 commitHistory('replace');
 
@@ -6296,6 +6666,227 @@ commitHistory('replace');
       ev.preventDefault();
       applyTheme(memTheme === 'auto' ? 'light' : (memTheme === 'light' ? 'dark' : 'auto'));
     }
+  });
+})();
+
+(function(){
+  /* Modern Web Guidance progressive enhancements: scroll progress fallback, auto-hide mobile bar fallback,
+     anchored popover="hint" glossary tooltips & candidate hovercards, and single-line overflow detection. */
+  if(typeof document === 'undefined' || typeof window === 'undefined') return;
+  const supportsCSS = (p, v) => { try { return Boolean(window.CSS && CSS.supports && CSS.supports(p, v)); } catch(_e) { return false; } };
+
+  // 1. Scroll progress bar fallback (when scroll-driven animations are unsupported)
+  const progEl = document.getElementById('reading-progress');
+  const reduceMot = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(progEl && !reduceMot && !supportsCSS('animation-timeline', 'scroll()')){
+    let pRaf = 0;
+    const updProg = () => {
+      pRaf = 0;
+      const denom = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = denom > 0 ? Math.max(0, Math.min(1, (window.scrollY || 0) / denom)) : 0;
+      progEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', () => { if(!pRaf) pRaf = requestAnimationFrame(updProg); }, { passive: true });
+    updProg();
+  }
+
+  // 2. Auto-hide sticky mobile bar fallback (when container-type: scroll-state is unsupported)
+  if(!supportsCSS('container-type', 'scroll-state')){
+    let lastY = window.scrollY || 0;
+    window.addEventListener('scroll', () => {
+      const bars = document.querySelectorAll('.auto-hide-bar');
+      if(!bars.length) return;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY || 0, maxY));
+      if(y === lastY) return;
+      const down = y > lastY;
+      bars.forEach(bar => bar.classList.toggle('is-hidden', down && y > (bar.offsetHeight || 48)));
+      lastY = y;
+    }, { passive: true });
+  }
+
+  // 3. Single-line overflow fallback (ResizeObserver when scroll-driven animations / style queries unsupported)
+  if(typeof ResizeObserver !== 'undefined' && !supportsCSS('animation-timeline', 'scroll()')){
+    const ro = new ResizeObserver(entries => {
+      for(const ent of entries){
+        const el = ent.target;
+        el.classList.toggle('truncated', el.scrollWidth > el.clientWidth + 1);
+      }
+    });
+    const scanSl = () => document.querySelectorAll('.sl-trunc').forEach(el => {
+      if(!el.dataset.slObs){ el.dataset.slObs = '1'; ro.observe(el); }
+      el.classList.toggle('truncated', el.scrollWidth > el.clientWidth + 1);
+    });
+    scanSl();
+    const moSl = new MutationObserver(scanSl);
+    moSl.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // 4. Safari popover="hint" fallback: downgrade toggletip/hint popovers to auto only when unsupported
+  try {
+    const probe = document.createElement('div');
+    probe.popover = 'hint';
+    if(probe.popover !== 'hint'){
+      document.addEventListener('beforetoggle', ev => {
+        if(ev.newState === 'open' && ev.target && ev.target.getAttribute && ev.target.getAttribute('popover') === 'hint'){
+          ev.target.popover = 'auto';
+        }
+      }, true);
+    }
+  } catch(_e) {}
+
+  // 5. Anchored Glossary Tooltip (#glossary-tip) + Candidate Hovercard (#cand-hovercard)
+  const tipPop = document.getElementById('glossary-tip');
+  const tipInner = document.getElementById('glossary-tip-inner');
+  const hcPop = document.getElementById('cand-hovercard');
+  const hcInner = document.getElementById('cand-hovercard-inner');
+  const hasPopover = Boolean(typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover'));
+  const hasAnchorCss = supportsCSS('position-area', 'block-start');
+  let activeAnchorEl = null;
+  let activePop = null;
+  let showTimer = 0;
+  let hideTimer = 0;
+
+  function setAnchor(el, pop){
+    if(activeAnchorEl && activeAnchorEl !== el){
+      try { activeAnchorEl.style.removeProperty('anchor-name'); } catch(_e) {}
+      if(activeAnchorEl.getAttribute('aria-describedby') === 'glossary-tip' || activeAnchorEl.getAttribute('aria-describedby') === 'cand-hovercard'){
+        activeAnchorEl.removeAttribute('aria-describedby');
+      }
+    }
+    activeAnchorEl = el;
+    if(el && hasAnchorCss){
+      try { el.style.setProperty('anchor-name', '--mwg-anchor'); } catch(_e) {}
+    } else if(el && pop && !hasAnchorCss){
+      const rect = el.getBoundingClientRect();
+      pop.style.position = 'fixed';
+      pop.style.margin = '0';
+      pop.style.left = Math.max(8, Math.min(window.innerWidth - 320, rect.left)) + 'px';
+      pop.style.top = (rect.top > 120 ? Math.max(8, rect.top - 84) : Math.min(window.innerHeight - 90, rect.bottom + 8)) + 'px';
+    }
+  }
+
+  function hideOverlays(){
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    if(activePop && hasPopover){
+      try { if(activePop.matches(':popover-open')) activePop.hidePopover(); } catch(_e) {}
+    }
+    if(activeAnchorEl){
+      try { activeAnchorEl.style.removeProperty('anchor-name'); } catch(_e) {}
+      const d = activeAnchorEl.getAttribute('aria-describedby');
+      if(d === 'glossary-tip' || d === 'cand-hovercard') activeAnchorEl.removeAttribute('aria-describedby');
+      activeAnchorEl = null;
+    }
+    activePop = null;
+  }
+
+  function showGlossary(abbr){
+    if(!tipPop || !tipInner || !hasPopover) return;
+    const def = abbr.getAttribute('data-gloss') || abbr.getAttribute('title') || '';
+    if(!def) return;
+    if(abbr.hasAttribute('title')){ abbr.setAttribute('data-gloss', def); abbr.removeAttribute('title'); }
+    if(activePop && activePop !== tipPop){ try { activePop.hidePopover(); } catch(_e) {} }
+    setAnchor(abbr, tipPop);
+    tipInner.textContent = '';
+    const hdr = document.createElement('div');
+    hdr.className = 'font-mono font-semibold text-[var(--primary)] mb-0.5';
+    hdr.textContent = abbr.textContent.trim();
+    const bdy = document.createElement('div');
+    bdy.className = 'text-[var(--foreground)]';
+    bdy.textContent = def;
+    tipInner.append(hdr, bdy);
+    if(!abbr.hasAttribute('aria-describedby')) abbr.setAttribute('aria-describedby', 'glossary-tip');
+    try { tipPop.showPopover(); activePop = tipPop; } catch(_e) {}
+  }
+
+  function showCandHovercard(btn){
+    if(!hcPop || !hcInner || !hasPopover || typeof DATA_PORT === 'undefined') return;
+    const rawId = btn.getAttribute('data-open-dossier') || '';
+    const baseId = rawId.replace(/\.[0-9]+$/, '');
+    const p = DATA_PORT.find(x => x.id === baseId);
+    if(!p) return;
+    if(activePop && activePop !== hcPop){ try { activePop.hidePopover(); } catch(_e) {} }
+    setAnchor(btn, hcPop);
+    const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[p.id]) ? DATA_SUM[p.id] : null;
+    const verdict = s ? (s.edge_text || s.verdict || '') : '';
+    const shortV = verdict.length > 200 ? verdict.slice(0, 197) + '...' : verdict;
+    const escFn = (typeof esc === 'function') ? esc : (v => String(v||''));
+    const decHtml = (typeof decBadge === 'function') ? decBadge(p.dec, p.id) : escFn(p.dec);
+    const tierTxt = (typeof humanizeEnum === 'function') ? humanizeEnum(p.tier) : p.tier;
+    hcInner.innerHTML = `<div class="space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="font-mono font-bold text-[var(--foreground)]">#${p.rk} ${escFn(p.id)}</span>${decHtml}</div>
+      <div class="font-semibold text-[var(--foreground)]">${escFn(p.name)}</div>
+      <div class="font-mono text-[var(--muted-foreground)]">${escFn(tierTxt)} &middot; ${escFn(p.mod || '')}</div>
+      ${shortV ? `<div class="text-[var(--muted-foreground)] leading-snug pt-1 border-t border-[var(--card-border)]">${escFn(shortV)}</div>` : ''}
+      <div class="font-mono text-[var(--link)] pt-0.5">Click to open full report &rarr;</div>
+    </div>`;
+    if(!btn.hasAttribute('aria-describedby')) btn.setAttribute('aria-describedby', 'cand-hovercard');
+    try { hcPop.showPopover(); activePop = hcPop; } catch(_e) {}
+  }
+
+  function scheduleShow(fn){
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
+    const delay = activePop ? 0 : 180;
+    showTimer = setTimeout(fn, delay);
+  }
+  function scheduleHide(){
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideOverlays, 160);
+  }
+
+  function findHoverTarget(raw){
+    const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
+    if(!el) return null;
+    const ab = el.closest('abbr[title], abbr[data-gloss]');
+    if(ab) return { kind: 'gloss', el: ab };
+    const hc = el.closest('button[data-open-dossier]');
+    if(hc && !hc.closest('#d-nav') && !hc.closest('#p-tbody') && hc.id !== 'd-mobile-prev' && hc.id !== 'd-mobile-next'){
+      return { kind: 'cand', el: hc };
+    }
+    return null;
+  }
+
+  document.addEventListener('pointerenter', ev => {
+    const t = findHoverTarget(ev.target);
+    if(!t) return;
+    if(t.kind === 'gloss') scheduleShow(() => showGlossary(t.el));
+    else scheduleShow(() => showCandHovercard(t.el));
+  }, true);
+  document.addEventListener('pointerleave', ev => {
+    const t = findHoverTarget(ev.target);
+    if(t && t.el === activeAnchorEl) scheduleHide();
+  }, true);
+  document.addEventListener('focusin', ev => {
+    const t = findHoverTarget(ev.target);
+    if(!t) return;
+    if(t.kind === 'gloss') scheduleShow(() => showGlossary(t.el));
+    else scheduleShow(() => showCandHovercard(t.el));
+  });
+  document.addEventListener('focusout', ev => {
+    const t = findHoverTarget(ev.target);
+    if(t && t.el === activeAnchorEl) scheduleHide();
+  });
+  document.addEventListener('click', ev => {
+    const raw = ev.target;
+    const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
+    const ab = el ? el.closest('abbr[title], abbr[data-gloss]') : null;
+    if(ab && !ab.closest('a, button')){
+      if(activeAnchorEl === ab && activePop === tipPop && tipPop.matches(':popover-open')) hideOverlays();
+      else showGlossary(ab);
+    } else if(el && el.closest('button[data-open-dossier]')){
+      hideOverlays();
+    }
+  });
+  [tipPop, hcPop].forEach(p => {
+    if(!p) return;
+    p.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    p.addEventListener('pointerleave', scheduleHide);
+  });
+  document.addEventListener('keydown', ev => {
+    if(ev.key === 'Escape' && activePop) hideOverlays();
   });
 })();
 </script>

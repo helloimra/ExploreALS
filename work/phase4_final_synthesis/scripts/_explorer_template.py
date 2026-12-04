@@ -147,7 +147,7 @@ __HOME_MONO_PILLS__
           <span>Nine Key Mechanistic Contrasts &amp; Translational Lessons: Field Assumptions vs. Re-Analyzed Primary Evidence</span>
           <span class="font-mono font-normal text-[var(--muted-foreground)]">9 Cross-Portfolio Insights &middot; Click ID for Dossier</span>
         </summary>
-        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="tbl-region mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <caption class="sr-only">Nine Key Mechanistic Contrasts and Translational Lessons</caption>
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -211,7 +211,7 @@ __HOME_MONO_PILLS__
       </search>
       <div id="p-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
-          <div tabindex="0" role="region" aria-label="ALS Portfolio Triage table" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="ALS Portfolio Triage table" class="tbl-region max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">ALS Therapeutic and Biomarker Portfolio Triage Table</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -275,7 +275,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       </search>
       <div id="iv-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
         <div class="iv-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg flex flex-col overflow-hidden">
-          <div tabindex="0" role="region" aria-label="GRCh38 Splice Target Windows table" class="min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="GRCh38 Splice Target Windows table" class="tbl-region min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">GRCh38 Cis-Regulatory Splice Target Windows</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -296,7 +296,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
     </div>
 
     <div id="view-dossiers" role="tabpanel" aria-labelledby="tab-btn-dossiers" class="hidden">
-      <div class="md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
+      <div class="auto-hide-bar md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
         <button id="d-mobile-prev" type="button" data-open-dossier="__MOBILE_PREV_ID__" aria-label="Prev candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr; Prev</button>
         <select id="d-mobile-select" aria-label="Select Candidate Dossier" class="flex-1 min-w-0 truncate bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs font-medium text-[var(--foreground)]"></select>
         <button id="d-mobile-next" type="button" data-open-dossier="__MOBILE_NEXT_ID__" aria-label="Next candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">Next &rarr;</button>
@@ -333,7 +333,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Clones the &lt;18 MB repository, installs pinned Python 3.12 dependencies (<span class="font-mono">uv.lock</span>), and verifies all 21 CSV schemas, foreign keys, primary citations, decision rules, and __N_EV_STAT__ recorded 64-char SHA-256 digests (<span class="font-mono">__N_UNIQUE_FILES__</span> unique source files; <span class="font-mono">__N_BUNDLED_SHA__/__N_EV_STAT__</span> bundled in clean checkout, <span class="font-mono">__N_EV_STAT__/__N_EV_STAT__</span> with staged data).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached</span></span>
             <button type="button" data-copy-cmd="git clone https://github.com/helloimra/ExploreALS.git &amp;&amp; cd ExploreALS &amp;&amp; uv sync --frozen &amp;&amp; uv run python scripts/verify_explore_als.py --mode cached" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -344,7 +344,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Runs the __N_MONO__ single-command Flagship Monograph reproducers immediately, or fetches the __N_EXT_DATASETS__ external open datasets (<span class="font-mono">__DS_MB_1DP__ MB</span> across __N_DATASETS__ SHA-256-locked resources) to rerun donor-level OLS and 254,070-transcript scans.</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv run python scripts/reproduce_all.py --flagship-only</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/reproduce_all.py --flagship-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/reproduce_all.py --flagship-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -355,7 +355,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 6-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
-            <span class="truncate">uv run python scripts/build_explorer.py --public-docs-only</span>
+            <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/build_explorer.py --public-docs-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/build_explorer.py --public-docs-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
           </div>
         </div>
@@ -375,7 +375,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <h2 class="text-sm font-semibold">Cohort Participant Overlap &amp; Donor-Accounting Rules (__N_OVERLAP__ Groups)</h2>
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Donor-Level Independence Rules</span>
           </div>
-          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="max-h-[420px] overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="tbl-region max-h-[420px] overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Cohort Participant Overlap and Donor-Accounting Rules</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -412,7 +412,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
 
       <div id="rep-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden lg:relative lg:min-h-[520px]">
-          <div tabindex="0" role="region" aria-label="Replication Workbench table" class="max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Replication Workbench table" class="tbl-region max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Replication Workbench Records</caption>
               <thead id="rep-thead" class="sticky top-0 z-10 bg-[var(--card)] shadow-sm"></thead>

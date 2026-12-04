@@ -318,6 +318,7 @@ function renderPortfolio(){
   }).join('') : `<tr><td colspan="8" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderDetail(selHidden);
   syncKpiHighlight();
+  syncActiveTabHighlights(activeTab);
 }
 
 function renderExpandableGate(candId, mode, titleHtml, borderCls, rawStr){
@@ -829,6 +830,49 @@ function jumpToIntervals(pid){
   switchTab('intervals', 'push', pid ? '#intervals/' + encodeURIComponent(pid) : '#intervals');
 }
 
+const SUPPORTS_UNTIL_FOUND = Boolean(typeof HTMLElement !== 'undefined' && 'onbeforematch' in HTMLElement.prototype);
+
+function applyCssSearchHighlights(rootIds, rawQuery){
+  if(typeof CSS === 'undefined' || !CSS.highlights || typeof Highlight === 'undefined' || typeof Range === 'undefined' || typeof document === 'undefined') return;
+  CSS.highlights.delete('search-results');
+  const q = String(rawQuery || '').trim().toLowerCase();
+  if(q.length < 2) return;
+  const tokens = Array.from(new Set(q.split(/\\s+/).filter(t => t.length >= 2))).slice(0, 6);
+  if(!tokens.length) return;
+  const ranges = [];
+  for(const rid of rootIds){
+    const root = document.getElementById(rid);
+    if(!root) continue;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while((node = tw.nextNode()) && ranges.length < 240){
+      const txt = node.textContent;
+      if(!txt || txt.length < 2) continue;
+      const low = txt.toLowerCase();
+      for(const tok of tokens){
+        let pos = low.indexOf(tok);
+        while(pos !== -1 && ranges.length < 240){
+          const r = new Range();
+          r.setStart(node, pos);
+          r.setEnd(node, pos + tok.length);
+          ranges.push(r);
+          pos = low.indexOf(tok, pos + tok.length);
+        }
+      }
+    }
+  }
+  if(ranges.length) CSS.highlights.set('search-results', new Highlight(...ranges));
+}
+
+function syncActiveTabHighlights(tab){
+  if(tab === 'portfolio') applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search'));
+  else if(tab === 'intervals') applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search'));
+  else if(tab === 'dossiers') applyCssSearchHighlights(['d-nav'], valOf('d-search'));
+  else if(tab === 'replication') applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search'));
+  else if(tab === 'updates') applyCssSearchHighlights(['upd-list', 'upd-detail'], valOf('upd-search'));
+  else applyCssSearchHighlights([], '');
+}
+
 function switchTab(tab, historyMode='push', explicitHash=''){
   if(!isRestoringHistory && historyMode === 'push' && historyInitialized && typeof history !== 'undefined' && history.state){
     const outgoingY = (typeof window !== 'undefined') ? Math.round(window.scrollY || window.pageYOffset || 0) : 0;
@@ -846,7 +890,14 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
-    if(el) el.classList.toggle('hidden', t!==tab);
+    if(!el) return;
+    if(SUPPORTS_UNTIL_FOUND){
+      el.classList.remove('hidden');
+      if(t === tab) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', 'until-found');
+    } else {
+      el.classList.toggle('hidden', t!==tab);
+    }
   });
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const on = btn.dataset.tab === tab;
@@ -893,6 +944,7 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     scrollRowInPane('upd-list', '[data-select-upd="'+selectedUpdId+'"]');
   }
   syncKpiHighlight();
+  syncActiveTabHighlights(activeTab);
   const secId = (tab === 'dossiers' && pendingDossierSec) ? pendingDossierSec : '';
   pendingDossierSec = '';
   const targetId = secId || pendingScrollId;
@@ -1238,10 +1290,15 @@ document.addEventListener('click', e => {
     repTrialSort = repTrialSort === 'nct' ? 'date_desc' : (repTrialSort === 'date_desc' ? 'date_asc' : 'nct');
     renderReplicationWorkbench();
     commitHistory('replace');
+    const dirTxt = repTrialSort === 'date_desc' ? 'descending by completion date' : (repTrialSort === 'date_asc' ? 'ascending by completion date' : 'default NCT order');
+    const trRows = document.querySelectorAll('#rep-tbody tr[data-rep-select]').length;
+    announceCopyStatus(`Sorted Clinical Trials ${dirTxt}, ${trRows} rows`);
     const nf = document.querySelector('[data-sort-rep-trials]');
     if(nf && nf.focus) nf.focus();
     return;
   }
+  const mcBtn = tgt.closest('[data-run-mc-power]');
+  if(mcBtn){ e.preventDefault(); if(typeof runMirocalsMonteCarlo === 'function') runMirocalsMonteCarlo(); return; }
   const rsRow = tgt.closest('[data-rep-select]');
   if(rsRow){ selectedRepKey = rsRow.getAttribute('data-rep-select'); renderReplicationWorkbench(); if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('rep-detail', true); commitHistory('replace'); return; }
   const dgBtn = tgt.closest('[data-rep-dag]');
@@ -1276,7 +1333,14 @@ document.addEventListener('click', e => {
   const dsBtn = tgt.closest('[data-open-dossier-sec]');
   if(dsBtn){ e.preventDefault(); e.stopPropagation(); const [did, sid] = (dsBtn.getAttribute('data-open-dossier-sec')||'').split('|'); dossierFromPortfolio = (activeTab === 'portfolio'); pendingDossierSec = sid || ''; openDossier(did); return; }
   const scBtn = tgt.closest('[data-scroll-sec]');
-  if(scBtn){ e.preventDefault(); scrollViewportTo(scBtn.getAttribute('data-scroll-sec')||'', true); return; }
+  if(scBtn){
+    e.preventDefault();
+    const sid = scBtn.getAttribute('data-scroll-sec') || '';
+    scrollViewportTo(sid, true);
+    const tEl = document.getElementById(sid);
+    if(tEl && tEl.focus){ try { tEl.focus({ preventScroll: true }); } catch(_e) {} }
+    return;
+  }
   const wBtn = tgt.closest('[data-open-dossier]');
   if(wBtn){ e.preventDefault(); e.stopPropagation(); dossierFromPortfolio = (activeTab === 'portfolio' || (activeTab === 'dossiers' && dossierFromPortfolio)); pendingDossierSec = ''; openDossier(wBtn.getAttribute('data-open-dossier')); return; }
   const wsBtn = tgt.closest('[data-dossier-slice]');
@@ -1406,20 +1470,20 @@ function bindDebouncedSearch(el, fn, waitMs=80){
     tid = setTimeout(() => { tid = 0; fn(); }, waitMs);
   });
 }
-bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
 ['p-origin','p-dec','p-tier','p-sort'].forEach(id => {
   const el = document.getElementById(id);
-  if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); commitHistory('replace'); });
+  if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
 });
-['iv-status','iv-origin','iv-leads'].forEach(id => document.getElementById(id).addEventListener('change', () => { renderIntervals(); commitHistory('replace'); }));
-bindDebouncedSearch(document.getElementById('iv-search'), () => { renderIntervals(); commitHistory('replace'); });
-bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSidebar(); commitHistory('replace'); });
+['iv-status','iv-origin','iv-leads'].forEach(id => document.getElementById(id).addEventListener('change', () => { renderIntervals(); applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search')); commitHistory('replace'); }));
+bindDebouncedSearch(document.getElementById('iv-search'), () => { renderIntervals(); applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search')); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSidebar(); applyCssSearchHighlights(['d-nav'], valOf('d-search')); commitHistory('replace'); });
 const dLensEl = document.getElementById('d-lens');
 if(dLensEl) dLensEl.addEventListener('change', e => { setDossierLens(e.target.value); commitHistory('replace'); });
 document.getElementById('d-mobile-select').addEventListener('change', e => openDossier(e.target.value));
-bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });
 const repF = document.getElementById('rep-filter');
-if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); commitHistory('replace'); });
+if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });
 bindDebouncedSearch(document.getElementById('upd-search'), () => {
   const qNow = valOf('upd-search').trim();
   if(typeof updReturnDossier !== 'undefined' && updReturnDossier && qNow.toUpperCase() !== updReturnDossier.toUpperCase()){
@@ -1428,6 +1492,7 @@ bindDebouncedSearch(document.getElementById('upd-search'), () => {
   }
   if(typeof clearClosedReleaseOverrides === 'function') clearClosedReleaseOverrides();
   renderUpdatesWorkbench();
+  applyCssSearchHighlights(['upd-list', 'upd-detail'], qNow);
   commitHistory('replace');
 });
 const updRel = document.getElementById('upd-release');
@@ -1486,6 +1551,16 @@ window.addEventListener('resize', () => {
   if(clampRaf) return;
   clampRaf = requestAnimationFrame(() => { clampRaf = 0; syncDetailClamps(); });
 });
+const mainEl = document.getElementById('main-content');
+if(mainEl && SUPPORTS_UNTIL_FOUND){
+  mainEl.addEventListener('beforematch', e => {
+    const panel = e.target && e.target.closest ? e.target.closest('[role="tabpanel"]') : null;
+    if(panel && panel.id && panel.id.startsWith('view-')){
+      const tabId = panel.id.slice(5);
+      if(tabId && tabId !== activeTab) switchTab(tabId, 'push');
+    }
+  });
+}
 if(!syncFromHash(false)) switchTab('home', 'none');
 commitHistory('replace');
 </script>
