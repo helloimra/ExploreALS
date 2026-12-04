@@ -316,7 +316,8 @@ def build_summary_dossiers(
                     f"{disproves} DESeq2 non-MT Visium shows motor cortex Layer 5 SCFD1 is null (+0.015, p=0.729), "
                     "Feneberg refutes solubility sequestration (soluble -0.321 and insoluble -0.332 cortex both depleted), "
                     "Spiteri Subject 6 (PMI=655h) carries extreme statistical leverage (0.992), and matched-bank Munich BA6 SCFD1 is a "
-                    "non-significant trend (n=79, beta=+0.1095, p=0.0862)."
+                    "non-significant trend (n=79, beta=+0.1095, p=0.0862). NYGC 9-region SuSiE separates pan-CNS G2E3 sQTL/eQTL "
+                    "(PP.H4=0.951/0.929) from cortical-plus-cerebellar spinal-null SCFD1 eQTL (PP.H4=0.932)."
                 )
         else:
             pb = p3b_map[pid]
@@ -376,6 +377,18 @@ def build_summary_dossiers(
                 "- Why Inhibiting This Axis Fails Target Criteria: human genetic",
                 "- Why Inhibiting This Axis Fails Target Criteria: Human genetic",
             )
+            disproves = (
+                f"{disproves}\n- Neuronal Chitinase Overlap, Native Peptidomics & Isogenic VCP Context: "
+                "Single-nucleus M1 RNA-seq across 98,522 nuclei confirms neuronal alongside glial CHIT1 and CHI3L1 "
+                "expression correlating with NfL/pNfH (r=0.71-0.75; PMID:41762671). Ulm/DZNE CSF native peptidomics "
+                "detects zero endogenous CHIT1 peptides across 59 donors (PXD062419, PMID:40681694), and isogenic "
+                "VCP iPSC microglia show opposite-sign GPNMB shifts (PXD057586, PMID:39593143)."
+            )
+        elif acc_id == "EALS-010":
+            disproves = disproves.replace(
+                "closed the 16 mg/d ropinirole arm on Oct 6, 2026 for blood-NfL biomarker futility.",
+                "closed the 16 mg/d ropinirole arm on 6 Oct 2026 (alongside metformin and nifedipine on 4 Aug 2026 per live UK ISRCTN XML) for Phase 2a blood-NfL futility.",
+            )
         elif acc_id == "EALS-015":
             sub = "Opposite-Direction Motor-Neuron vs. Microglial SCFD1 Regulation at chr14q12"
         elif acc_id == "EALS-043":
@@ -388,14 +401,17 @@ def build_summary_dossiers(
             verdict = verdict.replace("[ALS Ph1 Not Yet Recruiting;", "[ALS Ph1 Not Yet Recruiting as of Dec 2026;")
             disproves = (
                 f"{disproves}\n- Null Common/Exome Genetics, 3D Seam Clustering & Resolution-Confounded Cavities: "
-                "GRCh38 EUR GWAS colocalization is null (PP.H4=0.106), Hop et al. 2026 rare-variant burden is null "
+                "Prior Bryois single-cell brain eQTL and Humphrey spinal sQTL colocalization is null (max PP.H4=0.106), Hop et al. 2026 rare-variant burden is null "
                 "(P=0.8592, PMID:41917433), 3D seam-clustering of ALS GoF variants is null after multiplicity "
                 "(MWU p=0.0534, BH q=0.0783; missense p=0.1285, q=0.1713), and 10-structure primary ARM-TIR cavity "
                 "volumes (62.4-201.2 Å³) are resolution- and refinement-confounded, requiring NAD+-stripped apo MD. "
                 "Trial design requires co-primary intersection-union sizing (N=152 total enrolled, 64 completers/arm; "
                 "decoupled NfL-only drops trigger 96.4-99.97% false-go rates, two-look O'Brien-Fleming harm boundary "
                 "z=2.9626, CSF NPTX2 classified strictly as exploratory per PMID:40781905) and flags NR/NMN-to-SARM1 "
-                "interaction caution under low NMNAT2 (PMID:39352636; NOPARK Parkinson's MDS-UPDRS +2.72 pts, P=0.02, PMID:42848371)."
+                "interaction caution under low NMNAT2 (PMID:39352636; NOPARK Parkinson's MDS-UPDRS +2.72 pts, P=0.02, PMID:42848371). "
+                "Fitted dimeric (n=2) MWC constants (L=73, NMN KA=0.51 uM, NAD+ KI=6.6 uM; PMID:43106601), mitochondrial NAD+ "
+                "importer SLC25A51 resilience despite active SARM1 (PMID:42926506), and NYGC neocortical-only inverse SARM1 "
+                "eQTL colocalization (lateral motor cortex PP.H4=0.971 vs. distinct spinal signals, PP.H3=0.66-0.88) further bound target pharmacology."
             )
         elif acc_id == "EALS-031":
             disproves = disproves.replace("Active, not recruiting,", "Active, not recruiting as of Dec 2026,")
@@ -409,9 +425,17 @@ def build_summary_dossiers(
                 "measles-rubella-zoster (MRZ) negative controls to exclude nonspecific intrathecal B-cell activation."
             )
         elif acc_id == "EALS-002":
+            disproves = disproves.replace(
+                "; noting Day-253 10 mg -50% ALSFRS-R slowing relied on NEALS post-hoc exclusion of the top baseline-NfL tertile",
+                "",
+            )
             disproves = (
-                f"{disproves}\n- Intrathecal ASO Biomarker Kinetics: Neurofilament gating anchored to FUSION "
-                "(NCT04768972) and ANQUR (NCT05633459) kinetics bars premature Week 4-16 NfL futility stops."
+                f"{disproves}\n- Intrathecal ASO Biomarker Kinetics & Safety Gate: Neurofilament gating anchored to FUSION "
+                "(NCT04768972) and ANQUR (NCT05633459) kinetics bars premature Week 4-16 NfL futility stops and requires "
+                "multi-draw baselines because 40.2% of consecutive ALS serum NfL pairs fluctuate by more than 30% (PMID:43104715). "
+                "SH-SY5Y E-MTAB-15653 confirms nuclear premature-polyadenylation decay distinct from cytosolic NMD, while BIIB078 "
+                "postmortem spinal proteomics (PXD055796, PMID:40865525; 0/9,073 Benjamini-Hochberg FDR<0.05) leaves RNASET2 and "
+                "DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE SSOs."
             )
         elif acc_id == "EALS-005":
             disproves = (
@@ -492,7 +516,7 @@ def build_summary_dossiers(
             disproves = disproves.replace("0 active KCNQ2 ASO clinical trials yet", "0 active KCNQ2 ASO clinical trials as of Dec 2026")
             disproves = disproves.replace(
                 "Modeled one-sided WT-context signed AlphaGenome predict_variant shows #3 63442302:C>G increases Exon 4-6 skipping +35.2% (+0.1930) vs #2 Intron-4 UG (-0.0522), flagging a putative Intron-5 ISE hazard requiring empirical microwalk resolution.",
-                "Initial exploratory KCNQ2 Splice Windows #1-#3 are excluded on PPA2/18-mer Fail, PTCH1 Warn, and 3/3 WT Intron-5 ISE shifts. Evaluation of all 17 Joseph 2025 smASOs (PMID:41174170) shows functional ASO 2 fails 65 pre-mRNA 0-mm genes and ASO 9 triggers a -4.31% WT ISE drop resolved by shifted 16-mer chr20:63442383-63442398(-). Pass-Clean anchor Window #5 at chr20:63442048-63442065(-) (WT-neutral -0.35%, hnRNP A1/A2 ISS, CLIP-free; pending cellular potency proof) advances as lead alongside Window #4 at chr20:63442120-63442137(-) (18-nt ASO 13 trim, Caution, WT-neutral -0.18%). Companion CSF NPTX2 is classified strictly as an exploratory marker (PMID:40781905).",
+                "Initial exploratory KCNQ2 Splice Windows #1-#3 are excluded on PPA2/18-mer Fail, PTCH1 Warn, and 3/3 WT Intron-5 ISE shifts. Evaluation of all 17 Joseph 2025 smASOs (PMID:41174170) shows functional ASO 2 fails 65 pre-mRNA 0-mm genes and ASO 9 triggers a -4.31% WT ISE drop resolved by shifted 16-mer chr20:63442383-63442398(-). Pass-Clean anchor Window #5 at chr20:63442048-63442065(-) (WT-neutral -0.35%, hnRNP A1/A2 ISS, CLIP-free; pending cellular potency proof) advances as lead alongside Window #4 at chr20:63442120-63442137(-) (18-nt ASO 13 trim, Caution, WT-neutral -0.18%). Companion CSF NPTX2 is classified strictly as an exploratory marker (PMID:40781905). Cryo-EM structures PDB 22SA (c60 activator, open gate S314 9.91 \u00c5) and PDB 22SB (c106 33.1 nM blocker, closed gate 3.86 \u00c5; PMID:42631357) confirm these retigabine-pocket modulators also require Exon-5 Trp236, while NYGC constitutive sQTL rs6010942 (GWAS p=0.435) alters pore-gate residues aa 310-319 as a potential pharmacogenetic modifier. Clinical Kv7 opener CB03-154 (NCT07082192) completed N=255 enrollment in Oct 2026 per sponsor disclosure (ClinicalTrials.gov lists RECRUITING N=240 as of Sep 2026), and LATE-NC hippocampal GSE352490 detects only a sparse 1-probe cryptic KCNQ2 signal in excitatory neurons (partner-ratio p=0.0117, Benjamini-Hochberg FDR=0.280).",
             )
         elif acc_id == "EALS-030":
             disproves = disproves.replace(
@@ -536,7 +560,16 @@ def build_summary_dossiers(
                 "windows across the common 5'-donor chr19:17642405-17642423(-) and +/-1-2 nt shifts fail on NOX3 0-mismatch "
                 "and exonic DNAL1 off-targets; mouse spinal-MN TDP-43 KO data (10.64898/2026.09.11.751082, preprint) "
                 "indicate Unc13a-only rescue is insufficient alone, reinforcing multi-target testing; and CSF NPTX2 "
-                "is classified strictly as an exploratory marker (PMC12682945, PMID:40781905)."
+                "is classified strictly as an exploratory marker (PMC12682945, PMID:40781905; PMID:43119956). "
+                "SH-SY5Y E-MTAB-15653 confirms cytosolic SMG1-11j NMD rescue (difference-in-differences +1.485), MAGNET "
+                "(NCT06008249, N=88) terminated at interim analysis for homozygous UNC13A lithium survival futility, and "
+                "BIIB078 postmortem spinal proteomics (PXD055796, PMID:40865525; 0/9,073 Benjamini-Hochberg FDR<0.05) "
+                "keeps RNASET2 and DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE steric SSOs."
+            )
+        elif acc_id == "EALS-026":
+            disproves = disproves.replace(
+                "Randomized Phase 2/3 ALS trial NCT04082832 (72 mg/d oral, N=80 estimated, CT.gov status UNKNOWN) and completed open-label extension NCT04313166 (COMPLETED, N=55 actual) neither trial has posted ClinicalTrials.gov results as of Dec 2026",
+                "Neither randomized Phase 2/3 ALS trial NCT04082832 (72 mg/d oral, N=80 estimated, CT.gov status UNKNOWN) nor completed open-label extension NCT04313166 (COMPLETED, N=55 actual) has posted ClinicalTrials.gov results as of Dec 2026",
             )
         elif acc_id == "EALS-003":
             disproves = disproves.replace(

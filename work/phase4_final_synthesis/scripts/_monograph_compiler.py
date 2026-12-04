@@ -142,7 +142,7 @@ def write_standalone_monographs(
             '  <a href="#main-content" class="sr-skip">Skip to main content</a>',
             '  <div class="max-w-[1440px] mx-auto pb-4">',
             '    <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
-            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.5 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
+            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.6 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
             f'      <div class="flex flex-wrap items-center gap-3"><a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication/cand/{cid}" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><a id="explorer-back-link" href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/{cid}" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full {len(js_port)}-Hypothesis Explorer</a></div>',
             "    </header>",
             '    <main id="main-content" tabindex="-1">',

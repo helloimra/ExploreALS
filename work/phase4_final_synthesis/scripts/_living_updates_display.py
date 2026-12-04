@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (47 rows, 14 releases).
+"""Clean display projection for Living Research Log entries (56 rows, 15 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.6.0",
+        "dt": "2026-12-04",
+        "scope": "REGISTRY_GATE",
+        "badge": "208 Trials · 0 Tier Changes",
+        "summary": "Expanded trials ledger (192\u2192208 NCTs + 13 international non-CT.gov trials), added 15th overlap cluster & KCNQ2 22SA/22SB cryo-EM bundle, and logged 9 multi-omic reviews.",
+    },
     {
         "tag": "v2.5.0",
         "dt": "2026-12-03",
@@ -109,6 +116,105 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-04-09": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Global Clinical Trials Ledger Expanded to 208 Trials; Halt and Futility Updates",
+        "dlt": ["192\u2192208 NCTs", "+13 Non-CT.gov Trials", "0 Verdict Shifts"],
+        "tk": "Synchronized 16 newly verified ClinicalTrials.gov records (192 to 208 trials; 73 active or recruiting) plus 13 international non-CT.gov trials. Logged UK EXPERTS-ALS blood-NfL closures (including EALS-010 ropinirole), European MAGNET lithium and ASTRALS VHB937 terminations, Masitinib Article 77 suspension, Usnoflast EU halts, and Tofersen registry NCT07259980.",
+        "plbl": "Prior US-Only Trial Coverage",
+        "sv": [
+            "Expanded 208-Trial Registry & Futility Closures: EXPERTS-ALS, MAGNET, and ASTRALS",
+            "EU-vs-US Regulatory Divergences: Masitinib, Usnoflast, CB03-154, and Tofersen LTS",
+        ],
+    },
+    "UPD-2026-12-04-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "KCNQ2 Activator-Blocker Switch, Pore-Gate sQTL, and Spatial Cryptic Signal",
+        "dlt": ["22SA Open vs 22SB Closed", "rs6010942 Pore sQTL", "LATE-NC p=0.0117"],
+        "tk": "Cryo-EM PDB 22SA (c60 activator, open gate 9.91 \u00c5) versus PDB 22SB (c106 33.1 nM blocker, closed 3.86 \u00c5) confirms retigabine-pocket openers require Exon-5 Trp236, while NYGC sQTL rs6010942 alters pore-gate aa 310-319. LATE-NC hippocampal spatial data (GSE352490) shows sparse 1-probe cryptic KCNQ2 (p=0.0117, FDR=0.280) and 3-probe NECAB2 watch.",
+        "plbl": "Prior Single-Structure KCNQ2 View",
+        "sv": [
+            "Cryo-EM Activator-Blocker Cliff & Constitutive Pore-Gate sQTL rs6010942",
+            "GSE352490 LATE-NC Hippocampal Spatial Signal: Cryptic KCNQ2 and NECAB2 Watch",
+        ],
+    },
+    "UPD-2026-12-04-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SARM1 Fitted Dimeric Allostery, SLC25A51 Resilience, and Cortical eQTL Polarity",
+        "dlt": ["Dimeric MWC L=73", "SLC25A51 NAD+ Gate", "Cortical eQTL 0.971"],
+        "tk": "Measured dimeric (n=2) MWC constants (L=73, NMN KA=0.51 uM, NAD+ KI=6.6 uM) anchor future SARM1 refitting while mitochondrial NAD+ importer SLC25A51 emerges as a parallel resilience modifier. NYGC 9-region colocalization restricts SARM1 inverse eQTL polarity to neocortex (0.971) with distinct spinal genetics (PP.H3=0.66-0.88).",
+        "plbl": "Prior Unfitted Allosteric Model",
+        "sv": [
+            "Fitted Dimeric MWC Affinities & SLC25A51 Mitochondrial NAD+ Resilience",
+            "NYGC Multi-Region SARM1 eQTL Polarity: Neocortical Only vs Spinal Distinct Signals",
+        ],
+    },
+    "UPD-2026-12-04-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "NYGC 11-Region QTLs, SuSiE Colocalization, and AlphaGenome Splicing Calibration",
+        "dlt": ["9/10 SuSiE Confirmed", "G2E3 vs SCFD1 Split", "Proximal AUC 0.654"],
+        "tk": "Peak-spanning 1000G European SuSiE colocalization across 9 NYGC regions confirms 9/10 tests, splitting pan-CNS G2E3 sQTL/eQTL (0.951/0.929) from cortical-plus-cerebellar spinal-null SCFD1 (0.932) while rejecting C9orf72 eQTL and collinear GPX3. Matched lumbar sQTL calibration confirms proximal <=250 bp AlphaGenome splicing signal (AUC=0.6536, rho=0.670) versus distal chance.",
+        "plbl": "Prior Single-Region Colocalization Scope",
+        "sv": [
+            "9-Region NYGC SuSiE-RSS Colocalization: G2E3 vs SCFD1 and Spinal-Specific ZNHIT3",
+            "Matched AlphaGenome Lumbar sQTL Calibration: Proximal Signal vs Distal Chance",
+        ],
+    },
+    "UPD-2026-12-04-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "TDP-43 Splicing Replication, Cytosolic NMD Rescue, and Zeng APA Erratum",
+        "dlt": ["19/24 Replicated", "SMG1i NMD 2.19x", "MARCH9 Date Fix"],
+        "tk": "Row-aligned SGSeq reanalysis of rd8kt4brt5.2 resolves AARS to AARS1 (21/24 annotated, 19/24 strictly replicated) and exposes divergent astrocyte modulation of UNC13A versus STMN2. Compartment-pure SH-SY5Y E-MTAB-15653 separates cytosolic NMD clearance (UNC13A/ATG4B/PFKP) from nuclear STMN2 decay, while Zenodo 15637268 catches Zeng MARCH9 date mangling.",
+        "plbl": "Prior Cross-Model Splicing Checks",
+        "sv": [
+            "Six-Arm SGSeq Splicing & SH-SY5Y E-MTAB-15653 Cytosolic NMD vs Nuclear STMN2",
+            "Single-Donor i3LMN Effective-Length Shortening, Zeng MARCH9 Erratum, and Seeded Models",
+        ],
+    },
+    "UPD-2026-12-04-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Compartment-Separated Proteomics, Batch Artifacts, and Postmortem ASO Safety",
+        "dlt": ["0/9,073 ASO FDR", "36.9% Batch FP", "SRT2104 r=0.05"],
+        "tk": "Strict batch-null and age checks downgrade Hannover CE-MS peptidomics (20.5-yr age gap) and PXD064083 plasma (36.89% healthy batch false positives), while SRT2104 shows near-zero cross-line proteomics concordance (r=0.0507/-0.0162). BIIB078 spinal TMT (PXD055796) yields 0/9,073 FDR hits with nominal RNASET2/DNASE2 shifts held unproven for DNA-free 2'-MOE SSOs.",
+        "plbl": "Prior Unaudited Proteomics Cohorts",
+        "sv": [
+            "Peptidomics, Plasma Batch Artifacts, VCP Microglia, and SRT2104 Cross-Line Concordance",
+            "BIIB078 Postmortem Spinal Proteomics: Nominal RNASET2/DNASE2 and Unbiased Split-Control",
+        ],
+    },
+    "UPD-2026-12-04-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "FinnGen R12 Founder-Block Audit, Metabolomics Ceiling, and PanelApp Benchmark",
+        "dlt": ["3 Founder Blocks", "0/649k MTBLS Cells", "25 Green Entities"],
+        "tk": "All 13 FinnGen R12 ALS genome-wide hits collapse into 3 Finnish founder blocks (C9orf72, SOD1 D90A, and suspected AR/SBMA chrX spillover) with 10/11 van Rheenen directional replication and 0 non-founder portfolio hits. MTBLS13295 holds 0/649,386 populated intensity cells, while live PanelApp #263 v1.75 defines 25 Green diagnostic entities.",
+        "plbl": "Prior Nordic Genetics & Diagnostic Benchmarks",
+        "sv": [
+            "FinnGen R12 Founder Decomposition & Empty MTBLS13295 Metabolomics Matrix",
+            "PanelApp #263 v1.75 Diagnostic Granularity & Recent 2026 Candidate Reports",
+        ],
+    },
+    "UPD-2026-12-04-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Serum NfL Volatility, Neuronal Chitinases, and New Upstream Mechanism Watches",
+        "dlt": ["40.2% NfL >30%", "Neuronal CHIT1", "3 Mechanism Watches"],
+        "tk": "Large-cohort longitudinal monitoring (n=2,548) shows 40.2% of consecutive ALS serum NfL pairs shift >30%, favoring 2-4 baseline draws, while CSF NPTX2 (41 ALS vs 11 CSF controls) stays null for progression beyond pNfH and M1 snRNA-seq confirms neuronal CHIT1/CHI3L1. Upstream OTUB2, ATAD3A, and SETD5 studies remain off-portfolio watches.",
+        "plbl": "Prior Biofluid & Mechanism Assumptions",
+        "sv": [
+            "Longitudinal Serum NfL Volatility, CSF NPTX2 Progression Null, and Neuronal Chitinases",
+            "Upstream 2026 Mechanism Watches: OTUB2-TBK1-IRF3, ATAD3A-cGAS, and SETD5 Splicing",
+        ],
+    },
+    "UPD-2026-12-04-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Cohort Overlap Registry Expanded to 15 Clusters With BioFINDER Accounting",
+        "dlt": ["14\u219215 Overlap Clusters", "46\u219247 Datasets", "0 Verdict Shifts"],
+        "tk": "Cross-paper XML intersection adds OVL_NAGOYA_BOLOGNA_BIOFINDER (shared Nagoya/Bologna ALS cohorts and Swedish BioFINDER NCT03174938 comparators across 2026 CSF co-pathology studies) and appends PXD062419 to Ulm/DZNE accounting. Registers CC0 cryo-EM bundle DS_PDB_KCNQ2_22SA_22SB (47 core datasets) while keeping all 57 verdicts unchanged.",
+        "plbl": "Prior 14-Cluster Overlap Registry",
+        "sv": [
+            "New Nagoya/Bologna/BioFINDER Cluster & Ulm Peptidomics Accounting",
+            "CC0 Cryo-EM Dataset Registration: DS_PDB_KCNQ2_22SA_22SB",
+        ],
+    },
     "UPD-2026-12-03-12": {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "CFAP410 (EALS-057) Added to Tier 3 After 17-Gene Expansion Review",

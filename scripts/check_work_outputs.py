@@ -33,7 +33,7 @@ PACK_C_OFFTARGET_PREFIXES = ("v15_followup_", "ws3_")
 
 
 def _scan_recursive_invariants(obj: Any, rel: str, errors: list[str], path: str = "") -> None:
-    """Catch swallowed try/except {'error': '...'} payloads and rounded BH-FDR (q < p) inversions."""
+    """Catch swallowed try/except {'error': '...'} payloads, BH-FDR (q < p) inversions, and permutation p < p_min floor violations."""
     if isinstance(obj, dict):
         err_val = obj.get("error")
         if isinstance(err_val, str) and err_val.strip():
@@ -48,6 +48,31 @@ def _scan_recursive_invariants(obj: Any, rel: str, errors: list[str], path: str 
                 qv = float(obj[qk])
                 if qv < -1e-12 or qv > 1.0 + 1e-12 or (p_val is not None and qv < p_val - 1e-12):
                     errors.append(f"BH_FDR_LESS_THAN_P: {rel}@{path} ({qk}={qv} < p={p_val})")
+        # Permutation floor guard: p must NEVER fall below exact achievable floor p_min (catches asymmetric |diff| 2v3 bugs!)
+        perm_p_k = next(
+            (pk for pk in ("exact_replicate_perm_p", "exact_perm_p", "perm_p") if isinstance(obj.get(pk), (int, float)) and not isinstance(obj.get(pk), bool)),
+            None,
+        )
+        perm_min_k = next(
+            (mk for mk in ("exact_replicate_perm_min_p", "exact_permutation_min_p", "perm_min_p") if isinstance(obj.get(mk), (int, float)) and not isinstance(obj.get(mk), bool)),
+            None,
+        )
+        if perm_p_k and perm_min_k:
+            pp_v, pm_v = float(obj[perm_p_k]), float(obj[perm_min_k])
+            if pp_v < pm_v - 1e-9:
+                errors.append(f"PERM_P_BELOW_MIN_FLOOR: {rel}@{path} ({perm_p_k}={pp_v} < {perm_min_k}={pm_v})")
+        if perm_min_k and isinstance(obj.get("genes"), dict):
+            pm_parent = float(obj[perm_min_k])
+            for g_k, g_v in obj["genes"].items():
+                if isinstance(g_v, dict):
+                    gp_k = next(
+                        (pk for pk in ("exact_perm_p", "exact_replicate_perm_p", "perm_p") if isinstance(g_v.get(pk), (int, float)) and not isinstance(g_v.get(pk), bool)),
+                        None,
+                    )
+                    if gp_k and float(g_v[gp_k]) < pm_parent - 1e-9:
+                        errors.append(
+                            f"PERM_P_BELOW_MIN_FLOOR: {rel}@{path}.genes.{g_k} ({gp_k}={float(g_v[gp_k])} < parent {perm_min_k}={pm_parent})"
+                        )
         for k, v in obj.items():
             if isinstance(v, (dict, list)):
                 _scan_recursive_invariants(v, rel, errors, f"{path}.{k}" if path else str(k))
@@ -136,6 +161,15 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
     for pdir in sorted(work_root.glob("phase*")):
         if pdir.is_dir() and re.match(r"^phase(?:[89]|[1-9]\d)_", pdir.name):
             p8_plus_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
+            if re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
+                for npy in sorted(pdir.rglob("*.py")):
+                    if "__pycache__" in npy.parts or npy.parent == (pdir / "scripts"):
+                        continue
+                    errors.append(
+                        f"NESTED_PHASE_SCRIPT_BYPASS: {npy.relative_to(root).as_posix()} "
+                        f"(place active Phase 11+ scripts flat in work/{pdir.name}/scripts/ so AST gates never miss them)"
+                    )
+                    p8_plus_scripts.append(npy)
     for sfp in [*p6_scripts, *p7_scripts, *p8_plus_scripts]:
         rel_s = sfp.relative_to(root).as_posix()
         try:
@@ -148,6 +182,7 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
         is_wave2_plus = is_p7 or (not sfp.name.startswith(("01_", "02_", "03")))
         is_wave4_plus = is_p7 or bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
         is_p10_script = bool(re.match(r"^phase[1-9]\d_", phase_name))
+        is_p11_script = bool(re.match(r"^phase(?:1[1-9]|[2-9]\d)_", phase_name))
         ballot_cand_vars = frozenset({"g", "gene", "sym", "symbol", "cand", "candidate", "target", "drug", "agent", "gene_symbol"})
         ballot_gene_lit_re = re.compile(r"^[A-Z][A-Z0-9-]{2,11}$")
         ballot_enum_words = frozenset({
@@ -218,6 +253,58 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                         if isinstance(v_node, ast.Constant) and v_node.value is True:
                             k_lbl = k_node.value if isinstance(k_node, ast.Constant) else "?"
                             errors.append(f"HARDCODED_TRUE_CONTROL: {rel_s}:L{v_node.lineno} {t_names[0]}[{k_lbl!r}]=True (compute boolean programmatically)")
+                if is_p11_script and not sfp.name.startswith("_pass2_") and any(t == "citations_verified" for t in t_names) and isinstance(node.value, ast.Dict):
+                    for ck_n, cv_n in zip(node.value.keys, node.value.values):
+                        if isinstance(cv_n, ast.Dict):
+                            lit_fields = {
+                                k.value
+                                for k, v in zip(cv_n.keys, cv_n.values)
+                                if isinstance(k, ast.Constant) and isinstance(k.value, str) and isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.strip()
+                            }
+                            if "title" in lit_fields and bool(lit_fields & {"pmid", "doi", "nct_id"}):
+                                ck_lbl = ck_n.value if isinstance(ck_n, ast.Constant) else "?"
+                                errors.append(
+                                    f"HARDCODED_CITATIONS_VERIFIED_DICT: {rel_s}:L{cv_n.lineno} hardcodes literal bibliography entry "
+                                    f"{ck_lbl!r} (resolve live via carbon_als.public_apis.resolve_live_citations or load_locked_citations)"
+                                )
+            if is_p11_script and not sfp.name.startswith("_pass2_") and isinstance(node, ast.Dict):
+                for pk_n, pv_n in zip(node.keys, node.values):
+                    if isinstance(pk_n, ast.Constant) and pk_n.value == "citations_verified" and isinstance(pv_n, ast.Dict):
+                        for ck_n, cv_n in zip(pv_n.keys, pv_n.values):
+                            if isinstance(cv_n, ast.Dict):
+                                lit_fields = {
+                                    k.value
+                                    for k, v in zip(cv_n.keys, cv_n.values)
+                                    if isinstance(k, ast.Constant) and isinstance(k.value, str) and isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.strip()
+                                }
+                                if "title" in lit_fields and bool(lit_fields & {"pmid", "doi", "nct_id"}):
+                                    ck_lbl = ck_n.value if isinstance(ck_n, ast.Constant) else "?"
+                                    errors.append(
+                                        f"HARDCODED_CITATIONS_VERIFIED_DICT: {rel_s}:L{cv_n.lineno} hardcodes literal bibliography entry "
+                                        f"{ck_lbl!r} inside payload (resolve live via carbon_als.public_apis.resolve_live_citations or load_locked_citations)"
+                                    )
+            if is_p11_script and not sfp.name.startswith("_pass2_"):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "get"
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value == "is_retracted"
+                ):
+                    errors.append(
+                        f"STALE_IS_RETRACTED_KEY: {rel_s}:L{node.lineno} checks .get('is_retracted') which does not exist in resolve_live_citations "
+                        f"(use has_retraction_notice / retraction_in_pmids or carbon_als.io_guards.verify_citations_non_vacuous)"
+                    )
+                elif (
+                    isinstance(node, ast.Subscript)
+                    and isinstance(node.slice, ast.Constant)
+                    and node.slice.value == "is_retracted"
+                ):
+                    errors.append(
+                        f"STALE_IS_RETRACTED_KEY: {rel_s}:L{node.lineno} accesses ['is_retracted'] which does not exist in resolve_live_citations "
+                        f"(use has_retraction_notice / retraction_in_pmids or carbon_als.io_guards.verify_citations_non_vacuous)"
+                    )
             if is_wave4_plus:
                 if (
                     isinstance(node, ast.Subscript)
@@ -1093,6 +1180,33 @@ def _audit_phase6_output_contracts(
                                 f"ALL_EMPTY_NESTED_DICT_COLUMN: {rel}@{tpath}[*].{rk} is uniformly empty ({{}}/[]) "
                                 f"across all {n_seen}/{len(rows)} rows (check upstream packet key wiring or suffix *_expected_empty)"
                             )
+                    # Phase 11+ Wave D Guard: catch uniformly-null sub-keys inside populated nested dict columns (e.g. wrong join key!)
+                    if is_p11:
+                        _sub_null_exempt_suffixes = (
+                            "_expected_null", "_optional", "_unmeasured", "_note", "_notes",
+                            "_error", "_warning", "_caveat", "_reason", "_tag", "_flag",
+                        )
+                        for rk in sorted(col_n):
+                            sub_dicts = [r[rk] for r in rows if isinstance(r.get(rk), dict) and len(r[rk]) > 0]
+                            if len(sub_dicts) < 4:
+                                continue
+                            sk_seen: dict[str, int] = {}
+                            sk_nonnull: dict[str, int] = {}
+                            for sd in sub_dicts:
+                                for sk, sv in sd.items():
+                                    sk_seen[sk] = sk_seen.get(sk, 0) + 1
+                                    if sv is not None:
+                                        sk_nonnull[sk] = sk_nonnull.get(sk, 0) + 1
+                            for sk, n_sk in sk_seen.items():
+                                if n_sk >= 4 and sk_nonnull.get(sk, 0) == 0:
+                                    sk_low = str(sk).lower()
+                                    if sk_low in all_null_optional_keys or sk_low.endswith(_sub_null_exempt_suffixes):
+                                        continue
+                                    errors.append(
+                                        f"ALL_NULL_NESTED_SUBFIELD: {rel}@{tpath}[*].{rk}.{sk} is null across all "
+                                        f"{n_sk}/{len(sub_dicts)} populated nested dicts (wrong upstream key or dead join sub-field; "
+                                        f"verify key name or suffix *_expected_null)"
+                                    )
 
                 def _audit_p10_wave3b_guards(o: Any, pth: str = "") -> None:
                     if any(tok in pth for tok in ("self_check", "self_test", "synthetic")):
@@ -1190,6 +1304,126 @@ def _audit_phase6_output_contracts(
                             _check_primary_xml_blocks(vv, f"{pth}[{ii}]", ancestor_has_xv)
 
             _check_primary_xml_blocks(data)
+        if is_p11:
+            # Phase 11+ Guard 1: PDB/ligand pharmacological polarity must cite a verified primary PMID/PMCID/DOI in citations_verified
+            structs_obj = data.get("structures")
+            if isinstance(structs_obj, dict) and isinstance(cits, dict):
+                pol_re = re.compile(r"(?:^|[^A-Za-z])(?:ACTIVATOR|OPENER|BLOCKER|INHIBITOR|AGONIST|ANTAGONIST)(?:[^A-Za-z]|$)", re.IGNORECASE)
+                locked_cids = {
+                    str(cv.get(k) or "").strip().lower()
+                    for cv in cits.values()
+                    if isinstance(cv, dict)
+                    for k in ("pmid", "pmcid", "doi")
+                    if str(cv.get(k) or "").strip()
+                }
+                for pdb_k, st_v in structs_obj.items():
+                    if not isinstance(st_v, dict):
+                        continue
+                    pharm = st_v.get("pharmacology_verified") if isinstance(st_v.get("pharmacology_verified"), dict) else {}
+                    pol_str = str(pharm.get("functional_polarity") or st_v.get("functional_polarity") or st_v.get("ligand_role") or "")
+                    if pol_str and pol_re.search(pol_str):
+                        cand_cids = [
+                            str(pharm.get(k) or st_v.get(k) or "").strip().lower()
+                            for k in ("primary_pmid", "primary_pmcid", "primary_doi", "pmid", "pmcid", "doi")
+                        ]
+                        cand_cids = [c for c in cand_cids if c]
+                        if not cand_cids or not any(c in locked_cids for c in cand_cids):
+                            errors.append(
+                                f"PDB_POLARITY_UNVERIFIED_CITATION: {rel}@structures.{pdb_k} assigns polarity={pol_str!r} "
+                                f"without a matching verified primary PMID/PMCID/DOI in citations_verified"
+                            )
+            # Phase 11+ Guard 2: Shared clinical trial ID across >=2 PMC full-text papers must be logged in contradictions_and_exclusions
+            pmc_obj = data.get("pmc_fulltext_details")
+            if isinstance(pmc_obj, dict) and len(pmc_obj) >= 2:
+                clin_trial_re = re.compile(r"^(?:NCT\d{8}|ISRCTN\d{8}|ACTRN\d{14})$", re.IGNORECASE)
+                tid_to_pmcs: dict[str, list[str]] = {}
+                for pmcid_k, pv in pmc_obj.items():
+                    if not isinstance(pv, dict):
+                        continue
+                    for acc in pv.get("accessions_in_xml") or []:
+                        a_s = str(acc or "").strip().upper()
+                        if clin_trial_re.match(a_s):
+                            tid_to_pmcs.setdefault(a_s, []).append(str(pmcid_k))
+                adv_obj = data.get("contradictions_and_exclusions") if isinstance(data.get("contradictions_and_exclusions"), dict) else {}
+                adv_overlap_txt = json.dumps(
+                    [adv_obj.get("opposite_or_companion_arms"), adv_obj.get("confounding_notes")],
+                    ensure_ascii=False,
+                ).upper()
+                for tid_k, pmc_list in sorted(tid_to_pmcs.items()):
+                    uniq_pmcs = sorted(set(pmc_list))
+                    if len(uniq_pmcs) >= 2 and tid_k not in adv_overlap_txt:
+                        errors.append(
+                            f"SHARED_COHORT_OVERLAP_UNLOGGED: {rel} shares clinical trial ID {tid_k} across {uniq_pmcs} "
+                            f"without logging it in contradictions_and_exclusions.opposite_or_companion_arms"
+                        )
+            # Phase 11+ Wave B Guards:
+            # (3) PUBMED_PREPRINT_MISCLASSIFIED: reject is_preprint=False when journal is a preprint server or pub_types includes Preprint.
+            # (4) OBSERVATIONAL_TRIAL_MISCLASSIFIED_INTERVENTIONAL: reject study_type=OBSERVATIONAL paired with THERAPEUTIC_DRUG/INTERVENTIONAL modality_class.
+            # (5) SAFETY_ARRAY_TRUNCATION_DETECTED: reject declared safety/outcome counts exceeding stored array length (catches [:3] / [:2] truncation).
+            _prep_srv_re = re.compile(r"\b(?:biorxiv|medrxiv|research\s+square|chemrxiv|arxiv)\b", re.IGNORECASE)
+            _count_arr_pairs = (
+                ("temporary_halt_count", "temporary_halts"),
+                ("corrective_measures_count", "corrective_measures"),
+                ("n_primary_outcomes", "primary_outcomes"),
+            )
+
+            _zero_p_key_re = re.compile(
+                r"^(?:.*_)?(?:p_value|pval|pval_nominal|pval_beta|p_welch|p_paired_t|p_perm|perm_p|"
+                r"exact_perm_p|exact_replicate_perm_p|fisher_p|mannwhitney_p|wilcoxon_p|"
+                r"paired_wilcoxon_p|spearman_p|lrt_p|wald_p|qval|q_bh|fdr_bh|padj|p_adj)(?:_ge_1e300)?$",
+                re.IGNORECASE,
+            )
+
+            def _audit_p11_wave_b_guards(o: Any, pth: str = "") -> None:
+                if any(tok in pth for tok in ("self_check", "self_test", "synthetic")):
+                    return
+                if isinstance(o, dict):
+                    if o.get("is_preprint") is False:
+                        j_str = str(o.get("journal") or "")
+                        pts = [str(x).strip().lower() for x in (o.get("pub_types") or o.get("publication_types") or []) if isinstance(x, str)]
+                        if _prep_srv_re.search(j_str) or "preprint" in pts:
+                            errors.append(
+                                f"PUBMED_PREPRINT_MISCLASSIFIED: {rel}@{pth} sets is_preprint=False despite preprint "
+                                f"journal={j_str!r} / pub_types={pts}"
+                            )
+                    st_type = str(
+                        o.get("study_type")
+                        or (o.get("ctgov_live").get("study_type") if isinstance(o.get("ctgov_live"), dict) else "")
+                        or ""
+                    ).strip().upper()
+                    mod_cls = str(o.get("modality_class") or "").strip().upper()
+                    if st_type == "OBSERVATIONAL" and mod_cls.startswith(("THERAPEUTIC_DRUG", "INTERVENTIONAL")):
+                        errors.append(
+                            f"OBSERVATIONAL_TRIAL_MISCLASSIFIED_INTERVENTIONAL: {rel}@{pth} has study_type='OBSERVATIONAL' "
+                            f"but modality_class={mod_cls!r} (classify via live CT.gov designModule.studyType)"
+                        )
+                    for cnt_k, arr_k in _count_arr_pairs:
+                        cnt_v = o.get(cnt_k)
+                        arr_v = o.get(arr_k)
+                        if isinstance(cnt_v, int) and not isinstance(cnt_v, bool) and isinstance(arr_v, list) and cnt_v > len(arr_v):
+                            errors.append(
+                                f"SAFETY_ARRAY_TRUNCATION_DETECTED: {rel}@{pth}.{cnt_k}={cnt_v} > len({arr_k})={len(arr_v)} "
+                                f"(preserve full safety/outcome arrays without slicing)"
+                            )
+                    for kk, vv in o.items():
+                        if (
+                            isinstance(vv, (int, float))
+                            and not isinstance(vv, bool)
+                            and float(vv) == 0.0
+                            and _zero_p_key_re.match(str(kk))
+                        ):
+                            errors.append(
+                                f"LITERAL_ZERO_PVALUE_UNDERFLOW: {rel}@{pth}.{kk}=0.0 "
+                                f"(clamp numeric p/q underflows to >=1e-300 with *_floor_clamped flag instead of emitting literal 0.0)"
+                            )
+                        if isinstance(vv, (dict, list)):
+                            _audit_p11_wave_b_guards(vv, f"{pth}.{kk}" if pth else str(kk))
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        if isinstance(vv, (dict, list)):
+                            _audit_p11_wave_b_guards(vv, f"{pth}[{ii}]")
+
+            _audit_p11_wave_b_guards(data)
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -1230,6 +1464,16 @@ def audit_work_outputs(
     lock_fp = root / "schemas" / "verified_citations_lock.json"
     citations_lock = json.loads(lock_fp.read_text(encoding="utf-8")) if lock_fp.is_file() else None
     contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors)
+
+    # Zero-blind-spot check: reject nested work/phase11+_*/<subdir>/outputs/*.json that would otherwise evade work/*/outputs/*.json
+    for pdir in sorted(work_root.glob("phase*")):
+        if pdir.is_dir() and re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
+            for njson in sorted(pdir.rglob("*.json")):
+                if njson.parent.name == "outputs" and njson.parent != (pdir / "outputs"):
+                    errors.append(
+                        f"NESTED_PHASE_OUTPUT_BYPASS: {njson.relative_to(root).as_posix()} "
+                        f"(place active Phase 11+ JSON outputs flat in work/{pdir.name}/outputs/ so schema gates never miss them)"
+                    )
 
     for fp in scoped:
         rel = fp.relative_to(root).as_posix()

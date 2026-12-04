@@ -836,12 +836,12 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   }
   activeTab = tab;
   const TAB_TITLES = {
-    home: 'ExploreALS v2.5: ALS Target Triage, Splice Windows & Replication Explorer',
-    portfolio: 'Triage Table | ExploreALS v2.5',
-    dossiers: 'Candidate Reports | ExploreALS v2.5',
-    intervals: 'Splice Windows | ExploreALS v2.5',
-    replication: 'Replication Workbench | ExploreALS v2.5',
-    updates: 'Research Log | ExploreALS v2.5'
+    home: 'ExploreALS v2.6: ALS Target Triage, Splice Windows & Replication Explorer',
+    portfolio: 'Triage Table | ExploreALS v2.6',
+    dossiers: 'Candidate Reports | ExploreALS v2.6',
+    intervals: 'Splice Windows | ExploreALS v2.6',
+    replication: 'Replication Workbench | ExploreALS v2.6',
+    updates: 'Research Log | ExploreALS v2.6'
   };
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {

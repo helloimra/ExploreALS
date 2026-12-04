@@ -344,14 +344,14 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
-    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011"):
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012"):
         r_sub = runs.get(p4_sub)
         if not r_sub:
             continue
         t_sub = r_sub.get("run_timestamp_utc", "")
         if t_p4_1 and t_sub and t_p4_1 < t_sub:
             errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
-        if p4_sub in {"RUN-P4-010", "RUN-P4-011"}:
+        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012"}:
             for fld in ("script_relpath", "output_artifacts"):
                 for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
                     if not (carbon_root / rel).exists():
@@ -646,6 +646,7 @@ def verify_phase4_gates(
     from _living_v23_post_v22_specs import V23_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v24_post_v23_specs import V24_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v25_post_v24_specs import V25_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v26_post_v25_specs import V26_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -730,6 +731,7 @@ def verify_phase4_gates(
                     **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V24_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V25_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V26_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -839,7 +841,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.5.0", "exploreals_v2_5_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.6.0", "exploreals_v2_6_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -914,6 +916,7 @@ def verify_phase4_gates(
                 "Updated Nov 2026 (v2.2.0)", "ExploreALS v2.2 ", "208 / 208", "1. Triage Table (55)", "2. Candidate Reports (55)",
                 "Updated Nov 2026 (v2.3.0)", "ExploreALS v2.3 ",
                 "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
+                "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -925,13 +928,13 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.5", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.6", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.5.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.6.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -940,6 +943,8 @@ def verify_phase4_gates(
                 "UPD-2026-12-01-01", "UPD-2026-12-01-02", "UPD-2026-12-01-03", "UPD-2026-12-01-04", "UPD-2026-12-01-05", "UPD-2026-12-01-06",
                 "UPD-2026-12-03-01", "UPD-2026-12-03-02", "UPD-2026-12-03-03", "UPD-2026-12-03-04", "UPD-2026-12-03-05", "UPD-2026-12-03-06",
                 "UPD-2026-12-03-07", "UPD-2026-12-03-08", "UPD-2026-12-03-09", "UPD-2026-12-03-10", "UPD-2026-12-03-11", "UPD-2026-12-03-12",
+                "UPD-2026-12-04-01", "UPD-2026-12-04-02", "UPD-2026-12-04-03", "UPD-2026-12-04-04", "UPD-2026-12-04-05", "UPD-2026-12-04-06",
+                "UPD-2026-12-04-07", "UPD-2026-12-04-08", "UPD-2026-12-04-09",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -965,7 +970,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (47)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "5. Research Log (56)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1013,7 +1018,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -1027,7 +1032,7 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V25_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V26_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1107,6 +1112,22 @@ def verify_phase4_gates(
             ]
             v25_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-03-")])
             errors.extend(check_signed_stat_and_denom_concordance(v25_blob, v25_live_anchors))
+            v26_live_anchors = [
+                {"label": "UPD26_09_trials_208", "kind": "exact_int", "regex": r"192\s+to\s+(\d+)\s+(?:trials|ClinicalTrials\.gov)", "expected": 208},
+                {"label": "UPD26_08_22sa_s314", "kind": "signed_float", "regex": r"open\s+inner\s+gate\s+S314\s+([0-9.]+)\s+(?:A|\\u00c5|\u00c5)", "expected": 9.91, "tol": 0.01},
+                {"label": "UPD26_08_22sb_s314", "kind": "signed_float", "regex": r"closed\s+gate\s+S314\s+([0-9.]+)\s+(?:A|\\u00c5|\u00c5)", "expected": 3.86, "tol": 0.01},
+                {"label": "UPD26_08_kcnq2_excn_delta", "kind": "signed_float", "regex": r"partner\s+ratio\s+delta=([+-]?[0-9.]+)", "expected": 0.0612, "tol": 0.0005},
+                {"label": "UPD26_07_sarm1_L73", "kind": "exact_int", "regex": r"equilibrium\s+L=(\d+)", "expected": 73},
+                {"label": "UPD26_06_g2e3_sqtl", "kind": "signed_float", "regex": r"G2E3\s+sQTL\s+\(([0-9.]+)\)", "expected": 0.951, "tol": 0.002},
+                {"label": "UPD26_06_scfd1_eqtl", "kind": "signed_float", "regex": r"SCFD1\s+eQTL\s+\(([0-9.]+)\)", "expected": 0.932, "tol": 0.002},
+                {"label": "UPD26_05_rd8_19_24", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+pure\s+ioGN\s+rep4", "expected_num": 19, "expected_den": 24},
+                {"label": "UPD26_04_aso_0_9073", "kind": "fraction", "regex": r"(\d+)/([0-9,]+)\s+proteins\s+clear\s+(?:Benjamini-Hochberg\s+|BH-)FDR", "expected_num": 0, "expected_den": 9073},
+                {"label": "UPD26_03_finngen_10_11", "kind": "fraction", "regex": r"van\s+Rheenen\s+2021\s+directional\s+sign\s+replicates\s+(\d+)/(\d+)", "expected_num": 10, "expected_den": 11},
+                {"label": "UPD26_02_nfl_40_2", "kind": "signed_float", "regex": r"([0-9.]+)%\s+of\s+consecutive\s+ALS\s+(?:serum|blood)\s+NfL", "expected": 40.2, "tol": 0.1},
+                {"label": "UPD26_01_ovl_15", "kind": "exact_int", "regex": r"14\s+to\s+(\d+)\s+(?:clusters|donor)", "expected": 15},
+            ]
+            v26_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-04-")])
+            errors.extend(check_signed_stat_and_denom_concordance(v26_blob, v26_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"

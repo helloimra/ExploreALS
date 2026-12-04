@@ -17,7 +17,7 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
-    expandedUpdReleases['v2.5.0'] = true;
+    expandedUpdReleases['v2.6.0'] = true;
     expandedUpdReleases['v2.4.0'] = true;
   }
 }
@@ -662,12 +662,13 @@ function renderUpdateDetail(rows){
   };
   const allAncs = u.ancs || [];
   const ancCap = 6;
-  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 192;
+  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 208;
   const firstMatchedNct = (typeof DATA_TRIALS !== 'undefined')
     ? (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && DATA_TRIALS.some(t => t.nct === s))
     : '';
-  const showTrialsChip = u.id === 'UPD-2026-12-03-11' || u.cat === 'CLINICAL_TRIAL' || Boolean(firstMatchedNct);
-  const trTarget = (u.id === 'UPD-2026-12-03-11' || !firstMatchedNct) ? 'trials' : firstMatchedNct;
+  const isPortfolioTrialsLedger = u.id === 'UPD-2026-12-03-11' || u.id === 'UPD-2026-12-04-09' || ((u.ids || []).includes('PORTFOLIO_WIDE') && u.cat === 'CLINICAL_TRIAL');
+  const showTrialsChip = isPortfolioTrialsLedger || u.cat === 'CLINICAL_TRIAL' || Boolean(firstMatchedNct);
+  const trTarget = (isPortfolioTrialsLedger || !firstMatchedNct) ? 'trials' : firstMatchedNct;
   const trChipLbl = trTarget === 'trials' ? `Browse Clinical Trials (${trCnt})` : `Inspect ${trTarget} in Clinical Trials`;
   const trialsChip = showTrialsChip
     ? ` <button type="button" data-open-rep-trials="${esc(trTarget)}" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial clinical ledger in Replication">${esc(trChipLbl)} &rarr;</button>`

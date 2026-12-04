@@ -369,8 +369,8 @@ def verify_all(
     ovl_rows = load_csv("cohort_overlap_map.csv")
     if ovl_rows and list(ovl_rows[0].keys()) != EXP_OVERLAP_COLS:
         errors.append(f"Schema header mismatch in cohort_overlap_map.csv: {list(ovl_rows[0].keys())}")
-    if len(ovl_rows) != 14:
-        errors.append(f"cohort_overlap_map.csv must define 14 overlap clusters (got {len(ovl_rows)})")
+    if len(ovl_rows) != 15:
+        errors.append(f"cohort_overlap_map.csv must define 15 overlap clusters (got {len(ovl_rows)})")
     ovl_ids = {r["overlap_group_id"] for r in ovl_rows}
     for r in ovl_rows:
         for tok in filter(None, r["datasets_involved"].split(";")):
@@ -817,7 +817,7 @@ def run_selftest(mode: str = "full") -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.5 registries, 64-char SHA-256 anchors, & gates.")
+    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.6 registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
     eff_mode = resolve_mode(args.mode)
@@ -842,7 +842,7 @@ def main() -> None:
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
         f"{n_ds} dataset manifest entries, {n_port}-hypothesis/{n_cis}-interval portfolio, "
-        "ExploreALS v2.5 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        "ExploreALS v2.6 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 
