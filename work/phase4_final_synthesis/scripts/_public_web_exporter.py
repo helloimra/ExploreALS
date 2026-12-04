@@ -1,6 +1,7 @@
 """Export zero-CDN, WCAG Light/Dark GitHub Pages bundle to reports/github_pages/ (README.md + .gitignore + docs/index.html + docs/monographs/*.html)."""
 from __future__ import annotations
 
+import html as _html
 from pathlib import Path
 import re
 
@@ -23,17 +24,27 @@ TAILWIND_LIKE_RE = re.compile(
     r")$"
 )
 
-def _build_theme_head_init(n_port: int = 57, n_cis: int = 35) -> str:
+def _build_theme_head_init(n_port: int = 57, n_cis: int = 35, description: str | None = None) -> str:
+    desc_val = _html.escape(
+        description
+        if description
+        else (
+            f"ExploreALS v2.5: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
+            f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package."
+        ),
+        quote=True,
+    )
     return (
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
         '  <meta name="text-scale" content="scale" />\n'
         '  <meta name="color-scheme" content="light dark" />\n'
+        '  <meta name="referrer" content="strict-origin-when-cross-origin" />\n'
         '  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'6\' fill=\'%231d4ed8\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'sans-serif\' font-weight=\'700\' font-size=\'16\' fill=\'%23fff\'%3EE%3C/text%3E%3C/svg%3E" />\n'
         '  <meta name="author" content="Ricardo Agoga" />\n'
-        f'  <meta name="description" content="ExploreALS v2.5: Unified {n_port}-Hypothesis ALS Therapeutic &amp; Biomarker Triage, '
-        f'18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package." />\n'
+        f'  <meta name="description" content="{desc_val}" />\n'
         "  <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');"
-        "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(_e){}})();</script>"
+        "var m=document.querySelector('meta[name=\"color-scheme\"]');"
+        "if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);if(m)m.content=t;}}catch(_e){}})();</script>"
     )
 
 THEME_BTN_HTML = (
@@ -51,14 +62,18 @@ THEME_BODY_JS = """
     const saved = localStorage.getItem('exploreals-theme');
     if(saved === 'light' || saved === 'dark') memTheme = saved;
   } catch(_e) {}
-  function applyTheme(mode){
+  function syncThemeDom(mode, persist){
     memTheme = (mode === 'light' || mode === 'dark') ? mode : 'auto';
     if(memTheme === 'light' || memTheme === 'dark') document.documentElement.setAttribute('data-theme', memTheme);
     else document.documentElement.removeAttribute('data-theme');
-    try {
-      if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
-      else localStorage.setItem('exploreals-theme', memTheme);
-    } catch(_e) {}
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if(csMeta) csMeta.content = memTheme === 'auto' ? 'light dark' : memTheme;
+    if(persist){
+      try {
+        if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
+        else localStorage.setItem('exploreals-theme', memTheme);
+      } catch(_e) {}
+    }
     const btn = document.getElementById('theme-toggle-btn');
     if(btn){
       const lbl = memTheme === 'light' ? 'Light' : (memTheme === 'dark' ? 'Dark' : 'Auto');
@@ -66,7 +81,14 @@ THEME_BODY_JS = """
       btn.setAttribute('aria-label', 'Color theme: ' + lbl);
     }
   }
-  applyTheme(memTheme);
+  function applyTheme(mode){ syncThemeDom(mode, true); }
+  syncThemeDom(memTheme, false);
+  window.addEventListener('storage', function(ev){
+    if(ev.key === 'exploreals-theme'){
+      const next = (ev.newValue === 'light' || ev.newValue === 'dark') ? ev.newValue : 'auto';
+      syncThemeDom(next, false);
+    }
+  });
   document.addEventListener('click', function(ev){
     const raw = ev.target;
     const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
@@ -239,8 +261,11 @@ def export_public_web_bundle(
 
     raw_monos = {p.stem: p.read_text(encoding="utf-8") for p in agy_mono_files}
     tokens = collect_all_utility_tokens([agy_explorer_html, THEME_BTN_HTML, *raw_monos.values()])
-    theme_head = _build_theme_head_init(len(port_rows) if port_rows else 57, n_cis)
-    head_bundle = f"{theme_head}\n  <style>\n{compile_public_css(tokens)}\n  </style>"
+    compiled_css = compile_public_css(tokens)
+    n_port_count = len(port_rows) if port_rows else 57
+    theme_head = _build_theme_head_init(n_port_count, n_cis)
+    head_bundle = f"{theme_head}\n  <style>\n{compiled_css}\n  </style>"
+    port_by_id = {r["accession_id"]: r for r in port_rows} if port_rows else {}
     agy_head_re = re.compile(
         r"<style>:where\(\.hidden\)\{display:none\}[^<]*</style>\s*"
         r'<script src="https://www\.gstatic\.com/antigravity/web/dev/tailwindcss\.min\.js"></script>'
@@ -272,7 +297,15 @@ def export_public_web_bundle(
 
     for stem, mraw in sorted(raw_monos.items()):
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
-        mpub = agy_head_re.sub(lambda _: head_bundle, mraw, count=1)
+        pr = port_by_id.get(stem)
+        mono_desc = (
+            f"ExploreALS v2.5 Translational Monograph for #{pr['unified_rank']} {pr['gene_or_drug']} ({stem}): "
+            "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
+            if pr
+            else f"ExploreALS v2.5 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+        )
+        mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
+        mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)
         mpub = mpub.replace("../CARBON_ALS_INTERACTIVE_EXPLORER.html", "../index.html")
         mpub = re.sub(
             r'(<a id="explorer-back-link"[^>]+>&larr; Open in Full \d+-Hypothesis Explorer</a>)',

@@ -450,7 +450,7 @@ function renderHomeReleaseDigest(){
     const relCards = topRels.map((rm, rIdx) => {
       const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
       const hiLimit = rIdx < 2 ? 2 : 1;
-      const picks = [...relRows].sort((a, b) => {
+      const picks = relRows.toSorted((a, b) => {
         const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
         return rankSc(a.sc) - rankSc(b.sc);
       }).slice(0, hiLimit);
@@ -579,7 +579,7 @@ function renderUpdateDetail(rows){
   const hlRx = buildTermRegex(hlTerms, false);
 
   const deltaHtml = (u.dlt || []).map(d => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] whitespace-nowrap">${esc(d)}</span>`).join('');
-  const orderedIds = q ? [...u.ids].sort((a, b) => {
+  const orderedIds = q ? u.ids.toSorted((a, b) => {
     const ca = DATA_PORT.find(x => x.id === a), cb = DATA_PORT.find(x => x.id === b);
     const sa = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === a) : null;
     const sb = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === b) : null;

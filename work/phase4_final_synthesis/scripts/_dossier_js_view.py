@@ -690,7 +690,7 @@ function renderSummaryDomainPanels(r){
         <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
@@ -811,7 +811,7 @@ function renderSummaryDomainPanels(r){
         }).join('')}</div>
         <details class="rounded bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
-          <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -1006,7 +1006,7 @@ function renderDossierMain(){
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
-    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>

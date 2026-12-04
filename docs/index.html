@@ -7,13 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E" />
   <meta name="author" content="Ricardo Agoga" />
   <meta name="description" content="ExploreALS v2.5: Unified 57-Hypothesis ALS Therapeutic &amp; Biomarker Triage, 18 Subunit Dissections, 35 GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package." />
-  <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(_e){}})();</script>
+  <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');var m=document.querySelector('meta[name="color-scheme"]');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);if(m)m.content=t;}}catch(_e){}})();</script>
   <style>
-:root, [data-theme="light"] {
-  color-scheme: light;
+:root {
+  color-scheme: light dark;
+  accent-color: var(--primary);
   --background: #f8fafc;
   --content: #eef2f6;
   --card: #ffffff;
@@ -29,6 +31,9 @@
   --error: #b91c1c;
   --hit-bg: #fef08a;
   --tw-ring-color: var(--primary);
+}
+[data-theme="light"] {
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -69,10 +74,12 @@
   --tw-ring-color: var(--primary);
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
-html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html { scrollbar-gutter: stable; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; line-height: inherit; }
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+#d-content p, #p-detail p, #upd-detail p, #rep-detail p { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
 abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
@@ -162,8 +169,8 @@ svg { display: block; vertical-align: middle; }
 .min-w-0 {min-width:0px}
 .max-h-\[290px\] {max-height:290px}
 .max-h-\[420px\] {max-height:420px}
-.max-h-\[68vh\] {max-height:68vh}
-.max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
+.max-h-\[68vh\] {max-height:68vh;max-height:68dvh}
+.max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
 .max-w-\[1440px\] {max-width:1440px}
 .max-w-\[560px\] {max-width:560px}
 .min-h-\[24px\] {min-height:24px}
@@ -376,7 +383,7 @@ svg { display: block; vertical-align: middle; }
   .lg\:col-span-7 {grid-column:span 7 / span 7}
   .lg\:col-span-8 {grid-column:span 8 / span 8}
   .lg\:min-h-0 {min-height:0px}
-  .lg\:max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
+  .lg\:max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
   .lg\:min-h-\[520px\] {min-height:520px}
   .lg\:max-h-none {max-height:none}
   .lg\:overflow-hidden {overflow:hidden}
@@ -392,6 +399,44 @@ svg { display: block; vertical-align: middle; }
   .xl\:col-span-2 {grid-column:span 2 / span 2}
   .xl\:col-span-6 {grid-column:span 6 / span 6}
   .xl\:min-w-0 {min-width:0px}
+}
+@media (pointer: coarse) {
+  input[type="search"], input[type="text"], select[id], select.text-xs { font-size: max(1rem, 1em); line-height: 1.5; }
+}
+@media print {
+  :root, [data-theme="dark"], [data-theme="light"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --content: #f8fafc;
+    --card: #ffffff;
+    --card-border: #cbd5e1;
+    --border: #94a3b8;
+    --foreground: #0f172a;
+    --muted-foreground: #334155;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --link: #1d4ed8;
+    --success: #166534;
+    --warning: #92400e;
+    --error: #b91c1c;
+    --hit-bg: #fef08a;
+  }
+  html { scrollbar-gutter: auto; }
+  body { background-color: #ffffff; color: #0f172a; padding: 0; }
+  [role="tablist"], search, aside#d-aside, .sr-skip, #theme-toggle-btn, #explorer-back-link,
+  [data-cycle-theme], [data-copy-cmd], [data-copy-sha], [data-back-to-top], [data-toggle-detail-gate],
+  [data-dl-reg], [data-toggle-d-rail], #d-mobile-prev, #d-mobile-next, #d-mobile-select,
+  #view-dossiers > div.sticky, main > div.sticky { display: none; }
+  #view-dossiers > .grid, main > .grid { display: block; }
+  .sticky { position: static; }
+  .p-workbench, .iv-table-cap, .iv-detail-cap, #d-nav, #upd-list, .overflow-y-auto, .overflow-x-auto {
+    height: auto; max-height: none; overflow: visible; position: static;
+  }
+  .gate-clamp[data-clamped="true"] { max-height: none; overflow: visible; }
+  .gate-clamp[data-clamped="true"]::after { display: none; }
+  thead { display: table-header-group; }
+  tr, svg, details { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
 }
   </style>
 </head>
@@ -539,7 +584,7 @@ svg { display: block; vertical-align: middle; }
           <span>Nine Key Mechanistic Contrasts &amp; Translational Lessons: Field Assumptions vs. Re-Analyzed Primary Evidence</span>
           <span class="font-mono font-normal text-[var(--muted-foreground)]">9 Cross-Portfolio Insights &middot; Click ID for Dossier</span>
         </summary>
-        <div class="mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <caption class="sr-only">Nine Key Mechanistic Contrasts and Translational Lessons</caption>
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -557,7 +602,7 @@ svg { display: block; vertical-align: middle; }
       </details>
       <search id="p-filter-bar" aria-label="Filter portfolio candidates" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <label for="p-search" class="sr-only">Search candidates</label>
-        <input id="p-search" aria-label="Search candidates" type="text" placeholder="Search ID (e.g. EALS-006, #3), gene/drug, subunit (G2E3, C1QA)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID (e.g. EALS-006, #3), gene/drug, subunit (G2E3, C1QA)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
           <option value="ALL">Evidence Source: All (57)</option>
           <option value="GENETICS_MENDELIAN_GWAS">Human ALS Genetics: Mendelian &amp; GWAS (7)</option>
@@ -603,7 +648,7 @@ svg { display: block; vertical-align: middle; }
       </search>
       <div id="p-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
-          <div class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="ALS Portfolio Triage table" class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">ALS Therapeutic and Biomarker Portfolio Triage Table</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -640,7 +685,7 @@ svg { display: block; vertical-align: middle; }
       <search id="iv-filter-bar" aria-label="Filter GRCh38 splice windows" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
         <div class="flex flex-wrap items-center gap-2">
           <label for="iv-search" class="sr-only">Search GRCh38 intervals</label>
-          <input id="iv-search" aria-label="Search GRCh38 intervals" type="text" placeholder="Filter gene, ID, coordinate..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs min-w-[180px] text-[var(--foreground)]" />
+          <input id="iv-search" aria-label="Search GRCh38 intervals" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Filter gene, ID, coordinate..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs min-w-[180px] text-[var(--foreground)]" />
           <select id="iv-status" aria-label="Filter by off-target safety status" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Off-Target Verdict: All (35)</option>
             <option value="PASS_CLEAN_GE2MM">Pass &middot; Clean (&ge;2 Mismatches) (9)</option>
@@ -665,7 +710,7 @@ svg { display: block; vertical-align: middle; }
       </search>
       <div id="iv-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
         <div class="iv-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg flex flex-col overflow-hidden">
-          <div class="min-h-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="GRCh38 Splice Target Windows table" class="min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">GRCh38 Cis-Regulatory Splice Target Windows</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
@@ -701,7 +746,7 @@ svg { display: block; vertical-align: middle; }
           </div>
           <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph (8) &middot; Triage Dossier (49)</div>
           <label for="d-search" class="sr-only">Search candidate directory</label>
-          <input id="d-search" aria-label="Search candidate directory" type="text" placeholder="Jump: EALS-006, KCNQ2, #3..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
+          <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Jump: EALS-006, KCNQ2, #3..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
           <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>
           <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>
           <div id="d-nav" class="space-y-0.5 flex-1 min-h-0 max-h-[68vh] overflow-y-auto pr-0.5"></div>
@@ -765,7 +810,7 @@ svg { display: block; vertical-align: middle; }
             <h2 class="text-sm font-semibold">Cohort Participant Overlap &amp; Donor-Accounting Rules (14 Groups)</h2>
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Donor-Level Independence Rules</span>
           </div>
-          <div class="max-h-[420px] overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="max-h-[420px] overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Cohort Participant Overlap and Donor-Accounting Rules</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -790,7 +835,7 @@ svg { display: block; vertical-align: middle; }
           <button type="button" data-rep-mode="trials" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Clinical Trials (192)</button>
         </div>
         <label for="rep-search" class="sr-only">Search replication workbench</label>
-        <input id="rep-search" aria-label="Search replication workbench" type="text" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="rep-search" aria-label="Search replication workbench" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         <span id="rep-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">65 / 65</span>
@@ -802,7 +847,7 @@ svg { display: block; vertical-align: middle; }
 
       <div id="rep-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden lg:relative lg:min-h-[520px]">
-          <div class="max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="Replication Workbench table" class="max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Replication Workbench Records</caption>
               <thead id="rep-thead" class="sticky top-0 z-10 bg-[var(--card)] shadow-sm"></thead>
@@ -878,7 +923,7 @@ svg { display: block; vertical-align: middle; }
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <label for="upd-search" class="sr-only">Search living research log</label>
-          <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+          <input id="upd-search" aria-label="Search living research log" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
           <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Release: All (47)</option>
           </select>
@@ -900,6 +945,7 @@ svg { display: block; vertical-align: middle; }
         <div id="upd-detail" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden"></div>
       </div>
     </div>
+    <span id="copy-live-status" class="sr-only" role="status" aria-live="polite"></span>
     </main>
 
     <section aria-label="Attribution, AI Methodology and Research Disclaimer" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1048,7 +1094,7 @@ function buildHistorySnapshot(targetHash){
     repTrialSort: (typeof repTrialSort !== 'undefined' ? repTrialSort : 'nct'),
     repReturnDossier: (typeof repReturnDossier !== 'undefined' ? repReturnDossier : ''),
     repReturnTab: (typeof repReturnTab !== 'undefined' ? repReturnTab : 'dossiers'),
-    scrollY: (typeof window !== 'undefined' ? Math.round(window.scrollY || window.pageYOffset || 0) : 0),
+    scrollY: (historyInitialized && typeof window !== 'undefined' ? Math.round(window.scrollY || window.pageYOffset || 0) : 0),
     hash: targetHash
   };
 }
@@ -3060,7 +3106,7 @@ function renderSummaryDomainPanels(r){
         <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
@@ -3181,7 +3227,7 @@ function renderSummaryDomainPanels(r){
         }).join('')}</div>
         <details class="rounded bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
-          <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -3376,7 +3422,7 @@ function renderDossierMain(){
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
-    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
@@ -4079,7 +4125,7 @@ function renderHomeReleaseDigest(){
     const relCards = topRels.map((rm, rIdx) => {
       const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
       const hiLimit = rIdx < 2 ? 2 : 1;
-      const picks = [...relRows].sort((a, b) => {
+      const picks = relRows.toSorted((a, b) => {
         const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
         return rankSc(a.sc) - rankSc(b.sc);
       }).slice(0, hiLimit);
@@ -4208,7 +4254,7 @@ function renderUpdateDetail(rows){
   const hlRx = buildTermRegex(hlTerms, false);
 
   const deltaHtml = (u.dlt || []).map(d => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] whitespace-nowrap">${esc(d)}</span>`).join('');
-  const orderedIds = q ? [...u.ids].sort((a, b) => {
+  const orderedIds = q ? u.ids.toSorted((a, b) => {
     const ca = DATA_PORT.find(x => x.id === a), cb = DATA_PORT.find(x => x.id === b);
     const sa = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === a) : null;
     const sb = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === b) : null;
@@ -4822,28 +4868,30 @@ function renderReplicationWorkbench(){
       return s;
     };
     const dateKey = (t, forDesc=false) => normDt(t.pcd || t.cd || '', forDesc);
+    const repCollator = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }) : null;
+    const cmpStr = (a, b) => repCollator ? repCollator.compare(a, b) : String(a).localeCompare(String(b));
     if(repTrialSort === 'date_desc' || repTrialSort === 'date_asc'){
       const isDesc = repTrialSort === 'date_desc';
-      items = items.slice().sort((a, b) => {
+      items = items.toSorted((a, b) => {
         if(isDesc){
           const wa = a.st === 'WITHDRAWN' ? 1 : 0;
           const wb = b.st === 'WITHDRAWN' ? 1 : 0;
           if(wa !== wb) return wa - wb;
         }
         const ka = dateKey(a, isDesc), kb = dateKey(b, isDesc);
-        if(!ka && !kb) return a.nct.localeCompare(b.nct);
+        if(!ka && !kb) return cmpStr(a.nct, b.nct);
         if(!ka) return 1;
         if(!kb) return -1;
-        const cmp = isDesc ? kb.localeCompare(ka) : ka.localeCompare(kb);
-        return cmp || a.nct.localeCompare(b.nct);
+        const cmp = isDesc ? cmpStr(kb, ka) : cmpStr(ka, kb);
+        return cmp || cmpStr(a.nct, b.nct);
       });
     }
     if(!items.some(x=>x.nct===selectedRepKey) && items.length) selectedRepKey = items[0].nct;
     document.getElementById('rep-count').textContent = `${items.length} / ${trAll.length}`;
     const sArr = repTrialSort === 'date_desc' ? ' &darr;' : (repTrialSort === 'date_asc' ? ' &uarr;' : ' &#8597;');
-    const ariaSort = repTrialSort === 'date_desc' ? 'descending' : (repTrialSort === 'date_asc' ? 'ascending' : 'none');
+    const ariaSortAttr = repTrialSort === 'date_desc' ? ' aria-sort="descending"' : (repTrialSort === 'date_asc' ? ' aria-sort="ascending"' : '');
     const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (withdrawn trials placed last; click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
-    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col" aria-sort="${ariaSort}" class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout${sArr}</button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
+    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col"${ariaSortAttr} class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout<span aria-hidden="true">${sArr}</span></button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
     const emptyTrRow = '<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching clinical trials. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(t => {
       const sel = t.nct === selectedRepKey;
@@ -5343,7 +5391,7 @@ function ivStatusRank(st){
   return 3;
 }
 function sortCisRows(arr){
-  return [...arr].sort((a, b) => (Number(b.lead) - Number(a.lead)) || (ivStatusRank(a.st) - ivStatusRank(b.st)) || (a.ord - b.ord));
+  return arr.toSorted((a, b) => (Number(b.lead) - Number(a.lead)) || (ivStatusRank(a.st) - ivStatusRank(b.st)) || (a.ord - b.ord));
 }
 function defaultLeadIvOrd(){
   const sorted = sortCisRows(DATA_CIS);
@@ -5549,8 +5597,8 @@ function jumpToIntervals(pid){
 }
 
 function switchTab(tab, historyMode='push', explicitHash=''){
-  const outgoingY = (typeof window !== 'undefined') ? Math.round(window.scrollY || window.pageYOffset || 0) : 0;
   if(!isRestoringHistory && historyMode === 'push' && historyInitialized && typeof history !== 'undefined' && history.state){
+    const outgoingY = (typeof window !== 'undefined') ? Math.round(window.scrollY || window.pageYOffset || 0) : 0;
     try { history.replaceState(Object.assign({}, history.state, {scrollY: outgoingY}), ''); } catch(_e) {}
   }
   activeTab = tab;
@@ -5688,6 +5736,10 @@ function restoreHistorySnapshot(snap){
   return true;
 }
 
+function safeDecode(s){
+  try { return decodeURIComponent(s); } catch(_e) { return String(s ?? ''); }
+}
+
 function syncFromHash(fromPop=false){
   const h = location.hash || '';
   if(fromPop && (h === '' || h === '#')){ switchTab('home', 'none'); return true; }
@@ -5700,7 +5752,7 @@ function syncFromHash(fromPop=false){
   const mus = /^#updates[/]scope[/](.+)$/.exec(h);
   if(mus){
     if(typeof resetUpdatesFilters === 'function') resetUpdatesFilters(false);
-    if(typeof activeUpdScope !== 'undefined') activeUpdScope = decodeURIComponent(mus[1]);
+    if(typeof activeUpdScope !== 'undefined') activeUpdScope = safeDecode(mus[1]);
     const ms0 = (typeof getFilteredUpdates === 'function') ? getFilteredUpdates() : [];
     if(ms0.length){ selectedUpdId = ms0[0].id; expandedUpdReleases[ms0[0].tag] = true; }
     switchTab('updates', 'none');
@@ -5709,7 +5761,7 @@ function syncFromHash(fromPop=false){
   const mur = /^#updates[/]rel[/](.+)$/.exec(h);
   if(mur){
     if(typeof resetUpdatesFilters === 'function') resetUpdatesFilters(false);
-    const rt = decodeURIComponent(mur[1]);
+    const rt = safeDecode(mur[1]);
     if(typeof activeUpdRel !== 'undefined') activeUpdRel = rt;
     if(typeof expandedUpdReleases !== 'undefined') expandedUpdReleases[rt] = true;
     const mr0 = (typeof getFilteredUpdates === 'function') ? getFilteredUpdates() : [];
@@ -5718,13 +5770,13 @@ function syncFromHash(fromPop=false){
     return true;
   }
   const mu = /^#updates[/](.+)$/.exec(h);
-  if(mu){ jumpToUpdates(decodeURIComponent(mu[1]), false); return true; }
+  if(mu){ jumpToUpdates(safeDecode(mu[1]), false); return true; }
   if(h === '#subnodes' || h === '#analytics' || h === '#portfolio'){ switchTab('portfolio', 'none'); return true; }
   const mi = /^#intervals(?:[/](.+))?$/.exec(h);
   if(mi){
     resetIntervalFilters(false);
     if(mi[1]){
-      const rawIv = decodeURIComponent(mi[1]);
+      const rawIv = safeDecode(mi[1]);
       if(/^[1-9]\d*$/.test(rawIv) && DATA_CIS.some(x => x.ord === Number(rawIv))) selectedIvOrd = Number(rawIv);
       else { setValOf('iv-search', rawIv); const ho = findBestIvOrd(rawIv); if(ho) selectedIvOrd = ho; }
       const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
@@ -5735,7 +5787,7 @@ function syncFromHash(fromPop=false){
   }
   const m = /^#(?:dossier|monograph)[/](.+)$/.exec(h);
   if(m){
-    const res = resolveCandidateId(decodeURIComponent(m[1]));
+    const res = resolveCandidateId(safeDecode(m[1]));
     if(res && DATA_PORT.some(x=>x.id===res.id)){
       if(res.sub) pendingDossierSec = 'subcard-' + res.sub;
       else pendingScrollId = 'view-dossiers';
@@ -5747,8 +5799,9 @@ function syncFromHash(fromPop=false){
   const mr = /^#replication(?:[/](?:cand[/]([^/]+)|([A-Za-z0-9_.-]+)))?$/.exec(h);
   if(mr && typeof openReplicationTarget === 'function'){
     if(mr[1]){
-      const rc = resolveCandidateId(decodeURIComponent(mr[1]));
-      const cKey = rc ? rc.id : decodeURIComponent(mr[1]);
+      const decCand = safeDecode(mr[1]);
+      const rc = resolveCandidateId(decCand);
+      const cKey = rc ? rc.id : decCand;
       openReplicationTarget('cand', cKey, cKey, 'dossiers', 'none');
     }
     else if(mr[2]){ openReplicationTarget((mr[2]==='trials' || /^NCT\d{8}$/.test(mr[2])) ? 'trials' : (mr[2].startsWith('DS') ? 'ds' : (mr[2].startsWith('EV-') ? 'ev' : 'run')), mr[2], '', '', 'none'); }
@@ -5758,13 +5811,66 @@ function syncFromHash(fromPop=false){
   return false;
 }
 
+const copyTimers = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+let lastCopyAnn = '';
+function announceCopyStatus(msg){
+  const el = document.getElementById('copy-live-status');
+  if(!el) return;
+  let out = msg;
+  if(out === lastCopyAnn) out += '\u00A0';
+  lastCopyAnn = out;
+  el.textContent = '';
+  const setTxt = () => { el.textContent = out; };
+  if(typeof requestAnimationFrame === 'function') requestAnimationFrame(setTxt);
+  else setTxt();
+}
+function legacyCopyFallback(text){
+  try {
+    const prevFocus = document.activeElement;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = Boolean(document.execCommand && document.execCommand('copy')); } finally {
+      ta.remove();
+      if(prevFocus && typeof prevFocus.focus === 'function'){
+        try { prevFocus.focus({ preventScroll: true }); } catch(_e) { prevFocus.focus(); }
+      }
+    }
+    return ok;
+  } catch(_e) { return false; }
+}
+async function copyTextWithFeedback(btn, text){
+  if(!btn || !text) return;
+  let ok = false;
+  try {
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } else {
+      ok = legacyCopyFallback(text);
+    }
+  } catch(_e) {
+    ok = legacyCopyFallback(text);
+  }
+  const orig = (btn.dataset && (btn.dataset.orig || (btn.dataset.orig = btn.textContent))) || btn.textContent;
+  if(copyTimers && copyTimers.has(btn)) clearTimeout(copyTimers.get(btn));
+  btn.textContent = ok ? 'Copied \u2713' : 'Copy failed';
+  announceCopyStatus(ok ? 'Copied to clipboard' : 'Copy failed');
+  const tid = setTimeout(() => { btn.textContent = orig; }, 1600);
+  if(copyTimers) copyTimers.set(btn, tid);
+}
+
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { if(b.dataset.tab === 'dossiers') dossierFromPortfolio = false; switchTab(b.dataset.tab); }));
 document.addEventListener('click', e => {
   const raw = e.target;
   const tgt = raw && raw.closest ? raw : (raw && raw.parentElement && raw.parentElement.closest ? raw.parentElement : null);
   if(!tgt) return;
   const ccBtn = tgt.closest('[data-copy-cmd]');
-  if(ccBtn){ e.preventDefault(); const v = ccBtn.getAttribute('data-copy-cmd')||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v); } const orig = (ccBtn.dataset&&(ccBtn.dataset.orig||(ccBtn.dataset.orig=ccBtn.textContent)))||ccBtn.textContent; ccBtn.textContent='Copied ✓'; setTimeout(()=>{ ccBtn.textContent = orig; }, 1400); return; }
+  if(ccBtn){ e.preventDefault(); copyTextWithFeedback(ccBtn, ccBtn.getAttribute('data-copy-cmd')||''); return; }
   const tgBtn = tgt.closest('[data-toggle-detail-gate]');
   if(tgBtn){
     e.preventDefault(); e.stopPropagation();
@@ -5790,7 +5896,7 @@ document.addEventListener('click', e => {
   const oimBtn = tgt.closest('[data-open-iv-method]');
   if(oimBtn){ e.preventDefault(); const imd = document.getElementById('iv-method-drawer'); if(imd){ imd.open = !imd.open; if(imd.open) scrollViewportTo('iv-method-drawer', true); } return; }
   const csBtn = tgt.closest('[data-copy-sha]');
-  if(csBtn){ e.preventDefault(); const v = csBtn.getAttribute('data-copy-sha')||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v); } const orig = (csBtn.dataset&&(csBtn.dataset.orig||(csBtn.dataset.orig=csBtn.textContent)))||csBtn.textContent; csBtn.textContent='Copied ✓'; setTimeout(()=>{ csBtn.textContent = orig; }, 1400); return; }
+  if(csBtn){ e.preventDefault(); copyTextWithFeedback(csBtn, csBtn.getAttribute('data-copy-sha')||''); return; }
   const btBtn = tgt.closest('[data-back-to-top]');
   if(btBtn){ e.preventDefault(); try { window.scrollTo({top: 0, left: 0, behavior: 'smooth'}); } catch(_e) { window.scrollTo(0, 0); } return; }
   const usBtn = tgt.closest('[data-upd-scope]');
@@ -6058,24 +6164,30 @@ document.addEventListener('keydown', e => {
     else if(dirLbl){ const df = document.querySelector('#upd-detail [aria-label="' + dirLbl + '"]'); if(df && df.focus) df.focus(); }
   }
 });
-['p-search','p-origin','p-dec','p-tier','p-sort'].forEach(id => {
+function bindDebouncedSearch(el, fn, waitMs=80){
+  if(!el) return;
+  let tid = 0;
+  el.addEventListener('input', () => {
+    if(tid) clearTimeout(tid);
+    if(!el.value || typeof setTimeout !== 'function'){ tid = 0; fn(); return; }
+    tid = setTimeout(() => { tid = 0; fn(); }, waitMs);
+  });
+}
+bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); commitHistory('replace'); });
+['p-origin','p-dec','p-tier','p-sort'].forEach(id => {
   const el = document.getElementById(id);
-  const fn = () => { activeQuick = ''; if(id!=='p-sort' && id!=='p-search') activeEpi = 'ALL'; renderPortfolio(); commitHistory('replace'); };
-  el.addEventListener('input', fn);
-  el.addEventListener('change', fn);
+  if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); commitHistory('replace'); });
 });
 ['iv-status','iv-origin','iv-leads'].forEach(id => document.getElementById(id).addEventListener('change', () => { renderIntervals(); commitHistory('replace'); }));
-document.getElementById('iv-search').addEventListener('input', () => { renderIntervals(); commitHistory('replace'); });
-document.getElementById('d-search').addEventListener('input', () => { renderDossierSidebar(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('iv-search'), () => { renderIntervals(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSidebar(); commitHistory('replace'); });
 const dLensEl = document.getElementById('d-lens');
 if(dLensEl) dLensEl.addEventListener('change', e => { setDossierLens(e.target.value); commitHistory('replace'); });
 document.getElementById('d-mobile-select').addEventListener('change', e => openDossier(e.target.value));
-const repS = document.getElementById('rep-search');
-if(repS) repS.addEventListener('input', () => { renderReplicationWorkbench(); commitHistory('replace'); });
+bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); commitHistory('replace'); });
 const repF = document.getElementById('rep-filter');
 if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); commitHistory('replace'); });
-const updS = document.getElementById('upd-search');
-if(updS) updS.addEventListener('input', () => {
+bindDebouncedSearch(document.getElementById('upd-search'), () => {
   const qNow = valOf('upd-search').trim();
   if(typeof updReturnDossier !== 'undefined' && updReturnDossier && qNow.toUpperCase() !== updReturnDossier.toUpperCase()){
     updReturnDossier = '';
@@ -6099,8 +6211,9 @@ if(sbBody){
     }
     updateSandboxes();
   };
-  sbBody.addEventListener('input', onSbEvent);
-  sbBody.addEventListener('change', onSbEvent);
+  const isChangeOnlyCtrl = el => Boolean(el && (el.tagName === 'SELECT' || el.type === 'checkbox'));
+  sbBody.addEventListener('input', e => { if(!isChangeOnlyCtrl(e.target)) onSbEvent(e); });
+  sbBody.addEventListener('change', e => { if(isChangeOnlyCtrl(e.target)) onSbEvent(e); });
 }
 window.addEventListener('popstate', e => {
   isRestoringHistory = true;
@@ -6133,7 +6246,13 @@ document.addEventListener('focusin', e => {
 });
 let contrastsReady = false;
 let repInitReady = false;
-window.addEventListener('resize', () => { if(typeof syncDetailClamps === 'function') syncDetailClamps(); });
+let clampRaf = 0;
+window.addEventListener('resize', () => {
+  if(typeof syncDetailClamps !== 'function') return;
+  if(typeof requestAnimationFrame !== 'function'){ syncDetailClamps(); return; }
+  if(clampRaf) return;
+  clampRaf = requestAnimationFrame(() => { clampRaf = 0; syncDetailClamps(); });
+});
 if(!syncFromHash(false)) switchTab('home', 'none');
 commitHistory('replace');
 
@@ -6143,14 +6262,18 @@ commitHistory('replace');
     const saved = localStorage.getItem('exploreals-theme');
     if(saved === 'light' || saved === 'dark') memTheme = saved;
   } catch(_e) {}
-  function applyTheme(mode){
+  function syncThemeDom(mode, persist){
     memTheme = (mode === 'light' || mode === 'dark') ? mode : 'auto';
     if(memTheme === 'light' || memTheme === 'dark') document.documentElement.setAttribute('data-theme', memTheme);
     else document.documentElement.removeAttribute('data-theme');
-    try {
-      if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
-      else localStorage.setItem('exploreals-theme', memTheme);
-    } catch(_e) {}
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if(csMeta) csMeta.content = memTheme === 'auto' ? 'light dark' : memTheme;
+    if(persist){
+      try {
+        if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
+        else localStorage.setItem('exploreals-theme', memTheme);
+      } catch(_e) {}
+    }
     const btn = document.getElementById('theme-toggle-btn');
     if(btn){
       const lbl = memTheme === 'light' ? 'Light' : (memTheme === 'dark' ? 'Dark' : 'Auto');
@@ -6158,7 +6281,14 @@ commitHistory('replace');
       btn.setAttribute('aria-label', 'Color theme: ' + lbl);
     }
   }
-  applyTheme(memTheme);
+  function applyTheme(mode){ syncThemeDom(mode, true); }
+  syncThemeDom(memTheme, false);
+  window.addEventListener('storage', function(ev){
+    if(ev.key === 'exploreals-theme'){
+      const next = (ev.newValue === 'light' || ev.newValue === 'dark') ? ev.newValue : 'auto';
+      syncThemeDom(next, false);
+    }
+  });
   document.addEventListener('click', function(ev){
     const raw = ev.target;
     const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);

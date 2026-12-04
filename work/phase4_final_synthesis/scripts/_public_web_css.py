@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import re
 
-PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
-  color-scheme: light;
+PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root {
+  color-scheme: light dark;
+  accent-color: var(--primary);
   --background: #f8fafc;
   --content: #eef2f6;
   --card: #ffffff;
@@ -20,6 +21,9 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
   --error: #b91c1c;
   --hit-bg: #fef08a;
   --tw-ring-color: var(--primary);
+}
+[data-theme="light"] {
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -60,10 +64,12 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root, [data-theme="light"] {
   --tw-ring-color: var(--primary);
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
-html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html { scrollbar-gutter: stable; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; line-height: inherit; }
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+#d-content p, #p-detail p, #upd-detail p, #rep-detail p { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
 abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
@@ -147,8 +153,8 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"),
         "min-h-[24px]": (26, "min-height:24px"), "min-h-[520px]": (26, "min-height:520px"),
         "max-h-[290px]": (26, "max-height:290px"), "max-h-[420px]": (26, "max-height:420px"), "max-h-none": (27, "max-height:none"),
-        "max-h-[68vh]": (26, "max-height:68vh"), "max-h-[74vh]": (26, "max-height:74vh"), "max-h-[78vh]": (26, "max-height:78vh"),
-        "max-h-[calc(100vh-1.5rem)]": (26, "max-height:calc(100vh - 1.5rem)"),
+        "max-h-[68vh]": (26, "max-height:68vh;max-height:68dvh"), "max-h-[74vh]": (26, "max-height:74vh;max-height:74dvh"), "max-h-[78vh]": (26, "max-height:78vh;max-height:78dvh"),
+        "max-h-[calc(100vh-1.5rem)]": (26, "max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)"),
         "overflow-hidden": (28, "overflow:hidden"), "overflow-x-auto": (28, "overflow-x:auto"), "overflow-y-auto": (28, "overflow-y:auto"),
         "truncate": (28, "overflow:hidden;text-overflow:ellipsis;white-space:nowrap"),
         "line-clamp-2": (28, "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"),
@@ -255,4 +261,45 @@ def compile_public_css(class_tokens: set[str]) -> str:
             lines.append(f"@media (min-width: {MEDIA_BP[bp_k]}) {{")
             lines.extend(r for _, r in sorted(media_rules[bp_k], key=lambda x: x[0]))
             lines.append("}")
+    lines.append(PUBLIC_POST_UTILITY_MEDIA_CSS.rstrip())
     return "\n".join(lines)
+
+
+PUBLIC_POST_UTILITY_MEDIA_CSS = """@media (pointer: coarse) {
+  input[type="search"], input[type="text"], select[id], select.text-xs { font-size: max(1rem, 1em); line-height: 1.5; }
+}
+@media print {
+  :root, [data-theme="dark"], [data-theme="light"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --content: #f8fafc;
+    --card: #ffffff;
+    --card-border: #cbd5e1;
+    --border: #94a3b8;
+    --foreground: #0f172a;
+    --muted-foreground: #334155;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --link: #1d4ed8;
+    --success: #166534;
+    --warning: #92400e;
+    --error: #b91c1c;
+    --hit-bg: #fef08a;
+  }
+  html { scrollbar-gutter: auto; }
+  body { background-color: #ffffff; color: #0f172a; padding: 0; }
+  [role="tablist"], search, aside#d-aside, .sr-skip, #theme-toggle-btn, #explorer-back-link,
+  [data-cycle-theme], [data-copy-cmd], [data-copy-sha], [data-back-to-top], [data-toggle-detail-gate],
+  [data-dl-reg], [data-toggle-d-rail], #d-mobile-prev, #d-mobile-next, #d-mobile-select,
+  #view-dossiers > div.sticky, main > div.sticky { display: none; }
+  #view-dossiers > .grid, main > .grid { display: block; }
+  .sticky { position: static; }
+  .p-workbench, .iv-table-cap, .iv-detail-cap, #d-nav, #upd-list, .overflow-y-auto, .overflow-x-auto {
+    height: auto; max-height: none; overflow: visible; position: static;
+  }
+  .gate-clamp[data-clamped="true"] { max-height: none; overflow: visible; }
+  .gate-clamp[data-clamped="true"]::after { display: none; }
+  thead { display: table-header-group; }
+  tr, svg, details { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+}"""

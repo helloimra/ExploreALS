@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E" />
   <meta name="author" content="Ricardo Agoga" />
-  <meta name="description" content="ExploreALS v2.5: Unified 57-Hypothesis ALS Therapeutic &amp; Biomarker Triage, 18 Subunit Dissections, 35 GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package." />
-  <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(_e){}})();</script>
+  <meta name="description" content="ExploreALS v2.5 Translational Monograph for #7 CELF5 (EALS-037): human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger." />
+  <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');var m=document.querySelector('meta[name="color-scheme"]');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);if(m)m.content=t;}}catch(_e){}})();</script>
   <style>
-:root, [data-theme="light"] {
-  color-scheme: light;
+:root {
+  color-scheme: light dark;
+  accent-color: var(--primary);
   --background: #f8fafc;
   --content: #eef2f6;
   --card: #ffffff;
@@ -27,6 +29,9 @@
   --error: #b91c1c;
   --hit-bg: #fef08a;
   --tw-ring-color: var(--primary);
+}
+[data-theme="light"] {
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -67,10 +72,12 @@
   --tw-ring-color: var(--primary);
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
-html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html { scrollbar-gutter: stable; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; line-height: inherit; }
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+#d-content p, #p-detail p, #upd-detail p, #rep-detail p { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
 abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
@@ -160,8 +167,8 @@ svg { display: block; vertical-align: middle; }
 .min-w-0 {min-width:0px}
 .max-h-\[290px\] {max-height:290px}
 .max-h-\[420px\] {max-height:420px}
-.max-h-\[68vh\] {max-height:68vh}
-.max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
+.max-h-\[68vh\] {max-height:68vh;max-height:68dvh}
+.max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
 .max-w-\[1440px\] {max-width:1440px}
 .max-w-\[560px\] {max-width:560px}
 .min-h-\[24px\] {min-height:24px}
@@ -374,7 +381,7 @@ svg { display: block; vertical-align: middle; }
   .lg\:col-span-7 {grid-column:span 7 / span 7}
   .lg\:col-span-8 {grid-column:span 8 / span 8}
   .lg\:min-h-0 {min-height:0px}
-  .lg\:max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
+  .lg\:max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
   .lg\:min-h-\[520px\] {min-height:520px}
   .lg\:max-h-none {max-height:none}
   .lg\:overflow-hidden {overflow:hidden}
@@ -390,6 +397,44 @@ svg { display: block; vertical-align: middle; }
   .xl\:col-span-2 {grid-column:span 2 / span 2}
   .xl\:col-span-6 {grid-column:span 6 / span 6}
   .xl\:min-w-0 {min-width:0px}
+}
+@media (pointer: coarse) {
+  input[type="search"], input[type="text"], select[id], select.text-xs { font-size: max(1rem, 1em); line-height: 1.5; }
+}
+@media print {
+  :root, [data-theme="dark"], [data-theme="light"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --content: #f8fafc;
+    --card: #ffffff;
+    --card-border: #cbd5e1;
+    --border: #94a3b8;
+    --foreground: #0f172a;
+    --muted-foreground: #334155;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --link: #1d4ed8;
+    --success: #166534;
+    --warning: #92400e;
+    --error: #b91c1c;
+    --hit-bg: #fef08a;
+  }
+  html { scrollbar-gutter: auto; }
+  body { background-color: #ffffff; color: #0f172a; padding: 0; }
+  [role="tablist"], search, aside#d-aside, .sr-skip, #theme-toggle-btn, #explorer-back-link,
+  [data-cycle-theme], [data-copy-cmd], [data-copy-sha], [data-back-to-top], [data-toggle-detail-gate],
+  [data-dl-reg], [data-toggle-d-rail], #d-mobile-prev, #d-mobile-next, #d-mobile-select,
+  #view-dossiers > div.sticky, main > div.sticky { display: none; }
+  #view-dossiers > .grid, main > .grid { display: block; }
+  .sticky { position: static; }
+  .p-workbench, .iv-table-cap, .iv-detail-cap, #d-nav, #upd-list, .overflow-y-auto, .overflow-x-auto {
+    height: auto; max-height: none; overflow: visible; position: static;
+  }
+  .gate-clamp[data-clamped="true"] { max-height: none; overflow: visible; }
+  .gate-clamp[data-clamped="true"]::after { display: none; }
+  thead { display: table-header-group; }
+  tr, svg, details { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
 }
   </style></head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
@@ -412,7 +457,7 @@ svg { display: block; vertical-align: middle; }
         <div class="flex items-center justify-between"><span class="font-semibold text-xs">Candidate Directory</span><span id="d-nav-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">57 / 57</span></div>
         <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph (8) &middot; Triage Dossier (49)</div>
         <label for="d-search" class="sr-only">Search candidate directory</label>
-        <input id="d-search" aria-label="Search candidate directory" type="text" placeholder="Jump: EALS-006, KCNQ2, #3..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
+        <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Jump: EALS-006, KCNQ2, #3..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
         <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>
         <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>
         <div id="d-nav" class="space-y-0.5 flex-1 min-h-0 max-h-[68vh] overflow-y-auto pr-0.5"></div>
@@ -420,6 +465,7 @@ svg { display: block; vertical-align: middle; }
       </aside>
       <div id="d-content" class="min-w-0 space-y-3"></div>
     </div>
+    <span id="copy-live-status" class="sr-only" role="status" aria-live="polite"></span>
     </main>
     <section aria-label="Attribution, AI Methodology and Research Disclaimer" class="mt-3 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2037,7 +2083,7 @@ function renderSummaryDomainPanels(r){
         <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
-      <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
@@ -2158,7 +2204,7 @@ function renderSummaryDomainPanels(r){
         }).join('')}</div>
         <details class="rounded bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
-          <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -2353,7 +2399,7 @@ function renderDossierMain(){
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
-    <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
@@ -2611,7 +2657,8 @@ function renderDossierMain(){
 let activeTab = 'dossiers'; let selectedId = 'EALS-037'; dossierId = 'EALS-037';
 if(location.protocol==='about:'){ const bl = document.getElementById('explorer-back-link'); if(bl){ bl.removeAttribute('href'); bl.className='text-[var(--muted-foreground)] font-mono text-xs'; bl.textContent='Standalone Preview (Open Full ExploreALS Explorer for all 6 views)'; } }
 function openDossier(rawId){ if(!rawId) return; const res = resolveCandidateId(rawId); const id = res ? res.id : String(rawId).replace(/\.[0-9]+$/, ''); const pObj = DATA_PORT.find(x=>x.id===id); if(!pObj) return; if(location.protocol==='about:'){ dossierId=id; selectedId=id; try { document.title = 'ExploreALS Dossier: #' + pObj.rk + ' ' + pObj.name + ' (' + pObj.id + ')'; } catch(_e) {} renderDossierMain(); return; } const hashId = (res && res.sub) ? res.sub : id; location.href = DATA_MONOGRAPHS[id] ? './' + id + '.html' : '../index.html#dossier/' + hashId; }
-document.addEventListener('click', e => { const raw = e.target; const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null); if(!el || !el.closest) return; const bt = el.closest('[data-back-to-top]'); if(bt){ e.preventDefault(); try{ window.scrollTo({top:0,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,0); } return; } const sc = el.closest('[data-scroll-sec]'); if(sc){ e.preventDefault(); const tEl = document.getElementById(sc.getAttribute('data-scroll-sec')||''); if(tEl && tEl.getBoundingClientRect){ const pad = (window.innerWidth && window.innerWidth < 768) ? 64 : 10; const ty = Math.max(0, Math.round(tEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - pad)); try{ window.scrollTo({top:ty,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,ty); } } return; } const b = el.closest('[data-open-dossier]'); if(b){ e.preventDefault(); openDossier(b.getAttribute('data-open-dossier')); return; } const ws = el.closest('[data-dossier-slice]'); if(ws){ e.preventDefault(); setDossierSlice(ws.getAttribute('data-dossier-slice')); return; } const rdn = el.closest('[data-reset-d-nav]'); if(rdn){ e.preventDefault(); resetDossierNav(); return; } const tr = el.closest('[data-toggle-d-rail]'); if(tr){ e.preventDefault(); toggleDossierRail(); return; } const rc = el.closest('[data-jump-rep-cand]'); if(rc && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/cand/' + rc.getAttribute('data-jump-rep-cand'); return; } const rr = el.closest('[data-open-rep-run]'); if(rr && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rr.getAttribute('data-open-rep-run'); return; } const rd = el.closest('[data-open-rep-ds]'); if(rd && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rd.getAttribute('data-open-rep-ds'); return; } const cs = el.closest('[data-copy-sha]'); if(cs){ e.preventDefault(); const v = cs.getAttribute('data-copy-sha')||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v); } const orig = (cs.dataset&&(cs.dataset.orig||(cs.dataset.orig=cs.textContent)))||cs.textContent; cs.textContent='Copied \u2713'; setTimeout(()=>{ cs.textContent = orig; }, 1400); return; } const ji = el.closest('[data-jump-intervals]'); if(ji && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#intervals/' + (ji.getAttribute('data-jump-intervals')||dossierId); return; } const j = el.closest('[data-jump-subnodes],[data-switch-tab]'); if(j && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#dossier/' + dossierId; } });
+const copyTimers = (typeof WeakMap !== 'undefined') ? new WeakMap() : null; let lastCopyAnn = ''; function announceCopyStatus(msg){ const el = document.getElementById('copy-live-status'); if(!el) return; let out = msg; if(out === lastCopyAnn) out += '\u00A0'; lastCopyAnn = out; el.textContent = ''; const setTxt = () => { el.textContent = out; }; if(typeof requestAnimationFrame === 'function') requestAnimationFrame(setTxt); else setTxt(); } function legacyCopyFallback(text){ try{ const prev = document.activeElement; const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;pointer-events:none'; document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = Boolean(document.execCommand && document.execCommand('copy')); } finally { ta.remove(); if(prev && typeof prev.focus === 'function'){ try{ prev.focus({preventScroll:true}); }catch(_e){ prev.focus(); } } } return ok; }catch(_e){ return false; } } async function copyTextWithFeedback(btn, text){ if(!btn || !text) return; let ok = false; try{ if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){ await navigator.clipboard.writeText(text); ok = true; } else { ok = legacyCopyFallback(text); } }catch(_e){ ok = legacyCopyFallback(text); } const orig = (btn.dataset&&(btn.dataset.orig||(btn.dataset.orig=btn.textContent)))||btn.textContent; if(copyTimers && copyTimers.has(btn)) clearTimeout(copyTimers.get(btn)); btn.textContent = ok ? 'Copied \u2713' : 'Copy failed'; announceCopyStatus(ok ? 'Copied to clipboard' : 'Copy failed'); const tid = setTimeout(()=>{ btn.textContent = orig; }, 1600); if(copyTimers) copyTimers.set(btn, tid); }
+document.addEventListener('click', e => { const raw = e.target; const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null); if(!el || !el.closest) return; const bt = el.closest('[data-back-to-top]'); if(bt){ e.preventDefault(); try{ window.scrollTo({top:0,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,0); } return; } const sc = el.closest('[data-scroll-sec]'); if(sc){ e.preventDefault(); const tEl = document.getElementById(sc.getAttribute('data-scroll-sec')||''); if(tEl && tEl.getBoundingClientRect){ const pad = (window.innerWidth && window.innerWidth < 768) ? 64 : 10; const ty = Math.max(0, Math.round(tEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - pad)); try{ window.scrollTo({top:ty,left:0,behavior:'smooth'}); }catch(_e){ window.scrollTo(0,ty); } } return; } const b = el.closest('[data-open-dossier]'); if(b){ e.preventDefault(); openDossier(b.getAttribute('data-open-dossier')); return; } const ws = el.closest('[data-dossier-slice]'); if(ws){ e.preventDefault(); setDossierSlice(ws.getAttribute('data-dossier-slice')); return; } const rdn = el.closest('[data-reset-d-nav]'); if(rdn){ e.preventDefault(); resetDossierNav(); return; } const tr = el.closest('[data-toggle-d-rail]'); if(tr){ e.preventDefault(); toggleDossierRail(); return; } const rc = el.closest('[data-jump-rep-cand]'); if(rc && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/cand/' + rc.getAttribute('data-jump-rep-cand'); return; } const rr = el.closest('[data-open-rep-run]'); if(rr && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rr.getAttribute('data-open-rep-run'); return; } const rd = el.closest('[data-open-rep-ds]'); if(rd && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#replication/' + rd.getAttribute('data-open-rep-ds'); return; } const cs = el.closest('[data-copy-sha]'); if(cs){ e.preventDefault(); copyTextWithFeedback(cs, cs.getAttribute('data-copy-sha')||''); return; } const ji = el.closest('[data-jump-intervals]'); if(ji && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#intervals/' + (ji.getAttribute('data-jump-intervals')||dossierId); return; } const j = el.closest('[data-jump-subnodes],[data-switch-tab]'); if(j && location.protocol!=='about:'){ e.preventDefault(); location.href = '../index.html#dossier/' + dossierId; } });
 document.addEventListener('keydown', e => { const tag = e.target && e.target.tagName ? e.target.tagName : ''; if(!e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && !e.target.closest('select') && tag !== 'TEXTAREA' && (e.key === '[' || e.key === ']')){ const pIdx = MONOGRAPH_ORDER.indexOf(dossierId); if(pIdx >= 0){ e.preventDefault(); openDossier(MONOGRAPH_ORDER[(pIdx + (e.key === '[' ? -1 : 1) + MONOGRAPH_ORDER.length) % MONOGRAPH_ORDER.length]); } } });
 const dsIn = document.getElementById('d-search'); if(dsIn) dsIn.addEventListener('input', renderDossierSidebar);
 const dlSel = document.getElementById('d-lens'); if(dlSel) dlSel.addEventListener('change', e => setDossierLens(e.target.value));
@@ -2624,14 +2671,18 @@ renderDossierMain();
     const saved = localStorage.getItem('exploreals-theme');
     if(saved === 'light' || saved === 'dark') memTheme = saved;
   } catch(_e) {}
-  function applyTheme(mode){
+  function syncThemeDom(mode, persist){
     memTheme = (mode === 'light' || mode === 'dark') ? mode : 'auto';
     if(memTheme === 'light' || memTheme === 'dark') document.documentElement.setAttribute('data-theme', memTheme);
     else document.documentElement.removeAttribute('data-theme');
-    try {
-      if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
-      else localStorage.setItem('exploreals-theme', memTheme);
-    } catch(_e) {}
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if(csMeta) csMeta.content = memTheme === 'auto' ? 'light dark' : memTheme;
+    if(persist){
+      try {
+        if(memTheme === 'auto') localStorage.removeItem('exploreals-theme');
+        else localStorage.setItem('exploreals-theme', memTheme);
+      } catch(_e) {}
+    }
     const btn = document.getElementById('theme-toggle-btn');
     if(btn){
       const lbl = memTheme === 'light' ? 'Light' : (memTheme === 'dark' ? 'Dark' : 'Auto');
@@ -2639,7 +2690,14 @@ renderDossierMain();
       btn.setAttribute('aria-label', 'Color theme: ' + lbl);
     }
   }
-  applyTheme(memTheme);
+  function applyTheme(mode){ syncThemeDom(mode, true); }
+  syncThemeDom(memTheme, false);
+  window.addEventListener('storage', function(ev){
+    if(ev.key === 'exploreals-theme'){
+      const next = (ev.newValue === 'light' || ev.newValue === 'dark') ? ev.newValue : 'auto';
+      syncThemeDom(next, false);
+    }
+  });
   document.addEventListener('click', function(ev){
     const raw = ev.target;
     const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);

@@ -326,28 +326,30 @@ function renderReplicationWorkbench(){
       return s;
     };
     const dateKey = (t, forDesc=false) => normDt(t.pcd || t.cd || '', forDesc);
+    const repCollator = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }) : null;
+    const cmpStr = (a, b) => repCollator ? repCollator.compare(a, b) : String(a).localeCompare(String(b));
     if(repTrialSort === 'date_desc' || repTrialSort === 'date_asc'){
       const isDesc = repTrialSort === 'date_desc';
-      items = items.slice().sort((a, b) => {
+      items = items.toSorted((a, b) => {
         if(isDesc){
           const wa = a.st === 'WITHDRAWN' ? 1 : 0;
           const wb = b.st === 'WITHDRAWN' ? 1 : 0;
           if(wa !== wb) return wa - wb;
         }
         const ka = dateKey(a, isDesc), kb = dateKey(b, isDesc);
-        if(!ka && !kb) return a.nct.localeCompare(b.nct);
+        if(!ka && !kb) return cmpStr(a.nct, b.nct);
         if(!ka) return 1;
         if(!kb) return -1;
-        const cmp = isDesc ? kb.localeCompare(ka) : ka.localeCompare(kb);
-        return cmp || a.nct.localeCompare(b.nct);
+        const cmp = isDesc ? cmpStr(kb, ka) : cmpStr(ka, kb);
+        return cmp || cmpStr(a.nct, b.nct);
       });
     }
     if(!items.some(x=>x.nct===selectedRepKey) && items.length) selectedRepKey = items[0].nct;
     document.getElementById('rep-count').textContent = `${items.length} / ${trAll.length}`;
     const sArr = repTrialSort === 'date_desc' ? ' &darr;' : (repTrialSort === 'date_asc' ? ' &uarr;' : ' &#8597;');
-    const ariaSort = repTrialSort === 'date_desc' ? 'descending' : (repTrialSort === 'date_asc' ? 'ascending' : 'none');
+    const ariaSortAttr = repTrialSort === 'date_desc' ? ' aria-sort="descending"' : (repTrialSort === 'date_asc' ? ' aria-sort="ascending"' : '');
     const sTip = repTrialSort === 'date_desc' ? 'Sorted newest/upcoming first (withdrawn trials placed last; click for earliest first)' : (repTrialSort === 'date_asc' ? 'Sorted earliest first (click for NCT order)' : 'Click to sort by primary/study completion date');
-    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col" aria-sort="${ariaSort}" class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout${sArr}</button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
+    th.innerHTML = `<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium">NCT ID</th><th scope="col" class="py-2 px-1.5 font-medium">Status &amp; Phase</th><th scope="col"${ariaSortAttr} class="py-2 px-1.5 font-medium whitespace-nowrap"><button type="button" data-sort-rep-trials="1" title="${sTip}" class="font-medium text-left text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Completion / Readout<span aria-hidden="true">${sArr}</span></button></th><th scope="col" class="py-2 px-1.5 font-medium">Linked Targets &middot; Role</th><th scope="col" class="hidden xl:table-cell py-2 px-1.5 font-medium text-right">N</th></tr>`;
     const emptyTrRow = '<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching clinical trials. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(t => {
       const sel = t.nct === selectedRepKey;
