@@ -51,7 +51,7 @@ function scrollViewportTo(elId, smooth=false){
   }
 }
 
-function valOf(id, fb=''){ const el = document.getElementById(id); return el ? String(el.value || '') : fb; }
+function valOf(id, fb=''){ const el = document.getElementById(id); const v = el ? String(el.value || '') : ''; return v || fb; }
 function setValOf(id, v){ const el = document.getElementById(id); if(el && v !== undefined && v !== null) el.value = v; }
 
 function defaultHashForCurrentState(){
@@ -343,8 +343,10 @@ function renderExpandableGate(candId, mode, titleHtml, borderCls, rawStr){
 }
 
 function syncDetailClamps(){
+  if(activeTab !== 'portfolio') return;
   const det = document.getElementById('p-detail');
   if(!det) return;
+  const items = [];
   det.querySelectorAll('[data-toggle-detail-gate]').forEach(btn => {
     const gk = btn.getAttribute('data-toggle-detail-gate') || '';
     const bodyEl = document.getElementById(btn.getAttribute('aria-controls') || '');
@@ -355,7 +357,12 @@ function syncDetailClamps(){
       return;
     }
     bodyEl.setAttribute('data-clamped', 'false');
-    const naturalH = bodyEl.scrollHeight;
+    items.push([btn, bodyEl]);
+  });
+  if(!items.length) return;
+  const heights = items.map(([, bodyEl]) => bodyEl.scrollHeight);
+  items.forEach(([btn, bodyEl], i) => {
+    const naturalH = heights[i];
     if(naturalH > 0 && naturalH <= 142){
       btn.classList.add('hidden');
     } else {
@@ -861,6 +868,7 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   }
   if(tab==='home' && typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
   if(tab==='portfolio'){
+    if(!contrastsReady){ contrastsReady = true; renderContrastsTable(); }
     renderPortfolio();
     scrollRowInPane('p-tbody', 'tr[data-select-cand="'+selectedId+'"]');
   }
@@ -869,7 +877,17 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     renderIntervals();
     scrollRowInPane('iv-tbody', 'tr[data-select-iv="'+selectedIvOrd+'"]');
   }
-  if(tab==='replication' && typeof renderReplicationWorkbench === 'function') renderReplicationWorkbench();
+  if(tab==='replication' && typeof renderReplicationWorkbench === 'function'){
+    if(!repInitReady){
+      repInitReady = true;
+      if(typeof renderRepDag === 'function') renderRepDag();
+      if(typeof renderRepOverlap === 'function') renderRepOverlap();
+      const rfEl = document.getElementById('rep-filter');
+      if(typeof setRepMode === 'function' && (!rfEl || !rfEl.options.length)) setRepMode(repMode, false, true);
+      if(typeof initSandboxes === 'function') initSandboxes();
+    }
+    renderReplicationWorkbench();
+  }
   if(tab==='updates' && typeof renderUpdatesWorkbench === 'function'){
     renderUpdatesWorkbench();
     scrollRowInPane('upd-list', '[data-select-upd="'+selectedUpdId+'"]');
@@ -1394,9 +1412,9 @@ document.addEventListener('focusin', e => {
   const btn = cl.parentElement ? cl.parentElement.querySelector('[data-toggle-detail-gate]') : null;
   if(btn) btn.click();
 });
+let contrastsReady = false;
+let repInitReady = false;
 window.addEventListener('resize', () => { if(typeof syncDetailClamps === 'function') syncDetailClamps(); });
-renderUpdatesLog(); renderContrastsTable(); renderPortfolio(); renderIntervals();
-if(typeof renderRepDag === 'function'){ renderRepDag(); renderRepOverlap(); setRepMode('runs'); initSandboxes(); }
 if(!syncFromHash(false)) switchTab('home', 'none');
 commitHistory('replace');
 </script>
