@@ -87,7 +87,6 @@ input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .sr-skip { position: fixed; left: 12px; top: 12px; z-index: 60; transform: translateY(-200%); background: var(--primary); color: var(--primary-foreground); padding: 8px 14px; border-radius: 6px; font-weight: 600; border: 2px solid var(--foreground); text-decoration: none; }
 .sr-skip:focus { transform: translateY(0); outline: 3px solid var(--primary); outline-offset: 2px; }
-[role="tab"][aria-selected="true"] { box-shadow: inset 0 -2px 0 0 currentColor; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; scroll-behavior: auto; }
 }
