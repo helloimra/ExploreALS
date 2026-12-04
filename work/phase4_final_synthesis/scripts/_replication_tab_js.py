@@ -33,7 +33,7 @@ function renderRepDag(){
   const rects = nodes.map(n => {
     const on = n.act === curKey;
     return `
-    <g data-rep-dag="${n.act}" class="cursor-pointer" role="button" tabindex="0" aria-pressed="${on?'true':'false'}" aria-label="Filter workbench: ${n.title}">
+    <g data-rep-dag="${n.act}" class="cursor-pointer" role="button" tabindex="0" aria-pressed="${on?'true':'false'}" aria-label="${n.title} ${n.sub}: Filter workbench">
       <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${on?'var(--content)':'var(--background)'}" stroke="var(--primary)" stroke-width="${on?'2.2':'1.4'}"/>
       <text x="${n.x+n.w/2}" y="${n.y+20}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--foreground)">${n.title}</text>
       <text x="${n.x+n.w/2}" y="${n.y+37}" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${n.sub}</text>
@@ -57,13 +57,13 @@ function renderRepOverlap(){
     const dsPills = o.ds.split(';').map(x => x.trim()).filter(Boolean).map(d => {
       const base = d.split(':')[0];
       if(dsSet.has(base)){
-        return `<button type="button" data-open-rep-ds="${esc(base)}" class="text-[var(--link)] hover:underline font-mono text-xs cursor-pointer mr-1">${esc(d)}</button>`;
+        return `<button type="button" data-open-rep-ds="${esc(base)}" class="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--link)] hover:underline font-mono text-xs cursor-pointer">${esc(d)}</button>`;
       }
       const cleanExt = d.replace(/^EXT:/, '').replace(/_/g, ' ');
-      return `<span class="inline-block px-1 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] font-mono text-xs text-[var(--muted-foreground)] mr-1 mb-0.5">${escLink(cleanExt, '')}</span>`;
+      return `<span class="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(cleanExt, '')}</span>`;
     }).join('');
     return `<tr class="align-top">
-      <td class="py-2 px-2"><div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div><div class="mt-0.5">${dsPills}</div></td>
+      <td class="py-2 px-2"><div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div><div class="mt-1 flex flex-wrap items-center gap-1">${dsPills}</div></td>
       <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed">${esc(o.rule)}</td>
       <td class="py-2 px-2 font-mono text-xs text-[var(--foreground)] leading-relaxed">${esc(o.formula)}</td>
     </tr>`;

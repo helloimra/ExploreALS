@@ -434,7 +434,7 @@ function renderDetail(selHidden=false){
     : '';
   const candUpds = (typeof DATA_UPDATES !== 'undefined') ? DATA_UPDATES.filter(u => u.ids.includes(r.id) || u.ids.some(x => x.startsWith(r.id + '.'))) : [];
   const updDetailBtn = candUpds.length
-    ? `<button type="button" data-jump-updates="${esc(r.id)}" aria-label="View ${candUpds.length} living research updates for ${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer" title="View living research updates for ${esc(r.id)}">&#8634; ${candUpds.length} Upd</button>`
+    ? `<button type="button" data-jump-updates="${esc(r.id)}" aria-label="${candUpds.length} Update${candUpds.length>1?'s':''} for ${esc(r.id)} in Research Log" class="px-2 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer" title="View living research updates for ${esc(r.id)}">&#8634; ${candUpds.length} Update${candUpds.length>1?'s':''}</button>`
     : '';
   const crowdChip = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="inline-block px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] break-words">${escLink(r.crowd, r.id)}</span>` : '';
   const prevBody = document.getElementById('p-detail-body');
@@ -828,6 +828,15 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     try { history.replaceState(Object.assign({}, history.state, {scrollY: outgoingY}), ''); } catch(_e) {}
   }
   activeTab = tab;
+  const TAB_TITLES = {
+    home: 'ExploreALS v2.5: ALS Target Triage, Splice Windows & Replication Explorer',
+    portfolio: 'Triage Table | ExploreALS v2.5',
+    dossiers: 'Candidate Reports | ExploreALS v2.5',
+    intervals: 'Splice Windows | ExploreALS v2.5',
+    replication: 'Replication Workbench | ExploreALS v2.5',
+    updates: 'Research Log | ExploreALS v2.5'
+  };
+  if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
     if(el) el.classList.toggle('hidden', t!==tab);

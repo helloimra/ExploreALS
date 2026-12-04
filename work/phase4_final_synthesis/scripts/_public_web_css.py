@@ -74,6 +74,22 @@ button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; ba
 button, select { text-transform: none; }
 input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.sr-skip { position: fixed; left: 12px; top: 12px; z-index: 60; transform: translateY(-200%); background: var(--primary); color: var(--primary-foreground); padding: 8px 14px; border-radius: 6px; font-weight: 600; border: 2px solid var(--foreground); text-decoration: none; }
+.sr-skip:focus { transform: translateY(0); outline: 3px solid var(--primary); outline-offset: 2px; }
+[role="tab"][aria-selected="true"] { box-shadow: inset 0 -2px 0 0 currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; scroll-behavior: auto; }
+}
+@media (prefers-contrast: more) {
+  button, input, select, details { border-width: 2px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+}
+@media (forced-colors: active) {
+  button, input, select, .tab-btn, .kpi-btn { border: 1px solid ButtonBorder; }
+  [role="tab"][aria-selected="true"], [aria-pressed="true"] { border: 2px solid Highlight; outline: 2px solid Highlight; outline-offset: -2px; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
 details > summary.flex::-webkit-details-marker { display: none; }
 details > summary.flex > span:first-child::before { content: "\\25B8\\00A0"; }
 details[open] > summary.flex > span:first-child::before { content: "\\25BE\\00A0"; }
@@ -102,10 +118,10 @@ def _esc_sel(cls: str) -> str:
 def _rule_for_base(b: str) -> tuple[int, str, str]:
     """Return (priority_order, suffix_selector, declarations) or raise ValueError."""
     static_map: dict[str, tuple[int, str]] = {
-        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "upd-hit": (1, ""),
+        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "upd-hit": (1, ""), "sr-only": (1, ""), "sr-skip": (1, ""),
         "antialiased": (5, "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale"),
         "block": (10, "display:block"), "inline": (10, "display:inline"), "inline-block": (10, "display:inline-block"),
-        "flex": (10, "display:flex"), "grid": (10, "display:grid"), "table-cell": (10, "display:table-cell"),
+        "flex": (10, "display:flex"), "inline-flex": (10, "display:inline-flex"), "grid": (10, "display:grid"), "table-cell": (10, "display:table-cell"),
         "hidden": (12, "display:none"),
         "relative": (14, "position:relative"), "absolute": (14, "position:absolute"), "sticky": (14, "position:sticky"), "fixed": (14, "position:fixed"),
         "top-0": (15, "top:0px"), "top-2": (15, "top:0.5rem"), "top-3": (15, "top:0.75rem"), "top-4": (15, "top:1rem"),
@@ -128,7 +144,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "min-w-0": (25, "min-width:0px"), "min-h-0": (25, "min-height:0px"),
         "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[560px]": (26, "max-width:560px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"),
         "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"),
-        "min-h-[520px]": (26, "min-height:520px"),
+        "min-h-[24px]": (26, "min-height:24px"), "min-h-[520px]": (26, "min-height:520px"),
         "max-h-[290px]": (26, "max-height:290px"), "max-h-[420px]": (26, "max-height:420px"), "max-h-none": (27, "max-height:none"),
         "max-h-[68vh]": (26, "max-height:68vh"), "max-h-[74vh]": (26, "max-height:74vh"), "max-h-[78vh]": (26, "max-height:78vh"),
         "max-h-[calc(100vh-1.5rem)]": (26, "max-height:calc(100vh - 1.5rem)"),

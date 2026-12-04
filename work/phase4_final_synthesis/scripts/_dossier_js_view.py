@@ -675,6 +675,7 @@ function openDossier(rawId){
 
 function renderSummaryDomainPanels(r){
   const isFull = (typeof DATA_SUB !== 'undefined');
+  const subH = isFull ? 'h3' : 'h2';
   let out = '';
   const isBadCisRow = x => String(x.st || '').startsWith('FAIL') || String(x.st || '').startsWith('WARN');
   const cisRows = (typeof DATA_CIS !== 'undefined')
@@ -686,10 +687,11 @@ function renderSummaryDomainPanels(r){
       : (location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : '');
     out += `<div id="sec-cis" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h3 class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</h3>
+        <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
       <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
           <th scope="col" class="py-1.5 px-2" title="Modeled 2'-O-MOE PO/PS Tm, free energy, and max AlphaGenome AVI Phred">Tm / &Delta;G37 / AVI</th><th scope="col" class="py-1.5 px-2" title="mRNA = spliced 0-mm·1-mm·wobble genes; pre = pre-mRNA 0-mm·1-mm(<=50bp)·wobble·2-mm(<=25bp)·1nt-bulge·18nt-subcore">mRNA &amp; Pre-mRNA Hits</th><th scope="col" class="py-1.5 px-2">Safety Verdict &amp; Browsers</th>
@@ -729,7 +731,7 @@ function renderSummaryDomainPanels(r){
   if(subRows.length){
     out += `<div id="sec-subunits" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h3 class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</h3>
+        <${subH} class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</${subH}>
         <span class="font-mono text-xs text-[var(--muted-foreground)]">gnomAD v4 LOEUF/pLI &middot; DepMap Chronos &middot; 3D Pocket &amp; Single-Gene Rationale</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">${subRows.map(sn => {
@@ -786,7 +788,7 @@ function renderSummaryDomainPanels(r){
       }).join('');
       out += `<div id="sec-nygc" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</h3>
+          <${subH} class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</${subH}>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">&#9679; Empirical Donor-Level RIN+GC OLS</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">${regDefs.map(([rk, rlbl]) => {
@@ -811,6 +813,7 @@ function renderSummaryDomainPanels(r){
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th scope="col" class="py-1 px-2">Gene (ID)</th><th scope="col" class="py-1 px-2">Cervical &beta; (adj p)</th><th scope="col" class="py-1 px-2">Cervical SOD1/FUS p</th>
                 <th scope="col" class="py-1 px-2">Cervical Tail %</th><th scope="col" class="py-1 px-2">Lumbar &beta; (adj p)</th><th scope="col" class="py-1 px-2">Motor Cortex &beta; (adj p)</th>
@@ -971,8 +974,17 @@ function renderDossierMain(){
   const prevLbl = `#${prevObj.rk} ${prevObj.sym || prevObj.id}`;
   const nextLbl = `#${nextObj.rk} ${nextObj.sym || nextObj.id}`;
   const mp = document.getElementById('d-mobile-prev'), mn = document.getElementById('d-mobile-next');
-  if(mp){ mp.setAttribute('data-open-dossier', prevId); mp.textContent = '\u2190 #' + prevObj.rk; }
-  if(mn){ mn.setAttribute('data-open-dossier', nextId); mn.textContent = '#' + nextObj.rk + ' \u2192'; }
+  if(mp){
+    mp.setAttribute('data-open-dossier', prevId);
+    mp.textContent = '\u2190 Prev #' + prevObj.rk;
+    mp.setAttribute('aria-label', 'Prev #' + prevObj.rk + ': ' + (prevObj.sym || prevObj.id));
+  }
+  if(mn){
+    mn.setAttribute('data-open-dossier', nextId);
+    mn.textContent = 'Next #' + nextObj.rk + ' \u2192';
+    mn.setAttribute('aria-label', 'Next #' + nextObj.rk + ': ' + (nextObj.sym || nextObj.id));
+  }
+  const secH = isFullExplorer ? 'h3' : 'h2';
 
   const w = DATA_MONOGRAPHS[r.id];
   const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
@@ -988,13 +1000,14 @@ function renderDossierMain(){
     : '';
   const evTable = evRows.length ? `<div id="sec-ledger" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
     <div class="flex items-center justify-between gap-2 flex-wrap">
-      <h3 class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</h3>
+      <${secH} class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</${secH}>
       <div class="flex items-center gap-2 flex-wrap"><span class="font-mono text-xs text-[var(--muted-foreground)]">Linked Scripts &amp; SHA-256 Checksums &middot; Study-Type Categories</span>${evFilterBtn}</div>
     </div>
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
     <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
         <th scope="col" class="py-1.5 px-2">Cohort &amp; Case/Control N</th><th scope="col" class="py-1.5 px-2">Assay &amp; Adjusted Contrast</th>
@@ -1195,17 +1208,17 @@ function renderDossierMain(){
     </div>
 
     <div id="sec-cascade" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-      <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</h3><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
       ${renderCausalGrid(w.causal, r.id)}
     </div>
 
     <div id="sec-evidence-viz" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</h3><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
+        <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
         ${renderEvidenceMatrix(w.ev_matrix, r.id)}
       </div>
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
-        <h3 class="text-sm font-semibold">${esc(w.sig_fig.title)}</h3>
+        <${secH} class="text-sm font-semibold">${esc(w.sig_fig.title)}</${secH}>
         <div class="overflow-x-auto"><div class="min-w-[380px] xl:min-w-0 max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
         <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">${escLink(w.sig_fig.caption, r.id)}</p>
         ${atlasBtns?`<div class="flex flex-wrap gap-1.5 pt-1">${atlasBtns}</div>`:''}
@@ -1213,7 +1226,7 @@ function renderDossierMain(){
     </div>
 
     <div id="sec-safety" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
-      <h3 class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</h3>
+      <${secH} class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</${secH}>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-8 space-y-2.5">
           ${w.safety.map(([lbl,st,note])=>`<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
@@ -1235,7 +1248,7 @@ function renderDossierMain(){
         const sp = String(st).split(': ');
         const hdrHtml = sp.length === 2 ? `<span class="font-mono text-xs text-[var(--primary)]">${esc(sp[0])}:</span> ${esc(sp[1])}` : esc(st);
         return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-          <h3 class="text-sm font-semibold border-b border-[var(--card-border)] pb-1.5">${hdrHtml}</h3>
+          <${secH} class="text-sm font-semibold border-b border-[var(--card-border)] pb-1.5">${hdrHtml}</${secH}>
           ${formatProseParas(body, r.id, 'space-y-2.5')}
         </div>`;
       }).join('')}

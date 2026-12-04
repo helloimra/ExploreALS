@@ -3,7 +3,9 @@
 <html lang="en"><head><meta charset="UTF-8" />
 <title>ExploreALS Monograph: #1 UNC13A Cryptic-Exon Steric SSO (EALS-001)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E" />
   <meta name="author" content="Ricardo Agoga" />
   <meta name="description" content="ExploreALS v2.5: Unified 57-Hypothesis ALS Therapeutic &amp; Biomarker Triage, 18 Subunit Dissections, 35 GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package." />
   <script>window.PUBLIC_WEB_EXPORT=true;(function(){try{var t=localStorage.getItem('exploreals-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(_e){}})();</script>
@@ -79,6 +81,22 @@ button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; ba
 button, select { text-transform: none; }
 input::placeholder { color: var(--muted-foreground); opacity: 0.85; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.sr-skip { position: fixed; left: 12px; top: 12px; z-index: 60; transform: translateY(-200%); background: var(--primary); color: var(--primary-foreground); padding: 8px 14px; border-radius: 6px; font-weight: 600; border: 2px solid var(--foreground); text-decoration: none; }
+.sr-skip:focus { transform: translateY(0); outline: 3px solid var(--primary); outline-offset: 2px; }
+[role="tab"][aria-selected="true"] { box-shadow: inset 0 -2px 0 0 currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; scroll-behavior: auto; }
+}
+@media (prefers-contrast: more) {
+  button, input, select, details { border-width: 2px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+}
+@media (forced-colors: active) {
+  button, input, select, .tab-btn, .kpi-btn { border: 1px solid ButtonBorder; }
+  [role="tab"][aria-selected="true"], [aria-pressed="true"] { border: 2px solid Highlight; outline: 2px solid Highlight; outline-offset: -2px; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
 details > summary.flex::-webkit-details-marker { display: none; }
 details > summary.flex > span:first-child::before { content: "\25B8\00A0"; }
 details[open] > summary.flex > span:first-child::before { content: "\25BE\00A0"; }
@@ -98,6 +116,7 @@ svg { display: block; vertical-align: middle; }
 .grid {display:grid}
 .inline {display:inline}
 .inline-block {display:inline-block}
+.inline-flex {display:inline-flex}
 .hidden {display:none}
 .absolute {position:absolute}
 .relative {position:relative}
@@ -144,6 +163,7 @@ svg { display: block; vertical-align: middle; }
 .max-h-\[calc\(100vh-1\.5rem\)\] {max-height:calc(100vh - 1.5rem)}
 .max-w-\[1440px\] {max-width:1440px}
 .max-w-\[560px\] {max-width:560px}
+.min-h-\[24px\] {min-height:24px}
 .min-w-\[180px\] {min-width:180px}
 .min-w-\[200px\] {min-width:200px}
 .min-w-\[380px\] {min-width:380px}
@@ -372,16 +392,17 @@ svg { display: block; vertical-align: middle; }
 }
   </style></head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
+  <a href="#main-content" class="sr-skip">Skip to main content</a>
   <div class="max-w-[1440px] mx-auto pb-4">
     <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">
       <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.5 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>
       <div class="flex flex-wrap items-center gap-3"><a href="../index.html#replication/cand/EALS-001" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><div class="flex flex-wrap items-center gap-2"><a id="explorer-back-link" href="../index.html#dossier/EALS-001" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full 57-Hypothesis Explorer</a> <button id="theme-toggle-btn" type="button" data-cycle-theme="1" aria-label="Color theme: Auto" title="Switch color theme (System / Light / Dark)" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">Theme: Auto</button></div></div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
     <div class="md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
-      <button id="d-mobile-prev" type="button" data-open-dossier="EALS-007" aria-label="Previous monograph" title="Previous monograph ([ key)" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr;</button>
+      <button id="d-mobile-prev" type="button" data-open-dossier="EALS-007" aria-label="Prev monograph" title="Previous monograph ([ key)" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr; Prev</button>
       <select id="d-mobile-select" aria-label="Select Candidate Dossier" class="flex-1 min-w-0 truncate bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs font-medium text-[var(--foreground)]"></select>
-      <button id="d-mobile-next" type="button" data-open-dossier="EALS-002" aria-label="Next monograph" title="Next monograph (] key)" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&rarr;</button>
+      <button id="d-mobile-next" type="button" data-open-dossier="EALS-002" aria-label="Next monograph" title="Next monograph (] key)" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">Next &rarr;</button>
       <button type="button" data-toggle-d-rail="1" aria-expanded="false" aria-controls="d-aside" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer">List</button>
       <button type="button" data-back-to-top="1" aria-label="Scroll to top" title="Scroll back to top" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer">&uarr;</button>
     </div>
@@ -389,6 +410,7 @@ svg { display: block; vertical-align: middle; }
       <aside id="d-aside" aria-label="Candidate Directory" class="hidden md:flex md:flex-col bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 gap-2 md:sticky md:top-3 max-h-[calc(100vh-1.5rem)]">
         <div class="flex items-center justify-between"><span class="font-semibold text-xs">Candidate Directory</span><span id="d-nav-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">57 / 57</span></div>
         <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph (8) &middot; Triage Dossier (49)</div>
+        <label for="d-search" class="sr-only">Search candidate directory</label>
         <input id="d-search" aria-label="Search candidate directory" type="text" placeholder="Jump: EALS-006, KCNQ2, #3..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
         <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>
         <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>
@@ -1999,6 +2021,7 @@ function openDossier(rawId){
 
 function renderSummaryDomainPanels(r){
   const isFull = (typeof DATA_SUB !== 'undefined');
+  const subH = isFull ? 'h3' : 'h2';
   let out = '';
   const isBadCisRow = x => String(x.st || '').startsWith('FAIL') || String(x.st || '').startsWith('WARN');
   const cisRows = (typeof DATA_CIS !== 'undefined')
@@ -2010,10 +2033,11 @@ function renderSummaryDomainPanels(r){
       : (location.protocol !== 'about:' ? `<a href="../index.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : '');
     out += `<div id="sec-cis" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h3 class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</h3>
+        <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
       <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+        <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
           <th scope="col" class="py-1.5 px-2" title="Modeled 2'-O-MOE PO/PS Tm, free energy, and max AlphaGenome AVI Phred">Tm / &Delta;G37 / AVI</th><th scope="col" class="py-1.5 px-2" title="mRNA = spliced 0-mm·1-mm·wobble genes; pre = pre-mRNA 0-mm·1-mm(<=50bp)·wobble·2-mm(<=25bp)·1nt-bulge·18nt-subcore">mRNA &amp; Pre-mRNA Hits</th><th scope="col" class="py-1.5 px-2">Safety Verdict &amp; Browsers</th>
@@ -2053,7 +2077,7 @@ function renderSummaryDomainPanels(r){
   if(subRows.length){
     out += `<div id="sec-subunits" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h3 class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</h3>
+        <${subH} class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</${subH}>
         <span class="font-mono text-xs text-[var(--muted-foreground)]">gnomAD v4 LOEUF/pLI &middot; DepMap Chronos &middot; 3D Pocket &amp; Single-Gene Rationale</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">${subRows.map(sn => {
@@ -2110,7 +2134,7 @@ function renderSummaryDomainPanels(r){
       }).join('');
       out += `<div id="sec-nygc" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</h3>
+          <${subH} class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</${subH}>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">&#9679; Empirical Donor-Level RIN+GC OLS</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">${regDefs.map(([rk, rlbl]) => {
@@ -2135,6 +2159,7 @@ function renderSummaryDomainPanels(r){
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th scope="col" class="py-1 px-2">Gene (ID)</th><th scope="col" class="py-1 px-2">Cervical &beta; (adj p)</th><th scope="col" class="py-1 px-2">Cervical SOD1/FUS p</th>
                 <th scope="col" class="py-1 px-2">Cervical Tail %</th><th scope="col" class="py-1 px-2">Lumbar &beta; (adj p)</th><th scope="col" class="py-1 px-2">Motor Cortex &beta; (adj p)</th>
@@ -2295,8 +2320,17 @@ function renderDossierMain(){
   const prevLbl = `#${prevObj.rk} ${prevObj.sym || prevObj.id}`;
   const nextLbl = `#${nextObj.rk} ${nextObj.sym || nextObj.id}`;
   const mp = document.getElementById('d-mobile-prev'), mn = document.getElementById('d-mobile-next');
-  if(mp){ mp.setAttribute('data-open-dossier', prevId); mp.textContent = '← #' + prevObj.rk; }
-  if(mn){ mn.setAttribute('data-open-dossier', nextId); mn.textContent = '#' + nextObj.rk + ' →'; }
+  if(mp){
+    mp.setAttribute('data-open-dossier', prevId);
+    mp.textContent = '← Prev #' + prevObj.rk;
+    mp.setAttribute('aria-label', 'Prev #' + prevObj.rk + ': ' + (prevObj.sym || prevObj.id));
+  }
+  if(mn){
+    mn.setAttribute('data-open-dossier', nextId);
+    mn.textContent = 'Next #' + nextObj.rk + ' →';
+    mn.setAttribute('aria-label', 'Next #' + nextObj.rk + ': ' + (nextObj.sym || nextObj.id));
+  }
+  const secH = isFullExplorer ? 'h3' : 'h2';
 
   const w = DATA_MONOGRAPHS[r.id];
   const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
@@ -2312,13 +2346,14 @@ function renderDossierMain(){
     : '';
   const evTable = evRows.length ? `<div id="sec-ledger" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
     <div class="flex items-center justify-between gap-2 flex-wrap">
-      <h3 class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</h3>
+      <${secH} class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</${secH}>
       <div class="flex items-center gap-2 flex-wrap"><span class="font-mono text-xs text-[var(--muted-foreground)]">Linked Scripts &amp; SHA-256 Checksums &middot; Study-Type Categories</span>${evFilterBtn}</div>
     </div>
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
     <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
         <th scope="col" class="py-1.5 px-2">Cohort &amp; Case/Control N</th><th scope="col" class="py-1.5 px-2">Assay &amp; Adjusted Contrast</th>
@@ -2519,17 +2554,17 @@ function renderDossierMain(){
     </div>
 
     <div id="sec-cascade" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-      <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</h3><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
       ${renderCausalGrid(w.causal, r.id)}
     </div>
 
     <div id="sec-evidence-viz" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</h3><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
+        <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
         ${renderEvidenceMatrix(w.ev_matrix, r.id)}
       </div>
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
-        <h3 class="text-sm font-semibold">${esc(w.sig_fig.title)}</h3>
+        <${secH} class="text-sm font-semibold">${esc(w.sig_fig.title)}</${secH}>
         <div class="overflow-x-auto"><div class="min-w-[380px] xl:min-w-0 max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
         <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">${escLink(w.sig_fig.caption, r.id)}</p>
         ${atlasBtns?`<div class="flex flex-wrap gap-1.5 pt-1">${atlasBtns}</div>`:''}
@@ -2537,7 +2572,7 @@ function renderDossierMain(){
     </div>
 
     <div id="sec-safety" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
-      <h3 class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</h3>
+      <${secH} class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</${secH}>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-8 space-y-2.5">
           ${w.safety.map(([lbl,st,note])=>`<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
@@ -2559,7 +2594,7 @@ function renderDossierMain(){
         const sp = String(st).split(': ');
         const hdrHtml = sp.length === 2 ? `<span class="font-mono text-xs text-[var(--primary)]">${esc(sp[0])}:</span> ${esc(sp[1])}` : esc(st);
         return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
-          <h3 class="text-sm font-semibold border-b border-[var(--card-border)] pb-1.5">${hdrHtml}</h3>
+          <${secH} class="text-sm font-semibold border-b border-[var(--card-border)] pb-1.5">${hdrHtml}</${secH}>
           ${formatProseParas(body, r.id, 'space-y-2.5')}
         </div>`;
       }).join('')}

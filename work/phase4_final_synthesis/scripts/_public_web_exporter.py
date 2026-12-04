@@ -10,7 +10,7 @@ CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*['"]([^'"]+)['"]""")
 JS_QUOTED_STR_RE = re.compile(r"""['"]([A-Za-z0-9_:\-\[\]\(\)\./%]+(?:\s+[A-Za-z0-9_:\-\[\]\(\)\./%]+)*)['"]""")
 TAILWIND_LIKE_RE = re.compile(
     r"^(?:(?:sm|md|lg|xl|hover|focus|last):)?(?:"
-    r"kpi-btn|tab-btn|rep-mode-btn|antialiased|block|inline|inline-block|flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
+    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
     r"top-\d+|bottom-\d+|left-0|right-\d+|inset-0|z-\d+|flex-1|flex-col|flex-wrap|flex-nowrap|shrink-0|"
     r"items-(?:start|center|baseline)|justify-between|grid-cols-[^\s]+|col-span-\d+|"
     r"(?:w|h)-(?:full|auto|px|0\.5|1|1\.5|2|2\.5|3|4)|min-[wh]-[^\s]+|max-[wh]-[^\s]+|overflow-[^\s]+|truncate|line-clamp-2|break-words|break-all|whitespace-nowrap|list-disc|"
@@ -26,7 +26,9 @@ TAILWIND_LIKE_RE = re.compile(
 def _build_theme_head_init(n_port: int = 57, n_cis: int = 35) -> str:
     return (
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n'
+        '  <meta name="text-scale" content="scale" />\n'
         '  <meta name="color-scheme" content="light dark" />\n'
+        '  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'6\' fill=\'%231d4ed8\'/%3E%3Ctext x=\'16\' y=\'22\' text-anchor=\'middle\' font-family=\'sans-serif\' font-weight=\'700\' font-size=\'16\' fill=\'%23fff\'%3EE%3C/text%3E%3C/svg%3E" />\n'
         '  <meta name="author" content="Ricardo Agoga" />\n'
         f'  <meta name="description" content="ExploreALS v2.5: Unified {n_port}-Hypothesis ALS Therapeutic &amp; Biomarker Triage, '
         f'18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package." />\n'

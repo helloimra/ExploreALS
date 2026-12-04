@@ -11,6 +11,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
+  <a href="#main-content" class="sr-skip">Skip to main content</a>
   <div class="max-w-[1440px] mx-auto space-y-3.5">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
       <div class="flex flex-wrap items-start justify-between gap-2">
@@ -38,7 +39,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       </div>
     </header>
 
-    <main class="space-y-3.5">
+    <main id="main-content" tabindex="-1" class="space-y-3.5">
 
     <div class="hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="kpi-bar">
       <button type="button" data-quick-filter="ALL" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
@@ -148,6 +149,7 @@ __HOME_MONO_PILLS__
         </summary>
         <div class="mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
+            <caption class="sr-only">Nine Key Mechanistic Contrasts and Translational Lessons</caption>
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th scope="col" class="py-1.5 px-2 font-medium">Dossier(s)</th>
@@ -161,7 +163,8 @@ __HOME_MONO_PILLS__
           </table>
         </div>
       </details>
-      <div id="p-filter-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
+      <search id="p-filter-bar" aria-label="Filter portfolio candidates" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
+        <label for="p-search" class="sr-only">Search candidates</label>
         <input id="p-search" aria-label="Search candidates" type="text" placeholder="Search ID (e.g. EALS-006, #__RK_KCNQ2__), gene/drug, subunit (G2E3, C1QA)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
           <option value="ALL">Evidence Source: All (__N_PORT__)</option>
@@ -205,11 +208,12 @@ __HOME_MONO_PILLS__
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Pathway / Mechanism:</span>
           <div id="p-lens-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 w-full sm:w-auto"></div>
         </div>
-      </div>
+      </search>
       <div id="p-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
           <div class="max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">ALS Therapeutic and Biomarker Portfolio Triage Table</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th scope="col" class="py-2 px-2 font-medium whitespace-nowrap"><abbr title="Translational Priority Rank / Genetic &amp; Pathology Evidence Rank">Prio / Evid</abbr></th>
@@ -243,8 +247,9 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </ul>
         </div>
       </details>
-      <div id="iv-filter-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+      <search id="iv-filter-bar" aria-label="Filter GRCh38 splice windows" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
         <div class="flex flex-wrap items-center gap-2">
+          <label for="iv-search" class="sr-only">Search GRCh38 intervals</label>
           <input id="iv-search" aria-label="Search GRCh38 intervals" type="text" placeholder="Filter gene, ID, coordinate..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs min-w-[180px] text-[var(--foreground)]" />
           <select id="iv-status" aria-label="Filter by off-target safety status" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Off-Target Verdict: All (__N_CIS__)</option>
@@ -267,11 +272,12 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <button type="button" data-open-iv-method="1" class="px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer" title="Open Off-Target Screen Methodology &amp; Safety Rules">Screen Guide</button>
           <span id="iv-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_CIS__ / __N_CIS__</span>
         </div>
-      </div>
+      </search>
       <div id="iv-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
         <div class="iv-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg flex flex-col overflow-hidden">
           <div class="min-h-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">GRCh38 Cis-Regulatory Splice Target Windows</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th scope="col" class="py-2 px-1.5 font-medium">#</th>
@@ -291,9 +297,9 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
 
     <div id="view-dossiers" role="tabpanel" aria-labelledby="tab-btn-dossiers" class="hidden">
       <div class="md:hidden mb-3 sticky top-2 z-20 bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 flex items-center gap-1.5 shadow-sm">
-        <button id="d-mobile-prev" type="button" data-open-dossier="__MOBILE_PREV_ID__" aria-label="Previous candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr;</button>
+        <button id="d-mobile-prev" type="button" data-open-dossier="__MOBILE_PREV_ID__" aria-label="Prev candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&larr; Prev</button>
         <select id="d-mobile-select" aria-label="Select Candidate Dossier" class="flex-1 min-w-0 truncate bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs font-medium text-[var(--foreground)]"></select>
-        <button id="d-mobile-next" type="button" data-open-dossier="__MOBILE_NEXT_ID__" aria-label="Next candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">&rarr;</button>
+        <button id="d-mobile-next" type="button" data-open-dossier="__MOBILE_NEXT_ID__" aria-label="Next candidate" class="px-2 py-1 rounded border border-[var(--border)] font-mono text-xs shrink-0 cursor-pointer">Next &rarr;</button>
         <button type="button" data-toggle-d-rail="1" aria-expanded="false" aria-controls="d-aside" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer">List</button>
         <button type="button" data-back-to-top="1" aria-label="Scroll to top" title="Scroll back to top" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer">&uarr;</button>
       </div>
@@ -304,6 +310,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <span id="d-nav-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">__N_PORT__ / __N_PORT__</span>
           </div>
           <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph (__N_MONO__) &middot; Triage Dossier (__N_TRIAGE__)</div>
+          <label for="d-search" class="sr-only">Search candidate directory</label>
           <input id="d-search" aria-label="Search candidate directory" type="text" placeholder="Jump: EALS-006, KCNQ2, #__RK_KCNQ2__..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
           <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>
           <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>
@@ -370,6 +377,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <div class="max-h-[420px] overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">Cohort Participant Overlap and Donor-Accounting Rules</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th scope="col" class="py-1.5 px-2 font-medium">Cluster &amp; Datasets</th>
@@ -383,7 +391,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
       </div>
 
-      <div id="rep-workbench-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
+      <search id="rep-workbench-bar" aria-label="Filter replication workbench" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Replication Workbench Registry">
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Registry:</span>
           <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_MONO__ Flagship + __N_RUNS__ Runs (__N_PIPELINES__)</button>
@@ -391,6 +399,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Evidence SHA-256 &amp; Formulas</button>
           <button type="button" data-rep-mode="trials" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Clinical Trials (__N_TRIALS__)</button>
         </div>
+        <label for="rep-search" class="sr-only">Search replication workbench</label>
         <input id="rep-search" aria-label="Search replication workbench" type="text" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
@@ -399,12 +408,13 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <span id="rep-subfilter-lbl" class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Workflow:</span>
           <div id="rep-subfilter-bar" class="flex flex-wrap gap-1.5"></div>
         </div>
-      </div>
+      </search>
 
       <div id="rep-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden lg:relative lg:min-h-[520px]">
           <div class="max-h-[420px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">Replication Workbench Records</caption>
               <thead id="rep-thead" class="sticky top-0 z-10 bg-[var(--card)] shadow-sm"></thead>
               <tbody id="rep-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
             </table>
@@ -416,7 +426,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h3 class="text-sm font-semibold">Machine-Readable Registry &amp; Schema Exports (Offline-Safe)</h3>
+            <h2 class="text-sm font-semibold">Machine-Readable Registry &amp; Schema Exports (Offline-Safe)</h2>
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Client-Side CSV / JSON</span>
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Generate byte-clean CSV or JSON exports directly from the verified embedded payload (works offline on <span class="font-mono">file://</span> and matches curated tables in GitHub):</p>
@@ -435,7 +445,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h3 class="text-sm font-semibold">Cryptographic Hash Coverage &amp; Open-Access Redistribution</h3>
+            <h2 class="text-sm font-semibold">Cryptographic Hash Coverage &amp; Open-Access Redistribution</h2>
             <span class="font-mono text-xs text-[var(--success)]">__N_EV_STAT__ / __N_EV_STAT__ (100%) 64-char SHA-256</span>
           </div>
           <div class="grid grid-cols-3 gap-2 font-mono text-xs">
@@ -462,7 +472,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
     </div>
 
     <div id="view-updates" role="tabpanel" aria-labelledby="tab-btn-updates" class="hidden space-y-3">
-      <div id="upd-filter-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+      <search id="upd-filter-bar" aria-label="Filter living research log" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter updates by category">
             <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Show:</span>
@@ -477,6 +487,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <label for="upd-search" class="sr-only">Search living research log</label>
           <input id="upd-search" aria-label="Search living research log" type="text" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
           <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
             <option value="ALL">Release: All (__N_UPD__)</option>
@@ -490,7 +501,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <button type="button" data-reset-updates="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         </div>
         <div class="text-xs text-[var(--muted-foreground)]">Research Log &middot; <span class="italic">Each entry preserves its original date and historical rank; clickable candidate links open the current rank and report.</span></div>
-      </div>
+      </search>
       <div id="upd-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:items-start">
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:sticky lg:top-3 lg:flex lg:flex-col lg:max-h-[calc(100vh-1.5rem)] overflow-hidden">
           <div id="upd-ret-slot" class="shrink-0"></div>
