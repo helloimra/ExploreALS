@@ -166,7 +166,7 @@ __HOME_MONO_PILLS__
       <search id="p-filter-bar" aria-label="Filter portfolio candidates" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <label for="p-search" class="sr-only">Search candidates</label>
         <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID (e.g. EALS-006, #__RK_KCNQ2__), gene/drug, subunit (G2E3, C1QA)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
-        <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+        <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Evidence Source: All (__N_PORT__)</option>
           <option value="GENETICS_MENDELIAN_GWAS">Human ALS Genetics: Mendelian &amp; GWAS (__N_ORIG_GEN__)</option>
           <option value="TDP43_SPLICING_APA">TDP-43 Cryptic Splicing &amp; Polyadenylation (__N_ORIG_TDP__)</option>
@@ -175,7 +175,7 @@ __HOME_MONO_PILLS__
           <option value="CLINICAL_TRIALS_SUBGROUPS">Human ALS Clinical Trials &amp; Subgroups (__N_ORIG_CLIN__)</option>
           <option value="IPSC_PHENOTYPIC_SCREEN">Patient iPSC-MN Phenotypic Screen (__N_ORIG_IPSC__)</option>
         </select>
-        <select id="p-dec" aria-label="Filter by triage verdict" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+        <select id="p-dec" aria-label="Filter by triage verdict" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Triage Verdict: All (__N_PORT__)</option>
           <option value="KEEP_CORE">Keep &middot; Core (__N_CORE__)</option>
           <option value="KEEP_EXPLORATORY_UNPROVEN">Keep &middot; Exploratory (__N_EXPL__)</option>
@@ -185,7 +185,7 @@ __HOME_MONO_PILLS__
           <option value="DROP_PK">&nbsp;&nbsp;&larrhk; Drop: CNS Exposure / Safety Limit (__N_DROP_PK__)</option>
           <option value="DROP_ART">&nbsp;&nbsp;&larrhk; Drop: Assay Confounding (__N_DROP_ART__)</option>
         </select>
-        <select id="p-tier" aria-label="Filter by translational priority tier" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+        <select id="p-tier" aria-label="Filter by translational priority tier" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Priority Tier: All (__N_PORT__)</option>
           <option value="TIER_12">__TIER12_OPT_LABEL__</option>
           <option value="TIER_1_ACTIONABLE_NOW">Tier 1 &middot; Translational Lead (__N_T1__)</option>
@@ -195,7 +195,7 @@ __HOME_MONO_PILLS__
           <option value="BIO_AND_CAL">Biomarkers &amp; Benchmarks (__N_BIOCAL__: __N_BENCH_ONLY__ Biomarker/SOC + __N_PROTO_ONLY__ PD Protocol)</option>
           <option value="DROPPED_FALSIFIED_EXCLUDED">Drop &middot; Excluded Regimens (__N_DROP__)</option>
         </select>
-        <select id="p-sort" aria-label="Sort portfolio candidates" title="Lexicographic Translational Priority tuple: (1) Priority Tier, (2) Keep·Core before Exploratory, (3) Within-tier sub-rules (Tier 3 genetic/spatial programs ahead of screen-only candidates; benchmark sub-roles; human RCT futility ahead of PK/safety exclusions), (4) Active ALS Trial Landscape &amp; Open Validation Steps, (5) Clinical Development Stage. Genetic &amp; Pathology Evidence uses a __N_NON_DROP__-program curated biological evidence ordering. SantaLucia Tm/ΔG37 and AlphaGenome AVI never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+        <select id="p-sort" aria-label="Sort portfolio candidates" title="Lexicographic Translational Priority tuple: (1) Priority Tier, (2) Keep·Core before Exploratory, (3) Within-tier sub-rules (Tier 3 genetic/spatial programs ahead of screen-only candidates; benchmark sub-roles; human RCT futility ahead of PK/safety exclusions), (4) Active ALS Trial Landscape &amp; Open Validation Steps, (5) Clinical Development Stage. Genetic &amp; Pathology Evidence uses a __N_NON_DROP__-program curated biological evidence ordering. SantaLucia Tm/ΔG37 and AlphaGenome AVI never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="rank">Sort: Translational Priority Rank</option>
           <option value="bio">Sort: Genetic &amp; Pathology Evidence</option>
           <option value="trl">Sort: Development Stage</option>
@@ -251,14 +251,14 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="flex flex-wrap items-center gap-2">
           <label for="iv-search" class="sr-only">Search GRCh38 intervals</label>
           <input id="iv-search" aria-label="Search GRCh38 intervals" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Filter gene, ID, coordinate..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs min-w-[180px] text-[var(--foreground)]" />
-          <select id="iv-status" aria-label="Filter by off-target safety status" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+          <select id="iv-status" aria-label="Filter by off-target safety status" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
             <option value="ALL">Off-Target Verdict: All (__N_CIS__)</option>
             <option value="PASS_CLEAN_GE2MM">Pass &middot; Clean (&ge;2 Mismatches) (__N_CIS_PASS__)</option>
             <option value="CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED">Caution &middot; Non-Constrained 1-mm / Wobble / 2-mm (__N_CIS_CAUT__)</option>
             <option value="WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL">Warn &middot; Constrained CNS 1-mm / Bulge / Gapmer 2-mm (__N_CIS_WARN__)</option>
             <option value="FAIL_EXACT_0MM_OFFTARGET">Fail &middot; Exact 0-mm Off-Target (__N_CIS_FAIL__)</option>
           </select>
-          <select id="iv-origin" aria-label="Filter by cis-regulatory mechanism" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+          <select id="iv-origin" aria-label="Filter by cis-regulatory mechanism" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
             <option value="ALL">Cis-Mechanism: All (__N_CIS__)</option>
             <option value="CRYPTIC_EXON_SKIP">Cryptic Cassette Exon Skipping (__N_CIS_SKIP__)</option>
             <option value="CRYPTIC_ALE_PAS_BLOCK">Cryptic 3&apos;SS / Premature PolyA Blockade (__N_CIS_ALE__)</option>
@@ -401,7 +401,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         </div>
         <label for="rep-search" class="sr-only">Search replication workbench</label>
         <input id="rep-search" aria-label="Search replication workbench" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
-        <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]"></select>
+        <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         <span id="rep-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PIPELINES__ / __N_PIPELINES__</span>
         <div class="w-full pt-2 mt-0.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
@@ -489,10 +489,10 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="flex flex-wrap items-center gap-2">
           <label for="upd-search" class="sr-only">Search living research log</label>
           <input id="upd-search" aria-label="Search living research log" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search gene, drug, trial NCT, PMID, or ID (e.g. SARM1, EALS-030)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
-          <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+          <select id="upd-release" aria-label="Filter by release version" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
             <option value="ALL">Release: All (__N_UPD__)</option>
           </select>
-          <select id="upd-cat" aria-label="Filter by update type" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)]">
+          <select id="upd-cat" aria-label="Filter by update type" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
             <option value="ALL">Type: All</option>
             <option value="CLINICAL_TRIAL">Clinical Trial</option>
             <option value="LITERATURE_INGESTION">Literature / Cohort</option>

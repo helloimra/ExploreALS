@@ -533,9 +533,12 @@ function renderEvidenceMatrix(ev, geneCtx){
         const sL = Math.min(zeroPct, ptPct), sW = Math.max(0.8, Math.abs(ptPct - zeroPct));
         spanHtml = `<div class="absolute" style="left:${sL.toFixed(1)}%;width:${sW.toFixed(1)}%;top:7px;height:2px;background:${col};opacity:0.75"></div>`;
       }
+      const isSurv = r.tone === 'compensatory_or_survivor';
       const glyph = isPrior
         ? `<div class="absolute rotate-45 bg-[var(--background)]" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;border:2px solid ${col}"></div>`
-        : `<div class="absolute rounded-full" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;background:${col}"></div>`;
+        : (isSurv
+          ? `<div class="absolute rounded-full bg-[var(--background)]" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;border:2px solid ${col}"></div>`
+          : `<div class="absolute rounded-full" style="left:${ptPct.toFixed(1)}%;top:3.5px;width:9px;height:9px;margin-left:-4.5px;background:${col}"></div>`);
       const edgeMark = edge === 'L'
         ? `<span class="absolute left-0 top-0 font-mono text-xs font-bold leading-snug" style="color:${col}" title="Value extends below plotted track floor">&#9664;</span>`
         : (edge === 'R' ? `<span class="absolute right-0 top-0 font-mono text-xs font-bold leading-snug" style="color:${col}" title="Value extends above plotted track ceiling">&#9654;</span>` : '');
@@ -581,7 +584,7 @@ function renderEvidenceMatrix(ev, geneCtx){
       <span>&#9679; Empirical Data</span><span>&#9671; Modeled Estimate</span><span>&#9500;&#9472;&#9679;&#9472;&#9508; 95% CI (staged)</span><span>&#9472;&#9472;&#9679; Point stem (p/FDR)</span>
     </div>
     <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-      <span><span style="color:var(--primary)">&#9679;</span> Loss/Down</span><span><span style="color:var(--warning)">&#9679;</span> Gain/Cryptic Up</span><span><span style="color:var(--success)">&#9679;</span> Benefit</span><span><span style="color:var(--error)">&#9679;</span> Harm</span><span><span style="color:var(--muted-foreground)">&#9679;</span> Null</span>
+      <span><span style="color:var(--primary)">&#9679;</span> Loss/Down</span><span><span style="color:var(--primary)">&#9675;</span> Survivor/Comp.</span><span><span style="color:var(--warning)">&#9679;</span> Gain/Cryptic Up</span><span><span style="color:var(--success)">&#9679;</span> Benefit</span><span><span style="color:var(--error)">&#9679;</span> Harm</span><span><span style="color:var(--muted-foreground)">&#9679;</span> Null</span>
     </div>
   </div>`;
   return `<div class="space-y-2.5">${leg}${groupsHtml}${callouts?`<div class="space-y-1.5"><div class="font-mono text-xs font-semibold text-[var(--muted-foreground)]">Biophysical, Correlation &amp; Power Metrics</div><div class="grid ${cGrid} gap-2">${callouts}</div></div>`:''}</div>`;
@@ -608,9 +611,10 @@ function cautionSummary(c){
     bdgToks.push('lncRNA 18-mer');
     tipParts.push('1 deep-intronic non-coding lncRNA 18-nt sub-core match' + flg + ' (0 protein-coding <=1-mm/wobble/25bp-SS/18-mer hits)');
   }
-  const visToks = svgToks.length > 2 ? [...svgToks.slice(0, 2), '+\\u2026'] : svgToks;
-  let shortBody = visToks.join(' + ');
-  if(shortBody.length > 18) shortBody = visToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+');
+  const visToks = svgToks.slice(0, 2);
+  const moreEllip = svgToks.length > 2 ? '\\u2026' : '';
+  let shortBody = visToks.join(' + ') + moreEllip;
+  if(shortBody.length > 18) shortBody = visToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+') + moreEllip;
   const short = shortBody ? ('Caution (' + shortBody + ')') : 'Caution (non-CNS hit)';
   const badge = bdgToks.length ? ('Caution &middot; ' + bdgToks.slice(0, 2).join(' + ')) : 'Caution &middot; Non-CNS Hit';
   const tip = (tipParts.length ? tipParts.join('; ') : 'Non-constrained reference match') + ' (zero constrained CNS pLI >= 0.9 hits' + (pmAll ? '; ' + pmAll : '') + '); empirical microwalk required';
@@ -642,8 +646,13 @@ function renderLocusSsoSvg(candId, sig){
     const dash = ex.kind==='ce' ? 'stroke-dasharray="3,2"' : '';
     const ly = idx === 1 ? 54 : 34;
     const anchor = idx === 0 ? 'start' : (idx === 2 ? 'end' : (xm < 130 ? 'start' : (xm > 330 ? 'end' : 'middle')));
-    const tx = anchor==='start' ? Math.max(L, idx===0 ? L : x1) : (anchor==='end' ? Math.min(R, idx===2 ? R : x2) : xm);
-    exSvg += `<rect x="${x1.toFixed(1)}" y="61" width="${Math.max(7, x2-x1).toFixed(1)}" height="16" rx="3" fill="${col}" stroke="var(--foreground)" stroke-opacity="0.25" ${dash}/>
+    const tx = anchor==='start' ? (idx===0 ? (x1 > L + 36 ? Math.max(L, x1 - 6) : L) : Math.max(L, x1)) : (anchor==='end' ? Math.min(R, idx===2 ? R : x2) : xm);
+    const parts = Array.isArray(ex.parts) && ex.parts.length ? ex.parts : [[ex.lo, ex.hi]];
+    const rectsHtml = parts.map(([plo, phi]) => {
+      const px1 = Math.max(L, mapTop(plo)), px2 = Math.min(R, mapTop(phi));
+      return `<rect x="${px1.toFixed(1)}" y="61" width="${Math.max(6, px2-px1).toFixed(1)}" height="16" rx="3" fill="${col}" stroke="var(--foreground)" stroke-opacity="0.25" ${dash}/>`;
+    }).join('');
+    exSvg += `${rectsHtml}
       <text x="${tx.toFixed(1)}" y="${ly}" text-anchor="${anchor}" font-size="12.4" font-weight="600" fill="${idx===1?col:'var(--foreground)'}">${esc(ex.lbl)}</text>`;
   });
   const snpItems = (sig.snps||[]).map(sn => ({...sn, sx: Math.max(L+14, Math.min(R-14, mapTop(sn.pos)))})).sort((a,b)=>a.sx-b.sx);
@@ -708,9 +717,11 @@ function renderLocusSsoSvg(candId, sig){
       const ivNote = (sig.iv_notes && sig.iv_notes[String(c.rk)]) ? sig.iv_notes[String(c.rk)] : '';
       const barStroke = isWarn ? 'stroke="var(--foreground)" stroke-dasharray="2,2"' : (isFail ? 'stroke="var(--foreground)" stroke-width="1"' : '');
       const noteCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : ((isFail || isWarn) ? 'var(--error)' : 'var(--warning)');
+      const rawBw = Math.max(0, bx2 - bx1), drawBw = Math.max(5, rawBw);
+      const drawBx = Math.max(L, Math.min(R - drawBw, (bx1 + bx2) / 2 - drawBw / 2));
       ssoSvg += `<g>${cs?`<title>${cs.tip}</title>`:''}
         <line x1="${L}" y1="${y+5}" x2="${R}" y2="${y+5}" stroke="var(--card-border)" stroke-width="1.5"/>
-        <rect x="${bx1.toFixed(1)}" y="${y}" width="${Math.max(12, bx2-bx1).toFixed(1)}" height="10" rx="3" fill="${bCol}" ${barStroke}/>
+        <rect x="${drawBx.toFixed(1)}" y="${y}" width="${drawBw.toFixed(1)}" height="10" rx="3" fill="${bCol}" ${barStroke}/>
         <text x="${L}" y="${y+23}" font-size="12.5" font-family="monospace" font-weight="${c.lead?'700':'500'}" fill="var(--foreground)">${c.lead?'★ ':''}#${c.rk} ${esc(c.iv)}</text>
         <text x="${R}" y="${y+23}" text-anchor="end" font-size="12.4" font-family="monospace" font-weight="600" fill="${bCol}">${esc(stShort)}</text>
         <text x="${L}" y="${y+39}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${c.len}bp \u00b7 Tm=${c.tm}\u00b0C \u00b7 max AVI=${c.avi}</text>
@@ -722,9 +733,11 @@ function renderLocusSsoSvg(candId, sig){
       const zy = baseRowY + zIdx * 54;
       const zx1 = Math.max(L, mapBot(Number(zs.lo))), zx2 = Math.min(R, mapBot(Number(zs.hi)));
       const zCol = zs.tone==='clean' ? 'var(--success)' : (zs.tone==='hazard' ? 'var(--error)' : 'var(--warning)');
+      const rawZw = Math.max(0, zx2 - zx1), drawZw = Math.max(5, rawZw);
+      const drawZx = Math.max(L, Math.min(R - drawZw, (zx1 + zx2) / 2 - drawZw / 2));
       ssoSvg += `<g>
         <line x1="${L}" y1="${zy+4.5}" x2="${R}" y2="${zy+4.5}" stroke="var(--card-border)" stroke-width="1.5"/>
-        <rect x="${zx1.toFixed(1)}" y="${zy}" width="${Math.max(12, zx2-zx1).toFixed(1)}" height="9" rx="2.5" fill="${zCol}" fill-opacity="0.78" stroke="${zCol}" stroke-dasharray="3,2"/>
+        <rect x="${drawZx.toFixed(1)}" y="${zy}" width="${drawZw.toFixed(1)}" height="9" rx="2.5" fill="${zCol}" fill-opacity="0.78" stroke="${zCol}" stroke-dasharray="3,2"/>
         <text x="${L}" y="${zy+23}" font-size="12.4" font-weight="600" fill="${zCol}">${esc(zs.lbl)}</text>
         <text x="${L}" y="${zy+40}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(zs.sub || '')}</text>
       </g>`;

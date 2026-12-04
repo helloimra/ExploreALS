@@ -43,12 +43,31 @@ function scrollViewportTo(elId, smooth=false){
     if(!elId){ window.scrollTo(0, 0); return; }
     const el = document.getElementById(elId);
     if(!el || !el.getBoundingClientRect){ window.scrollTo(0, 0); return; }
-    const stickyPad = (window.innerWidth && window.innerWidth < 768) ? 64 : 10;
+    let stickyPad = (window.innerWidth && window.innerWidth < 768) ? 68 : 14;
+    if(String(elId).startsWith('sec-') && (!window.innerWidth || window.innerWidth >= 768)){
+      const tocEl = document.querySelector('#view-dossiers .sec-toc, main .sec-toc');
+      if(tocEl && tocEl.offsetParent){
+        stickyPad = Math.ceil(tocEl.getBoundingClientRect().height + 20);
+      }
+    }
     const topY = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - stickyPad));
     window.scrollTo({top: topY, left: 0, behavior: smooth ? 'smooth' : 'auto'});
   } catch(_e) {
     try { window.scrollTo(0, 0); } catch(_e2) {}
   }
+}
+
+function syncResetCta(barId, btnSelector, active){
+  if(typeof document === 'undefined') return;
+  const bar = document.getElementById(barId);
+  if(!bar) return;
+  const btn = bar.querySelector(btnSelector);
+  if(!btn) return;
+  btn.textContent = active ? '\u21BA Reset' : 'Reset';
+  btn.setAttribute('data-filter-active', active ? 'true' : 'false');
+  btn.className = active
+    ? 'px-2.5 py-1.5 rounded border border-[var(--warning)] bg-[var(--warning)] text-[var(--primary-foreground)] font-semibold text-xs cursor-pointer shadow-sm whitespace-nowrap'
+    : 'px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer whitespace-nowrap';
 }
 
 function valOf(id, fb=''){ const el = document.getElementById(id); const v = el ? String(el.value || '') : ''; return v || fb; }
@@ -318,6 +337,8 @@ function renderPortfolio(){
   }).join('') : `<tr><td colspan="8" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderDetail(selHidden);
   syncKpiHighlight();
+  const pFiltered = Boolean(qRaw || orig !== 'ALL' || dec !== 'ALL' || tier !== 'ALL' || activeEpi !== 'ALL' || activeLens !== 'ALL' || sortBy !== 'rank');
+  syncResetCta('p-filter-bar', '[data-reset-filters]', pFiltered);
   syncActiveTabHighlights(activeTab);
 }
 
@@ -799,6 +820,8 @@ function renderIntervals(){
     </tr>`;
   }).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No GRCh38 intervals match active filters. <button type="button" data-reset-intervals="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderIntervalDetail(rows);
+  const ivFiltered = Boolean(q || st !== 'ALL' || orig !== 'ALL' || leadsOnly);
+  syncResetCta('iv-filter-bar', '[data-reset-intervals]', ivFiltered);
 }
 function selectInterval(ord, userClick=false){
   const n = Number(ord);
@@ -888,6 +911,8 @@ function switchTab(tab, historyMode='push', explicitHash=''){
     updates: 'Research Log | ExploreALS v2.5'
   };
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
+  const rpEl = document.getElementById('reading-progress');
+  if(rpEl) rpEl.classList.toggle('hidden', tab !== 'dossiers');
   ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
     if(!el) return;

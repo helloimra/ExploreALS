@@ -107,7 +107,7 @@ th, td { padding: 6px 8px; vertical-align: top; }
 input[type="range"] { accent-color: var(--primary); cursor: pointer; }
 svg { display: block; vertical-align: middle; }
 .gate-clamp[data-clamped="true"] { position: relative; max-block-size: 7.25rem; overflow: clip; mask-image: linear-gradient(to top, transparent, black 2.5lh); }
-[id^="sec-"], :target { scroll-margin-top: 4rem; }
+[id^="sec-"], :target { scroll-margin-top: 6rem; }
 ::highlight(search-results) { background-color: var(--hit-bg); color: var(--foreground); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 2px; }
 #reading-progress { position: fixed; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%; block-size: 3px; z-index: 70; background: var(--primary); pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); }
 @media (prefers-reduced-motion: no-preference) {
@@ -129,18 +129,18 @@ svg { display: block; vertical-align: middle; }
   .auto-hide-bar:not(:focus-within) { transform: translateY(-140%); }
 }
 .auto-hide-bar.is-hidden:not(:focus-within) { transform: translateY(-140%); }
-[popover].mwg-tip, [popover].mwg-hc, [popover].mwg-pop { color: var(--foreground); background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; box-shadow: 0 8px 24px -4px rgba(0,0,0,0.22); max-inline-size: min(24rem, calc(100vw - 1.5rem)); padding: 0; overflow: visible; }
+[popover].mwg-hc, [popover].mwg-pop { color: var(--foreground); background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; box-shadow: 0 8px 24px -4px rgba(0,0,0,0.22); max-inline-size: min(24rem, calc(100vw - 1.5rem)); padding: 0; overflow: visible; }
 [popover].mwg-hc { max-inline-size: min(27rem, calc(100vw - 1.5rem)); }
-[popover].mwg-tip, [popover].mwg-hc { opacity: 0; transform: translateY(-4px); }
-[popover].mwg-tip:popover-open, [popover].mwg-hc:popover-open { opacity: 1; transform: translateY(0); }
+[popover].mwg-hc { opacity: 0; transform: translateY(-4px); }
+[popover].mwg-hc:popover-open { opacity: 1; transform: translateY(0); }
 @starting-style {
-  [popover].mwg-tip:popover-open, [popover].mwg-hc:popover-open { opacity: 0; transform: translateY(-4px); }
+  [popover].mwg-hc:popover-open { opacity: 0; transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [popover].mwg-tip, [popover].mwg-hc { transition: opacity 150ms ease, transform 150ms ease, display 150ms ease, overlay 150ms ease; transition-behavior: allow-discrete; }
+  [popover].mwg-hc { transition: opacity 150ms ease, transform 150ms ease, display 150ms ease, overlay 150ms ease; transition-behavior: allow-discrete; }
 }
 @supports (position-area: block-start) {
-  [popover].mwg-tip, [popover].mwg-hc { position: fixed; position-anchor: --mwg-anchor; inset: auto; margin: 0.35rem 0; position-area: block-start; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; container-type: anchored; }
+  [popover].mwg-hc { position: fixed; position-anchor: --mwg-anchor; inset: auto; margin: 0.25rem 0; position-area: block-start; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; container-type: anchored; }
   [popover].mwg-pop { position: fixed; inset: auto; margin: 0.35rem 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; }
 }
 .mwg-tip-inner { position: relative; padding: 0.5rem 0.65rem; font-size: 0.75rem; line-height: 1.45; }
@@ -214,7 +214,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "grid-cols-[268px_minmax(0,1fr)]": (20, "grid-template-columns:268px minmax(0,1fr)"),
         "w-full": (24, "width:100%"), "w-auto": (24, "width:auto"), "h-auto": (24, "height:auto"),
         "min-w-0": (25, "min-width:0px"), "min-h-0": (25, "min-height:0px"),
-        "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[560px]": (26, "max-width:560px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"),
+        "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[560px]": (26, "max-width:560px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"), "max-w-[165px]": (26, "max-width:165px"),
         "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"),
         "min-h-[24px]": (26, "min-height:24px"), "min-h-[520px]": (26, "min-height:520px"),
         "max-h-[290px]": (26, "max-height:290px"), "max-h-[420px]": (26, "max-height:420px"), "max-h-none": (27, "max-height:none"),

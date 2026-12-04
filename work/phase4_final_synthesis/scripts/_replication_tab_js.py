@@ -34,12 +34,12 @@ function renderRepDag(){
     const on = n.act === curKey;
     return `
     <g data-rep-dag="${n.act}" class="cursor-pointer" role="button" tabindex="0" aria-pressed="${on?'true':'false'}" aria-label="${n.title} ${n.sub}: Filter workbench">
-      <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${on?'var(--content)':'var(--background)'}" stroke="var(--primary)" stroke-width="${on?'2.2':'1.4'}"/>
+      <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${on?'var(--content)':'var(--background)'}" stroke="${on?'var(--primary)':'var(--border)'}" stroke-width="1.4"/>
       <text x="${n.x+n.w/2}" y="${n.y+20}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--foreground)">${n.title}</text>
       <text x="${n.x+n.w/2}" y="${n.y+37}" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${n.sub}</text>
     </g>`;
   }).join('');
-  box.innerHTML = `<div class="overflow-x-auto"><svg viewBox="0 0 492 154" class="w-full min-w-[440px] h-auto" role="img" aria-label="5-stage computational provenance workflow">
+  box.innerHTML = `<div class="overflow-x-auto"><svg viewBox="0 0 492 154" class="w-full h-auto" role="img" aria-label="5-stage computational provenance workflow">
     <defs><marker id="dag-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 7 4 L 0 7 z" fill="var(--muted-foreground)"/></marker></defs>
     <line x1="154" y1="35" x2="169" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
     <line x1="320" y1="35" x2="335" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
@@ -122,10 +122,10 @@ function getRepFilterDefs(mode){
       lbl: 'Workflow:',
       opts: [
         {v:'ALL', opt:`Workflow: All (${runs.length})`, pill:`Workflow: All (${runs.length})`},
-        {v:'FLAGSHIP', opt:`Flagship Monograph Reproducers (${flagCnt})`, pill:`Flagship (${flagCnt})`},
-        {v:'COHORT', opt:`Cohort Re-Analysis · Splicing, snRNA & Proteomics (${cohortCnt})`, pill:`Cohort Re-Analysis (${cohortCnt})`},
-        {v:'BIOPHYS', opt:`3D Biophysics, Isoforms & PK-PD (${biophysCnt})`, pill:`3D Biophysics & PK-PD (${biophysCnt})`},
-        {v:'SYNTH', opt:`Multi-Omic Triage, Alignment & Synthesis (${synthCnt})`, pill:`Triage & Synthesis (${synthCnt})`}
+        {v:'FLAGSHIP', opt:`Flagship Monographs (${flagCnt})`, pill:`Flagship (${flagCnt})`},
+        {v:'COHORT', opt:`Cohort Re-Analysis (${cohortCnt})`, pill:`Cohort Re-Analysis (${cohortCnt})`},
+        {v:'BIOPHYS', opt:`3D Biophysics & PK-PD (${biophysCnt})`, pill:`3D Biophysics & PK-PD (${biophysCnt})`},
+        {v:'SYNTH', opt:`Triage & Synthesis (${synthCnt})`, pill:`Triage & Synthesis (${synthCnt})`}
       ]
     };
   }
@@ -138,9 +138,9 @@ function getRepFilterDefs(mode){
       lbl: 'Legal Tier:',
       opts: [
         {v:'ALL', opt:`Legal Tier: All (${ds.length})`, pill:`Legal Tier: All (${ds.length})`},
-        {v:'TIER_A_OPEN_REDISTRIBUTABLE', opt:`Tier A · Open Redistributable (${aCnt})`, pill:`Tier A · Open (${aCnt})`},
-        {v:'TIER_B_PUBLISHER_HTTPS_FETCH', opt:`Tier B · Direct Publisher/EuropePMC HTTPS (${bCnt})`, pill:`Tier B · HTTPS (${bCnt})`},
-        {v:'TIER_C_DUA_OR_BASELINE', opt:`Tier C · Registered Synapse Access (${cCnt})`, pill:`Tier C · Synapse (${cCnt})`}
+        {v:'TIER_A_OPEN_REDISTRIBUTABLE', opt:`Tier A · Open (${aCnt})`, pill:`Tier A · Open (${aCnt})`},
+        {v:'TIER_B_PUBLISHER_HTTPS_FETCH', opt:`Tier B · HTTPS (${bCnt})`, pill:`Tier B · HTTPS (${bCnt})`},
+        {v:'TIER_C_DUA_OR_BASELINE', opt:`Tier C · Synapse (${cCnt})`, pill:`Tier C · Synapse (${cCnt})`}
       ]
     };
   }
@@ -273,16 +273,17 @@ function renderReplicationWorkbench(){
     });
     if(!items.some(x=>x.id===selectedRepKey) && items.length) selectedRepKey = items[0].id;
     document.getElementById('rep-count').textContent = `${items.length} / ${DATA_RUNS.length}`;
-    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2.5 font-medium">Run ID</th><th scope="col" class="py-2 px-2 font-medium">Workflow / Monograph</th><th scope="col" class="py-2 px-2 font-medium">Canonical Script</th><th scope="col" class="py-2 px-2 font-medium">Inputs</th></tr>';
+    th.innerHTML = '<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th scope="col" class="py-2 px-2 font-medium whitespace-nowrap">Run ID</th><th scope="col" class="py-2 px-1.5 font-medium">Workflow / Monograph</th><th scope="col" class="py-2 px-1.5 font-medium max-w-[165px]">Canonical Script</th><th scope="col" class="py-2 px-1.5 font-medium text-right whitespace-nowrap">Inputs</th></tr>';
     const emptyRow = '<tr><td colspan="4" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No matching items. <button type="button" data-reset-rep="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>';
     tb.innerHTML = items.length ? items.map(r => {
       const sel = r.id === selectedRepKey;
       const badge = r.flag ? '<span class="px-1 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs mr-1">Flagship</span>' : '';
+      const scriptShort = r.script.split(';')[0].split('/').slice(-1)[0] + (r.script.includes(';') ? ' (+' + (r.script.split(';').filter(Boolean).length - 1) + ')' : '');
       return `<tr data-rep-select="${esc(r.id)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
-        <td class="py-1.5 px-2.5 font-mono font-semibold whitespace-nowrap">${esc(r.id)}</td>
-        <td class="py-1.5 px-2">${badge}<span class="text-[var(--muted-foreground)]">${esc(r.grp)}</span></td>
-        <td class="py-1.5 px-2 font-mono text-xs break-words">${esc(r.script.split(';')[0].split('/').slice(-1)[0])}${r.script.includes(';') ? ' (+' + (r.script.split(';').filter(Boolean).length - 1) + ')' : ''}</td>
-        <td class="py-1.5 px-2 font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">${r.ds ? r.ds.split(';').length + ' DS' : 'Snapshot'}</td>
+        <td class="py-1.5 px-2 font-mono font-semibold whitespace-nowrap">${esc(r.id)}</td>
+        <td class="py-1.5 px-1.5">${badge}<span class="text-[var(--muted-foreground)]">${esc(r.grp)}</span></td>
+        <td class="py-1.5 px-1.5 font-mono text-xs max-w-[165px]" title="${esc(r.script)}"><span class="block truncate">${esc(scriptShort)}</span></td>
+        <td class="py-1.5 px-1.5 font-mono text-xs text-[var(--muted-foreground)] text-right whitespace-nowrap">${r.ds ? r.ds.split(';').length + ' DS' : 'Snapshot'}</td>
       </tr>`;
     }).join('') : emptyRow;
   } else if(repMode === 'datasets'){
@@ -410,6 +411,10 @@ function renderReplicationWorkbench(){
   }
   renderRepSubfilterBar();
   renderRepDag();
+  if(typeof syncResetCta === 'function'){
+    const repFiltered = Boolean(q || fv !== 'ALL' || (repMode === 'trials' && repTrialSort !== 'nct'));
+    syncResetCta('rep-workbench-bar', '[data-reset-rep]', repFiltered);
+  }
   renderRepInspector(items.length === 0);
   if(typeof scrollRowInPane === 'function') scrollRowInPane('rep-tbody', 'tr[data-rep-select="'+selectedRepKey+'"]');
 }
