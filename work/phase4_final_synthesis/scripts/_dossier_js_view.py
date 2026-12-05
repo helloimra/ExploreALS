@@ -685,12 +685,12 @@ function renderSummaryDomainPanels(r){
     const jumpBtn = isFull
       ? `<button type="button" data-jump-intervals="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Inspect in Tab 3 (Splice Windows) &rarr;</button>`
       : (location.protocol !== 'about:' ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#intervals/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs">Inspect Splice Windows in Explorer &rarr;</a>` : '');
-    out += `<div id="sec-cis" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    out += `<div id="sec-cis" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <${subH} class="text-sm font-semibold">GRCh38 Splice-Target Windows (${cisRows.length} Target Window${cisRows.length>1?'s':''})</${subH}>
         ${jumpBtn}
       </div>
-      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <div tabindex="0" role="region" aria-label="GRCh38 Splice-Target Windows table" class="tbl-region overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
         <caption class="sr-only">GRCh38 Splice-Target Windows for ${esc(r.name)}</caption>
         <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th scope="col" class="py-1.5 px-2">Target Window</th><th scope="col" class="py-1.5 px-2">GRCh38 Coordinate</th><th scope="col" class="py-1.5 px-2">Cis-Mechanism</th>
@@ -729,7 +729,7 @@ function renderSummaryDomainPanels(r){
   }
   const subRows = isFull ? DATA_SUB.filter(x => x.par === r.id) : [];
   if(subRows.length){
-    out += `<div id="sec-subunits" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    out += `<div id="sec-subunits" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <${subH} class="text-sm font-semibold">Subunit &amp; Selectivity Gene Dissection (${subRows.length} Genes &middot; NIH IDG TDL &amp; TSA)</${subH}>
         <span class="font-mono text-xs text-[var(--muted-foreground)]">gnomAD v4 LOEUF/pLI &middot; DepMap Chronos &middot; 3D Pocket &amp; Single-Gene Rationale</span>
@@ -786,7 +786,7 @@ function renderSummaryDomainPanels(r){
           <td class="py-1 px-2 font-mono tabular-nums">${dm.b>=0?'+':''}${dm.b.toFixed(3)} <span class="text-[var(--muted-foreground)]">(p=${dm.p<0.001?dm.p.toExponential(1):dm.p.toFixed(3)})</span></td>
         </tr>`;
       }).join('');
-      out += `<div id="sec-nygc" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+      out += `<div id="sec-nygc" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <${subH} class="text-sm font-semibold">NYGC 3-Region Postmortem RNA-Seq Profile: ${esc(gKey)} (${mkExtA('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960','GSE153960')} &middot; ${mkExtA('https://pubmed.ncbi.nlm.nih.gov/36482247/','PMID:36482247')})</${subH}>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">&#9679; Empirical Donor-Level RIN+GC OLS</span>
@@ -811,7 +811,7 @@ function renderSummaryDomainPanels(r){
         }).join('')}</div>
         <details class="rounded bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
           <summary class="cursor-pointer font-mono text-xs text-[var(--link)] flex flex-wrap items-center justify-between gap-2 select-none"><span>Compare All 9 Cryptic-Splicing &amp; APA Candidates Across NYGC Cervical (N=206), Lumbar (N=181) &amp; Motor Cortex (N=120)</span><span class="text-[var(--muted-foreground)]">EALS-034 &ndash; EALS-042 Cross-Region Table</span></summary>
-          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
+          <div tabindex="0" role="region" aria-label="NYGC 3-Region Postmortem RNA-Seq Comparison table" class="tbl-region pt-2 mt-2 border-t border-[var(--card-border)] overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">NYGC 3-Region Postmortem RNA-Seq Comparison Across Nine Cryptic-Splicing and APA Candidates</caption>
               <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
@@ -998,7 +998,7 @@ function renderDossierMain(){
   const evFilterBtn = isFullExplorer
     ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Filter All ${evRows.length} in Tab 4 &rarr;</button>`
     : '';
-  const evTable = evRows.length ? `<div id="sec-ledger" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+  const evTable = evRows.length ? `<div id="sec-ledger" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <${secH} class="text-sm font-semibold">Primary Evidence &amp; Reproducibility Table (${evRows.length} Verified Records)</${secH}>
       <div class="flex items-center gap-2 flex-wrap"><span class="font-mono text-xs text-[var(--muted-foreground)]">Linked Scripts &amp; SHA-256 Checksums &middot; Study-Type Categories</span>${evFilterBtn}</div>
@@ -1006,7 +1006,7 @@ function renderDossierMain(){
     <div class="text-xs text-[var(--muted-foreground)] font-mono leading-relaxed pb-1 border-b border-[var(--card-border)]">
       <strong class="text-[var(--foreground)]">Study Categories:</strong> <span class="text-[var(--success)]">Human RCT / Genetics</span> = Powered Phase 2&ndash;3 RCT or Human ALS Genetics &middot; <span class="text-[var(--primary)]">Human Cohort / PK-PD</span> = Human Tissue/CSF Cohort (N&ge;15) or Clinical PK-PD &middot; <span class="text-[var(--warning)]">In Vitro / 3D or Small-N</span> = Cellular Assay, 3D Structure, or N&lt;15 &middot; <span>Model / Heuristic Prior</span> = Biophysical or Cis-Scan Simulation.
     </div>
-    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+    <div tabindex="0" role="region" aria-label="Primary Evidence and Reproducibility table" class="tbl-region overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
       <caption class="sr-only">Primary Evidence and Reproducibility Records for ${esc(r.name)}</caption>
       <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
         <th scope="col" class="py-1.5 px-2">Primary Source &amp; Accessions</th><th scope="col" class="py-1.5 px-2">Evidence Basis &amp; Study Category</th>
@@ -1051,9 +1051,9 @@ function renderDossierMain(){
   const fromPortBtn = (isFullExplorer && typeof dossierFromPortfolio !== 'undefined' && dossierFromPortfolio)
     ? `<button type="button" data-return-portfolio="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs cursor-pointer">&larr; Triage Table</button>`
     : '';
-  const secJumpBar = `<div class="flex flex-wrap items-center gap-1 pb-1.5 border-b border-[var(--card-border)] text-xs font-mono">
-    <span class="text-[var(--muted-foreground)] mr-0.5">Sections:</span>${jumpSecs.map(([sid, slbl]) => `<button type="button" data-scroll-sec="${sid}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] cursor-pointer">${esc(slbl)}</button>`).join('')}
-  </div>`;
+  const secJumpBar = `<nav aria-label="Report sections" class="sec-toc flex flex-wrap items-center gap-1 text-xs font-mono">
+    <span class="text-[var(--muted-foreground)] mr-0.5">Sections:</span>${jumpSecs.map(([sid, slbl]) => `<a href="#${sid}" data-scroll-sec="${sid}" class="cursor-pointer">${esc(slbl)}</a>`).join('')}
+  </nav>`;
 
   if(!w){
     const isDrop = r.dec === 'DROP';
@@ -1089,7 +1089,7 @@ function renderDossierMain(){
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
       : '';
-    box.innerHTML = `<div id="sec-overview" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    box.innerHTML = `${secJumpBar}<div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap"><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-xs" title="Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Genetic & Pathology Evidence Rank #${r.brk}/${DATA_PORT.length}">Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk}) &middot; ${esc(r.id)}</span> ${decBadge(r.dec, r.id)} <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span> <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs">Structured Triage Dossier</span> ${crowdPill}</div>
@@ -1104,7 +1104,6 @@ function renderDossierMain(){
           <button type="button" data-open-dossier="${nextId}" class="inline-block px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Next candidate (] key)">${esc(nextLbl)} &rarr;</button>
         </div>
       </div>
-      ${secJumpBar}
       ${renderEdgeRibbon(s, r.id)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
         <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-2">
@@ -1122,7 +1121,7 @@ function renderDossierMain(){
         <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1 leading-normal"><div class="text-[var(--muted-foreground)] font-mono">Next Validation &amp; Basis</div><div class="font-mono">${esc(humanizeEnum(r.gate))}</div>${sumPriorLine}</div>
         <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1 leading-normal">${hCell}</div>
       </div>
-      <div id="sec-procon" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div id="sec-procon" tabindex="-1" class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="p-3.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] border-l-4 ${isDrop?'border-l-[var(--muted-foreground)]':'border-l-[var(--success)]'} space-y-2 text-xs">
           <div class="font-mono font-bold ${isDrop?'text-[var(--muted-foreground)]':'text-[var(--success)]'}">${isDrop?'ORIGINATING DISCOVERY / PRECLINICAL SIGNAL':'&#10003; SUPPORTING HUMAN &amp; PRECLINICAL EVIDENCE'}</div>
           ${formatProseParas(s ? s.proves : '', r.id, 'space-y-2')}
@@ -1136,6 +1135,7 @@ function renderDossierMain(){
       <button type="button" data-back-to-top="1" class="px-3 py-1 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">&uarr; Back to Top of Page</button>
       <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${esc(nextLbl)} &rarr;</button>
     </div>`;
+    initDossierScrollspy();
     return;
   }
 
@@ -1155,7 +1155,8 @@ function renderDossierMain(){
   const mGPills = genePortalPills(r.id);
 
   box.innerHTML = `
-    <div id="sec-overview" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    ${secJumpBar}
+    <div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -1176,7 +1177,6 @@ function renderDossierMain(){
           <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Next candidate (] key)' : 'Next monograph (] key)'}">${esc(nextLbl)} &rarr;</button>
         </div>
       </div>
-      ${secJumpBar}
       ${renderEdgeRibbon(s, r.id)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
         <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-2">
@@ -1207,12 +1207,12 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-cascade" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
+    <div id="sec-cascade" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Pathogenic Mechanism &amp; Modality Rationale</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Steps 1&ndash;3: Pathogenic Cascade &rarr; Step 4: Intervention</span></div>
       ${renderCausalGrid(w.causal, r.id)}
     </div>
 
-    <div id="sec-evidence-viz" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+    <div id="sec-evidence-viz" tabindex="-1" class="grid grid-cols-1 xl:grid-cols-12 gap-3">
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap"><${secH} class="text-sm font-semibold">Multi-Cohort Quantitative Evidence</${secH}><span class="font-mono text-xs text-[var(--muted-foreground)]">Scale-Separated Tracks &middot; Empirical Data vs. Modeled Estimates</span></div>
         ${renderEvidenceMatrix(w.ev_matrix, r.id)}
@@ -1225,7 +1225,7 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-safety" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+    <div id="sec-safety" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <${secH} class="text-sm font-semibold">Target Safety Assessment (TSA) &amp; 3D Structural Profile</${secH}>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-8 space-y-2.5">
@@ -1243,7 +1243,7 @@ function renderDossierMain(){
       </div>
     </div>
 
-    <div id="sec-5rs" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div id="sec-5rs" tabindex="-1" class="grid grid-cols-1 md:grid-cols-2 gap-3">
       ${w.sections.map(([st,body])=>{
         const sp = String(st).split(': ');
         const hdrHtml = sp.length === 2 ? `<span class="font-mono text-xs text-[var(--primary)]">${esc(sp[0])}:</span> ${esc(sp[1])}` : esc(st);
@@ -1259,5 +1259,51 @@ function renderDossierMain(){
       <button type="button" data-back-to-top="1" class="px-3 py-1 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">&uarr; Back to Top of Page</button>
       <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${esc(nextLbl)} &rarr;</button>
     </div>`;
+  initDossierScrollspy();
+}
+
+function initDossierScrollspy(){
+  if(typeof document === 'undefined' || typeof window === 'undefined') return;
+  if(window._mwgSecObs){ try { window._mwgSecObs.disconnect(); } catch(_e) {} window._mwgSecObs = null; }
+  const toc = document.querySelector('#d-content .sec-toc');
+  if(!toc) return;
+  const links = Array.from(toc.querySelectorAll('a[href^="#sec-"]'));
+  if(!links.length) return;
+  const supportsStg = Boolean(window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto'));
+  if(supportsStg){
+    const syncAria = () => {
+      const cur = toc.querySelector('a:target-current') || links[0];
+      links.forEach(a => a.setAttribute('aria-current', a === cur ? 'true' : 'false'));
+    };
+    syncAria();
+    if(!window._mwgStgBound){
+      window._mwgStgBound = true;
+      document.addEventListener('scrollend', () => {
+        const t = document.querySelector('#d-content .sec-toc');
+        if(!t) return;
+        const ls = Array.from(t.querySelectorAll('a[href^="#sec-"]'));
+        const c = t.querySelector('a:target-current') || ls[0];
+        ls.forEach(a => a.setAttribute('aria-current', a === c ? 'true' : 'false'));
+      });
+    }
+    return;
+  }
+  if(typeof IntersectionObserver === 'undefined') return;
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const setAct = id => {
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('target-current', on);
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  };
+  if(secs.length) setAct(secs[0].id);
+  const obs = new IntersectionObserver(entries => {
+    for(const ent of entries){
+      if(ent.isIntersecting){ setAct(ent.target.id); break; }
+    }
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+  secs.forEach(s => obs.observe(s));
+  window._mwgSecObs = obs;
 }
 """

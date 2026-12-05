@@ -304,6 +304,11 @@ function initSandboxes(){
       <label class="block"><span>Target Hazard Ratio (HR): <strong id="sb-m-hr-val" class="font-mono">0.70</strong></span><input id="sb-m-hr" aria-label="Target hazard ratio" type="range" min="0.52" max="0.80" step="0.01" value="0.70" class="w-full mt-0.5"/></label>
       <label class="block"><span>Control Event Probability P0(T) &middot; Censoring 5% &middot; Lumbar-Puncture Yield 78.6%: <strong id="sb-m-p0-val" class="font-mono">0.41</strong></span><input id="sb-m-p0" aria-label="Control cumulative mortality P0" type="range" min="0.22" max="0.50" step="0.01" value="0.41" class="w-full mt-0.5"/></label>
       <div id="sb-m-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
+      <div class="pt-1 flex flex-wrap items-center justify-between gap-1.5">
+        <button id="sb-mc-btn" type="button" data-run-mc-power="1" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--card)] text-[var(--link)] font-mono text-xs cursor-pointer">Run 8,192-Trial Monte Carlo (WebGPU / CPU)</button>
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">Modeled check</span>
+      </div>
+      <div id="sb-mc-out" role="status" aria-live="polite" class="hidden p-2 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
     </div>`;
   updateSandboxes();
 }
@@ -349,5 +354,182 @@ function updateSandboxes(){
   const nScrLp = Math.ceil(nRand / (173 / 220));
   const nScrInit = Math.ceil(nRand / (173 / 304));
   document.getElementById('sb-m-out').innerHTML = `<div>Required Deaths (80% power, two-sided &alpha;=0.05): <strong class="text-[var(--primary)]">${dReq}</strong> (critical HR=${hrCrit.toFixed(3)})</div><div>Pooled Event Rate: <strong>${(100*pbar).toFixed(1)}%</strong> &rarr; Randomized N = <strong>${nRand}</strong></div><div class="text-[var(--muted-foreground)]">Lumbar-Puncture Yield (173/220 = 78.6%): <strong>${nScrLp}</strong> &middot; Initial Screen (173/304 = 56.9%): <strong>${nScrInit}</strong></div>`;
+}
+
+let mcGpuRes = undefined;
+let mcRunning = false;
+
+async function getMcGpuResources(){
+  if(mcGpuRes !== undefined) return mcGpuRes;
+  if(typeof navigator === 'undefined' || !('gpu' in navigator)){ mcGpuRes = null; return null; }
+  try {
+    const adapter = await navigator.gpu.requestAdapter();
+    if(!adapter){ mcGpuRes = null; return null; }
+    const device = await adapter.requestDevice();
+    device.addEventListener('uncapturederror', () => { if(mcGpuRes && mcGpuRes.device === device){ try{ device.destroy(); }catch(_e){} mcGpuRes = null; } });
+    device.lost.then(info => { if(info && info.reason !== 'destroyed' && mcGpuRes && mcGpuRes.device === device) mcGpuRes = null; });
+    const wgSize = 64;
+    const shader = device.createShaderModule({
+      code: `
+        struct Params { count: u32, nArm: u32, seed: u32, _pad: u32, lam0: f32, lam1: f32, keepProb: f32, zCrit: f32 };
+        @group(0) @binding(0) var<uniform> params: Params;
+        @group(0) @binding(1) var<storage, read_write> outSig: array<f32>;
+        fn lcg(s: ptr<function, u32>) -> f32 {
+          *s = (*s) * 1664525u + 1013904223u;
+          return (f32((*s) >> 8u) + 0.5) / 16777216.0;
+        }
+        @compute @workgroup_size(${wgSize})
+        fn main(@builtin(global_invocation_id) id: vec3u, @builtin(num_workgroups) groups: vec3u) {
+          let i = id.x + id.y * groups.x * ${wgSize}u;
+          if (i >= params.count) { return; }
+          var st = params.seed ^ (i * 747796405u + 2891336453u);
+          var d0: f32 = 0.0; var s0: f32 = 0.0;
+          var d1: f32 = 0.0; var s1: f32 = 0.0;
+          for (var k: u32 = 0u; k < params.nArm; k++) {
+            let u0 = lcg(&st); let c0 = lcg(&st);
+            let t0 = -log(u0) / params.lam0;
+            let cens0 = select(1.0, lcg(&st), c0 > params.keepProb);
+            if (t0 <= cens0) { d0 += 1.0; s0 += t0; } else { s0 += cens0; }
+            let u1 = lcg(&st); let c1 = lcg(&st);
+            let t1 = -log(u1) / params.lam1;
+            let cens1 = select(1.0, lcg(&st), c1 > params.keepProb);
+            if (t1 <= cens1) { d1 += 1.0; s1 += t1; } else { s1 += cens1; }
+          }
+          var hit: f32 = 0.0;
+          if (d0 >= 1.0 && d1 >= 1.0 && s0 > 0.0 && s1 > 0.0) {
+            let logHr = log((d1 / s1) / (d0 / s0));
+            let se = sqrt(1.0 / d0 + 1.0 / d1);
+            if (abs(logHr / se) >= params.zCrit) { hit = 1.0; }
+          }
+          outSig[i] = hit;
+        }
+      `
+    });
+    const pipeline = await device.createComputePipelineAsync({ layout: 'auto', compute: { module: shader, entryPoint: 'main' } });
+    mcGpuRes = { device, pipeline, wgSize };
+    return mcGpuRes;
+  } catch(_e) {
+    mcGpuRes = null;
+    return null;
+  }
+}
+
+async function runMcOnGpu(res, count, nArm, lam0, lam1, keepProb, zCrit){
+  const { device, pipeline, wgSize } = res;
+  const bytes = count * 4;
+  const maxB = Math.min(device.limits.maxBufferSize, device.limits.maxStorageBufferBindingSize);
+  if(bytes > maxB) throw new Error('Exceeds GPU buffer limit');
+  device.pushErrorScope('out-of-memory');
+  device.pushErrorScope('validation');
+  const paramsBuf = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  const outBuf = device.createBuffer({ size: bytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+  const stageBuf = device.createBuffer({ size: bytes, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+  const bindGroup = device.createBindGroup({
+    layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: paramsBuf } }, { binding: 1, resource: { buffer: outBuf } }]
+  });
+  const valErr = await device.popErrorScope();
+  const oomErr = await device.popErrorScope();
+  if(valErr || oomErr){ paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy(); throw new Error('GPU alloc failed'); }
+  const ab = new ArrayBuffer(32);
+  const u32 = new Uint32Array(ab);
+  const f32 = new Float32Array(ab);
+  u32[0] = count; u32[1] = nArm; u32[2] = 20261204; u32[3] = 0;
+  f32[4] = lam0; f32[5] = lam1; f32[6] = keepProb; f32[7] = zCrit;
+  device.queue.writeBuffer(paramsBuf, 0, ab);
+  const groups = Math.ceil(count / wgSize);
+  const gx = Math.min(groups, device.limits.maxComputeWorkgroupsPerDimension);
+  const gy = Math.ceil(groups / gx);
+  device.pushErrorScope('validation');
+  const enc = device.createCommandEncoder();
+  const pass = enc.beginComputePass();
+  pass.setPipeline(pipeline);
+  pass.setBindGroup(0, bindGroup);
+  pass.dispatchWorkgroups(gx, gy);
+  pass.end();
+  enc.copyBufferToBuffer(outBuf, 0, stageBuf, 0, bytes);
+  device.queue.submit([enc.finish()]);
+  const runErr = await device.popErrorScope();
+  if(runErr){ paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy(); throw new Error('GPU submit failed'); }
+  await stageBuf.mapAsync(GPUMapMode.READ);
+  const vals = new Float32Array(stageBuf.getMappedRange().slice(0));
+  stageBuf.unmap();
+  paramsBuf.destroy(); outBuf.destroy(); stageBuf.destroy();
+  return vals;
+}
+
+async function runMcOnCpuChunked(count, nArm, lam0, lam1, keepProb, zCrit){
+  const out = new Float32Array(count);
+  const chunk = 1024;
+  for(let start = 0; start < count; start += chunk){
+    const end = Math.min(count, start + chunk);
+    for(let i = start; i < end; i++){
+      let st = (20261204 ^ (Math.imul(i, 747796405) + 2891336453)) >>> 0;
+      const nextU = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return ((st >>> 8) + 0.5) / 16777216; };
+      let d0 = 0, s0 = 0, d1 = 0, s1 = 0;
+      for(let k = 0; k < nArm; k++){
+        const t0 = -Math.log(nextU()) / lam0;
+        const c0 = nextU() > keepProb ? nextU() : 1.0;
+        if(t0 <= c0){ d0++; s0 += t0; } else { s0 += c0; }
+        const t1 = -Math.log(nextU()) / lam1;
+        const c1 = nextU() > keepProb ? nextU() : 1.0;
+        if(t1 <= c1){ d1++; s1 += t1; } else { s1 += c1; }
+      }
+      if(d0 >= 1 && d1 >= 1 && s0 > 0 && s1 > 0){
+        const logHr = Math.log((d1 / s1) / (d0 / s0));
+        const se = Math.sqrt(1 / d0 + 1 / d1);
+        out[i] = Math.abs(logHr / se) >= zCrit ? 1 : 0;
+      }
+    }
+    if(end < count) await new Promise(r => setTimeout(r, 0));
+  }
+  return out;
+}
+
+async function runMirocalsMonteCarlo(){
+  if(mcRunning) return;
+  const outEl = document.getElementById('sb-mc-out');
+  const btn = document.getElementById('sb-mc-btn');
+  if(!outEl) return;
+  const hr = parseFloat((document.getElementById('sb-m-hr')||{}).value || '0.70');
+  const p0 = parseFloat((document.getElementById('sb-m-p0')||{}).value || '0.41');
+  const dReq = Math.ceil(Math.pow(1.959964 + 0.841621, 2) / (0.25 * Math.pow(Math.log(hr), 2)));
+  const p1 = 1 - Math.pow(1 - p0, hr);
+  const pbar = 0.5 * (p0 + p1);
+  const nRand = 2 * Math.ceil(dReq / (2 * pbar * 0.95));
+  const nArm = Math.max(10, Math.round(nRand / 2));
+  const lam0 = -Math.log(1 - p0);
+  const lam1 = hr * lam0;
+  const count = 8192;
+  mcRunning = true;
+  if(btn) btn.textContent = 'Running 8,192 trials...';
+  outEl.classList.remove('hidden');
+  outEl.textContent = 'Simulating 8,192 two-arm survival trials...';
+  const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  let engine = 'CPU Fallback (Chunked)';
+  let vals = null;
+  try {
+    const gpu = await getMcGpuResources();
+    if(gpu){
+      try {
+        vals = await runMcOnGpu(gpu, count, nArm, lam0, lam1, 0.95, 1.959964);
+        engine = 'WebGPU Compute';
+      } catch(_e) {
+        try { gpu.device.destroy(); } catch(_d) {}
+        mcGpuRes = null;
+      }
+    }
+    if(!vals) vals = await runMcOnCpuChunked(count, nArm, lam0, lam1, 0.95, 1.959964);
+    let hits = 0;
+    for(let i = 0; i < vals.length; i++) hits += vals[i];
+    const simPow = 100 * hits / count;
+    const ms = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0;
+    outEl.innerHTML = `<div><strong class="text-[var(--foreground)]">Simulated Power (8,192 trials, N=${nRand}, HR=${hr.toFixed(2)}):</strong> <strong class="text-[var(--primary)]">${simPow.toFixed(1)}%</strong> (analytical target: 80.0%)</div><div>Engine: <span class="text-[var(--success)]">${engine}</span> &middot; ${ms.toFixed(1)} ms &middot; Modeled exponential survival check (5% dropout)</div>`;
+  } catch(_err) {
+    outEl.textContent = 'Monte Carlo check unavailable in this runtime.';
+  } finally {
+    mcRunning = false;
+    if(btn) btn.textContent = 'Run 8,192-Trial Monte Carlo (WebGPU / CPU)';
+  }
 }
 """
