@@ -31,6 +31,9 @@ DIRECT_SINGLE_FILE_HTTPS: dict[str, str] = {
     "DS_PDB_3NMR": "https://files.rcsb.org/download/3NMR.cif",
     "DS_AF_Q8N6W0": "https://alphafold.ebi.ac.uk/files/AF-Q8N6W0-F1-model_v6.cif",
     "DS_AF_Q99615": "https://alphafold.ebi.ac.uk/files/AF-Q99615-F1-model_v6.cif",
+    "DS_ZENODO_17467446": "https://zenodo.org/records/17467446/files/Loops_count_matrix.zip?download=1",
+    "DS_ZENODO_22701437": "https://zenodo.org/records/22701437/files/bed.7z?download=1",
+    "DS_PXD043641_KONIG": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70243-3/MediaObjects/41467_2026_70243_MOESM3_ESM.xlsx",
 }
 
 DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {

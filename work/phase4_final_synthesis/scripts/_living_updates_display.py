@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (56 rows, 15 releases).
+"""Clean display projection for Living Research Log entries (66 rows, 16 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.7.0",
+        "dt": "2026-12-05",
+        "scope": "REGISTRY_GATE",
+        "badge": "226 Trials · 55 Datasets",
+        "summary": "Expanded the clinical trials ledger (208\u2192226 ClinicalTrials.gov records plus 4 regional trials), added the NEALS CSF participant-overlap group (16th cluster) and 8 open datasets (47\u219255), checked 744 cited publications for retractions and errata, and logged 10 multi-omic reviews.",
+    },
     {
         "tag": "v2.6.0",
         "dt": "2026-12-04",
@@ -116,6 +123,116 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-05-10": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Clinical Trials Ledger Expanded to 226 Trials; Dual STMN2 ASO Crowding",
+        "dlt": ["208\u2192226 NCTs", "Dual STMN2 ASO", "+4 Regional Trials"],
+        "tk": "Added 18 enrolled or active ClinicalTrials.gov ALS trials (208 to 226 NCTs; excluding 4 zero-enrollment stubs) plus 4 net-new regional interventional trials and 1 German-EU cross-registration. Biogen SEC filings confirm Biogen/Ionis BIIB147 (NCT07855211, recruiting as of Dec 2026) as a second intrathecal STMN2 ASO alongside QRL-201 on EALS-002, alongside debamestrocel, sotuletinib, and corticotropin benchmarks.",
+        "plbl": "Prior 208-Trial & Single-ASO View",
+        "sv": [
+            "Expanded 226-Trial Registry & Dual STMN2 ASO Crowding (QRL-201 + BIIB147)",
+            "OpenTargets 61-Drug Review & 9-Registry International Trial Sweep",
+        ],
+    },
+    "UPD-2026-12-05-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Symmetric Five-Gene Screen Holds Portfolio at 57; SPTLC1 and TMEM175 Watches",
+        "dlt": ["0/5 Promoted", "57 Hypotheses Held", "SPTLC1 & TMEM175"],
+        "tk": "Symmetric genetics, stoichiometry, and safety screening across five primary candidates returned 0/5 unconditional additions, holding the portfolio at 57 hypotheses with zero falsifications. Designated SPTLC1 (Mendelian GoF ALS + LTX-002 trial, gated by DepMap -0.734 and spinal stoichiometry) and TMEM175 (bi-directional ALS and Parkinson's alleles, sub-5e-8 GWAS) as top non-splicing watches.",
+        "plbl": "Prior Unscreened Watchlist Candidates",
+        "sv": [
+            "Five-Gene Symmetric Triage: SPTLC1 & TMEM175 Top Off-Portfolio Watches",
+            "SETD5, OTUB2, NECAB2, iMN-Selective Gating & Net-New 2026 Literature",
+        ],
+    },
+    "UPD-2026-12-05-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Protective Neuroimmune Clearance Trade-Off, C9orf72 R-Loops, and Upstream TDP-43 Mechanisms",
+        "dlt": ["TBK1\u2192PSMB8 Risk", "+2 CC BY Datasets", "R-Loop Nulls"],
+        "tk": "Sakai et al. 2026 (PMID:42834122) showed neuronal TBK1-STING-IFN-beta-IFNAR/JAK-PSMB8 clears monomeric TDP-43, adding a protective-immunity counter-screen on EALS-053 CGAS and EALS-019 JAK1/TYK2. Registered Konig CRISPRi (PXD043641; AD with TDP-43 pathology) and Zenodo 22701437 DRIP-seq (99.47% matched RNase H specificity, null C9orf72 disease contrasts).",
+        "plbl": "Prior Unidirectional Neuroimmune Framing",
+        "sv": [
+            "Protective TBK1-IFN-beta-PSMB8 Clearance Trade-Off Across cGAS, JAK1/TYK2 & Konig CRISPRi",
+            "C9orf72 R-Loop DRIP-Seq Nulls & Dual-Polarity Upstream TDP-43/FUS Mechanisms",
+        ],
+    },
+    "UPD-2026-12-05-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Biomarker Assay Physics, Co-Pathology Event Sensitivity, and Trial Methodology Benchmarks",
+        "dlt": ["+30-65% Modeled", "1\u21923 Draws N 23\u219212", "PRO-ACT N=1,388"],
+        "tk": "Log-normal blood-NfL models show 3 draws per timepoint cut Phase 2a sample size per arm from 23 to 12-15 while maintaining a strict blood-NfL versus CSF-pNfH firewall (6.566x Simoa-to-Elecsys scaling). Modeled amyloid-beta and alpha-synuclein mixture sensitivity bounds EALS-031 Phase 3 event inflation at +30.0% to +65.2% (noting MIROCALS did not exclude co-pathology), alongside PRO-ACT placebo AE rates and Piemonte decline shapes.",
+        "plbl": "Prior Unadjusted Single-Draw Sizing",
+        "sv": [
+            "Blood-NfL Multi-Draw Power, ECLIA Scaling & Modeled Co-Pathology Event Sensitivity",
+            "PRO-ACT Placebo Adverse-Event Rates (N=1,388) & Piemonte Trajectory Phenotypes",
+        ],
+    },
+    "UPD-2026-12-05-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Unimodal CSF Continuum, NEALS Overlap Cluster, and Vascular IL1RL1 Checks",
+        "dlt": ["15\u219216 Overlap Groups", "Dip p=0.29-0.86", "NPTX2 p=0.001"],
+        "tk": "Proposed discrete CSF alpha/beta subtypes collapse to a unimodal blood-CSF barrier plasma-transudation continuum across 4 ALS strata (Hartigan dip p=0.292-0.859) and healthy controls (AUC=0.803-0.878). Registered the NEALS CSF participant-overlap group (16th cluster) and PXD035026 longitudinal synaptic slopes (NPTX2 p=0.001, VGF p=0.002), preserving EALS-007's unproven Tier 3 status.",
+        "plbl": "Prior Discrete CSF Subtype Hypothesis",
+        "sv": [
+            "Unimodal CSF Blood-CSF Barrier Continuum & NEALS CSF Overlap / PXD035026 Registration",
+            "Rapid-Autopsy Upper Motor Neuron RNA-Seq & Vascular IL1RL1 Checks",
+        ],
+    },
+    "UPD-2026-12-05-05": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Four Seeded-TDP-43, Aggregate, Neurite, and Compartment Proteomics Cohorts Reanalyzed",
+        "dlt": ["+4 PRIDE Datasets", "PXD061429 Quarantined", "G2E3 0/6 MS"],
+        "tk": "Reanalyzed 4 open PRIDE proteomics cohorts without missing-not-at-random imputation, confirming seeded TDP-43 STMN2 loss (PXD058981), neurite enrichment across 13 portfolio genes (PXD054548), and cytoplasmic shifts (PXD063188). Quarantined PXD061429 for TARDBP bait failure (0 Edinburgh overlap) and gated G2E3 SSOs on targeted MS after 0/6 untargeted shotgun detection.",
+        "plbl": "Prior Unstaged Seeded/Compartment Proteomes",
+        "sv": [
+            "Seeded TDP-43, Neurite Local-Translation & Nucleo-Cytoplasmic Partitioning",
+            "PXD061429 Bait-Failure Quarantine & EALS-015 G2E3 Shotgun-MS Detectability Ceiling",
+        ],
+    },
+    "UPD-2026-12-05-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Tier-2 Intrathecal ASO Delivery, NDEV Detection Physics, and Kv7 Gaps",
+        "dlt": ["8.536:1 Mg/Ca Margin", "12/120 NDEV LoD95", "CpG=1 STMN2 Only"],
+        "tk": "Exact stoichiometry confirms an 8.536:1 divalent-cation margin at 9 mg/5 mL, proving chronic CSF neuroinflammation rather than acute chelation bounds multiplex ASO doses (sole CpG=1 motif on STMN2). Poisson NDEV modeling clears LoD>=95% in only 12/120 modeled assay scenarios, while all 4 clinical Kv7 openers lack peer-reviewed W236L mutagenesis.",
+        "plbl": "Prior Unquantified IT-ASO & NDEV Bounds",
+        "sv": [
+            "Tier-2 Intrathecal ASO Stoichiometry, CpG Mapping & NDEV Poisson Ceilings",
+            "57-Hypothesis Splicing Closure & Clinical Kv7 Opener W236L Mutagenesis Gaps",
+        ],
+    },
+    "UPD-2026-12-05-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SARM1 Dimer-to-Octamer Allosteric Washout Bounds State-Neutral and T-Lock Kinetics",
+        "dlt": ["0.0 h T-Lock Dwell", "163.2 h BEXi Dwell", "SLC25A51-NAMPT 3/3"],
+        "tk": "Modeled dimer-to-octamer MWC washout extrapolation (48 parameter regimes, from Ro n=2 fit L=73 +/- 71) shows 0.0 h paradoxical dwell for ARM-TIR T-locks and theoretical state-neutral c=1.0 scaffolds (pure 2-state MWC identity; human washout unmeasured) versus 163.2 h BEXi median dwell across 28 viable regimes, with a 3.13% n=2 T-lock floor at catastrophic 1:1 stress.",
+        "plbl": "Prior Dimeric-Only SARM1 Allosteric Fit",
+        "sv": [
+            "Cooperative Dimer-to-Octamer Washout Bounds & Counterbalancing T-Lock Residual Floor",
+            "NYGC Multi-Region SLC25A51-SARM1 & SLC25A51-NAMPT Co-Expression Check",
+        ],
+    },
+    "UPD-2026-12-05-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Cross-Ancestry Fine-Mapping Downgrades SARM1 eQTL and Gates chr14q12 Dissection",
+        "dlt": ["SARM1 FDR=0.21", "CD247 H4=0.078", "chr14q12 AFR r2=0.24"],
+        "tk": "Unified 9-region NYGC fine-mapping downgrades lateral motor cortex SARM1 cis-eQTL (PP.H4=0.9712 fails initial cis-eQTL FDR threshold q=0.2099; 0/5 regionally FDR-passing chr17q11.2 genes colocalize in spinal cord) and confirms null CNS CD247 colocalization (PP.H4=0.07755). Preserves EALS-015 intact in Tier 3, gating G2E3 SSOs on targeted MS plus paired CRISPRi/CRISPRa.",
+        "plbl": "Prior Unfiltered Cortical SARM1 eQTL",
+        "sv": [
+            "SARM1 Cortical eQTL Initial-FDR Downgrade & Null Bulk CNS CD247 Colocalization",
+            "chr14q12 Cross-Ancestry LD Drop, EALS-015 Gating & Zenodo 17467446 Hi-C Review",
+        ],
+    },
+    "UPD-2026-12-05-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Retraction and Errata Review Across 744 Citations Confirms Zero New Retractions",
+        "dlt": ["744 Citations Reviewed", "0 New Retractions", "5 Errata Locked"],
+        "tk": "Sweeping all 744 unique citations confirmed 0 unexpected retractions and 0 expressions of concern. Full-text inspection of 16 recent PubMed ErratumIn notices locked all 5 substantive corrections (including DEVOTE nusinersen NfL PMID:42026265 and CD98hc shuttle PMID:41986322) and flagged 7 paywalled stubs for priority manual review.",
+        "plbl": "Prior Unswept 725-PMID Citation Lock",
+        "sv": [
+            "744-PMID Retraction Sweep & Five Substantive 2025-2026 Erratum Notices Locked",
+            "Seven Paywalled Erratum Stubs Flagged With Priority Active-Portfolio Checks",
+        ],
+    },
     "UPD-2026-12-04-09": {
         "sc": "REGISTRY_GATE",
         "shdr": "Global Clinical Trials Ledger Expanded to 208 Trials; Halt and Futility Updates",

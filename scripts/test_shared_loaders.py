@@ -3444,7 +3444,562 @@ def main() -> None:
         _rep77_ok = _cwo65.audit_work_outputs(_r77, scope="active")
         assert _rep77_ok["passed"], _rep77_ok["errors"]
 
-    print("PASS: All 77 v0.6.19 shared-loader, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+    # 78. Wave 1 v2.7 Guards: Phase 12+ STATUS_DIGEST_WORKFLOW_TOKEN_LEAK (Gate-0 / Gate C#) & CITATION_MISSING_DOI
+    with _tf65.TemporaryDirectory() as _td78:
+        _r78 = Path(_td78)
+        (_r78 / "schemas").mkdir(parents=True, exist_ok=True)
+        _lk78 = _json65.loads(_json65.dumps(_cur_lk65))
+        _lk78.setdefault("pmids", {})["34873335"] = {
+            "title": "Common and rare variant association analyses in amyotrophic lateral sclerosis identify 15 risk loci with distinct genetic architectures and neuron-specific biology.",
+            "first_author": "van Rheenen W",
+            "journal": "Nat Genet",
+            "pubdate": "2021 Dec",
+        }
+        (_r78 / "schemas" / "verified_citations_lock.json").write_text(_json65.dumps(_lk78), encoding="utf-8")
+        _out78 = _r78 / "work" / "phase12_test78" / "outputs" / "wave1_test78.json"
+        _out78.parent.mkdir(parents=True, exist_ok=True)
+        _base78 = {
+            "_meta": {"script": "01_test78.py", "controls_passed": True},
+            "study_design_context": {
+                "source_coverage": "SYNTH",
+                "cohort_arm_reconciliation": "test",
+                "preanalytical_and_demographic_asymmetries": "none",
+                "published_benchmark_target": "t78",
+            },
+            "calibration_gate": {
+                "synthetic_self_test_passed": True,
+                "synthetic_self_test_summary": {"passed": True},
+                "published_benchmark_passed": True,
+                "published_benchmark_summary": {"ok": True},
+            },
+            "citations_verified": {
+                "PMID:34873335": {
+                    "pmid": "34873335",
+                    "title": _lk78["pmids"]["34873335"]["title"],
+                    "first_author": _lk78["pmids"]["34873335"]["first_author"],
+                    "journal": _lk78["pmids"]["34873335"]["journal"],
+                    "pubdate": _lk78["pmids"]["34873335"]["pubdate"],
+                    "year": 2021,
+                    "doi": "",
+                }
+            },
+            "status_digest": {"a": 1, "b": 2, "c": 3, "summary": "PMID:34873335 fails Gate-0 FDR and Gate C2 symmetry."},
+            "sanity_checks": {"ok": True},
+            "contradictions_and_exclusions": {
+                "adjusted_nulls": ["none"],
+                "opposite_or_companion_arms": [],
+                "unmeasured_denominators": [],
+                "status_downgrades": [],
+                "confounding_notes": [],
+            },
+        }
+        _out78.write_text(_json65.dumps(_base78), encoding="utf-8")
+        _rep78_bad = _cwo65.audit_work_outputs(_r78, scope="active")
+        assert not _rep78_bad["passed"]
+        assert any("CITATION_MISSING_DOI" in e for e in _rep78_bad["errors"]), _rep78_bad["errors"]
+        assert any("STATUS_DIGEST_WORKFLOW_TOKEN_LEAK" in e and "Gate-0" in e for e in _rep78_bad["errors"]), _rep78_bad["errors"]
+
+        # Fixing Gate-0 alone must still catch Gate C2!
+        _base78["status_digest"]["summary"] = "PMID:34873335 passes cis-eQTL FDR under Gate C2 symmetry."
+        _base78["citations_verified"]["PMID:34873335"]["doi"] = "10.1038/s41588-021-00973-1"
+        _out78.write_text(_json65.dumps(_base78), encoding="utf-8")
+        _rep78_gate2 = _cwo65.audit_work_outputs(_r78, scope="active")
+        assert not _rep78_gate2["passed"]
+        assert any("STATUS_DIGEST_WORKFLOW_TOKEN_LEAK" in e and "Gate C2" in e for e in _rep78_gate2["errors"]), _rep78_gate2["errors"]
+        assert not any("CITATION_MISSING_DOI" in e for e in _rep78_gate2["errors"]), _rep78_gate2["errors"]
+
+        # Clean summary + populated DOI MUST PASS!
+        _base78["status_digest"]["summary"] = "PMID:34873335 passes cis-eQTL FDR with plain biological wording."
+        _out78.write_text(_json65.dumps(_base78), encoding="utf-8")
+        _rep78_ok = _cwo65.audit_work_outputs(_r78, scope="active")
+        assert _rep78_ok["passed"], _rep78_ok["errors"]
+
+    # 79. Rule-hygiene audit + finite-df exact non-central-t MDE80 + allosteric/toxic-GoF inhibitor ballot path
+    from carbon_als.io_guards import (
+        compute_mde_80 as _mde79,
+        evaluate_candidate_ballot_row as _ecbr79,
+    )
+
+    _mde_asymp = _mde79(1.0)
+    _mde_df8 = _mde79(1.0, df=8)
+    _mde_df30 = _mde79(1.0, df=30)
+    _mde_df100k = _mde79(1.0, df=100_000)
+    assert _mde_asymp is not None and _mde_df8 is not None and _mde_df30 is not None and _mde_df100k is not None
+    assert _mde_df8 > _mde_df30 > _mde_asymp, (_mde_df8, _mde_df30, _mde_asymp)
+    assert 3.15 < _mde_df8 < 3.35, f"Unexpected df=8 exact non-central t MDE80: {_mde_df8}"
+    assert abs(_mde_df100k - _mde_asymp) < 0.002, (_mde_df100k, _mde_asymp)
+    # Extreme low-df / high-power quadrature fallback (must NEVER hit scipy.stats.nct NaN) + tiny SE non-zero preservation
+    _mde_df1 = _mde79(1.0, df=1)
+    _mde_df2_p99 = _mde79(1.0, df=2, power=0.99)
+    _mde_tiny = _mde79(1e-5, df=8)
+    assert _mde_df1 is not None and _mde_df1 > 10.0, _mde_df1
+    assert _mde_df2_p99 is not None and _mde_df2_p99 > 8.0, _mde_df2_p99
+    assert _mde_tiny is not None and 3.0e-5 < _mde_tiny < 3.5e-5, _mde_tiny
+    assert _mde79(0.0, df=8) == 0.0
+    for _bad_kw79 in (dict(se=1.0, df=0), dict(se=True, df=8), dict(se=1.0, df=True)):
+        try:
+            _mde79(**_bad_kw79)  # type: ignore[arg-type]
+            raise AssertionError(f"Expected ValueError for {_bad_kw79}")
+        except ValueError as _exc79a:
+            assert "INVALID_" in str(_exc79a), _exc79a
+
+    # Allosteric/toxic-GoF inhibitor (e.g., SARM1 with neuronal-loss bulk mRNA drop) passes ONLY when verified
+    _bal_allo_unverified = _ecbr79(
+        candidate="DEMO_ALLO",
+        modality="small_molecule_inhibition",
+        gwas_p=1.0e-10,
+        replication_same_sign=True,
+        ld_or_mhc_resolved=True,
+        plof_polarity_concordant=True,
+        cns_beta=-0.25,
+        cns_p=0.01,
+        functional_or_allosteric_activation_verified=False,
+        safety_and_oe_controls_clear=True,
+        primary_source_verified_open=True,
+    )
+    assert _bal_allo_unverified["eligible"] is False and _bal_allo_unverified["gates"]["human_cns_pathology_consistent"] is False
+    _bal_allo_verified = _ecbr79(
+        candidate="DEMO_ALLO",
+        modality="small_molecule_inhibition",
+        gwas_p=1.0e-10,
+        replication_same_sign=True,
+        ld_or_mhc_resolved=True,
+        plof_polarity_concordant=True,
+        cns_beta=-0.25,
+        cns_p=0.01,
+        functional_or_allosteric_activation_verified=True,
+        safety_and_oe_controls_clear=True,
+        primary_source_verified_open=True,
+    )
+    assert _bal_allo_verified["eligible"] is True and _bal_allo_verified["gates"]["human_cns_pathology_consistent"] is True
+
+    # Modality rubric alignment: "toxic_gof_knockdown" -> LOF_INHIBITION_RUBRIC; "splice_restoration" -> SPLICE_BLOCK_OR_MODULATION_RUBRIC
+    _bal_tgof_kd = _ecbr79(
+        candidate="DEMO_TGOF_KD",
+        modality="toxic_gof_knockdown",
+        gwas_p=1.0e-10,
+        replication_same_sign=True,
+        ld_or_mhc_resolved=True,
+        plof_polarity_concordant=True,
+        cns_beta=-0.10,
+        cns_p=0.40,
+        functional_or_allosteric_activation_verified=True,
+        safety_and_oe_controls_clear=True,
+        primary_source_verified_open=True,
+    )
+    assert _bal_tgof_kd["rubric_mode"] == "LOF_INHIBITION_RUBRIC" and _bal_tgof_kd["eligible"] is True, _bal_tgof_kd
+    _bal_spl_rest = _ecbr79(
+        candidate="DEMO_SPLICE_REST",
+        modality="splice_restoration",
+        gwas_p=1.0e-10,
+        replication_same_sign=True,
+        ld_or_mhc_resolved=True,
+        plof_polarity_concordant=True,
+        splice_or_stoichiometry_consistent=True,
+        safety_and_oe_controls_clear=True,
+        primary_source_verified_open=True,
+    )
+    assert _bal_spl_rest["rubric_mode"] == "SPLICE_BLOCK_OR_MODULATION_RUBRIC" and _bal_spl_rest["eligible"] is True, _bal_spl_rest
+
+    if (ROOT / "scripts" / "lint_markdown_doc.py").is_file():
+        import importlib.util as _ilu79
+
+        _spec79 = _ilu79.spec_from_file_location("lint_markdown_doc", ROOT / "scripts" / "lint_markdown_doc.py")
+        assert _spec79 is not None and _spec79.loader is not None
+        _lmd79 = _ilu79.module_from_spec(_spec79)
+        _spec79.loader.exec_module(_lmd79)
+        _live_rule_errs = _lmd79.audit_agent_rule_hygiene(ROOT)
+        assert not _live_rule_errs, f"Live CarbonALS rule hygiene failed: {_live_rule_errs}"
+
+        with _tf65.TemporaryDirectory() as _td79:
+            _r79 = Path(_td79)
+            (_r79 / ".agents" / "rules").mkdir(parents=True, exist_ok=True)
+            # Clean fixture with ** inside code span (`L_eff**alpha`) must NOT false-positive
+            (_r79 / ".agents" / "rules" / "clean.md").write_text(
+                "---\ntrigger: always_on\n---\n\n# Clean\n- **Rule:** check `L_eff**alpha` math.\n",
+                encoding="utf-8",
+            )
+            (_r79 / "AGENTS.md").write_text("# Charter\n- **Clean** charter.\n", encoding="utf-8")
+            assert not _lmd79.audit_agent_rule_hygiene(_r79), "Clean rule fixture unexpectedly failed"
+
+            # Oversized + long-line + unbalanced bold fixture MUST fail all 3 guards
+            (_r79 / ".agents" / "rules" / "bloated.md").write_text(
+                "---\ntrigger: always_on\n---\n\n# Bad\n- **Unclosed bold " + ("x" * 12_500) + "\n",
+                encoding="utf-8",
+            )
+            _bad_rule_errs = _lmd79.audit_agent_rule_hygiene(_r79)
+            for _tag79 in ("RULE_FILE_TOO_LARGE", "RULE_LINE_TOO_LONG", "RULE_UNBALANCED_BOLD"):
+                assert any(_tag79 in e for e in _bad_rule_errs), f"Missing {_tag79} in {_bad_rule_errs}"
+
+    # 80. Phase 12+ Wave-2 retrospective check_work_outputs guards:
+    #     NON_GENE_SENTINEL_IN_GENE_PANEL, SILENT_BLOCKED_PRIMARY_OLS, and TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL.
+    with _tf65.TemporaryDirectory() as _td80:
+        _r80 = Path(_td80)
+        (_r80 / "schemas").mkdir(parents=True, exist_ok=True)
+        (_r80 / "schemas" / "verified_citations_lock.json").write_text(_json65.dumps(_lk78), encoding="utf-8")
+        _out80 = _r80 / "work" / "phase12_v27_execution" / "outputs" / "wave2_test80.json"
+        _out80.parent.mkdir(parents=True, exist_ok=True)
+        _clean80 = {
+            "_meta": {"script": "02_test80.py", "controls_passed": True},
+            "controls_passed": True,
+            "study_design_context": {
+                "source_coverage": "SYNTH",
+                "cohort_arm_reconciliation": {"n": 40},
+                "preanalytical_and_demographic_asymmetries": ["none"],
+                "published_benchmark_target": "t80",
+            },
+            "calibration_gate": {
+                "synthetic_self_test_passed": True,
+                "synthetic_self_test_summary": {"passed": True},
+                "published_benchmark_passed": True,
+                "published_benchmark_summary": {"ok": True},
+            },
+            "citations_verified": {
+                "PMID:34873335": {
+                    "pmid": "34873335",
+                    "title": _lk78["pmids"]["34873335"]["title"],
+                    "first_author": _lk78["pmids"]["34873335"]["first_author"],
+                    "journal": _lk78["pmids"]["34873335"]["journal"],
+                    "pubdate": _lk78["pmids"]["34873335"]["pubdate"],
+                    "year": 2021,
+                    "doi": "10.1038/s41588-021-00973-1",
+                }
+            },
+            "status_digest": {"a": 1, "b": 2, "c": 3, "summary": "PMID:34873335 clean proteomics and cross-cohort transfer fixture."},
+            "sanity_checks": {"ok": True},
+            "panel_results": {"STMN2": {"detected": True}, "UNC13A": {"detected": True}},
+            "panel_matrix": [{"gene": "STMN2"}, {"gene": "UNC13A"}],
+            "portfolio_genes_tested": ["STMN2", "UNC13A"],
+            "cohort_primary": {
+                "ols_hc3_bcsfb_effect": {"beta": 0.65, "se_hc3": 0.11, "p_hc3": 1e-5, "status": "OK"},
+                "underpowered_sensitivity_ols_hc3": {"beta": None, "se_hc3": None, "p_hc3": None, "status": "BLOCKED_RANK_DEFICIENT"},
+            },
+            "cross_cohort_transfer_and_specificity": {
+                "iid_gaussian_noise_negative_control_auc": 0.491,
+                "transfer_to_cohort_b": {"auc_predicting_out_of_panel_bcsfb": 0.84},
+            },
+            "contradictions_and_exclusions": {
+                "adjusted_nulls": ["null_a"],
+                "opposite_or_companion_arms": ["arm_b"],
+                "unmeasured_denominators": [],
+                "status_downgrades": ["demo"],
+                "confounding_notes": [],
+            },
+        }
+        _out80.write_text(_json65.dumps(_clean80), encoding="utf-8")
+        _rep80_ok = _cwo65.audit_work_outputs(_r80, scope="active")
+        assert _rep80_ok["passed"], _rep80_ok["errors"]
+
+        # Mutate to trigger all 3 Wave-2 retrospective guards simultaneously
+        _bad80 = _json65.loads(_json65.dumps(_clean80))
+        _bad80["panel_results"]["NON_GENE_HYPOTHESIS"] = {"detected": False}
+        _bad80["cohort_primary"]["ols_hc3_bcsfb_effect"]["status"] = "BLOCKED_RANK_DEFICIENT"
+        _bad80["cross_cohort_transfer_and_specificity"]["iid_gaussian_noise_negative_control_auc"] = 0.9948
+        _out80.write_text(_json65.dumps(_bad80), encoding="utf-8")
+        _rep80_bad = _cwo65.audit_work_outputs(_r80, scope="active")
+        assert not _rep80_bad["passed"], "Expected Phase 12+ Wave-2 retrospective guards to fail"
+        for _tag80 in (
+            "NON_GENE_SENTINEL_IN_GENE_PANEL",
+            "SILENT_BLOCKED_PRIMARY_OLS",
+            "TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL",
+        ):
+            assert any(_tag80 in e for e in _rep80_bad["errors"]), f"Missing {_tag80} in {_rep80_bad['errors']}"
+
+        # Also verify omitting noise-null AUC entirely fails TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL
+        _bad80b = _json65.loads(_json65.dumps(_clean80))
+        del _bad80b["cross_cohort_transfer_and_specificity"]["iid_gaussian_noise_negative_control_auc"]
+        _out80.write_text(_json65.dumps(_bad80b), encoding="utf-8")
+        _rep80_miss = _cwo65.audit_work_outputs(_r80, scope="active")
+        assert not _rep80_miss["passed"]
+        assert any("TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL" in e for e in _rep80_miss["errors"]), _rep80_miss["errors"]
+
+    # 81. Phase 12+ Wave-3 retrospective hardening:
+    #     (a) Unified GOF/restoration/splice_rescue modality vocabulary in score_gene_liability_5dim
+    #     (b) normalize_hgnc_symbol_with_alias legacy CRISPR/proteomics alias resolution
+    #     (c) check_work_outputs Phase 12+ INLINE_DOI_UNVERIFIED_OR_MISMATCH & SPLICE_RESCUE_MISSCORED_AS_LOF_LIABILITY
+    from carbon_als.io_guards import (
+        normalize_hgnc_symbol_with_alias as _norm_hgnc81,
+        score_gene_liability_5dim as _sgl81,
+    )
+
+    assert _norm_hgnc81("MB21D1") == ("CGAS", "MB21D1")
+    assert _norm_hgnc81("tmem173") == ("STING1", "TMEM173")
+    assert _norm_hgnc81("AARS") == ("AARS1", "AARS")
+    assert _norm_hgnc81("C21ORF2") == ("CFAP410", "C21ORF2")
+    assert _norm_hgnc81("STMN2") == ("STMN2", None)
+    assert _norm_hgnc81("OLDX", extra_aliases={"OLDX": "NEWX"}) == ("NEWX", "OLDX")
+
+    _gn81 = {"pLI": 1.0, "LOEUF": 0.35, "mis_z": 2.5}
+    _gt81 = {"brain_cortex_tpm": 25.0, "liver_tpm": 10.0}
+    _ot81 = {"n_mouse_phenotypes": 5, "key_mouse_phenotypes": ["embryonic lethality, complete penetrance"], "depmap_median_gene_effect": -0.2, "depmap_n_screens": 1000, "safety_liabilities": []}
+    _l_spl81 = _sgl81("SETD5", gnomad_rec=_gn81, gtex_rec=_gt81, ot_rec=_ot81, modality="steric_splice_rescue_sso")
+    _l_rest81 = _sgl81("SETD5", gnomad_rec=_gn81, gtex_rec=_gt81, ot_rec=_ot81, modality="splice_restoration")
+    _l_tgof81 = _sgl81("SPTLC1", gnomad_rec=_gn81, gtex_rec=_gt81, ot_rec=_ot81, modality="toxic_gof_knockdown")
+    assert _l_spl81["rubric_mode"] == "GOF_OR_REPLACEMENT_ASSESSMENT" and _l_spl81["liability_score_0_100"] is None
+    assert _l_rest81["rubric_mode"] == "GOF_OR_REPLACEMENT_ASSESSMENT" and _l_rest81["liability_score_0_100"] is None
+    assert _l_tgof81["rubric_mode"] == "LOF_INHIBITION_RUBRIC" and _l_tgof81["liability_score_0_100"] is not None
+
+    with _tf65.TemporaryDirectory() as _td81:
+        _r81 = Path(_td81)
+        (_r81 / "schemas").mkdir(parents=True, exist_ok=True)
+        (_r81 / "schemas" / "verified_citations_lock.json").write_text(_json65.dumps(_lk78), encoding="utf-8")
+        _out81 = _r81 / "work" / "phase12_v27_execution" / "outputs" / "wave3_test81.json"
+        _out81.parent.mkdir(parents=True, exist_ok=True)
+        _clean81 = _json65.loads(_json65.dumps(_clean80))
+        _clean81["status_digest"]["summary"] = "Verified DOI:10.1038/s41588-021-00973-1 and PMID:34873335."
+        _clean81["gene_liability_5dim"] = _l_spl81
+        _out81.write_text(_json65.dumps(_clean81), encoding="utf-8")
+        _rep81_ok = _cwo65.audit_work_outputs(_r81, scope="active")
+        assert _rep81_ok["passed"], _rep81_ok["errors"]
+
+        _bad81 = _json65.loads(_json65.dumps(_clean81))
+        _bad81["status_digest"]["summary"] = "Hallucinated DOI:10.1093/brain/awag062 and PMID:34873335."
+        _bad81["gene_liability_5dim"]["rubric_mode"] = "LOF_INHIBITION_RUBRIC"
+        _out81.write_text(_json65.dumps(_bad81), encoding="utf-8")
+        _rep81_bad = _cwo65.audit_work_outputs(_r81, scope="active")
+        assert not _rep81_bad["passed"], "Expected Phase 12+ Wave-3 retrospective guards to fail"
+        for _tag81 in (
+            "INLINE_DOI_UNVERIFIED_OR_MISMATCH",
+            "SPLICE_RESCUE_MISSCORED_AS_LOF_LIABILITY",
+        ):
+            assert any(_tag81 in e for e in _rep81_bad["errors"]), f"Missing {_tag81} in {_rep81_bad['errors']}"
+
+    # 82. Phase 12+ Wave-4A retrospective hardening:
+    #     (a) io_guards.extract_work_citations canonical multi-schema union + DOI backfill deduplication + PMC->PMID mapping
+    #     (b) public_apis.normalize_ctgov_study resultsSection auto-extraction + should_surface_clinical_trial_benchmark
+    #     (c) check_work_outputs DOUBLE_NEGATIVE_DETECTION_PHRASE, NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID,
+    #         and AST HARDCODED_STAT_IN_SYNTHESIS_SCRIPT
+    from carbon_als.io_guards import extract_work_citations as _ewc82
+    from carbon_als.public_apis import (
+        normalize_ctgov_study as _ncs82,
+        should_surface_clinical_trial_benchmark as _ssb82,
+    )
+
+    _lk82_mock = {
+        "pmids": {"37646115": {"title": "Vu 2023", "journal": "Ann Clin Transl Neurol", "pubdate": "2023"}},
+        "dois": {},
+    }
+    _up82 = {
+        "00a": {
+            "citations_verified": {
+                "DOI:10.1002/acn3.51890": {"doi": "10.1002/acn3.51890", "title": "Vu 2023", "pubdate": "2023"},
+            }
+        },
+        "00b": {
+            "citations_verified": {
+                "PMID:37646115": {"pmid": "37646115", "doi": "10.1002/acn3.51890", "title": "Vu 2023", "pubdate": "2023"},
+            }
+        },
+        "01c": {
+            "citations_verified": {
+                "PMC11850491": {"pmcid": "PMC11850491", "doi": "10.1007/s40263-024-01155-3", "title": "Perucca", "pubdate": "2025"},
+                "PMC13190256": {"pmcid": "PMC13190256", "doi": "10.1038/s41591-026-04415-5", "title": "Finkel Correction", "pubdate": "2026"},
+                "JRN_UNMAPPED": {"doi": "10.1093/brain/demo999", "title": "Unmapped Journal", "pubdate": "2026"},
+            }
+        },
+        "04a": {
+            "citations_verified": {
+                "K1": {"pubmed_id_pending_cp4a_lock": "42937037", "doi": "10.1002/ana.78394", "title": "Calvo", "pubdate": "2026"},
+                "PP1": {"doi": "10.64898/2026.10.15.759291", "title": "Preprint", "pubdate": "2026"},
+                "RET1": {"pmid_live_verified": "99990001", "doi": "10.1000/ret.1", "title": "Retracted", "pubdate": "2020", "has_retraction_notice": True},
+            }
+        },
+    }
+    _res82 = _ewc82(
+        _up82,
+        _lk82_mock,
+        pmc_to_pmid_map={
+            "PMC11850491": {"pmid": "39853501"},
+            "PMC13190256": {"pmid": "42026265"},
+        },
+        substantive_erratum_pmids={"42026265"},
+    )
+    assert set(_res82["net_new_research_pmids"].keys()) == {"39853501", "42937037", "99990001"}, _res82
+    assert set(_res82["net_new_erratum_pmids"].keys()) == {"42026265"}, _res82
+    assert "10.1002/acn3.51890" in _res82["doi_backfills_for_locked_pmids"]
+    assert "10.1002/acn3.51890" not in _res82["net_new_dois_unlocked_papers"]
+    assert _res82["net_new_dois_unlocked_papers"]["10.1038/s41591-026-04415-5"]["pubmed_id_numeric"] == "42026265"
+    assert [x["doi"] for x in _res82["non_preprint_dois_missing_pmid"]] == ["10.1093/brain/demo999"], _res82["non_preprint_dois_missing_pmid"]
+    assert _res82["retracted_seen"] == ["04a:RET1"], _res82["retracted_seen"]
+
+    _ct82_res = _ncs82(
+        {
+            "hasResults": True,
+            "protocolSection": {
+                "identificationModule": {"nctId": "NCT04066244", "briefTitle": "BLZ945 ALS"},
+                "statusModule": {"overallStatus": "TERMINATED", "startDateStruct": {"date": "2019-12-30"}, "completionDateStruct": {"date": "2024-02-01"}},
+                "designModule": {"studyType": "INTERVENTIONAL", "enrollmentInfo": {"count": 28}},
+            },
+            "resultsSection": {
+                "outcomeMeasuresModule": {"outcomeMeasures": [{"title": "Cohort 5: Cardiac Valve Thickness"}]},
+                "adverseEventsModule": {
+                    "eventGroups": [
+                        {"title": "Arm 1", "seriousNumAffected": 1, "seriousNumAtRisk": 22, "otherNumAffected": 18},
+                        {"title": "Arm 2", "seriousNumAffected": 4, "seriousNumAtRisk": 6, "otherNumAffected": 6},
+                        {"title": "Total", "seriousNumAffected": 5, "seriousNumAtRisk": 28, "otherNumAffected": 24},
+                    ],
+                    "seriousEvents": [{"term": "Transaminases increased", "stats": [{"numAffected": 0}, {"numAffected": 1}, {"numAffected": 1}]}],
+                },
+            },
+        }
+    )
+    assert _ct82_res["results_highlights"] is not None
+    assert _ct82_res["results_highlights"]["total_serious_affected"] == 5 and _ct82_res["results_highlights"]["total_serious_at_risk"] == 28
+    assert _ct82_res["results_highlights"]["n_outcome_measures"] == 1
+    assert _ct82_res["results_highlights"]["top_serious_events"][0]["term"] == "Transaminases increased"
+
+    _ct82_nores = _ncs82({"hasResults": False, "protocolSection": {"identificationModule": {"nctId": "NCT07855211", "briefTitle": "BIIB147"}}})
+    assert _ct82_nores["results_highlights"] is None
+
+    assert _ssb82({"start_date": "2017-06-22", "completion_date": "2019-11-25", "overall_status": "TERMINATED", "enrollment": 143, "has_results": True}) == (True, "MULTIYEAR_BENCHMARK_COMPLETED_OR_TERMINATED_GE_CUTOFF")
+    assert _ssb82({"start_date": "2020-02-10", "completion_date": "2021-03-10", "overall_status": "COMPLETED", "enrollment": 25}) == (True, "MODERN_START_GE_CUTOFF")
+    assert _ssb82({"start_date": "2010-01-01", "completion_date": "2012-06-01", "overall_status": "COMPLETED", "enrollment": 120}) == (False, "BELOW_CUTOFF_OR_UNDERPOWERED_LEGACY")
+    assert _ssb82({"start_date": "2017-07-13", "completion_date": "2020-05-31", "overall_status": "COMPLETED", "enrollment": 7}) == (False, "BELOW_CUTOFF_OR_UNDERPOWERED_LEGACY")
+
+    with _tf65.TemporaryDirectory() as _td82:
+        _r82 = Path(_td82)
+        (_r82 / "schemas").mkdir(parents=True, exist_ok=True)
+        (_r82 / "schemas" / "verified_citations_lock.json").write_text(_json65.dumps(_lk78), encoding="utf-8")
+        _scr82 = _r82 / "work" / "phase12_v27_execution" / "scripts" / "04b_ballot_test82.py"
+        _scr82.parent.mkdir(parents=True, exist_ok=True)
+        _scr82.write_text(
+            '"""Docstring mentioning H4=0.876 is allowed in docstrings."""\n'
+            "def run_synthetic_test():\n"
+            "    return 'all 5 genes p=1.26e-7'\n"
+            "def main(n_genes, h4_val):\n"
+            "    return f'among {n_genes} genes, H4={h4_val}'\n",
+            encoding="utf-8",
+        )
+        _out82 = _r82 / "work" / "phase12_v27_execution" / "outputs" / "wave4a_test82.json"
+        _out82.parent.mkdir(parents=True, exist_ok=True)
+        _clean82 = _json65.loads(_json65.dumps(_clean80))
+        _clean82["status_digest"]["summary"] = "G2E3 detected in 0/6 cohorts; PMID:34873335 verified."
+        _clean82["citations_verified"]["DOI:10.64898/2026.11.14.766688"] = {
+            "doi": "10.64898/2026.11.14.766688",
+            "title": "Preprint Watch",
+            "first_author": "Author A",
+            "journal": "bioRxiv",
+            "pubdate": "2026-11-14",
+            "year": 2026,
+        }
+        _clean82["status_digest"]["summary"] += " Author A preprint 10.64898/2026.11.14.766688."
+        _out82.write_text(_json65.dumps(_clean82), encoding="utf-8")
+        _rep82_ok = _cwo65.audit_work_outputs(_r82, scope="active")
+        assert _rep82_ok["passed"], _rep82_ok["errors"]
+
+        # Mutate script & JSON to trigger all 3 Wave-4A retrospective guards
+        _scr82.write_text(
+            "def main():\n"
+            "    s1 = 'all 5 FDR-passing chr17q11.2 genes are spinal H3-distinct'\n"
+            "    s2 = 'SCFD1 iMGL H4=0.876 and rs873786 p=1.26e-7'\n"
+            "    return s1 + s2\n",
+            encoding="utf-8",
+        )
+        _bad82 = _json65.loads(_json65.dumps(_clean82))
+        _bad82["status_digest"]["summary"] = "G2E3 was undetected in 0/6 cohorts; PMID:34873335 and Author A 10.64898/2026.11.14.766688 and Perucca 10.1007/s40263-024-01155-3."
+        _bad82["citations_verified"]["PMC11850491"] = {
+            "pmcid": "PMC11850491",
+            "doi": "10.1007/s40263-024-01155-3",
+            "title": "Targeting Kv7 Potassium Channels for Epilepsy.",
+            "first_author": "Perucca E",
+            "journal": "CNS Drugs",
+            "pubdate": "2025 Mar",
+            "year": 2025,
+        }
+        _out82.write_text(_json65.dumps(_bad82), encoding="utf-8")
+        _rep82_bad = _cwo65.audit_work_outputs(_r82, scope="active")
+        assert not _rep82_bad["passed"], "Expected Phase 12+ Wave-4A retrospective guards to fail"
+        for _tag82 in (
+            "DOUBLE_NEGATIVE_DETECTION_PHRASE",
+            "NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID",
+            "HARDCODED_STAT_IN_SYNTHESIS_SCRIPT",
+        ):
+            assert any(_tag82 in e for e in _rep82_bad["errors"]), f"Missing {_tag82} in {_rep82_bad['errors']}"
+
+    # 83. Wave-4B release-hygiene gates:
+    #     (a) verify_carbon_als.validate_dataset_files_lock_schema (single-file rel=='.', safe dir rels, 64-hex sha)
+    #     (b) phase4_gates.check_public_doc_release_parity + check_explorer_js_update_citation_conservation
+    #     (c) build_explorer.py --help exits 0 without touching workspace files
+    #     (d) audit_site_readability duplicate adjacent words, unbalanced parens, and RELEASE_META badge length (workspace)
+    import shutil as _sh83
+    import subprocess as _sp83
+    from verify_carbon_als import validate_dataset_files_lock_schema as _vdfl83
+    from phase4_gates import (
+        check_explorer_js_update_citation_conservation as _cejc83,
+        check_public_doc_release_parity as _cpdp83,
+    )
+
+    _sha_ok83 = "a" * 64
+    assert _vdfl83(
+        {
+            "DS_SINGLE": {"is_dir": False, "files": [{"rel": ".", "size_bytes": 123, "sha256": _sha_ok83}]},
+            "DS_DIR": {"is_dir": True, "files": [{"rel": "sub/a.csv", "size_bytes": 45, "sha256": _sha_ok83}]},
+        },
+        {"DS_SINGLE", "DS_DIR"},
+    ) == []
+    _bad_dfl83 = _vdfl83(
+        {
+            "DS_SINGLE": {"is_dir": False, "files": [{"rel": "table.xlsx", "size_bytes": 123, "sha256": _sha_ok83}]},
+            "DS_DIR": {"is_dir": True, "files": [{"rel": "../escape.csv", "size_bytes": -1, "sha256": "bad"}]},
+        },
+        {"DS_SINGLE", "DS_DIR"},
+    )
+    for _tok83 in ("DATASET_FILES_LOCK_SINGLE_FILE_REL", "DATASET_FILES_LOCK_DIR_REL", "DATASET_FILES_LOCK_SHA", "DATASET_FILES_LOCK_SIZE"):
+        assert any(_tok83 in e for e in _bad_dfl83), f"Missing {_tok83} in {_bad_dfl83}"
+
+    with _tf65.TemporaryDirectory() as _td83:
+        _p83 = Path(_td83)
+        (_p83 / "CITATION.cff").write_text('version: "2.7.0"\n', encoding="utf-8")
+        (_p83 / "README.md").write_text(
+            "# ExploreALS v2.7: Title\n`ExploreALS v2.7`\n**57 ALS therapeutic**\n**35 1-based GRCh38**\n"
+            "**226 verified ClinicalTrials.gov**\n`55` SHA-256-locked core (`53` external accessions)\n"
+            "`66`-entry Living Research Log **`16` participant-overlap**\n",
+            encoding="utf-8",
+        )
+        (_p83 / "LICENSE-DATA.md").write_text("## 2. (`53` External Datasets)\n55 SHA-256-locked\n", encoding="utf-8")
+        assert _cpdp83(_p83, expected_version="2.7.0", n_port=57, n_cis=35, n_ds=55, n_ovl=16, n_upd=66, n_trials=226) == []
+        (_p83 / "CITATION.cff").write_text('version: "2.6.0"\n', encoding="utf-8")
+        (_p83 / "README.md").write_text("# ExploreALS v2.6: Stale\n", encoding="utf-8")
+        (_p83 / "LICENSE-DATA.md").write_text("## 2. (`45` External Datasets)\n47 SHA-256-locked\n", encoding="utf-8")
+        _bad_doc83 = _cpdp83(_p83, expected_version="2.7.0", n_port=57, n_cis=35, n_ds=55, n_ovl=16, n_upd=66, n_trials=226)
+        assert any("CITATION.cff" in e for e in _bad_doc83) and any("README.md" in e for e in _bad_doc83) and any("LICENSE-DATA.md" in e for e in _bad_doc83), _bad_doc83
+
+        if _sh83.which("node"):
+            _ok_html83 = _p83 / "ok.html"
+            _ok_html83.write_text(
+                "<script>/*noop*/</script><script>"
+                'const DATA_PORT = [{"id":"EALS-001"}]; const DATA_SUM = {}; const DATA_RELEASE_META = []; const DATA_MONOGRAPHS = {};'
+                'const DATA_UPDATES = [{"id":"UPD-1","post":"(1) Verified PMID:34873335 and NCT07855211."}];'
+                "function splitLongClauseAtPivots(s){ return [s]; }"
+                "</script>",
+                encoding="utf-8",
+            )
+            assert _cejc83(_ok_html83) == []
+            _bad_html83 = _p83 / "bad.html"
+            _bad_html83.write_text(
+                "<script>/*noop*/</script><script>"
+                'const DATA_PORT = [{"id":"EALS-001","txt":"bad undefined value"}]; const DATA_SUM = {}; const DATA_RELEASE_META = []; const DATA_MONOGRAPHS = {};'
+                'const DATA_UPDATES = [{"id":"UPD-1","post":"(1) Verified PMID:34873335 (unbalanced"}];'
+                "function splitLongClauseAtPivots(s){ return [s.replace('PMID:34873335', '')]; }"
+                "</script>",
+                encoding="utf-8",
+            )
+            _bad_js83 = _cejc83(_bad_html83)
+            for _jtag83 in ("JS_SPLIT_DROPPED_ACCESSION", "JS_SPLIT_UNBALANCED_PAREN", "JS_PAYLOAD_LITERAL_CORRUPTION"):
+                assert any(_jtag83 in e for e in _bad_js83), f"Missing {_jtag83} in {_bad_js83}"
+
+    _help83 = _sp83.run([sys.executable, str(ROOT / "scripts" / "build_explorer.py"), "--help"], capture_output=True, text=True, timeout=15)
+    assert _help83.returncode == 0 and "--public-docs-only" in _help83.stdout, (_help83.returncode, _help83.stdout, _help83.stderr)
+
+    if (ROOT / "scripts" / "audit_site_readability.py").is_file():
+        import audit_site_readability as _asr83
+
+        assert any("DUPLICATE_ADJACENT_WORD" in h["hit"] for h in _asr83.check_text_integrity_regressions("T", {"a": "strict subunit subunit split"}))
+        assert any("UNBALANCED_BRACKETS" in h["hit"] for h in _asr83.check_text_integrity_regressions("T", {"a": "broken [bracket"}))
+        assert _asr83.check_release_meta_badges([{"tag": "v2.7.0", "badge": "226 Trials · 55 Datasets · 0 Tier Changes"}])
+        assert not _asr83.check_release_meta_badges([{"tag": "v2.7.0", "badge": "226 Trials · 55 Datasets"}])
+
+    print("PASS: All 83 v0.6.25 shared-loader, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+/12+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token+Gate-0+Gate-C/citation-missing-DOI/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+allosteric-inhibitor+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/finite-df-MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield+Phase12-Wave2-nongene-sentinel+silent-blocked-OLS+anti-tautology-transfer-noise-null+Wave3-unified-splice-rescue-modality+hgnc-alias-normalizer+inline-DOI-verification+Wave4A-extract-citations+ctgov-resultsSection+benchmark-cutoff+double-negative+nonpreprint-pmid+synth-hardstat-AST+Wave4B-release-lock-doc-parity-js-conservation-readability+agent-rule-hygiene guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

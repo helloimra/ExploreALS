@@ -77,6 +77,54 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0",
         "Cryo-EM human KCNQ2-CaM structural quartet comparing activator PDB 22SA (c60/A1E4S + PIP2, 3.10A) against opposite-polarity 33.1 nM Kv7.2/3 blocker PDB 22SB (c106/A1E4T, 3.00A, PMID:42631357) and benchmarks retigabine-bound PDB 7CR2 (2.90A) and apo PDB 7CR0 (3.00A, PMID:32884139)",
     ),
+    "DS_ZENODO_17467446": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://zenodo.org/records/17467446/files/Loops_count_matrix.zip?download=1",
+        "CC BY 4.0",
+        "C9orf72 ALS postmortem neuronal/glial and hiPSC-neuron Hi-C 3D chromatin loop count matrices (GRCh38, DOI:10.5281/zenodo.17467446; 60-70 kb minimum loop span, 2.09x TSS enrichment)",
+    ),
+    "DS_ZENODO_22701437": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://zenodo.org/records/22701437/files/bed.7z?download=1",
+        "CC BY 4.0",
+        "C9orf72 ALS/control iPSC and neural stem cell S9.6 R-loop DRIP-seq GRCh38 BED intervals with RNase H negative controls (DOI:10.5281/zenodo.22701437; 19 BED tracks)",
+    ),
+    "DS_PXD043641_KONIG": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70243-3/MediaObjects/41467_2026_70243_MOESM3_ESM.xlsx",
+        "CC BY 4.0",
+        "Konig et al. 2026 Nature Communications (PMID:41832177, PXD043641) genome-wide Brunello CRISPRi modifier table (19,363 genes; TYK2 rank #3) accompanying TDP-43 proximity proteomics",
+    ),
+    "DS_PXD058981_SCIALO": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD058981",
+        "PRIDE Open (Direct HTTPS Fetch)",
+        "Scialo et al. 2025 Neuron (PMID:40157355, PXD058981) seeded TDP-43 aggregation and TARDBP-KD SH-SY5Y DIA-NN proteomics matrix (7,976 clean protein groups across 11 runs)",
+    ),
+    "DS_PXD061429_COX": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD061429",
+        "PRIDE Open (Direct HTTPS Fetch)",
+        "Cox et al. 2025 Adv Sci (PMID:40985163, PXD061429) human BA9 CAP1 aggregate pulldown MaxQuant matrix (1,898 clean protein groups; 0 Edinburgh donor overlap; quarantined as artifact-confounded for TDP-43 specificity)",
+    ),
+    "DS_PXD054548_NEURITE": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD054548",
+        "PRIDE Open (Direct HTTPS Fetch)",
+        "Dargan et al. 2025 (PMID:40737092, PXD054548) baseline wild-type human iNeuron Boyden-chamber soma-versus-neurite tSILAC and QUANCAT proteomics reports (7,364 genes)",
+    ),
+    "DS_PXD063188_NUCCYTO": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD063188",
+        "PRIDE Open (Direct HTTPS Fetch)",
+        "Human iPSC-neuron cytoplasmic TDP-43-deltaNLS versus NES nucleo-cytoplasmic fractionation MaxQuant LFQ matrices (PXD063188, DOI:10.1101/2025.04.20.648873; 4,483 cytoplasmic and 5,378 nuclear clean protein groups)",
+    ),
+    "DS_PXD035026_NEALS_CSF": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD035026",
+        "PRIDE Open (Direct HTTPS Fetch)",
+        "Vu & Bowser 2023 (PMID:37646115, PXD035026, OVL_NEALS_CSF) Agilent Hu-6 immunodepleted NEALS longitudinal Fast-versus-Slow ALS CSF MaxQuant proteomics (1,096 clean protein groups; 14 patients, 54 visits, 0 healthy controls)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
@@ -199,5 +247,13 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "SHARED_MULTI_CENTER_CSF_COPATHOLOGY_ENROLLMENT_ACROSS_2026_SURVIVAL_PAPERS",
         "donor_accounting_and_anti_pseudoreplication_rule": "2026 CSF alpha-synuclein seed-amplification (PMID:42990486, PMC13734037, n=443 ALS, adjusted survival HR=2.08) and CSF amyloid-beta x NfL survival stratification (PMID:42901819, PMC13780967, HR=4.02, DOI:10.5281/zenodo.23238345) share overlapping Nagoya, Bologna, and Swedish BioFINDER 2 (NCT03174938) enrollment cohorts; survival hazard ratios across both publications are accounted as one overlapping multi-center co-pathology pool rather than independent clinical replications.",
         "canonical_model_formula": "Cross-paper trial/cohort intersection (intersect_paper_cohort_and_accession_overlaps) flagging shared BioFINDER/Nagoya/Bologna enrollment",
+    },
+    {
+        "overlap_group_id": "OVL_NEALS_CSF",
+        "cluster_name": "Barrow / NEALS Longitudinal & Cross-Sectional CSF Biofluid Pool (PXD035026 & Oh 2023)",
+        "datasets_involved": "DS_PXD035026_NEALS_CSF;DS046_OH_XML",
+        "overlap_mechanism": "SHARED_NEALS_BARROW_CSF_BIOFLUID_REPOSITORY",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Vu & Bowser 2023 longitudinal Fast-vs-Slow ALS CSF proteomics (DS_PXD035026_NEALS_CSF, PMID:37646115, 14 PRIDE patients / 54 visits, Agilent Hu-6 immunodepleted, 0 healthy controls) and Oh et al. 2023 NEALS/UCSF CSF discovery/PRM proteomics (DS046_OH_XML, PMC10215566) draw from the shared Barrow/NEALS Biofluid Repository. Longitudinal within-patient synaptic slopes in PXD035026 (clean single-injection n=52: NPTX2 slope=-0.2673, perm_p=0.001; VGF slope=-0.1081, perm_p=0.002) are tracked as overlapping NEALS-pool validation rather than independent biobank replication.",
+        "canonical_model_formula": "Within-patient longitudinal slope permutation & non-ALB plasma-transudation HC3 OLS (n=14 unique patients / n=52 single-injection visits)",
     },
 ]
