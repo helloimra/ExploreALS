@@ -112,7 +112,7 @@ function renderRepInspector(isEmpty=false){
     const scopeChip = t.ind ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${esc(fmtTrialScope(t.ind))}</span>` : '';
     box.innerHTML = `${retBar}
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}${scopeChip}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; ${esc(fmtTrialPhase(t.ph))} &middot; Verified ${esc(t.asof || '2026-12-03')}</div></div>
+        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}${scopeChip}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; ${esc(fmtTrialPhase(t.ph))} &middot; Verified ${esc(t.asof || '2026-12-04')}</div></div>
         <button type="button" data-copy-sha="${esc(t.nct)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy NCT ID</button>
       </div>
       <div class="space-y-2.5 text-xs">
@@ -257,9 +257,9 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.5.0'};
+    const outObj = {version:'2.6.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_5_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_6_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];

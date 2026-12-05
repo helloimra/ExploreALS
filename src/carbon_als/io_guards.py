@@ -916,6 +916,354 @@ def write_safe_cache_json(
     return out_fp
 
 
+def intersect_paper_cohort_and_accession_overlaps(
+    records: dict[str, str],
+    *,
+    extra_cohort_terms: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Programmatically intersect trial IDs, repository accessions, and named clinical cohorts across multiple papers.
+
+    Prevents silent double-counting of sibling papers analyzing overlapping clinical cohorts
+    (e.g., shared Nagoya/Bologna/BioFINDER NCT03174938 cohorts) and surfaces embedded Zenodo
+    archives for downstream dataset triage.
+    """
+    trial_re = re.compile(
+        r"\b(?:NCT\d{8}|ISRCTN\d{8}|ACTRN\d{14}|EUCT[:\s-]?\d{4}-\d{6}-\d{2}-\d{2})\b",
+        re.IGNORECASE,
+    )
+    repo_re = re.compile(
+        r"\b(?:GSE\d{5,}|PXD\d{6}|PRJNA\d+|PRJEB\d+|E-MTAB-\d+|10\.5281/zenodo\.\d+)\b",
+        re.IGNORECASE,
+    )
+    zenodo_re = re.compile(r"\b10\.5281/zenodo\.\d+\b", re.IGNORECASE)
+
+    trial_map: dict[str, list[str]] = {}
+    repo_map: dict[str, list[str]] = {}
+    cohort_map: dict[str, list[str]] = {}
+    all_zenodo: set[str] = set()
+    per_paper: dict[str, dict[str, list[str]]] = {}
+
+    for paper_id, raw_text in sorted(records.items()):
+        txt = str(raw_text or "")
+        t_hits = sorted({m.upper() for m in trial_re.findall(txt)})
+        r_hits = sorted({m if m.lower().startswith("10.5281/") else m.upper() for m in repo_re.findall(txt)})
+        z_hits = sorted({m.lower() for m in zenodo_re.findall(txt)})
+        all_zenodo.update(z_hits)
+        for tid in t_hits:
+            trial_map.setdefault(tid, []).append(paper_id)
+        for rid in r_hits:
+            repo_map.setdefault(rid, []).append(paper_id)
+        c_hits: list[str] = []
+        for term in extra_cohort_terms:
+            t_clean = str(term or "").strip()
+            if t_clean and re.search(r"\b" + re.escape(t_clean) + r"\b", txt, re.IGNORECASE):
+                c_hits.append(t_clean)
+                cohort_map.setdefault(t_clean, []).append(paper_id)
+        per_paper[paper_id] = {
+            "trial_ids": t_hits,
+            "repo_accessions": r_hits,
+            "zenodo_dois": z_hits,
+            "named_cohorts": sorted(set(c_hits)),
+        }
+
+    shared_trials = {k: sorted(set(v)) for k, v in trial_map.items() if len(set(v)) >= 2}
+    shared_repos = {k: sorted(set(v)) for k, v in repo_map.items() if len(set(v)) >= 2}
+    shared_cohorts = {k: sorted(set(v)) for k, v in cohort_map.items() if len(set(v)) >= 2}
+    return {
+        "n_papers_scanned": len(records),
+        "shared_trial_ids": shared_trials,
+        "shared_repo_accessions": shared_repos,
+        "shared_named_cohorts": shared_cohorts,
+        "discovered_zenodo_dois": sorted(all_zenodo),
+        "has_shared_clinical_overlap": bool(shared_trials or shared_cohorts),
+        "per_paper_ids": per_paper,
+    }
+
+
+def exact_two_sided_perm_p(
+    xs: list[float] | tuple[float, ...],
+    ys: list[float] | tuple[float, ...],
+) -> tuple[float | None, float | None]:
+    """Exact symmetric doubled-one-sided difference-in-means permutation p-value & exact minimum floor.
+
+    Uses `p = min(1.0, 2 * min(p_ge, p_le))` rather than naive `|diff| >= |obs|` so unbalanced arms
+    (e.g., 2v3 where `p_min = 2 / C(5,2) = 0.20`) never produce invalid `p = 0.10 < p_min` inversions.
+    """
+    import itertools as _it
+
+    x_list = [float(v) for v in xs]
+    y_list = [float(v) for v in ys]
+    na, nb = len(x_list), len(y_list)
+    if na < 2 or nb < 2:
+        return None, None
+    n_comb = math.comb(na + nb, na)
+    p_min_raw = min(1.0, 2.0 / float(n_comb))
+    vals = x_list + y_list
+    obs = (sum(x_list) / na) - (sum(y_list) / nb)
+    n_tot = na + nb
+    total_sum = sum(vals)
+    ge, le = 0, 0
+    for comb in _it.combinations(range(n_tot), na):
+        sa = sum(vals[i] for i in comb)
+        diff = (sa / na) - ((total_sum - sa) / nb)
+        if diff >= obs - 1e-12:
+            ge += 1
+        if diff <= obs + 1e-12:
+            le += 1
+    p_two = min(1.0, 2.0 * min(ge, le) / float(n_comb))
+    assert p_two >= p_min_raw - 1e-12, f"PERM_P_BELOW_MIN_FLOOR: p={p_two} < p_min={p_min_raw}"
+    return round(p_two, 4), round(p_min_raw, 4)
+
+
+def canonical_table_sha256(rows: list[list[Any]]) -> str:
+    """Canonicalize table header/cell values (normalizing numeric formatting & NA sentinels) into a 16-char SHA-256 digest."""
+    num_re = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
+    norm_rows: list[str] = []
+    for r in rows:
+        cells: list[str] = []
+        for c in r:
+            if c is None:
+                s = ""
+            elif isinstance(c, float):
+                s = "" if not math.isfinite(c) else f"{c:.6g}"
+            else:
+                s = str(c).strip()
+                if s.lower() in ("na", "nan", "none"):
+                    s = ""
+                elif num_re.match(s):
+                    fv = float(s)
+                    if math.isfinite(fv):
+                        s = f"{fv:.6g}"
+            cells.append(s)
+        if any(cells):
+            norm_rows.append("\t".join(cells))
+    return hashlib.sha256("\n".join(norm_rows).encode("utf-8")).hexdigest()[:16]
+
+
+def audit_table_parity_with_excel_date_check(
+    xlsx_rows: list[list[Any]],
+    csv_rows: list[list[Any]],
+    *,
+    sheet_name: str = "",
+) -> dict[str, Any]:
+    """Compare two tabular snapshots (e.g., publisher Excel supplement vs Zenodo CSV) by header+cell SHA-256.
+
+    Verifies non-empty header column-width equality, hashes headers and data rows separately, and isolates
+    Excel auto-date gene-symbol mangling (e.g. `MARCH9 -> 2025-03-09`) with exact 1-based Excel and data row indices.
+    """
+    xl_clean = [list(r) for r in xlsx_rows if any(x is not None and str(x).strip() != "" for x in r)]
+    csv_clean = [list(r) for r in csv_rows if any(x is not None and str(x).strip() != "" for x in r)]
+    w_csv = len([c for c in csv_clean[0] if c is not None and str(c).strip() != ""]) if csv_clean else 0
+    w_xl = len([c for c in xl_clean[0] if c is not None and str(c).strip() != ""]) if xl_clean else 0
+    width_match = w_xl == w_csv
+    w = max(w_xl, w_csv)
+    xl_trim = [r[:w] + [""] * max(0, w - len(r)) for r in xl_clean]
+    csv_trim = [r[:w] + [""] * max(0, w - len(r)) for r in csv_clean]
+
+    h_hdr_xl = canonical_table_sha256([xl_trim[0]]) if xl_trim else ""
+    h_hdr_csv = canonical_table_sha256([csv_trim[0]]) if csv_trim else ""
+    hdr_match = width_match and (h_hdr_xl == h_hdr_csv)
+    h_xl = canonical_table_sha256(xl_trim[1:]) if len(xl_trim) > 1 else ""
+    h_csv = canonical_table_sha256(csv_trim[1:]) if len(csv_trim) > 1 else ""
+    exact = hdr_match and (len(xl_trim) == len(csv_trim)) and (h_xl == h_csv)
+
+    excel_date_diffs: list[dict[str, Any]] = []
+    n_non_date_diffs = 0
+    if not exact and hdr_match and len(xl_trim) == len(csv_trim):
+        date_re = re.compile(r"^\d{4}-\d{2}-\d{2}")
+        gene_re = re.compile(r"^(?:MARCH|SEPT|DEC|OCT)\d+$", re.IGNORECASE)
+        for r_i in range(1, len(xl_trim)):
+            for c_i in range(w):
+                if canonical_table_sha256([[xl_trim[r_i][c_i]]]) != canonical_table_sha256([[csv_trim[r_i][c_i]]]):
+                    xv, cv = str(xl_trim[r_i][c_i]), str(csv_trim[r_i][c_i])
+                    if date_re.match(xv) and gene_re.match(cv):
+                        excel_date_diffs.append({
+                            "sheet": sheet_name,
+                            "row_1based": r_i + 1,
+                            "data_row_1based": r_i,
+                            "col": c_i,
+                            "xlsx_value": xv,
+                            "clean_value": cv,
+                        })
+                    else:
+                        n_non_date_diffs += 1
+    exact_modulo_date = exact or (hdr_match and len(xl_trim) == len(csv_trim) and n_non_date_diffs == 0)
+    return {
+        "sheet": sheet_name,
+        "xlsx_rows": max(0, len(xl_trim) - 1),
+        "csv_rows": max(0, len(csv_trim) - 1),
+        "n_cols_xlsx": w_xl,
+        "n_cols_csv": w_csv,
+        "header_sha16_match": hdr_match,
+        "xlsx_content_sha16": h_xl,
+        "csv_content_sha16": h_csv,
+        "exact_cell_content_match": exact,
+        "exact_match_modulo_excel_date_mangling": exact_modulo_date,
+        "excel_date_mangling_diffs": excel_date_diffs,
+        "n_non_date_diffs": n_non_date_diffs,
+    }
+
+
+def exact_spearman_two_sided_p(
+    xs: Any,
+    ys: Any,
+    *,
+    exact_max_n: int = 8,
+    p_floor: float = 1e-300,
+) -> tuple[float, float, float]:
+    """Exact n! permutation two-sided p-value for Spearman rho when n <= exact_max_n (default 8).
+
+    Eliminates scipy's asymptotic p = 0.0 / 1e-300 underflow artifact on small-N monotonic series
+    (e.g., n=6 perfect correlation has exact p_min = 2 / 720 = 0.002778). Returns `(rho, p, p_min)`.
+    """
+    import itertools as _it
+    import numpy as _np
+    from scipy import stats as _stats
+
+    xv = _np.asarray(xs, dtype=_np.float64)
+    yv = _np.asarray(ys, dtype=_np.float64)
+    mask = _np.isfinite(xv) & _np.isfinite(yv)
+    xv, yv = xv[mask], yv[mask]
+    n = int(len(xv))
+    if n < 3 or float(_np.std(xv)) == 0.0 or float(_np.std(yv)) == 0.0:
+        return 0.0, 1.0, 1.0
+    rx = _stats.rankdata(xv)
+    ry = _stats.rankdata(yv)
+    rx_c = rx - _np.mean(rx)
+    ry_c = ry - _np.mean(ry)
+    denom = float(_np.sqrt(_np.sum(rx_c * rx_c) * _np.sum(ry_c * ry_c)))
+    obs = float(_np.sum(rx_c * ry_c) / denom) if denom > 0.0 else 0.0
+    if n <= int(exact_max_n):
+        total = math.factorial(n)
+        obs_abs = abs(obs) - 1e-12
+        ge = 0
+        for perm in _it.permutations(ry_c):
+            r_p = float(_np.dot(rx_c, perm) / denom)
+            if abs(r_p) >= obs_abs:
+                ge += 1
+        p_exact = min(1.0, ge / float(total))
+        p_min = min(1.0, 2.0 / float(total))
+        assert p_exact >= p_min - 1e-12, f"SPEARMAN_EXACT_P_BELOW_FLOOR: p={p_exact} < p_min={p_min}"
+        return obs, p_exact, p_min
+    rho_res = _stats.spearmanr(xv, yv)
+    p_asymp = float(rho_res.pvalue)
+    p_clamped = max(float(p_floor), p_asymp) if math.isfinite(p_asymp) else 1.0
+    return float(rho_res.statistic), p_clamped, 0.0
+
+
+def ols_hc3_and_homoscedastic(
+    y: Any,
+    X: Any,
+    *,
+    col_idx: int = 1,
+    p_floor: float = 1e-300,
+) -> dict[str, Any]:
+    """OLS returning BOTH classical homoscedastic AND MacKinnon-White HC3 sandwich SE/t/p plus finite-df MDE80.
+
+    Prevents asymptotic Z=2.8016 MDE80 underestimation and unguarded homoscedastic SE anti-conservatism
+    on unbalanced or heteroscedastic small-N designs (e.g., bimodal tissue exposure across n=6 vs n=18).
+    """
+    import numpy as _np
+    from scipy import stats as _stats
+
+    yv_raw = _np.asarray(y, dtype=_np.float64)
+    Xm_raw = _np.asarray(X, dtype=_np.float64)
+    if Xm_raw.ndim == 1:
+        Xm_raw = Xm_raw[:, None]
+    mask = _np.isfinite(yv_raw) & _np.all(_np.isfinite(Xm_raw), axis=1)
+    yv = yv_raw[mask]
+    Xm = Xm_raw[mask]
+    n, k = int(Xm.shape[0]), int(Xm.shape[1])
+    df = n - k
+    if col_idx < 0 or col_idx >= k:
+        raise ValueError(f"INVALID_COL_IDX: col_idx={col_idx} for design width k={k}")
+    if df < 2 or int(_np.linalg.matrix_rank(Xm)) < k:
+        return {
+            "status": "BLOCKED_RANK_DEFICIENT",
+            "n": n,
+            "df": int(df),
+            "beta": None,
+            "se_homoscedastic": None,
+            "t_homoscedastic": None,
+            "p_homoscedastic": 1.0,
+            "se_hc3": None,
+            "t_hc3": None,
+            "p_hc3": 1.0,
+            "mde80_homoscedastic": None,
+            "mde80_hc3": None,
+        }
+    xtx_inv = _np.linalg.pinv(Xm.T @ Xm)
+    coef = xtx_inv @ (Xm.T @ yv)
+    resid = yv - Xm @ coef
+    beta = float(coef[col_idx])
+
+    s2 = float(_np.sum(resid * resid) / df)
+    se_hom = math.sqrt(max(float(s2 * xtx_inv[col_idx, col_idx]), 0.0))
+    t_hom = (beta / se_hom) if se_hom > 0.0 else 0.0
+    p_hom = max(float(p_floor), float(2.0 * _stats.t.sf(abs(t_hom), df=df))) if se_hom > 0.0 else 1.0
+
+    h_diag = _np.einsum("ij,jk,ik->i", Xm, xtx_inv, Xm)
+    denom_hc3 = _np.maximum(1.0 - h_diag, 1e-6)
+    w_hc3 = (resid / denom_hc3) ** 2
+    cov_hc3 = xtx_inv @ (Xm.T @ (w_hc3[:, None] * Xm)) @ xtx_inv
+    se_hc3 = math.sqrt(max(float(cov_hc3[col_idx, col_idx]), 0.0))
+    t_hc3 = (beta / se_hc3) if se_hc3 > 0.0 else 0.0
+    p_hc3 = max(float(p_floor), float(2.0 * _stats.t.sf(abs(t_hc3), df=df))) if se_hc3 > 0.0 else 1.0
+
+    t_mult = float(_stats.t.ppf(0.975, df) + _stats.t.ppf(0.80, df))
+    mde_hom = (t_mult * se_hom) if se_hom > 0.0 else None
+    mde_hc3 = (t_mult * se_hc3) if se_hc3 > 0.0 else None
+    return {
+        "status": "OK",
+        "n": n,
+        "df": int(df),
+        "beta": round(beta, 5),
+        "se_homoscedastic": round(se_hom, 5),
+        "t_homoscedastic": round(t_hom, 4),
+        "p_homoscedastic": p_hom,
+        "se_hc3": round(se_hc3, 5),
+        "t_hc3": round(t_hc3, 4),
+        "p_hc3": p_hc3,
+        "mde80_homoscedastic": round(mde_hom, 5) if mde_hom is not None else None,
+        "mde80_hc3": round(mde_hc3, 5) if mde_hc3 is not None else None,
+    }
+
+
+def verify_citations_non_vacuous(
+    citations: dict[str, Any],
+    expected_keys: list[str] | tuple[str, ...],
+) -> tuple[bool, dict[str, Any]]:
+    """Non-vacuous live-citation verification against `resolve_live_citations` schema.
+
+    Checks `has_retraction_notice` AND `retraction_in_pmids` (eliminating the silent-vacuous
+    `is_retracted` bug), missing keys, and complete title/first_author/journal/pubdate metadata.
+    """
+    cits = citations if isinstance(citations, dict) else {}
+    missing = [str(k) for k in expected_keys if k not in cits]
+    retracted: list[str] = []
+    incomplete: list[str] = []
+    for k, rec in cits.items():
+        if not isinstance(rec, dict):
+            incomplete.append(str(k))
+            continue
+        if rec.get("has_retraction_notice") is True or bool(rec.get("retraction_in_pmids")):
+            retracted.append(str(k))
+        has_date = bool(rec.get("pubdate") or rec.get("year") or rec.get("published_year"))
+        has_auth = bool(rec.get("first_author"))
+        has_title = bool(rec.get("title"))
+        has_jrn = bool(rec.get("journal") or rec.get("source"))
+        if not (has_date and has_auth and has_title and has_jrn):
+            incomplete.append(str(k))
+    ok = (len(missing) == 0) and (len(retracted) == 0) and (len(incomplete) == 0)
+    return ok, {
+        "n_resolved": len(cits),
+        "n_expected": len(expected_keys),
+        "missing": missing,
+        "retracted": retracted,
+        "incomplete_metadata": incomplete,
+    }
+
+
 def write_work_json(
     path: str | Path,
     payload: dict[str, Any],

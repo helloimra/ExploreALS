@@ -204,12 +204,16 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
     ident = ps.get("identificationModule") or {}
     st = ps.get("statusModule") or {}
     des = ps.get("designModule") or {}
+    conds_m = ps.get("conditionsModule") or {}
     arms_m = ps.get("armsInterventionsModule") or {}
+    om = ps.get("outcomesModule") or {}
     spons = (ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}
 
     resolved_nct = _clean_api_text(nct_id or ident.get("nctId")).upper()
     if not resolved_nct.startswith("NCT"):
         raise ValueError(f"INVALID_CTGOV_NCT_ID: got {resolved_nct!r}")
+    study_type = _clean_api_text(des.get("studyType")) or "UNKNOWN"
+    patient_registry = bool(des.get("patientRegistry", False))
     overall_status = _clean_api_text(st.get("overallStatus")) or "UNKNOWN"
     brief_title = _clean_api_text(ident.get("briefTitle"))
     official_title = _clean_api_text(ident.get("officialTitle"))
@@ -217,9 +221,22 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
     why_stopped = _clean_api_text(st.get("whyStopped")) or None
     has_results = bool(raw_study.get("hasResults", False))
     enr = des.get("enrollmentInfo") or {}
+    conditions = [_clean_api_text(c) for c in (conds_m.get("conditions") or []) if _clean_api_text(c)]
+    secondary_ids = [
+        _clean_api_text(x.get("id"))
+        for x in (ident.get("secondaryIdInfos") or [])
+        if isinstance(x, dict) and _clean_api_text(x.get("id"))
+    ]
+    primary_outcomes = [
+        {"measure": _clean_api_text(po.get("measure")), "time_frame": _clean_api_text(po.get("timeFrame"))}
+        for po in (om.get("primaryOutcomes") or [])
+        if isinstance(po, dict) and (_clean_api_text(po.get("measure")) or _clean_api_text(po.get("timeFrame")))
+    ]
 
     entry = {
         "nct_id": resolved_nct,
+        "study_type": study_type,
+        "patient_registry": patient_registry,
         "title": brief_title or official_title,
         "official_title": official_title or None,
         "sponsor": sponsor_name,
@@ -230,6 +247,10 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         "enrollment": enr.get("count"),
         "enrollment_type": enr.get("type"),
         "phases": list(des.get("phases") or []),
+        "conditions": conditions,
+        "secondary_ids": secondary_ids,
+        "n_primary_outcomes": len(primary_outcomes),
+        "primary_outcomes": primary_outcomes,
         "start_date": (st.get("startDateStruct") or {}).get("date"),
         "primary_completion_date": (st.get("primaryCompletionDateStruct") or {}).get("date"),
         "completion_date": (st.get("completionDateStruct") or {}).get("date"),
@@ -360,3 +381,338 @@ def compute_lock_delta_vs_baseline(
             "banned": len(cur_ban),
         },
     }
+
+
+def diff_ctgov_vs_locked_ledger(
+    live_study: dict[str, Any],
+    locked_row: dict[str, Any],
+    *,
+    fields: tuple[str, ...] = (
+        "overall_status",
+        "phases",
+        "enrollment",
+        "has_results",
+        "primary_completion_date",
+        "completion_date",
+        "last_update_post_date",
+    ),
+) -> dict[str, dict[str, str]]:
+    """Compute explicit field-level diffs between a live CT.gov study dict and a locked clinical_trials_ledger row.
+
+    Separates substantive timeline/status/enrollment changes (e.g., NCT04562831 primary completion slip)
+    from metadata-only timestamp refreshes (e.g., NCT07660614 last_update_post_date only).
+    """
+    diffs: dict[str, dict[str, str]] = {}
+    for fld in fields:
+        old_raw = locked_row.get(fld)
+        new_raw = live_study.get(fld)
+        if fld == "has_results":
+            old_v = str(old_raw if old_raw is not None else "").strip().lower()
+            new_v = str(new_raw if new_raw is not None else "").strip().lower()
+        elif fld == "phases":
+            old_v = str(old_raw if old_raw is not None else "").strip()
+            if isinstance(new_raw, list):
+                joined = ";".join(str(x).strip() for x in new_raw if str(x).strip())
+                new_v = joined or ("NA" if old_v == "NA" else "")
+            else:
+                new_v = "" if new_raw is None else str(new_raw).strip()
+        else:
+            old_v = "" if old_raw is None else str(old_raw).strip()
+            new_v = "" if new_raw is None else str(new_raw).strip()
+        if old_v != new_v:
+            diffs[fld] = {"locked_192_ledger": old_v, "live_ctgov": new_v}
+    return diffs
+
+
+def resolve_preprint_canonical_author(
+    *,
+    crossref_msg: dict[str, Any] | None = None,
+    biorxiv_collection: list[dict[str, Any]] | None = None,
+    epmc_rec: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically resolve preprint canonical first author, latest vs v1 dates, and journal upgrade DOI.
+
+    Always prioritizes Crossref `author[0]` over bioRxiv `authors[0]` because bioRxiv's REST API
+    occasionally lists the corresponding senior author first (e.g., Polymenidou ahead of Zbinden on PPR1334382).
+    Also reads `biorxiv_collection[-1]` for the latest revision while preserving `collection[0]` as `v1_date`.
+    """
+    cr = crossref_msg or {}
+    coll = [x for x in (biorxiv_collection or []) if isinstance(x, dict)]
+    ep = epmc_rec or {}
+
+    def _norm_comma_author(raw: str) -> str:
+        s = _clean_api_text(raw)
+        if "," in s:
+            sn, ini = [x.strip() for x in s.split(",", 1)]
+            return f"{sn} {ini.replace('.', '').strip()[:1]}".strip() if ini else sn
+        return s
+
+    cr_first = ""
+    if cr.get("author") and isinstance(cr["author"], list) and isinstance(cr["author"][0], dict):
+        a0 = cr["author"][0]
+        fam = _clean_api_text(a0.get("family"))
+        giv = _clean_api_text(a0.get("given"))
+        if fam:
+            cr_first = _clean_api_text(f"{fam} {giv[:1]}")
+
+    ep_first = ""
+    if ep.get("authorString"):
+        ep_first = _norm_comma_author(str(ep["authorString"]).split(",")[0])
+
+    bx_first = ""
+    latest = coll[-1] if coll else {}
+    v1_rec = coll[0] if coll else {}
+    if latest.get("authors"):
+        bx_first = _norm_comma_author(str(latest["authors"]).split(";")[0])
+
+    if cr_first:
+        first_author = cr_first
+        author_source = "Crossref_canonical_author0"
+    elif ep_first:
+        first_author = ep_first
+        author_source = "EuropePMC_authorString"
+    else:
+        first_author = bx_first
+        author_source = "bioRxiv_authors0_fallback" if bx_first else "UNRESOLVED"
+
+    cr_surname = cr_first.split()[0].lower() if cr_first else ""
+    bx_surname = bx_first.split()[0].lower() if bx_first else ""
+    bx_diff = bool(cr_surname and bx_surname and cr_surname != bx_surname)
+
+    rel = cr.get("relation") or {}
+    cr_pub_doi = ""
+    if isinstance(rel.get("is-preprint-of"), list) and rel["is-preprint-of"]:
+        cr_pub_doi = _clean_api_text((rel["is-preprint-of"][0] or {}).get("id"))
+    bx_pub_raw = _clean_api_text(latest.get("published"))
+    bx_pub_doi = bx_pub_raw if bx_pub_raw and bx_pub_raw.upper() != "NA" else ""
+
+    return {
+        "first_author": first_author,
+        "author_source": author_source,
+        "biorxiv_author0_differs_from_crossref": bx_diff,
+        "preprint_version": f"v{latest.get('version', len(coll))}" if coll else "v1",
+        "latest_date": _clean_api_text(latest.get("date")),
+        "v1_date": _clean_api_text(v1_rec.get("date")),
+        "peer_reviewed_journal_doi": cr_pub_doi or bx_pub_doi,
+    }
+
+
+def resolve_live_citations(
+    keys: list[str],
+    cache_path: str | Path | None = None,
+    *,
+    timeout: int = 25,
+    _http_get_text: Any | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Resolve PMID, Zenodo DOI, DataCite DOI, and Crossref/bioRxiv preprint citations live from primary APIs.
+
+    Eliminates hand-typed bibliography dicts by fetching directly from:
+      - NCBI PubMed `efetch` XML (including `PublicationTypeList` and `CommentsCorrectionsList`
+        `RetractionIn`/`PartialRetractionIn`/`ErratumIn` notices, plus Crossref `is-preprint-of`
+        for PubMed-indexed preprints),
+      - Zenodo REST API (`DOI:10.5281/zenodo.<id>`),
+      - DataCite REST API (`DOI:10.17632/<id>`),
+      - Crossref + bioRxiv REST API (`DOI:<doi>` via `resolve_preprint_canonical_author`).
+    Caches resolved entries with biosecurity screening via `write_safe_cache_json`.
+    """
+    import re as _re
+    import xml.etree.ElementTree as _ET
+    from carbon_als.io_guards import require_hit, write_safe_cache_json
+
+    ua = {"User-Agent": "CarbonALS-PublicAPIs/2.6"}
+
+    def _get_text(url: str) -> str:
+        if _http_get_text is not None:
+            return str(_http_get_text(url))
+        req = urllib.request.Request(url, headers=ua)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+
+    def _get_json(url: str) -> dict[str, Any]:
+        return json.loads(_get_text(url))
+
+    def _fetch_pmid(raw_id: str) -> dict[str, Any]:
+        pid = _re.sub(r"^PMID[:\s]*", "", str(raw_id).strip(), flags=_re.I)
+        xml_txt = _get_text(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={pid}&retmode=xml")
+        rt = _ET.fromstring(xml_txt)
+        art = require_hit(rt.find(".//PubmedArticle"), f"PubMedArticle_{pid}")
+        title_el = require_hit(art.find(".//ArticleTitle"), f"ArticleTitle_{pid}")
+        title = _re.sub(r"\s+", " ", "".join(title_el.itertext())).strip()
+        aus = [
+            f"{a.findtext('LastName') or ''} {a.findtext('Initials') or ''}".strip()
+            for a in art.findall(".//AuthorList/Author")
+            if a.findtext("LastName")
+        ]
+        journal = (art.findtext(".//Journal/ISOAbbreviation") or art.findtext(".//Journal/Title") or "").strip()
+        y = (art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or "").strip()
+        m = (art.findtext(".//JournalIssue/PubDate/Month") or "").strip()
+        d = (art.findtext(".//JournalIssue/PubDate/Day") or "").strip()
+        pubdate = " ".join(x for x in (y, m, d) if x)
+        pubtypes = [pt.text.strip() for pt in art.findall(".//PublicationTypeList/PublicationType") if pt.text]
+        retraction_in = [
+            (cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()
+            for cc in art.findall(".//CommentsCorrectionsList/CommentsCorrections")
+            if cc.attrib.get("RefType") in ("RetractionIn", "PartialRetractionIn")
+        ]
+        erratum_in = [
+            (cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()
+            for cc in art.findall(".//CommentsCorrectionsList/CommentsCorrections")
+            if cc.attrib.get("RefType") == "ErratumIn"
+        ]
+        dois = [a.text.strip() for a in art.findall(".//ArticleIdList/ArticleId") if a.attrib.get("IdType") == "doi" and a.text]
+        pmcs = [a.text.strip() for a in art.findall(".//ArticleIdList/ArticleId") if a.attrib.get("IdType") == "pmc" and a.text]
+        is_preprint = any(pt.lower() == "preprint" for pt in pubtypes) or "biorxiv" in journal.lower() or "medrxiv" in journal.lower()
+        out_rec: dict[str, Any] = {
+            "pmid": pid,
+            "doi": dois[0] if dois else "",
+            "pmcid": pmcs[0] if pmcs else "",
+            "title": title,
+            "first_author": require_hit(aus[0] if aus else "", f"first_author_{pid}"),
+            "senior_author": aus[-1] if aus else "",
+            "journal": journal,
+            "pubdate": require_hit(pubdate, f"pubdate_{pid}"),
+            "publication_types": pubtypes,
+            "is_preprint": is_preprint,
+            "has_retraction_notice": len(retraction_in) > 0,
+            "retraction_in_pmids": retraction_in,
+            "erratum_in_pmids": erratum_in,
+            "source_api": "NCBI_PubMed_EUtils_efetch",
+        }
+        if is_preprint and out_rec["doi"]:
+            try:
+                cr = _get_json(f"https://api.crossref.org/works/{urllib.parse.quote(out_rec['doi'])}").get("message") or {}
+                rel = cr.get("relation") or {}
+                p_list = rel.get("is-preprint-of")
+                out_rec["peer_reviewed_journal_doi"] = (
+                    (p_list[0] or {}).get("id") if isinstance(p_list, list) and p_list else None
+                )
+            except Exception:
+                out_rec["peer_reviewed_journal_doi"] = None
+        return out_rec
+
+    def _fetch_zenodo(rid: str) -> dict[str, Any]:
+        js = _get_json(f"https://zenodo.org/api/records/{rid.strip()}")
+        md = require_hit(js.get("metadata"), f"zenodo_metadata_{rid}")
+        creators = [c.get("name", "").strip() for c in (md.get("creators") or []) if c.get("name")]
+        pubdate = str(md.get("publication_date") or "").strip()
+        return {
+            "doi": str(js.get("doi") or f"10.5281/zenodo.{rid}"),
+            "concept_doi": js.get("conceptdoi"),
+            "title": require_hit(str(md.get("title") or "").strip(), f"zenodo_title_{rid}"),
+            "first_author": require_hit(creators[0] if creators else "", f"zenodo_creator_{rid}"),
+            "all_creators": creators,
+            "journal": "Zenodo",
+            "year": require_hit(pubdate[:4], f"zenodo_year_{rid}"),
+            "pubdate": require_hit(pubdate, f"zenodo_pubdate_{rid}"),
+            "version": md.get("version"),
+            "license": (md.get("license") or {}).get("id") if isinstance(md.get("license"), dict) else md.get("license"),
+            "n_files": len(js.get("files") or []),
+            "source_api": "Zenodo_REST_API",
+        }
+
+    def _fetch_datacite(doi: str) -> dict[str, Any]:
+        js = _get_json(f"https://api.datacite.org/dois/{urllib.parse.quote(doi)}")
+        attr = require_hit(js.get("data", {}).get("attributes"), f"datacite_attr_{doi}")
+        creators = [c.get("name", "").strip() for c in (attr.get("creators") or []) if c.get("name")]
+        titles = [t.get("title", "").strip() for t in (attr.get("titles") or []) if t.get("title")]
+        pub_year = str(attr.get("publicationYear") or "")
+        issued = next(
+            (d.get("date", "")[:10] for d in (attr.get("dates") or []) if d.get("dateType") == "Issued" and d.get("date")),
+            pub_year,
+        )
+        return {
+            "doi": doi,
+            "title": require_hit(titles[0] if titles else "", f"datacite_title_{doi}"),
+            "first_author": require_hit(creators[0] if creators else "", f"datacite_creator_{doi}"),
+            "all_creators": creators,
+            "journal": str(attr.get("publisher") or "Mendeley Data"),
+            "year": require_hit(pub_year, f"datacite_year_{doi}"),
+            "pubdate": require_hit(issued, f"datacite_pubdate_{doi}"),
+            "source_api": "DataCite_REST_API",
+        }
+
+    def _fetch_doi_crossref(doi: str) -> dict[str, Any]:
+        cr = _get_json(f"https://api.crossref.org/works/{urllib.parse.quote(doi)}").get("message") or {}
+        bx_coll: list[dict[str, Any]] = []
+        if doi.startswith(("10.1101/", "10.64898/")):
+            try:
+                bx_js = _get_json(f"https://api.biorxiv.org/details/biorxiv/{urllib.parse.quote(doi)}")
+                bx_coll = bx_js.get("collection") or []
+            except Exception:
+                bx_coll = []
+        canon = resolve_preprint_canonical_author(crossref_msg=cr, biorxiv_collection=bx_coll)
+        title = (cr.get("title") or [""])[0] or (bx_coll[-1].get("title") if bx_coll else "")
+        date_parts = (cr.get("posted") or cr.get("published") or cr.get("created") or {}).get("date-parts", [[None]])[0]
+        cr_date = "-".join(f"{int(x):02d}" if i > 0 else str(int(x)) for i, x in enumerate(date_parts) if x is not None)
+        pubdate = canon.get("latest_date") or cr_date
+        year = (pubdate or "")[:4]
+        peer_doi = canon.get("peer_reviewed_journal_doi") or None
+        is_pp = doi.startswith(("10.1101/", "10.64898/")) or str(cr.get("type") or "").lower() == "posted-content"
+        journal_val = (
+            "bioRxiv (preprint)"
+            if is_pp
+            else str(((cr.get("container-title") or [""])[0]) or cr.get("publisher") or "Crossref")
+        )
+        return {
+            "doi": doi,
+            "title": require_hit(str(title).strip(), f"doi_title_{doi}"),
+            "first_author": require_hit(canon.get("first_author") or "", f"doi_author_{doi}"),
+            "author_source": canon.get("author_source"),
+            "journal": journal_val,
+            "year": require_hit(year, f"doi_year_{doi}"),
+            "pubdate": require_hit(pubdate, f"doi_pubdate_{doi}"),
+            "v1_date": canon.get("v1_date") if is_pp else None,
+            "preprint_version": canon.get("preprint_version") if is_pp else None,
+            "peer_reviewed_journal_doi": peer_doi,
+            "is_preprint": bool(is_pp and not peer_doi),
+            "source_api": "Crossref_bioRxiv_REST" if is_pp else "Crossref_REST_API",
+        }
+
+    cache_fp = Path(cache_path) if cache_path is not None else None
+    cache: dict[str, dict[str, Any]] = {}
+    if cache_fp is not None and cache_fp.is_file():
+        cache = json.loads(cache_fp.read_text(encoding="utf-8"))
+
+    import html as _html
+
+    def _clean_rec(r: dict[str, Any]) -> dict[str, Any]:
+        cleaned = {}
+        for rk, rv in r.items():
+            cleaned[rk] = _html.unescape(rv) if isinstance(rv, str) else rv
+        return cleaned
+
+    dirty = False
+    out: dict[str, dict[str, Any]] = {}
+    for key in keys:
+        rec_c = cache.get(key)
+        cache_ok = (
+            isinstance(rec_c, dict)
+            and bool(rec_c.get("title"))
+            and bool(rec_c.get("pubdate"))
+            and (not key.startswith("PMID:") or "has_retraction_notice" in rec_c)
+        )
+        if cache_ok:
+            cleaned_c = _clean_rec(rec_c)
+            if cleaned_c != rec_c:
+                cache[key] = cleaned_c
+                dirty = True
+            out[key] = cleaned_c
+            continue
+        if key.startswith("PMID:"):
+            rec = _fetch_pmid(key.split(":", 1)[1])
+        elif key.startswith("DOI:10.5281/zenodo."):
+            rec = _fetch_zenodo(key.split("zenodo.", 1)[1])
+        elif key.startswith("DOI:10.17632/"):
+            rec = _fetch_datacite(key.split(":", 1)[1])
+        elif key.startswith("DOI:"):
+            rec = _fetch_doi_crossref(key.split(":", 1)[1])
+        else:
+            raise ValueError(f"UNSUPPORTED_CITATION_KEY: {key!r} (expected PMID:<id> or DOI:<doi>)")
+        rec = _clean_rec(rec)
+        cache[key] = rec
+        out[key] = rec
+        dirty = True
+
+    if dirty and cache_fp is not None:
+        write_safe_cache_json(cache_fp, cache)
+    return out

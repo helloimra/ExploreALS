@@ -2416,5 +2416,33 @@
         "sha256": "1b92bc1bfe576f76f9665719b5c0087f04f1a7b384171dc74a3912548dc90b7a"
       }
     ]
+  },
+  "DS_PDB_KCNQ2_22SA_22SB": {
+    "local_relpath": "data/pharmacology_structures/phase11_kcnq2",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "52134fd17568a24bf32ce37b0efec9d8af327f6f993f14d32e4a36e3e23ce4a3",
+    "files": [
+      {
+        "rel": "pdb_22sa.cif",
+        "size_bytes": 3367297,
+        "sha256": "0ab110f6a0902363524ed9f4bfa57d78cc77e396d43e9ae8c28fb451fff6f581"
+      },
+      {
+        "rel": "pdb_22sb.cif",
+        "size_bytes": 3223075,
+        "sha256": "2b8965c997566dd1a21a11e993f8c27a024e8ffb3d606db740c7ed8da1f4c2bf"
+      },
+      {
+        "rel": "pdb_7cr0.cif",
+        "size_bytes": 940761,
+        "sha256": "322b4f86f8f691814d9844e6d5c5716b656402ea91d6bcdba51226bb344d980d"
+      },
+      {
+        "rel": "pdb_7cr2.cif",
+        "size_bytes": 980054,
+        "sha256": "9ac19791ebf3638191c9cc799f7e2a012f72a3717f78f4d81984cde3c95ec8f5"
+      }
+    ]
   }
 }

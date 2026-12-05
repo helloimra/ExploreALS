@@ -71,6 +71,12 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 / CC BY 4.0",
         "Experimental 1.50A X-ray structure of human CFAP410 C-terminal basal-body tetrameric helical bundle (PDB 8AXR, aa 214-244, PMID:39255848) paired with AlphaFold DB v6 full-length CFAP410 (AF-O43822-F1, UniProt O43822, 256 aa, Val58 pLDDT 94.00)",
     ),
+    "DS_PDB_KCNQ2_22SA_22SB": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/22SA.cif ; https://files.rcsb.org/download/22SB.cif ; https://files.rcsb.org/download/7CR2.cif ; https://files.rcsb.org/download/7CR0.cif",
+        "CC0 1.0",
+        "Cryo-EM human KCNQ2-CaM structural quartet comparing activator PDB 22SA (c60/A1E4S + PIP2, 3.10A) against opposite-polarity 33.1 nM Kv7.2/3 blocker PDB 22SB (c106/A1E4T, 3.00A, PMID:42631357) and benchmarks retigabine-bound PDB 7CR2 (2.90A) and apo PDB 7CR0 (3.00A, PMID:32884139)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
@@ -157,9 +163,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_ULM_DZNE_BIOMARKERS",
         "cluster_name": "Ulm University / DZNE Postmortem, CSF & cfDNA Cohort Pool",
-        "datasets_involved": "EXT:PMC13221225_Michels2026;EXT:Feneberg2025_CSF;EXT:Ruf2026_FANS;EXT:Steffke2025_PMID40781905",
+        "datasets_involved": "EXT:PMC13221225_Michels2026;EXT:Feneberg2025_CSF;EXT:Ruf2026_FANS;EXT:Steffke2025_PMID40781905;EXT:Muqaku2025_PXD062419",
         "overlap_mechanism": "SHARED_ULM_DZNE_CLINICAL_AND_AUTOPSY_CENTER",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Michels/Ruf 2026 cfDNA EM-seq (PMID:42222887, PMC13221225), Ruf 2026 sorted-nuclei FANS (PMID:41803120), Feneberg 2025 CSF/tissue proteomics, and Steffke 2025 tofersen CSF proteomics (PMID:40781905) originate from Ulm University / DZNE clinical and autopsy biobanks; single-center overlap is flagged whenever cross-validating.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Michels/Ruf 2026 cfDNA EM-seq (PMID:42222887, PMC13221225), Ruf 2026 sorted-nuclei FANS (PMID:41803120), Feneberg 2025 CSF/tissue proteomics, Steffke 2025 tofersen CSF proteomics (PMID:40781905), and Muqaku 2025 native CSF peptidomics (PXD062419, PMID:40681694, n=24 vs 24) originate from Ulm University / DZNE clinical and autopsy biobanks; single-center overlap is flagged whenever cross-validating.",
         "canonical_model_formula": "Donor-level permutation and covariate-adjusted models with single-center Ulm/DZNE overlap accounting",
     },
     {
@@ -185,5 +191,13 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "SHARED_CONCURRENT_PLACEBO_CONTROLS_ACROSS_PLATFORM_REGIMENS",
         "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt effective test count M_eff=2.534); cross-regimen comparisons must report independent regimen-only placebo contrasts alongside shared-placebo estimates.",
         "canonical_model_formula": "Independent regimen-only placebo contrasts + analytic shared-placebo correlation rho and unbiased (N-1) Nyholt effective test count (M_eff)",
+    },
+    {
+        "overlap_group_id": "OVL_NAGOYA_BOLOGNA_BIOFINDER",
+        "cluster_name": "Nagoya, Bologna & Swedish BioFINDER 2 (NCT03174938) CSF Co-Pathology Pool",
+        "datasets_involved": "EXT:PMID42990486_AlphaSyn_SAA;EXT:PMID42901819_Abeta_NfL;EXT:NCT03174938_BioFINDER2",
+        "overlap_mechanism": "SHARED_MULTI_CENTER_CSF_COPATHOLOGY_ENROLLMENT_ACROSS_2026_SURVIVAL_PAPERS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "2026 CSF alpha-synuclein seed-amplification (PMID:42990486, PMC13734037, n=443 ALS, adjusted survival HR=2.08) and CSF amyloid-beta x NfL survival stratification (PMID:42901819, PMC13780967, HR=4.02, DOI:10.5281/zenodo.23238345) share overlapping Nagoya, Bologna, and Swedish BioFINDER 2 (NCT03174938) enrollment cohorts; survival hazard ratios across both publications are accounted as one overlapping multi-center co-pathology pool rather than independent clinical replications.",
+        "canonical_model_formula": "Cross-paper trial/cohort intersection (intersect_paper_cohort_and_accession_overlaps) flagging shared BioFINDER/Nagoya/Bologna enrollment",
     },
 ]

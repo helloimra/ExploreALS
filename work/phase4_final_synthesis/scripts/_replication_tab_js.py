@@ -357,11 +357,11 @@ function renderReplicationWorkbench(){
       const isAct = activeSet.has(t.st);
       const stCls = isAct ? 'text-[var(--success)]' : (t.st === 'TERMINATED' || t.st === 'WITHDRAWN' ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]');
       const rawDt = t.pcd || t.cd || '';
-      const asofCut = normDt((t.asof || '2026-12-03').slice(0, 7), false);
+      const asofCut = normDt((t.asof || '2026-12-04').slice(0, 7), false);
       const isFuture = Boolean(rawDt && normDt(rawDt, false) >= asofCut);
       const cdFuture = Boolean(t.cd && normDt(t.cd, false) >= asofCut);
       const dtDisp = rawDt ? ((isAct && isFuture && t.res !== 'true') ? 'Est. ' + rawDt : rawDt) : (isAct ? 'TBD' : 'N/A');
-      const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'} · Snapshot verified: ${t.asof || '2026-12-03'}`;
+      const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'} · Snapshot verified: ${t.asof || '2026-12-04'}`;
       let resSub = '<span class="text-[var(--muted-foreground)]">Unposted</span>';
       if(t.res === 'true'){
         resSub = '<span class="px-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>';
