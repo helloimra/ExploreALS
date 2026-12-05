@@ -608,11 +608,11 @@ function cautionSummary(c){
   const pmAll = (c.pm1_all != null) ? (c.pm1_all + ' unrestricted sense pre-mRNA 1-mm gene(s)') : '';
   const svgToks = [], bdgToks = [], tipParts = [];
   if(p0 > 0){ svgToks.push('intron 0-mm'); bdgToks.push('Intron 0-mm (' + p0 + ')'); tipParts.push(p0 + ' deep-intronic sense pre-mRNA 0-mm match(es)' + flg); }
+  if(pSub18 > 0){ svgToks.push(svgToks.length ? '18-mer' : '18-nt core'); bdgToks.push('18-nt Core (' + pSub18 + ')'); tipParts.push(pSub18 + ' non-constrained 18-nt sub-core match(es)' + (p0 === 0 && s1 === 0 && p1s50 === 0 ? flg : '')); }
   if(s1 > 0 || p1s50 > 0){ svgToks.push('1-mm'); bdgToks.push('1-mm'); tipParts.push((s1 ? (s1 + ' spliced 1-mm') : '') + (s1 && p1s50 ? ' + ' : '') + (p1s50 ? (p1s50 + ' <=50bp-SS 1-mm') : '') + (p0 === 0 ? flg : '')); }
+  if(pBulge > 0){ svgToks.push('bulge'); bdgToks.push('1-nt Bulge (' + pBulge + ')'); tipParts.push(pBulge + ' non-constrained 1-nt bulge hit(s)'); }
   if(sWob > 0 || pWob50 > 0){ svgToks.push('wobble'); bdgToks.push('Wobble'); tipParts.push((sWob ? (sWob + ' spliced G:U wobble') : '') + (sWob && pWob50 ? ' + ' : '') + (pWob50 ? (pWob50 + ' <=50bp-SS wobble') : '')); }
   if(p2s25 > 0){ svgToks.push(svgToks.length ? '2-mm' : '25bp 2-mm'); bdgToks.push('25bp 2-mm (' + p2s25 + ')'); tipParts.push(p2s25 + ' non-constrained <=25bp-SS 2-mm hit(s)'); }
-  if(pBulge > 0){ svgToks.push('bulge'); bdgToks.push('1-nt Bulge (' + pBulge + ')'); tipParts.push(pBulge + ' non-constrained 1-nt bulge hit(s)'); }
-  if(pSub18 > 0){ svgToks.push(svgToks.length ? '18-mer' : '18-nt core'); bdgToks.push('18-nt Core (' + pSub18 + ')'); tipParts.push(pSub18 + ' non-constrained 18-nt sub-core match(es)' + (p0 === 0 && s1 === 0 && p1s50 === 0 ? flg : '')); }
   const hasLncSub18 = Boolean(c.flags && /lncRNA/i.test(c.flags) && /sub18/i.test(c.flags));
   if(hasLncSub18 && svgToks.length === 0){
     svgToks.push('lncRNA 18-mer');
@@ -624,7 +624,8 @@ function cautionSummary(c){
   let shortBody = visToks.join(' + ') + moreEllip;
   if(shortBody.length > 18) shortBody = visToks.map(t => t.replace('intron 0-mm','intron 0mm').replace('2-mm','2mm').replace('1-mm','1mm')).join('+') + moreEllip;
   const short = shortBody ? ('Caution (' + shortBody + ')') : 'Caution (non-CNS hit)';
-  const badge = bdgToks.length ? ('Caution &middot; ' + bdgToks.slice(0, 2).join(' + ')) : 'Caution &middot; Non-CNS Hit';
+  const bdgExtra = bdgToks.length > 2 ? (' +' + (bdgToks.length - 2)) : '';
+  const badge = bdgToks.length ? ('Caution &middot; ' + bdgToks.slice(0, 2).join(' + ') + bdgExtra) : 'Caution &middot; Non-CNS Hit';
   const tip = (tipParts.length ? tipParts.join('; ') : 'Non-constrained reference match') + ' (zero constrained CNS pLI >= 0.9 hits' + (pmAll ? '; ' + pmAll : '') + '); empirical microwalk required';
   return {short, badge, tip};
 }

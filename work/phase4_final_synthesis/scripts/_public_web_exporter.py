@@ -49,7 +49,7 @@ def _build_theme_head_init(n_port: int = 57, n_cis: int = 35, description: str |
 
 THEME_BTN_HTML = (
     '<button id="mwg-guide-btn" type="button" popovertarget="explorer-guide-pop" '
-    'title="Reading tools, keyboard shortcuts &amp; MWG catalog features" '
+    'title="Reading tools, keyboard shortcuts &amp; navigation tips" '
     'class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] '
     'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">'
     'Shortcuts</button>'
@@ -60,7 +60,7 @@ THEME_BTN_HTML = (
     '<li><strong class="font-mono text-[var(--foreground)]">[ / ]</strong> Previous / next candidate report</li>'
     '<li><strong class="font-mono text-[var(--foreground)]">&larr; / &rarr;</strong> Switch Explorer tabs when tab bar is focused</li>'
     '<li><strong class="font-mono text-[var(--foreground)]">&uarr; / &darr;</strong> Step through table rows and research log entries</li>'
-    '<li><strong class="font-mono text-[var(--foreground)]">Ctrl+F</strong> Native find-in-page auto-reveals collapsed sections and visited tabs</li>'
+    '<li><strong class="font-mono text-[var(--foreground)]">Ctrl+F</strong> Native find-in-page searches open sections and previously visited tabs</li>'
     '<li><strong class="font-mono text-[var(--foreground)]">Hover / Focus</strong> Candidate pills open preview cards with a direct link to the full report</li>'
     '</ul>'
     '<div class="pt-1.5 border-t border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">'
@@ -244,14 +244,15 @@ THEME_BODY_JS = """
     setAnchor(btn, hcPop);
     const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[p.id]) ? DATA_SUM[p.id] : null;
     const verdict = s ? (s.edge_text || s.verdict || '') : '';
-    const shortV = verdict.length > 200 ? verdict.slice(0, 197) + '...' : verdict;
+    const shortV = (typeof firstGateSummary === 'function') ? firstGateSummary(verdict, 200) : (verdict.length > 200 ? verdict.slice(0, 197) + '...' : verdict);
     const escFn = (typeof esc === 'function') ? esc : (v => String(v||''));
     const decHtml = (typeof decBadge === 'function') ? decBadge(p.dec, p.id) : escFn(p.dec);
     const tierTxt = (typeof humanizeEnum === 'function') ? humanizeEnum(p.tier) : p.tier;
+    const modTxt = (typeof formatModality === 'function') ? formatModality(p.mod) : (p.mod || '');
     hcInner.innerHTML = `<div class="space-y-1.5">
       <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="font-mono font-bold text-[var(--foreground)]">#${p.rk} ${escFn(p.id)}</span>${decHtml}</div>
       <div class="font-semibold text-[var(--foreground)]">${escFn(p.name)}</div>
-      <div class="font-mono text-[var(--muted-foreground)]">${escFn(tierTxt)} &middot; ${escFn(p.mod || '')}</div>
+      <div class="font-mono text-[var(--muted-foreground)]">${escFn(tierTxt)} &middot; ${escFn(modTxt)}</div>
       ${shortV ? `<div class="text-[var(--muted-foreground)] leading-snug pt-1 border-t border-[var(--card-border)]">${escFn(shortV)}</div>` : ''}
       <div class="pt-0.5"><button type="button" data-hc-open="${escFn(rawId || p.id)}" class="font-mono font-semibold text-[var(--link)] hover:underline cursor-pointer">Open full report &rarr;</button></div>
     </div>`;

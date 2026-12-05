@@ -807,6 +807,7 @@ function renderUpdatesWorkbench(){
   });
   listEl.innerHTML = html;
   renderUpdateDetail(rows);
+  if(typeof syncActiveTabHighlights === 'function' && typeof activeTab !== 'undefined' && activeTab === 'updates') syncActiveTabHighlights('updates');
 }
 
 function renderUpdatesLog(){

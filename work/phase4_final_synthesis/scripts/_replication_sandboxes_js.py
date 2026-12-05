@@ -354,6 +354,10 @@ function updateSandboxes(){
   const nScrLp = Math.ceil(nRand / (173 / 220));
   const nScrInit = Math.ceil(nRand / (173 / 304));
   document.getElementById('sb-m-out').innerHTML = `<div>Required Deaths (80% power, two-sided &alpha;=0.05): <strong class="text-[var(--primary)]">${dReq}</strong> (critical HR=${hrCrit.toFixed(3)})</div><div>Pooled Event Rate: <strong>${(100*pbar).toFixed(1)}%</strong> &rarr; Randomized N = <strong>${nRand}</strong></div><div class="text-[var(--muted-foreground)]">Lumbar-Puncture Yield (173/220 = 78.6%): <strong>${nScrLp}</strong> &middot; Initial Screen (173/304 = 56.9%): <strong>${nScrInit}</strong></div>`;
+  const mcOut = document.getElementById('sb-mc-out');
+  if(mcOut && !mcOut.classList.contains('hidden') && !mcRunning){
+    mcOut.innerHTML = `<span class="text-[var(--warning)]">Sliders updated (N=${nRand}, HR=${hr.toFixed(2)}, P0=${p0.toFixed(2)})</span> &middot; Click Run 8,192-Trial Monte Carlo to refresh.`;
+  }
 }
 
 let mcGpuRes = undefined;
@@ -386,20 +390,20 @@ async function getMcGpuResources(){
           var d0: f32 = 0.0; var s0: f32 = 0.0;
           var d1: f32 = 0.0; var s1: f32 = 0.0;
           for (var k: u32 = 0u; k < params.nArm; k++) {
-            let u0 = lcg(&st); let c0 = lcg(&st);
+            let u0 = lcg(&st); let cFlag0 = lcg(&st); let cTime0 = lcg(&st);
             let t0 = -log(u0) / params.lam0;
-            let cens0 = select(1.0, lcg(&st), c0 > params.keepProb);
+            let cens0 = select(1.0, cTime0, cFlag0 > params.keepProb);
             if (t0 <= cens0) { d0 += 1.0; s0 += t0; } else { s0 += cens0; }
-            let u1 = lcg(&st); let c1 = lcg(&st);
+            let u1 = lcg(&st); let cFlag1 = lcg(&st); let cTime1 = lcg(&st);
             let t1 = -log(u1) / params.lam1;
-            let cens1 = select(1.0, lcg(&st), c1 > params.keepProb);
+            let cens1 = select(1.0, cTime1, cFlag1 > params.keepProb);
             if (t1 <= cens1) { d1 += 1.0; s1 += t1; } else { s1 += cens1; }
           }
           var hit: f32 = 0.0;
           if (d0 >= 1.0 && d1 >= 1.0 && s0 > 0.0 && s1 > 0.0) {
             let logHr = log((d1 / s1) / (d0 / s0));
             let se = sqrt(1.0 / d0 + 1.0 / d1);
-            if (abs(logHr / se) >= params.zCrit) { hit = 1.0; }
+            if ((-logHr / se) >= params.zCrit) { hit = 1.0; }
           }
           outSig[i] = hit;
         }
@@ -468,17 +472,19 @@ async function runMcOnCpuChunked(count, nArm, lam0, lam1, keepProb, zCrit){
       const nextU = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return ((st >>> 8) + 0.5) / 16777216; };
       let d0 = 0, s0 = 0, d1 = 0, s1 = 0;
       for(let k = 0; k < nArm; k++){
-        const t0 = -Math.log(nextU()) / lam0;
-        const c0 = nextU() > keepProb ? nextU() : 1.0;
+        const u0 = nextU(), cFlag0 = nextU(), cTime0 = nextU();
+        const t0 = -Math.log(u0) / lam0;
+        const c0 = cFlag0 > keepProb ? cTime0 : 1.0;
         if(t0 <= c0){ d0++; s0 += t0; } else { s0 += c0; }
-        const t1 = -Math.log(nextU()) / lam1;
-        const c1 = nextU() > keepProb ? nextU() : 1.0;
+        const u1 = nextU(), cFlag1 = nextU(), cTime1 = nextU();
+        const t1 = -Math.log(u1) / lam1;
+        const c1 = cFlag1 > keepProb ? cTime1 : 1.0;
         if(t1 <= c1){ d1++; s1 += t1; } else { s1 += c1; }
       }
       if(d0 >= 1 && d1 >= 1 && s0 > 0 && s1 > 0){
         const logHr = Math.log((d1 / s1) / (d0 / s0));
         const se = Math.sqrt(1 / d0 + 1 / d1);
-        out[i] = Math.abs(logHr / se) >= zCrit ? 1 : 0;
+        out[i] = (-logHr / se) >= zCrit ? 1 : 0;
       }
     }
     if(end < count) await new Promise(r => setTimeout(r, 0));
@@ -524,7 +530,7 @@ async function runMirocalsMonteCarlo(){
     for(let i = 0; i < vals.length; i++) hits += vals[i];
     const simPow = 100 * hits / count;
     const ms = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0;
-    outEl.innerHTML = `<div><strong class="text-[var(--foreground)]">Simulated Power (8,192 trials, N=${nRand}, HR=${hr.toFixed(2)}):</strong> <strong class="text-[var(--primary)]">${simPow.toFixed(1)}%</strong> (analytical target: 80.0%)</div><div>Engine: <span class="text-[var(--success)]">${engine}</span> &middot; ${ms.toFixed(1)} ms &middot; Modeled exponential survival check (5% dropout)</div>`;
+    outEl.innerHTML = `<div><strong class="text-[var(--foreground)]">Simulated Superiority Power (8,192 trials, N=${nRand}, HR=${hr.toFixed(2)}):</strong> <strong class="text-[var(--primary)]">${simPow.toFixed(1)}%</strong> (Schoenfeld target: 80.0%)</div><div>Engine: <span class="text-[var(--success)]">${engine}</span> &middot; ${ms.toFixed(1)} ms &middot; Fixed-horizon parametric exponential MLE Wald check (5% Uniform[0,1] dropout vs. Schoenfeld equal-split 4/D target; instant accrual, excludes Winner&apos;s Curse &amp; platform leakage)</div>`;
   } catch(_err) {
     outEl.textContent = 'Monte Carlo check unavailable in this runtime.';
   } finally {

@@ -160,7 +160,7 @@ def main() -> None:
     })
     ev_map["EV-P2-T2-002"].update({
         "source_id_or_locator": "RUN-P2-T2-002:mwc_8mer_epistasis;PMID:42380237;PMID:35767949;NCT07883590;NCT07369076",
-        "effect_estimate": "[MODEL_PRIOR] Illustrative low-reserve BEXi washout spike ~2.8x (L0=2.5; 8-mer ceiling ~45x WT / ~5x ALS; cf. Leahey 2025 PMID:42380237 empirical 8.6x [IQR 5.1-9.7] IC50/C_act concentration shift across 122 BEIs); T-lock=0 spike by model construction (~82% inhib at 0.3x Kd; IC90 ~0.45x Kd); STMN2+SARM1 spans 1.0x parallel plus-end Bliss lower bound to ~2-7x (med ~3x) NMNAT2-epistatic upper bound",
+        "effect_estimate": "[MODEL_PRIOR] Illustrative low-reserve BEXi washout spike ~2.8x (L0=2.5; 8-mer ceiling ~45x WT / ~5x ALS; cf. Leahey 2025 PMID:42380237 empirical 8.6x [IQR 5.1-9.7] IC50/C_act concentration shift across 122 BEIs); T-lock=0 spike by model construction (~81% exact at 0.30x Kd / ~82% on 0.316x log-grid; IC90 ~0.45x Kd); STMN2+SARM1 spans 1.0x parallel plus-end Bliss lower bound to ~2-7x (med ~3x) NMNAT2-epistatic upper bound",
         "notes": (
             "Krus et al. 2022 (PMID:35767949) & Lopez-Erauskin et al. 2024 (PMID:37996528) prove Sarm1-/- does NOT rescue Stmn2-/- neurofilament collapse in vivo (and White et al. 2019 PMID:31661035 showed Sarm1-/- preserved TDP-43Q331K MN axons/NMJs without improving rotarod latency), "
             "establishing parallel biological non-redundancy of STMN2 rescue + non-covalent ARM-TIR SARM1 T-locks (ASHA-624 class; covalent Cys311 PDB 7DJT used strictly as a structural benchmark, and zero T-lock spike / ~2.8x low-reserve BEXi spike / ~2-7x MWC sparing framed strictly as model-by-construction illustrative sensitivity scenarios)."

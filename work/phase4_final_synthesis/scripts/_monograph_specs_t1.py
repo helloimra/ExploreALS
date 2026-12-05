@@ -76,7 +76,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
     "C006": {
         "subtitle": "Intrathecal Steric-Blocking 2'-MOE SSO Restoring KCNQ2 Canonical Exon-5 Inclusion in Kv7.2 Channels",
         "ident": [
-            ("Gene / HGNC", "KCNQ2 (HGNC:6295)"), ("MANE", "ENST00000359125 (-)"), ("UniProt", "O43526 (Kv7.2, 872 aa)"),
+            ("Gene / HGNC", "KCNQ2 (HGNC:6296)"), ("MANE", "ENST00000359125 (-)"), ("UniProt", "O43526 (Kv7.2, 872 aa)"),
             ("3D Cryo-EM", "PDB 22SA (c60 Opener) · 22SB (c106 Blocker) · 7CR2/7CR0"), ("Promoted SSO", "Window #5 chr20:63442048-63442065(-) (Pass-Clean Anchor)"),
             ("IDG TDL · Modality", "Tclin (WT Kv7.2 Pore) · Intrathecal 2'-MOE SSO"),
         ],
@@ -197,7 +197,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                 {"kind": "hr", "tone": "null_or_diluted", "lbl": "MIROCALS Primary Unadjusted ITT (N=220, NCT03039673)", "val": 0.81, "ci": [0.54, 1.22], "stat": "HR = 0.81 (null)", "p": "p=0.33 NS", "tag": "MEASURED"},
                 {"kind": "hr", "tone": "clinical_benefit", "lbl": "MIROCALS BioVendor pNfH 750–3,700 (n=154, NCT03039673)", "val": 0.52, "ci": [0.30, 0.89], "stat": "HR = 0.52 (-48%)", "p": "p=0.016", "tag": "MEASURED"},
                 {"kind": "hr", "tone": "clinical_benefit", "lbl": "MIROCALS Pooled <=3,700 pg/mL (n=173, 57/90 deaths)", "val": 0.57, "ci": [0.33, 0.97], "stat": "HR = 0.57 (-43%)", "p": "p=0.037", "tag": "MEASURED"},
-                {"kind": "hr", "tone": "clinical_benefit", "lbl": "MIROCALS Ref-Conditional Interaction Cox (N=220, PMID:40354799)", "val": 0.32, "ci": [0.14, 0.73], "stat": "HR = 0.32 (interaction p=0.0011)", "p": "p=0.0070", "tag": "MEASURED"},
+                {"kind": "hr", "tone": "clinical_benefit", "lbl": "MIROCALS Ref-Conditional Interaction Cox (N=220, PMID:40354799)", "val": 0.32, "ci": [0.14, 0.73], "stat": "HR = 0.32 (model @ pNfH=0; int. p=0.0011)", "p": "p=0.0070", "tag": "MODEL_PRIOR"},
                 {"kind": "hr", "tone": "null_or_diluted", "lbl": "MIROCALS High pNfH >3,700 pg/mL (n=47, 33/90 deaths)", "val": 1.37, "ci": [0.68, 2.75], "stat": "HR = 1.37 (unproven)", "p": "p=0.38 NS", "tag": "MEASURED"},
                 {"kind": "log2fc", "tone": "disease_loss", "lbl": "Spillman C9-FTD Synaptosome NEFH (n=20, PXD083082)", "val": -0.895, "stat": "-0.895 log2FC", "p": "p=0.0111", "tag": "MEASURED"},
             ],

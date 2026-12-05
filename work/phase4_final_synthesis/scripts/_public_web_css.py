@@ -167,7 +167,7 @@ svg { display: block; vertical-align: middle; }
 }
 .tbl-region { container-type: inline-size; }
 @container (width < 580px) {
-  .tbl-region td:first-child, .tbl-region th:first-child { position: sticky; inset-inline-start: 0; background-color: var(--card); z-index: 2; }
+  .tbl-region td:first-child, .tbl-region th:first-child { position: sticky; inset-inline-start: 0; max-inline-size: min(11rem, 42cqi); background-color: var(--card); z-index: 2; }
   .tbl-region thead th:first-child { z-index: 12; }
 }
 @media (min-width: 1024px) { .p-workbench { height: clamp(310px, calc(100vh - 13.25rem), 760px); height: clamp(310px, calc(100dvh - 13.25rem), 760px); } }

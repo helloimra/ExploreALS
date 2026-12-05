@@ -94,23 +94,24 @@ function renderMwcSarm1Svg(){
 
 function renderIl2StratSvg(){
   const hrs = [
-    {lbl:'Unadjusted ITT', hr:0.81, lo:0.54, hi:1.22, col:'var(--muted-foreground)', hollow:false},
-    {lbl:'&le;3.7k (n=173)', hr:0.57, lo:0.33, hi:0.97, col:'var(--success)', hollow:false},
-    {lbl:'750-3.7k (n=154)', hr:0.52, lo:0.30, hi:0.89, col:'var(--success)', hollow:false},
-    {lbl:'Model @ 0 (N=220)', hr:0.32, lo:0.14, hi:0.73, col:'var(--primary)', hollow:true},
-    {lbl:'&gt;3.7k (n=47, NS)', hr:1.37, lo:0.68, hi:2.75, col:'var(--muted-foreground)', hollow:false},
+    {lbl:'Unadjusted ITT', hr:0.81, lo:0.54, hi:1.22, col:'var(--muted-foreground)', modelDiamond:false},
+    {lbl:'&le;3.7k (n=173)', hr:0.57, lo:0.33, hi:0.97, col:'var(--success)', modelDiamond:false},
+    {lbl:'750-3.7k (n=154)', hr:0.52, lo:0.30, hi:0.89, col:'var(--success)', modelDiamond:false},
+    {lbl:'Model @ 0 (N=220)', hr:0.32, lo:0.14, hi:0.73, col:'var(--primary)', modelDiamond:true},
+    {lbl:'&gt;3.7k (n=47, NS)', hr:1.37, lo:0.68, hi:2.75, col:'var(--warning)', modelDiamond:false},
   ];
   const xMap = v => 132 + ((Math.log10(v) - Math.log10(0.12)) / (Math.log10(3.0) - Math.log10(0.12))) * 90;
   const x025 = xMap(0.25).toFixed(1), x1 = xMap(1.0).toFixed(1), x25 = xMap(2.5).toFixed(1);
   const hrSvg = hrs.map((d, i) => {
     const y = 46 + i * 38;
-    const mark = d.hollow
-      ? `<circle cx="${xMap(d.hr).toFixed(1)}" cy="${y}" r="4.0" fill="var(--card)" stroke="${d.col}" stroke-width="2"/>`
-      : `<circle cx="${xMap(d.hr).toFixed(1)}" cy="${y}" r="4.0" fill="${d.col}"/>`;
+    const cx = xMap(d.hr);
+    const mark = d.modelDiamond
+      ? `<rect x="${(cx-3.6).toFixed(1)}" y="${(y-3.6).toFixed(1)}" width="7.2" height="7.2" transform="rotate(45 ${cx.toFixed(1)} ${y})" fill="var(--card)" stroke="${d.col}" stroke-width="1.9"/>`
+      : `<circle cx="${cx.toFixed(1)}" cy="${y}" r="4.0" fill="${d.col}"/>`;
     return `<text x="6" y="${y+4}" font-size="12.1" fill="var(--foreground)">${d.lbl}</text>
       <line x1="${xMap(d.lo).toFixed(1)}" y1="${y}" x2="${xMap(d.hi).toFixed(1)}" y2="${y}" stroke="${d.col}" stroke-width="2.1"/>
       ${mark}
-      <text x="${xMap(d.hr).toFixed(1)}" y="${y-7}" text-anchor="middle" font-size="12.2" font-family="monospace" font-weight="700" fill="${d.col}">${d.hr.toFixed(2)}</text>`;
+      <text x="${cx.toFixed(1)}" y="${y-7}" text-anchor="middle" font-size="12.2" font-family="monospace" font-weight="700" fill="${d.col}">${d.hr.toFixed(2)}</text>`;
   }).join('');
   return `<svg viewBox="0 0 460 264" class="w-full h-auto block select-none" role="img" aria-label="MIROCALS survival and tryptic CSF MS NEFH vs NEFL discordance">
     <text x="6" y="18" font-size="12.8" font-weight="700" fill="var(--foreground)">A. MIROCALS 21-Mo HR</text>
@@ -120,7 +121,7 @@ function renderIl2StratSvg(){
     <text x="${x025}" y="228" text-anchor="middle" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">0.25</text>
     <text x="${x1}" y="228" text-anchor="middle" font-size="12.3" font-family="monospace" font-weight="600" fill="var(--foreground)">1.0</text>
     <text x="${x25}" y="228" text-anchor="middle" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">2.5</text>
-    <text x="166" y="250" text-anchor="middle" font-size="12.0" fill="var(--muted-foreground)">Log HR (&#9675; Model)</text>
+    <text x="166" y="250" text-anchor="middle" font-size="12.0" fill="var(--muted-foreground)">Log HR (&#9671; Model)</text>
     ${hrSvg}
     <line x1="239" y1="10" x2="239" y2="256" stroke="var(--card-border)" stroke-width="1"/>
     <text x="247" y="18" font-size="12.8" font-weight="700" fill="var(--foreground)">B. Tryptic CSF MS (n=77)</text>

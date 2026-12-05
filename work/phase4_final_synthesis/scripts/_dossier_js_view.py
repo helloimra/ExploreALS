@@ -946,6 +946,7 @@ function renderDossierSidebar(){
     }
     mobSel.value = dossierId;
   }
+  if(typeof syncActiveTabHighlights === 'function' && typeof activeTab !== 'undefined' && activeTab === 'dossiers') syncActiveTabHighlights('dossiers');
 }
 
 function renderDossierMain(){

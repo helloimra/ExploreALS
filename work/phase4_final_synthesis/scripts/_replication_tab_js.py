@@ -417,5 +417,6 @@ function renderReplicationWorkbench(){
   }
   renderRepInspector(items.length === 0);
   if(typeof scrollRowInPane === 'function') scrollRowInPane('rep-tbody', 'tr[data-rep-select="'+selectedRepKey+'"]');
+  if(typeof syncActiveTabHighlights === 'function' && typeof activeTab !== 'undefined' && activeTab === 'replication') syncActiveTabHighlights('replication');
 }
 """

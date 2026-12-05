@@ -298,7 +298,7 @@ def sanitize_public_prose(txt: str) -> str:
     s = s.replace("human clinical efficacy proof, possesses", "human clinical efficacy proof, but possesses")
     s = s.replace("Because unmodified q4w IT Fab washes out (t1/2 ~12 h), retaining EALS-018", "Unmodified q4w IT Fab washes out (t1/2 ~12 h), so EALS-018 is retained")
     s = s.replace("purityMeanR2=", "mean LD R2=")
-    s = s.replace("boundary_dist_bp=0", "0 bp from splice boundary").replace("boundary_dist_bp=40", "40 bp from splice boundary")
+    s = s.replace("boundary_dist_bp=0", "0 bp from splice boundary")
     s = re.sub(r"\bBA4_Exc\b", "BA4 excitatory neurons", s)
     s = re.sub(r"\bBA9_Exc\b", "BA9 excitatory neurons", s)
     s = re.sub(r"\bBA4_Astro\b", "BA4 astrocytes", s)
