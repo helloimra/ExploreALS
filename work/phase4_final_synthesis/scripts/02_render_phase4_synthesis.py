@@ -288,9 +288,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-12-04T18:46:00Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-12-05T15:12:00Z"])
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     p4_r2 = {
@@ -300,7 +300,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.6 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7 and EALS-057 CFAP410, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 KCNQ2 cryo-EM 22SA/22SB polarity, SARM1 dimeric allostery, NYGC 11-region QTLs and SuSiE colocalization, TDP-43 splicing/NMD, compartment-separated proteomics and BIIB078 postmortem ASO safety, FinnGen R12 founder blocks, and Xenium spatial cryptic-exon analyses). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.7 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7 and EALS-057 CFAP410, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 744-PMID citation-lock errata hygiene, cross-ancestry chr14q12/chr17q11.2 fine-mapping, SARM1 octameric MWC washout, Tier-2 IT-ASO stoichiometry and NDEV physics, 4 seeded/compartment TDP-43 proteomics cohorts, unimodal CSF continuum and NEALS longitudinal slopes, biomarker co-pathology inflation, neuroimmune TBK1-IFN-beta-PSMB8 biological trade-off, symmetric 5-gene watch screening, and dual STMN2 ASO crowding). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

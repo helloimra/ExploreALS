@@ -489,6 +489,8 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
         ("4-Bucket ", "4-State "),
         ("sub-nodes", "subunits"),
         ("sub-node", "subunit"),
+        ("Sub-Node Dissection", "Subunit Dissection"),
+        ("subunit subunit", "subunit"),
         ("was TERMINATED", "was terminated"),
         ("significantly WORSENED", "significantly worsened"),
         ("ALREADY depleted", "already depleted"),

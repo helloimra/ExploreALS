@@ -233,6 +233,52 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         if isinstance(po, dict) and (_clean_api_text(po.get("measure")) or _clean_api_text(po.get("timeFrame")))
     ]
 
+    results_highlights: dict[str, Any] | None = None
+    res_sec = raw_study.get("resultsSection")
+    if has_results and isinstance(res_sec, dict):
+        om_mod = res_sec.get("outcomeMeasuresModule") or {}
+        ae_mod = res_sec.get("adverseEventsModule") or {}
+        om_titles = [
+            _clean_api_text(o.get("title"))
+            for o in (om_mod.get("outcomeMeasures") or [])
+            if isinstance(o, dict) and _clean_api_text(o.get("title"))
+        ]
+        ae_groups = [
+            {
+                "title": _clean_api_text(g.get("title")),
+                "serious_affected": g.get("seriousNumAffected"),
+                "serious_at_risk": g.get("seriousNumAtRisk"),
+                "other_affected": g.get("otherNumAffected"),
+            }
+            for g in (ae_mod.get("eventGroups") or [])
+            if isinstance(g, dict)
+        ]
+        tot_grp = next((g for g in ae_groups if str(g.get("title") or "").strip().lower() == "total"), None)
+        if tot_grp is not None:
+            tot_s_aff = tot_grp.get("serious_affected")
+            tot_s_risk = tot_grp.get("serious_at_risk")
+        else:
+            s_aff_vals = [int(g["serious_affected"]) for g in ae_groups if isinstance(g.get("serious_affected"), int)]
+            s_risk_vals = [int(g["serious_at_risk"]) for g in ae_groups if isinstance(g.get("serious_at_risk"), int)]
+            tot_s_aff = sum(s_aff_vals) if s_aff_vals else None
+            tot_s_risk = sum(s_risk_vals) if s_risk_vals else None
+        top_serious = [
+            {
+                "term": _clean_api_text(ev.get("term")),
+                "counts": [int(st_e.get("numAffected") or 0) for st_e in (ev.get("stats") or []) if isinstance(st_e, dict)],
+            }
+            for ev in (ae_mod.get("seriousEvents") or [])[:15]
+            if isinstance(ev, dict) and _clean_api_text(ev.get("term"))
+        ]
+        results_highlights = {
+            "n_outcome_measures": len(om_titles),
+            "outcome_measure_titles": om_titles,
+            "ae_event_groups": ae_groups,
+            "total_serious_affected": tot_s_aff,
+            "total_serious_at_risk": tot_s_risk,
+            "top_serious_events": top_serious,
+        }
+
     entry = {
         "nct_id": resolved_nct,
         "study_type": study_type,
@@ -244,6 +290,7 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         "overall_status": overall_status,
         "why_stopped": why_stopped,
         "has_results": has_results,
+        "results_highlights": results_highlights,
         "enrollment": enr.get("count"),
         "enrollment_type": enr.get("type"),
         "phases": list(des.get("phases") or []),
@@ -274,6 +321,41 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         },
     }
     return entry
+
+
+def should_surface_clinical_trial_benchmark(
+    trial: dict[str, Any],
+    *,
+    cutoff_year: int = 2018,
+    min_enrollment: int = 20,
+) -> tuple[bool, str]:
+    """Prevent hard start-date cutoffs from silently burying major multi-year ALS RCTs completing/terminating >= cutoff_year.
+
+    Returns `(surface_bool, reason_code)`:
+      - True when `start_year >= cutoff_year` (`MODERN_START_GE_CUTOFF`),
+      - True when `completion_year >= cutoff_year` and `enrollment >= min_enrollment` on `COMPLETED`/`TERMINATED` trials
+        (`MULTIYEAR_BENCHMARK_COMPLETED_OR_TERMINATED_GE_CUTOFF`, catching e.g. Corticotropin N=143 2017->2019 & Tocilizumab N=22 2015->2018),
+      - True when `has_results is True` and `enrollment >= min_enrollment` and latest trial year `>= cutoff_year` (`HAS_POSTED_RESULTS_GE_CUTOFF`),
+      - False otherwise (`BELOW_CUTOFF_OR_UNDERPOWERED_LEGACY`).
+    """
+    def _yr(val: Any) -> int | None:
+        s = str(val or "").strip()[:4]
+        return int(s) if s.isdigit() else None
+
+    sy = _yr(trial.get("start_date"))
+    cy = _yr(trial.get("completion_date")) or _yr(trial.get("primary_completion_date"))
+    st = str(trial.get("overall_status") or trial.get("status") or "").strip().upper()
+    enr_raw = trial.get("enrollment") if trial.get("enrollment") is not None else trial.get("enrollment_count")
+    enr = int(enr_raw) if isinstance(enr_raw, (int, float)) and not isinstance(enr_raw, bool) else 0
+    has_res = bool(trial.get("has_results"))
+
+    if sy is not None and sy >= int(cutoff_year):
+        return True, "MODERN_START_GE_CUTOFF"
+    if cy is not None and cy >= int(cutoff_year) and enr >= int(min_enrollment) and st in ("COMPLETED", "TERMINATED", "ACTIVE_NOT_RECRUITING", "RECRUITING"):
+        return True, "MULTIYEAR_BENCHMARK_COMPLETED_OR_TERMINATED_GE_CUTOFF"
+    if has_res and enr >= int(min_enrollment) and cy is not None and cy >= int(cutoff_year):
+        return True, "HAS_POSTED_RESULTS_GE_CUTOFF"
+    return False, "BELOW_CUTOFF_OR_UNDERPOWERED_LEGACY"
 
 
 def build_primary_source_card(

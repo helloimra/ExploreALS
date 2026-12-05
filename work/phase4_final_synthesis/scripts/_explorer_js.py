@@ -903,12 +903,12 @@ function switchTab(tab, historyMode='push', explicitHash=''){
   }
   activeTab = tab;
   const TAB_TITLES = {
-    home: 'ExploreALS v2.6: ALS Target Triage, Splice Windows & Replication Explorer',
-    portfolio: 'Triage Table | ExploreALS v2.6',
-    dossiers: 'Candidate Reports | ExploreALS v2.6',
-    intervals: 'Splice Windows | ExploreALS v2.6',
-    replication: 'Replication Workbench | ExploreALS v2.6',
-    updates: 'Research Log | ExploreALS v2.6'
+    home: 'ExploreALS v2.7: ALS Target Triage, Splice Windows & Replication Explorer',
+    portfolio: 'Triage Table | ExploreALS v2.7',
+    dossiers: 'Candidate Reports | ExploreALS v2.7',
+    intervals: 'Splice Windows | ExploreALS v2.7',
+    replication: 'Replication Workbench | ExploreALS v2.7',
+    updates: 'Research Log | ExploreALS v2.7'
   };
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   const rpEl = document.getElementById('reading-progress');

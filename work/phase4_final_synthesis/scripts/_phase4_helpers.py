@@ -66,7 +66,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C006": "0 ASO Trials (WO2023102548A1 · WO2024206195A1 · 2 Kv7 Openers)",
     "S07": "ILTOO ILT-101 Licensed (WO2021176044A1) · COYA 302 Ph2/3",
     "C001": "2 Clinical ASOs (4 Protocols) + Dual AAV-U7",
-    "C002": "Pivotal CONQUR IND + Ph1/2 + Dual AAV-U7",
+    "C002": "2 Clinical STMN2 ASOs (QRL-201 CONQUR IND + BIIB147 Ph1/2) + Dual AAV-U7",
     "C007": "0 ALS Trials (US20240376452A1 · WO2024246589A1)",
     "DN-01": "0 Active ALS Trials (Preclinical ASO 3J)",
     "DN-04": "0 Active ALS Trials (WO2023237638A1 SEQ 451/463)",

@@ -313,6 +313,40 @@ def verify_citations_lock(mode: str) -> list[str]:
     return errs
 
 
+def validate_dataset_files_lock_schema(lock_ds: dict, ds_ids: set[str]) -> list[str]:
+    """Validate schemas/dataset_files_lock.json keys, single-file rel=='.' invariant, dir paths, and SHA-256 format."""
+    errs: list[str] = []
+    if set(lock_ds.keys()) != ds_ids:
+        errs.append("schemas/dataset_files_lock.json dataset_id set does not match datasets_manifest.csv")
+    for dsid, entry in sorted(lock_ds.items()):
+        if not isinstance(entry, dict):
+            errs.append(f"DATASET_FILES_LOCK_SCHEMA[{dsid}]: entry must be a JSON object")
+            continue
+        is_dir = bool(entry.get("is_dir"))
+        files = entry.get("files") or []
+        if not isinstance(files, list) or not files:
+            errs.append(f"DATASET_FILES_LOCK_SCHEMA[{dsid}]: non-empty 'files' list required")
+            continue
+        if not is_dir:
+            if len(files) != 1 or files[0].get("rel") != ".":
+                errs.append(
+                    f"DATASET_FILES_LOCK_SINGLE_FILE_REL[{dsid}]: is_dir=False must have exactly 1 file entry with rel='.' (got {files!r})"
+                )
+        else:
+            for f in files:
+                rel = str(f.get("rel", ""))
+                if not rel or rel == "." or rel.startswith(("/", "\\", "..")) or "/../" in rel:
+                    errs.append(f"DATASET_FILES_LOCK_DIR_REL[{dsid}]: invalid dir file relpath {rel!r}")
+        for f in files:
+            sha = str(f.get("sha256", ""))
+            sz = f.get("size_bytes")
+            if not re.fullmatch(r"[0-9a-f]{64}", sha):
+                errs.append(f"DATASET_FILES_LOCK_SHA[{dsid}]: invalid 64-char hex sha256 {sha!r}")
+            if not isinstance(sz, int) or isinstance(sz, bool) or sz < 0:
+                errs.append(f"DATASET_FILES_LOCK_SIZE[{dsid}]: invalid non-negative int size_bytes {sz!r}")
+    return errs
+
+
 def verify_all(
     decisions_override: list[dict[str, str]] | None = None,
     evidence_override: list[dict[str, str]] | None = None,
@@ -338,8 +372,7 @@ def verify_all(
         try:
             lock_obj = json.loads(lock_fp.read_text(encoding="utf-8"))
             lock_ds = lock_obj.get("datasets", lock_obj)
-            if set(lock_ds.keys()) != ds_ids:
-                errors.append("schemas/dataset_files_lock.json dataset_id set does not match datasets_manifest.csv")
+            errors.extend(validate_dataset_files_lock_schema(lock_ds, ds_ids))
         except Exception as exc:  # noqa: BLE001
             errors.append(f"Invalid schemas/dataset_files_lock.json: {exc}")
 
@@ -369,8 +402,8 @@ def verify_all(
     ovl_rows = load_csv("cohort_overlap_map.csv")
     if ovl_rows and list(ovl_rows[0].keys()) != EXP_OVERLAP_COLS:
         errors.append(f"Schema header mismatch in cohort_overlap_map.csv: {list(ovl_rows[0].keys())}")
-    if len(ovl_rows) != 15:
-        errors.append(f"cohort_overlap_map.csv must define 15 overlap clusters (got {len(ovl_rows)})")
+    if len(ovl_rows) != 16:
+        errors.append(f"cohort_overlap_map.csv must define 16 overlap clusters (got {len(ovl_rows)})")
     ovl_ids = {r["overlap_group_id"] for r in ovl_rows}
     for r in ovl_rows:
         for tok in filter(None, r["datasets_involved"].split(";")):
@@ -760,6 +793,10 @@ def verify_all(
         errors.extend(verify_phase3b_gates(CARBON_ROOT, intake, subnodes, runs, load_csv, mode=mode))
         errors.extend(verify_phase4_gates(CARBON_ROOT, decisions, run_ids, load_csv, mode=mode))
         errors.extend(verify_citations_lock(mode=mode))
+        if mode == "full" and (CARBON_ROOT / ".agents" / "rules").is_dir() and (SCRIPTS_DIR / "lint_markdown_doc.py").is_file():
+            from lint_markdown_doc import audit_agent_rule_hygiene
+
+            errors.extend(audit_agent_rule_hygiene(CARBON_ROOT))
 
     return errors
 
@@ -817,7 +854,7 @@ def run_selftest(mode: str = "full") -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.6 registries, 64-char SHA-256 anchors, & gates.")
+    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.7 registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
     eff_mode = resolve_mode(args.mode)
@@ -842,7 +879,7 @@ def main() -> None:
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
         f"{n_ds} dataset manifest entries, {n_port}-hypothesis/{n_cis}-interval portfolio, "
-        "ExploreALS v2.6 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        "ExploreALS v2.7 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 

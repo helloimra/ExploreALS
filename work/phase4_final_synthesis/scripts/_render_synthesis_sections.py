@@ -1,6 +1,8 @@
 """Programmatic Markdown section builders for reports/CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md."""
 from __future__ import annotations
 
+import csv
+from pathlib import Path
 from typing import Any
 
 from _candidate_contrasts_b import KEY_MECHANISTIC_CONTRASTS_9
@@ -34,6 +36,10 @@ def build_exec_and_transition_md(
     t4_rks = [int(r["unified_rank"]) for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE"]
     t4_span = f"#{min(t4_rks)}–#{max(t4_rks)}" if t4_rks else "#27–#32"
 
+    reg_dir = Path(__file__).resolve().parents[3] / "registries"
+    n_runs_dyn = sum(1 for _ in csv.DictReader((reg_dir / "analysis_runs.csv").open(encoding="utf-8")))
+    n_ds_dyn = sum(1 for _ in csv.DictReader((reg_dir / "datasets_manifest.csv").open(encoding="utf-8")))
+    n_ext_dyn = max(0, n_ds_dyn - 2)
     lines = [
         "# ExploreALS: Cross-Phase Portfolio & Translational Execution Synthesis",
         "",
@@ -53,7 +59,7 @@ def build_exec_and_transition_md(
         "",
         "## 1. Executive Summary & Portfolio Partition",
         "",
-        f"Across four staged computational and clinical-evidence phases plus living-evidence target intake (`57` reproducible runs in `registries/analysis_runs.csv` across `46` SHA-256-locked open-access resources [`44` external accessions + `2` repo-bundled reference maps]), `ExploreALS` evaluates `33` published clinical, genetic, and neuropathological ALS programs (`C001–C024`, `S01–S09`), `18` complex/panel subunits and selectivity comparators, `19` systematic multi-omic screen nominations (`DN-01–DN-19`), and `{n_liv}` living-evidence molecular target intakes (`L01` `CGAS`, `L02` `NADSYN1`, `L03` `CYFIP2`, `L04` `DNAJC7`, `L05` `CFAP410`) (**`{n_port}` unified hypotheses total**):",
+        f"Across four staged computational and clinical-evidence phases plus living-evidence target intake (`{n_runs_dyn}` reproducible runs in `registries/analysis_runs.csv` across `{n_ds_dyn}` SHA-256-locked open-access resources [`{n_ext_dyn}` external accessions + `2` repo-bundled reference maps]), `ExploreALS` evaluates `33` published clinical, genetic, and neuropathological ALS programs (`C001–C024`, `S01–S09`), `18` complex/panel subunits and selectivity comparators, `19` systematic multi-omic screen nominations (`DN-01–DN-19`), and `{n_liv}` living-evidence molecular target intakes (`L01` `CGAS`, `L02` `NADSYN1`, `L03` `CYFIP2`, `L04` `DNAJC7`, `L05` `CFAP410`) (**`{n_port}` unified hypotheses total**):",
         "",
         f"| Scientific Actionability & Decision Partition | Curated Clinical & Genetic (`33`) | Multi-Omic Screen (`19`) | Living Intake (`{n_liv}`) | Unified Total (`{n_port}`) | Epistemic State & Governance Rule |",
         "| :--- | :---: | :---: | :---: | :---: | :--- |",

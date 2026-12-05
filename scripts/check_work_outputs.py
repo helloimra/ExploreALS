@@ -183,6 +183,16 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
         is_wave4_plus = is_p7 or bool(re.match(r"^0[6-9]|^[1-9][0-9]", sfp.name))
         is_p10_script = bool(re.match(r"^phase[1-9]\d_", phase_name))
         is_p11_script = bool(re.match(r"^phase(?:1[1-9]|[2-9]\d)_", phase_name))
+        is_p12_script = bool(re.match(r"^phase(?:1[2-9]|[2-9]\d)_", phase_name))
+        is_p13_script = bool(re.match(r"^phase(?:1[3-9]|[2-9]\d)_", phase_name))
+        is_p12_w4_script = is_p13_script or (
+            is_p12_script and bool(re.match(r"^(?:0[4-9]|[1-9]\d|wave[4-9]|cp[4-9]|release)", sfp.name.lower()))
+        )
+        is_p12_synth_script = (
+            is_p12_w4_script
+            and not sfp.name.startswith("_pass2_")
+            and any(tok in sfp.name.lower() for tok in ("ballot", "synthesis", "release", "04b_"))
+        )
         ballot_cand_vars = frozenset({"g", "gene", "sym", "symbol", "cand", "candidate", "target", "drug", "agent", "gene_symbol"})
         ballot_gene_lit_re = re.compile(r"^[A-Z][A-Z0-9-]{2,11}$")
         ballot_enum_words = frozenset({
@@ -234,6 +244,44 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                         for sub in ast.walk(fn.value):
                             if isinstance(sub, ast.Compare):
                                 _check_ballot_hardcoded_cmp(sub, t_names_b[0])
+
+        if is_p12_synth_script:
+            _synth_hardstat_re = re.compile(
+                r"\b(?:p|q|fdr|h4|pp\.h4|loeuf|pli|auc|beta|dip_p)\s*=\s*-?\d+\.\d+(?:e-?\d+)?\b"
+                r"|\ball\s+[2-9]\d*\s+(?:fdr-passing|genes|cohorts|studies|trials|regions)\b",
+                re.IGNORECASE,
+            )
+
+            def _scan_synth_literals(st_node: ast.AST, ctx_name: str) -> None:
+                if isinstance(st_node, ast.FunctionDef) and any(
+                    tok in st_node.name.lower() for tok in ("self_test", "synthetic", "test_")
+                ):
+                    return
+                if isinstance(st_node, ast.Constant) and isinstance(st_node.value, str):
+                    m_hs = _synth_hardstat_re.search(st_node.value)
+                    if m_hs is not None:
+                        errors.append(
+                            f"HARDCODED_STAT_IN_SYNTHESIS_SCRIPT: {rel_s}:L{st_node.lineno} in {ctx_name} hardcodes "
+                            f"upstream stat/quantifier literal {m_hs.group(0)!r} inside prose string "
+                            f"(compute and interpolate dynamically from upstream JSON)"
+                        )
+                    return
+                for child in ast.iter_child_nodes(st_node):
+                    _scan_synth_literals(child, ctx_name)
+
+            for top_stmt in tree.body:
+                if isinstance(top_stmt, ast.Expr) and isinstance(top_stmt.value, ast.Constant) and isinstance(top_stmt.value.value, str):
+                    continue  # module docstring
+                if isinstance(top_stmt, ast.FunctionDef):
+                    if any(tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")):
+                        continue
+                    fn_body = top_stmt.body
+                    if fn_body and isinstance(fn_body[0], ast.Expr) and isinstance(fn_body[0].value, ast.Constant) and isinstance(fn_body[0].value.value, str):
+                        fn_body = fn_body[1:]
+                    for stmt in fn_body:
+                        _scan_synth_literals(stmt, top_stmt.name)
+                else:
+                    _scan_synth_literals(top_stmt, "<module>")
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
@@ -335,6 +383,7 @@ def _audit_phase6_output_contracts(
     4. Phase 8+ outputs enforce verbatim `citations_verified` PMID/DOI title parity against `schemas/verified_citations_lock.json`.
     """
     phase_name = fp.parent.parent.name
+    is_p12 = bool(re.match(r"^phase(?:1[2-9]|[2-9]\d)_", phase_name))
     is_p11 = bool(re.match(r"^phase(?:1[1-9]|[2-9]\d)_", phase_name))
     is_p10 = bool(re.match(r"^phase[1-9]\d_", phase_name))
     is_p10_w3b_plus = is_p11 or (is_p10 and bool(re.match(r"^cp(?:3b|[4-9])_", fp.name.lower())))
@@ -900,6 +949,16 @@ def _audit_phase6_output_contracts(
                             f"CITATION_MISSING_PUBDATE: {rel}@citations_verified.{ck} PMID:{cv.get('pmid')} has empty/null pubdate "
                             f"(populate via NCBI esummary into verified_citations_lock.json)"
                         )
+                if is_p12 and (cv.get("pmid") or cv.get("pmcid")):
+                    doi_p12 = str(cv.get("doi") or "").strip()
+                    yr_p12 = cv.get("year")
+                    yr_int = int(yr_p12) if isinstance(yr_p12, (int, float)) and not isinstance(yr_p12, bool) else 2026
+                    if (not doi_p12) and (yr_int >= 2000) and (cv.get("doi_not_assigned") is not True):
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"CITATION_MISSING_DOI: {rel}@citations_verified.{ck} has blank/null doi "
+                            f"(backfill via verified_citations_lock.json['dois'] or carbon_als.public_apis.resolve_live_citations)"
+                        )
                 if is_p10 and (not cv.get("pmid")) and cv.get("doi"):
                     req_doi_fields = ("first_author", "year", "journal")
                     miss_doi_f = [
@@ -1021,6 +1080,12 @@ def _audit_phase6_output_contracts(
                     errors.append(
                         f"STATUS_DIGEST_WORKFLOW_TOKEN_LEAK: {rel}@status_digest.summary contains execution-plan workflow token "
                         f"({wf_tok_re.search(sd_sum_p10).group(0)!r})"
+                    )
+                p12_gate_re = re.compile(r"\b(?:Gate[- ]?0|Gate[- ]?C[0-9])\b", re.I)
+                if is_p12 and sd_sum_p10 and p12_gate_re.search(sd_sum_p10):
+                    errors.append(
+                        f"STATUS_DIGEST_WORKFLOW_TOKEN_LEAK: {rel}@status_digest.summary contains internal gate token "
+                        f"({p12_gate_re.search(sd_sum_p10).group(0)!r})"
                     )
 
                 def _audit_p10_wave2_guards(o: Any, pth: str = "") -> None:
@@ -1424,6 +1489,262 @@ def _audit_phase6_output_contracts(
                             _audit_p11_wave_b_guards(vv, f"{pth}[{ii}]")
 
             _audit_p11_wave_b_guards(data)
+        if is_p12:
+            # Phase 12+ Wave-2 Retrospective Guards:
+            # (1) NON_GENE_SENTINEL_IN_GENE_PANEL: reject NON_GENE_HYPOTHESIS / N/A / NONE leaking into gene panels/matrices.
+            # (2) SILENT_BLOCKED_PRIMARY_OLS: reject rank-deficient/blocked primary ols_hc3 blocks when controls_passed=True.
+            # (3) TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL: require an i.i.d./null noise AUC (<0.65) whenever a cross_cohort_transfer
+            #     block claims transfer AUC > 0.70 (blocks formula-on-formula transfer tautologies).
+            _bad_gene_sentinels_p12 = frozenset({"NON_GENE_HYPOTHESIS", "N/A", "NA", "NONE"})
+            _p12_skip_paths = (
+                "self_check", "self_test", "synthetic", "study_design_context",
+                "contradictions_and_exclusions", "citations_verified", "controls",
+            )
+            _ols_exempt_tokens = (
+                "underpowered", "sensitivity", "exploratory", "confounded",
+                "watch", "quarantine", "expected_blocked", "expected_null",
+            )
+            _is_ctrl_ok = bool(data.get("controls_passed") is True or (isinstance(data.get("_meta"), dict) and data["_meta"].get("controls_passed") is True))
+
+            def _scan_transfer_aucs(obj: Any) -> tuple[list[tuple[str, float]], list[tuple[str, float]]]:
+                pos_aucs: list[tuple[str, float]] = []
+                null_aucs: list[tuple[str, float]] = []
+
+                def _walk_t(x: Any, tp: str = "") -> None:
+                    if isinstance(x, dict):
+                        for tk, tv in x.items():
+                            ntp = f"{tp}.{tk}" if tp else str(tk)
+                            tkl = str(tk).lower()
+                            if isinstance(tv, (int, float)) and not isinstance(tv, bool) and "auc" in tkl:
+                                fv = float(tv)
+                                if any(nt in tkl for nt in ("noise", "null", "iid", "perm", "shuffle")):
+                                    null_aucs.append((ntp, fv))
+                                else:
+                                    pos_aucs.append((ntp, fv))
+                            elif isinstance(tv, (dict, list)):
+                                _walk_t(tv, ntp)
+                    elif isinstance(x, list):
+                        for ti, tv in enumerate(x):
+                            if isinstance(tv, (dict, list)):
+                                _walk_t(tv, f"{tp}[{ti}]")
+
+                _walk_t(obj)
+                return pos_aucs, null_aucs
+
+            def _audit_p12_wave2_guards(o: Any, pth: str = "") -> None:
+                pth_low = pth.lower()
+                if any(tok in pth_low for tok in _p12_skip_paths):
+                    return
+                if isinstance(o, dict):
+                    # (2) Silent blocked primary OLS HC3 check
+                    last_key = pth.rsplit(".", 1)[-1].lower() if pth else ""
+                    if _is_ctrl_ok and not any(et in pth_low for et in _ols_exempt_tokens):
+                        is_ols_blk = ("ols_hc3" in last_key) or (
+                            "beta" in o and "status" in o and ("se_hc3" in o or "p_hc3" in o)
+                        )
+                        if is_ols_blk:
+                            st_u = str(o.get("status") or "").strip().upper()
+                            if st_u.startswith(("BLOCKED", "RANK_DEFICIENT", "FAILED")):
+                                errors.append(
+                                    f"SILENT_BLOCKED_PRIMARY_OLS: {rel}@{pth} has status={st_u!r} despite controls_passed=True "
+                                    f"(drop empty factor levels on active subset and assert status=='OK')"
+                                )
+                    for kk, vv in o.items():
+                        k_str = str(kk)
+                        k_low = k_str.lower()
+                        nxt = f"{pth}.{k_str}" if pth else k_str
+                        # (1) Non-gene sentinel inside panel_results / panel_matrix / portfolio_* gene lists
+                        if k_low == "panel_results" and isinstance(vv, dict):
+                            bad_g = [gk for gk in vv if str(gk).strip().upper() in _bad_gene_sentinels_p12]
+                            if bad_g:
+                                errors.append(
+                                    f"NON_GENE_SENTINEL_IN_GENE_PANEL: {rel}@{nxt} contains non-gene sentinel key(s) {bad_g}"
+                                )
+                        elif k_low == "panel_matrix" and isinstance(vv, list):
+                            bad_g = [
+                                r.get("gene") or r.get("gene_symbol") or r.get("symbol")
+                                for r in vv
+                                if isinstance(r, dict)
+                                and str(r.get("gene") or r.get("gene_symbol") or r.get("symbol") or "").strip().upper() in _bad_gene_sentinels_p12
+                            ]
+                            if bad_g:
+                                errors.append(
+                                    f"NON_GENE_SENTINEL_IN_GENE_PANEL: {rel}@{nxt} contains non-gene sentinel row(s) {bad_g}"
+                                )
+                        elif k_low.startswith("portfolio_") and isinstance(vv, list):
+                            bad_g = [x for x in vv if isinstance(x, str) and x.strip().upper() == "NON_GENE_HYPOTHESIS"]
+                            if bad_g:
+                                errors.append(
+                                    f"NON_GENE_SENTINEL_IN_GENE_PANEL: {rel}@{nxt} contains sentinel token(s) {bad_g}"
+                                )
+                        # (3) Cross-cohort transfer anti-tautology noise-null gate
+                        if ("cross_cohort_transfer" in k_low or "external_transfer" in k_low) and isinstance(vv, dict):
+                            pos_aucs, null_aucs = _scan_transfer_aucs(vv)
+                            high_pos = [(ak, av) for ak, av in pos_aucs if av > 0.70]
+                            if high_pos:
+                                ok_nulls = [(nk, nv) for nk, nv in null_aucs if nv < 0.65]
+                                if not ok_nulls:
+                                    errors.append(
+                                        f"TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL: {rel}@{nxt} reports transfer AUC > 0.70 "
+                                        f"({high_pos[:3]}) without a passing i.i.d./null noise control AUC < 0.65 (found {null_aucs})"
+                                    )
+                        if isinstance(vv, (dict, list)):
+                            _audit_p12_wave2_guards(vv, nxt)
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        if isinstance(vv, (dict, list)):
+                            _audit_p12_wave2_guards(vv, f"{pth}[{ii}]")
+
+            _audit_p12_wave2_guards(data)
+
+            # Phase 12+ Wave-3 Retrospective Guards:
+            # (4) INLINE_DOI_UNVERIFIED_OR_MISMATCH: every inline `DOI:10.*` in prose/cards/ledgers must resolve
+            #     against either the file's own `citations_verified` or `schemas/verified_citations_lock.json`
+            #     (blocks memory-typed/drifted prose DOIs such as `awag062` vs `awag070`).
+            # (5) SPLICE_RESCUE_MISSCORED_AS_LOF_LIABILITY: anti-LoF splice-rescue / restoration modalities
+            #     must never emit `rubric_mode == 'LOF_INHIBITION_RUBRIC'` in 5-dim gene-liability blocks.
+            _doi_inline_re = re.compile(r"\bDOI:\s*(10\.\d{4,9}/[^\s\"'<>\]\},;]+)", re.I)
+
+            def _norm_doi_tok(raw_d: str) -> str:
+                s = raw_d.strip().rstrip(".,;:")
+                while s.endswith(")") and s.count(")") > s.count("("):
+                    s = s[:-1]
+                return s.lower()
+
+            _allowed_dois_p12: set[str] = set()
+            if isinstance(citations_lock, dict):
+                for dk in (citations_lock.get("dois") or {}):
+                    _allowed_dois_p12.add(_norm_doi_tok(str(dk)))
+                for pv in (citations_lock.get("pmids") or {}).values():
+                    if isinstance(pv, dict) and pv.get("doi"):
+                        _allowed_dois_p12.add(_norm_doi_tok(str(pv["doi"])))
+            if isinstance(cits, dict):
+                for ck, cv in cits.items():
+                    if str(ck).upper().startswith("DOI:"):
+                        _allowed_dois_p12.add(_norm_doi_tok(str(ck)[4:]))
+                    if isinstance(cv, dict):
+                        for d_fld in ("doi", "peer_reviewed_journal_doi", "preprint_doi"):
+                            if cv.get(d_fld):
+                                _allowed_dois_p12.add(_norm_doi_tok(str(cv[d_fld])))
+
+            _p12_doi_skip = ("self_check", "self_test", "synthetic", "errata_audit", "retraction_audit")
+            _unver_dois_seen: list[tuple[str, str]] = []
+
+            def _audit_p12_wave3_guards(o: Any, pth: str = "") -> None:
+                pth_low = pth.lower()
+                if any(tok in pth_low for tok in _p12_doi_skip):
+                    return
+                if isinstance(o, dict):
+                    if "modality_assumed" in o and "rubric_mode" in o:
+                        m_low = str(o.get("modality_assumed") or "").strip().lower()
+                        rm_str = str(o.get("rubric_mode") or "").strip()
+                        has_rest = any(t in m_low for t in ("splice_rescue", "restoration", "replacement", "augmentation"))
+                        has_inh = any(t in m_low for t in ("inhib", "knockdown", "kd", "antag", "degrad", "silenc"))
+                        if has_rest and not has_inh and rm_str == "LOF_INHIBITION_RUBRIC":
+                            errors.append(
+                                f"SPLICE_RESCUE_MISSCORED_AS_LOF_LIABILITY: {rel}@{pth} has modality_assumed={o.get('modality_assumed')!r} "
+                                f"scored under LOF_INHIBITION_RUBRIC (anti-LoF restoration/splice-rescue requires GOF_OR_REPLACEMENT_ASSESSMENT)"
+                            )
+                    for kk, vv in o.items():
+                        nxt = f"{pth}.{kk}" if pth else str(kk)
+                        if isinstance(vv, str):
+                            for dm in _doi_inline_re.findall(vv):
+                                dn = _norm_doi_tok(dm)
+                                if dn not in _allowed_dois_p12 and not dn.startswith(("10.0000/", "10.1234/")):
+                                    _unver_dois_seen.append((nxt, dn))
+                        elif isinstance(vv, (dict, list)):
+                            _audit_p12_wave3_guards(vv, nxt)
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        nxt = f"{pth}[{ii}]"
+                        if isinstance(vv, str):
+                            for dm in _doi_inline_re.findall(vv):
+                                dn = _norm_doi_tok(dm)
+                                if dn not in _allowed_dois_p12 and not dn.startswith(("10.0000/", "10.1234/")):
+                                    _unver_dois_seen.append((nxt, dn))
+                        elif isinstance(vv, (dict, list)):
+                            _audit_p12_wave3_guards(vv, nxt)
+
+            _audit_p12_wave3_guards(data)
+            if _unver_dois_seen:
+                cit_hygiene_ok = False
+                sample_d = sorted({d for _, d in _unver_dois_seen})[:5]
+                errors.append(
+                    f"INLINE_DOI_UNVERIFIED_OR_MISMATCH: {rel} cites inline DOI(s) absent from citations_verified and "
+                    f"verified_citations_lock.json: {sample_d} (interpolate DOIs from live API cache; never type DOI literals)"
+                )
+
+            # Phase 12+ Wave-4A Retrospective Guards:
+            # (6) DOUBLE_NEGATIVE_DETECTION_PHRASE: reject 'undetected in 0/6' / 'absent across 0/4' logical inversions.
+            # (7) NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID (Wave 4+ / Phase 13+): reject citations_verified journal DOI
+            #     entries (excluding preprint/data-repo DOI prefixes) that omit a numeric PMID unless explicitly marked
+            #     not_indexed_in_pubmed=True.
+            _dbl_neg_re = re.compile(
+                r"\b(?:undetected|absent|not\s+detected|unobserved)\s+(?:in|across|of)\s+0/\d+\b",
+                re.IGNORECASE,
+            )
+            _dbl_neg_hits: list[tuple[str, str]] = []
+
+            def _scan_double_neg(o: Any, pth: str = "") -> None:
+                pth_low = pth.lower()
+                if any(tok in pth_low for tok in ("self_check", "self_test", "synthetic")):
+                    return
+                if isinstance(o, dict):
+                    for kk, vv in o.items():
+                        nxt = f"{pth}.{kk}" if pth else str(kk)
+                        if isinstance(vv, str):
+                            dm = _dbl_neg_re.search(vv)
+                            if dm is not None:
+                                _dbl_neg_hits.append((nxt, dm.group(0)))
+                        elif isinstance(vv, (dict, list)):
+                            _scan_double_neg(vv, nxt)
+                elif isinstance(o, list):
+                    for ii, vv in enumerate(o):
+                        nxt = f"{pth}[{ii}]"
+                        if isinstance(vv, str):
+                            dm = _dbl_neg_re.search(vv)
+                            if dm is not None:
+                                _dbl_neg_hits.append((nxt, dm.group(0)))
+                        elif isinstance(vv, (dict, list)):
+                            _scan_double_neg(vv, nxt)
+
+            _scan_double_neg(data)
+            if _dbl_neg_hits:
+                errors.append(
+                    f"DOUBLE_NEGATIVE_DETECTION_PHRASE: {rel}@{_dbl_neg_hits[0][0]} contains inverted double-negative "
+                    f"{_dbl_neg_hits[0][1]!r} (write 'detected in 0/N' or 'undetected across all N')"
+                )
+
+            is_p13 = bool(re.match(r"^phase(?:1[3-9]|[2-9]\d)_", phase_name))
+            is_p12_w4_plus = is_p13 or bool(re.match(r"^(?:wave|cp)(?:[4-9]|[1-9]\d)", fp.name.lower()))
+            if is_p12_w4_plus and isinstance(cits, dict):
+                _non_journal_doi_prefixes = (
+                    "10.1101/",
+                    "10.64898/",
+                    "10.21203/",
+                    "10.31219/",
+                    "10.5281/",
+                    "10.17632/",
+                    "10.6084/",
+                    "10.0000/",
+                )
+                for ck, cv in cits.items():
+                    if not isinstance(cv, dict) or cv.get("not_indexed_in_pubmed") is True:
+                        continue
+                    doi_s = str(cv.get("doi") or "").strip().lower()
+                    if not doi_s.startswith("10.") or doi_s.startswith(_non_journal_doi_prefixes):
+                        continue
+                    has_num_pmid = any(
+                        str(cv.get(pf) or "").strip().isdigit()
+                        for pf in ("pmid", "pmid_live_verified", "pubmed_id_pending_cp4a_lock")
+                    )
+                    if not has_num_pmid:
+                        cit_hygiene_ok = False
+                        errors.append(
+                            f"NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID: {rel}@citations_verified.{ck} has journal "
+                            f"DOI {doi_s!r} without numeric pmid/pmid_live_verified/pubmed_id_pending_cp4a_lock "
+                            f"(resolve via NCBI PMC/PubMed API or set not_indexed_in_pubmed=True if verified absent)"
+                        )
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True

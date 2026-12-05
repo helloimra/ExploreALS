@@ -2444,5 +2444,149 @@
         "sha256": "9ac19791ebf3638191c9cc799f7e2a012f72a3717f78f4d81984cde3c95ec8f5"
       }
     ]
+  },
+  "DS_ZENODO_17467446": {
+    "local_relpath": "data/expansion_2026_12_v27/zenodo_17467446/Loops_count_matrix.zip",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "170d2645ead5a81fd20d7f96fd31a9f2f390ed99ffe021b0319385b52ffdeab1",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 1010745,
+        "sha256": "170d2645ead5a81fd20d7f96fd31a9f2f390ed99ffe021b0319385b52ffdeab1"
+      }
+    ]
+  },
+  "DS_ZENODO_22701437": {
+    "local_relpath": "data/expansion_2026_12_v27/zenodo_22701437/bed.7z",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "b0398538d4f6d7257ab73a8784ebefa188342385f230d9b1e3ae2e1ad5655ba4",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 11980692,
+        "sha256": "b0398538d4f6d7257ab73a8784ebefa188342385f230d9b1e3ae2e1ad5655ba4"
+      }
+    ]
+  },
+  "DS_PXD043641_KONIG": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd043641_konig2026/41467_2026_70243_MOESM3_ESM.xlsx",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "d2a7f80e54657681ba05fd63d2e8f6cda63556a1a10d6c33d3f3ee4e897222a0",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 3705592,
+        "sha256": "d2a7f80e54657681ba05fd63d2e8f6cda63556a1a10d6c33d3f3ee4e897222a0"
+      }
+    ]
+  },
+  "DS_PXD058981_SCIALO": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd058981_seeded_tdp43/report.tsv",
+    "is_dir": false,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 734931564,
+        "sha256": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6"
+      }
+    ]
+  },
+  "DS_PXD061429_COX": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd061429_aggregates",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "2c714d479d465ded7553fed2fc38f297ba6c64110bd190c2e32aa13f404d3bc1",
+    "files": [
+      {
+        "rel": "parameters.txt",
+        "size_bytes": 4075,
+        "sha256": "7ed86befaaa7e55ed59c2d33496eca66821a429958a895547040eda0b28f03ef"
+      },
+      {
+        "rel": "proteinGroups.txt",
+        "size_bytes": 6338596,
+        "sha256": "e731b446b1ed36a15ba39325c46b7bbf840c37a1c95f305948c9f3b2ac5bd1b7"
+      },
+      {
+        "rel": "summary.txt",
+        "size_bytes": 4918,
+        "sha256": "1bf0c70ded63fab4e491cbd8115682bd49afe9f31ac5011a61c0b4f4e33a6a23"
+      }
+    ]
+  },
+  "DS_PXD054548_NEURITE": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd054548_neurite",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "08b169ce698e772353f7f9857903fb64062c78cc51a7642d9969a2939130f032",
+    "files": [
+      {
+        "rel": "20240528_175612_20240528_VR_SILAC_tSILAC_tSILACReport.csv",
+        "size_bytes": 5327615,
+        "sha256": "b11157cf86ee856b7f7aef6de33dbe9866115a7a936bb84b72184c8df6853d2c"
+      },
+      {
+        "rel": "20240529_150237_20240508_VR_QUANCAT_TSILAC_tSILACReport_update.csv",
+        "size_bytes": 5749061,
+        "sha256": "d7d7a9d21085f7f8f81953356752bdfdbf91b4a9a8adb3cd0331fb619e0168f7"
+      }
+    ]
+  },
+  "DS_PXD063188_NUCCYTO": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd063188_nuc_cyto",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "a62cb2aa73146c2af192b124acee9c1060913c872c3e378b4368c70ee831e875",
+    "files": [
+      {
+        "rel": "search_files/proteinGroups.txt",
+        "size_bytes": 9050416,
+        "sha256": "c2d7ae6e37a8a3ed7a6d10246dd395728c3b0f78457cefb9684a84d9acfaebf4"
+      },
+      {
+        "rel": "search_files/summary.txt",
+        "size_bytes": 3883,
+        "sha256": "beddf0cbe0cf15b67795f7234bf1f43529eb702dc19251b4d4cf8d0cb4b8beaa"
+      },
+      {
+        "rel": "search_files2/proteinGroups.txt",
+        "size_bytes": 11987480,
+        "sha256": "c51679da4f520bcf2ff2a8fd0a5f2ef179f448137df0ecccf0a3d9ee1b7d654a"
+      },
+      {
+        "rel": "search_files2/summary.txt",
+        "size_bytes": 3884,
+        "sha256": "aea1191245b622ed04339f594094e1c9b21261c72e57becd5a45fecdc89d03f4"
+      }
+    ]
+  },
+  "DS_PXD035026_NEALS_CSF": {
+    "local_relpath": "data/expansion_2026_12_v27/pxd035026_neals_csf",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "d6bd0498adc05ed27b0ab15ce341811050620d0ff3fee8f852cf2ebeb889c2ec",
+    "files": [
+      {
+        "rel": "experimentalDesignTemplate.txt",
+        "size_bytes": 4526,
+        "sha256": "10177be7d555ea6db99d42c46ff375b8d6c278d3df78a6110138febd3e72e562"
+      },
+      {
+        "rel": "proteinGroups.txt",
+        "size_bytes": 14526012,
+        "sha256": "76fe0b21dfa47f33307eb6afaf022e1e75360b231728fcd3387cd11912d74e66"
+      },
+      {
+        "rel": "summary.txt",
+        "size_bytes": 24602,
+        "sha256": "64d7663d0b40f9f581b587e963d287537aaf2f26ae8c84564b020b9ae20636e4"
+      }
+    ]
   }
 }

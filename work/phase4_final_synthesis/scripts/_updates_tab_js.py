@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
+    expandedUpdReleases['v2.7.0'] = true;
     expandedUpdReleases['v2.6.0'] = true;
-    expandedUpdReleases['v2.4.0'] = true;
   }
 }
 initDefaultExpandedReleases();
@@ -662,11 +662,11 @@ function renderUpdateDetail(rows){
   };
   const allAncs = u.ancs || [];
   const ancCap = 6;
-  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 208;
+  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 226;
   const firstMatchedNct = (typeof DATA_TRIALS !== 'undefined')
     ? (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && DATA_TRIALS.some(t => t.nct === s))
     : '';
-  const isPortfolioTrialsLedger = u.id === 'UPD-2026-12-03-11' || u.id === 'UPD-2026-12-04-09' || ((u.ids || []).includes('PORTFOLIO_WIDE') && u.cat === 'CLINICAL_TRIAL');
+  const isPortfolioTrialsLedger = u.id === 'UPD-2026-12-03-11' || u.id === 'UPD-2026-12-04-09' || u.id === 'UPD-2026-12-05-10' || ((u.ids || []).includes('PORTFOLIO_WIDE') && u.cat === 'CLINICAL_TRIAL');
   const showTrialsChip = isPortfolioTrialsLedger || u.cat === 'CLINICAL_TRIAL' || Boolean(firstMatchedNct);
   const trTarget = (isPortfolioTrialsLedger || !firstMatchedNct) ? 'trials' : firstMatchedNct;
   const trChipLbl = trTarget === 'trials' ? `Browse Clinical Trials (${trCnt})` : `Inspect ${trTarget} in Clinical Trials`;
@@ -779,7 +779,7 @@ function renderUpdatesWorkbench(){
     relIdx++;
     html += `<div class="mb-2">
       <button type="button" data-toggle-upd-rel="${esc(tag)}" aria-expanded="${open ? 'true' : 'false'}" class="sticky top-0 z-10 w-full text-left px-3 py-2 bg-[var(--card)] ${topBdr}border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-[var(--content)]">
-        <span class="min-w-0 flex items-center gap-1.5 font-mono"><span class="text-[var(--muted-foreground)]">${open ? '&#9662;' : '&#9656;'}</span><strong class="text-[var(--foreground)]">${esc(tag)}</strong><span class="text-[var(--muted-foreground)]">&middot; ${esc(rm.dt)}</span><span class="hidden sm:inline truncate text-[var(--muted-foreground)]">&middot; ${esc(rm.badge)}</span></span>
+        <span class="min-w-0 flex items-center gap-1.5 font-mono"><span class="text-[var(--muted-foreground)] shrink-0">${open ? '&#9662;' : '&#9656;'}</span><strong class="text-[var(--foreground)] shrink-0 whitespace-nowrap">${esc(tag)}</strong><span class="text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">&middot; ${esc(rm.dt)}</span><span class="hidden sm:inline truncate text-[var(--muted-foreground)]">&middot; ${esc(rm.badge)}</span></span>
         <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">(${relRows.length})</span>
       </button>`;
     if(open){

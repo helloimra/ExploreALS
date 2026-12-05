@@ -399,6 +399,68 @@ CRITICAL_ORGAN_GTEX_KEYS = (
     "nerve_tibial_tpm",
 )
 
+# Shared modality vocabularies so `score_gene_liability_5dim` and `evaluate_candidate_ballot_row` never drift
+GOF_OR_RESTORATION_MODALITY_TOKENS = (
+    "gof",
+    "overexpression",
+    "replacement",
+    "restoration",
+    "augmentation",
+    "splice_rescue",
+)
+INHIBITION_MODALITY_TOKENS = (
+    "inhib",
+    "knockdown",
+    "kd",
+    "antag",
+    "degrad",
+    "silenc",
+)
+
+# Legacy CRISPR/Brunello/UniProt/MaxQuant gene-symbol aliases -> canonical HGNC symbols
+LEGACY_HGNC_ALIAS_MAP: dict[str, str] = {
+    "MB21D1": "CGAS",
+    "TMEM173": "STING1",
+    "AARS": "AARS1",
+    "C21ORF2": "CFAP410",
+    "FAM129A": "NIBAN1",
+    "H2AFX": "H2AX",
+    "KIAA1826": "MSANTD4",
+    "TARS": "TARS1",
+    "SARS": "SARS1",
+    "GARS": "GARS1",
+    "MARS": "MARS1",
+    "KARS": "KARS1",
+    "QARS": "QARS1",
+    "YARS": "YARS1",
+    "WARS": "WARS1",
+    "NARS": "NARS1",
+    "DARS": "DARS1",
+    "EPRS": "EPRS1",
+    "HARS": "HARS1",
+    "IARS": "IARS1",
+    "LARS": "LARS1",
+    "RARS": "RARS1",
+    "VARS": "VARS1",
+    "CARS": "CARS1",
+}
+
+
+def normalize_hgnc_symbol_with_alias(
+    symbol: str,
+    *,
+    extra_aliases: dict[str, str] | None = None,
+) -> tuple[str, str | None]:
+    """Normalize a raw gene symbol against legacy CRISPR/proteomics aliases, returning `(canonical, source_alias_or_None)`."""
+    raw_u = str(symbol or "").strip().upper()
+    if not raw_u:
+        return "", None
+    alias_map = LEGACY_HGNC_ALIAS_MAP if not extra_aliases else {**LEGACY_HGNC_ALIAS_MAP, **{k.upper(): v.upper() for k, v in extra_aliases.items()}}
+    canon = alias_map.get(raw_u)
+    if canon and canon != raw_u:
+        return canon, raw_u
+    return raw_u, None
+
 
 def classify_mouse_lethality_tier(
     n_mouse_phenotypes: int,
@@ -593,7 +655,9 @@ def score_gene_liability_5dim(
         lof_score = None
         lof_band = "INSUFFICIENT_EVIDENCE"
 
-    is_gof_or_rep = any(tok in modality.lower() for tok in ("gof", "overexpression", "replacement", "augmentation"))
+    mod_low = str(modality or "").strip().lower()
+    is_inhib_mod = any(tok in mod_low for tok in INHIBITION_MODALITY_TOKENS)
+    is_gof_or_rep = any(tok in mod_low for tok in GOF_OR_RESTORATION_MODALITY_TOKENS) and not is_inhib_mod
     res: dict[str, Any] = {
         "gene": sym,
         "ensembl_id": (ot_rec or {}).get("ensembl_id") or (gtex_rec or {}).get("ensembl_id"),
@@ -647,7 +711,12 @@ def cojo_condition_summary_stats(
     *,
     reg_eps: float = 0.01,
 ) -> dict[str, Any]:
-    """Exact mtCOJO/COJO conditional rescaling + correlated Burgess LD-IVW (FE & MRE) with monotonic SE inflation.
+    """Fixed-sigma_y^2 mtCOJO/COJO conditional rescaling + correlated Burgess LD-IVW (FE & MRE) with monotonic SE inflation.
+
+    Applies to the polygenic GWAS regime (where conditioning variants explain R_C^2 << 0.01 so residual
+    phenotype variance sigma_y^2 is effectively unchanged; note that for strong cis-eQTL/cis-pQTL
+    loci with large R_C^2, exact residual-variance reduction can legitimately shrink SE_{y|C,i} for
+    orthogonal secondary variants).
 
     Rescales each instrument i with squared multiple correlation h_i^2 = R_{i,C} R_{CC}^{-1} R_{C,i}:
       - beta_{y|C,i} = (b_{y,i} - (R_{i,C} R_{CC}^{-1} z_C)_i * s_{y,i}) / (1 - h_i^2)
@@ -721,14 +790,84 @@ def rank_top_percentile(rank_1based: int, n_total: int) -> float:
     return round(100.0 * float(rank_1based) / float(n_total), 2)
 
 
-def compute_mde_80(se: float | None, z_sum: float = 2.801585) -> float | None:
-    """Return two-sided alpha=0.05, 80%-power Minimum Detectable Effect (MDE80 = (z_0.975 + z_0.80) * SE)."""
+def compute_mde_80(
+    se: float | None,
+    z_sum: float = 2.801585,
+    *,
+    df: float | int | None = None,
+    alpha: float = 0.05,
+    power: float = 0.80,
+) -> float | None:
+    """Return two-sided Minimum Detectable Effect at given alpha and power (default alpha=0.05, power=0.80).
+
+    - When ``df is None`` (default, stdlib-only): uses the asymptotic normal multiplier ``z_sum * SE``
+      (``z_0.975 + z_0.80 = 2.801585``).
+    - When ``df`` is provided (finite degrees of freedom, e.g. small-N OLS/t contrasts): solves the
+      exact two-sided non-central t power equation ``P(|T_{df, nc}| >= t_{1-alpha/2, df}) == power``
+      via ``scipy.optimize.brentq`` so small-N MDE80 is never understated by the asymptotic normal floor.
+    """
     if se is None:
         return None
+    if isinstance(se, bool):
+        raise ValueError(f"INVALID_SE_FOR_MDE80: se={se!r} (bool not allowed)")
     fse = float(se)
     if not math.isfinite(fse) or fse < 0.0:
         raise ValueError(f"INVALID_SE_FOR_MDE80: se={se}")
-    return round(z_sum * fse, 4)
+    if df is None:
+        val = z_sum * fse
+        if val == 0.0:
+            return 0.0
+        return round(val, 4) if val >= 0.01 else float(f"{val:.6g}")
+    if isinstance(df, bool):
+        raise ValueError(f"INVALID_DF_FOR_MDE80: df={df!r} (bool not allowed)")
+    fdf = float(df)
+    falpha = float(alpha)
+    fpower = float(power)
+    if not math.isfinite(fdf) or fdf <= 0.0:
+        raise ValueError(f"INVALID_DF_FOR_MDE80: df={df}")
+    if not (0.0 < falpha < 1.0) or not (0.0 < fpower < 1.0):
+        raise ValueError(f"INVALID_ALPHA_OR_POWER_FOR_MDE80: alpha={alpha}, power={power}")
+    if fse == 0.0 or fpower <= falpha:
+        return 0.0
+
+    from scipy import integrate, optimize, special, stats
+
+    if fdf >= 1.0e5:
+        z_crit = float(stats.norm.ppf(1.0 - falpha / 2.0))
+
+        def _pow_norm(nc: float) -> float:
+            return float(stats.norm.sf(z_crit - nc) + stats.norm.cdf(-z_crit - nc)) - fpower
+
+        hi = max(z_crit + float(stats.norm.ppf(fpower)) + 2.0, 4.0)
+        while _pow_norm(hi) < 0.0:
+            hi *= 2.0
+        nc_star = float(optimize.brentq(_pow_norm, 0.0, hi, xtol=1e-10, rtol=1e-10))
+        val = nc_star * fse
+        return round(val, 4) if val >= 0.01 else float(f"{val:.6g}")
+
+    t_crit = float(stats.t.ppf(1.0 - falpha / 2.0, fdf))
+
+    def _pow_nct_quad(nc: float) -> float:
+        def _integrand(u: float) -> float:
+            s = math.sqrt(float(stats.chi2.ppf(u, fdf)) / fdf)
+            return float(special.ndtr(nc - t_crit * s) + special.ndtr(-nc - t_crit * s))
+
+        val_q, _ = integrate.quad(_integrand, 1e-12, 1.0 - 1e-12, epsabs=1e-10, epsrel=1e-9, limit=100)
+        return float(val_q) - fpower
+
+    def _pow_nct(nc: float) -> float:
+        p_hi = float(stats.nct.sf(t_crit, fdf, nc))
+        p_lo = float(stats.nct.cdf(-t_crit, fdf, nc))
+        if math.isfinite(p_hi) and math.isfinite(p_lo):
+            return (p_hi + p_lo) - fpower
+        return _pow_nct_quad(nc)
+
+    hi = max(t_crit + max(float(stats.t.ppf(fpower, fdf)), 0.0) + 2.0, 4.0)
+    while _pow_nct(hi) < 0.0:
+        hi *= 2.0
+    nc_star = float(optimize.brentq(_pow_nct, 0.0, hi, xtol=1e-9, rtol=1e-9))
+    val = nc_star * fse
+    return round(val, 4) if val >= 0.01 else float(f"{val:.6g}")
 
 
 def build_calibration_gate(
@@ -818,6 +957,7 @@ def evaluate_candidate_ballot_row(
     cns_beta: float | None = None,
     cns_p: float | None = None,
     splice_or_stoichiometry_consistent: bool | None = None,
+    functional_or_allosteric_activation_verified: bool = False,
     safety_and_oe_controls_clear: bool,
     primary_source_verified_open: bool,
     open_flip_side_hurdles: list[str] | None = None,
@@ -830,8 +970,11 @@ def evaluate_candidate_ballot_row(
     Enforces:
       - Symmetric primary genetic threshold (`gwas_p <= 5e-8` OR concordant rare-variant burden `urv_p <= 0.005`).
       - Modality-signed CNS pathology matching:
-          * inhibition/knockdown/antagonist -> requires upregulated ALS CNS expression (`cns_beta > 0`, `cns_p < 0.05`);
-            a downregulated gene (`cns_beta < 0`) FAILS the inhibition pathology gate.
+          * inhibition/knockdown/antagonist -> requires upregulated ALS CNS expression (`cns_beta > 0`, `cns_p < 0.05`)
+            OR explicit `functional_or_allosteric_activation_verified=True` (for post-translationally/allosterically
+            activated enzymes such as SARM1 or toxic-GoF knockdown targets whose bulk CNS mRNA is flat or
+            neuronal-loss-depressed). Opposite-sign downregulation (`cns_beta < 0`) with
+            `functional_or_allosteric_activation_verified=False` FAILS the inhibition pathology gate.
           * restoration/replacement/gof/augmentation -> requires downregulated ALS CNS expression
             (`cns_beta < 0`, `cns_p < 0.05`) OR explicit `splice_or_stoichiometry_consistent=True`.
           * splice_rescue -> requires `splice_or_stoichiometry_consistent=True`.
@@ -841,10 +984,15 @@ def evaluate_candidate_ballot_row(
     if not sym:
         raise ValueError("INVALID_BALLOT_CANDIDATE: candidate symbol must be non-empty")
     mod_low = str(modality or "").strip().lower()
-    is_gof_or_rep = any(tok in mod_low for tok in ("gof", "overexpression", "replacement", "restoration", "augmentation"))
+    is_gof_or_rep = any(tok in mod_low for tok in GOF_OR_RESTORATION_MODALITY_TOKENS)
     is_splice = "splice" in mod_low
-    is_inhib = any(tok in mod_low for tok in ("inhib", "knockdown", "kd", "antag", "degrad", "silenc"))
-    rubric_mode = "GOF_OR_REPLACEMENT_ASSESSMENT" if is_gof_or_rep else "LOF_INHIBITION_RUBRIC"
+    is_inhib = any(tok in mod_low for tok in INHIBITION_MODALITY_TOKENS)
+    if is_splice:
+        rubric_mode = "SPLICE_BLOCK_OR_MODULATION_RUBRIC"
+    elif is_gof_or_rep and not is_inhib:
+        rubric_mode = "GOF_OR_REPLACEMENT_ASSESSMENT"
+    else:
+        rubric_mode = "LOF_INHIBITION_RUBRIC"
 
     gwas_pass = gwas_p is not None and math.isfinite(float(gwas_p)) and float(gwas_p) <= float(gwas_alpha)
     urv_pass = (
@@ -867,8 +1015,11 @@ def evaluate_candidate_ballot_row(
     elif is_gof_or_rep and not is_inhib:
         cns_pathology_consistent = bool((cns_sig and float(cns_beta) < 0.0) or splice_or_stoichiometry_consistent is True)
     else:
-        # Inhibition / knockdown / antagonist modality requires upregulated disease expression
-        cns_pathology_consistent = bool(cns_sig and float(cns_beta) > 0.0)
+        # Inhibition / knockdown / antagonist requires upregulated CNS disease signal OR explicitly
+        # verified post-translational/allosteric activation or toxic-GoF knockdown mechanism.
+        cns_pathology_consistent = bool(
+            (cns_sig and float(cns_beta) > 0.0) or functional_or_allosteric_activation_verified is True
+        )
 
     gates: dict[str, bool] = {
         "genetics_or_pathology_primary_verified": genetics_pass,
@@ -1261,6 +1412,149 @@ def verify_citations_non_vacuous(
         "missing": missing,
         "retracted": retracted,
         "incomplete_metadata": incomplete,
+    }
+
+
+def extract_work_citations(
+    upstream_payloads: dict[str, dict[str, Any]],
+    locked_citations: dict[str, Any],
+    *,
+    pmc_to_pmid_map: dict[str, dict[str, Any]] | None = None,
+    substantive_erratum_pmids: set[str] | frozenset[str] | None = None,
+    extra_preprint_dois: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Canonical cross-wave citation delta extractor unifying all Phase 12+ citation schemas.
+
+    Extracts PMIDs across `pmid`, `pmid_live_verified`, `pubmed_id_pending_cp4a_lock`, and optional
+    cached live `pmc_to_pmid_map` resolution, separates strictly disjoint buckets (research PMIDs,
+    substantive erratum PMIDs, unlocked DOIs, and locked-PMID DOI backfills), flags any non-preprint
+    journal DOIs lacking a numeric PMID, and detects retracted citations across all waves.
+    """
+    _preprint_or_repo_prefixes = (
+        "10.1101/",
+        "10.64898/",
+        "10.21203/",
+        "10.31219/",
+        "10.5281/",
+        "10.17632/",
+        "10.6084/",
+        "10.0000/",
+    )
+    locked_pmids = set((locked_citations.get("pmids") or {}).keys())
+    locked_dois_explicit = {str(k).strip().lower() for k in (locked_citations.get("dois") or {}).keys()}
+    locked_dois_on_pmids = {
+        str(pv["doi"]).strip().lower()
+        for pv in (locked_citations.get("pmids") or {}).values()
+        if isinstance(pv, dict) and pv.get("doi")
+    }
+    locked_dois_all = locked_dois_explicit | locked_dois_on_pmids
+    pmc_map = {str(k).strip().upper(): v for k, v in (pmc_to_pmid_map or {}).items() if isinstance(v, dict)}
+    err_set = {str(p).strip() for p in (substantive_erratum_pmids or set()) if str(p).strip().isdigit()}
+
+    net_new_research_pmids: dict[str, dict[str, Any]] = {}
+    net_new_erratum_pmids: dict[str, dict[str, Any]] = {}
+    net_new_dois_unlocked_papers: dict[str, dict[str, Any]] = {}
+    doi_backfills_for_locked_pmids: dict[str, dict[str, Any]] = {}
+    retracted_seen: list[str] = []
+
+    for code, payload in upstream_payloads.items():
+        if not isinstance(payload, dict):
+            continue
+        cits = payload.get("citations_verified")
+        if not isinstance(cits, dict):
+            continue
+        for ck, cv in cits.items():
+            if not isinstance(cv, dict):
+                continue
+            if cv.get("has_retraction_notice") is True or bool(cv.get("retraction_in_pmids")):
+                retracted_seen.append(f"{code}:{ck}")
+            pid = ""
+            for pfld in ("pmid", "pmid_live_verified", "pubmed_id_pending_cp4a_lock"):
+                cand = str(cv.get(pfld) or "").strip()
+                if cand.isdigit():
+                    pid = cand
+                    break
+            if not pid:
+                pmcid_u = str(cv.get("pmcid") or ck).strip().upper()
+                if pmcid_u in pmc_map and str(pmc_map[pmcid_u].get("pmid") or "").strip().isdigit():
+                    pid = str(pmc_map[pmcid_u]["pmid"]).strip()
+            doi = str(cv.get("doi") or "").strip()
+            if pid and pid not in locked_pmids:
+                if pid in err_set:
+                    if pid not in net_new_erratum_pmids:
+                        net_new_erratum_pmids[pid] = {
+                            "notice_pubmed_id_numeric": pid,
+                            "first_wave": code,
+                            "doi": doi or None,
+                            "title": str(cv.get("title") or "")[:160],
+                        }
+                elif pid not in net_new_research_pmids:
+                    net_new_research_pmids[pid] = {
+                        "pubmed_id_numeric": pid,
+                        "first_wave": code,
+                        "first_author": cv.get("first_author"),
+                        "pubdate": cv.get("pubdate"),
+                        "journal": cv.get("journal"),
+                        "doi": doi or None,
+                        "title": str(cv.get("title") or "")[:160],
+                    }
+            if doi and doi.lower() not in locked_dois_all:
+                if pid and pid in locked_pmids:
+                    if doi.lower() not in doi_backfills_for_locked_pmids:
+                        doi_backfills_for_locked_pmids[doi.lower()] = {
+                            "locked_pmid": pid,
+                            "doi": doi,
+                            "first_wave": code,
+                        }
+                elif doi.lower() not in net_new_dois_unlocked_papers:
+                    net_new_dois_unlocked_papers[doi.lower()] = {
+                        "doi": doi,
+                        "pubmed_id_numeric": pid or None,
+                        "is_substantive_erratum_notice": bool(pid and pid in err_set),
+                        "first_wave": code,
+                        "first_author": cv.get("first_author"),
+                        "year": cv.get("year") or (str(cv.get("pubdate") or "")[:4] or None),
+                        "journal": cv.get("journal"),
+                        "title": str(cv.get("title") or "")[:160],
+                    }
+
+    for ep in extra_preprint_dois or []:
+        if not isinstance(ep, dict):
+            continue
+        pdoi = str(ep.get("doi") or "").strip()
+        if pdoi and pdoi.lower() not in locked_dois_all and pdoi.lower() not in net_new_dois_unlocked_papers:
+            net_new_dois_unlocked_papers[pdoi.lower()] = {
+                "doi": pdoi,
+                "pubmed_id_numeric": None,
+                "is_substantive_erratum_notice": False,
+                "first_wave": str(ep.get("first_wave") or "preprint"),
+                "first_author": ep.get("first_author"),
+                "year": ep.get("year"),
+                "journal": ep.get("journal") or "preprint",
+                "title": str(ep.get("title") or "")[:160],
+            }
+
+    # Strictly deduplicate unlocked DOIs against locked-PMID backfills (prevents cross-wave double-counts)
+    for bk_low in list(doi_backfills_for_locked_pmids.keys()):
+        net_new_dois_unlocked_papers.pop(bk_low, None)
+
+    assert not (set(net_new_research_pmids) & set(net_new_erratum_pmids)), "CITATION_OVERLAP_RESEARCH_VS_ERRATA"
+    assert not (set(net_new_dois_unlocked_papers) & set(doi_backfills_for_locked_pmids)), "CITATION_OVERLAP_UNLOCKED_VS_BACKFILL"
+
+    non_preprint_dois_missing_pmid = [
+        rec
+        for rec in net_new_dois_unlocked_papers.values()
+        if not rec.get("pubmed_id_numeric")
+        and not rec["doi"].lower().startswith(_preprint_or_repo_prefixes)
+    ]
+
+    return {
+        "net_new_research_pmids": net_new_research_pmids,
+        "net_new_erratum_pmids": net_new_erratum_pmids,
+        "net_new_dois_unlocked_papers": net_new_dois_unlocked_papers,
+        "doi_backfills_for_locked_pmids": doi_backfills_for_locked_pmids,
+        "non_preprint_dois_missing_pmid": non_preprint_dois_missing_pmid,
+        "retracted_seen": retracted_seen,
     }
 
 

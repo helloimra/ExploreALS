@@ -316,8 +316,12 @@ def build_summary_dossiers(
                     f"{disproves} DESeq2 non-MT Visium shows motor cortex Layer 5 SCFD1 is null (+0.015, p=0.729), "
                     "Feneberg refutes solubility sequestration (soluble -0.321 and insoluble -0.332 cortex both depleted), "
                     "Spiteri Subject 6 (PMI=655h) carries extreme statistical leverage (0.992), and matched-bank Munich BA6 SCFD1 is a "
-                    "non-significant trend (n=79, beta=+0.1095, p=0.0862). NYGC 9-region SuSiE separates pan-CNS G2E3 sQTL/eQTL "
-                    "(PP.H4=0.951/0.929) from cortical-plus-cerebellar spinal-null SCFD1 eQTL (PP.H4=0.932)."
+                    "non-significant trend (n=79, beta=+0.1095, p=0.0862). Between rs229243 and rs10142331, cross-ancestry LD drops from "
+                    "European r2=0.895 to African r2=0.2361, yet shared lead rs10142331 retains opposite cortical signs for SCFD1 and G2E3. "
+                    "G2E3 spinal eQTL fails the initial cis-eQTL FDR threshold in both cervical (q=0.5112) and lumbar (q=0.1997) cord, and "
+                    "G2E3 protein is detected in 0/6 untargeted shotgun proteomics cohorts (mass-spectrometry detectability ceiling), "
+                    "leaving chr14q12 in Tier 3 with non-Alu 67-bp G2E3 SSO chr14:30564019-30564085 deferred pending targeted PRM-MS or "
+                    "IP-immunoblot plus paired CRISPRi/CRISPRa dissection."
                 )
         else:
             pb = p3b_map[pid]
@@ -368,7 +372,7 @@ def build_summary_dossiers(
         verdict = structure_dossier_card(acc_id, "verdict", verdict)
         proves = structure_dossier_card(acc_id, "proves", proves)
         disproves = structure_dossier_card(acc_id, "disproves", disproves)
-        verdict = sanitize_public_prose(re.sub(r"\bReclassified as\b", "Classified as", verdict))
+        verdict = sanitize_public_prose(re.sub(r"\bReclassified as\b", "Classified as", verdict)).replace("subunit subunit", "subunit")
         disproves = re.sub(r"\bStepped down across 4 hurdles:", "Constrained by 4 open hurdles:", disproves, flags=re.I)
         disproves = re.sub(r"\bRecalibrated to Tier 3 Exploratory Discovery across 3 motor-ALS hurdles:", "Constrained across 3 motor-ALS hurdles:", disproves, flags=re.I)
         if acc_id == "EALS-017":
@@ -409,20 +413,32 @@ def build_summary_dossiers(
                 "decoupled NfL-only drops trigger 96.4-99.97% false-go rates, two-look O'Brien-Fleming harm boundary "
                 "z=2.9626, CSF NPTX2 classified strictly as exploratory per PMID:40781905) and flags NR/NMN-to-SARM1 "
                 "interaction caution under low NMNAT2 (PMID:39352636; NOPARK Parkinson's MDS-UPDRS +2.72 pts, P=0.02, PMID:42848371). "
-                "Fitted dimeric (n=2) MWC constants (L=73, NMN KA=0.51 uM, NAD+ KI=6.6 uM; PMID:43106601), mitochondrial NAD+ "
-                "importer SLC25A51 resilience despite active SARM1 (PMID:42926506), and NYGC neocortical-only inverse SARM1 "
-                "eQTL colocalization (lateral motor cortex PP.H4=0.971 vs. distinct spinal signals, PP.H3=0.66-0.88) further bound target pharmacology."
+                "Fitted dimeric (n=2) MWC constants (L=73 +/- 71, NMN KA=0.51 uM, NAD+ KI=6.6 uM; PMID:43106601) extrapolated without "
+                "octamer refit across 48 modeled parameter regimes yield 0.0 h paradoxical dwell for T-lock and state-neutral c=1.0 "
+                "(algebraic property of pure 2-state MWC, human washout unmeasured; 3.13% n=2 catastrophic 1:1 floor compresses to 0.0% at n=8) "
+                "versus 163.2 h BEXi median full-curve dwell across 28 viable regimes (distinct from illustrative 39.9-79.7 h 10x sub-IC50 band at t1/2=12-24 h). "
+                "Mitochondrial NAD+ importer SLC25A51 confers resilience despite active SARM1 (PMID:42926506). Across 9 NYGC regions, "
+                "an apparent lateral motor cortex SARM1 cis-eQTL colocalization (PP.H4=0.9712) fails the initial cis-eQTL FDR threshold "
+                "(q=0.2099, 0 SuSiE QTL credible sets); across 5 regionally FDR-passing chr17q11.2 locus genes, 3/5 (SARM1, POLDIP2, TMEM199) are spinal "
+                "PP.H3-distinct, 2/5 (VTN, NLK) are spinal low/null, and 0/5 colocalize in spinal cord."
             )
         elif acc_id == "EALS-031":
             disproves = disproves.replace("Active, not recruiting,", "Active, not recruiting as of Dec 2026,")
             disproves = (
-                f"{disproves}\n- Shrinkage Power, Single-Cohort Boundary & Viral-Index Controls: Exact two-look "
+                f"{disproves}\n- Shrinkage Power, Modeled Co-Pathology Sensitivity & Assay Controls: Exact two-look "
                 "O'Brien-Fleming group-sequential sizing requires 150 interim and 249 final deaths (80.01% power "
                 "at HR=0.70, vs. 247 in a single-look design; 38/40 bridging agreement gives an 83.08% lower 95% confidence bound), "
-                "but winner's-curse shrinkage cuts power to 61.75% (HR=0.75) and 41.73% (HR=0.80). The baseline CSF pNfH "
-                ">3,700 pg/mL stratum (HR=1.37) remains an open mechanistic risk, PMID:40354799 and PMID:42836993 share one "
-                "N=220 cohort, and exploratory intrathecal CMV antibody-index readouts (Reiber AI_CMV) require polyspecific "
-                "measles-rubella-zoster (MRZ) negative controls to exclude nonspecific intrathecal B-cell activation."
+                "but winner's-curse shrinkage cuts power to 61.75% (HR=0.75) and 41.73% (HR=0.80). Bulk CNS CD247 colocalization "
+                "is null (PP.H4=0.07755, leaving peripheral Tregs untested), while commercial Elecsys ECLIA vs. Simoa 6.566x "
+                "blood-NfL scaling (PMID:42698124) and Olink Target 96 EPIC prediagnostic plasma NfL (PMID:42825398) reinforce the "
+                "blood-NfL vs. CSF-pNfH firewall. Modeled mixture sensitivity (assuming independent prevalence and non-response; "
+                "PMID:42990486 preprint; MIROCALS did not exclude co-pathology) bounds Phase 3 event inflation at +39.3% "
+                "(14% amyloid-beta non-responsive), +65.2% (combined 18.6% non-responsive), or +30.0% (partial response HR=0.85), "
+                "with opposite-polarity 4-class / 5-drug immunosuppression comparator basiliximab (NCT01884571), tegoprubart "
+                "(NCT04322149, PMID:39480764), and rituximab (DRKS00030948/EUCT:2022-502743-35-00, PMID:42902402) providing "
+                "clinical context. The baseline CSF pNfH >3,700 pg/mL stratum (HR=1.37) remains an open mechanistic risk, "
+                "PMID:40354799 and PMID:42836993 share one N=220 cohort, and exploratory intrathecal CMV antibody-index readouts "
+                "(Reiber AI_CMV) require polyspecific measles-rubella-zoster (MRZ) negative controls to exclude nonspecific intrathecal B-cell activation."
             )
         elif acc_id == "EALS-002":
             disproves = disproves.replace(
@@ -430,9 +446,14 @@ def build_summary_dossiers(
                 "",
             )
             disproves = (
-                f"{disproves}\n- Intrathecal ASO Biomarker Kinetics & Safety Gate: Neurofilament gating anchored to FUSION "
-                "(NCT04768972) and ANQUR (NCT05633459) kinetics bars premature Week 4-16 NfL futility stops and requires "
-                "multi-draw baselines because 40.2% of consecutive ALS serum NfL pairs fluctuate by more than 30% (PMID:43104715). "
+                f"{disproves}\n- Intrathecal ASO Crowding, Biomarker Kinetics & Safety Gate: Dual intrathecal STMN2 ASO clinical "
+                "crowding spans QRL-201 (NCT05633459) and Biogen/Ionis BIIB147 (NCT07855211, N=69 recruiting as of Dec 2026, "
+                "12-20 wk MAD + OLE; STMN2 target confirmed via Biogen SEC disclosures) alongside pan-TDP-43 VectorY ICM AAV5 "
+                "intrabody VTx-002 (NCT07287397), while promoted STMN2 Window #2 carries the sole CpG=1 dinucleotide (requiring "
+                "5-methylcytosine modification) among Tier-2 leads (seeded SH-SY5Y TDP-43 DIA PXD058981 PMID:40157355 confirms "
+                "-0.976 log2FC STMN2 loss; DEVOTE nusinersen NfL erratum PMID:42026265 on PMID:41634391). Neurofilament gating "
+                "anchored to FUSION (NCT04768972) and ANQUR (NCT05633459) kinetics bars premature Week 4-16 NfL futility stops and "
+                "requires multi-draw baselines because 40.2% of consecutive ALS serum NfL pairs fluctuate by more than 30% (PMID:43104715). "
                 "SH-SY5Y E-MTAB-15653 confirms nuclear premature-polyadenylation decay distinct from cytosolic NMD, while BIIB078 "
                 "postmortem spinal proteomics (PXD055796, PMID:40865525; 0/9,073 Benjamini-Hochberg FDR<0.05) leaves RNASET2 and "
                 "DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE SSOs."
@@ -451,18 +472,26 @@ def build_summary_dossiers(
             )
         elif acc_id == "EALS-034":
             disproves = (
-                f"{disproves}\n- Basal TBK1-KO Cortical iNeuron Context: Smeyers et al. 2025 basal cortical TBK1-KO "
-                "iNeurons show unchanged global ATG4B (+0.064, p=0.328; Ser316 undetected) despite canonical TBK1-substrate drops."
+                f"{disproves}\n- Basal TBK1-KO, Compartment Proteomics & Delivery Bounds: Smeyers et al. 2025 basal cortical TBK1-KO "
+                "iNeurons show unchanged global ATG4B (+0.064, p=0.328; Ser316 undetected) despite canonical TBK1-substrate drops. "
+                "Joint >=20-read gating in the Costa 2026 iPSC-neuron splicing dataset (Mendeley rd8kt4brt5.2) confirms pure iPSC "
+                "motor-neuron-selective cryptic ATG4B splicing (inverting in astrocyte co-culture), nucleo-cytoplasmic fractionation "
+                "(PXD063188) and spinal proteomics place ATG4B in protein depletion without confirmed aggregate capture, and Tier-2 "
+                "IT-ASO stoichiometry confirms an 8.536:1 divalent-cation margin at 9 mg/5 mL with CpG=0 on lead Window #2."
             )
         elif acc_id == "EALS-008":
             verdict = verdict.replace("prespecified NCT02118727 blood tau unposted", "prespecified NCT02118727 blood tau unposted as of Dec 2026")
         elif acc_id == "EALS-007":
             proves = proves.replace("non-C9 sALS +3.5877", "non-C9 sALS +3.1067 (n=28: 21 vs. 7 Ctrl, min>=10 nuclei)")
             disproves = (
-                f"{disproves}\n- Independent Null Postmortem Endothelial Cohorts & Fluid cis-pQTL Polarity: Omar et al. "
+                f"{disproves}\n- Independent Null Postmortem Endothelial Cohorts, Unimodal CSF Continuum & Fluid cis-pQTL Polarity: Omar et al. "
                 "2025 BA10 cortical vascular nuclei show null Capillary (+1.071, p=0.194, q=0.765; PMID:40087396), "
-                "and Barretto et al. 2026 lumbar spinal cord multiome shows null Endothelial IL1RL1 (-0.999, p=0.494, "
-                "GSE330130, preprint). Multi-platform cis-pQTL Wald MR shows concordant nominal protective fluid polarity "
+                "Barretto et al. 2026 lumbar spinal cord multiome shows null Endothelial IL1RL1 (-0.999, p=0.494, "
+                "GSE330130, preprint), Liao 2026 vascular profiling reports 0 IL1RL1 mentions in main text (untested/not highlighted, "
+                "not a confirmed null DE; PMID:42864685), complete-covariate NYGC spinal endothelial/agonal OLS is null (cervical cord "
+                "p=0.851, lumbar cord p=0.092), and ALS CSF proteomics forms a unimodal blood-CSF barrier continuum (Hartigan dip "
+                "p=0.292-0.859). Separately, CD98hc shuttle reference PMID:39979268 carries a micrograph scale-bar erratum "
+                "(PMID:41986322). Multi-platform cis-pQTL Wald MR shows concordant nominal protective fluid polarity "
                 "across four tables (Western CSF -0.023 p=0.026, Sun Plasma -0.040 p=0.017, sub-FDR), flagging an "
                 "isoform sST2-vs-ST2L sign-inversion hazard requiring CNS isoform colocalization."
             )
@@ -491,7 +520,10 @@ def build_summary_dossiers(
                 "33.3% on-drug attrition, -30.7% peripheral HML-2 drop p=0.0001 with null serum NfL, GFAP, and "
                 "ALSFRS-R alongside exploratory uncontrolled 24-week reductions in serum NDE HML-2 RNA [p=0.02] and "
                 "NDE TDP-43 [p=0.03]) refute HIV-repurposed HML-2 cART without testing biomarker-enriched, potent CNS "
-                "LINE-1 ORF2p blockade."
+                "LINE-1 ORF2p blockade. Independently, Zenodo 22701437 C9orf72 R-loop DRIP-seq confirms S9.6 RNase H "
+                "specificity (99.47% signal ablation in matched iPSC samples [ipsAls2] and 94.84% in matched neural "
+                "stem-cell samples [nsAls3]) yet yields null disease contrasts (iPSC p=0.286, neural stem cells p=0.933, "
+                "0 vs. 0 R-loop peaks at the C9orf72 locus)."
             )
         elif acc_id == "EALS-019":
             disproves = (
@@ -499,12 +531,15 @@ def build_summary_dossiers(
                 "places oral baricitinib 4 mg daily at 90.0% peripheral TPO-JAK2 occupancy (binomial p=0.087 for k=1 or "
                 "p=0.0035 for k=2 NADALS thrombotic events) alongside null Dellar 2025 CSF CXCL10 (plate-adjusted p=0.643), "
                 "null Ruf 2026 TDP-43-low neuronal ISGs, and GSE234297 whole-blood SIGLEC1 collapse after 5-lineage leukocyte "
-                "deconvolution (p=0.526). For brain-penetrant JAK1/TYK2 inhibitors, TYK2-JH2 inhibitor A-005 (NCT07442149, N=135 healthy volunteers, "
-                "completed with no posted ClinicalTrials.gov results as of Dec 2026 and 0 peer-reviewed CSF PK) leaves the class "
-                "parked alongside Drager et al. 2022 nominal TYK2-KD microglial activation/phagocytosis shifts (p=0.039/0.027; "
-                "PMID:35953545); both JAK1-selective and TYK2-JH2 inhibitors disrupt neuronal IFNAR-PSMB8 TDP-43 clearance "
-                "(PMID:42834122), Hobson 2026 meningeal CD45+ differential expression yields 0/10 FDR hits with depleted GZMB (p=0.016), and JAK1 "
-                "also hits IL-2R/Treg and IL-10R (PMID:41034581)."
+                "deconvolution (p=0.526). Although TYK2 ranks #3 in Konig et al. 2026 CRISPRi (PMID:41832177, PXD043641; "
+                "Alzheimer's disease with TDP-43 pathology, extrapolated to ALS), NYGC bulk TYK2 is downregulated across "
+                "motor cortex (-0.391), cervical spinal cord (-0.277), and lumbar spinal cord (-0.270). TYK2-JH2 inhibitor "
+                "A-005 (NCT07442149, N=135 healthy volunteers, completed with no posted ClinicalTrials.gov results as of Dec 2026 "
+                "and 0 peer-reviewed CSF PK) leaves the class parked alongside Drager et al. 2022 nominal TYK2-KD microglial "
+                "activation/phagocytosis shifts (p=0.039/0.027; PMID:35953545); both JAK1-selective and TYK2-JH2 inhibitors "
+                "disrupt tofacitinib-sensitive neuronal IFNAR-PSMB8 monomeric TDP-43 clearance (PMID:42834122), Hobson 2026 "
+                "meningeal CD45+ differential expression yields 0/10 FDR hits with depleted GZMB (p=0.016), and JAK1 also "
+                "hits IL-2R/Treg and IL-10R (PMID:41034581)."
             )
         elif acc_id == "EALS-022":
             disproves = disproves.replace(
@@ -516,7 +551,7 @@ def build_summary_dossiers(
             disproves = disproves.replace("0 active KCNQ2 ASO clinical trials yet", "0 active KCNQ2 ASO clinical trials as of Dec 2026")
             disproves = disproves.replace(
                 "Modeled one-sided WT-context signed AlphaGenome predict_variant shows #3 63442302:C>G increases Exon 4-6 skipping +35.2% (+0.1930) vs #2 Intron-4 UG (-0.0522), flagging a putative Intron-5 ISE hazard requiring empirical microwalk resolution.",
-                "Initial exploratory KCNQ2 Splice Windows #1-#3 are excluded on PPA2/18-mer Fail, PTCH1 Warn, and 3/3 WT Intron-5 ISE shifts. Evaluation of all 17 Joseph 2025 smASOs (PMID:41174170) shows functional ASO 2 fails 65 pre-mRNA 0-mm genes and ASO 9 triggers a -4.31% WT ISE drop resolved by shifted 16-mer chr20:63442383-63442398(-). Pass-Clean anchor Window #5 at chr20:63442048-63442065(-) (WT-neutral -0.35%, hnRNP A1/A2 ISS, CLIP-free; pending cellular potency proof) advances as lead alongside Window #4 at chr20:63442120-63442137(-) (18-nt ASO 13 trim, Caution, WT-neutral -0.18%). Companion CSF NPTX2 is classified strictly as an exploratory marker (PMID:40781905). Cryo-EM structures PDB 22SA (c60 activator, open gate S314 9.91 \u00c5) and PDB 22SB (c106 33.1 nM blocker, closed gate 3.86 \u00c5; PMID:42631357) confirm these retigabine-pocket modulators also require Exon-5 Trp236, while NYGC constitutive sQTL rs6010942 (GWAS p=0.435) alters pore-gate residues aa 310-319 as a potential pharmacogenetic modifier. Clinical Kv7 opener CB03-154 (NCT07082192) completed N=255 enrollment in Oct 2026 per sponsor disclosure (ClinicalTrials.gov lists RECRUITING N=240 as of Sep 2026), and LATE-NC hippocampal GSE352490 detects only a sparse 1-probe cryptic KCNQ2 signal in excitatory neurons (partner-ratio p=0.0117, Benjamini-Hochberg FDR=0.280).",
+                "Initial exploratory KCNQ2 Splice Windows #1-#3 are excluded on PPA2/18-mer Fail, PTCH1 Warn, and 3/3 WT Intron-5 ISE shifts. Evaluation of all 17 Joseph 2025 smASOs (PMID:41174170) shows functional ASO 2 fails 65 pre-mRNA 0-mm genes and ASO 9 triggers a -4.31% WT ISE drop resolved by shifted 16-mer chr20:63442383-63442398(-). Pass-Clean anchor Window #5 at chr20:63442048-63442065(-) (WT-neutral -0.35%, hnRNP A1/A2 ISS, CLIP-free; pending cellular potency proof) advances as lead alongside Window #4 at chr20:63442120-63442137(-) (18-nt ASO 13 trim, Caution, WT-neutral -0.18%). Companion CSF NPTX2 is classified strictly as an exploratory marker (PMID:40781905). Cryo-EM structures PDB 22SA (c60 activator, open gate S314 9.91 \u00c5) and PDB 22SB (c106 33.1 nM blocker, closed gate 3.86 \u00c5; PMID:42631357) confirm these retigabine-pocket modulators also require Exon-5 Trp236, while NYGC constitutive sQTL rs6010942 (GWAS p=0.435) alters pore-gate residues aa 310-319 as a potential pharmacogenetic modifier. Clinical Kv7 opener CB03-154 (NCT07082192) completed N=255 enrollment in Oct 2026 per sponsor disclosure (ClinicalTrials.gov lists RECRUITING N=240 as of Sep 2026), primary literature review confirms all 4 clinical Kv7 openers (XEN1101 PMID:39853501 / PMID:42396991, BHV-7000, CB03-154, QRL-101) lack peer-reviewed W236L mutagenesis, Tier-2 IT-ASO stoichiometry confirms an 8.536:1 divalent-cation margin at 9 mg/5 mL and 12 of 120 modeled NDEV assay scenarios clearing >=95% LoD, and LATE-NC hippocampal GSE352490 detects only a sparse 1-probe cryptic KCNQ2 signal in excitatory neurons (partner-ratio p=0.0117, Benjamini-Hochberg FDR=0.280).",
             )
         elif acc_id == "EALS-030":
             disproves = disproves.replace(
@@ -527,6 +562,11 @@ def build_summary_dossiers(
             proves = proves.replace(
                 "intrathecal 20-nt 2'-MOE SSO #1 chr19:3278299-3278318(+) (Pass (>=2 mismatches), max AVI=13.02;",
                 "intrathecal 20-nt 2'-MOE SSO Window #1 chr19:3278299-3278318(+) (Caution: 0 protein-coding <=1-mm/wobble/25bp-SS/18-mer hits, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant, max AVI=13.02;",
+            )
+            disproves = (
+                f"{disproves} Rapid-autopsy sALS medulla GSE315777 (PMID:42141072) shows only a nominal bulbar contrast "
+                "(0 genome-wide FDR hits across 46 portfolio genes), while compartment-fractionated SH-SY5Y cells "
+                "(ArrayExpress E-MTAB-15653) confirm cytosolic NMD clearance."
             )
         elif acc_id == "EALS-040":
             proves = proves.replace(
@@ -564,7 +604,11 @@ def build_summary_dossiers(
                 "SH-SY5Y E-MTAB-15653 confirms cytosolic SMG1-11j NMD rescue (difference-in-differences +1.485), MAGNET "
                 "(NCT06008249, N=88) terminated at interim analysis for homozygous UNC13A lithium survival futility, and "
                 "BIIB078 postmortem spinal proteomics (PXD055796, PMID:40865525; 0/9,073 Benjamini-Hochberg FDR<0.05) "
-                "keeps RNASET2 and DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE steric SSOs."
+                "keeps RNASET2 and DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE steric SSOs. "
+                "Intrathecal ASO stoichiometry gives an 8.536:1 divalent-cation margin at 9 mg/5 mL (0.15-0.58 mg-equivalent "
+                "per strand at primary motor cortex BA4; lead Window #2 carries CpG=0; DEVOTE nusinersen NfL erratum "
+                "PMID:42026265 on PMID:41634391), while Poisson NDEV dPCR modeling clears >=95% LoD in only 12 of 120 "
+                "modeled assay scenarios (baseline neurite UNC13A enrichment confirmed in PXD054548, PMID:40737092)."
             )
         elif acc_id == "EALS-026":
             disproves = disproves.replace(
@@ -611,6 +655,22 @@ def build_summary_dossiers(
             proves = proves.replace(
                 "zero completed randomized ALS efficacy trials",
                 "zero completed randomized ALS efficacy trials as of Dec 2026",
+            )
+        elif acc_id == "EALS-053":
+            proves = proves.replace(
+                "sparing neuronal TBK1->IFN-beta->PSMB8 monomeric TDP-43 turnover PMID:42834122",
+                "hypothesized to spare upstream neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 turnover pending direct cGAS-KD testing (siSting abolishes clearance; cGAS KD untested in PMID:42834122)",
+            )
+            disproves = (
+                f"{disproves} Sakai et al. 2026 (PMID:42834122) demonstrates that neuronal TBK1-STING-IRF3-IFN-beta-IFNAR/JAK-PSMB8 "
+                "signaling clears monomeric TDP-43 (siSting abolishes clearance; cGAS knockdown untested, requiring neuronal PSMB8 "
+                "counter-screens), while PDB 22UK NF023 (PMID:42810574) is a CNS-impermeant polyanionic tool (VENT-03 NCT07260877 "
+                "remains lupus-only as of Dec 2026)."
+            )
+        elif acc_id == "EALS-055":
+            disproves = (
+                f"{disproves} Miedema et al. 2025 semantic dementia proteomics (PMID:40713859) carries a wording erratum "
+                "(PMID:41137098) with 0 data changes."
             )
         item = {
             "hyp": polish_evergreen_prose(hyp),
