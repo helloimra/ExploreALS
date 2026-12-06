@@ -95,7 +95,9 @@ def main() -> None:
         if r["portfolio_id"] in CROWDING_CLASS_MAP:
             return CROWDING_CLASS_MAP[r["portfolio_id"]]
         if r["decision"] == "DROP":
-            return "N/A (Falsified)"
+            if r["epistemic_state"] == "DEPRIORITIZED_TESTED_REGIMEN":
+                return "N/A (Deprioritized Tested Regimen)"
+            return "N/A (Excluded Regimen)"
         if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER":
             return "N/A (Benchmark / Biomarker)"
         if r["scientific_actionability_tier"] == "COMPANION_PROTOCOL_ONLY":
@@ -192,6 +194,7 @@ def main() -> None:
     drop_defs = [
         ("FALSIFIED_CLINICAL", "Human ALS RCT Futility / Harm", "Adequately powered Phase 2/3 futility or class failure"),
         ("FALSIFIED_PK_SAFETY", "Unbound CNS Exposure / Safety Limit", "Cu,brain << IC50/EC50 or dose-limiting clinical toxicity"),
+        ("DEPRIORITIZED_TESTED_REGIMEN", "Deprioritized Tested Regimen", "Negative biomarker, combination, or sensitivity outcomes + exposure margin (distinct from target falsification)"),
         ("ARTIFACT_CONFOUNDED", "Assay / Media Confounding", "Within basal media noise & opposes genetic direction"),
     ]
     js_drops = [
@@ -239,6 +242,7 @@ def main() -> None:
     js_trials = [
         {
             "nct": t["nct_id"],
+            "btl": t.get("brief_title", t["official_title"]),
             "ttl": t["official_title"],
             "st": t["overall_status"],
             "ph": t["phases"],
@@ -393,16 +397,24 @@ def main() -> None:
         re.IGNORECASE,
     ), "Residual internal nomenclature in Explorer HTML!"
 
+    ds_tier_counts = (
+        sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_A_OPEN_REDISTRIBUTABLE"),
+        sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_B_PUBLISHER_HTTPS_FETCH"),
+        sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_C_DUA_OR_BASELINE"),
+    )
+    assert sum(ds_tier_counts) == len(ds_rows) and all(c > 0 for c in ds_tier_counts), (
+        f"Unexpected redistribution_tier counts {ds_tier_counts} vs {len(ds_rows)} datasets!"
+    )
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
-            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows))
+            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
             pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows))
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
     html_fp.write_text(html_text, encoding="utf-8", newline="\n")
-    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows))
+    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
     pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows))
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:

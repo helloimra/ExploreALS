@@ -403,8 +403,8 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
     "DN-10": {
         "key_quantitative_anchor_replacements": [
             (
-                "did not replicate in Project MinE GWAS (PMID:34873335).",
-                "did not replicate in Project MinE GWAS (PMID:34873335). Companion synaptic marker CSF NPTX2 is exploratory only (PMID:40781905), and longitudinal SomaScan biofluid proteomics (PMID:41020397, PMC12894501) replicates 5/21 CSF markers while missing MS-replicated NPTX2, UCHL1, and CHI3L1.",
+                "omitting the 6-read well).",
+                "omitting the 6-read well). Companion synaptic marker CSF NPTX2 is exploratory only (PMID:40781905), and longitudinal SomaScan biofluid proteomics (PMID:41020397, PMC12894501) replicates 5/21 CSF markers while missing MS-replicated NPTX2, UCHL1, and CHI3L1.",
             ),
         ],
     },

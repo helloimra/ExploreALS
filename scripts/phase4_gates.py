@@ -12,7 +12,7 @@ import tempfile
 
 from carbon_als.accessions import accession_to_legacy, legacy_to_accession, translate_legacy_tokens_in_prose
 from phase3_gates import ALLOWED_OFFTARGET_STATUS, ALLOWED_TRL, MODEL_PRIOR_RE, RAW_OLIGO_SEQ_RE, _reject_nan_const, _sha12, _sha12_variants
-from phase3b_gates import ALLOWED_P3B_BASIS, ALLOWED_P3B_DEC, ALLOWED_P3B_EPI, ALLOWED_P3B_GATE, ALLOWED_P3B_TIER, FALSIFIED_P3B, GAPPED_OLIGO_RE
+from phase3b_gates import ALLOWED_P3B_BASIS, ALLOWED_P3B_DEC, ALLOWED_P3B_EPI, ALLOWED_P3B_GATE, ALLOWED_P3B_TIER, BENCHMARK_EPI_P3B, FALSIFIED_P3B, GAPPED_OLIGO_RE
 
 EXPLORE_LEAK_RE = re.compile(r"explore\s*->|\bcarbonals\b|0/4\s+explore", re.IGNORECASE)
 CAPITAL_DOLLAR_LEAK_RE = re.compile(
@@ -710,7 +710,9 @@ def verify_phase4_gates(
             if r["epistemic_state"] == "UNPROVEN_UNTESTED":
                 errors.append(f"EPISTEMIC VIOLATION on {pid}: Cannot DROP an UNPROVEN_UNTESTED candidate in Phase 4!")
             if r["epistemic_state"] not in FALSIFIED_P3B or r["scientific_actionability_tier"] != "DROPPED_FALSIFIED_EXCLUDED":
-                errors.append(f"EPISTEMIC VIOLATION on {pid}: DROP requires falsified epistemic_state and DROPPED_FALSIFIED_EXCLUDED")
+                errors.append(f"EPISTEMIC VIOLATION on {pid}: DROP requires falsified/deprioritized epistemic_state and DROPPED_FALSIFIED_EXCLUDED")
+        if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and r["epistemic_state"] not in BENCHMARK_EPI_P3B:
+            errors.append(f"EPISTEMIC VIOLATION on {pid}: RECLASSIFY_BENCHMARK_OR_BIOMARKER requires epistemic_state in {sorted(BENCHMARK_EPI_P3B)}")
         if r["decision"] == "KEEP_EXPLORATORY_UNPROVEN" and (not r["discriminating_next_test"].strip() or r["discriminating_next_test"].startswith("NONE")):
             errors.append(f"{pid}: KEEP_EXPLORATORY_UNPROVEN requires actionable discriminating_next_test")
         if r["scientific_actionability_tier"] not in ALLOWED_P3B_TIER or r["clinical_readiness_trl"] not in ALLOWED_TRL or r["next_gate_experimental_class"] not in ALLOWED_P3B_GATE:
@@ -1215,11 +1217,17 @@ def verify_phase4_gates(
                     n_ovl=n_ovl_cur,
                     n_upd=len(upd_rows_all),
                     n_trials=n_trials_cur,
+                    port_rows=port_rows,
                 )
             )
         gh_idx = gh_docs / "index.html"
         if gh_idx.is_file():
             errors.extend(check_explorer_js_update_citation_conservation(gh_idx))
+        if gh_mono_htmls:
+            errors.extend(check_standalone_monograph_js_runtime(gh_mono_htmls))
+        helpers_fp = p4_work / "scripts" / "_phase4_helpers.py"
+        if helpers_fp.is_file():
+            errors.extend(check_deterministic_sort_no_id_overrides(helpers_fp))
 
         no_money_paths = [
             reg_dir / "phase3_execution_readiness.csv",
@@ -1267,8 +1275,9 @@ def check_public_doc_release_parity(
     n_ovl: int,
     n_upd: int,
     n_trials: int,
+    port_rows: list[dict[str, str]] | None = None,
 ) -> list[str]:
-    """Verify CITATION.cff, README.md, and LICENSE-DATA.md match canonical release version and registry counts."""
+    """Verify CITATION.cff, README.md, and LICENSE-DATA.md match canonical release version, enum partitions, and registry counts."""
     errs: list[str] = []
     ver_clean = expected_version.lstrip("v")
     parts = ver_clean.split(".")
@@ -1298,11 +1307,59 @@ def check_public_doc_release_parity(
         for pat, desc in checks:
             if not re.search(pat, rd_txt):
                 errs.append(f"PUBLIC_DOC_PARITY[README.md]: missing canonical count '{desc}'")
+        if port_rows:
+            n_est = sum(1 for r in port_rows if r.get("epistemic_state") == "ESTABLISHED_BENCHMARK")
+            n_cand_bm = sum(1 for r in port_rows if r.get("epistemic_state") == "CANDIDATE_BIOMARKER")
+            n_dclin = sum(1 for r in port_rows if r.get("epistemic_state") == "FALSIFIED_CLINICAL")
+            n_dpk = sum(1 for r in port_rows if r.get("epistemic_state") == "FALSIFIED_PK_SAFETY")
+            n_ddep = sum(1 for r in port_rows if r.get("epistemic_state") == "DEPRIORITIZED_TESTED_REGIMEN")
+            for sub_pat, sub_desc in (
+                (rf"`{n_est}`\s+Established\s+Benchmarks", f"{n_est} Established Benchmarks"),
+                (rf"`{n_cand_bm}`\s+Pre-Validation\s+Candidate\s+Biomarkers", f"{n_cand_bm} Pre-Validation Candidate Biomarkers"),
+                (rf"`{n_dclin}`\s+Clinical", f"{n_dclin} Clinical"),
+                (rf"`{n_dpk}`\s+PK/Safety", f"{n_dpk} PK/Safety"),
+                *(([(rf"`{n_ddep}`\s+Deprioritized\s+Tested\s+Regimens", f"{n_ddep} Deprioritized Tested Regimens")] if n_ddep > 0 else [])),
+            ):
+                if not re.search(sub_pat, rd_txt):
+                    errs.append(f"PUBLIC_DOC_PARITY[README.md]: missing governance breakdown '{sub_desc}'")
+            m_t3 = re.search(r"^- \*\*Tier 3 Deep-Dive Monographs[^\n]*$", rd_txt, re.M)
+            if m_t3 and re.search(r"\[#\d+\s", m_t3.group(0)):
+                errs.append(f"PUBLIC_DOC_PARITY[README.md]: Tier 3 monograph link contains ordinal rank prefix ({m_t3.group(0)[:100]})")
     lic_fp = pub_root / "LICENSE-DATA.md"
     if lic_fp.is_file():
         lic_txt = lic_fp.read_text(encoding="utf-8")
         if not re.search(rf"`?{n_ds - 2}`?\s+External\s+Datasets", lic_txt) or f"{n_ds} SHA-256-locked" not in lic_txt:
             errs.append(f"PUBLIC_DOC_PARITY[LICENSE-DATA.md]: missing '{n_ds - 2} External Datasets' / '{n_ds} SHA-256-locked'")
+    return errs
+
+
+_SORT_ID_LITERAL_RE = re.compile(r"^(?:C0\d{2}|S0\d|DN-\d{2}|L0\d|EALS-\d{3})$")
+
+
+def check_deterministic_sort_no_id_overrides(helpers_fp: Path) -> list[str]:
+    """AST guard banning hardcoded portfolio-ID tie-breakers or editorial priority lists in Phase 4 sort functions."""
+    errs: list[str] = []
+    tree = ast.parse(helpers_fp.read_text(encoding="utf-8"), filename=str(helpers_fp))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "BIO_EVIDENCE_PRIORITY":
+                    errs.append("EDITORIAL_SORT_OVERRIDE[BIO_EVIDENCE_PRIORITY]: hardcoded priority list is retired")
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "BIO_EVIDENCE_PRIORITY":
+            errs.append("EDITORIAL_SORT_OVERRIDE[BIO_EVIDENCE_PRIORITY]: hardcoded priority list is retired")
+        elif isinstance(node, ast.FunctionDef) and node.name in {"portfolio_sort_key", "biological_evidence_sort_key"}:
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Constant) and isinstance(sub.value, str) and _SORT_ID_LITERAL_RE.match(sub.value):
+                    errs.append(f"EDITORIAL_SORT_OVERRIDE[{node.name}]: hardcoded candidate ID literal {sub.value!r}")
+                elif isinstance(sub, ast.Subscript) and isinstance(sub.value, ast.Name) and sub.value.id in {"p3a_rank_map", "dn_idx_map"}:
+                    errs.append(f"EDITORIAL_SORT_OVERRIDE[{node.name}]: legacy rank map lookup {sub.value.id!r}")
+                elif (
+                    isinstance(sub, ast.Call)
+                    and isinstance(sub.func, ast.Attribute)
+                    and isinstance(sub.func.value, ast.Name)
+                    and sub.func.value.id in {"p3a_rank_map", "dn_idx_map"}
+                ):
+                    errs.append(f"EDITORIAL_SORT_OVERRIDE[{node.name}]: legacy rank map method call on {sub.func.value.id!r}")
     return errs
 
 
@@ -1390,6 +1447,100 @@ def check_explorer_js_update_citation_conservation(html_path: Path) -> list[str]
         )
         if proc.returncode != 0:
             return [f"JS_UPDATE_CONSERVATION_NODE_ERR: {proc.stderr.strip()[:240]}"]
+        return list(json.loads(proc.stdout or "[]"))
+    finally:
+        js_fp.unlink(missing_ok=True)
+
+
+_NODE_MONOGRAPH_RUNTIME_JS = r"""
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const errs = [];
+const badLit = /\b(?:NaN|undefined)\b|\[object Object\]/;
+
+for (const fp of process.argv.slice(2)) {
+  const stem = path.basename(fp, ".html");
+  const html = fs.readFileSync(fp, "utf8");
+  const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const mainScript = scripts.find(s => s.includes("const DATA_PORT =") && s.includes("renderDossierMain"));
+  if (!mainScript) {
+    errs.push(`STANDALONE_MONOGRAPH_JS_MISSING_MAIN[${stem}]`);
+    continue;
+  }
+  const els = new Map();
+  const makeEl = (id = "") => ({
+    id, options: [], style: {}, dataset: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    value: "", checked: false, innerHTML: "", textContent: "", scrollTop: 0, scrollHeight: 0, clientHeight: 400,
+    setAttribute() {}, getAttribute() { return ""; }, removeAttribute() {},
+    appendChild() {}, remove() {}, addEventListener() {},
+    querySelector: () => null, querySelectorAll: () => [],
+    focus() {}, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, height: 100 }),
+  });
+  const getEl = (id) => {
+    if (!els.has(id)) els.set(id, makeEl(id));
+    return els.get(id);
+  };
+  const loc = { protocol: "https:", hash: "", search: "", pathname: `/monographs/${stem}.html`, href: `https://example.org/monographs/${stem}.html` };
+  const sb = {
+    location: loc,
+    window: { PUBLIC_WEB_EXPORT: true, location: loc, history: { replaceState() {}, pushState() {} }, addEventListener() {}, scrollTo() {}, innerWidth: 1440, matchMedia: () => ({ matches: false, addEventListener() {} }), scrollY: 0, pageYOffset: 0 },
+    document: { getElementById: getEl, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, documentElement: makeEl("html"), body: makeEl("body"), createElement: () => makeEl("el"), title: "" },
+    localStorage: { getItem: () => null, setItem() {} },
+    navigator: { clipboard: { writeText: async () => {} } },
+    IntersectionObserver: function() { return { observe() {}, disconnect() {}, unobserve() {} }; },
+    console, URL, URLSearchParams, Intl, Math, Date, JSON, RegExp, Array, Object, String, Number, Boolean, Map, Set, WeakMap,
+    setTimeout: () => 0, clearTimeout() {}, requestAnimationFrame: (fn) => { try { fn(); } catch (_) {} return 0; },
+  };
+  sb.globalThis = sb;
+  try {
+    vm.createContext(sb);
+    vm.runInContext(mainScript, sb);
+    const bodyHtml = String((els.get("d-content") || {}).innerHTML || "");
+    const navHtml = String((els.get("d-nav") || {}).innerHTML || "");
+    if (!bodyHtml || !bodyHtml.includes(stem)) {
+      errs.push(`STANDALONE_MONOGRAPH_EMPTY_RENDER[${stem}]: missing ${stem} in #d-content`);
+    }
+    if (!bodyHtml.includes("<svg")) {
+      errs.push(`STANDALONE_MONOGRAPH_MISSING_SVG[${stem}]: #d-content lacks vector SVG`);
+    }
+    if (!navHtml || !navHtml.includes(stem)) {
+      errs.push(`STANDALONE_MONOGRAPH_EMPTY_SIDEBAR[${stem}]: #d-nav missing ${stem}`);
+    }
+    const mBad = badLit.exec(bodyHtml);
+    if (mBad) {
+      errs.push(`STANDALONE_MONOGRAPH_LITERAL_CORRUPTION[${stem}]: ${mBad[0]}`);
+    }
+  } catch (e) {
+    errs.push(`STANDALONE_MONOGRAPH_JS_RUNTIME_ERR[${stem}]: ${e && e.name ? e.name : "Error"}: ${e && e.message ? e.message : String(e)}`);
+  }
+}
+process.stdout.write(JSON.stringify(errs));
+"""
+
+
+def check_standalone_monograph_js_runtime(mono_htmls: list[Path]) -> list[str]:
+    """Run Node VM runtime smoke test across standalone monograph HTMLs to catch ReferenceError/TypeError regressions."""
+    node_bin = shutil.which("node")
+    if not node_bin or not mono_htmls:
+        return []
+    existing = [str(p) for p in mono_htmls if p.is_file()]
+    if not existing:
+        return []
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+        tf.write(_NODE_MONOGRAPH_RUNTIME_JS)
+        js_fp = Path(tf.name)
+    try:
+        proc = subprocess.run(
+            [node_bin, str(js_fp), *existing],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+        )
+        if proc.returncode != 0:
+            return [f"STANDALONE_MONOGRAPH_VM_NODE_ERR: {proc.stderr.strip()[:240]}"]
         return list(json.loads(proc.stdout or "[]"))
     finally:
         js_fp.unlink(missing_ok=True)

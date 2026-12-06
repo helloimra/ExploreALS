@@ -23,8 +23,12 @@ ALLOWED_P3B_TIER = ALLOWED_ACTIONABILITY_TIERS | {"BIOMARKER_BENCHMARK_ONLY", "D
 ALLOWED_P3B_GATE = ALLOWED_GATE_CLASS | {"NOT_APPLICABLE_FALSIFIED"}
 ALLOWED_P3B_BASIS = ALLOWED_EVIDENCE_BASIS | {"MEASURED_HUMAN_CSF_PROTEOMICS", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING"}
 ALLOWED_P3B_DEC = {"KEEP_CORE", "KEEP_EXPLORATORY_UNPROVEN", "RECLASSIFY_BENCHMARK_OR_BIOMARKER", "DROP"}
-ALLOWED_P3B_EPI = {"SUPPORTED", "UNPROVEN_UNTESTED", "FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY", "ARTIFACT_CONFOUNDED", "ESTABLISHED_BENCHMARK"}
-FALSIFIED_P3B = {"FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY", "ARTIFACT_CONFOUNDED"}
+ALLOWED_P3B_EPI = {
+    "SUPPORTED", "UNPROVEN_UNTESTED", "FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY",
+    "DEPRIORITIZED_TESTED_REGIMEN", "ARTIFACT_CONFOUNDED", "ESTABLISHED_BENCHMARK", "CANDIDATE_BIOMARKER",
+}
+FALSIFIED_P3B = {"FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY", "DEPRIORITIZED_TESTED_REGIMEN", "ARTIFACT_CONFOUNDED"}
+BENCHMARK_EPI_P3B = {"ESTABLISHED_BENCHMARK", "CANDIDATE_BIOMARKER"}
 GAPPED_OLIGO_RE = re.compile(r"(?:[+mflr2*]?\s*[ACGTU]\s*[-*ps]+\s*){14}[+mflr2*]?\s*[ACGTU]", re.IGNORECASE)
 RANKED_IV_RE = re.compile(r"#([12])(?:`|\s|\|)+\s*`?(chr[0-9XYM]+:\d+-\d+\([+-]\))")
 IV_COORD_RE = re.compile(r"chr[0-9XYM]+:\d+-\d+\([+-]\)")
@@ -121,7 +125,9 @@ def verify_phase3b_gates(
             if c["epistemic_state"] == "UNPROVEN_UNTESTED":
                 errors.append(f"EPISTEMIC VIOLATION on {did}: Cannot DROP an UNPROVEN_UNTESTED candidate!")
             if c["epistemic_state"] not in FALSIFIED_P3B or c["scientific_actionability_tier"] != "DROPPED_FALSIFIED_EXCLUDED":
-                errors.append(f"EPISTEMIC VIOLATION on {did}: DROP requires falsified epistemic_state and DROPPED_FALSIFIED_EXCLUDED")
+                errors.append(f"EPISTEMIC VIOLATION on {did}: DROP requires falsified/deprioritized epistemic_state and DROPPED_FALSIFIED_EXCLUDED")
+        if c["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and c["epistemic_state"] not in BENCHMARK_EPI_P3B:
+            errors.append(f"EPISTEMIC VIOLATION on {did}: RECLASSIFY_BENCHMARK_OR_BIOMARKER requires epistemic_state in {sorted(BENCHMARK_EPI_P3B)}")
         if c["decision"] == "KEEP_EXPLORATORY_UNPROVEN" and (not c["discriminating_next_test"].strip() or c["discriminating_next_test"].startswith("NONE")):
             errors.append(f"{did}: KEEP_EXPLORATORY_UNPROVEN requires actionable discriminating_next_test")
         if c["clinical_readiness_trl"] not in ALLOWED_TRL or c["next_gate_experimental_class"] not in ALLOWED_P3B_GATE:

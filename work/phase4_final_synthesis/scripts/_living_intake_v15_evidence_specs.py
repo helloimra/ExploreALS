@@ -9,17 +9,17 @@ LIVING_V15_EVIDENCE_ROWS: list[dict[str, str]] = [
         "analysis_run_id": "RUN-P4-006",
         "source_type": "PRIMARY_SPLICING_AND_PROTEOMIC_RECOMPUTE",
         "source_id_or_locator": "DS_CRYPTIC;DS001_COUNTS;DS_BRYCE_APA;DS029_SPILL;PMID:35197628;PMID:41028049;PMID:40737092;PMID:34031600;GSE315972",
-        "cohort_and_stratum": "Brown 2022 i3Neuron TDP-43 KD MAJIQ (corroborated by Spiteri 2025 4-region human sALS TMTpro & NYGC motor cortex/cord OLS, n=212/232)",
-        "assay_and_contrast": "Header-resolved MAJIQ Intron-15 retention (chr11:71484448-71485541) + corroborating 4-region CNS TMTpro protein & donor-collapsed NYGC OLS",
+        "cohort_and_stratum": "Brown 2022 i3Neuron TDP-43 KD MAJIQ (corroborated by Spiteri 2025 4 related CNS regions from 10 sALS + 5 Ctrl donors & NYGC motor cortex/cord OLS, n=212/232)",
+        "assay_and_contrast": "Header-resolved MAJIQ Intron-15 retention (chr11:71484448-71485541) + corroborating 4-region repeated-donor TMTpro protein & donor-collapsed NYGC OLS",
         "effect_direction": "TDP43_INTRON15_RETENTION_AND_PAN_CNS_PROTEIN_DEPLETION",
-        "effect_estimate": "Brown Intron-15 IR deltaPSI=+0.4255 (0.033->0.445, source MAJIQ 'FDR' [p_d_psi_0.05]=6.853e-20; canonical -0.5365, source MAJIQ 'FDR'=3.33e-16); corroborating Spiteri 4-region mean per-region -0.5610 (sum -2.244, adj p=0.00519; all 4 regions adj p<=0.023) & NYGC motor cortex OLS adj beta=-0.2548 (adj p=0.000381, n=212)",
+        "effect_estimate": "Brown Intron-15 IR deltaPSI=+0.4255 (0.033->0.445, posterior P(|dPSI|>=0.10)=1.000, source MOESM11 'FDR' [p_d_psi_0_05_per_lsv_junction]=6.853e-20; canonical -0.5365, source MAJIQ 'FDR'=3.33e-16); Spiteri 4 related regions (10 sALS, 5 Ctrl) mean -0.5610 (sum -2.244, adj p=0.00519; 2/4 regions [cervical -0.588, thoracic -0.595] meet authors' joint BH<0.05 & >=1.5-fold rule) & NYGC motor cortex OLS adj beta=-0.2548 (adj p=0.000381, n=212)",
         "p_value": "",
         "fdr_or_adjusted_p": "",
         "sample_size_n": "",
         "epistemic_weight": "HIGH",
         "notes": (
-            "Brown 2022 MOESM11 LSV ENSG00000172890.12:t:71485542-71485648: unannotated Intron-15 retention chr11:71484448-71485541 deltaPSI=+0.4255 (source MAJIQ 'FDR'=6.85e-20), canonical chr11:71484447-71485542 drops 0.966->0.450 (deltaPSI=-0.5365, source MAJIQ 'FDR'=3.33e-16), novel donor chr11:71485324-71485542 +0.0753 (source MAJIQ 'FDR'=1.14e-4), while acute i3Neuron total RNA (+0.481, adj p=2.00e-15) and Ribo-seq (+0.332, adj p=0.999) are not depleted. "
-            "Corroborating human CNS cross-cohorts (locked in RUN-P4-006 JSON): Spiteri 2025 (PMID:41028049) depletes NADSYN1 across all 4 CNS regions (mean per-region -0.5610 [4-region sum contrast -2.244], p=5.65e-5 adj p=0.00519; cervical adj p=0.0214; lumbar adj p=0.0229; motor cortex -0.5361 adj p=0.0163; thoracic -0.5950 adj p=0.00993) while NAMPT rises (+0.711 p=0.0232; thoracic +1.045 p=0.0036); "
+            "Brown 2022 MOESM11 row 3565 LSV ENSG00000172890.12:t:71485542-71485648: unannotated Intron-15 retention chr11:71484448-71485541 deltaPSI=+0.4255 (posterior P(|dPSI|>=0.10)=0.999999999999983; source MOESM11 'FDR' column [p_d_psi_0_05_per_lsv_junction]=6.853e-20), canonical chr11:71484447-71485542 drops 0.966->0.450 (deltaPSI=-0.5365, source MAJIQ 'FDR'=3.33e-16), novel donor chr11:71485324-71485542 +0.0753 (source MAJIQ 'FDR'=1.14e-4), while acute i3Neuron total RNA (+0.481, adj p=2.00e-15) and Ribo-seq (+0.332, adj p=0.999) are not depleted. "
+            "Corroborating human CNS cross-cohorts (locked in RUN-P4-006 JSON): Spiteri 2025 (PMID:41028049; 4 related regions from the same 10 sALS and 5 control donors, not 4 independent cohorts) depletes NADSYN1 across all 4 regions at BH<0.05 (mean per-region -0.5610 [4-region sum contrast -2.244], p=5.65e-5 adj p=0.00519), with 2/4 regions meeting the authors' joint BH<0.05 & >=1.5-fold (|log2FC|>=0.585) threshold (cervical -0.5880 adj p=0.0214, thoracic -0.5950 adj p=0.00993; lumbar -0.5250 adj p=0.0229 and motor cortex -0.5361 adj p=0.0163 meet BH<0.05 only; printed Table 1 Subject 6 PMI=655 [leverage 0.99] remains an unresolved sensitivity question because donor-level intensities/model matrix are absent from the deposited workbook) while NAMPT rises (+0.711 p=0.0232; thoracic +1.045 p=0.0036); "
             "NYGC motor cortex All ALS vs Ctrl OLS adj beta=-0.2548 (adj p=0.000381, raw -0.4110 Welch p=4.37e-7, n=212; cord raw -0.3803 p=9.86e-7, OLS -0.1231 adj p=0.0821, n=232); Bolger GSE315972 BA46 Iso-Seq novel BambuTx1078 (mean 1.80 vs 0.00 CPM) & BambuTx13669 (0.74 vs 0.00 CPM); Dargan 2025 neurite -0.3841 (Welch p=0.00417, PMID:40737092); Tian 2021 CRISPRi survival -2.92 (p=0.0337, PMID:34031600); Kozareva 2025 (preprint, DOI:10.1101/2025.09.29.679403) S6 postmortem missplicing without cryptic-exon confirmation; Bryce-Smith APA non-selective (100% vs 37.2%); Spillman C9-FTD DIA null (homog p=0.500, synapt p=0.300)."
         ),
     },
@@ -33,14 +33,14 @@ LIVING_V15_EVIDENCE_ROWS: list[dict[str, str]] = [
         "cohort_and_stratum": "RCSB PDB 6OFB (2.84A human NADSYN1 octamer + NaAD/AMP/pyrophosphate [POP]) + AF-Q6IA69-F1 + GENCODE v46 MANE + gnomAD v4.1",
         "assay_and_contrast": "Exon-16 (chr11:71485542-71485648, aa 486-521) catalytic <=4.0A ligand-contact mapping + human autosomal recessive VCRL3 & salvage-pathway review",
         "effect_direction": "DIRECT_ACTIVE_SITE_DISRUPTION_WITH_SALVAGE_REDUNDANCY_GATE",
-        "effect_estimate": "PDB 6OFB (2.84A): Exon 16 (aa 486-521) directly encodes 6 catalytic <=4.0A contacts (NaAD/DND: Arg487 2.11A [2.84A crystal model], Gln498 3.48A, Leu510 3.11A, Leu511 3.56A; AMP: Arg489 3.14A, Ser515 3.83A); gnomAD v4.1 MANE LOEUF=1.010, pLI=4.63e-23",
+        "effect_estimate": "Normal full-length PDB 6OFB (2.84A): Exon 16 (aa 486-521) encodes 6 catalytic <=4.0A contacts (NaAD/DND: Arg487 2.11A [2.84A crystal model], Gln498 3.48A, Leu510 3.11A, Leu511 3.56A; AMP: Arg489 3.14A, Ser515 3.83A; functional loss on Intron-15 retention is inferred, alternative product unmeasured); gnomAD v4.1 MANE LOEUF=1.010, pLI=4.63e-23",
         "p_value": "",
         "fdr_or_adjusted_p": "",
         "sample_size_n": "",
         "epistemic_weight": "HIGH_STRUCTURAL",
         "notes": (
             "GENCODE v46 MANE_Select ENST00000319023.7 (706 aa) maps Exon 15 (chr11:71484312-71484447, aa 440-485) and Exon 16 (chr11:71485542-71485648, 107 bp, aa 486-521) directly across TDP-43-retained Intron 15. "
-            "In 2.84A human NADSYN1 PDB 6OFB (Chuenchor 2020 Nat Commun PMID:31911602; AF-Q6IA69-F1 mean pLDDT=95.92, 98.0% >=70), Chain A binds 20 residues <=4.0A to DND (NaAD+), 10 to AMP, and 6 to pyrophosphate (POP), with Arg487 (2.11A in 2.84A crystal model), Arg489, Gln498, Leu510, Leu511, and Ser515 inside Exon 16. "
+            "In 2.84A normal full-length human NADSYN1 PDB 6OFB (Chuenchor 2020 Nat Commun PMID:31911602; AF-Q6IA69-F1 mean pLDDT=95.92, 98.0% >=70), Chain A binds 20 residues <=4.0A to DND (NaAD+), 10 to AMP, and 6 to pyrophosphate (POP), with Arg487 (2.11A in 2.84A crystal model), Arg489, Gln498, Leu510, Leu511, and Ser515 inside Exon 16; disruption of these contacts by Intron-15 retention is a structural inference because production and activity of the alternative transcript/protein product remain unmeasured. "
             "Bi-allelic human LoF causes lethal autosomal recessive congenital NAD deficiency VCRL3 (OMIM 618845; Szot 2020 PMID:31883644, Szot 2024 PMID:38357931), while heterozygous LoF is tolerated (LOEUF=1.010, 80/95.4 obs/exp, missense Z=1.18). "
             "Zero occurrences in WO2023237638A1, WO2023222858A1, or Guo 2026 (PMID:42234776); supplemental splicing mention in Imaizumi 2022 (PMID:35641224) and cataloged in Sinha 2026 [Review] (PMID:42135847). Dominant NAMPT->NMNAT2 salvage redundancy gates therapeutic priority."
         ),
@@ -62,7 +62,7 @@ LIVING_V15_EVIDENCE_ROWS: list[dict[str, str]] = [
         "epistemic_weight": "HIGH",
         "notes": (
             "NYGC GSE330224 lumbar spinal cord Visium ventral horn (24 ALS vs 8 Ctrl, n=32): CYFIP2 raw diff=-0.6792 log2CPM (Welch p=0.001745, MWU p=0.002024; gc_z+sex+age+pmi complete-covariate OLS n=25 [20 ALS vs 5 Ctrl] adj beta=-0.8613, SE=0.2895, adj p=0.00777; does not adjust for neuronal proportion, so alpha-MN attrition confounding remains open); NYGC GSE330130 lumbar spinal microglia (11 vs 9) -0.7796 (Welch p=0.00510, OLS adj p=0.0290; ambient neuronal RNA caveat; Motor_Neurons at min_cells=10 has only 4v1 donors); NYGC bulk cord (n=232) OLS -0.1276 (adj p=0.00224; motor cortex adj p=0.519). "
-            "Triple-concordant protein loss: Kozareva 2025 (preprint, DOI:10.1101/2025.09.29.679403) S1 iNeuron (-0.4678, p=0.00238, adj p=0.0204; RNA -0.6688 adj p=1.81e-41; S6 postmortem cryptic-exon confirmed), Spiteri motor cortex (-0.3042, p=0.00370, adj p=0.0476; spinal regions NS), Miedema FTLD-TDP-C (-0.3598, q=3.02e-8); Brown Ribo-seq (-1.3743, adj p=1.68e-14) & non-NMD-blocked canonical Exon 19-20 loss (-0.1191, source MAJIQ 'FDR'=4.03e-6) + distal 515-bp Intron-19 segment retention downstream of novel donor chr5:157330227 (+0.0784, source MAJIQ 'FDR'=9.66e-5; full Intron 19 is 2,692 bp); Dargan 2025 neurite (-0.7840, Welch p=0.000111, PMID:40737092); Spillman synaptosome (-0.282, p=0.113). "
+            "Triple-concordant protein loss: Kozareva 2025 (preprint, DOI:10.1101/2025.09.29.679403) S1 iNeuron (-0.4678, p=0.00238, adj p=0.0204; RNA -0.6688 adj p=1.81e-41; S6 postmortem cryptic-exon confirmed), Spiteri motor cortex (-0.3042, p=0.00370, adj p=0.0476; 0/4 related regions meet authors' joint BH<0.05 & >=1.5-fold rule; spinal regions NS; unresolved printed Subject 6 PMI=655 sensitivity), Miedema FTLD-TDP-C (-0.3598, q=3.02e-8); Brown Ribo-seq (-1.3743, adj p=1.68e-14) & non-NMD-blocked canonical Exon 19-20 loss (-0.1191, source MAJIQ 'FDR'=4.03e-6) + distal 515-bp Intron-19 segment retention downstream of novel donor chr5:157330227 (+0.0784, source MAJIQ 'FDR'=9.66e-5; full Intron 19 is 2,692 bp); Dargan 2025 neurite (-0.7840, Welch p=0.000111, PMID:40737092); Spillman synaptosome (-0.282, p=0.113). "
             "Crucial caveat: paralog CYFIP1 is reciprocally upregulated in Kozareva 2025 (preprint) S1 (+0.9291, adj p=0.00362), Miedema (+0.2639, q=1.31e-7), and Spillman homogenate (+0.2735, p=0.0373)."
         ),
     },
@@ -100,7 +100,7 @@ LIVING_V15_STAT_SPECS: list[dict[str, str]] = [
         "exact_contrast": "Brown 2022 human i3Neuron TDP-43 KD vs Control MAJIQ LSV ENSG00000172890.12:t:71485542-71485648 Intron-15 retention (chr11:71484448-71485541); corroborating Spiteri 2025 4-region TMTpro & NYGC motor cortex OLS (n=212) recorded in RUN-P4-006 JSON",
         "model_formula_or_test": "MAJIQ Bayesian deltaPSI & p_d_psi_0_05_per_lsv_junction on Intron-15 retention (secondary cross-cohorts in RUN-P4-006 JSON: Spiteri 4-region limma & NYGC donor OLS)",
         "effect_metric": "MAJIQ_deltaPSI_Intron15_retention",
-        "effect_estimate": "Brown Intron-15 IR deltaPSI=+0.4255 (0.033->0.445, source MAJIQ 'FDR' [p_d_psi_0.05]=6.853e-20; canonical -0.5365, source MAJIQ 'FDR'=3.33e-16); corroborating Spiteri 4-region mean -0.5610 (adj p=0.00519) & NYGC motor cortex OLS -0.2548 (adj p=0.000381, n=212)",
+        "effect_estimate": "Brown Intron-15 IR deltaPSI=+0.4255 (0.033->0.445, posterior P(|dPSI|>=0.10)=1.000, source MOESM11 'FDR' [p_d_psi_0_05_per_lsv_junction]=6.853e-20; canonical -0.5365, source MAJIQ 'FDR'=3.33e-16); Spiteri 4 related regions (10 sALS, 5 Ctrl) mean -0.5610 (adj p=0.00519; 2/4 regions meet authors' >=1.5-fold rule) & NYGC motor cortex OLS -0.2548 (adj p=0.000381, n=212)",
         "se_or_ci95": "",
         "unadjusted_or_primary_nominal_p": "",
         "covariate_adjusted_nominal_p": "",
@@ -121,7 +121,7 @@ LIVING_V15_STAT_SPECS: list[dict[str, str]] = [
         "exact_contrast": "Human NADSYN1 2.84A X-ray octamer PDB 6OFB (NaAD/DND, AMP, pyrophosphate/POP) & AF-Q6IA69-F1 mapped to GENCODE v46 MANE Exon 16 (chr11:71485542-71485648, aa 486-521) + gnomAD v4.1 MANE constraint",
         "model_formula_or_test": "[X-ray PDB 6OFB & AF-Q6IA69-F1] heavy-atom <=4.0A ligand contact enumeration + GENCODE v46 CDS-to-residue mapping + gnomAD v4.1 descriptive lookup",
         "effect_metric": "exon16_catalytic_contacts_le_4A_and_LOEUF",
-        "effect_estimate": "PDB 6OFB Chain A: 6 catalytic <=4.0A contacts inside Exon 16 aa 486-521 (DND: Arg487 2.11A [2.84A crystal model], Gln498 3.48A, Leu510 3.11A, Leu511 3.56A; AMP: Arg489 3.14A, Ser515 3.83A); AF-Q6IA69-F1 mean pLDDT=95.92; LOEUF=1.010",
+        "effect_estimate": "Normal PDB 6OFB Chain A: 6 catalytic <=4.0A contacts inside Exon 16 aa 486-521 (DND: Arg487 2.11A [2.84A crystal model], Gln498 3.48A, Leu510 3.11A, Leu511 3.56A; AMP: Arg489 3.14A, Ser515 3.83A; alternative Intron-15 product unmeasured); AF-Q6IA69-F1 mean pLDDT=95.92; LOEUF=1.010",
         "se_or_ci95": "",
         "unadjusted_or_primary_nominal_p": "",
         "covariate_adjusted_nominal_p": "",
@@ -142,7 +142,7 @@ LIVING_V15_STAT_SPECS: list[dict[str, str]] = [
         "exact_contrast": "NYGC GSE330224 lumbar spinal cord Visium ventral horn CYFIP2 (24 ALS vs 8 Control, n=32 Welch; n=25 [20 ALS vs 5 Ctrl] complete-covariate OLS without neuronal-proportion adjustment) + corroborating NYGC bulk cord (n=232), Brown Ribo-seq, Kozareva 2025 (preprint), Spiteri, Miedema & CYFIP1 checks",
         "model_formula_or_test": "Two-sided Welch t-test (n=32) & complete-covariate donor-level OLS (n=25: 20 ALS vs 5 Ctrl): CYFIP2_log2CPM ~ ALS_vs_Ctrl + gc_z + sex_male + age + pmi (DESeq2 median-of-ratios donor pseudobulk; no neuronal-proportion term)",
         "effect_metric": "unadjusted_diff_and_covariate_adjusted_OLS_beta_log2CPM",
-        "effect_estimate": "Visium ventral horn raw=-0.6792 (n=32; complete-covariate OLS n=25 [20 vs 5] adj beta=-0.8613, adj p=0.00777); NYGC cord OLS -0.1276 (adj p=0.00224, n=232); Brown Ribo-seq -1.3743 (adj p=1.68e-14); Kozareva 2025 (preprint) S1 -0.4678 (adj p=0.0204); Spiteri motor cortex -0.3042 (adj p=0.0476); Miedema -0.3598 (q=3.02e-8)",
+        "effect_estimate": "Visium ventral horn raw=-0.6792 (n=32; complete-covariate OLS n=25 [20 vs 5] adj beta=-0.8613, adj p=0.00777); NYGC cord OLS -0.1276 (adj p=0.00224, n=232); Brown Ribo-seq -1.3743 (adj p=1.68e-14); Kozareva 2025 (preprint) S1 -0.4678 (adj p=0.0204); Spiteri motor cortex -0.3042 (adj p=0.0476, 0/4 regions >=1.5-fold); Miedema -0.3598 (q=3.02e-8)",
         "se_or_ci95": "SE=0.2895 (OLS, n=25)",
         "unadjusted_or_primary_nominal_p": "0.001745",
         "covariate_adjusted_nominal_p": "0.007769",

@@ -337,10 +337,10 @@ def main() -> None:
         ("c006", ("EALS-006", None)), ("c6", ("EALS-006", None)), ("eals6", ("EALS-006", None)), ("006", ("EALS-006", None)),
         ("#3", ("EALS-006", None)), ("#4", ("EALS-030", None)), ("kcnq2", ("EALS-006", None)), ("dn013", ("EALS-046", None)), ("dn-13", ("EALS-046", None)),
         ("d013", ("EALS-046", None)), ("maob", ("EALS-046", None)), ("s06", ("EALS-030", None)), ("sarm1", ("EALS-030", None)),
-        ("l01", ("EALS-053", None)), ("cgas", ("EALS-053", None)), ("#26", ("EALS-053", None)),
-        ("l02", ("EALS-054", None)), ("nadsyn1", ("EALS-054", None)), ("#16", ("EALS-054", None)),
-        ("l03", ("EALS-055", None)), ("cyfip2", ("EALS-055", None)), ("#17", ("EALS-055", None)),
-        ("l04", ("EALS-056", None)), ("dnajc7", ("EALS-056", None)), ("#24", ("EALS-056", None)),
+        ("l01", ("EALS-053", None)), ("cgas", ("EALS-053", None)), ("#25", ("EALS-053", None)),
+        ("l02", ("EALS-054", None)), ("nadsyn1", ("EALS-054", None)), ("#26", ("EALS-054", None)),
+        ("l03", ("EALS-055", None)), ("cyfip2", ("EALS-055", None)), ("#27", ("EALS-055", None)),
+        ("l04", ("EALS-056", None)), ("dnajc7", ("EALS-056", None)), ("#22", ("EALS-056", None)),
         ("scfd1", ("EALS-015", "EALS-015.1")), ("c015-n2", ("EALS-015", "EALS-015.2")), ("eals-015.2", ("EALS-015", "EALS-015.2")),
     ):
         assert resolve_candidate_query(q_in, rk_map, sub_slug) == exp_pair, f"Failed query {q_in}: {resolve_candidate_query(q_in, rk_map, sub_slug)}"
@@ -2773,13 +2773,13 @@ def main() -> None:
 
     _lock70 = {
         "ncts": {
-            "NCT00000001": {"title": "T1", "overall_status": "RECRUITING", "has_results": False, "enrollment": 40},
-            "NCT00000002": {"title": "T2", "overall_status": "COMPLETED", "has_results": True, "enrollment": 200},
+            "NCT00000001": {"title": "T1", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "has_results": False, "enrollment": 40},
+            "NCT00000002": {"title": "T2", "brief_title": "T2", "official_title": "Official T2", "overall_status": "COMPLETED", "has_results": True, "enrollment": 200},
         }
     }
     _ok_tr70 = [
-        {"nct_id": "NCT00000001", "official_title": "T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"},
-        {"nct_id": "NCT00000002", "official_title": "T2", "overall_status": "COMPLETED", "phases": "PHASE3", "enrollment": "200", "has_results": "true", "primary_completion_date": "2025-12", "completion_date": "2026-01", "last_update_post_date": "2026-11", "sponsor": "S2", "affected_eals_ids": "EALS-057", "trial_role": "PORTFOLIO_BENCHMARK_OR_HISTORY", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"},
+        {"nct_id": "NCT00000001", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"},
+        {"nct_id": "NCT00000002", "brief_title": "T2", "official_title": "Official T2", "overall_status": "COMPLETED", "phases": "PHASE3", "enrollment": "200", "has_results": "true", "primary_completion_date": "2025-12", "completion_date": "2026-01", "last_update_post_date": "2026-11", "sponsor": "S2", "affected_eals_ids": "EALS-057", "trial_role": "PORTFOLIO_BENCHMARK_OR_HISTORY", "indication_scope": "MIXED_NEURODEGENERATION_INCLUDES_ALS", "verified_as_of_date": "2026-12-03"},
     ]
     assert _vctl70(_ok_tr70, _lock70, {"EALS-001", "EALS-057"}) == [], _vctl70(_ok_tr70, _lock70, {"EALS-001", "EALS-057"})
     _bad_tr70 = [dict(_ok_tr70[0], affected_eals_ids="EALS-999")]
@@ -3999,7 +3999,80 @@ def main() -> None:
         assert _asr83.check_release_meta_badges([{"tag": "v2.7.0", "badge": "226 Trials · 55 Datasets · 0 Tier Changes"}])
         assert not _asr83.check_release_meta_badges([{"tag": "v2.7.0", "badge": "226 Trials · 55 Datasets"}])
 
-    print("PASS: All 83 v0.6.25 shared-loader, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+/12+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token+Gate-0+Gate-C/citation-missing-DOI/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+allosteric-inhibitor+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/finite-df-MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield+Phase12-Wave2-nongene-sentinel+silent-blocked-OLS+anti-tautology-transfer-noise-null+Wave3-unified-splice-rescue-modality+hgnc-alias-normalizer+inline-DOI-verification+Wave4A-extract-citations+ctgov-resultsSection+benchmark-cutoff+double-negative+nonpreprint-pmid+synth-hardstat-AST+Wave4B-release-lock-doc-parity-js-conservation-readability+agent-rule-hygiene guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+    # Test 84: Governance Rulings 1-3 (DEPRIORITIZED_TESTED_REGIMEN, CANDIDATE_BIOMARKER vs ESTABLISHED_BENCHMARK, zero editorial sort overrides)
+    _p4_84 = load_csv("phase4_unified_portfolio.csv")
+    _by_acc84 = {r["accession_id"]: r for r in _p4_84}
+    assert {r["accession_id"] for r in _p4_84 if r["epistemic_state"] == "DEPRIORITIZED_TESTED_REGIMEN"} == {"EALS-010", "EALS-049", "EALS-051"}
+    assert all(_by_acc84[a]["decision"] == "DROP" for a in ("EALS-010", "EALS-049", "EALS-051"))
+    assert {r["accession_id"] for r in _p4_84 if r["epistemic_state"] == "ESTABLISHED_BENCHMARK"} == {"EALS-003", "EALS-013", "EALS-032"}
+    assert {r["accession_id"] for r in _p4_84 if r["epistemic_state"] == "CANDIDATE_BIOMARKER"} == {"EALS-017", "EALS-043", "EALS-044", "EALS-045"}
+    assert all(_by_acc84[a]["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" for a in ("EALS-003", "EALS-013", "EALS-032", "EALS-017", "EALS-043", "EALS-044", "EALS-045"))
+    _p4s_dir84 = str(ROOT / "work" / "phase4_final_synthesis" / "scripts")
+    if _p4s_dir84 not in sys.path:
+        sys.path.insert(0, _p4s_dir84)
+    import _phase4_helpers as _p4h84
+    assert not hasattr(_p4h84, "BIO_EVIDENCE_PRIORITY"), "Retired editorial BIO_EVIDENCE_PRIORITY list must not exist!"
+    _resorted84 = [r["accession_id"] for r in sorted(_p4_84, key=_p4h84.portfolio_sort_key)]
+    assert _resorted84 == [r["accession_id"] for r in _p4_84], "phase4_unified_portfolio.csv out of sync with pure deterministic portfolio_sort_key!"
+    assert _resorted84[:6] == ["EALS-001", "EALS-002", "EALS-006", "EALS-030", "EALS-031", "EALS-034"]
+
+    # Test 85: Code hardenings — AST zero-editorial-ID sort guard, README governance/Tier-3 parity, standalone monograph Node VM runtime, & canonical label single-source
+    import tempfile as _tf85
+    import shutil as _sh85
+    from phase4_gates import (
+        check_deterministic_sort_no_id_overrides as _cdso85,
+        check_public_doc_release_parity as _cpdp85,
+        check_standalone_monograph_js_runtime as _csmr85,
+    )
+    _helpers85 = ROOT / "work" / "phase4_final_synthesis" / "scripts" / "_phase4_helpers.py"
+    assert _cdso85(_helpers85) == [], _cdso85(_helpers85)
+    with _tf85.TemporaryDirectory() as _td85:
+        _p85 = Path(_td85)
+        _bad_h85 = _p85 / "bad_helpers.py"
+        _bad_h85.write_text(
+            'BIO_EVIDENCE_PRIORITY = ["C001"]\n'
+            'def portfolio_sort_key(row, p3a_rank_map=None, dn_idx_map=None):\n'
+            '    return (0 if row["portfolio_id"] == "L05" else 1, p3a_rank_map.get(row["portfolio_id"], 9))\n',
+            encoding="utf-8",
+        )
+        _errs_h85 = _cdso85(_bad_h85)
+        assert any("BIO_EVIDENCE_PRIORITY" in e for e in _errs_h85)
+        assert any("hardcoded candidate ID literal 'L05'" in e for e in _errs_h85)
+        assert any("legacy rank map" in e for e in _errs_h85)
+
+        (_p85 / "CITATION.cff").write_text('version: "2.7.0"\n', encoding="utf-8")
+        (_p85 / "LICENSE-DATA.md").write_text("## 2. (`53` External Datasets)\n55 SHA-256-locked\n", encoding="utf-8")
+        (_p85 / "README.md").write_text(
+            "# ExploreALS v2.7: Test\n`ExploreALS v2.7`\n**57 ALS therapeutic**\n**35 1-based GRCh38**\n"
+            "`55` SHA-256-locked core\n`53` external accessions\n`66`-entry Living Research Log\n"
+            "**`16` participant-overlap**\n**226 verified ClinicalTrials.gov**\n"
+            "- **Portfolio Partition (`57` Hypotheses):** `7` Benchmarks/Biomarkers · `16` Excluded Regimens\n"
+            "- **Tier 3 Deep-Dive Monographs (`2`):** [#16 CELF5 · EALS-037](https://example.org)\n",
+            encoding="utf-8",
+        )
+        _errs_r85 = _cpdp85(_p85, expected_version="2.7.0", n_port=57, n_cis=35, n_ds=55, n_ovl=16, n_upd=66, n_trials=226, port_rows=_p4_84)
+        assert any("Established Benchmarks" in e for e in _errs_r85), _errs_r85
+        assert any("Deprioritized Tested Regimens" in e for e in _errs_r85), _errs_r85
+        assert any("Tier 3 monograph link contains ordinal rank prefix" in e for e in _errs_r85), _errs_r85
+
+        if _sh85.which("node"):
+            _pub_monos85 = sorted((ROOT / "reports" / "github_pages" / "docs" / "monographs").glob("EALS-*.html"))
+            if not _pub_monos85:
+                _pub_monos85 = sorted((ROOT / "docs" / "monographs").glob("EALS-*.html"))
+            assert len(_pub_monos85) == 8 and _csmr85(_pub_monos85) == [], _csmr85(_pub_monos85)
+            _bad_m85 = _p85 / "EALS-999.html"
+            _bad_m85.write_text(
+                "<script>const DATA_PORT = []; function renderDossierMain(){ return missingHelperFn(); } renderDossierMain();</script>",
+                encoding="utf-8",
+            )
+            _errs_m85 = _csmr85([_bad_m85])
+            assert any("STANDALONE_MONOGRAPH_JS_RUNTIME_ERR[EALS-999]" in e and "ReferenceError" in e for e in _errs_m85), _errs_m85
+
+    import _public_taxonomy as _pt85
+    assert _pt85.sanitize_public_modality("Dropped_Deprioritized_Tested_Regimen_Ropinirole") == "Deprioritized tested regimen: Ropinirole"
+    assert _pt85.MONOGRAPH_SHORT_LABELS["EALS-007"] == "IL1RL1 / sST2"
+
+    print("PASS: All 85 v0.6.27 shared-loader, governance-enum/deterministic-sort/AST-override+README-parity+standalone-monograph-VM, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+/12+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token+Gate-0+Gate-C/citation-missing-DOI/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+allosteric-inhibitor+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/finite-df-MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield+Phase12-Wave2-nongene-sentinel+silent-blocked-OLS+anti-tautology-transfer-noise-null+Wave3-unified-splice-rescue-modality+hgnc-alias-normalizer+inline-DOI-verification+Wave4A-extract-citations+ctgov-resultsSection+benchmark-cutoff+double-negative+nonpreprint-pmid+synth-hardstat-AST+Wave4B-release-lock-doc-parity-js-conservation-readability+agent-rule-hygiene guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

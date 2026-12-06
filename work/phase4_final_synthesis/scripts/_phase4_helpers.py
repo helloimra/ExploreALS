@@ -1,8 +1,10 @@
-"""Deterministic helpers for Phase 4 unified 59-candidate portfolio & 26-interval cis-regulatory synthesis."""
+"""Deterministic helpers for Phase 4 unified 57-candidate portfolio & 35-interval cis-regulatory synthesis."""
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+
+from carbon_als.accessions import legacy_to_accession
 
 PROMOTED_LEADS: dict[str, tuple[int, str]] = {
     "C001": (2, "chr19:17642537-17642554(-)"),
@@ -34,6 +36,7 @@ EVIDENCE_BASIS_ORDER = {
     "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE": 2,
     "MEASURED_HUMAN_RCT_SUBGROUP": 3,
     "MEASURED_C9FTD_FRACTION_PROTEOMICS": 4,
+    "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING": 4,
     "MEASURED_HUMAN_SPATIAL_OR_SNRNA": 4,
     "MEASURED_HUMAN_CSF_PROTEOMICS": 5,
     "MEASURED_HUMAN_PK_AND_IPSC_SCREEN": 6,
@@ -51,15 +54,12 @@ DROP_MODEL_PRIOR_MAP: dict[str, str] = {
     "S05": "COARSE_PRIOR_ONLY:Pgp_attenuated_Kpuu_on_NDA213969_fup_le_0.01",
 }
 
-# Curated editorial biological-evidence priority list across non-dropped entries (human genetics/pathology > multi-omic > CSF > screen)
-BIO_EVIDENCE_PRIORITY: list[str] = [
-    "C001", "C002", "S06", "C006", "S07", "DN-01", "C022", "C023", "L04", "L05", "C015",
-    "DN-04", "DN-05", "C014", "C007", "DN-02", "DN-03", "DN-09",
-    "DN-08", "DN-07", "DN-06", "L02", "L03", "S09", "C018", "C016", "L01",
-    "C019", "C020", "S02", "DN-14", "DN-17", "DN-19",
-    "C005",
-    "C013", "S08", "C003", "C017", "DN-10", "DN-11", "DN-12",
-]
+DROP_EPISTEMIC_ORDER: dict[str, int] = {
+    "FALSIFIED_CLINICAL": 1,
+    "FALSIFIED_PK_SAFETY": 2,
+    "DEPRIORITIZED_TESTED_REGIMEN": 3,
+    "ARTIFACT_CONFOUNDED": 4,
+}
 
 CROWDING_CLASS_MAP: dict[str, str] = {
     "S06": "4 Clinical Molecules (5 Ph1/2 Trials incl. NB-9402 HV) + ASHA-624 Preclinical",
@@ -113,7 +113,7 @@ PHASE3A_NEXT_TEST_OVERRIDES: dict[str, str] = {
         "(3) Gate Stage 2 21 CFR 300.50 genotype-stratified 2-plex vs 3-plex testing on EALS-005 cortical TMS SICI (<=5.5% RMT, PMID:42592079) + axonal SDTC + CSF NPTX2 target engagement and a multiplex polyanion/DRG margin target of EC80<=3 mg/strand (6 mg 2-plex to 9.0 mg 3-plex Q8W-Q12W, calibrated to ANQUR 3 mg vs 10 mg pNfH dissociation while noting single-agent nusinersen 12-50 mg PMID:41634391 & tofersen 100 mg PMID:36129998 tolerate higher single-ASO IT masses and reclassifying unvalidated 24-48 mg 3-plex loads as a radiculotoxicity hazard)."
     ),
     "C001": (
-        "(1) Advance promoted lead UNC13A #2 chr19:17642537-17642554(-) (Caution status triggered by 4 two-mismatch pre-mRNA gene hits within 25 bp of a splice site under the harmonized zero-hit <=25-bp 2-mismatch rule: 0 exact 0-mm, 0 spliced 1-mm/wobble, 0 <=50-bp splice-site 1-mm/wobble, 2 unrestricted sense pre-mRNA 1-mm genes, and 0 bulge/18-nt sub-core hits; disclosed inside Stanford WO2022216759A1 / CA3213590A1 Table 7B ASO-121 & US20240301415A1 Compound 1616106 SEQ ID 86; superseding #1 chr19:17642546-17642563(-) [sp1=1, 50bp-SS 1mm=1], verifying zero cryptic shunting to the 50-bp upstream 178-bp 3'SS chr19:17642591 PMID:35197626) through sponsor-owned ICH M3(R2) single-entity GLP IT tox and NHP cervical (C3-C5 phrenic) + BA4 Betz splice-rescue EC80 bridging (>30% Munc13-1 synaptic threshold per Keuss et al. 2026 Nature PMID:43015463, 10.1038/s41586-026-11256-2, accounting for persistent TDP-43 Intron-31 retention dPSI=+0.3543 [source MAJIQ 'FDR'=1.82e-15] yielding ~58.3-61.6% Control-normalized WT mRNA ceiling [46.1-55.6% raw KD PSI]; testing <=3 mg lumbar-to-BA4 rostral delivery; zero 21 CFR 312.23(b) right of reference to LY4256984/TRCN-1023); "
+        "(1) Advance promoted lead UNC13A #2 chr19:17642537-17642554(-) (Caution status triggered by 4 two-mismatch pre-mRNA gene hits within 25 bp of a splice site under the harmonized zero-hit <=25-bp 2-mismatch rule: 0 exact 0-mm, 0 spliced 1-mm/wobble, 0 <=50-bp splice-site 1-mm/wobble, 2 unrestricted sense pre-mRNA 1-mm genes, and 0 bulge/18-nt sub-core hits; disclosed inside Stanford WO2022216759A1 / CA3213590A1 Table 7B ASO-121 & US20240301415A1 Compound 1616106 SEQ ID 86; superseding #1 chr19:17642546-17642563(-) [sp1=1, 50bp-SS 1mm=1], verifying zero cryptic shunting to the 50-bp upstream 178-bp 3'SS chr19:17642591 PMID:35197626) through sponsor-owned ICH M3(R2) single-entity GLP IT tox and NHP cervical (C3-C5 phrenic) + BA4 Betz splice-rescue EC80 bridging (anchoring to measured human cortical/spinal synaptic rescue in Keuss et al. 2026 Nature PMID:43015463, 10.1038/s41586-026-11256-2, which tested discrete ~30% and >50% cortical ASO rescue while citing the <30% deficit threshold from prior primary mouse-culture work [Zarebidaki 2020; Asadollahi 2025]; accounting for persistent TDP-43 Intron-31 retention dPSI=+0.3543 [source MAJIQ 'FDR'=1.82e-15], whose local-LSV ratio calculation [0.461/0.791=58.3%, (1-0.444)/(1-0.097)=61.6% under LSV independence; 46.1-55.6% raw KD PSI] models an Intron-20-only mRNA ceiling; testing <=3 mg lumbar-to-BA4 rostral delivery; zero 21 CFR 312.23(b) right of reference to LY4256984/TRCN-1023); "
         "(2) Validate 3-layer Phase 1b PK/TE/PD: strand-specific CSF PK, L1CAM+/ATP1A3+ neuron-derived EV pre-amplified dPCR/Nanopore (adhering to ISEV CSF EV reproducibility controls PMID:38158550, since unfractionated CSF EVs sit in a low-copy Poisson-limited late-Cq regime) + CSF synaptic secretome (NPTX2/VGF/SNAP25) TE, and >=16-24 wk post-loading CSF pNfH/NfL PD (accounting for ANQUR NCT05633459 completed DRF 3 mg -46% vs baseline & 10 mg ~5% CSF pNfH dissociation plus ongoing OLE Day-421 10 mg-to-3 mg -36% plasma NfL washout/lag ahead of pivotal CONQUR); "
         "(3) Execute Stage 2 21 CFR 300.50 genotype-stratified 2-plex vs 3-plex testing across rs12973192/rs12608932 genotypes (noting Chi et al. 2024 Les Turner Poster 24 3-gene SNA proposal; targeting a multiplex polyanion/DRG margin of EC80<=3 mg/strand = 6-9.0 mg total Q8W-Q12W vs unvalidated 24-48 mg polyanion hazard, while noting single-agent nusinersen 12-50 mg PMID:41634391 & tofersen 100 mg PMID:36129998 precedents and <1-2% endosomal-escape competition)."
     ),
@@ -175,6 +175,8 @@ def classify_explore_type(cid: str, intake_row: dict[str, str], dec: str) -> str
 def classify_explore_drop_basis(cid: str, intake_row: dict[str, str], epi: str) -> tuple[str, str]:
     if epi == "ARTIFACT_CONFOUNDED":
         return (f"Dropped_Confounded_Postmortem_Transcriptomic_Target_{intake_row['name']}", "MEASURED_HUMAN_SPATIAL_OR_SNRNA")
+    if epi == "DEPRIORITIZED_TESTED_REGIMEN":
+        return (f"Dropped_Deprioritized_Tested_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_PK_AND_IPSC_SCREEN")
     if cid in {"C004", "C008", "C009", "C012", "C024"}:
         return (f"Dropped_Failed_Human_ALS_Clinical_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_RCT_SUBGROUP")
     if cid in {"C011", "S05"}:
@@ -183,43 +185,37 @@ def classify_explore_drop_basis(cid: str, intake_row: dict[str, str], epi: str) 
 
 
 def biological_evidence_sort_key(row: dict[str, str]) -> tuple:
-    pid = row["portfolio_id"]
-    if pid in BIO_EVIDENCE_PRIORITY:
-        return (0, BIO_EVIDENCE_PRIORITY.index(pid), int(row["unified_rank"]))
-    epi_order = {"FALSIFIED_CLINICAL": 1, "FALSIFIED_PK_SAFETY": 2, "ARTIFACT_CONFOUNDED": 3}
-    return (1, epi_order.get(row["epistemic_state"], 9), int(row["unified_rank"]))
-
-
-def portfolio_sort_key(row: dict[str, str], p3a_rank_map: dict[str, int], dn_idx_map: dict[str, int]) -> tuple:
+    """Pure deterministic evidence-basis ordering (zero hardcoded ID lists)."""
     t_ord = TIER_ORDER[row["scientific_actionability_tier"]]
-    pid = row["portfolio_id"]
+    ev_ord = EVIDENCE_BASIS_ORDER.get(row["primary_evidence_basis"], 99)
     is_non_core = 0 if row["decision"] == "KEEP_CORE" else 1
-    ev_ord = EVIDENCE_BASIS_ORDER.get(row["primary_evidence_basis"], 9)
-    src_ord = p3a_rank_map.get(pid, 100 + dn_idx_map.get(pid, 99))
-    if t_ord == 1:
-        return (t_ord, is_non_core, p3a_rank_map[pid], 0, 0, 0, 0, pid)
-    if t_ord == 2:
-        h_cnt = int(row["unsolved_hurdle_count"])
-        return (t_ord, is_non_core, h_cnt, ev_ord, src_ord, 0, 0, pid)
-    if t_ord == 3:
-        h_cnt = int(row["unsolved_hurdle_count"])
-        is_screen_rep = 1 if row["primary_evidence_basis"] == "MEASURED_HUMAN_PK_AND_IPSC_SCREEN" else 0
-        is_cis_target = 0 if (row["candidate_type"] in {"GENE_CIS_SPLICE", "GENE_CIS_APA"} and pid != "C007") else 1
-        if is_screen_rep == 0 and is_cis_target == 0:
-            is_celf5_top = 0 if pid == "DN-04" else 1
-            is_spinal_mn_cryptic = 0 if pid == "DN-05" else 1
-            is_mendelian_cis = 0 if pid == "C022" else 1
-            cis_watchlist_order = {"DN-02": 1, "DN-03": 2, "DN-09": 3, "DN-08": 4, "DN-07": 5, "DN-06": 6, "L02": 7, "L03": 8}.get(pid, 9)
-            return (t_ord, 0, 0, is_celf5_top, is_spinal_mn_cryptic, is_mendelian_cis, h_cnt, cis_watchlist_order, pid)
-        is_living_v25 = 1 if pid == "L05" else 0
-        return (t_ord, is_screen_rep, 1, is_living_v25, h_cnt, ev_ord, src_ord, 0, pid)
-    if t_ord == 4:
-        parked_order = {"C020": 1, "C019": 2, "S02": 3, "DN-14": 4, "DN-17": 5, "DN-19": 6}
-        return (t_ord, parked_order.get(pid, 99), int(row["unsolved_hurdle_count"]), ev_ord, src_ord, 0, 0, pid)
+    h_cnt = int(row["unsolved_hurdle_count"])
+    acc = row.get("accession_id") or legacy_to_accession(row["portfolio_id"])
+    if t_ord <= 4:
+        return (0, ev_ord, is_non_core, t_ord, h_cnt, acc)
     if t_ord == 5:
-        return (t_ord, 0, 0, 0, 0, 0, 0, pid)
+        return (1, 0, 0, t_ord, h_cnt, acc)
     if t_ord == 6:
-        bm_order = {"C013": 1, "S08": 2, "C003": 3, "C017": 4, "DN-10": 5, "DN-11": 6, "DN-12": 7}
-        return (t_ord, bm_order.get(pid, 99), 0, 0, 0, 0, 0, pid)
-    epi_order = {"FALSIFIED_CLINICAL": 1, "FALSIFIED_PK_SAFETY": 2, "ARTIFACT_CONFOUNDED": 3}
-    return (t_ord, epi_order.get(row["epistemic_state"], 9), 0 if row["origin_phase"] == "CURATED_CLINICAL_33" else 1, 0, 0, 0, 0, pid)
+        bm_ord = 0 if row["epistemic_state"] == "ESTABLISHED_BENCHMARK" else 1
+        return (2, bm_ord, h_cnt, ev_ord, 0, acc)
+    return (3, DROP_EPISTEMIC_ORDER.get(row["epistemic_state"], 9), 0, t_ord, 0, acc)
+
+
+def portfolio_sort_key(
+    row: dict[str, str],
+    p3a_rank_map: dict[str, int] | None = None,
+    dn_idx_map: dict[str, int] | None = None,
+) -> tuple:
+    """Pure deterministic structural ordering across tiers (zero editorial within-tier ID overrides)."""
+    del p3a_rank_map, dn_idx_map
+    t_ord = TIER_ORDER[row["scientific_actionability_tier"]]
+    is_non_core = 0 if row["decision"] == "KEEP_CORE" else 1
+    h_cnt = int(row["unsolved_hurdle_count"])
+    ev_ord = EVIDENCE_BASIS_ORDER.get(row["primary_evidence_basis"], 99)
+    acc = row.get("accession_id") or legacy_to_accession(row["portfolio_id"])
+    if t_ord <= 5:
+        return (t_ord, is_non_core, h_cnt, ev_ord, acc)
+    if t_ord == 6:
+        bm_ord = 0 if row["epistemic_state"] == "ESTABLISHED_BENCHMARK" else 1
+        return (t_ord, bm_ord, h_cnt, ev_ord, acc)
+    return (t_ord, DROP_EPISTEMIC_ORDER.get(row["epistemic_state"], 9), 0, 0, acc)

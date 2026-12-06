@@ -2,7 +2,17 @@
 from __future__ import annotations
 
 DOSSIER_JS_VIEW = """
-const MONOGRAPH_ORDER = ['EALS-001','EALS-002','EALS-006','EALS-030','EALS-031','EALS-034','EALS-037','EALS-007'];
+const MONOGRAPH_ORDER = ['EALS-001','EALS-002','EALS-006','EALS-030','EALS-031','EALS-034','EALS-007','EALS-037'];
+function dossierTierBand(t){
+  if(t==='TIER_1_ACTIONABLE_NOW') return 'T1 Lead';
+  if(t==='TIER_2_FOCUSED_GATE_FIRST') return 'T2 Validation';
+  if(t==='TIER_3_EXPLORATORY_DISCOVERY') return 'T3 Discovery';
+  if(t==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE') return 'T4 Parked';
+  if(t==='COMPANION_PROTOCOL_ONLY') return 'PD Protocol';
+  if(t==='BIOMARKER_BENCHMARK_ONLY') return 'Biomarker/SOC';
+  return 'Excluded';
+}
+function isDossierTopTier(t){ return t==='TIER_1_ACTIONABLE_NOW' || t==='TIER_2_FOCUSED_GATE_FIRST'; }
 let dossierId = 'EALS-001';
 let dossierSlice = 'ALL';
 let dossierLens = 'ALL';
@@ -61,14 +71,16 @@ const ENUM_LABELS = {
   DISTAL_3UTR_EXTENSION: "Distal 3'-UTR Extension Suppression",
   SUPPORTED: 'Supported (Human Genetics + Pathology)',
   UNPROVEN_UNTESTED: 'Untested / Unresolved (Validation Required)',
-  ESTABLISHED_BENCHMARK: 'Reference Benchmark / Biomarker',
+  ESTABLISHED_BENCHMARK: 'Established Clinical / PD Benchmark',
+  CANDIDATE_BIOMARKER: 'Candidate Biomarker (Pre-Validation)',
   FALSIFIED_CLINICAL: 'Excluded · Human ALS RCT Futility',
   FALSIFIED_PK_SAFETY: 'Excluded · CNS Exposure / Safety Limit',
+  DEPRIORITIZED_TESTED_REGIMEN: 'Deprioritized · Tested Regimen',
   ARTIFACT_CONFOUNDED: 'Excluded · Assay Confounding',
   KEEP_CORE: 'Keep · Core',
   KEEP_EXPLORATORY_UNPROVEN: 'Keep · Exploratory',
   RECLASSIFY_BENCHMARK_OR_BIOMARKER: 'Benchmark / Biomarker',
-  DROP: 'Drop · Falsified',
+  DROP: 'Drop · Excluded',
   SKIP_CRYPTIC_EXON: "Steric 2'-MOE SSO · Cryptic Exon Skip",
   CRYPTIC_EXON2A_3SS_PAS_BLOCK: "Steric 2'-MOE SSO · Proximal Exon-2a (+8..+25) Coupled 3'SS & Premature PolyA Blockade",
   CRYPTIC_CASSETTE_EXON_SKIP: "Steric 2'-MOE SSO · Cryptic Cassette Skip",
@@ -88,6 +100,7 @@ const ENUM_LABELS = {
   EXCLUDED_ALU_REPEAT: 'Excluded (Alu Repeat)',
   NONE_FALSIFIED_CLINICAL: 'None: Deprioritized following negative human ALS clinical trial outcomes.',
   NONE_FALSIFIED_PK_SAFETY: 'None: Deprioritized due to inadequate unbound human CNS exposure or dose-limiting toxicity.',
+  NONE_DEPRIORITIZED_TESTED_REGIMEN: 'None: Tested regimen deprioritized based on negative biomarker, combination, or sensitivity outcomes and exposure margins (distinct from target falsification).',
   NONE_ARTIFACT_CONFOUNDED: 'None: Assay perturbation sits within basal media noise and opposes human genetic directionality.',
 };
 const HURDLE_TOK = {
@@ -897,11 +910,14 @@ function renderDossierSidebar(){
     const subM = (dSearchLow && typeof DATA_SUB !== 'undefined') ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mq.sub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(dSearchLow))).map(sn => sn.gene) : [];
     const baseShort = SHORT_NAV_NAME[r.id] || r.name.split('(')[0].trim();
     const shortLbl = baseShort + (subM.length ? ' (+' + subM.join(',') + ')' : '');
-    const tip = `#${r.rk} ${r.name} (${r.id}) [${isPilot ? 'Full Monograph' : 'Triage Dossier'}]`;
+    const isTop = isDossierTopTier(r.tier);
+    const tip = isTop
+      ? `#${r.rk} ${r.name} (${r.id}) [${isPilot ? 'Full Monograph' : 'Triage Dossier'}]`
+      : `${dossierTierBand(r.tier)} · Row #${r.rk} · ${r.name} (${r.id}) [${isPilot ? 'Full Monograph' : 'Triage Dossier'}]`;
     return `<button type="button" data-open-dossier="${esc(r.id)}" ${on?'aria-current="true"':''} title="${esc(tip)}" class="w-full text-left px-2 py-1 rounded border ${cls} flex items-center justify-between gap-1.5 text-xs cursor-pointer">
       <span class="min-w-0 flex items-center gap-1.5 pointer-events-none">
         <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${dotCol}"></span>
-        <span class="font-mono text-[var(--muted-foreground)] shrink-0">#${r.rk}</span>
+        ${isTop ? `<span class="font-mono text-[var(--muted-foreground)] shrink-0">#${r.rk}</span>` : ''}
         <span class="font-medium truncate text-[var(--foreground)]">${esc(shortLbl)}</span>
       </span>
       <span class="shrink-0 flex items-center gap-1 pointer-events-none">
@@ -926,7 +942,7 @@ function renderDossierSidebar(){
   if(t3.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--warning)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T3 &middot; Discovery (${t3.length})</div>` + t3.map(mkBtn).join('');
   if(t4.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--muted-foreground)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T4 &middot; Parked Watchlist (${t4.length})</div>` + t4.map(mkBtn).join('');
   if(bm.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Biomarkers &amp; Benchmarks (${bm.length})</div>` + bm.map(mkBtn).join('');
-  if(dr.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--error)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Falsified (${dr.length})</div>` + dr.map(mkBtn).join('');
+  if(dr.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--error)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Excluded Regimens (${dr.length})</div>` + dr.map(mkBtn).join('');
   const nav = document.getElementById('d-nav');
   if(nav) nav.innerHTML = html || '<div class="text-[var(--muted-foreground)] text-xs py-2">No matching dossiers. <button type="button" data-reset-d-nav="1" class="text-[var(--link)] underline font-mono cursor-pointer">Show all</button></div>';
   const mobSel = document.getElementById('d-mobile-select');
@@ -940,9 +956,10 @@ function renderDossierSidebar(){
       const gD = DATA_PORT.filter(r => r.tier==='DROPPED_FALSIFIED_EXCLUDED');
       const mkOpt = r => {
         const mNm = SHORT_NAV_NAME[r.id] || r.name.split('(')[0].trim();
-        return `<option value="${esc(r.id)}">#${r.rk} ${esc(mNm)} \u00b7 ${esc(r.id)} ${DATA_MONOGRAPHS[r.id]?'[M]':'[D]'}</option>`;
+        const pfx = isDossierTopTier(r.tier) ? `#${r.rk} ` : '';
+        return `<option value="${esc(r.id)}">${pfx}${esc(mNm)} \u00b7 ${esc(r.id)} ${DATA_MONOGRAPHS[r.id]?'[M]':'[D]'}</option>`;
       };
-      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Biomarkers & Benchmarks (${gB.length})">${gB.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Scientifically Falsified (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
+      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Biomarkers & Benchmarks (${gB.length})">${gB.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Excluded Regimens (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
     }
     mobSel.value = dossierId;
   }
@@ -1067,8 +1084,11 @@ function renderDossierMain(){
       : 'ADJUDICATION RATIONALE: CANDIDATE CSF MARKER (PRE-VALIDATION)'));
     const vHdr = isDrop ? `ADJUDICATION RATIONALE: DROP &middot; ${esc(humanizeEnum(r.epi)).toUpperCase()}`
       : (isBench ? benchHdr : (r.tier === 'TIER_4_PARKED_INSUFFICIENT_EVIDENCE' ? 'ADJUDICATION RATIONALE: KEEP &middot; EXPLORATORY &middot; TIER 4 PARKED WATCHLIST (UNTESTED &ne; FALSIFIED)' : 'ADJUDICATION RATIONALE: KEEP &middot; EXPLORATORY (UNTESTED &ne; FALSIFIED)'));
+    const dropNoteTxt = r.epi === 'DEPRIORITIZED_TESTED_REGIMEN'
+      ? 'Tested regimen deprioritized based on negative biomarker, combination, or sensitivity outcomes and exposure margins (distinct from target falsification).'
+      : 'Deprioritized strictly for the tested regimen based on clinical trial futility, CNS exposure/safety limits, or assay confounding.';
     const hCell = isDrop
-      ? `<div class="text-[var(--muted-foreground)] font-mono">Basis for Exclusion</div><div class="font-semibold text-[var(--error)] mt-0.5">${esc(humanizeEnum(r.epi))}</div><div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Deprioritized based on clinical trial futility, CNS exposure/safety limits, or assay confounding.</div>`
+      ? `<div class="text-[var(--muted-foreground)] font-mono">Basis for Exclusion</div><div class="font-semibold text-[var(--error)] mt-0.5">${esc(humanizeEnum(r.epi))}</div><div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${dropNoteTxt}</div>`
       : `<div class="text-[var(--muted-foreground)] font-mono">Open Validation Steps (${r.hcnt})</div><div class="flex flex-wrap gap-1 mt-1">${r.hurdles && r.hurdles !== 'NONE' ? r.hurdles.split(';').map(h=>`<span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-xs leading-normal">${esc(formatHurdle(h))}</span>`).join('') : '<span class="text-[var(--muted-foreground)]">None (Reference / Biomarker)</span>'}</div>`;
     const crowdPill = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : '';
     const sumPriorLine = (r.prior && r.prior !== 'NONE')
@@ -1093,7 +1113,7 @@ function renderDossierMain(){
     box.innerHTML = `${secJumpBar}<div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
       <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap"><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-xs" title="Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Genetic & Pathology Evidence Rank #${r.brk}/${DATA_PORT.length}">Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk}) &middot; ${esc(r.id)}</span> ${decBadge(r.dec, r.id)} <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span> <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs">Structured Triage Dossier</span> ${crowdPill}</div>
+          <div class="flex items-center gap-2 flex-wrap"><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-xs" title="${isDossierTopTier(r.tier) ? `Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Evidence #${r.brk}/${DATA_PORT.length}` : `${esc(dossierTierBand(r.tier))} deterministic row #${r.rk}/${DATA_PORT.length} (sorted by validation steps, evidence basis, and accession ID; not a probability rank) · Evidence #${r.brk}/${DATA_PORT.length}`}">${isDossierTopTier(r.tier) ? `Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk})` : `${esc(dossierTierBand(r.tier))} &middot; Row #${r.rk}/${DATA_PORT.length} (Evid #${r.brk})`} &middot; ${esc(r.id)}</span> ${decBadge(r.dec, r.id, r.epi)} <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span> <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs">Structured Triage Dossier</span> ${crowdPill}</div>
           <${isFullExplorer?'h2':'h1'} class="text-base font-bold mt-1.5 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${escLink(s ? s.sub : humanizeEnum(r.sub), r.id)}</span></${isFullExplorer?'h2':'h1'}>
           <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">${!isDrop && r.trl !== 'PROTOCOL_COMPANION_NA' ? esc(humanizeEnum(r.trl)) + ' &middot; ' : ''}${esc(humanizeEnum(r.basis))}${gPills?' &middot; '+gPills:''}</div>
         </div>
@@ -1161,8 +1181,8 @@ function renderDossierMain(){
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs" title="Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Genetic & Pathology Evidence Rank #${r.brk}/${DATA_PORT.length}">Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk}) &middot; ${esc(r.id)}</span>
-            ${decBadge(r.dec, r.id)}
+            <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs" title="${isDossierTopTier(r.tier) ? `Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Evidence #${r.brk}/${DATA_PORT.length}` : `${esc(dossierTierBand(r.tier))} deterministic row #${r.rk}/${DATA_PORT.length} (sorted by validation steps, evidence basis, and accession ID; not a probability rank) · Evidence #${r.brk}/${DATA_PORT.length}`}">${isDossierTopTier(r.tier) ? `Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk})` : `${esc(dossierTierBand(r.tier))} &middot; Row #${r.rk}/${DATA_PORT.length} (Evid #${r.brk})`} &middot; ${esc(r.id)}</span>
+            ${decBadge(r.dec, r.id, r.epi)}
             <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span>
             ${(r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : ''}
           </div>

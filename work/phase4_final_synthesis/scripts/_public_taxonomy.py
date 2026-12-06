@@ -12,6 +12,17 @@ COHORT_DEFS: list[tuple[str, str]] = [
     ("IPSC_PHENOTYPIC_SCREEN", "Patient iPSC-MN Phenotypic Screen (Bye 2025)"),
 ]
 
+MONOGRAPH_SHORT_LABELS: dict[str, str] = {
+    "EALS-001": "UNC13A",
+    "EALS-002": "STMN2",
+    "EALS-006": "KCNQ2",
+    "EALS-030": "SARM1",
+    "EALS-031": "Aldesleukin",
+    "EALS-034": "ATG4B",
+    "EALS-037": "CELF5",
+    "EALS-007": "IL1RL1 / sST2",
+}
+
 EVIDENCE_COHORT_BY_EALS: dict[str, str] = {
     "EALS-030": "GENETICS_MENDELIAN_GWAS", "EALS-001": "GENETICS_MENDELIAN_GWAS",
     "EALS-022": "GENETICS_MENDELIAN_GWAS", "EALS-015": "GENETICS_MENDELIAN_GWAS",
@@ -78,6 +89,7 @@ def sanitize_public_modality(raw_mod: str) -> str:
     if "_" in s and " " not in s.split("(")[0]:
         s = (
             s.replace("Dropped_Failed_Human_ALS_Clinical_Regimen_", "Failed ALS clinical regimen: ")
+            .replace("Dropped_Deprioritized_Tested_Regimen_", "Deprioritized tested regimen: ")
             .replace("Dropped_PK_or_Safety_Infeasible_Regimen_", "Failed CNS PK/safety regimen: ")
             .replace("Dropped_Failed_Human_CNS_PK_Safety_Regimen_", "Failed CNS PK/safety regimen: ")
             .replace("Dropped_Confounded_Postmortem_Transcriptomic_Target_", "Assay-confounded screen regimen: ")

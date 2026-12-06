@@ -21,7 +21,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
             <h1 class="text-base font-semibold text-[var(--foreground)]">ALS Therapeutic &amp; Genetic Target Triage, Candidate Reports &amp; Replication Explorer</h1>
           </div>
           <div id="hdr-sub">
-            <p class="text-[var(--muted-foreground)] text-xs mt-1">Independent computational triage of __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across __N_DATASETS__ open human &amp; preclinical datasets<span class="hidden sm:inline"> (Mendelian/GWAS genetics, TDP-43 cryptic splicing &amp; polyadenylation, spatial/snRNA/subcellular omics, CSF proteomics, clinical trial subgroups &amp; patient iPSC-MN screens)</span> &middot; __N_SUB__ complex/panel subunits &middot; __N_CIS__ 1-based GRCh38 cis-regulatory target windows &middot; __N_TRIALS__ verified ClinicalTrials.gov records</p>
+            <p class="text-[var(--muted-foreground)] text-xs mt-1">Independent computational triage of __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across __N_DATASETS__ SHA-256-locked human &amp; preclinical datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse)<span class="hidden sm:inline"> spanning Mendelian/GWAS genetics, TDP-43 cryptic splicing &amp; polyadenylation, spatial/snRNA/subcellular omics, CSF proteomics, clinical trial subgroups &amp; patient iPSC-MN screens</span> &middot; __N_SUB__ complex/panel subunits &middot; __N_CIS__ 1-based GRCh38 cis-regulatory target windows &middot; __N_TRIALS__ verified ClinicalTrials.gov records</p>
             <p class="text-[var(--muted-foreground)] text-xs mt-1">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
           </div>
         </div>
@@ -62,8 +62,8 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
         <div class="text-[var(--muted-foreground)] text-xs">GRCh38 Splice Windows &rarr;</div>
         <div class="text-lg font-bold font-mono tabular-nums mt-0.5">__N_CIS__ <span class="text-xs font-normal text-[var(--success)]">(__N_CIS_PASS__ Clean &middot; __N_CIS_LEADS__ Leads)</span></div>
       </button>
-      <button type="button" data-quick-filter="DROP" title="Deprioritized based on human RCT futility (__N_DROP_CLIN__), CNS exposure/safety limits (__N_DROP_PK__), or assay confounding (__N_DROP_ART__)" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
-        <div class="text-[var(--muted-foreground)] text-xs">Drop &middot; Falsified</div>
+      <button type="button" data-quick-filter="DROP" title="Deprioritized strictly for the tested regimen based on human RCT futility (__N_DROP_CLIN__), CNS exposure/safety limits (__N_DROP_PK__), deprioritized tested regimens (__N_DROP_DEP__), or assay confounding (__N_DROP_ART__)" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
+        <div class="text-[var(--muted-foreground)] text-xs">Drop &middot; Excluded</div>
         <div class="text-lg font-bold font-mono tabular-nums text-[var(--error)] mt-0.5">__N_DROP__ <span class="text-xs font-normal text-[var(--muted-foreground)]">__DROP_KPI_SUB__</span></div>
       </button>
     </div>
@@ -83,8 +83,8 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
               <ul class="space-y-1.5 text-xs leading-relaxed">
                 <li><span class="font-mono font-semibold text-[var(--success)]">Keep &middot; Core (__N_CORE__):</span> Supported by human ALS genetics and/or TDP-43 rescue with a CNS-viable modality.</li>
                 <li><span class="font-mono font-semibold text-[var(--warning)]">Keep &middot; Exploratory (__N_EXPL__):</span> Unresolved due to bulk-assay, dosing, or cohort blind spots, paired with 1 Go/No-Go test (includes <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs that remain exploratory, never dropped).</li>
-                <li><span class="font-mono font-semibold text-[var(--primary)]">Benchmark / Biomarker (__N_BENCH__):</span> Approved standard-of-care (SOC) comparator (2), clinical pharmacodynamic (PD) reference (1), CSF staging panel (1), or candidate CSF marker (3).</li>
-                <li><span class="font-mono font-semibold text-[var(--error)]">Drop &middot; Falsified (__N_DROP__):</span> Deprioritized at the tested regimen/exposure based on human ALS RCT futility (<span class="font-mono">__N_DROP_CLIN__</span>), unbound CNS exposure or safety limits (<span class="font-mono">__N_DROP_PK__</span>), or assay confounding (<span class="font-mono">__N_DROP_ART__</span>).</li>
+                <li><span class="font-mono font-semibold text-[var(--primary)]">Benchmark / Biomarker (__N_BENCH__):</span> <span class="font-mono">__N_BENCH_EST__</span> established clinical/PD references (2 approved SOC + 1 withdrawn Kv7 PD reference) and <span class="font-mono">__N_BENCH_CAND__</span> pre-validation candidate CSF biomarkers (1 staging panel + 3 candidate markers).</li>
+                <li><span class="font-mono font-semibold text-[var(--error)]">Drop &middot; Excluded (__N_DROP__):</span> Deprioritized strictly for the tested population, regimen, exposure, and endpoint based on human ALS RCT futility (<span class="font-mono">__N_DROP_CLIN__</span>), unbound CNS exposure or safety limits (<span class="font-mono">__N_DROP_PK__</span>), deprioritized tested regimens on biomarker/combination/sensitivity outcomes (<span class="font-mono">__N_DROP_DEP__</span>), or assay confounding (<span class="font-mono">__N_DROP_ART__</span>); never implies universal pathway falsification.</li>
               </ul>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--success)] space-y-1.5">
@@ -108,7 +108,7 @@ __HOME_MONO_PILLS__
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-switch-tab="replication" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_DATASETS__ open datasets, __N_PIPELINES__ Python pipelines, __N_TRIALS__ clinical trials &amp; 3 biophysical/trial-power models</div></div>
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_DATASETS__ SHA-256-locked datasets (__N_DS_TA__ open, __N_DS_TB__ publisher, __N_DS_TC__ Synapse), __N_PIPELINES__ Python pipelines, __N_TRIALS__ clinical trials &amp; 3 biophysical/trial-power models</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
@@ -128,7 +128,7 @@ __HOME_MONO_PILLS__
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] select-none">Methodology &amp; Decision Guide: Clinical Regimens, Molecular Targets &amp; Evidence Triage</summary>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">
           <div><strong class="text-[var(--foreground)]">1. Clinical Regimens &amp; Molecular Targets:</strong> Evaluates __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across 6 biological evidence sources (including __N_SUB__ complex/panel subunits and selectivity comparators) using donor-level statistics (51 ALS cases in Trautwig Emory TMT are a nested subset of the 77 ALS cases in Trautwig DIA; multi-region NYGC/Pineda donors analyzed per-region without pooling) and unbound human CNS PK (Cu,brain / Kp,uu).</div>
-          <div><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Never discards an untested hypothesis due to bulk-assay, fixed-library-concentration, or unstratified-cohort blind spots. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> denotes an untested preclinical/biofluid triage queue (not therapeutic endorsement; including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs held behind exposure or trial-data gates, never dropped) paired with prospective Go/No-Go criteria; <span class="font-mono text-[var(--error)]" title="Deprioritized based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Falsified (__N_DROP__)</span> evaluates specific clinical drug regimens/exposures separately from molecular target pathways and requires positive human RCT futility, insurmountable CNS exposure/safety limits, or confounding collapse.</div>
+          <div><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Never discards an untested hypothesis due to bulk-assay, fixed-library-concentration, or unstratified-cohort blind spots. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> denotes an untested preclinical/biofluid triage queue (not therapeutic endorsement; including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs held behind exposure or trial-data gates, never dropped) paired with prospective Go/No-Go criteria; <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> is strictly scoped to the tested population, regimen, exposure, and endpoint (never universal pathway falsification) and distinguishes clinical futility, CNS exposure/safety limits, tested-regimen deprioritization, and assay confounding.</div>
           <div><strong class="text-[var(--foreground)]">3. Combinatorial Portfolio Thesis:</strong>
             <ul class="list-disc pl-4 space-y-1 mt-1">
               <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue:</strong> Genotype-stratified 2-plex (KCNQ2 EALS-006 + STMN2 EALS-002) vs. 3-plex (+ UNC13A EALS-001 across rs12973192/rs12608932), targeting 6&ndash;9 mg (&le;3 mg/strand) total intrathecal ASO dose vs. 12&ndash;50 mg nusinersen &amp; 100 mg tofersen (&ge;24&ndash;48 mg flagged for DRG/radiculotoxicity).</li>
@@ -138,8 +138,8 @@ __HOME_MONO_PILLS__
           </div>
         </div>
         <div class="pt-2 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] font-mono text-xs leading-relaxed space-y-1">
-          <div><strong class="text-[var(--foreground)]">Rank &amp; Triage Key:</strong> Priority #Rk = translational priority (tier &middot; trial landscape &middot; validation steps &middot; stage) &middot; <span class="text-[var(--primary)]">Evidence #Rk</span> = curated human genetic &amp; CNS pathology ordering (__N_NON_DROP__ prioritized programs; editorial order, not win probability) &middot; <span class="text-[var(--warning)]">Keep&middot;Exploratory (__N_EXPL__)</span> = untested triage queue (not endorsement) &middot; Modeled estimates never rank candidates.</div>
-          <div>Data &amp; Provenance Standards: Open Targets / NIH IDG TDL &amp; TSA &middot; GENCODE v46 Off-Target Alignment Screen &middot; Linked Scripts, SHA-256 Checksums &amp; Study-Type Evidence Categories &middot; 100% open-access published tables/counts (1-based GRCh38 target windows; SantaLucia Tm/&Delta;G37 &amp; AlphaGenome AVI never rank candidates).</div>
+          <div><strong class="text-[var(--foreground)]">Rank &amp; Triage Key:</strong> Priority #Rk = pure deterministic structural ordering (tier &middot; Keep&middot;Core &middot; validation steps &middot; primary evidence basis &middot; accession ID; zero editorial within-tier overrides; Tier 3/4/Benchmark/Drop row indices reflect deterministic band listing rather than comparative probability of success; see <span class="font-mono">SCHEMAS.md</span>) &middot; <span class="text-[var(--primary)]">Evidence #Rk</span> = deterministic human genetic &amp; CNS pathology evidence-basis ordering (zero hardcoded ID lists) &middot; <span class="text-[var(--warning)]">Keep&middot;Exploratory (__N_EXPL__)</span> = untested triage queue (not endorsement) &middot; Modeled estimates never rank candidates.</div>
+          <div>Data &amp; Provenance Standards: Open Targets / NIH IDG TDL &amp; TSA &middot; GENCODE v46 Off-Target Alignment Screen &middot; Linked Scripts, SHA-256 Checksums &amp; Study-Type Evidence Categories &middot; __N_DATASETS__ SHA-256-locked published datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse; 1-based GRCh38 target windows; SantaLucia Tm/&Delta;G37 &amp; AlphaGenome AVI never rank candidates).</div>
         </div>
       </details>
       <details id="contrasts-drawer" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
@@ -180,9 +180,12 @@ __HOME_MONO_PILLS__
           <option value="KEEP_CORE">Keep &middot; Core (__N_CORE__)</option>
           <option value="KEEP_EXPLORATORY_UNPROVEN">Keep &middot; Exploratory (__N_EXPL__)</option>
           <option value="RECLASSIFY_BENCHMARK_OR_BIOMARKER">Benchmark / Biomarker (__N_BENCH__)</option>
+          <option value="BENCH_EST">&nbsp;&nbsp;&larrhk; Established Benchmark / PD Ref (__N_BENCH_EST__)</option>
+          <option value="BENCH_CAND">&nbsp;&nbsp;&larrhk; Candidate CSF Biomarker (__N_BENCH_CAND__)</option>
           <option value="DROP">Drop &middot; All Excluded (__N_DROP__)</option>
           <option value="DROP_CLIN">&nbsp;&nbsp;&larrhk; Drop: Human RCT Futility (__N_DROP_CLIN__)</option>
           <option value="DROP_PK">&nbsp;&nbsp;&larrhk; Drop: CNS Exposure / Safety Limit (__N_DROP_PK__)</option>
+          <option value="DROP_DEP">&nbsp;&nbsp;&larrhk; Drop: Deprioritized Tested Regimen (__N_DROP_DEP__)</option>
           <option value="DROP_ART">&nbsp;&nbsp;&larrhk; Drop: Assay Confounding (__N_DROP_ART__)</option>
         </select>
         <select id="p-tier" aria-label="Filter by translational priority tier" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
@@ -195,7 +198,7 @@ __HOME_MONO_PILLS__
           <option value="BIO_AND_CAL">Biomarkers &amp; Benchmarks (__N_BIOCAL__: __N_BENCH_ONLY__ Biomarker/SOC + __N_PROTO_ONLY__ PD Protocol)</option>
           <option value="DROPPED_FALSIFIED_EXCLUDED">Drop &middot; Excluded Regimens (__N_DROP__)</option>
         </select>
-        <select id="p-sort" aria-label="Sort portfolio candidates" title="Lexicographic Translational Priority tuple: (1) Priority Tier, (2) Keep·Core before Exploratory, (3) Within-tier sub-rules (Tier 3 genetic/spatial programs ahead of screen-only candidates; benchmark sub-roles; human RCT futility ahead of PK/safety exclusions), (4) Active ALS Trial Landscape &amp; Open Validation Steps, (5) Clinical Development Stage. Genetic &amp; Pathology Evidence uses a __N_NON_DROP__-program curated biological evidence ordering. SantaLucia Tm/ΔG37 and AlphaGenome AVI never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+        <select id="p-sort" aria-label="Sort portfolio candidates" title="Pure deterministic structural ordering (zero editorial within-tier ID overrides): (1) Priority Tier, (2) Keep·Core before Exploratory, (3) Open Validation Steps, (4) Primary Evidence Basis, (5) Accession ID. Within Tier 3, Tier 4, Benchmark/Biomarker, and Drop bands, row numbers reflect deterministic structural listing rather than probability ranking. Genetic &amp; Pathology Evidence sorts deterministically by primary evidence basis first. SantaLucia Tm/ΔG37 and AlphaGenome AVI never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="rank">Sort: Translational Priority Rank</option>
           <option value="bio">Sort: Genetic &amp; Pathology Evidence</option>
           <option value="trl">Sort: Development Stage</option>
@@ -342,7 +345,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <span class="font-mono font-semibold text-xs text-[var(--primary)]">LEVEL 2 &middot; __N_MONO__ FLAGSHIP &amp; RAW COHORTS</span>
             <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">rtol = 1e-4</span>
           </div>
-          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Runs the __N_MONO__ single-command Flagship Monograph reproducers immediately, or fetches the __N_EXT_DATASETS__ external open datasets (<span class="font-mono">__DS_MB_1DP__ MB</span> across __N_DATASETS__ SHA-256-locked resources) to rerun donor-level OLS and 254,070-transcript scans.</p>
+          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Runs the __N_MONO__ single-command Flagship Monograph reproducers immediately, or fetches the __N_EXT_DATASETS__ external datasets (<span class="font-mono">__DS_MB_1DP__ MB</span> across __N_DATASETS__ SHA-256-locked resources: __N_DS_TA__ open/redistributable, __N_DS_TB__ publisher HTTPS, __N_DS_TC__ registered Synapse) to rerun donor-level OLS and 254,070-transcript scans.</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
             <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/reproduce_all.py --flagship-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/reproduce_all.py --flagship-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
@@ -395,7 +398,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Replication Workbench Registry">
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Registry:</span>
           <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_MONO__ Flagship + __N_RUNS__ Runs (__N_PIPELINES__)</button>
-          <button type="button" data-rep-mode="datasets" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Open Datasets (__N_DATASETS__)</button>
+          <button type="button" data-rep-mode="datasets" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Datasets (__N_DATASETS__)</button>
           <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Evidence SHA-256 &amp; Formulas</button>
           <button type="button" data-rep-mode="trials" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Clinical Trials (__N_TRIALS__)</button>
         </div>
@@ -455,9 +458,9 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">All <span class="font-mono">__N_EV_STAT__</span> records carry 64-char SHA-256 digests across <span class="font-mono">__N_UNIQUE_FILES__</span> unique source files (<span class="font-mono">__N_BUNDLED_SHA__/__N_EV_STAT__</span> bundled in clean git checkout; <span class="font-mono">__N_EV_STAT__/__N_EV_STAT__</span> locally matched when all <span class="font-mono">__N_DATASETS__</span> resources are staged across <span class="font-mono">__DS_MB_2DP__ MB</span> / <span class="font-mono">__DS_MIB_2DP__ MiB</span>):</p>
           <ul class="space-y-1 text-[var(--muted-foreground)] text-xs leading-relaxed">
-            <li><strong class="text-[var(--foreground)]">Tier A:</strong> <span class="font-mono">CC0/CC-BY</span> open release + bundled reference maps.</li>
-            <li><strong class="text-[var(--foreground)]">Tier B:</strong> Direct publisher/EuropePMC HTTPS fetch (zero re-hosting of <span class="font-mono">CC BY-NC-ND</span> supplements).</li>
-            <li><strong class="text-[var(--foreground)]">Tier C:</strong> <span class="font-mono">SYNAPSE_AUTH_TOKEN</span> registered consortium access (cis-regulatory windows report 1-based GRCh38 coordinates only).</li>
+            <li><strong class="text-[var(--foreground)]">Tier A (__N_DS_TA__):</strong> <span class="font-mono">CC0/CC-BY</span> open/redistributable release + bundled reference maps.</li>
+            <li><strong class="text-[var(--foreground)]">Tier B (__N_DS_TB__):</strong> Direct publisher/EuropePMC HTTPS fetch (zero re-hosting of <span class="font-mono">CC BY-NC-ND</span> supplements).</li>
+            <li><strong class="text-[var(--foreground)]">Tier C (__N_DS_TC__):</strong> <span class="font-mono">SYNAPSE_AUTH_TOKEN</span> registered consortium access (cis-regulatory windows report 1-based GRCh38 coordinates only).</li>
           </ul>
         </div>
       </div>
@@ -523,24 +526,12 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--warning)]">Preclinical Research Notice &amp; AI-Assisted Workflow Disclosure</div>
           <p><strong class="text-[var(--foreground)]">Not Medical Advice:</strong> ExploreALS is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing herein constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.</p>
-          <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across __N_DATASETS__ open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>
+          <p><strong class="text-[var(--foreground)]">AI-Assisted Methodology:</strong> Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across __N_DATASETS__ SHA-256-locked human ALS and preclinical resources (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse; published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (PubMed, Europe PMC, ClinicalTrials.gov). Quantitative contrasts and accessions are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.</p>
         </div>
       </div>
     </section>
   </div>
 """
-
-_HOME_PILL_LABELS: dict[str, str] = {
-    "EALS-001": "UNC13A",
-    "EALS-002": "STMN2",
-    "EALS-006": "KCNQ2",
-    "EALS-030": "SARM1",
-    "EALS-031": "IL-2",
-    "EALS-034": "ATG4B",
-    "EALS-037": "CELF5",
-    "EALS-007": "sST2",
-}
-
 
 def render_explorer_html_shell(
     port_rows: list[dict[str, str]],
@@ -558,7 +549,7 @@ def render_explorer_html_shell(
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
     from _living_updates_display import UPDATES_DISPLAY
-    from _public_taxonomy import EVIDENCE_COHORT_BY_EALS, resolve_cis_mechanism
+    from _public_taxonomy import EVIDENCE_COHORT_BY_EALS, MONOGRAPH_SHORT_LABELS, resolve_cis_mechanism
 
     n_upd_chg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "PORTFOLIO_CHANGE")
     n_upd_reg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "REGISTRY_GATE")
@@ -582,6 +573,9 @@ def render_explorer_html_shell(
     n_unique_files = len({s.get("anchor_relpath", "") for s in stat_rows if s.get("anchor_relpath")}) if stat_rows else 51
     n_bundled_sha = n_ev_api + n_ev_mod
     n_ds_actual = len(ds_rows) if ds_rows else n_datasets
+    n_ds_ta = sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_A_OPEN_REDISTRIBUTABLE") if ds_rows else 36
+    n_ds_tb = sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_B_PUBLISHER_HTTPS_FETCH") if ds_rows else 17
+    n_ds_tc = sum(1 for d in ds_rows if d.get("redistribution_tier") == "TIER_C_DUA_OR_BASELINE") if ds_rows else 2
     n_ext_ds = max(0, n_ds_actual - 2)
     total_ds_bytes = sum(int(d["size_bytes"]) for d in ds_rows) if ds_rows else 682_730_000
     ds_mb_1dp = f"{total_ds_bytes / 1e6:.1f}"
@@ -611,15 +605,19 @@ def render_explorer_html_shell(
     n_core = sum(1 for r in ordered if r["decision"] == "KEEP_CORE")
     n_expl = sum(1 for r in ordered if r["decision"] == "KEEP_EXPLORATORY_UNPROVEN")
     n_bench = sum(1 for r in ordered if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER")
+    n_bench_est = sum(1 for r in ordered if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and r["epistemic_state"] == "ESTABLISHED_BENCHMARK")
+    n_bench_cand = sum(1 for r in ordered if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and r["epistemic_state"] == "CANDIDATE_BIOMARKER")
     n_drop = sum(1 for r in ordered if r["decision"] == "DROP")
     n_drop_clin = sum(1 for r in ordered if r["decision"] == "DROP" and r["epistemic_state"] == "FALSIFIED_CLINICAL")
     n_drop_pk = sum(1 for r in ordered if r["decision"] == "DROP" and r["epistemic_state"] == "FALSIFIED_PK_SAFETY")
+    n_drop_dep = sum(1 for r in ordered if r["decision"] == "DROP" and r["epistemic_state"] == "DEPRIORITIZED_TESTED_REGIMEN")
     n_drop_art = sum(1 for r in ordered if r["decision"] == "DROP" and r["epistemic_state"] == "ARTIFACT_CONFOUNDED")
-    drop_kpi_sub = (
-        f"({n_drop_clin} Trial &middot; {n_drop_pk} PK/Tox &middot; {n_drop_art} Confounded)"
-        if n_drop_art > 0
-        else f"({n_drop_clin} Trial &middot; {n_drop_pk} PK/Tox)"
-    )
+    drop_parts_kpi = [f"{n_drop_clin} Trial", f"{n_drop_pk} PK/Tox"]
+    if n_drop_dep > 0:
+        drop_parts_kpi.append(f"{n_drop_dep} Deprio")
+    if n_drop_art > 0:
+        drop_parts_kpi.append(f"{n_drop_art} Confounded")
+    drop_kpi_sub = "(" + " &middot; ".join(drop_parts_kpi) + ")"
     n_t1, n_t2, n_t12 = len(t1_rows), len(t2_rows), len(t1_rows) + len(t2_rows)
 
     t12_rows = [*t1_rows, *t2_rows]
@@ -627,7 +625,7 @@ def render_explorer_html_shell(
     pills: list[str] = []
     for r in t12_rows:
         aid = r["accession_id"]
-        lbl = _HOME_PILL_LABELS.get(aid, r["gene_or_drug"].split()[0])
+        lbl = MONOGRAPH_SHORT_LABELS.get(aid, r["gene_or_drug"].split()[0])
         pills.append(
             f'                <button type="button" data-open-dossier="{aid}" '
             f'class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] '
@@ -635,11 +633,11 @@ def render_explorer_html_shell(
         )
     for r in t3_deep:
         aid = r["accession_id"]
-        lbl = _HOME_PILL_LABELS.get(aid, r["gene_or_drug"].split()[0])
+        lbl = MONOGRAPH_SHORT_LABELS.get(aid, r["gene_or_drug"].split()[0])
         pills.append(
-            f'                <button type="button" data-open-dossier="{aid}" title="Tier 3 Deep-Dive Monograph" '
+            f'                <button type="button" data-open-dossier="{aid}" title="Tier 3 Deep-Dive Monograph (Row #{r["unified_rank"]})" '
             f'class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] '
-            f'font-mono text-xs text-[var(--link)] cursor-pointer">#{r["unified_rank"]} {lbl} (T3) &middot; {aid}</button>'
+            f'font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; {lbl} &middot; {aid}</button>'
         )
     home_hdr = (
         f"Tier 2 Validation Leads ({n_t2}) &amp; Tier 3 Deep-Dive Monographs ({len(t3_deep)})"
@@ -667,6 +665,9 @@ def render_explorer_html_shell(
         "__N_MONO__": str(len(pills)),
         "__N_TRIAGE__": str(n_port - len(pills)),
         "__N_DATASETS__": str(n_ds_actual),
+        "__N_DS_TA__": str(n_ds_ta),
+        "__N_DS_TB__": str(n_ds_tb),
+        "__N_DS_TC__": str(n_ds_tc),
         "__N_EXT_DATASETS__": str(n_ext_ds),
         "__DS_MB_1DP__": ds_mb_1dp,
         "__DS_MB_2DP__": ds_mb_2dp,
@@ -690,9 +691,12 @@ def render_explorer_html_shell(
         "__N_CORE__": str(n_core),
         "__N_EXPL__": str(n_expl),
         "__N_BENCH__": str(n_bench),
+        "__N_BENCH_EST__": str(n_bench_est),
+        "__N_BENCH_CAND__": str(n_bench_cand),
         "__N_DROP__": str(n_drop),
         "__N_DROP_CLIN__": str(n_drop_clin),
         "__N_DROP_PK__": str(n_drop_pk),
+        "__N_DROP_DEP__": str(n_drop_dep),
         "__N_DROP_ART__": str(n_drop_art),
         "__DROP_KPI_SUB__": drop_kpi_sub,
         "__N_CIS__": str(n_cis),

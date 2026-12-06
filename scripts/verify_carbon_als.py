@@ -19,13 +19,19 @@ REG_DIR = CARBON_ROOT / "registries"
 ALLOWED_REANALYSIS = {"PENDING_PHASE1_REANALYSIS", "IN_PROGRESS", "ADJUDICATED_VERIFIED"}
 ALLOWED_EPISTEMIC = {
     "PENDING", "SUPPORTED", "UNPROVEN_UNTESTED", "FALSIFIED_CLINICAL",
-    "FALSIFIED_PK_SAFETY", "ARTIFACT_CONFOUNDED", "ESTABLISHED_BENCHMARK",
+    "FALSIFIED_PK_SAFETY", "DEPRIORITIZED_TESTED_REGIMEN", "ARTIFACT_CONFOUNDED",
+    "ESTABLISHED_BENCHMARK", "CANDIDATE_BIOMARKER",
 }
 ALLOWED_DECISIONS = {
     "PENDING", "KEEP_CORE", "KEEP_EXPLORATORY_UNPROVEN",
     "RECLASSIFY_BENCHMARK_OR_BIOMARKER", "DROP",
 }
-FALSIFIED_STATES = {"FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY", "ARTIFACT_CONFOUNDED"}
+ALLOWED_DROP_EPISTEMIC = {
+    "FALSIFIED_CLINICAL", "FALSIFIED_PK_SAFETY",
+    "DEPRIORITIZED_TESTED_REGIMEN", "ARTIFACT_CONFOUNDED",
+}
+FALSIFIED_STATES = ALLOWED_DROP_EPISTEMIC
+ALLOWED_BENCHMARK_EPISTEMIC = {"ESTABLISHED_BENCHMARK", "CANDIDATE_BIOMARKER"}
 ALLOWED_REDIST_TIERS = {
     "TIER_A_OPEN_REDISTRIBUTABLE",
     "TIER_B_PUBLISHER_HTTPS_FETCH",
@@ -68,7 +74,7 @@ ALLOWED_UPDATE_CATEGORIES = {
     "CLINICAL_TRIAL", "LITERATURE_INGESTION", "MODEL_REVISION",
 }
 EXP_TRIALS_COLS = [
-    "nct_id", "official_title", "overall_status", "phases", "enrollment", "has_results",
+    "nct_id", "brief_title", "official_title", "overall_status", "phases", "enrollment", "has_results",
     "primary_completion_date", "completion_date", "last_update_post_date", "sponsor",
     "affected_eals_ids", "trial_role", "indication_scope", "verified_as_of_date",
 ]
@@ -82,6 +88,7 @@ ALLOWED_TRIAL_ROLES = {
 ALLOWED_INDICATION_SCOPES = {
     "ALS_CLINICAL",
     "HEALTHY_VOLUNTEER_PK_PD",
+    "MIXED_NEURODEGENERATION_INCLUDES_ALS",
     "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR",
 }
 ACTIVE_TRIAL_STATUSES = {
@@ -152,11 +159,14 @@ def verify_clinical_trials_ledger(
         rec = lock_ncts.get(nid)
         if not rec:
             continue
-        exp_title = re.sub(r"\s+", " ", str(rec.get("title") or "")).strip()
+        exp_brief = re.sub(r"\s+", " ", str(rec.get("brief_title") or rec.get("title") or "")).strip()
+        exp_official = re.sub(r"\s+", " ", str(rec.get("official_title") or exp_brief)).strip()
         exp_status = re.sub(r"\s+", " ", str(rec.get("overall_status") or rec.get("status") or "")).strip()
         exp_res = "true" if rec.get("has_results") is True else ("false" if rec.get("has_results") is False else "")
         exp_enr = "" if rec.get("enrollment") is None else str(rec["enrollment"])
-        if r["official_title"].strip() != exp_title:
+        if r["brief_title"].strip() != exp_brief:
+            errs.append(f"clinical_trials_ledger.csv {nid}: brief_title drift vs verified_citations_lock.json")
+        if r["official_title"].strip() != exp_official:
             errs.append(f"clinical_trials_ledger.csv {nid}: official_title drift vs verified_citations_lock.json")
         if r["overall_status"].strip() != exp_status:
             errs.append(f"clinical_trials_ledger.csv {nid}: overall_status '{r['overall_status']}' != lock '{exp_status}'")
@@ -654,10 +664,12 @@ def verify_all(
         if d["decision"] == "DROP":
             if d["epistemic_state"] == "UNPROVEN_UNTESTED":
                 errors.append(f"EPISTEMIC VIOLATION on {cid}: Cannot DROP an UNPROVEN_UNTESTED candidate!")
-            if d["epistemic_state"] not in FALSIFIED_STATES:
-                errors.append(f"EPISTEMIC VIOLATION on {cid}: DROP requires epistemic_state in {sorted(FALSIFIED_STATES)}")
+            if d["epistemic_state"] not in ALLOWED_DROP_EPISTEMIC:
+                errors.append(f"EPISTEMIC VIOLATION on {cid}: DROP requires epistemic_state in {sorted(ALLOWED_DROP_EPISTEMIC)}")
             if not d["factual_justification"].strip() or not d["supporting_evidence_ids"].strip():
                 errors.append(f"EPISTEMIC VIOLATION on {cid}: DROP requires factual_justification and supporting_evidence_ids")
+        if d["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and d["epistemic_state"] not in ALLOWED_BENCHMARK_EPISTEMIC:
+            errors.append(f"EPISTEMIC VIOLATION on {cid}: RECLASSIFY_BENCHMARK_OR_BIOMARKER requires epistemic_state in {sorted(ALLOWED_BENCHMARK_EPISTEMIC)}")
 
         if d["reanalysis_state"] == "ADJUDICATED_VERIFIED":
             if d["decision"] == "PENDING" or d["epistemic_state"] == "PENDING":
@@ -813,6 +825,16 @@ def run_selftest(mode: str = "full") -> None:
     bad[0]["decision"] = "DROP"
     errs = verify_all(decisions_override=bad, mode=mode)
     assert any("Cannot DROP an UNPROVEN_UNTESTED" in e for e in errs), "Self-test failed to block UNPROVEN DROP!"
+    bad_bm_drop = [dict(r) for r in base]
+    bad_bm_drop[0]["epistemic_state"] = "CANDIDATE_BIOMARKER"
+    bad_bm_drop[0]["decision"] = "DROP"
+    errs_bm_drop = verify_all(decisions_override=bad_bm_drop, mode=mode)
+    assert any("DROP requires epistemic_state" in e for e in errs_bm_drop), "Self-test failed to block CANDIDATE_BIOMARKER DROP!"
+    bad_bm_epi = [dict(r) for r in base]
+    bad_bm_epi[0]["epistemic_state"] = "UNPROVEN_UNTESTED"
+    bad_bm_epi[0]["decision"] = "RECLASSIFY_BENCHMARK_OR_BIOMARKER"
+    errs_bm_epi = verify_all(decisions_override=bad_bm_epi, mode=mode)
+    assert any("RECLASSIFY_BENCHMARK_OR_BIOMARKER requires epistemic_state" in e for e in errs_bm_epi), "Self-test failed to block invalid benchmark epistemic_state!"
 
     ev_base = load_csv("evidence_ledger.csv")
     if ev_base:

@@ -158,17 +158,28 @@ function commitHistory(mode='push', explicitHash=''){
 }
 
 function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function decBadge(d, id=''){
+function decBadge(d, id='', epi=''){
   if(d==='KEEP_CORE') return '<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Causal human ALS genetics and/or human TDP-43 pathology + functional rescue">Keep &middot; Core</span>';
   if(d==='KEEP_EXPLORATORY_UNPROVEN') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="Untested preclinical/biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory</span>';
   if(d==='RECLASSIFY_BENCHMARK_OR_BIOMARKER'){
-    if(id==='EALS-013'||id==='EALS-032') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Approved clinical ALS standard-of-care & in vitro screen calibration benchmark">SOC Benchmark</span>';
-    if(id==='EALS-003') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Commercially withdrawn drug retained strictly as a human physiological Kv7.2/7.3 pharmacodynamic reference">Clinical PD Reference</span>';
-    if(id==='EALS-017') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Individually associated symptomatic-ALS CSF proteins; fixed 4-protein panel & proposed staging/PD uses are candidates for validation (rs3831317-genotyped)">Candidate CSF Panel</span>';
-    if(id==='EALS-043'||id==='EALS-044'||id==='EALS-045') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation untargeted CSF proteomic candidate marker requiring targeted PRM / immunoassay bridging">Candidate CSF Marker</span>';
-    return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Approved SOC drug, clinical PD reference, or fluid staging biomarker">Benchmark</span>';
+    if(id==='EALS-013'||id==='EALS-032') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical ALS standard-of-care & in vitro screen calibration benchmark">SOC Benchmark</span>';
+    if(id==='EALS-003') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established human physiological Kv7.2/7.3 pharmacodynamic reference (commercially withdrawn drug)">Clinical PD Reference</span>';
+    if(id==='EALS-017') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation candidate CSF biomarker panel (rs3831317-genotyped; individual symptomatic associations)">Candidate CSF Panel</span>';
+    if(epi==='CANDIDATE_BIOMARKER'||id==='EALS-043'||id==='EALS-044'||id==='EALS-045') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation untargeted CSF proteomic candidate marker requiring targeted PRM / immunoassay bridging">Candidate CSF Marker</span>';
+    return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical benchmark or fluid staging biomarker">Benchmark</span>';
   }
-  return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Deprioritized based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Falsified</span>';
+  if(epi==='DEPRIORITIZED_TESTED_REGIMEN') return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-dashed border-[var(--error)] text-xs whitespace-nowrap" title="Tested regimen deprioritized based on negative biomarker, combination, or sensitivity outcomes and exposure margins (distinct from target falsification)">Drop &middot; Deprioritized</span>';
+  return '<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Falsified</span>';
+}
+function isTopPriorityTier(t){ return t==='TIER_1_ACTIONABLE_NOW' || t==='TIER_2_FOCUSED_GATE_FIRST'; }
+function tierBandPrefix(t){
+  if(t==='TIER_1_ACTIONABLE_NOW') return 'T1';
+  if(t==='TIER_2_FOCUSED_GATE_FIRST') return 'T2';
+  if(t==='TIER_3_EXPLORATORY_DISCOVERY') return 'T3';
+  if(t==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE') return 'T4';
+  if(t==='COMPANION_PROTOCOL_ONLY') return 'PD';
+  if(t==='BIOMARKER_BENCHMARK_ONLY') return 'BM';
+  return 'EX';
 }
 function tdlBadge(tdl){
   const col = tdl==='Tclin' ? 'text-[var(--success)] border-[var(--success)]' : (tdl==='Tchem' ? 'text-[var(--primary)] border-[var(--primary)]' : 'text-[var(--muted-foreground)] border-[var(--border)]');
@@ -276,10 +287,13 @@ function renderPortfolio(){
   let rows = DATA_PORT.filter(r => {
     if(lensObj && !lensObj.ids.includes(r.id)) return false;
     if(orig!=='ALL' && r.sub!==orig) return false;
-    if(dec==='DROP_CLIN' && (r.dec!=='DROP' || r.epi!=='FALSIFIED_CLINICAL')) return false;
+    if(dec==='BENCH_EST' && (r.dec!=='RECLASSIFY_BENCHMARK_OR_BIOMARKER' || r.epi!=='ESTABLISHED_BENCHMARK')) return false;
+    else if(dec==='BENCH_CAND' && (r.dec!=='RECLASSIFY_BENCHMARK_OR_BIOMARKER' || r.epi!=='CANDIDATE_BIOMARKER')) return false;
+    else if(dec==='DROP_CLIN' && (r.dec!=='DROP' || r.epi!=='FALSIFIED_CLINICAL')) return false;
     else if(dec==='DROP_PK' && (r.dec!=='DROP' || r.epi!=='FALSIFIED_PK_SAFETY')) return false;
+    else if(dec==='DROP_DEP' && (r.dec!=='DROP' || r.epi!=='DEPRIORITIZED_TESTED_REGIMEN')) return false;
     else if(dec==='DROP_ART' && (r.dec!=='DROP' || r.epi!=='ARTIFACT_CONFOUNDED')) return false;
-    else if(dec!=='ALL' && !dec.startsWith('DROP_') && r.dec!==dec) return false;
+    else if(dec!=='ALL' && !dec.startsWith('DROP_') && !dec.startsWith('BENCH_') && r.dec!==dec) return false;
     if(activeEpi!=='ALL' && r.epi!==activeEpi) return false;
     if(tier==='TIER_12' && r.tier!=='TIER_1_ACTIONABLE_NOW' && r.tier!=='TIER_2_FOCUSED_GATE_FIRST') return false;
     if(tier==='BIO_AND_CAL' && r.tier!=='BIOMARKER_BENCHMARK_ONLY' && r.tier!=='COMPANION_PROTOCOL_ONLY') return false;
@@ -311,10 +325,17 @@ function renderPortfolio(){
     const dosBtn = DATA_MONOGRAPHS[r.id]
       ? `<button type="button" data-open-dossier="${esc(r.id)}" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">Monograph &rarr;</button>`
       : `<button type="button" data-open-dossier="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Dossier &rarr;</button>`;
-    const rkPrimary = sortBy==='bio' ? `#${r.brk}` : `#${r.rk}`;
-    const rkSecondary = (r.rk !== r.brk || (r.dec !== 'DROP' && r.dec !== 'RECLASSIFY_BENCHMARK_OR_BIOMARKER'))
-      ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? 'Prio #'+r.rk : 'Evid #'+r.brk}</div>`
+    const topTier = isTopPriorityTier(r.tier);
+    const bandTag = tierBandPrefix(r.tier);
+    const rkPrimary = sortBy==='bio'
+      ? `#${r.brk}`
+      : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag} &middot; #${r.rk}</span>`);
+    const rkSecondary = (topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
+      ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag+' #'+r.rk) : 'Evid #'+r.brk}</div>`
       : '';
+    const rkTip = topTier
+      ? `Tier 2 Validation Lead #${r.rk} · Deterministic Evidence #${r.brk}`
+      : `${shortTier(r.tier)} deterministic row #${r.rk} (sorted by validation steps, evidence basis, and accession ID; not a probability rank) · Evidence #${r.brk}`;
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
     const matchedSub = q ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mSub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(q))).map(sn => sn.gene) : [];
     const subCnt = DATA_SUB.filter(sn => sn.par === r.id).length;
@@ -325,10 +346,10 @@ function renderPortfolio(){
     ].filter(Boolean).join(' ');
     const isSelCand = r.id === selectedId;
     return `<tr tabindex="${isSelCand?'0':'-1'}" data-select-cand="${esc(r.id)}"${isSelCand?' aria-current="true"':''} class="cursor-pointer focus:bg-[var(--content)] ${active}">
-      <td class="py-2 px-2 font-mono tabular-nums whitespace-nowrap text-[var(--muted-foreground)]" title="Translational Priority #${r.rk} · Genetic & Pathology Evidence #${r.brk}"><div>${rkPrimary}</div>${rkSecondary}<div class="sm:hidden text-xs text-[var(--muted-foreground)]">${esc(r.id)}</div></td>
+      <td class="py-2 px-2 font-mono tabular-nums whitespace-nowrap text-[var(--muted-foreground)]" title="${esc(rkTip)}"><div>${rkPrimary}</div>${rkSecondary}<div class="sm:hidden text-xs text-[var(--muted-foreground)]">${esc(r.id)}</div></td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="ExploreALS Accession ${esc(r.id)}">${esc(r.id)}</td>
       <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))}</div></td>
-      <td class="py-2 px-1.5">${decBadge(r.dec, r.id)}</td>
+      <td class="py-2 px-1.5">${decBadge(r.dec, r.id, r.epi)}</td>
       <td class="hidden lg:table-cell py-2 px-1.5 text-xs whitespace-nowrap">${esc(shortTier(r.tier))}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs whitespace-nowrap">${esc(shortTrl(r.trl))}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono tabular-nums text-right">${r.hcnt}</td>
@@ -471,7 +492,7 @@ function renderDetail(selHidden=false){
   lastDetailCandId = r.id;
   document.getElementById('p-detail').innerHTML = `<div class="shrink-0 p-3.5 pb-2.5 border-b border-[var(--card-border)] bg-[var(--card)] space-y-1.5">
       <div class="flex items-center justify-between gap-1.5 flex-wrap">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="font-mono font-bold text-sm" title="Translational Priority Rank #${r.rk} · Genetic & Pathology Evidence Rank #${r.brk}">#${r.rk} <span class="font-normal text-xs text-[var(--muted-foreground)]">(Evid #${r.brk})</span> &middot; <span class="text-[var(--muted-foreground)] font-normal">${esc(r.id)}</span></span> ${decBadge(r.dec, r.id)} <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="${esc(humanizeEnum(r.tier))}">${esc(shortTier(r.tier))}</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="font-mono font-bold text-sm" title="${isTopPriorityTier(r.tier) ? `Translational Priority Rank #${r.rk} · Evidence #${r.brk}` : `${esc(shortTier(r.tier))} deterministic row #${r.rk} (not an ordinal probability rank) · Evidence #${r.brk}`}">${isTopPriorityTier(r.tier) ? `#${r.rk}` : `${tierBandPrefix(r.tier)} &middot; Row #${r.rk}`} <span class="font-normal text-xs text-[var(--muted-foreground)]">(Evid #${r.brk})</span> &middot; <span class="text-[var(--muted-foreground)] font-normal">${esc(r.id)}</span></span> ${decBadge(r.dec, r.id, r.epi)} <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="${esc(humanizeEnum(r.tier))}">${esc(shortTier(r.tier))}</span></div>
         <div class="flex items-center gap-1 shrink-0">${updDetailBtn}${pubMonoLink}</div>
       </div>
       <div class="text-sm font-semibold leading-snug">${esc(r.name)}</div>

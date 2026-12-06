@@ -29,6 +29,7 @@ const REP_ENUM_LABELS = {
   HISTORICAL_OR_COMPARATOR_REFERENCE: 'Historical / Comparator Reference',
   ALS_CLINICAL: 'ALS Clinical Study',
   HEALTHY_VOLUNTEER_PK_PD: 'Healthy-Volunteer PK/PD Study',
+  MIXED_NEURODEGENERATION_INCLUDES_ALS: 'Mixed Neurodegeneration Cohort (Includes ALS)',
   NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR: 'Non-ALS Mechanism / Safety Comparator',
 };
 function fmtRepEnum(v){
@@ -116,7 +117,7 @@ function renderRepInspector(isEmpty=false){
         <button type="button" data-copy-sha="${esc(t.nct)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy NCT ID</button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Official ClinicalTrials.gov Title</div><div class="font-medium leading-relaxed text-[var(--foreground)]">${esc(t.ttl)}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5"><div><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Brief ClinicalTrials.gov Title</div><div class="font-medium leading-relaxed text-[var(--foreground)]">${esc(t.btl || t.ttl)}</div></div>${(t.ttl && t.btl && t.ttl !== t.btl) ? `<div class="pt-1.5 border-t border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Official ClinicalTrials.gov Title</div><div class="leading-relaxed text-[var(--muted-foreground)]">${esc(t.ttl)}</div></div>` : ''}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal">${esc(t.sp || 'Not specified')}</div></div>
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="font-mono mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
@@ -249,7 +250,7 @@ function exportRegistryBlob(which){
       donor_accounting_rule:o.rule, canonical_model_formula:o.formula
     }))],
     trials: ['exploreals_clinical_trials_ledger.csv', () => (typeof DATA_TRIALS !== 'undefined' ? DATA_TRIALS : []).map(t => ({
-      nct_id:t.nct, official_title:t.ttl, overall_status:t.st, phases:t.ph,
+      nct_id:t.nct, brief_title:t.btl || t.ttl, official_title:t.ttl, overall_status:t.st, phases:t.ph,
       enrollment:t.enr, has_results:t.res, primary_completion_date:t.pcd,
       completion_date:t.cd, last_update_post_date:t.lup, sponsor:t.sp,
       affected_eals_ids:t.eals, trial_role:t.role,

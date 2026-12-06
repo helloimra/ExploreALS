@@ -344,7 +344,7 @@ GITHUB_README_MD = """# ExploreALS v2.7: Unified ALS Therapeutic & Genetic Targe
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
 - **226 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 17 international trials registered exclusively outside ClinicalTrials.gov tracked in the Living Research Log).
 
-**Evidence base:** `55` SHA-256-locked core replication datasets & reference maps (`53` external accessions + `2` bundled reference maps: `29` human tissue/CSF/iPSC/in-vitro cohort & assay files, `19` 3D structure entries, `7` genome/feature/constraint references; published tables/counts, zero new wet-lab data), supplemented by external 2025–2026 validation cohorts cross-checked in the `66`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)). The cohort and trial data resolve into **`16` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
+**Evidence base:** `55` SHA-256-locked core replication datasets & reference maps (`53` external accessions + `2` bundled reference maps: `36` open/redistributable [Tier A], `17` direct publisher downloads [Tier B], `2` registered-access Synapse [Tier C]; `29` human tissue/CSF/iPSC/in-vitro cohort & assay files, `19` 3D structure entries, `7` genome/feature/constraint references; published tables/counts, zero new wet-lab data), supplemented by external 2025–2026 validation cohorts cross-checked in the `66`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)). The cohort and trial data resolve into **`16` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
 - **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022 and Bryce-Smith 2025 reanalyses) · Pineda 2024 BA4/BA9 snRNA-seq · Edinburgh `GSE290359` snRNA-seq · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
 - **Antemortem biofluids & clinical trials:** Trautwig 2025 multi-center CSF proteomics (+ Oh 2023 independent external CSF cohort, 40/61 discovery-protein overlap) · NEALS CSF biorepository overlap (`PXD035026` longitudinal immunodepleted DIA + Oh 2023 PRM, `OVL_NEALS_CSF`) · CReATe/Pre-fALS, Ulm/DZNE & Nagoya/Bologna/BioFINDER (`NCT03174938`) biomarker pools · MIROCALS `N=220` single-cohort publications · HEALEY platform shared-placebo pool (Regimens F/G, 126/139 = 90.65% overlap)
 - **Patient-derived and in-vitro models:** Australian ID-MND (`Bye 2025`) sALS iPSC-MN drug screen & Day-49 splicing + US Answer ALS (`N=594`) iPSC-MN eQTLs · TDP-43 knockdown neuron series (Brown 2022, Zeng 2025, Bryce-Smith 2025) + Konig 2026 CRISPRi (`PXD043641`), Scialo 2025 seeded DIA (`PXD058981`), Boyden-chamber neurite proteomics (`PXD054548`), cytoplasmic TDP-43 (delta-NLS) fractionation (`PXD063188`), and Zenodo 3D Hi-C/DRIP-seq sets
@@ -370,15 +370,15 @@ uv run python scripts/build_explorer.py --public-docs-only
 ```
 
 ### Standalone Translational Monographs (6 Tier 2 Leads + 2 Tier 3 Deep-Dive Monographs)
-- **Portfolio Partition (`57` Hypotheses):** `0` Tier 1 · `6` Tier 2 Validation Leads (`4` Core + `2` Exploratory) · `21` Tier 3 Exploratory Discovery · `6` Tier 4 Parked Watchlist (`Keep · Exploratory`, `0` Drops) · `1` Companion Protocol · `7` Benchmarks/Biomarkers · `16` Excluded Regimens
+- **Portfolio Partition (`57` Hypotheses):** `0` Tier 1 · `6` Tier 2 Validation Leads (`4` Core + `2` Exploratory) · `21` Tier 3 Exploratory Discovery · `6` Tier 4 Parked Watchlist (`Keep · Exploratory`, `0` Drops) · `1` Companion Protocol · `7` Benchmarks & Candidate Biomarkers (`3` Established Benchmarks + `4` Pre-Validation Candidate Biomarkers) · `16` Excluded / Deprioritized Regimens (`7` Clinical + `6` PK/Safety + `3` Deprioritized Tested Regimens)
 - **Tier 1 (`Translational Lead`):** `0` programs qualify as of Dec 2026 (all active leads require prospective validation or assay bridging prior to clinical commitment)
 - **Tier 2 (`Preclinical / PD Validation`, `6` Leads):** [#1 UNC13A · EALS-001](https://helloimra.github.io/ExploreALS/monographs/EALS-001.html) · [#2 STMN2 · EALS-002](https://helloimra.github.io/ExploreALS/monographs/EALS-002.html) · [#3 KCNQ2 · EALS-006](https://helloimra.github.io/ExploreALS/monographs/EALS-006.html) · [#4 SARM1 · EALS-030](https://helloimra.github.io/ExploreALS/monographs/EALS-030.html) · [#5 Aldesleukin · EALS-031](https://helloimra.github.io/ExploreALS/monographs/EALS-031.html) · [#6 ATG4B · EALS-034](https://helloimra.github.io/ExploreALS/monographs/EALS-034.html)
-- **Tier 3 Deep-Dive Monographs (`2`):** [#7 CELF5 · EALS-037](https://helloimra.github.io/ExploreALS/monographs/EALS-037.html) · [#22 IL1RL1 / sST2 · EALS-007](https://helloimra.github.io/ExploreALS/monographs/EALS-007.html)
+- **Tier 3 Deep-Dive Monographs (`2`):** [Tier 3 · IL1RL1 / sST2 · EALS-007](https://helloimra.github.io/ExploreALS/monographs/EALS-007.html) · [Tier 3 · CELF5 · EALS-037](https://helloimra.github.io/ExploreALS/monographs/EALS-037.html)
 
 ## Licensing, Disclaimers & Open-Data Provenance
 - **Dual Software & Data License:** Python source code (`src/`, `scripts/`, `pipelines/`, `work/**/*.py`) is licensed under the **MIT License** ([LICENSE](./LICENSE)); original curated registries (`registries/*.csv`), schemas, and monographs are licensed under **CC BY 4.0** ([LICENSE-DATA.md](./LICENSE-DATA.md)). Non-`CC-BY` publisher supplements (`Tier B`) are never re-hosted and are fetched directly from canonical publisher HTTPS endpoints.
 - **Preclinical Research Only (Not Medical Advice):** `ExploreALS` is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing in this repository or explorer constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.
-- **AI-Assisted Workflow Disclosure:** Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 55 open-access human ALS and preclinical resources (published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (`PubMed`, `Europe PMC`, `ClinicalTrials.gov`). Quantitative contrasts (`212/212` 64-char SHA-256 anchored) are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.
+- **AI-Assisted Workflow Disclosure:** Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 55 SHA-256-locked human ALS and preclinical resources (36 open/redistributable, 17 direct publisher downloads, 2 registered-access Synapse; published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (`PubMed`, `Europe PMC`, `ClinicalTrials.gov`). Quantitative contrasts (`212/212` 64-char SHA-256 anchored) are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.
 - **Data & Tool Attributions:** Google DeepMind AlphaGenome (`v1` API & Atlas `AVI`; non-commercial research use only), NIH GTEx (`v8 / v10`), Open Targets (`v4`), gnomAD (`v4.1 / v4.1.1`), Ensembl/GENCODE (`v46`), ChEMBL (`v34`), UniProt, RCSB PDB, and ClinicalTrials.gov.
 """
 
@@ -419,16 +419,7 @@ def collect_all_utility_tokens(blobs: list[str]) -> set[str]:
     return tokens
 
 
-_README_MONO_LABELS: dict[str, str] = {
-    "EALS-001": "UNC13A",
-    "EALS-002": "STMN2",
-    "EALS-006": "KCNQ2",
-    "EALS-030": "SARM1",
-    "EALS-031": "Aldesleukin",
-    "EALS-034": "ATG4B",
-    "EALS-037": "CELF5",
-    "EALS-007": "IL1RL1 / sST2",
-}
+from _public_taxonomy import MONOGRAPH_SHORT_LABELS
 
 
 def render_github_readme(port_rows: list[dict[str, str]] | None = None) -> str:
@@ -447,9 +438,21 @@ def render_github_readme(port_rows: list[dict[str, str]] | None = None) -> str:
     t2_core = sum(1 for r in t2 if r["decision"] == "KEEP_CORE")
     t2_expl = len(t2) - t2_core
 
-    def _mk_links(rows: list[dict[str, str]]) -> str:
+    bench_est = sum(1 for r in bench if r["epistemic_state"] == "ESTABLISHED_BENCHMARK")
+    bench_cand = sum(1 for r in bench if r["epistemic_state"] == "CANDIDATE_BIOMARKER")
+    drop_clin = sum(1 for r in drops if r["epistemic_state"] == "FALSIFIED_CLINICAL")
+    drop_pk = sum(1 for r in drops if r["epistemic_state"] == "FALSIFIED_PK_SAFETY")
+    drop_dep = sum(1 for r in drops if r["epistemic_state"] == "DEPRIORITIZED_TESTED_REGIMEN")
+    drop_art = sum(1 for r in drops if r["epistemic_state"] == "ARTIFACT_CONFOUNDED")
+    drop_bits = [f"`{drop_clin}` Clinical", f"`{drop_pk}` PK/Safety"]
+    if drop_dep:
+        drop_bits.append(f"`{drop_dep}` Deprioritized Tested Regimens")
+    if drop_art:
+        drop_bits.append(f"`{drop_art}` Confounded")
+
+    def _mk_links(rows: list[dict[str, str]], prefix_tier: str = "") -> str:
         return " · ".join(
-            f"[#{r['unified_rank']} {_README_MONO_LABELS.get(r['accession_id'], r['gene_or_drug'])} · {r['accession_id']}]"
+            f"[{prefix_tier or ('#' + r['unified_rank'])} {MONOGRAPH_SHORT_LABELS.get(r['accession_id'], r['gene_or_drug'])} · {r['accession_id']}]"
             f"(https://helloimra.github.io/ExploreALS/monographs/{r['accession_id']}.html)"
             for r in rows
         )
@@ -462,10 +465,10 @@ def render_github_readme(port_rows: list[dict[str, str]] | None = None) -> str:
     )
     monograph_block = "\n".join([
         f"### Standalone Translational Monographs ({len(t2)} Tier 2 Leads + {len(t3_deep)} Tier 3 Deep-Dive Monographs)",
-        f"- **Portfolio Partition (`{len(port_rows)}` Hypotheses):** `{len(t1)}` Tier 1 · `{len(t2)}` Tier 2 Validation Leads (`{t2_core}` Core + `{t2_expl}` Exploratory) · `{len(t3)}` Tier 3 Exploratory Discovery · `{len(t4)}` Tier 4 Parked Watchlist (`Keep · Exploratory`, `0` Drops) · `{len(proto)}` Companion Protocol · `{len(bench)}` Benchmarks/Biomarkers · `{len(drops)}` Excluded Regimens",
+        f"- **Portfolio Partition (`{len(port_rows)}` Hypotheses):** `{len(t1)}` Tier 1 · `{len(t2)}` Tier 2 Validation Leads (`{t2_core}` Core + `{t2_expl}` Exploratory) · `{len(t3)}` Tier 3 Exploratory Discovery · `{len(t4)}` Tier 4 Parked Watchlist (`Keep · Exploratory`, `0` Drops) · `{len(proto)}` Companion Protocol · `{len(bench)}` Benchmarks & Candidate Biomarkers (`{bench_est}` Established Benchmarks + `{bench_cand}` Pre-Validation Candidate Biomarkers) · `{len(drops)}` Excluded / Deprioritized Regimens ({' + '.join(drop_bits)})",
         t1_line,
         f"- **Tier 2 (`Preclinical / PD Validation`, `{len(t2)}` Leads):** {_mk_links(t2)}",
-        f"- **Tier 3 Deep-Dive Monographs (`{len(t3_deep)}`):** {_mk_links(t3_deep)}",
+        f"- **Tier 3 Deep-Dive Monographs (`{len(t3_deep)}`):** {_mk_links(t3_deep, prefix_tier='Tier 3 ·')}",
     ])
     return re.sub(
         r"### Standalone Translational Monographs[\s\S]*?(?=\n\n## Licensing, Disclaimers)",

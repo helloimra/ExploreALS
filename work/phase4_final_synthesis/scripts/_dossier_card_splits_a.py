@@ -19,7 +19,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Korhonen et al. 2019 PMID:30705990), the Untested != Falsified triage rule mandates", "Korhonen et al. 2019 PMID:30705990.\n- Normoxic & Isoform Validation Gate: The unproven-is-not-falsified triage rule requires"),
     ],
     ("EALS-038", "verdict"): [
-        ("High-priority Tier 3 Exploratory Discovery target", "- Spatial & Single-MN Proteomics: High-priority Tier 3 Exploratory Discovery target"),
+        ("Tier 3 Exploratory Discovery target", "- Spatial & Single-MN Proteomics: Tier 3 Exploratory Discovery target"),
         ("vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss", "vs 2 CTL donors / 25 cells).\n- Synaptosomal Depletion & Validation Gate: C9-FTD synaptosomal loss"),
     ],
     ("EALS-038", "proves"): [

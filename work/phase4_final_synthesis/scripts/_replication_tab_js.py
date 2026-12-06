@@ -24,7 +24,7 @@ function renderRepDag(){
   const stdCnt = Math.max(0, runsArr.length - flagCnt);
   const evCnt = (typeof DATA_FORMULAS !== 'undefined') ? DATA_FORMULAS.length : 0;
   const nodes = [
-    {x:6,  y:12, w:148, h:46, title:`1. Open Datasets (${dsCnt})`, sub:`${totMb ? totMb + ' MB' : 'Open'} · SHA-256`, act:"datasets|ALL"},
+    {x:6,  y:12, w:148, h:46, title:`1. Datasets (${dsCnt})`, sub:`${totMb ? totMb + ' MB' : 'Tier A-C'} · SHA-256`, act:"datasets|ALL"},
     {x:172,y:12, w:148, h:46, title:'2. Cohort Loaders',           sub:'Verified Parsers',          act:"runs|COHORT"},
     {x:338,y:12, w:148, h:46, title:'3. Analysis Pipeline',        sub:`${flagCnt} Lead + ${stdCnt} Runs`, act:"runs|ALL"},
     {x:78, y:96, w:162, h:46, title:`4. ${evCnt} Records`,         sub:'100% SHA-256 + OLS',       act:"evidence|ALL"},
@@ -107,6 +107,7 @@ function fmtTrialPhase(ph){
 function fmtTrialScope(ind){
   if(ind === 'ALS_CLINICAL') return 'ALS Clinical';
   if(ind === 'HEALTHY_VOLUNTEER_PK_PD') return 'Healthy-Volunteer PK/PD';
+  if(ind === 'MIXED_NEURODEGENERATION_INCLUDES_ALS') return 'Mixed Neurodegeneration (Incl. ALS)';
   if(ind === 'NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR') return 'Non-ALS Comparator';
   return ind ? String(ind).replace(/_/g, ' ') : '';
 }
@@ -317,7 +318,7 @@ function renderReplicationWorkbench(){
       else if((fv === 'ACTIVE_PORTFOLIO_READOUT' || fv === 'SAFETY_OR_FUTILITY_BENCHMARK') && t.role !== fv) return false;
       if(!q) return true;
       const eIds = (t.eals && t.eals !== 'NONE') ? t.eals.split(';').filter(Boolean) : [];
-      return queryMatchesIdOrText(eIds, q, t.nct+' '+t.ttl+' '+t.st+' '+fmtTrialStatus(t.st)+' '+t.ph+' '+fmtTrialPhase(t.ph)+' '+t.sp+' '+t.eals+' '+t.role+' '+(t.ind||'')+' '+fmtTrialScope(t.ind)+' '+(t.pcd||'')+' '+(t.cd||''));
+      return queryMatchesIdOrText(eIds, q, t.nct+' '+(t.btl||'')+' '+t.ttl+' '+t.st+' '+fmtTrialStatus(t.st)+' '+t.ph+' '+fmtTrialPhase(t.ph)+' '+t.sp+' '+t.eals+' '+t.role+' '+(t.ind||'')+' '+fmtTrialScope(t.ind)+' '+(t.pcd||'')+' '+(t.cd||''));
     });
     const normDt = (d, forDesc=false) => {
       const s = String(d || '').trim();
@@ -377,9 +378,11 @@ function renderReplicationWorkbench(){
       const rShort = t.role === 'ACTIVE_PORTFOLIO_READOUT' ? 'Readout' : (t.role === 'SAFETY_OR_FUTILITY_BENCHMARK' ? 'Futility/Safety' : (t.role === 'PORTFOLIO_BENCHMARK_OR_HISTORY' ? 'History' : (t.role === 'EXTERNAL_WATCHLIST' ? 'Watch' : 'Comparator')));
       const indSub = t.ind === 'NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR'
         ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">Non-ALS</span></div>'
-        : (t.ind === 'HEALTHY_VOLUNTEER_PK_PD'
-          ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">HV PK/PD</span></div>'
-          : '');
+        : (t.ind === 'MIXED_NEURODEGENERATION_INCLUDES_ALS'
+          ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">Mixed (Incl. ALS)</span></div>'
+          : (t.ind === 'HEALTHY_VOLUNTEER_PK_PD'
+            ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">HV PK/PD</span></div>'
+            : ''));
       return `<tr data-rep-select="${esc(t.nct)}" tabindex="${sel?'0':'-1'}"${sel?' aria-current="true"':''} class="cursor-pointer hover:bg-[var(--background)] ${sel?'bg-[var(--content)] border-l-4 border-l-[var(--primary)]':''}">
         <td class="py-1.5 px-2 font-mono font-semibold whitespace-nowrap">${esc(t.nct)}</td>
         <td class="py-1.5 px-1.5 font-mono text-xs"><div><span class="${stCls}">${esc(fmtTrialStatus(t.st))}</span></div><div class="text-[var(--muted-foreground)] mt-0.5">${esc(fmtTrialPhase(t.ph))}<span class="xl:hidden"> &middot; N=${esc(t.enr || 'N/A')}</span></div></td>

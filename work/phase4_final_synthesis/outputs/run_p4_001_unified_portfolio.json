@@ -23,9 +23,11 @@
   "counts_by_epistemic_state": {
     "SUPPORTED": 4,
     "UNPROVEN_UNTESTED": 30,
-    "ESTABLISHED_BENCHMARK": 7,
-    "FALSIFIED_CLINICAL": 9,
-    "FALSIFIED_PK_SAFETY": 7
+    "ESTABLISHED_BENCHMARK": 3,
+    "CANDIDATE_BIOMARKER": 4,
+    "FALSIFIED_CLINICAL": 7,
+    "FALSIFIED_PK_SAFETY": 6,
+    "DEPRIORITIZED_TESTED_REGIMEN": 3
   },
   "origin_x_tier_matrix": {
     "CURATED_CLINICAL_33": {
@@ -780,12 +782,12 @@
   },
   "registry_sha12": {
     "candidate_accessions": "de91361e0b3b",
-    "phase4_unified_portfolio": "0561f9789477",
+    "phase4_unified_portfolio": "7427757e4bfc",
     "phase4_unified_cis_intervals": "a8ee13219804",
     "phase3_sso_offtarget_audit": "84fbbcd5b9e2",
     "phase3_execution_readiness": "0d6ff12817d2",
-    "phase3b_denovo_candidates": "836d4e47ebd4",
+    "phase3b_denovo_candidates": "9ca3b611c851",
     "phase3b_denovo_sso_intervals": "d7477c8657b0",
-    "living_evidence_candidates": "8350a272f150"
+    "living_evidence_candidates": "929c10ff173a"
   }
 }

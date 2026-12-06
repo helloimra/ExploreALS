@@ -454,6 +454,11 @@
       "title": "Mavoglurant (AFQ056) for the treatment of levodopa-induced dyskinesia in patients with Parkinson's disease: a meta-analysis.",
       "year": "2021"
     },
+    "10.1007/s10072-024-07401-2": {
+      "journal": "Neurol Sci",
+      "title": "Association between DPP6 gene rs10260404 polymorphism and increased risk of sporadic amyotrophic lateral sclerosis (sALS): a meta-analysis",
+      "year": 2024
+    },
     "10.1007/s10072-025-08793-5": {
       "first_author": "Tarazona-Santabalbina FJ",
       "journal": "Neurol Sci",
@@ -1577,6 +1582,11 @@
       "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions.",
       "year": 2025
     },
+    "10.1038/s41588-025-02361-5": {
+      "journal": "Nat Genet",
+      "title": "Pathogenic UNC13A variants cause a neurodevelopmental syndrome by impairing synaptic function.",
+      "year": 2025
+    },
     "10.1038/s41588-026-02535-9": {
       "doi": "10.1038/s41588-026-02535-9",
       "journal": "Nat Genet",
@@ -2375,6 +2385,11 @@
       "title": "Targeting the Nuclear Import Receptor Kpnβ1 as an Anticancer Therapeutic.",
       "year": "2016"
     },
+    "10.1161/CIRCRESAHA.112.300227": {
+      "journal": "Circ Res",
+      "title": "Unique cardiac Purkinje fiber transient outward current beta-subunit composition: a potential molecular link to idiopathic ventricular fibrillation",
+      "year": 2013
+    },
     "10.1172/JCI191508": {
       "first_author": "Michels S",
       "journal": "J Clin Invest",
@@ -2621,6 +2636,11 @@
       "journal": "J Clin Chem Clin Biochem",
       "title": "A new biometrical procedure for testing the equality of measurements from two different analytical methods. Application of linear regression procedures for method comparison studies in clinical chemistry, Part I.",
       "year": 1983
+    },
+    "10.1523/JNEUROSCI.1922-20.2020": {
+      "journal": "J Neurosci",
+      "title": "Disentangling the Roles of RIM and Munc13 in Synaptic Vesicle Localization and Neurotransmission.",
+      "year": 2020
     },
     "10.1523/eneuro.0061-22.2022": {
       "title": "Pathogenic Mutation of TDP-43 Impairs RNA Processing in a Cell Type-Specific Manner.",
@@ -3199,10 +3219,12 @@
   },
   "ncts": {
     "NCT00005845": {
+      "brief_title": "Tipifarnib in Treating Patients With Myelodysplastic Syndromes",
       "completion_date": null,
       "enrollment": 65,
       "has_results": false,
       "last_update_post_date": "2013-12-16",
+      "official_title": "Phase I Study of the Farnesyl Transferase Inhibitor R115777 (NSC #702818) in Patients With Myelodysplastic Syndrome",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3213,10 +3235,12 @@
       "title": "Tipifarnib in Treating Patients With Myelodysplastic Syndromes"
     },
     "NCT00005859": {
+      "brief_title": "Tipifarnib in Treating Patients With Recurrent or Progressive Malignant Glioma",
       "completion_date": "2006-08-01",
       "enrollment": 136,
       "has_results": false,
       "last_update_post_date": "2018-06-26",
+      "official_title": "Phase I/II Trial of R115777 in Patients With Recurrent Malignant Glioma",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -3228,10 +3252,12 @@
       "title": "Tipifarnib in Treating Patients With Recurrent or Progressive Malignant Glioma"
     },
     "NCT00214110": {
+      "brief_title": "Tamoxifen Therapy in Amyotrophic Lateral Sclerosis [ALS]",
       "completion_date": "2005-01",
       "enrollment": 100,
       "has_results": false,
       "last_update_post_date": "2015-10-05",
+      "official_title": "Phase 2 Randomized Single-blind Escalating Dose Response Clinical Trial of Tamoxifen Therapy on Mean Percent Predicted Isometric Strength in Amyotrophic Lateral Sclerosis [ALS]",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3242,10 +3268,12 @@
       "title": "Tamoxifen Therapy in Amyotrophic Lateral Sclerosis [ALS]"
     },
     "NCT00243932": {
+      "brief_title": "Clinical Trial of High Dose CoQ10 in ALS",
       "completion_date": "2008-03",
       "enrollment": 185,
       "has_results": true,
       "last_update_post_date": "2024-05-07",
+      "official_title": "Clinical Trial of High Dose CoQ10 in ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3256,10 +3284,12 @@
       "title": "Clinical Trial of High Dose CoQ10 in ALS"
     },
     "NCT00349622": {
+      "brief_title": "Clinical Trial Ceftriaxone in Subjects With ALS",
       "completion_date": "2012-11",
       "enrollment": 513,
       "has_results": true,
       "last_update_post_date": "2014-04-21",
+      "official_title": "Clinical Trial Ceftriaxone in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3270,10 +3300,12 @@
       "title": "Clinical Trial Ceftriaxone in Subjects With ALS"
     },
     "NCT00353665": {
+      "brief_title": "Memantine for Disability in Amyotrophic Lateral Sclerosis (MEDALS)",
       "completion_date": "2009-01",
       "enrollment": 63,
       "has_results": false,
       "last_update_post_date": "2009-04-01",
+      "official_title": "Phase 2-3 - Memantine for Disability in Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -3285,10 +3317,12 @@
       "title": "Memantine for Disability in Amyotrophic Lateral Sclerosis (MEDALS)"
     },
     "NCT00409721": {
+      "brief_title": "The Effect of Memantine on Functional Outcomes and Motor Neuron Degeneration in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2010-12",
       "enrollment": 42,
       "has_results": false,
       "last_update_post_date": "2011-03-02",
+      "official_title": "A Randomized, Double-blind, Dose Ranging Study to Determine the Effect of Memantine on Functional Outcomes and Motor Neuron Degeneration in Patients With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3299,10 +3333,12 @@
       "title": "The Effect of Memantine on Functional Outcomes and Motor Neuron Degeneration in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT00444613": {
+      "brief_title": "A Study in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2014-07",
       "enrollment": 373,
       "has_results": false,
       "last_update_post_date": "2023-06-18",
+      "official_title": "A Phase II/III Study in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -3314,10 +3350,12 @@
       "title": "A Study in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT01020331": {
+      "brief_title": "Memantine Therapy in Amyotrophic Lateral Sclerosis",
       "completion_date": "2009-10",
       "enrollment": 20,
       "has_results": false,
       "last_update_post_date": "2009-11-25",
+      "official_title": "Phase IIA Open Label Trial of Memantine in Combination With Riluzole (Customary Care) for the Treatment of ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3328,10 +3366,12 @@
       "title": "Memantine Therapy in Amyotrophic Lateral Sclerosis"
     },
     "NCT01257581": {
+      "brief_title": "Safety and Efficacy Study of Creatine and Tamoxifen in Volunteers With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2013-02",
       "enrollment": 60,
       "has_results": true,
       "last_update_post_date": "2014-12-04",
+      "official_title": "Phase 2 Selection Trial of High Dosage Creatine and Two Dosages of Tamoxifen in Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3342,10 +3382,12 @@
       "title": "Safety and Efficacy Study of Creatine and Tamoxifen in Volunteers With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT01492686": {
+      "brief_title": "Phase 3 Study of MCI-186 for Treatment of Amyotrophic Lateral Sclerosis",
       "completion_date": "2014-10-31",
       "enrollment": 137,
       "has_results": true,
       "last_update_post_date": "2026-07-21",
+      "official_title": "Efficacy and Safety Study of MCI-186 for Treatment of the Patients With Amyotrophic Lateral Sclerosis (ALS) 2",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3356,10 +3398,12 @@
       "title": "Phase 3 Study of MCI-186 for Treatment of Amyotrophic Lateral Sclerosis"
     },
     "NCT01786603": {
+      "brief_title": "Rasagiline in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2016-07-27",
       "enrollment": 80,
       "has_results": true,
       "last_update_post_date": "2020-01-27",
+      "official_title": "Phase 2 Study of Rasagiline for Treatment of Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3370,10 +3414,12 @@
       "title": "Rasagiline in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT01835782": {
+      "brief_title": "Determining the Safety of L-serine in ALS",
       "completion_date": null,
       "enrollment": 20,
       "has_results": false,
       "last_update_post_date": "2015-07-30",
+      "official_title": "Determining the Safety of L-Serine in Subjects With Amyotrophic Lateral Sclerois (ALS) at Varied Doses.",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE1",
@@ -3385,10 +3431,12 @@
       "title": "Determining the Safety of L-serine in ALS"
     },
     "NCT01879241": {
+      "brief_title": "Study of Rasagiline in Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2016-08",
       "enrollment": 252,
       "has_results": false,
       "last_update_post_date": "2016-10-25",
+      "official_title": "Efficacy, Safety and Tolerability Study of 1 mg Rasagiline in Patients With Amyotrophic Lateral Sclerosis (ALS) Receiving Standard Therapy (Riluzole) - An AMG Trial With a Market Authorized Substance",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3399,10 +3447,12 @@
       "title": "Study of Rasagiline in Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT01884571": {
+      "brief_title": "Immunosuppression in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2016-01",
       "enrollment": 31,
       "has_results": true,
       "last_update_post_date": "2017-11-06",
+      "official_title": "A Novel Immunosuppression Intervention for the Treatment of Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3410,13 +3460,15 @@
       "primary_completion_date": "2016-01",
       "sponsor": "Emory University",
       "status": "COMPLETED",
-      "title": "A Novel Immunosuppression Intervention for the Treatment of Amyotrophic Lateral Sclerosis (ALS)"
+      "title": "Immunosuppression in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02039401": {
+      "brief_title": "Safety Study of VM202 to Treat Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-03-06",
       "enrollment": 18,
       "has_results": true,
       "last_update_post_date": "2025-10-06",
+      "official_title": "A Phase I/II, Open Label Study to Assess the Safety and Tolerability of VM202 in Subjects With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -3425,13 +3477,15 @@
       "primary_completion_date": "2015-08-03",
       "sponsor": "Helixmith Co., Ltd.",
       "status": "COMPLETED",
-      "title": "A Phase I/II, Open Label Study to Assess the Safety and Tolerability of VM202 in Subjects With Amyotrophic Lateral Sclerosis"
+      "title": "Safety Study of VM202 to Treat Amyotrophic Lateral Sclerosis"
     },
     "NCT02059759": {
+      "brief_title": "Immuno-modulation in Amyotrophic Lateral Sclerosis- a Phase II Study of Safety and Activity of Low Dose Interleukin-2",
       "completion_date": "2016-05-25",
       "enrollment": 36,
       "has_results": false,
       "last_update_post_date": "2025-11-17",
+      "official_title": "Immuno-modulation in Amyotrophic Lateral Sclerosis- a Phase II Study of Safety and Activity of Low Dose Interleukin-2",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3442,10 +3496,12 @@
       "title": "Immuno-modulation in Amyotrophic Lateral Sclerosis- a Phase II Study of Safety and Activity of Low Dose Interleukin-2"
     },
     "NCT02118727": {
+      "brief_title": "Therapy in Amyotrophic Lateral Sclerosis (TAME)",
       "completion_date": "2021-07-22",
       "enrollment": 89,
       "has_results": true,
       "last_update_post_date": "2022-11-29",
+      "official_title": "Phase 2B Study of Memantine for the Treatment of Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3456,10 +3512,12 @@
       "title": "Therapy in Amyotrophic Lateral Sclerosis (TAME)"
     },
     "NCT02166944": {
+      "brief_title": "Tamoxifen Treatment in Patients With Motor Neuron Disease",
       "completion_date": "2019-09-18",
       "enrollment": 20,
       "has_results": false,
       "last_update_post_date": "2019-09-19",
+      "official_title": "The Study of Tamoxifen Treatment in Patients With Motor Neuron Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -3471,10 +3529,12 @@
       "title": "Tamoxifen Treatment in Patients With Motor Neuron Disease"
     },
     "NCT02243917": {
+      "brief_title": "A Phase 1 Study Evaluating CB-5083 in Subjects With Advanced Solid Tumors",
       "completion_date": "2017-08-25",
       "enrollment": 62,
       "has_results": false,
       "last_update_post_date": "2018-02-27",
+      "official_title": "A Phase 1, Open-Label, Dose Escalation and Dose Expansion Study Evaluating the Safety, Pharmacokinetics, Pharmacodynamics, and Clinical Effects of Orally Administered CB-5083 in Subjects With Advanced Solid Tumors",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1"
@@ -3485,10 +3545,12 @@
       "title": "A Phase 1 Study Evaluating CB-5083 in Subjects With Advanced Solid Tumors"
     },
     "NCT02288091": {
+      "brief_title": "A Pilot Study of Inosine in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2016-03",
       "enrollment": 32,
       "has_results": true,
       "last_update_post_date": "2017-11-06",
+      "official_title": "A Pilot Study of Inosine in Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3499,10 +3561,12 @@
       "title": "A Pilot Study of Inosine in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02327845": {
+      "brief_title": "Phenotype, Genotype & Biomarkers in ALS and Related Disorders",
       "completion_date": "2031-08",
       "enrollment": 708,
       "has_results": false,
       "last_update_post_date": "2026-06-15",
+      "official_title": "Phenotype, Genotype & Biomarkers in ALS and Related Disorders",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [],
       "primary_completion_date": "2031-07",
@@ -3511,10 +3575,12 @@
       "title": "Phenotype, Genotype & Biomarkers in ALS and Related Disorders"
     },
     "NCT02437110": {
+      "brief_title": "HERV-K Suppression Using Antiretroviral Therapy in Volunteers With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-05-09",
       "enrollment": 122,
       "has_results": true,
       "last_update_post_date": "2024-01-09",
+      "official_title": "HERV-K Suppression Using Antiretroviral Therapy in Volunteers With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3525,10 +3591,12 @@
       "title": "HERV-K Suppression Using Antiretroviral Therapy in Volunteers With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02450552": {
+      "brief_title": "Clinical Trial of Ezogabine (Retigabine) in ALS Subjects",
       "completion_date": "2018-02",
       "enrollment": 65,
       "has_results": true,
       "last_update_post_date": "2019-08-28",
+      "official_title": "A Phase 2 Pharmacodynamic Trial of Ezogabine (Retigabine) on Neuronal Excitability in Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3539,10 +3607,12 @@
       "title": "Clinical Trial of Ezogabine (Retigabine) in ALS Subjects"
     },
     "NCT02460679": {
+      "brief_title": "Safety and Biomarker Study of EPI-589 in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2018-02-23",
       "enrollment": 19,
       "has_results": true,
       "last_update_post_date": "2020-10-14",
+      "official_title": "A Phase 2A Safety and Biomarker Study of EPI-589 in Subjects With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3550,13 +3620,15 @@
       "primary_completion_date": "2018-02-23",
       "sponsor": "PTC Therapeutics",
       "status": "COMPLETED",
-      "title": "A Phase 2A Safety and Biomarker Study of EPI-589 in Subjects With Amyotrophic Lateral Sclerosis"
+      "title": "Safety and Biomarker Study of EPI-589 in Participants With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02469896": {
+      "brief_title": "A Trial of Tocilizumab in ALS Subjects",
       "completion_date": "2018-07-11",
       "enrollment": 22,
       "has_results": true,
       "last_update_post_date": "2019-12-18",
+      "official_title": "A Phase 2 Randomized, Placebo Controlled Trial of Tocilizumab in ALS Subjects",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3564,13 +3636,15 @@
       "primary_completion_date": "2018-07-11",
       "sponsor": "Barrow Neurological Institute",
       "status": "COMPLETED",
-      "title": "A Phase 2 Randomized, Placebo Controlled Trial of Tocilizumab in ALS Subjects"
+      "title": "A Trial of Tocilizumab in ALS Subjects"
     },
     "NCT02588677": {
+      "brief_title": "Masitinib in Combination With Riluzole for the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2018-03",
       "enrollment": 394,
       "has_results": false,
       "last_update_post_date": "2023-09-29",
+      "official_title": "Multicenter, Randomised, Double-blind, Placebo-controlled, Parallel Group, Phase 2/3 Study to Compare the Efficacy and Safety of Masitinib",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -3582,10 +3656,12 @@
       "title": "Masitinib in Combination With Riluzole for the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02623699": {
+      "brief_title": "An Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics Study of BIIB067 (Tofersen) in Adults With Inherited Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2021-07-16",
       "enrollment": 176,
       "has_results": true,
       "last_update_post_date": "2023-07-28",
+      "official_title": "A Study to Evaluate the Efficacy, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of BIIB067 Administered to Adult Subjects With Amyotrophic Lateral Sclerosis and Confirmed Superoxide Dismutase 1 Mutation",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3596,10 +3672,12 @@
       "title": "An Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics Study of BIIB067 (Tofersen) in Adults With Inherited Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02655315": {
+      "brief_title": "Conservative Iron Chelation as a Disease-modifying Strategy in Parkinson's Disease",
       "completion_date": "2020-09-22",
       "enrollment": 372,
       "has_results": false,
       "last_update_post_date": "2026-02-05",
+      "official_title": "Conservative Iron Chelation as a Disease-modifying Strategy in Parkinson's Disease. European Multicentre, Parallel-group, Placebo-controlled, Randomized Clinical Trial of Deferiprone\"",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3610,10 +3688,12 @@
       "title": "Conservative Iron Chelation as a Disease-modifying Strategy in Parkinson's Disease"
     },
     "NCT02868580": {
+      "brief_title": "Safety and Tolerability of Antiretroviral (Triumeq) in Patients With Amyotrophic Lateral Sclerosis (ALS).",
       "completion_date": "2018-12",
       "enrollment": 43,
       "has_results": false,
       "last_update_post_date": "2019-08-22",
+      "official_title": "Phase 2a Open Label Study, Safety and Tolerability of Combination Antiretroviral Therapy (Triumeq) in Participants With Amyotrophic Lateral Sclerosis (ALS) - The Lighthouse Project.",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3624,10 +3704,12 @@
       "title": "Safety and Tolerability of Antiretroviral (Triumeq) in Patients With Amyotrophic Lateral Sclerosis (ALS)."
     },
     "NCT02870634": {
+      "brief_title": "Phase 1 Dose Escalation and PK Study of Cu(II)ATSM in ALS/MND",
       "completion_date": "2020-01-30",
       "enrollment": 50,
       "has_results": false,
       "last_update_post_date": "2020-03-17",
+      "official_title": "A Phase 1 Single and Multiple Dose Escalation and Pharmacokinetic Study of Cu(II)ATSM Administered Orally to Patients With Amyotrophic Lateral Sclerosis/Motor Neuron Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3638,10 +3720,12 @@
       "title": "Phase 1 Dose Escalation and PK Study of Cu(II)ATSM in ALS/MND"
     },
     "NCT03019419": {
+      "brief_title": "Perampanel for Sporadic Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2020-12-23",
       "enrollment": 66,
       "has_results": false,
       "last_update_post_date": "2021-01-15",
+      "official_title": "Perampanel for Sporadic Amyotrophic Lateral Sclerosis (ALS): A Multicenter, Randomized, Double-blind, Placebo-controlled, Parallel-group Phase 2 Trials",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3652,10 +3736,12 @@
       "title": "Perampanel for Sporadic Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT03020797": {
+      "brief_title": "A Clinical Trial to Evaluate the Safety and Efficacy of Fycompa in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-02-08",
       "enrollment": 12,
       "has_results": false,
       "last_update_post_date": "2023-05-06",
+      "official_title": "A Clinical Trial to Evaluate the Safety and Efficacy of Fycompa in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "NA"
@@ -3666,10 +3752,12 @@
       "title": "A Clinical Trial to Evaluate the Safety and Efficacy of Fycompa in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT03039673": {
+      "brief_title": "MIROCALS: Modifying Immune Response and OutComes in ALS",
       "completion_date": "2021-07-22",
       "enrollment": 304,
       "has_results": false,
       "last_update_post_date": "2025-12-04",
+      "official_title": "Efficacy and Safety of Low-dose IL-2 (Ld-IL-2) as a Treg Enhancer for Controlling Neuro-inflammation in Newly Diagnosed Amyotrophic Lateral Sclerosis (ALS) Patients: A Randomized, Double-blind, Placebo- Controlled, Phase-II Proof of Concept/ Proof of Mechanism Clinical Trial",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3680,10 +3768,12 @@
       "title": "MIROCALS: Modifying Immune Response and OutComes in ALS"
     },
     "NCT03068754": {
+      "brief_title": "Study of Acthar® Gel (Acthar) for Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2019-11-25",
       "enrollment": 143,
       "has_results": true,
       "last_update_post_date": "2020-10-14",
+      "official_title": "A Multicenter, Double Blind, Placebo Controlled Study to Assess the Efficacy and Safety of H.P. Acthar® Gel in the Treatment of Subjects With Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2",
@@ -3692,13 +3782,15 @@
       "primary_completion_date": "2019-11-25",
       "sponsor": "Mallinckrodt",
       "status": "TERMINATED",
-      "title": "A Multicenter, Double Blind, Placebo Controlled Study to Assess the Efficacy and Safety of H.P. Acthar® Gel in the Treatment of Subjects With Amyotrophic Lateral Sclerosis"
+      "title": "Study of Acthar® Gel (Acthar) for Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT03070119": {
+      "brief_title": "Long-Term Evaluation of BIIB067 (Tofersen)",
       "completion_date": "2024-08-12",
       "enrollment": 139,
       "has_results": true,
       "last_update_post_date": "2025-08-29",
+      "official_title": "An Extension Study to Assess the Long-Term Safety, Tolerability, Pharmacokinetics, and Effect on Disease Progression of BIIB067 Administered to Previously Treated Adults With Amyotrophic Lateral Sclerosis Caused by Superoxide Dismutase 1 Mutation",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3709,10 +3801,12 @@
       "title": "Long-Term Evaluation of BIIB067 (Tofersen)"
     },
     "NCT03127267": {
+      "brief_title": "Efficacy and Safety of Masitinib Versus Placebo in the Treatment of ALS Patients",
       "completion_date": "2027-12",
       "enrollment": 495,
       "has_results": false,
       "last_update_post_date": "2025-09-12",
+      "official_title": "Phase 3 Study to Compare the Efficacy and Safety of Masitinib in Combination With Riluzole Versus Placebo in Combination With Riluzole in the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE3"
@@ -3723,10 +3817,12 @@
       "title": "Efficacy and Safety of Masitinib Versus Placebo in the Treatment of ALS Patients"
     },
     "NCT03127514": {
+      "brief_title": "AMX0035 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2019-11-24",
       "enrollment": 137,
       "has_results": true,
       "last_update_post_date": "2024-05-16",
+      "official_title": "Evaluation of the Safety, Tolerability, Efficacy and Activity of AMX0035, a Fixed Combination of Phenylbutyrate (PB) and Tauroursodeoxycholic Acid (TUDCA), for the Treatment of ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3737,10 +3833,12 @@
       "title": "AMX0035 in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT03174938": {
+      "brief_title": "The Swedish BioFINDER 2 Study",
       "completion_date": "2036-12",
       "enrollment": 2950,
       "has_results": false,
       "last_update_post_date": "2026-04-06",
+      "official_title": "The Swedish BioFINDER 2 Study",
       "overall_status": "RECRUITING",
       "phases": [
         "NA"
@@ -3751,10 +3849,12 @@
       "title": "The Swedish BioFINDER 2 Study"
     },
     "NCT03241784": {
+      "brief_title": "Ph1 T-Regulatory Cells in Amyotrophic Lateral Sclerosis",
       "completion_date": "2018-04-10",
       "enrollment": 3,
       "has_results": true,
       "last_update_post_date": "2026-06-17",
+      "official_title": "Expansion and Infusion of T-Regulatory Cells in Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3765,10 +3865,12 @@
       "title": "Ph1 T-Regulatory Cells in Amyotrophic Lateral Sclerosis"
     },
     "NCT03280056": {
+      "brief_title": "Safety and Efficacy of Repeated Administrations of NurOwn® in ALS Patients",
       "completion_date": "2020-09-29",
       "enrollment": 196,
       "has_results": true,
       "last_update_post_date": "2024-02-29",
+      "official_title": "A Phase 3, Randomized Double-Blind, Placebo-Controlled Multicenter Study to Evaluate Efficacy and Safety of Repeated Administration of NurOwn® (Autologous Mesenchymal Stem Cells Secreting Neurotrophic Factors) in Participants With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3776,13 +3878,15 @@
       "primary_completion_date": "2020-09-29",
       "sponsor": "Brainstorm-Cell Therapeutics",
       "status": "COMPLETED",
-      "title": "A Phase 3, Randomized Double-Blind, Placebo-Controlled Multicenter Study to Evaluate Efficacy and Safety of Repeated Administration of NurOwn® (Autologous Mesenchymal Stem Cells Secreting Neurotrophic Factors) in Participants With ALS"
+      "title": "Safety and Efficacy of Repeated Administrations of NurOwn® in ALS Patients"
     },
     "NCT03282916": {
+      "brief_title": "Anti-viral Therapy in Alzheimer's Disease",
       "completion_date": "2024-09-05",
       "enrollment": 120,
       "has_results": true,
       "last_update_post_date": "2025-09-25",
+      "official_title": "Anti-viral Therapy in Alzheimer's Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3793,10 +3897,12 @@
       "title": "Anti-viral Therapy in Alzheimer's Disease"
     },
     "NCT03293069": {
+      "brief_title": "Conservative Iron Chelation as a Disease-modifying Strategy in Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-05-06",
       "enrollment": 372,
       "has_results": false,
       "last_update_post_date": "2025-12-05",
+      "official_title": "Conservative Iron Chelation as a Disease-modifying Strategy in Amyotrophic Lateral Sclerosis: Multicentre, Parallel-group, Placebo-controlled, Randomized Clinical Trial of Deferiprone",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -3808,10 +3914,12 @@
       "title": "Conservative Iron Chelation as a Disease-modifying Strategy in Amyotrophic Lateral Sclerosis"
     },
     "NCT03359538": {
+      "brief_title": "Rapamycin Treatment for ALS",
       "completion_date": "2022-02-15",
       "enrollment": 63,
       "has_results": false,
       "last_update_post_date": "2024-09-19",
+      "official_title": "Rapamycin (Sirolimus) Treatment for Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3822,10 +3930,12 @@
       "title": "Rapamycin Treatment for ALS"
     },
     "NCT03377309": {
+      "brief_title": "Safety and Tolerability of Perampanel in Amyotrophic Lateral Sclerosis Patients",
       "completion_date": "2021-07-01",
       "enrollment": 6,
       "has_results": false,
       "last_update_post_date": "2021-09-01",
+      "official_title": "Safety and Tolerability of Perampanel in Amyotrophic Lateral Sclerosis Patients",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -3836,10 +3946,12 @@
       "title": "Safety and Tolerability of Perampanel in Amyotrophic Lateral Sclerosis Patients"
     },
     "NCT03487263": {
+      "brief_title": "Dose-Escalation, Safety and Pharmacokinetic Study of IC14 in Motor Neurone Disease",
       "completion_date": "2018-12-30",
       "enrollment": 10,
       "has_results": false,
       "last_update_post_date": "2025-08-20",
+      "official_title": "A Phase 1b, Open-Label, Dose-Escalation, Safety and Pharmacokinetic Study of IC14 in Motor Neurone Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3847,13 +3959,15 @@
       "primary_completion_date": "2018-04-18",
       "sponsor": "Implicit Bioscience",
       "status": "COMPLETED",
-      "title": "A Phase 1b, Open-Label, Dose-Escalation, Safety and Pharmacokinetic Study of IC14 in Motor Neurone Disease"
+      "title": "Dose-Escalation, Safety and Pharmacokinetic Study of IC14 in Motor Neurone Disease"
     },
     "NCT03489200": {
+      "brief_title": "EH301 for the Treatment of ALS",
       "completion_date": "2017-06",
       "enrollment": 32,
       "has_results": false,
       "last_update_post_date": "2018-05-18",
+      "official_title": "EH301 for the Treatment of Amyotrophic Lateral Sclerosis: a Placebo-Controlled Study",
       "overall_status": "COMPLETED",
       "phases": [
         "NA"
@@ -3864,10 +3978,12 @@
       "title": "EH301 for the Treatment of ALS"
     },
     "NCT03548311": {
+      "brief_title": "Clinical Trial of Ultra-high Dose Methylcobalamin for ALS",
       "completion_date": "2025-02-18",
       "enrollment": 130,
       "has_results": false,
       "last_update_post_date": "2025-03-26",
+      "official_title": "Japanese Early-stage Clinical Trial of Ultra-high Dose Methylcobalamin for Amyotrophic Lateral Sclerosis: a Pivotal Phase 3 Randomized Controlled Study",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3878,10 +3994,12 @@
       "title": "Clinical Trial of Ultra-high Dose Methylcobalamin for ALS"
     },
     "NCT03568968": {
+      "brief_title": "A Randomized Controlled Trial of Nicotinamide Riboside Supplementation in Early Parkinson's Disease",
       "completion_date": "2025-06-17",
       "enrollment": 410,
       "has_results": false,
       "last_update_post_date": "2025-09-26",
+      "official_title": "A Randomized Controlled Trial of Nicotinamide Riboside Supplementation in Early Parkinson's Disease: the NOPARK Study",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -3892,10 +4010,12 @@
       "title": "A Randomized Controlled Trial of Nicotinamide Riboside Supplementation in Early Parkinson's Disease"
     },
     "NCT03580616": {
+      "brief_title": "Tolerability and Efficacy of L-Serine in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2022-12-20",
       "enrollment": 43,
       "has_results": true,
       "last_update_post_date": "2025-04-20",
+      "official_title": "Tolerability and Efficacy of L-Serine in Patients With Amyotrophic Lateral Sclerosis: A Phase IIa Study",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -3906,10 +4026,12 @@
       "title": "Tolerability and Efficacy of L-Serine in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT03610334": {
+      "brief_title": "A Combined SAD and MAD Study to Investigate the Safety, Tolerability and Pharmacokinetic Profile of IFB-088",
       "completion_date": "2019-12-16",
       "enrollment": 72,
       "has_results": true,
       "last_update_post_date": "2022-01-26",
+      "official_title": "A Double-blind, Randomized, Placebo-controlled, Combined Single and Multiple Ascending Dose Study to Investigate the Safety, Tolerability and Pharmacokinetic Profile of IFB-088, in Healthy Volunteers",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3920,10 +4042,12 @@
       "title": "A Combined SAD and MAD Study to Investigate the Safety, Tolerability and Pharmacokinetic Profile of IFB-088"
     },
     "NCT03626012": {
+      "brief_title": "A Study to Assess the Safety, Tolerability, and Pharmacokinetics of BIIB078 in Adults With C9ORF72-Associated Amyotrophic Lateral Sclerosis",
       "completion_date": "2021-11-17",
       "enrollment": 106,
       "has_results": false,
       "last_update_post_date": "2022-01-14",
+      "official_title": "A Phase 1 Multiple-Ascending-Dose Study to Assess the Safety, Tolerability, and Pharmacokinetics of BIIB078 Administered Intrathecally to Adults With C9ORF72-Associated Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -3934,10 +4058,12 @@
       "title": "A Study to Assess the Safety, Tolerability, and Pharmacokinetics of BIIB078 in Adults With C9ORF72-Associated Amyotrophic Lateral Sclerosis"
     },
     "NCT03652805": {
+      "brief_title": "A Study of IPL344 in the Treatment of ALS Patients",
       "completion_date": "2026-02",
       "enrollment": 15,
       "has_results": false,
       "last_update_post_date": "2025-01-10",
+      "official_title": "Phase 1/2a, Multi-center, Open-Label, Dose-escalating Study to Assess Safety, Tolerability, and Pharmacokinetics of Intravenously Administered IPL344 for The Treatment of Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "SUSPENDED",
       "phases": [
         "PHASE1",
@@ -3946,13 +4072,15 @@
       "primary_completion_date": "2026-01",
       "sponsor": "Immunity Pharma Ltd.",
       "status": "SUSPENDED",
-      "title": "Phase 1/2a, Multi-center, Open-Label, Dose-escalating Study to Assess Safety, Tolerability, and Pharmacokinetics of Intravenously Administered IPL344 for The Treatment of Amyotrophic Lateral Sclerosis (ALS)"
+      "title": "A Study of IPL344 in the Treatment of ALS Patients"
     },
     "NCT03755167": {
+      "brief_title": "A Follow up Study to Protocol 101/2 - Continued Treatment by IPL344 IV",
       "completion_date": "2027-02",
       "enrollment": 15,
       "has_results": false,
       "last_update_post_date": "2025-01-10",
+      "official_title": "An Open-Label, Multi-Center, Follow up Study to Protocol 101/2 - Continued Treatment by Intravenously Administered IPL344 to Amyotrophic Lateral Sclerosis (ALS) Patients",
       "overall_status": "SUSPENDED",
       "phases": [
         "PHASE2"
@@ -3960,13 +4088,15 @@
       "primary_completion_date": "2027-01",
       "sponsor": "Immunity Pharma Ltd.",
       "status": "SUSPENDED",
-      "title": "An Open-Label, Multi-Center, Follow up Study to Protocol 101/2 - Continued Treatment by Intravenously Administered IPL344 to Amyotrophic Lateral Sclerosis (ALS) Patients"
+      "title": "A Follow up Study to Protocol 101/2 - Continued Treatment by IPL344 IV"
     },
     "NCT03792490": {
+      "brief_title": "Inhibition of Rho Kinase (ROCK) With Fasudil as Disease-modifying Treatment for ALS",
       "completion_date": "2023-11-01",
       "enrollment": 120,
       "has_results": false,
       "last_update_post_date": "2023-11-30",
+      "official_title": "Inhibition of Rho Kinase (ROCK) With Fasudil as Disease-modifying Treatment for ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -3977,10 +4107,12 @@
       "title": "Inhibition of Rho Kinase (ROCK) With Fasudil as Disease-modifying Treatment for ALS"
     },
     "NCT03793868": {
+      "brief_title": "Perampanel Single Ascending Dose Transcranial Magnetic Stimulation Biomarker Study in Amyotrophic Lateral Sclerosis",
       "completion_date": "2020-09-01",
       "enrollment": 22,
       "has_results": false,
       "last_update_post_date": "2024-02-22",
+      "official_title": "Perampanel Single Ascending Dose Transcranial Magnetic Stimulation Biomarker Study in Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "EARLY_PHASE1"
@@ -3991,10 +4123,12 @@
       "title": "Perampanel Single Ascending Dose Transcranial Magnetic Stimulation Biomarker Study in Amyotrophic Lateral Sclerosis"
     },
     "NCT03800524": {
+      "brief_title": "Safety and Efficacy of TUDCA as add-on Treatment in Patients Affected by ALS",
       "completion_date": "2023-12-31",
       "enrollment": 337,
       "has_results": false,
       "last_update_post_date": "2023-07-10",
+      "official_title": "Safety and Efficacy of Tauroursodeoxycholic (TUDCA) as add-on Treatment in Patients Affected by Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE3"
@@ -4005,10 +4139,12 @@
       "title": "Safety and Efficacy of TUDCA as add-on Treatment in Patients Affected by ALS"
     },
     "NCT03843710": {
+      "brief_title": "31P-MRS Imaging to Assess the Effects of CNM-Au8 on Impaired Neuronal Redox State in Amyotrophic Lateral Sclerosis (REPAIR-ALS)",
       "completion_date": "2022-03",
       "enrollment": 0,
       "has_results": false,
       "last_update_post_date": "2023-04-03",
+      "official_title": "A Phase 2, Pilot Open Label, Sequential Group, Investigator Blinded Study of Magnetic Resonance Spectroscopy (31P-MRS) to Assess the Effects of CNM-Au8 for the Bioenergetic Improvement of Impaired Neuronal Redox State in Amyotrophic Lateral Sclerosis",
       "overall_status": "WITHDRAWN",
       "phases": [
         "PHASE2"
@@ -4019,10 +4155,12 @@
       "title": "31P-MRS Imaging to Assess the Effects of CNM-Au8 on Impaired Neuronal Redox State in Amyotrophic Lateral Sclerosis (REPAIR-ALS)"
     },
     "NCT03912987": {
+      "brief_title": "TRIAL READY (Clinical Trial Readiness)",
       "completion_date": "2031-06",
       "enrollment": 610,
       "has_results": false,
       "last_update_post_date": "2026-06-15",
+      "official_title": "TRIAL READY (Clinical Trial Readiness)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [],
       "primary_completion_date": "2031-06",
@@ -4031,10 +4169,12 @@
       "title": "TRIAL READY (Clinical Trial Readiness)"
     },
     "NCT03921528": {
+      "brief_title": "An Active Treatment Study of SRK-015 in Patients With Type 2 or Type 3 Spinal Muscular Atrophy",
       "completion_date": "2024-02-28",
       "enrollment": 58,
       "has_results": true,
       "last_update_post_date": "2024-12-02",
+      "official_title": "Phase 2 Active Treatment Study to Evaluate the Efficacy and Safety of SRK-015 in Patients With Later-Onset Spinal Muscular Atrophy (TOPAZ)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4045,10 +4185,12 @@
       "title": "An Active Treatment Study of SRK-015 in Patients With Type 2 or Type 3 Spinal Muscular Atrophy"
     },
     "NCT03921554": {
+      "brief_title": "JAK Inhibitor Treatment in AGS",
       "completion_date": "2024-03-25",
       "enrollment": 54,
       "has_results": true,
       "last_update_post_date": "2025-12-30",
+      "official_title": "Janus Kinase Inhibitor (Baricitinib) for Aicardi Goutières Syndrome",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4059,10 +4201,12 @@
       "title": "JAK Inhibitor Treatment in AGS"
     },
     "NCT04055623": {
+      "brief_title": "T-regulatory Cells in ALS",
       "completion_date": "2021-09-15",
       "enrollment": 11,
       "has_results": true,
       "last_update_post_date": "2026-10-28",
+      "official_title": "Phase 2a Study of the Expansion and Infusion of Autologous T-Regulatory Cells in Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4073,10 +4217,12 @@
       "title": "T-regulatory Cells in ALS"
     },
     "NCT04057898": {
+      "brief_title": "Evaluation of MN-166 (Ibudilast) for 12 Months Followed by an Open-label Extension for 6 Months in Patients With ALS",
       "completion_date": "2028-04",
       "enrollment": 234,
       "has_results": false,
       "last_update_post_date": "2026-03-06",
+      "official_title": "A Phase 2b/3, Multi-Center, Randomized, Double-Blind, Placebo-Controlled, 12 Month Clinical Trial to Evaluate the Efficacy and Safety of MN-166 (Ibudilast) Followed by Open-Label Extension Phase in Subjects With Amyotrophic Lateral Sclerosis",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -4088,10 +4234,12 @@
       "title": "Evaluation of MN-166 (Ibudilast) for 12 Months Followed by an Open-label Extension for 6 Months in Patients With ALS"
     },
     "NCT04066244": {
+      "brief_title": "Study of Safety and Proof of the Mechanism of BLZ945 in ALS Patients",
       "completion_date": "2024-02-01",
       "enrollment": 28,
       "has_results": true,
       "last_update_post_date": "2025-10-16",
+      "official_title": "An Open-label, Adaptive Design Study in Patients With Amyotrophic Lateral Sclerosis (ALS) to Characterize Safety, Tolerability and Brain Microglia Response, as Measured by TSPO Binding, Following Multiple Doses of BLZ945 Using Positron Emission Tomography (PET) With the Radioligand [11C]-PBR28",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -4099,13 +4247,15 @@
       "primary_completion_date": "2024-02-01",
       "sponsor": "Novartis Pharmaceuticals",
       "status": "TERMINATED",
-      "title": "An Open-label, Adaptive Design Study in Patients With Amyotrophic Lateral Sclerosis (ALS) to Characterize Safety, Tolerability and Brain Microglia Response, as Measured by TSPO Binding, Following Multiple Doses of BLZ945 Using Positron Emission Tomography (PET) With the Radioligand [11C]-PBR28"
+      "title": "Study of Safety and Proof of the Mechanism of BLZ945 in ALS Patients"
     },
     "NCT04082832": {
+      "brief_title": "CuATSM Compared With Placebo for Treatment of ALS/MND",
       "completion_date": "2020-12-30",
       "enrollment": 80,
       "has_results": false,
       "last_update_post_date": "2019-11-06",
+      "official_title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled Phase 2 Study of Cu(II)ATSM in Patients With Amyotrophic Lateral Sclerosis/Motor Neuron Disease",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE2",
@@ -4117,10 +4267,12 @@
       "title": "CuATSM Compared With Placebo for Treatment of ALS/MND"
     },
     "NCT04090684": {
+      "brief_title": "Ciprofloxacin/Celecoxib Combination in Patients With ALS",
       "completion_date": "2022-01-20",
       "enrollment": 10,
       "has_results": false,
       "last_update_post_date": "2022-02-01",
+      "official_title": "Open Label, Off Label Study to Evaluate the Safety, Tolerability and Preliminary Efficacy of Ciprofloxacin/Celecoxib Combination in Patients With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4131,10 +4283,12 @@
       "title": "Ciprofloxacin/Celecoxib Combination in Patients With ALS"
     },
     "NCT04098406": {
+      "brief_title": "Therapeutic Nanocatalysis to Slow Disease Progression of Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2021-07-13",
       "enrollment": 45,
       "has_results": true,
       "last_update_post_date": "2024-07-03",
+      "official_title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study in Early Symptomatic Amyotrophic Lateral Sclerosis Patients on Stable Background Therapy to Assess Bioenergetic Catalysis With CNM-Au8 to Slow Disease Progression in ALS.",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4145,10 +4299,12 @@
       "title": "Therapeutic Nanocatalysis to Slow Disease Progression of Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04165850": {
+      "brief_title": "Open Label Study to Evaluate Ciprofloxacin/Celecoxib Combination in Patients With ALS",
       "completion_date": "2021-01-19",
       "enrollment": 16,
       "has_results": false,
       "last_update_post_date": "2021-03-03",
+      "official_title": "Open Label Study to Evaluate the Safety, Tolerability and Preliminary Efficacy of Ciprofloxacin/Celecoxib Combination in Patients With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4159,10 +4315,12 @@
       "title": "Open Label Study to Evaluate Ciprofloxacin/Celecoxib Combination in Patients With ALS"
     },
     "NCT04220190": {
+      "brief_title": "RAPA-501 Therapy for ALS",
       "completion_date": "2028-07-01",
       "enrollment": 41,
       "has_results": false,
       "last_update_post_date": "2026-09-29",
+      "official_title": "Phase 2/3 Trial of Autologous Hybrid TREG/Th2 (RAPA-501) T Stem Cell Therapy for Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2",
@@ -4174,10 +4332,12 @@
       "title": "RAPA-501 Therapy for ALS"
     },
     "NCT04245709": {
+      "brief_title": "Clenbuterol on Motor Function in Individuals With Amyotrophic Lateral Sclerosis",
       "completion_date": "2021-03-10",
       "enrollment": 25,
       "has_results": true,
       "last_update_post_date": "2022-09-06",
+      "official_title": "A Clinical Investigation of the Safety and Efficacy of Clenbuterol on Motor Function in Individuals With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4185,13 +4345,15 @@
       "primary_completion_date": "2021-03-10",
       "sponsor": "Dwight Koeberl, M.D., Ph.D.",
       "status": "COMPLETED",
-      "title": "A Clinical Investigation of the Safety and Efficacy of Clenbuterol on Motor Function in Individuals With Amyotrophic Lateral Sclerosis"
+      "title": "Clenbuterol on Motor Function in Individuals With Amyotrophic Lateral Sclerosis"
     },
     "NCT04248465": {
+      "brief_title": "An Efficacy and Safety Study of Ravulizumab in ALS Participants",
       "completion_date": "2021-10-17",
       "enrollment": 382,
       "has_results": true,
       "last_update_post_date": "2023-01-10",
+      "official_title": "A Phase 3, Double-Blind, Randomized, Placebo-Controlled, Parallel Group, Multicenter Study With an Open-Label Extension to Evaluate the Efficacy and Safety of Ravulizumab in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -4202,10 +4364,12 @@
       "title": "An Efficacy and Safety Study of Ravulizumab in ALS Participants"
     },
     "NCT04297683": {
+      "brief_title": "HEALEY ALS Platform Trial - Master Protocol",
       "completion_date": "2028-08",
       "enrollment": 1500,
       "has_results": false,
       "last_update_post_date": "2026-07-21",
+      "official_title": "HEALEY ALS Platform Trial",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -4217,10 +4381,12 @@
       "title": "HEALEY ALS Platform Trial - Master Protocol"
     },
     "NCT04302870": {
+      "brief_title": "Motor Neurone Disease - Systematic Multi-Arm Adaptive Randomised Trial",
       "completion_date": "2030-12",
       "enrollment": 1150,
       "has_results": false,
       "last_update_post_date": "2026-03-04",
+      "official_title": "Motor Neurone Disease - Systematic Multi-Arm Adaptive Randomised Trial",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2",
@@ -4232,10 +4398,12 @@
       "title": "Motor Neurone Disease - Systematic Multi-Arm Adaptive Randomised Trial"
     },
     "NCT04313166": {
+      "brief_title": "Treatment Continuation Study for Patients With ALS/MND Who Completed Study CMD-2019-001",
       "completion_date": "2022-02-15",
       "enrollment": 55,
       "has_results": false,
       "last_update_post_date": "2022-02-17",
+      "official_title": "A Treatment Continuation Study for Patients With Amyotrophic Lateral Sclerosis/Motor Neuron Disease Who Have Successfully Complete Study CMD-2019-001",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4246,10 +4414,12 @@
       "title": "Treatment Continuation Study for Patients With ALS/MND Who Completed Study CMD-2019-001"
     },
     "NCT04322149": {
+      "brief_title": "Multiple Doses of AT-1501-A201 in Adults With ALS",
       "completion_date": "2022-03-24",
       "enrollment": 54,
       "has_results": true,
       "last_update_post_date": "2023-06-28",
+      "official_title": "A Phase 2a Open-Label, Multi-Center Study to Evaluate the Safety and Tolerability of Multiple Doses of AT-1501 in Adults With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4257,13 +4427,15 @@
       "primary_completion_date": "2022-03-24",
       "sponsor": "Anelixis Therapeutics, LLC",
       "status": "COMPLETED",
-      "title": "A Phase 2a Open-Label, Multi-Center Study to Evaluate the Safety and Tolerability of Multiple Doses of AT-1501 in Adults With ALS"
+      "title": "Multiple Doses of AT-1501-A201 in Adults With ALS"
     },
     "NCT04326283": {
+      "brief_title": "Trial of Safety, Tolerability and Efficacy of Trametinib (SNR1611) in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-04-28",
       "enrollment": 23,
       "has_results": false,
       "last_update_post_date": "2023-05-09",
+      "official_title": "A Sequential Dose-Escalation, Randomized, Active-Controlled, Multi-Center, Phase 1/2a Clinical Trial to Evaluate the Safety, Tolerability and Efficacy of SNR1611 in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
@@ -4272,13 +4444,15 @@
       "primary_completion_date": "2023-04-28",
       "sponsor": "Genuv Inc.",
       "status": "TERMINATED",
-      "title": "A Sequential Dose-Escalation, Randomized, Active-Controlled, Multi-Center, Phase 1/2a Clinical Trial to Evaluate the Safety, Tolerability and Efficacy of SNR1611 in Patients With Amyotrophic Lateral Sclerosis"
+      "title": "Trial of Safety, Tolerability and Efficacy of Trametinib (SNR1611) in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04374136": {
+      "brief_title": "A Phase 3 Study to Evaluate Efficacy and Safety of AL001 in Frontotemporal Dementia (INFRONT-3)",
       "completion_date": "2026-01-06",
       "enrollment": 119,
       "has_results": true,
       "last_update_post_date": "2026-09-21",
+      "official_title": "A Phase 3, Multicenter, Randomized, Double Blind, Placebo Controlled Study to Evaluate the Efficacy and Safety of AL001 in Individuals at Risk for or With Frontotemporal Dementia Due to Heterozygous Mutations in the Progranulin Gene",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -4289,10 +4463,12 @@
       "title": "A Phase 3 Study to Evaluate Efficacy and Safety of AL001 in Frontotemporal Dementia (INFRONT-3)"
     },
     "NCT04402541": {
+      "brief_title": "Study of CB-5339 in Acute Myeloid Leukemia or Myelodysplastic Syndrome",
       "completion_date": "2023-07-23",
       "enrollment": 55,
       "has_results": false,
       "last_update_post_date": "2023-08-31",
+      "official_title": "A Phase 1 Study to Evaluate the Safety and Pharmacokinetic Profiles of CB-5339 in Participants With Relapsed/Refractory Acute Myeloid Leukemia or Relapsed/Refractory Intermediate or High Risk Myelodysplastic Syndrome",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4303,10 +4479,12 @@
       "title": "Study of CB-5339 in Acute Myeloid Leukemia or Myelodysplastic Syndrome"
     },
     "NCT04408625": {
+      "brief_title": "Phase 1/2 Clinical Trial of LY3884963 in Patients With Frontotemporal Dementia With Progranulin Mutations (FTD-GRN)",
       "completion_date": "2029-11-30",
       "enrollment": 35,
       "has_results": false,
       "last_update_post_date": "2026-07-16",
+      "official_title": "A Phase 1/2 Ascending Dose Study to Evaluate the Safety and Effects on Progranulin Levels of LY3884963 in Patients With Fronto-Temporal Dementia With Progranulin Mutations (FTD-GRN)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1",
@@ -4318,10 +4496,12 @@
       "title": "Phase 1/2 Clinical Trial of LY3884963 in Patients With Frontotemporal Dementia With Progranulin Mutations (FTD-GRN)"
     },
     "NCT04414345": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen C CNM-Au8",
       "completion_date": "2023-03-07",
       "enrollment": 161,
       "has_results": true,
       "last_update_post_date": "2023-07-25",
+      "official_title": "HEALEY ALS Platform Trial - Regimen C CNM-Au8",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -4333,10 +4513,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen C CNM-Au8"
     },
     "NCT04436497": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen A Zilucoplan",
       "completion_date": "2022-05-04",
       "enrollment": 162,
       "has_results": true,
       "last_update_post_date": "2023-07-25",
+      "official_title": "HEALEY ALS Platform Trial - Regimen A Zilucoplan",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -4348,10 +4530,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen A Zilucoplan"
     },
     "NCT04436510": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen B Verdiperstat",
       "completion_date": "2022-12-06",
       "enrollment": 167,
       "has_results": true,
       "last_update_post_date": "2023-06-12",
+      "official_title": "HEALEY ALS Platform Trial - Regimen B Verdiperstat",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -4363,10 +4547,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen B Verdiperstat"
     },
     "NCT04494256": {
+      "brief_title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation",
       "completion_date": "2024-08-13",
       "enrollment": 99,
       "has_results": true,
       "last_update_post_date": "2025-10-09",
+      "official_title": "A Phase 1/2 Multiple-Ascending-Dose Study With a Long-Term Open-Label Extension to Assess the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Effect on Disease Progression of BIIB105 Administered Intrathecally to Adults With Amyotrophic Lateral Sclerosis With or Without Poly-CAG Expansion in the ATXN2 Gene",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
@@ -4378,10 +4564,12 @@
       "title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation"
     },
     "NCT04514367": {
+      "brief_title": "An Open Label Study of ANX005 in Participants With, or at Risk for, Manifest Huntington's Disease",
       "completion_date": "2022-08-29",
       "enrollment": 28,
       "has_results": true,
       "last_update_post_date": "2026-08-25",
+      "official_title": "A Phase 2a Open Label Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Intravenous ANX005 in Subjects With, or at Risk for, Manifest Huntington's Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4392,10 +4580,12 @@
       "title": "An Open Label Study of ANX005 in Participants With, or at Risk for, Manifest Huntington's Disease"
     },
     "NCT04562831": {
+      "brief_title": "The NO-ALS Study: A Trial of Nicotinamide/Pterostilbene Supplement in ALS.",
       "completion_date": "2027-05-31",
       "enrollment": 380,
       "has_results": false,
       "last_update_post_date": "2026-12-03",
+      "official_title": "A Randomized Placebo-controlled Trial of Nicotinamide/Pterostilbene Supplement in ALS: The NO-ALS Study",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "NA"
@@ -4403,13 +4593,15 @@
       "primary_completion_date": "2027-02-28",
       "sponsor": "Haukeland University Hospital",
       "status": "ACTIVE_NOT_RECRUITING",
-      "title": "A Randomized Placebo-controlled Trial of Nicotinamide/Pterostilbene Supplement in ALS: The NO-ALS Study"
+      "title": "The NO-ALS Study: A Trial of Nicotinamide/Pterostilbene Supplement in ALS."
     },
     "NCT04569084": {
+      "brief_title": "Efficacy and Safety Study of Oral Edaravone Administered in Subjects With ALS",
       "completion_date": "2023-09-29",
       "enrollment": 384,
       "has_results": true,
       "last_update_post_date": "2026-07-20",
+      "official_title": "A Phase 3b, Multicenter, Randomized, Double-Blind Study to Evaluate Efficacy and Safety of Oral Edaravone Administered for a Period of 48 Weeks in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -4420,10 +4612,12 @@
       "title": "Efficacy and Safety Study of Oral Edaravone Administered in Subjects With ALS"
     },
     "NCT04569435": {
+      "brief_title": "Study of ANX005 in Adults With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2024-04-23",
       "enrollment": 17,
       "has_results": false,
       "last_update_post_date": "2025-01-06",
+      "official_title": "Phase 2a Safety, Tolerability, Pharmacokinetic (PK), and Pharmacodynamic (PD) Study of Intravenous ANX005 in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4434,10 +4628,12 @@
       "title": "Study of ANX005 in Adults With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04579666": {
+      "brief_title": "MERIDIAN: A Study to Evaluate the Efficacy and Safety of Pegcetacoplan in Adults With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-07-13",
       "enrollment": 249,
       "has_results": true,
       "last_update_post_date": "2025-04-24",
+      "official_title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled, Multicenter Study to Evaluate the Efficacy and Safety of Pegcetacoplan in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -4448,10 +4644,12 @@
       "title": "MERIDIAN: A Study to Evaluate the Efficacy and Safety of Pegcetacoplan in Adults With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04615923": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen D Pridopidine",
       "completion_date": "2022-07-14",
       "enrollment": 163,
       "has_results": true,
       "last_update_post_date": "2023-08-23",
+      "official_title": "HEALEY ALS Platform Trial - Regimen D Pridopidine",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -4463,10 +4661,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen D Pridopidine"
     },
     "NCT04632225": {
+      "brief_title": "Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-07-15",
       "enrollment": 18,
       "has_results": true,
       "last_update_post_date": "2025-10-06",
+      "official_title": "A Phase 2a, Double-Blind, Randomized, Placebo-Controlled, Multicenter Study to Assess the Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4474,13 +4674,15 @@
       "primary_completion_date": "2022-07-11",
       "sponsor": "Helixmith Co., Ltd.",
       "status": "COMPLETED",
-      "title": "A Phase 2a, Double-Blind, Randomized, Placebo-Controlled, Multicenter Study to Assess the Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis"
+      "title": "Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis"
     },
     "NCT04731324": {
+      "brief_title": "Clinical Study to Evaluate the Safety, Tolerability and Pharmacokinetics and Pharmacodynamics of ZYIL1 Following Oral Administration in Healthy Volunteers",
       "completion_date": "2021-06-12",
       "enrollment": 30,
       "has_results": false,
       "last_update_post_date": "2021-06-18",
+      "official_title": "A Phase 1, Prospective Open Label, Single Dose, Single Arm Study of ZYIL1 Administered Via Oral Route to Investigate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics in Healthy Adult Human Subjects",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4491,10 +4693,12 @@
       "title": "Clinical Study to Evaluate the Safety, Tolerability and Pharmacokinetics and Pharmacodynamics of ZYIL1 Following Oral Administration in Healthy Volunteers"
     },
     "NCT04744532": {
+      "brief_title": "iPSC-based Drug Repurposing for ALS Medicine (iDReAM) Study",
       "completion_date": "2024-07-31",
       "enrollment": 46,
       "has_results": false,
       "last_update_post_date": "2026-08-10",
+      "official_title": "Phase 1/2 Study of Bosutinib in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -4506,10 +4710,12 @@
       "title": "iPSC-based Drug Repurposing for ALS Medicine (iDReAM) Study"
     },
     "NCT04747431": {
+      "brief_title": "A Study of PBFT02 in Participants With FTD and Mutations in the Granulin Precursor (GRN) or C9ORF72 Genes",
       "completion_date": "2026-06-19",
       "enrollment": 30,
       "has_results": false,
       "last_update_post_date": "2026-10-29",
+      "official_title": "A Phase 1b Open-Label, Multicenter, Dose-Escalation Study to Assess the Safety, Tolerability, and Pharmacodynamic Effects of a Single Dose of PBFT02 Delivered Into the ICM of Adults With FTD and Mutations in the GRN or C9ORF72 Genes",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
@@ -4521,10 +4727,12 @@
       "title": "A Study of PBFT02 in Participants With FTD and Mutations in the Granulin Precursor (GRN) or C9ORF72 Genes"
     },
     "NCT04768972": {
+      "brief_title": "FUSION: A Study to Evaluate the Efficacy, Safety, Pharmacokinetics and Pharmacodynamics of ION363 in Amyotrophic Lateral Sclerosis Participants With Fused in Sarcoma Mutations (FUS-ALS)",
       "completion_date": "2028-03",
       "enrollment": 89,
       "has_results": false,
       "last_update_post_date": "2026-07-21",
+      "official_title": "A Phase 1-3 Study to Evaluate the Efficacy, Safety, Pharmacokinetics and Pharmacodynamics of Intrathecally Administered ION363 in Amyotrophic Lateral Sclerosis Patients With Fused in Sarcoma Mutations (FUS-ALS)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE3"
@@ -4535,10 +4743,12 @@
       "title": "FUSION: A Study to Evaluate the Efficacy, Safety, Pharmacokinetics and Pharmacodynamics of ION363 in Amyotrophic Lateral Sclerosis Participants With Fused in Sarcoma Mutations (FUS-ALS)"
     },
     "NCT04820478": {
+      "brief_title": "Efficacy and Tolerability of Beta Hydroxybutyrate Ester in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2025-02-12",
       "enrollment": 81,
       "has_results": false,
       "last_update_post_date": "2026-05-01",
+      "official_title": "Efficacy and Tolerability of Beta Hydroxybutyrate Ester in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "NA"
@@ -4549,10 +4759,12 @@
       "title": "Efficacy and Tolerability of Beta Hydroxybutyrate Ester in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04834778": {
+      "brief_title": "A Study of HC-5404-FU to Establish the Maximum Tolerated Dose (MTD)",
       "completion_date": "2024-01-30",
       "enrollment": 23,
       "has_results": false,
       "last_update_post_date": "2024-03-08",
+      "official_title": "A Multicenter, Open-label, Phase 1a Study of HC-5404-FU in Subjects With Advanced Solid Tumors",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4563,10 +4775,12 @@
       "title": "A Study of HC-5404-FU to Establish the Maximum Tolerated Dose (MTD)"
     },
     "NCT04840823": {
+      "brief_title": "Enoxacin for Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-11-15",
       "enrollment": 8,
       "has_results": false,
       "last_update_post_date": "2024-01-26",
+      "official_title": "A Randomized, Double-blind, Parallel Group, Single Centre, Phase 1b/2 Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Three Orally Administered Doses of Enoxacin (200mg Twice Daily, 400mg Twice Daily and 600mg Twice Daily) in Adults With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -4575,13 +4789,15 @@
       "primary_completion_date": "2023-11-15",
       "sponsor": "McGill University",
       "status": "COMPLETED",
-      "title": "A Randomized, Double-blind, Parallel Group, Single Centre, Phase 1b/2 Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Three Orally Administered Doses of Enoxacin (200mg Twice Daily, 400mg Twice Daily and 600mg Twice Daily) in Adults With Amyotrophic Lateral Sclerosis"
+      "title": "Enoxacin for Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04849065": {
+      "brief_title": "Clinical Trial on the Use of Cell Therapy in the Treatment of Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2023-09-01",
       "enrollment": 100,
       "has_results": false,
       "last_update_post_date": "2021-04-19",
+      "official_title": "Clinical Trial in Phase II of Intramuscular Infusion of Autologous Bone Marrow Stem Cells in Patients With Amyotrophic Lateral Sclerosis.",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE2"
@@ -4589,13 +4805,15 @@
       "primary_completion_date": "2023-05-01",
       "sponsor": "Fundacion para la Formacion e Investigacion Sanitarias de la Region de Murcia",
       "status": "UNKNOWN",
-      "title": "Clinical Trial in Phase II of Intramuscular Infusion of Autologous Bone Marrow Stem Cells in Patients With Amyotrophic Lateral Sclerosis."
+      "title": "Clinical Trial on the Use of Cell Therapy in the Treatment of Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT04856982": {
+      "brief_title": "Study to Learn If Tofersen (BIIB067) Can Delay ALS Symptoms and About Its Safety in Adults With a SOD1 Gene Mutation Who Have Not Yet Developed ALS Symptoms",
       "completion_date": "2028-05-25",
       "enrollment": 158,
       "has_results": false,
       "last_update_post_date": "2026-11-04",
+      "official_title": "A Phase 3 Randomized, Placebo-Controlled Trial With a Longitudinal Natural History Run-In and Open-Label Extension to Evaluate BIIB067 Initiated in Clinically Presymptomatic Adults With a Confirmed Superoxide Dismutase 1 Mutation",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE3"
@@ -4606,10 +4824,12 @@
       "title": "Study to Learn If Tofersen (BIIB067) Can Delay ALS Symptoms and About Its Safety in Adults With a SOD1 Gene Mutation Who Have Not Yet Developed ALS Symptoms"
     },
     "NCT04894240": {
+      "brief_title": "A Study of Monepantel in Individuals With Motor Neurone Disease",
       "completion_date": "2023-11-29",
       "enrollment": 12,
       "has_results": false,
       "last_update_post_date": "2023-12-21",
+      "official_title": "A Phase I Tolerability, Safety, Pharmacokinetics and Preliminary Efficacy Study of Oral Monepantel in Individuals With Motor Neurone Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4620,10 +4840,12 @@
       "title": "A Study of Monepantel in Individuals With Motor Neurone Disease"
     },
     "NCT04931862": {
+      "brief_title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
       "completion_date": "2023-06-27",
       "enrollment": 35,
       "has_results": false,
       "last_update_post_date": "2023-10-23",
+      "official_title": "A Multicenter, Randomized, Double-blind, Placebo-controlled, Phase 1b/2a Study of WVE-004 Administered Intrathecally to Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
@@ -4635,10 +4857,12 @@
       "title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)"
     },
     "NCT04944784": {
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2023-07-18",
       "enrollment": 489,
       "has_results": true,
       "last_update_post_date": "2024-12-05",
+      "official_title": "A Phase 3, Multi-Center, Double-Blind, Randomized, Placebo-Controlled Trial to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -4649,10 +4873,12 @@
       "title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT04952155": {
+      "brief_title": "Low Dose IL-2 in the Treatment of Immune-associated ALS Syndrome",
       "completion_date": "2022-12-31",
       "enrollment": 13,
       "has_results": false,
       "last_update_post_date": "2021-08-18",
+      "official_title": "A Single-center, Open-label Clinical Study to Evaluate the Efficacy and Safety of Low-dose IL-2 in the Treatment of Immune-associated ALS Syndrome",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE2"
@@ -4663,10 +4889,12 @@
       "title": "Low Dose IL-2 in the Treatment of Immune-associated ALS Syndrome"
     },
     "NCT04972188": {
+      "brief_title": "A Clinical Study to Evaluate the Safety, Tolerability and Pharmacokinetics and Pharmacodynamics of ZYIL1 Following Oral Administration in Healthy Volunteers",
       "completion_date": "2021-10-25",
       "enrollment": 18,
       "has_results": false,
       "last_update_post_date": "2021-11-16",
+      "official_title": "A Phase I, Prospective, Open Label, Multiple Dose Study Of ZYIL1 Administered Via Oral Route To Investigate The Safety, Tolerability, Pharmacokinetics And Pharmacodynamics In Healthy Adult Subjects",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4677,10 +4905,12 @@
       "title": "A Clinical Study to Evaluate the Safety, Tolerability and Pharmacokinetics and Pharmacodynamics of ZYIL1 Following Oral Administration in Healthy Volunteers"
     },
     "NCT04993755": {
+      "brief_title": "A Phase 2a Study of TPN-101 in Patients With C9ORF72 ALS/FTD",
       "completion_date": "2023-09-01",
       "enrollment": 42,
       "has_results": false,
       "last_update_post_date": "2026-04-03",
+      "official_title": "A Phase 2a Study of TPN-101 in Patients With Amyotrophic Lateral Sclerosis (ALS) and/or Frontotemporal Dementia (FTD) Associated With Hexanucleotide Repeat Expansion in the C9orf72 Gene (C9ORF72 ALS/FTD)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4691,10 +4921,12 @@
       "title": "A Phase 2a Study of TPN-101 in Patients With C9ORF72 ALS/FTD"
     },
     "NCT04993768": {
+      "brief_title": "A Phase 2a Study of TPN-101 in Patients With Progressive Supranuclear Palsy (PSP)",
       "completion_date": "2024-03-24",
       "enrollment": 42,
       "has_results": false,
       "last_update_post_date": "2026-04-08",
+      "official_title": "A Phase 2a Study of TPN-101 in Patients With Progressive Supranuclear Palsy (PSP)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4705,10 +4937,12 @@
       "title": "A Phase 2a Study of TPN-101 in Patients With Progressive Supranuclear Palsy (PSP)"
     },
     "NCT05006352": {
+      "brief_title": "A Study to Determine the Safety, Pharmacokinetics, and Pharmacodynamics of DNL343 in Participants With Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-06-05",
       "enrollment": 29,
       "has_results": false,
       "last_update_post_date": "2024-09-19",
+      "official_title": "A Phase 1b, Multicenter, Randomized, Placebo-Controlled, Double-Blind Study, Followed by an Open-Label Extension, to Determine the Safety, Pharmacokinetics, and Pharmacodynamics of DNL343 in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -4716,13 +4950,15 @@
       "primary_completion_date": "2022-12-15",
       "sponsor": "Denali Therapeutics Inc.",
       "status": "COMPLETED",
-      "title": "A Phase 1b, Multicenter, Randomized, Placebo-Controlled, Double-Blind Study, Followed by an Open-Label Extension, to Determine the Safety, Pharmacokinetics, and Pharmacodynamics of DNL343 in Participants With Amyotrophic Lateral Sclerosis"
+      "title": "A Study to Determine the Safety, Pharmacokinetics, and Pharmacodynamics of DNL343 in Participants With Amyotrophic Lateral Sclerosis"
     },
     "NCT05021536": {
+      "brief_title": "Phase III Trial of AMX0035 for Amyotrophic Lateral Sclerosis Treatment",
       "completion_date": "2026-01-01",
       "enrollment": 664,
       "has_results": false,
       "last_update_post_date": "2024-08-14",
+      "official_title": "A Phase III, Randomized, Double-Blind, Placebo-Controlled, Multicenter Trial to Evaluate the Safety and Efficacy of AMX0035 Versus Placebo for 48-week Treatment of Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE3"
@@ -4733,10 +4969,12 @@
       "title": "Phase III Trial of AMX0035 for Amyotrophic Lateral Sclerosis Treatment"
     },
     "NCT05037929": {
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
       "completion_date": "2025-07-07",
       "enrollment": 1334,
       "has_results": true,
       "last_update_post_date": "2026-10-16",
+      "official_title": "A Phase IIb, Randomized, Double-Blind, Placebo-Controlled, Multicenter Study to Evaluate the Efficacy and Safety of Astegolimab in Patients With Chronic Obstructive Pulmonary Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4747,10 +4985,12 @@
       "title": "A Study to Evaluate the Efficacy and Safety of Astegolimab in Participants With Chronic Obstructive Pulmonary Disease"
     },
     "NCT05039099": {
+      "brief_title": "A Study to Evaluate, Safety, Tolerability, and PK of AP-101 in Participants With ALS",
       "completion_date": "2025-08-13",
       "enrollment": 73,
       "has_results": true,
       "last_update_post_date": "2026-12-02",
+      "official_title": "A Phase 2a, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study of the Safety, Tolerability, Pharmacodynamics, and Pharmacokinetics of AP-101 in Participants With Sporadic or SOD1-Associated ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4758,13 +4998,15 @@
       "primary_completion_date": "2025-08-13",
       "sponsor": "AL-S Pharma",
       "status": "COMPLETED",
-      "title": "A Phase 2a, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study of the Safety, Tolerability, Pharmacodynamics, and Pharmacokinetics of AP-101 in Participants With Sporadic or SOD1-Associated ALS"
+      "title": "A Study to Evaluate, Safety, Tolerability, and PK of AP-101 in Participants With ALS"
     },
     "NCT05053035": {
+      "brief_title": "A Phase 2 Study to Evaluate AL001 in C9orf72-Associated ALS",
       "completion_date": "2022-10-28",
       "enrollment": 5,
       "has_results": true,
       "last_update_post_date": "2025-06-18",
+      "official_title": "A Phase 2, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of AL001 in C9orf72-Associated Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -4772,13 +5014,15 @@
       "primary_completion_date": "2022-10-28",
       "sponsor": "Alector Inc.",
       "status": "TERMINATED",
-      "title": "A Phase 2, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of AL001 in C9orf72-Associated Amyotrophic Lateral Sclerosis"
+      "title": "A Phase 2 Study to Evaluate AL001 in C9orf72-Associated ALS"
     },
     "NCT05136885": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen E SLS-005 - Trehalose",
       "completion_date": "2023-08-25",
       "enrollment": 161,
       "has_results": true,
       "last_update_post_date": "2025-05-14",
+      "official_title": "HEALEY ALS Platform Trial - Regimen E SLS-005 - Trehalose",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -4790,10 +5034,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen E SLS-005 - Trehalose"
     },
     "NCT05137665": {
+      "brief_title": "Target ALS Biomarker Study; Longitudinal Biofluids, Clinical Measures, and At Home Measures",
       "completion_date": "2031-12-31",
       "enrollment": 1000,
       "has_results": false,
       "last_update_post_date": "2025-11-21",
+      "official_title": "Target ALS Biomarker Study; Longitudinal Biofluids, Clinical Measures, and At - Home Measures",
       "overall_status": "RECRUITING",
       "phases": [],
       "primary_completion_date": "2031-12-31",
@@ -4802,10 +5048,12 @@
       "title": "Target ALS Biomarker Study; Longitudinal Biofluids, Clinical Measures, and At Home Measures"
     },
     "NCT05156320": {
+      "brief_title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam",
       "completion_date": "2024-12-18",
       "enrollment": 188,
       "has_results": false,
       "last_update_post_date": "2026-01-22",
+      "official_title": "Phase 3, Double-Blind, Placebo-Controlled Trial to Evaluate the Efficacy and Safety of Apitegromab (SRK-015) in Patients With Later-Onset Spinal Muscular Atrophy Receiving Background Nusinersen or Risdiplam Therapy",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -4816,10 +5064,12 @@
       "title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam"
     },
     "NCT05163886": {
+      "brief_title": "Study of Safety, Tolerability, and Biological Activity of LAM-002A in C9ORF72-Associated Amyotrophic Lateral Sclerosis",
       "completion_date": "2025-05-31",
       "enrollment": 15,
       "has_results": true,
       "last_update_post_date": "2026-09-29",
+      "official_title": "A Phase IIa Trial to Evaluate the Safety, Tolerability, and Biological Activity of LAM-002A (Apilimod Dimesylate Capsules) in C9ORF72-Associated Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4830,10 +5080,12 @@
       "title": "Study of Safety, Tolerability, and Biological Activity of LAM-002A in C9ORF72-Associated Amyotrophic Lateral Sclerosis"
     },
     "NCT05176093": {
+      "brief_title": "A 6-Month Extension Study to Assess the Long-Term Safety of Engensis in Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-08-23",
       "enrollment": 8,
       "has_results": true,
       "last_update_post_date": "2025-10-06",
+      "official_title": "A 6-Month Extension Study Following Protocol VMALS-002-2 (A Phase 2a, Double-Blind, Randomized, Placebo-Controlled, Multicenter Study to Assess the Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4841,13 +5093,15 @@
       "primary_completion_date": "2022-12-29",
       "sponsor": "Helixmith Co., Ltd.",
       "status": "COMPLETED",
-      "title": "A 6-Month Extension Study Following Protocol VMALS-002-2 (A Phase 2a, Double-Blind, Randomized, Placebo-Controlled, Multicenter Study to Assess the Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis)"
+      "title": "A 6-Month Extension Study to Assess the Long-Term Safety of Engensis in Amyotrophic Lateral Sclerosis"
     },
     "NCT05178810": {
+      "brief_title": "Study to Investigate the Efficacy and Safety of FAB122 (Daily Oral Edaravone) in Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2023-10-26",
       "enrollment": 313,
       "has_results": true,
       "last_update_post_date": "2025-03-18",
+      "official_title": "A Multicenter, Randomized, Double-blind, Placebo-controlled Study to Investigate the Efficacy and Safety of FAB122 in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -4858,10 +5112,12 @@
       "title": "Study to Investigate the Efficacy and Safety of FAB122 (Daily Oral Edaravone) in Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT05186051": {
+      "brief_title": "A Clinical Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of ZYIL1 in Subjects With Cryopyrin Associated Periodic Syndromes (CAPS)",
       "completion_date": "2022-07-02",
       "enrollment": 3,
       "has_results": false,
       "last_update_post_date": "2022-07-11",
+      "official_title": "A Phase 2a, Prospective, Open-Label Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of ZYIL1 in Subjects With Cryopyrin Associated Periodic Syndromes (CAPS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -4872,10 +5128,12 @@
       "title": "A Clinical Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of ZYIL1 in Subjects With Cryopyrin Associated Periodic Syndromes (CAPS)"
     },
     "NCT05189106": {
+      "brief_title": "Neurodegenerative Alzheimer's Disease and Amyotrophic Lateral Sclerosis (NADALS) Basket Trial",
       "completion_date": "2025-06-20",
       "enrollment": 17,
       "has_results": true,
       "last_update_post_date": "2026-06-30",
+      "official_title": "Neurodegenerative Alzheimer's Disease and Amyotrophic Lateral Sclerosis (NADALS) Basket Proof of Concept Trial Including Asymptomatic Individuals Using Baricitinib",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -4887,10 +5145,12 @@
       "title": "Neurodegenerative Alzheimer's Disease and Amyotrophic Lateral Sclerosis (NADALS) Basket Trial"
     },
     "NCT05193994": {
+      "brief_title": "Triumeq in Amyotrophic Lateral Sclerosis",
       "completion_date": "2025-06-30",
       "enrollment": 419,
       "has_results": false,
       "last_update_post_date": "2025-07-11",
+      "official_title": "Randomised Double-Blind Placebo-Controlled Phase 3 Trial of Triumeq in Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -4901,10 +5161,12 @@
       "title": "Triumeq in Amyotrophic Lateral Sclerosis"
     },
     "NCT05237284": {
+      "brief_title": "Phase 2 Study for SAR443820 in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2024-03-07",
       "enrollment": 305,
       "has_results": true,
       "last_update_post_date": "2025-03-21",
+      "official_title": "A Phase 2, Multicenter, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Efficacy and Safety of SAR443820 in Adult Participants With Amyotrophic Lateral Sclerosis, Followed by an Open-label Extension",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -4915,10 +5177,12 @@
       "title": "Phase 2 Study for SAR443820 in Participants With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT05262023": {
+      "brief_title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of DNL593 in Healthy Participants and Participants With Frontotemporal Dementia (FTD-GRN)",
       "completion_date": "2028-11",
       "enrollment": 85,
       "has_results": false,
       "last_update_post_date": "2026-01-15",
+      "official_title": "A Phase 1/2, Multicenter, Randomized, Placebo-Controlled, Double Blind Single Dose and Multiple Dose Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of DNL593 in Healthy Participants and Participants With Frontotemporal Dementia Followed by an Open-Label Extension",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1",
@@ -4930,10 +5194,12 @@
       "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of DNL593 in Healthy Participants and Participants With Frontotemporal Dementia (FTD-GRN)"
     },
     "NCT05279755": {
+      "brief_title": "A Study to Evaluate the Safety and Pharmacokinetics of Single and Multiple Doses of Prosetin in Healthy Volunteers and Participants With ALS",
       "completion_date": "2026-10-31",
       "enrollment": 72,
       "has_results": false,
       "last_update_post_date": "2026-04-27",
+      "official_title": "A Phase 1, Randomized, Double-Blind, Placebo-Controlled Dose Escalating Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of Single Ascending and Multiple Ascending Doses of Prosetin in Healthy Volunteers and Participants With Amyotrophic Lateral Sclerosis (ALS) With an Optional Open-Label Extended Treatment Period for ALS Participants Who Complete 14 Days of Blinded Treatment",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -4944,10 +5210,12 @@
       "title": "A Study to Evaluate the Safety and Pharmacokinetics of Single and Multiple Doses of Prosetin in Healthy Volunteers and Participants With ALS"
     },
     "NCT05281484": {
+      "brief_title": "Three Intermediate Expanded Access Protocols (EAP) CNMAu8.EAP01, CNMAu8.EAP02, and CNMAu8.EAP06 for ALS",
       "completion_date": null,
       "enrollment": null,
       "has_results": false,
       "last_update_post_date": "2026-08-24",
+      "official_title": "Three Intermediate Expanded Access Protocols for Amyotrophic Lateral Sclerosis With CNM-Au8. CNMAu8.EAP01, CNMAu8.EAP02, and CNMAu8.EAP06",
       "overall_status": "AVAILABLE",
       "phases": [],
       "primary_completion_date": null,
@@ -4956,10 +5224,12 @@
       "title": "Three Intermediate Expanded Access Protocols (EAP) CNMAu8.EAP01, CNMAu8.EAP02, and CNMAu8.EAP06 for ALS"
     },
     "NCT05299658": {
+      "brief_title": "An Open-Label Extension for the Phase 2 Study in Early Symptomatic Amyotrophic Lateral Sclerosis Patients on Stable Background Therapy to Assess Bioenergetic Catalysis With CNM-Au8 to Slow Disease Progression in ALS",
       "completion_date": "2026-08",
       "enrollment": 40,
       "has_results": false,
       "last_update_post_date": "2025-12-19",
+      "official_title": "An Open-Label Extension for the Phase 2, Randomised, Double-Blind, Placebo-Controlled Study in Early Symptomatic Amyotrophic Lateral Sclerosis Patients on Stable Background Therapy to Assess Bioenergetic Catalysis With CNM-Au8 to Slow Disease Progression in ALS",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2"
@@ -4970,10 +5240,12 @@
       "title": "An Open-Label Extension for the Phase 2 Study in Early Symptomatic Amyotrophic Lateral Sclerosis Patients on Stable Background Therapy to Assess Bioenergetic Catalysis With CNM-Au8 to Slow Disease Progression in ALS"
     },
     "NCT05306457": {
+      "brief_title": "CNS10-NPC-GDNF Delivered to the Motor Cortex for ALS",
       "completion_date": "2026-10",
       "enrollment": 16,
       "has_results": false,
       "last_update_post_date": "2025-08-19",
+      "official_title": "Human Neural Progenitor Cells Secreting Glial Cell Line-Derived Neurotrophic Factor (CNS10-NPC-GDNF) Delivered to the Motor Cortex for the Treatment of Amyotrophic Lateral Sclerosis",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -4984,10 +5256,12 @@
       "title": "CNS10-NPC-GDNF Delivered to the Motor Cortex for ALS"
     },
     "NCT05349721": {
+      "brief_title": "Study to Assess the Effects of PTC857 Treatment in Participants With Amyotrophic Lateral Sclerosis ALS",
       "completion_date": "2025-01-30",
       "enrollment": 336,
       "has_results": true,
       "last_update_post_date": "2025-08-01",
+      "official_title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled, Parallel Study to Assess the Efficacy, Safety, Tolerability, PK, and Biomarker Effects of PTC857 in Adult Subjects With Amyotrophic Lateral Sclerosis (CARDINALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -4995,13 +5269,15 @@
       "primary_completion_date": "2024-09-26",
       "sponsor": "PTC Therapeutics",
       "status": "TERMINATED",
-      "title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled, Parallel Study to Assess the Efficacy, Safety, Tolerability, PK, and Biomarker Effects of PTC857 in Adult Subjects With Amyotrophic Lateral Sclerosis (CARDINALS)"
+      "title": "Study to Assess the Effects of PTC857 Treatment in Participants With Amyotrophic Lateral Sclerosis ALS"
     },
     "NCT05357950": {
+      "brief_title": "A Phase IIb, Multi-Center, Multinational, Double-Blind, Placebo-Controlled Study, With an Open Label Extension, to Evaluate Safety, Tolerability and Efficacy of PrimeC in Subjects With ALS",
       "completion_date": "2024-11-04",
       "enrollment": 69,
       "has_results": false,
       "last_update_post_date": "2025-09-05",
+      "official_title": "A Phase IIb, Randomized, Multi-Center, Multinational, Prospective, Double-Blind, Placebo-Controlled Study, With an Open Label Extension, to Evaluate Safety, Tolerability and Efficacy of PrimeC in Subjects With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5012,10 +5288,12 @@
       "title": "A Phase IIb, Multi-Center, Multinational, Double-Blind, Placebo-Controlled Study, With an Open Label Extension, to Evaluate Safety, Tolerability and Efficacy of PrimeC in Subjects With ALS"
     },
     "NCT05377424": {
+      "brief_title": "Adenosine 2A Receptor Antagonism and AIH in ALS",
       "completion_date": "2026-07-31",
       "enrollment": 28,
       "has_results": false,
       "last_update_post_date": "2026-11-25",
+      "official_title": "Acute Adenosine Receptor Antagonism to Promote Breathing Plasticity in ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1",
@@ -5027,10 +5305,12 @@
       "title": "Adenosine 2A Receptor Antagonism and AIH in ALS"
     },
     "NCT05397665": {
+      "brief_title": "Pharmacodynamic EffIcacy and Clinical Benefit of AT 007 in Patients With Sorbitol Dehydrogenase (SORD) Deficiency",
       "completion_date": "2026-06-01",
       "enrollment": 56,
       "has_results": false,
       "last_update_post_date": "2026-06-09",
+      "official_title": "A RandomIzed, Double-Blind, Placebo-CoNtrolled, Two-Part Study to Evaluate the Pharmacodynamic EffIcacy and Clinical Benefit of AT 007 in Patients With SoRbitol Dehydrogenase (SORD) DEficiency",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -5042,10 +5322,12 @@
       "title": "Pharmacodynamic EffIcacy and Clinical Benefit of AT 007 in Patients With Sorbitol Dehydrogenase (SORD) Deficiency"
     },
     "NCT05407324": {
+      "brief_title": "Dazucorilant in Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2028-01-11",
       "enrollment": 279,
       "has_results": false,
       "last_update_post_date": "2026-11-23",
+      "official_title": "A Phase 2, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study Evaluating Safety and Efficacy of CORT113176 (Dazucorilant) in Patients With Amyotrophic Lateral Sclerosis (DAZALS)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2"
@@ -5056,10 +5338,12 @@
       "title": "Dazucorilant in Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT05407428": {
+      "brief_title": "A Prospective Study to Evaluate the Correlation Between Oculometric Measurements and Clinical Endpoints in ALS Patients",
       "completion_date": "2024-10-28",
       "enrollment": 45,
       "has_results": false,
       "last_update_post_date": "2024-10-30",
+      "official_title": "An Prospective Study in a Cohort of Amyotrophic Lateral Sclerosis (ALS) Patients Participating in a Phase IIb Drug Study (NCT05357950) to Evaluate the Correlation Between Oculometric Measurements and ALS Functional Rating Scale (ALSFRS-R)",
       "overall_status": "COMPLETED",
       "phases": [],
       "primary_completion_date": "2024-10-28",
@@ -5068,10 +5352,12 @@
       "title": "A Prospective Study to Evaluate the Correlation Between Oculometric Measurements and Clinical Endpoints in ALS Patients"
     },
     "NCT05492201": {
+      "brief_title": "A Study of LY3873862 in Healthy Participants",
       "completion_date": "2025-04-29",
       "enrollment": 84,
       "has_results": false,
       "last_update_post_date": "2025-05-11",
+      "official_title": "A Single Ascending and Multiple Dose Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of LY3873862 in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5082,10 +5368,12 @@
       "title": "A Study of LY3873862 in Healthy Participants"
     },
     "NCT05508074": {
+      "brief_title": "Treatment Combining Riluzole and IFB-088 in Bulbar Amyotrophic Lateral Sclerosis (TRIALS Protocol)",
       "completion_date": "2025-01-20",
       "enrollment": 51,
       "has_results": true,
       "last_update_post_date": "2025-10-10",
+      "official_title": "A Double-blind, Placebo-controlled, Exploratory Randomised Clinical Trial to Assess the Safety and Efficacy of IFB-088 Plus Riluzole 100 mg vs Placebo Plus Riluzole 100 mg in Patients With Bulbar-onset Amyotrophic Lateral Sclerosis.",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5096,10 +5384,12 @@
       "title": "Treatment Combining Riluzole and IFB-088 in Bulbar Amyotrophic Lateral Sclerosis (TRIALS Protocol)"
     },
     "NCT05521269": {
+      "brief_title": "Dose Study of ANX1502 in Healthy Volunteers",
       "completion_date": "2024-11-19",
       "enrollment": 135,
       "has_results": false,
       "last_update_post_date": "2024-12-27",
+      "official_title": "A Phase 1, Randomized, Double-Blind, Placebo-Controlled, Single and Multiple Ascending Dose Study to Assess the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ANX1502 in Normal Healthy Volunteer",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5110,10 +5400,12 @@
       "title": "Dose Study of ANX1502 in Healthy Volunteers"
     },
     "NCT05595642": {
+      "brief_title": "A Study to Evaluate Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
       "completion_date": "2026-08-19",
       "enrollment": 1380,
       "has_results": true,
       "last_update_post_date": "2026-11-24",
+      "official_title": "A Phase III, Randomized, Double-Blind, Placebo-Controlled, Multicenter Study to Evaluate the Efficacy and Safety of Astegolimab in Patients With Chronic Obstructive Pulmonary Disease",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -5124,10 +5416,12 @@
       "title": "A Study to Evaluate Astegolimab in Participants With Chronic Obstructive Pulmonary Disease"
     },
     "NCT05613868": {
+      "brief_title": "TPN-101 in Aicardi-Goutières Syndrome (AGS)",
       "completion_date": "2025-02-27",
       "enrollment": 4,
       "has_results": false,
       "last_update_post_date": "2026-04-08",
+      "official_title": "A Phase 2a Study of TPN-101 in Patients With Aicardi-Goutières Syndrome (AGS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -5138,10 +5432,12 @@
       "title": "TPN-101 in Aicardi-Goutières Syndrome (AGS)"
     },
     "NCT05614063": {
+      "brief_title": "A Randomized Study of XEN1101 Versus Placebo in Focal-Onset Seizures",
       "completion_date": "2026-02-03",
       "enrollment": 380,
       "has_results": false,
       "last_update_post_date": "2026-05-14",
+      "official_title": "A Randomized, Double-blind, Placebo-Controlled, Multicenter Phase 3 Study to Evaluate the Safety, Tolerability, and Efficacy of XEN1101 as Adjunctive Therapy in Focal-Onset Seizures",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
@@ -5152,10 +5448,12 @@
       "title": "A Randomized Study of XEN1101 Versus Placebo in Focal-Onset Seizures"
     },
     "NCT05633459": {
+      "brief_title": "A Study Evaluating the Safety and Tolerability of QRL-201 in ALS",
       "completion_date": "2027-11-30",
       "enrollment": 69,
       "has_results": false,
       "last_update_post_date": "2026-05-15",
+      "official_title": "A Multi-Center, Randomized, Double-Blind Placebo Controlled Multiple-Ascending Dose Study to Evaluate the Safety and Tolerability of QRL-201 in Amyotrophic Lateral Sclerosis, Followed by an Open-Label Extended Dosing Period",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -5163,13 +5461,15 @@
       "primary_completion_date": "2026-05-29",
       "sponsor": "QurAlis Corporation",
       "status": "ACTIVE_NOT_RECRUITING",
-      "title": "A Multi-Center, Randomized, Double-Blind Placebo Controlled Multiple-Ascending Dose Study to Evaluate the Safety and Tolerability of QRL-201 in Amyotrophic Lateral Sclerosis, Followed by an Open-Label Extended Dosing Period"
+      "title": "A Study Evaluating the Safety and Tolerability of QRL-201 in ALS"
     },
     "NCT05667142": {
+      "brief_title": "A Study to Evaluate XEN1101 as Adjunctive Therapy in Primary Generalized Tonic-Clonic Seizures",
       "completion_date": "2027-06",
       "enrollment": 160,
       "has_results": false,
       "last_update_post_date": "2026-11-02",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, Multicenter, Phase 3 Study to Evaluate the Safety, Tolerability, and Efficacy of XEN1101 as Adjunctive Therapy in Primary Generalized Tonic-Clonic Seizures",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE3"
@@ -5180,10 +5480,12 @@
       "title": "A Study to Evaluate XEN1101 as Adjunctive Therapy in Primary Generalized Tonic-Clonic Seizures"
     },
     "NCT05667779": {
+      "brief_title": "A Study Evaluating Safety, Tolerability, and Pharmacokinetics of QRL-101 in Healthy Participants",
       "completion_date": "2023-12-27",
       "enrollment": 88,
       "has_results": false,
       "last_update_post_date": "2024-04-15",
+      "official_title": "A Randomized, Placebo-Controlled, Double-blind, Single Ascending Dose, First in Human Phase 1 Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of QRL-101 in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5194,10 +5496,12 @@
       "title": "A Study Evaluating Safety, Tolerability, and Pharmacokinetics of QRL-101 in Healthy Participants"
     },
     "NCT05695521": {
+      "brief_title": "Regulatory T Cells for Amyotrophic Lateral Sclerosis",
       "completion_date": "2027-12",
       "enrollment": 66,
       "has_results": false,
       "last_update_post_date": "2026-10-21",
+      "official_title": "Phase 1 Safety Run-in Study and Phase 1b Randomized, Double Blinded, Placebo Controlled Trial",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -5208,10 +5512,12 @@
       "title": "Regulatory T Cells for Amyotrophic Lateral Sclerosis"
     },
     "NCT05716100": {
+      "brief_title": "A Randomized Study of XEN1101 Versus Placebo in Focal-Onset Seizures (X-TOLE3)",
       "completion_date": "2028-03",
       "enrollment": 360,
       "has_results": false,
       "last_update_post_date": "2026-11-02",
+      "official_title": "A Randomized, Double-blind, Placebo-Controlled, Multicenter Phase 3 Study to Evaluate the Safety, Tolerability, and Efficacy of XEN1101 as Adjunctive Therapy in Focal-Onset Seizures",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE3"
@@ -5222,10 +5528,12 @@
       "title": "A Randomized Study of XEN1101 Versus Placebo in Focal-Onset Seizures (X-TOLE3)"
     },
     "NCT05740813": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen F ABBV-CLS-7262",
       "completion_date": "2024-10-03",
       "enrollment": 310,
       "has_results": true,
       "last_update_post_date": "2025-11-14",
+      "official_title": "HEALEY ALS Platform Trial - Regimen F ABBV-CLS-7262",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -5237,10 +5545,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen F ABBV-CLS-7262"
     },
     "NCT05842941": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen G DNL343",
       "completion_date": "2024-10-29",
       "enrollment": 249,
       "has_results": true,
       "last_update_post_date": "2026-11-18",
+      "official_title": "HEALEY ALS Platform Trial - Regimen G DNL343",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -5252,10 +5562,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen G DNL343"
     },
     "NCT05866926": {
+      "brief_title": "Study to Investigate the Long-term Safety of FAB122 in Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-02-22",
       "enrollment": 201,
       "has_results": true,
       "last_update_post_date": "2025-03-04",
+      "official_title": "A Multicenter, Open-label Extension Study to Investigate the Long-term Safety of FAB122 in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -5266,10 +5578,12 @@
       "title": "Study to Investigate the Long-term Safety of FAB122 in Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT05882695": {
+      "brief_title": "Study of SPG302 in Healthy Volunteers and ALS Participants",
       "completion_date": "2025-06-27",
       "enrollment": 88,
       "has_results": false,
       "last_update_post_date": "2025-06-29",
+      "official_title": "A Phase 1/2a, Randomized, Double Blind, Placebo Controlled, Single and Multiple Dose Escalation Study in Healthy Volunteers and an Expansion Cohort in Adult Participants With Amyotrophic Lateral Sclerosis (ALS) to Evaluate Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of SPG302",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5280,10 +5594,12 @@
       "title": "Study of SPG302 in Healthy Volunteers and ALS Participants"
     },
     "NCT05959850": {
+      "brief_title": "A Double-blind Randomised, Placebo-controlled Clinical Trial to Test Ambroxol Treatment in ALS",
       "completion_date": "2024-12",
       "enrollment": 50,
       "has_results": false,
       "last_update_post_date": "2023-09-07",
+      "official_title": "AMBroxol Therapy for ALS (AMBALS) Trial: a Double-blind, Randomised, Placebo-controlled Phase 2 Clinical Trial of Ambroxol for ALS",
       "overall_status": "UNKNOWN",
       "phases": [
         "PHASE2"
@@ -5294,10 +5610,12 @@
       "title": "A Double-blind Randomised, Placebo-controlled Clinical Trial to Test Ambroxol Treatment in ALS"
     },
     "NCT05981040": {
+      "brief_title": "Efficacy, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ZYIL1 in Patients With Amyotrophic Lateral Sclerosis",
       "completion_date": "2024-06-26",
       "enrollment": 24,
       "has_results": false,
       "last_update_post_date": "2024-12-19",
+      "official_title": "A Phase 2, Proof-of-concept, Placebo Controlled, Randomized, Multi-centre, Double Blind Study of ZYIL1 to Evaluate the Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5308,10 +5626,12 @@
       "title": "Efficacy, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ZYIL1 in Patients With Amyotrophic Lateral Sclerosis"
     },
     "NCT06008249": {
+      "brief_title": "Platform Trial to Assess the Efficacy of Multiple Drugs in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2025-09-01",
       "enrollment": 88,
       "has_results": false,
       "last_update_post_date": "2026-05-13",
+      "official_title": "A Multi-arm, Adaptive, Group-sequential Trial NETwork to Evaluate Drug Efficacy in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -5319,13 +5639,15 @@
       "primary_completion_date": "2025-09-01",
       "sponsor": "Stichting TRICALS Foundation",
       "status": "TERMINATED",
-      "title": "A Multi-arm, Adaptive, Group-sequential Trial NETwork to Evaluate Drug Efficacy in Patients With Amyotrophic Lateral Sclerosis (ALS)"
+      "title": "Platform Trial to Assess the Efficacy of Multiple Drugs in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT06100276": {
+      "brief_title": "Safety, Tolerability, and Exploratory Efficacy Study of Intrathecally Administered Gene Therapy AMT-162 in Adult Participants With SOD1 Amyotrophic Lateral Sclerosis (SOD1-ALS)",
       "completion_date": "2031-11-30",
       "enrollment": 20,
       "has_results": false,
       "last_update_post_date": "2026-11-16",
+      "official_title": "A Phase 1/2, Multicenter, Single Ascending Dose Study to Evaluate the Safety, Tolerability, and Exploratory Efficacy of Intrathecally Administered Gene Therapy AMT-162 in Adult Participants With SOD1 Amyotrophic Lateral Sclerosis (SOD1-ALS).",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1",
@@ -5337,10 +5659,12 @@
       "title": "Safety, Tolerability, and Exploratory Efficacy Study of Intrathecally Administered Gene Therapy AMT-162 in Adult Participants With SOD1 Amyotrophic Lateral Sclerosis (SOD1-ALS)"
     },
     "NCT06126315": {
+      "brief_title": "Trial on the Biological and Clinical Effects of Acetyl-L-carnitine in ALS",
       "completion_date": "2027-09",
       "enrollment": 246,
       "has_results": false,
       "last_update_post_date": "2026-10-06",
+      "official_title": "A Randomized, Phase II/III Trial on the Biological and Clinical Effects of Acetyl-L-carnitine in ALS",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2",
@@ -5349,13 +5673,15 @@
       "primary_completion_date": "2027-04",
       "sponsor": "Mario Negri Institute for Pharmacological Research",
       "status": "RECRUITING",
-      "title": "A Randomized, Phase II/III Trial on the Biological and Clinical Effects of Acetyl-L-carnitine in ALS"
+      "title": "Trial on the Biological and Clinical Effects of Acetyl-L-carnitine in ALS"
     },
     "NCT06132893": {
+      "brief_title": "A Study to Determine if BHV-7000 is Effective and Safe in Adults With Refractory Focal Onset Epilepsy",
       "completion_date": "2026-12",
       "enrollment": 390,
       "has_results": false,
       "last_update_post_date": "2026-09-30",
+      "official_title": "A Phase 2/3 Multicenter, Randomized, Double-Blind, Placebo-Controlled, Study to Evaluate the Efficacy, Safety and Tolerability of BHV-7000 in Subjects With Refractory Focal Onset Epilepsy",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -5367,10 +5693,12 @@
       "title": "A Study to Determine if BHV-7000 is Effective and Safe in Adults With Refractory Focal Onset Epilepsy"
     },
     "NCT06177431": {
+      "brief_title": "An Open Label Extension Study of Monepantel in Individuals With Motor Neurone Disease",
       "completion_date": "2025-05-30",
       "enrollment": 12,
       "has_results": false,
       "last_update_post_date": "2025-06-04",
+      "official_title": "An Open Label Extension Study to Investigate the Long Term Safety, Tolerability And Efficacy of Oral Monepantel in Individuals With Motor Neurone Disease Who Previously Completed Study MON-2021-001",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5381,10 +5709,12 @@
       "title": "An Open Label Extension Study of Monepantel in Individuals With Motor Neurone Disease"
     },
     "NCT06205121": {
+      "brief_title": "Efficacy and Safety Study of OATD-01 in Patients With Active Pulmonary Sarcoidosis",
       "completion_date": "2027-09",
       "enrollment": 96,
       "has_results": false,
       "last_update_post_date": "2026-10-08",
+      "official_title": "A Randomized, Double-blind, Placebo-controlled, Multicenter Study to Assess the Efficacy and Safety of a 12-week Administration of OATD-01, an Oral Inhibitor of Chitinase-1 (CHIT1), for the Treatment of Active Pulmonary Sarcoidosis (the KITE Study)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -5395,10 +5725,12 @@
       "title": "Efficacy and Safety Study of OATD-01 in Patients With Active Pulmonary Sarcoidosis"
     },
     "NCT06215755": {
+      "brief_title": "A Study of VRG50635 in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2025-07-07",
       "enrollment": 54,
       "has_results": false,
       "last_update_post_date": "2025-12-15",
+      "official_title": "A Phase 1b, Open-Label, Multiple Ascending Dose, Multicenter Study of VRG50635 in Participants With Sporadic and Familial Amyotrophic Lateral Sclerosis Followed by Long-Term Treatment",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1"
@@ -5409,10 +5741,12 @@
       "title": "A Study of VRG50635 in Participants With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT06249867": {
+      "brief_title": "A Study to Assess the Safety, Tolerability, and Pharmacology of Darifenacin in Patients With ALS",
       "completion_date": "2027-11",
       "enrollment": 60,
       "has_results": false,
       "last_update_post_date": "2026-10-09",
+      "official_title": "A Randomized, Double-blind, Phase 2 Study to Assess the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of 15 mg of Darifenacin Daily in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -5423,10 +5757,12 @@
       "title": "A Study to Assess the Safety, Tolerability, and Pharmacology of Darifenacin in Patients With ALS"
     },
     "NCT06280079": {
+      "brief_title": "Ultra-high-caloric, Fatty Diet in ALS",
       "completion_date": "2028-04-05",
       "enrollment": 399,
       "has_results": false,
       "last_update_post_date": "2026-10-13",
+      "official_title": "Efficacy, Safety, and Tolerability of Ultra-high-caloric, Fatty Diet (UFD) in Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "NA"
@@ -5437,10 +5773,12 @@
       "title": "Ultra-high-caloric, Fatty Diet in ALS"
     },
     "NCT06286475": {
+      "brief_title": "A Study of VRG50635 in Healthy Volunteers",
       "completion_date": "2024-04-08",
       "enrollment": 22,
       "has_results": false,
       "last_update_post_date": "2025-12-15",
+      "official_title": "A Phase 1 Study of the Safety, Tolerability, and Pharmacokinetics of VRG50635 in Healthy Volunteers",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5451,10 +5789,12 @@
       "title": "A Study of VRG50635 in Healthy Volunteers"
     },
     "NCT06307301": {
+      "brief_title": "Study in ALS With Abatacept & IL-2",
       "completion_date": "2023-12-31",
       "enrollment": 5,
       "has_results": false,
       "last_update_post_date": "2026-04-22",
+      "official_title": "A Phase I Trial to Evaluate Safety and Tolerability of Abatacept Followed by Subcutaneous Interleukin-2 Administration in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5465,10 +5805,12 @@
       "title": "Study in ALS With Abatacept & IL-2"
     },
     "NCT06309966": {
+      "brief_title": "Study to Determine if BHV-7000 is Effective and Safe in Adults With Refractory Focal Onset Epilepsy",
       "completion_date": "2026-10",
       "enrollment": 390,
       "has_results": false,
       "last_update_post_date": "2026-08-13",
+      "official_title": "A Phase 2/3 Multicenter, Randomization, Double-Blind, Placebo-Controlled, Study to Evaluate the Efficacy, Safety and Tolerability of BHV-7000 in Subjects With Refractory Focal Onset Epilepsy",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -5480,10 +5822,12 @@
       "title": "Study to Determine if BHV-7000 is Effective and Safe in Adults With Refractory Focal Onset Epilepsy"
     },
     "NCT06344260": {
+      "brief_title": "Neural Stem Cell Treatment for Amyotrophic Lateral Sclerosis (STEMALS)",
       "completion_date": "2027-09",
       "enrollment": 30,
       "has_results": false,
       "last_update_post_date": "2024-04-03",
+      "official_title": "Neural Stem Cell Treatment for Amyotrophic Lateral Sclerosis: A Multicenter, Randomized Placebo Controlled and Biological Endpoints Clinical Trial",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -5491,13 +5835,15 @@
       "primary_completion_date": "2027-03",
       "sponsor": "Casa Sollievo della Sofferenza IRCCS",
       "status": "RECRUITING",
-      "title": "Neural Stem Cell Treatment for Amyotrophic Lateral Sclerosis: A Multicenter, Randomized Placebo Controlled and Biological Endpoints Clinical Trial"
+      "title": "Neural Stem Cell Treatment for Amyotrophic Lateral Sclerosis (STEMALS)"
     },
     "NCT06351592": {
+      "brief_title": "First in Human (FIH) Study of ALN-SOD in Adult Participants With Amyotrophic Lateral Sclerosis Associated With Mutation in the SOD1 Gene (SOD1-ALS)",
       "completion_date": "2032-03-21",
       "enrollment": 54,
       "has_results": false,
       "last_update_post_date": "2026-09-11",
+      "official_title": "First in Human Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Multiple Ascending Doses of Intrathecally Administered ALN-SOD in Participants With Amyotrophic Lateral Sclerosis and SOD1 Mutations",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -5506,13 +5852,15 @@
       "primary_completion_date": "2032-03-21",
       "sponsor": "Regeneron Pharmaceuticals",
       "status": "RECRUITING",
-      "title": "First in Human Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Multiple Ascending Doses of Intrathecally Administered ALN-SOD in Participants With Amyotrophic Lateral Sclerosis and SOD1 Mutations"
+      "title": "First in Human (FIH) Study of ALN-SOD in Adult Participants With Amyotrophic Lateral Sclerosis Associated With Mutation in the SOD1 Gene (SOD1-ALS)"
     },
     "NCT06365216": {
+      "brief_title": "ALS Phase II Study of NX210c",
       "completion_date": "2026-09-08",
       "enrollment": 83,
       "has_results": false,
       "last_update_post_date": "2026-11-06",
+      "official_title": "A Double-blind, Randomized, Placebo-controlled, Multicentric, Phase II Study in Adult Patients With Amyotrophic Lateral Sclerosis (ALS) to Assess Efficacy, Safety, Tolerability and Pharmacokinetics of Multiple Intravenous Infusions of NX210c",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5523,10 +5871,12 @@
       "title": "ALS Phase II Study of NX210c"
     },
     "NCT06392126": {
+      "brief_title": "Personalized Antisense Oligonucleotide Therapy for A Single Participant With CHCHD10 ALS",
       "completion_date": "2027-04",
       "enrollment": 1,
       "has_results": false,
       "last_update_post_date": "2026-07-13",
+      "official_title": "An Open-label Study of an Experimental Antisense Oligonucleotide Treatment for a Single Participant With Amyotrophic Lateral Sclerosis (ALS) Due to a Pathogenic Variant in CHCHD10",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1",
@@ -5535,13 +5885,15 @@
       "primary_completion_date": "2027-04",
       "sponsor": "n-Lorem Foundation",
       "status": "ACTIVE_NOT_RECRUITING",
-      "title": "An Open-label Study of an Experimental Antisense Oligonucleotide Treatment for a Single Participant With Amyotrophic Lateral Sclerosis (ALS) Due to a Pathogenic Variant in CHCHD10"
+      "title": "Personalized Antisense Oligonucleotide Therapy for A Single Participant With CHCHD10 ALS"
     },
     "NCT06398808": {
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of ZYIL1 Oral Capsules for the Treatment of Patients With Mild to Moderately Active Ulcerative Colitis Resistant or Intolerant to Oral Aminosalicylates",
       "completion_date": "2024-11-28",
       "enrollment": 24,
       "has_results": false,
       "last_update_post_date": "2024-12-20",
+      "official_title": "A Randomised, Double Blind, Parallel, Interventional Phase IIa Proof of Concept Trial to Evaluate the Efficacy and Safety of ZYIL1 for the Treatment of Patients With Mild to Moderately Active Ulcerative Colitis Resistant or Intolerant to Oral Aminosalicylates",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5552,10 +5904,12 @@
       "title": "A Study to Evaluate the Efficacy and Safety of ZYIL1 Oral Capsules for the Treatment of Patients With Mild to Moderately Active Ulcerative Colitis Resistant or Intolerant to Oral Aminosalicylates"
     },
     "NCT06408727": {
+      "brief_title": "Intermediate Expanded Access Protocol CNMAu8.EAP04",
       "completion_date": null,
       "enrollment": null,
       "has_results": false,
       "last_update_post_date": "2026-04-07",
+      "official_title": "An Intermediate Expanded Access Protocol With CNM-Au8 for Amyotrophic Lateral Sclerosis for NIH Grant RFA-NS-23-012",
       "overall_status": "TEMPORARILY_NOT_AVAILABLE",
       "phases": [],
       "primary_completion_date": null,
@@ -5564,10 +5918,12 @@
       "title": "Intermediate Expanded Access Protocol CNMAu8.EAP04"
     },
     "NCT06419582": {
+      "brief_title": "BHV-7000 Acute Treatment of Bipolar Mania",
       "completion_date": "2025-01-30",
       "enrollment": 274,
       "has_results": false,
       "last_update_post_date": "2025-12-16",
+      "official_title": "A Phase 2/3, Multicenter, Inpatient, Placebo-Controlled, Double-blind Trial of BHV-7000 for the Acute Treatment of Manic Episodes, With or Without Mixed Features, Associated With Bipolar I Disorder",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2",
@@ -5579,10 +5935,12 @@
       "title": "BHV-7000 Acute Treatment of Bipolar Mania"
     },
     "NCT06419608": {
+      "brief_title": "Efficacy and Safety Study of BHV-7000 Monotherapy in Major Depression",
       "completion_date": "2025-11-07",
       "enrollment": 336,
       "has_results": false,
       "last_update_post_date": "2026-10-14",
+      "official_title": "A Phase 2 Multicenter, Randomized, Double-blind, Placebo-controlled, Study to Evaluate the Efficacy and Safety of BHV-7000 Monotherapy in Major Depressive Disorder",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5593,10 +5951,12 @@
       "title": "Efficacy and Safety Study of BHV-7000 Monotherapy in Major Depression"
     },
     "NCT06436742": {
+      "brief_title": "A Phase 1b Study to Investigate Safety and Tolerability of ARGX-119 in Adult Participants With DOK7-Congenital Myasthenic Syndromes (CMS)",
       "completion_date": "2028-01-24",
       "enrollment": 15,
       "has_results": false,
       "last_update_post_date": "2026-07-24",
+      "official_title": "A Phase 1b, Double-Blinded, Randomized, Placebo-Controlled Study to Assess the Safety, Tolerability, Pharmacokinetics, Immunogenicity, and Efficacy of ARGX-119 in Adult Participants With DOK7-Congenital Myasthenic Syndromes",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -5607,10 +5967,12 @@
       "title": "A Phase 1b Study to Investigate Safety and Tolerability of ARGX-119 in Adult Participants With DOK7-Congenital Myasthenic Syndromes (CMS)"
     },
     "NCT06441682": {
+      "brief_title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2026-08-12",
       "enrollment": 60,
       "has_results": false,
       "last_update_post_date": "2026-09-15",
+      "official_title": "A Phase 2a, Double-Blinded, Randomized, Placebo-Controlled, and Active-Treatment Extension Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of ARGX-119 in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -5621,10 +5983,12 @@
       "title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT06453668": {
+      "brief_title": "A Study of TCD601 (Siplizumab) in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients",
       "completion_date": "2026-07-02",
       "enrollment": 7,
       "has_results": false,
       "last_update_post_date": "2026-07-17",
+      "official_title": "A 52-week, Phase 1 Safety, Pharmacokinetic and Pharmacodynamic Trial of Siplizumab in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients (AURORA)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1"
@@ -5632,13 +5996,15 @@
       "primary_completion_date": "2026-07-02",
       "sponsor": "ITB-Med LLC",
       "status": "TERMINATED",
-      "title": "A 52-week, Phase 1 Safety, Pharmacokinetic and Pharmacodynamic Trial of Siplizumab in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients (AURORA)"
+      "title": "A Study of TCD601 (Siplizumab) in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients"
     },
     "NCT06510816": {
+      "brief_title": "A Study Investigating the Efficacy and Safety of Intravitreal (IVT) Injections of Vonaprument (Formerly ANX007) in Participants With Dry Age-Related Macular Degeneration (AMD) With Geographic Atrophy (GA)",
       "completion_date": "2027-07-31",
       "enrollment": 659,
       "has_results": false,
       "last_update_post_date": "2026-10-06",
+      "official_title": "A Phase 3, Multicenter, Randomized, Parallel-Group, Double-Masked, 2-Arm, Sham Controlled Study of the Efficacy, Safety, and Tolerability of ANX007 (Vonaprument) Administered by Intravitreal Injection in Participants With Dry Age-Related Macular Degeneration With Geographic Atrophy",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE3"
@@ -5649,10 +6015,12 @@
       "title": "A Study Investigating the Efficacy and Safety of Intravitreal (IVT) Injections of Vonaprument (Formerly ANX007) in Participants With Dry Age-Related Macular Degeneration (AMD) With Geographic Atrophy (GA)"
     },
     "NCT06527222": {
+      "brief_title": "A Study of Ranolazine in ALS",
       "completion_date": "2028-07",
       "enrollment": 72,
       "has_results": false,
       "last_update_post_date": "2026-11-18",
+      "official_title": "Ranolazine in ALS: Safety, and Effect on Cramps, Function and Quality of Life.",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -5663,10 +6031,12 @@
       "title": "A Study of Ranolazine in ALS"
     },
     "NCT06532396": {
+      "brief_title": "A Study Evaluating Multiple Ascending Doses of QRL-101 in Healthy Participants",
       "completion_date": "2024-12-20",
       "enrollment": 60,
       "has_results": false,
       "last_update_post_date": "2025-02-14",
+      "official_title": "A Randomized, Placebo-Controlled, Double-Blind, Multiple Ascending Dose, Phase 1 Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of QRL-101 in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5677,10 +6047,12 @@
       "title": "A Study Evaluating Multiple Ascending Doses of QRL-101 in Healthy Participants"
     },
     "NCT06556173": {
+      "brief_title": "Phase 2a Study of VTX3232 in Parkinson's Disease",
       "completion_date": "2025-04-04",
       "enrollment": 11,
       "has_results": false,
       "last_update_post_date": "2026-04-15",
+      "official_title": "A Phase 2a, Single Site, Open-Label Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of VTX3232 in Participants With Early-Stage Parkinson's Disease",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5691,10 +6063,12 @@
       "title": "Phase 2a Study of VTX3232 in Parkinson's Disease"
     },
     "NCT06643481": {
+      "brief_title": "A Clinical Trial to Learn About the Effects of VHB937 in People With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2026-11-06",
       "enrollment": 251,
       "has_results": false,
       "last_update_post_date": "2026-12-04",
+      "official_title": "A Phase 2, Randomized, Double-blind, Placebo-controlled Parallel Group Study of VHB937 in Amyotrophic Lateral Sclerosis (ALS) Over 40 Weeks Followed by an Open Label Extension (ASTRALS)",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
@@ -5702,13 +6076,15 @@
       "primary_completion_date": "2026-06-23",
       "sponsor": "Novartis Pharmaceuticals",
       "status": "TERMINATED",
-      "title": "A Phase 2, Randomized, Double-blind, Placebo-controlled Parallel Group Study of VHB937 in Amyotrophic Lateral Sclerosis (ALS) Over 40 Weeks Followed by an Open Label Extension (ASTRALS)"
+      "title": "A Clinical Trial to Learn About the Effects of VHB937 in People With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT06658977": {
+      "brief_title": "RolloverTreatment With Triumeq for People With ALS Following the Lighthouse II Trial",
       "completion_date": "2025-06-03",
       "enrollment": 12,
       "has_results": false,
       "last_update_post_date": "2025-06-08",
+      "official_title": "Open Label Rollover Study of Triumeq in Patients With Amyotrophic Lateral Sclerosis (ALS) Following the Lighthouse II Trial",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
@@ -5719,10 +6095,12 @@
       "title": "RolloverTreatment With Triumeq for People With ALS Following the Lighthouse II Trial"
     },
     "NCT06665165": {
+      "brief_title": "AMX0114 in Adult Participants With Amyotrophic Lateral Sclerosis",
       "completion_date": "2027-10",
       "enrollment": 48,
       "has_results": false,
       "last_update_post_date": "2026-04-14",
+      "official_title": "Phase 1, Randomized, Double-blind, Placebo-controlled, Multiple Ascending Dose Study to Evaluate Safety, Tolerability, PK and PD of Antisense Oligonucleotide AMX0114 Administered to Adult Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -5733,10 +6111,12 @@
       "title": "AMX0114 in Adult Participants With Amyotrophic Lateral Sclerosis"
     },
     "NCT06681441": {
+      "brief_title": "A 3-way Cross-over Study on the Effects of QRL-101 on Transcranial Magnetic Stimulation and Nerve Excitability in Healthy Participants",
       "completion_date": "2024-12-24",
       "enrollment": 24,
       "has_results": false,
       "last_update_post_date": "2025-03-25",
+      "official_title": "A Phase I, Randomized, Double-blind, Placebo-controlled, 3-way Cross-over Study to Assess the Pharmacodynamic Effects of Two-dose Levels of QRL-101 on Transcranial Magnetic Stimulation and Nerve Excitability Threshold Tracking in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5747,10 +6127,12 @@
       "title": "A 3-way Cross-over Study on the Effects of QRL-101 on Transcranial Magnetic Stimulation and Nerve Excitability in Healthy Participants"
     },
     "NCT06681610": {
+      "brief_title": "Testing Pulse Stimulation to Improve Motor Function in People With ALS: A Pilot Study",
       "completion_date": "2026-12",
       "enrollment": 50,
       "has_results": false,
       "last_update_post_date": "2024-11-08",
+      "official_title": "Modulation of the Motor Pathway by Transcranial Pulse Stimulation in People With ALS: a Pilot Randomized Trial",
       "overall_status": "RECRUITING",
       "phases": [
         "NA"
@@ -5761,10 +6143,12 @@
       "title": "Testing Pulse Stimulation to Improve Motor Function in People With ALS: A Pilot Study"
     },
     "NCT06714396": {
+      "brief_title": "A Study Exploring the PK/PD Relationship of QRL-101 in Adults With ALS",
       "completion_date": "2025-08-22",
       "enrollment": 12,
       "has_results": false,
       "last_update_post_date": "2025-09-02",
+      "official_title": "A Randomized, Placebo-Controlled, Double-Blind, Single-Dose, Phase 1 Study to Explore the PK/PD Relationship of QRL-101 in People Living With ALS",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5775,10 +6159,12 @@
       "title": "A Study Exploring the PK/PD Relationship of QRL-101 in Adults With ALS"
     },
     "NCT06769620": {
+      "brief_title": "A First in Human Study of ORT247 in Healthy Volunteers",
       "completion_date": "2023-10-24",
       "enrollment": 44,
       "has_results": false,
       "last_update_post_date": "2025-01-15",
+      "official_title": "A Phase 1, Randomized, Double-blind, Placebo-Controlled, Single-Ascending-Dose Study to Evaluate the Safety, Tolerability, Immunogenicity, and Pharmacokinetics of Intravenous ORT247 in Healthy Volunteers",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5789,10 +6175,12 @@
       "title": "A First in Human Study of ORT247 in Healthy Volunteers"
     },
     "NCT06834269": {
+      "brief_title": "Transcranial Static Magnetic Stimulation (tSMS) and Potential Theranostic Biomarkers in Amyotrophic Lateral Sclerosis.",
       "completion_date": "2027-12-31",
       "enrollment": 60,
       "has_results": false,
       "last_update_post_date": "2026-09-18",
+      "official_title": "Efficacy of Transcranial Static Magnetic Field Stimulation (tSMS) and Potential Theranostic Biomarkers in Amyotrophic Lateral Sclerosis (ALS).",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "NA"
@@ -5803,10 +6191,12 @@
       "title": "Transcranial Static Magnetic Stimulation (tSMS) and Potential Theranostic Biomarkers in Amyotrophic Lateral Sclerosis."
     },
     "NCT06877624": {
+      "brief_title": "A Study Evaluating the Pharmacokinetics of Three QRL-101 Formulations in Healthy Participants",
       "completion_date": "2025-05-15",
       "enrollment": 25,
       "has_results": false,
       "last_update_post_date": "2025-08-26",
+      "official_title": "A Randomized, Open-Label, Single Dose, Cross-Over Study to Evaluate the Pharmacokinetics of Three QRL-101 Formulations in a Fasted Condition or in the Presence of a High Fat Meal in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5817,10 +6207,12 @@
       "title": "A Study Evaluating the Pharmacokinetics of Three QRL-101 Formulations in Healthy Participants"
     },
     "NCT06891716": {
+      "brief_title": "[18F]ACI-19626 PET in TDP-43 Proteinopathies",
       "completion_date": "2026-11",
       "enrollment": 45,
       "has_results": false,
       "last_update_post_date": "2026-08-26",
+      "official_title": "Phase 1 Study to Evaluate [18F]ACI-19626 as a Potential PET Radioligand for Imaging TDP-43 Inclusions in the Brain of Patients With Suspected TDP-43 Proteinopathies Compared With Healthy Controls",
       "overall_status": "RECRUITING",
       "phases": [
         "EARLY_PHASE1"
@@ -5828,13 +6220,15 @@
       "primary_completion_date": "2026-11",
       "sponsor": "AC Immune SA",
       "status": "RECRUITING",
-      "title": "Phase 1 Study to Evaluate [18F]ACI-19626 as a Potential PET Radioligand for Imaging TDP-43 Inclusions in the Brain of Patients With Suspected TDP-43 Proteinopathies Compared With Healthy Controls"
+      "title": "[18F]ACI-19626 PET in TDP-43 Proteinopathies"
     },
     "NCT06903286": {
+      "brief_title": "Extension Study of Participants From SPG302-ALS-001",
       "completion_date": "2025-08-31",
       "enrollment": 0,
       "has_results": false,
       "last_update_post_date": "2026-11-25",
+      "official_title": "An Open-label Extension of SPG302-ALS-001 Study to Evaluate the Long-term Safety and Efficacy of Daily Oral SPG302 Treatment in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "WITHDRAWN",
       "phases": [
         "PHASE2"
@@ -5845,10 +6239,12 @@
       "title": "Extension Study of Participants From SPG302-ALS-001"
     },
     "NCT06976268": {
+      "brief_title": "A Study to Determine if BHV-8000 is Effective, Safe and Tolerable as a Treatment for Adults Living With Early Parkinson's Disease",
       "completion_date": "2028-09",
       "enrollment": 550,
       "has_results": false,
       "last_update_post_date": "2026-11-20",
+      "official_title": "A Phase 2/3, Double-Blind, Placebo-Controlled Study of BHV-8000 in Participants With Early Parkinson's Disease",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2",
@@ -5860,10 +6256,12 @@
       "title": "A Study to Determine if BHV-8000 is Effective, Safe and Tolerable as a Treatment for Adults Living With Early Parkinson's Disease"
     },
     "NCT07006571": {
+      "brief_title": "At-home Treatment With Cortico-spinal tDCS for Amyotrophic Lateral Sclerosis",
       "completion_date": "2029-09-30",
       "enrollment": 40,
       "has_results": false,
       "last_update_post_date": "2026-11-24",
+      "official_title": "Evaluation of the Efficacy of Home-based Transcranial Direct Current Stimulation on Physical Function in Patients With Amyotrophic Lateral Sclerosis: a Randomized, Controlled Clinical Trial",
       "overall_status": "RECRUITING",
       "phases": [
         "NA"
@@ -5874,10 +6272,12 @@
       "title": "At-home Treatment With Cortico-spinal tDCS for Amyotrophic Lateral Sclerosis"
     },
     "NCT07023835": {
+      "brief_title": "Usnoflast Neuromuscular Investigation for Treatment Efficacy in Amyotrophic Lateral Sclerosis",
       "completion_date": "2028-10",
       "enrollment": 240,
       "has_results": false,
       "last_update_post_date": "2026-11-27",
+      "official_title": "A Phase 2b, Randomized, Double-blind, Placebo-controlled, Parallel-group, Multicenter Study to Evaluate the Efficacy, Safety, Pharmacokinetics, and Pharmacodynamics of Usnoflast Administered to Adult Subjects With ALS",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2"
@@ -5888,10 +6288,12 @@
       "title": "Usnoflast Neuromuscular Investigation for Treatment Efficacy in Amyotrophic Lateral Sclerosis"
     },
     "NCT07047209": {
+      "brief_title": "Trial of Oral Digoxin in Individuals With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2026-05-13",
       "enrollment": 41,
       "has_results": false,
       "last_update_post_date": "2026-07-30",
+      "official_title": "A Phase 2a Biomarker-Driven Trial of Oral Digoxin in Individuals With Amyotrophic Lateral Sclerosis (ALS) - The Acacia Trial, an ALS MyMatch Trial",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE2"
@@ -5899,13 +6301,15 @@
       "primary_completion_date": "2026-04-13",
       "sponsor": "Massachusetts General Hospital",
       "status": "COMPLETED",
-      "title": "A Phase 2a Biomarker-Driven Trial of Oral Digoxin in Individuals With Amyotrophic Lateral Sclerosis (ALS) - The Acacia Trial, an ALS MyMatch Trial"
+      "title": "Trial of Oral Digoxin in Individuals With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07050316": {
+      "brief_title": "Intranasal Administration of Dodecyl Creatine Ester (CBT101) in Healthy Male Subjects",
       "completion_date": "2025-09-26",
       "enrollment": 48,
       "has_results": false,
       "last_update_post_date": "2026-03-27",
+      "official_title": "A Phase 1, Randomized, Double-Blinded, Placebo-Controlled Study to Evaluate the Safety, Tolerability,and Pharmacokinetics of Single and Multiple Ascending Doses of CBT101 Given Intranasally in Healthy Male Subjects",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -5916,10 +6320,12 @@
       "title": "Intranasal Administration of Dodecyl Creatine Ester (CBT101) in Healthy Male Subjects"
     },
     "NCT07082192": {
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of Different Doses of CB03-154 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2027-10",
       "enrollment": 240,
       "has_results": false,
       "last_update_post_date": "2026-09-22",
+      "official_title": "A Multicenter, Randomized, Double-blind, Placebo-controlled Phase II/III Adaptive Clinical Study and Open-label Extension Study to Evaluate the Efficacy and Safety of Different Doses of CB03-154 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2",
@@ -5928,13 +6334,15 @@
       "primary_completion_date": "2027-09-30",
       "sponsor": "Shanghai Zhimeng Biopharma, Inc.",
       "status": "RECRUITING",
-      "title": "A Multicenter, Randomized, Double-blind, Placebo-controlled Phase II/III Adaptive Clinical Study and Open-label Extension Study to Evaluate the Efficacy and Safety of Different Doses of CB03-154 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)"
+      "title": "A Study to Evaluate the Efficacy and Safety of Different Doses of CB03-154 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07088159": {
+      "brief_title": "Intermediate-size Patient Population Expanded Access Protocol",
       "completion_date": null,
       "enrollment": null,
       "has_results": false,
       "last_update_post_date": "2026-09-25",
+      "official_title": "Intermediate-size Patient Population Expanded Access Protocol for Tazbentetol in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "AVAILABLE",
       "phases": [],
       "primary_completion_date": null,
@@ -5943,10 +6351,12 @@
       "title": "Intermediate-size Patient Population Expanded Access Protocol"
     },
     "NCT07100119": {
+      "brief_title": "A Study of LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis",
       "completion_date": "2027-09",
       "enrollment": 36,
       "has_results": false,
       "last_update_post_date": "2026-11-05",
+      "official_title": "A Multiple Ascending Dose Phase 1 Study to Assess the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of Intrathecally Administered LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -5957,10 +6367,12 @@
       "title": "A Study of LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis"
     },
     "NCT07142291": {
+      "brief_title": "PHENOGENE-1A (Cromolyn) Treatment in Patients With Mild to Moderate ALS",
       "completion_date": "2027-06",
       "enrollment": 105,
       "has_results": false,
       "last_update_post_date": "2026-12-01",
+      "official_title": "A Phase IIB Randomized, Double-Blind, Placebo-Controlled, Multi-Dose Study to Evaluate the Effects of PHENOGENE-1A (Cromolyn) as an Adjuvant Treatment in Subjects With Mild to Moderate Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2"
@@ -5968,13 +6380,15 @@
       "primary_completion_date": "2027-03",
       "sponsor": "PhenoNet, Inc.",
       "status": "ACTIVE_NOT_RECRUITING",
-      "title": "A Phase IIB Randomized, Double-Blind, Placebo-Controlled, Multi-Dose Study to Evaluate the Effects of PHENOGENE-1A (Cromolyn) as an Adjuvant Treatment in Subjects With Mild to Moderate Amyotrophic Lateral Sclerosis (ALS)"
+      "title": "PHENOGENE-1A (Cromolyn) Treatment in Patients With Mild to Moderate ALS"
     },
     "NCT07161999": {
+      "brief_title": "Study of COYA 302 for the Treatment of ALS",
       "completion_date": "2027-10",
       "enrollment": 120,
       "has_results": false,
       "last_update_post_date": "2026-10-13",
+      "official_title": "Phase 2/3, Randomized, Double-Blind, Placebo-Controlled, Multi-Center, 24-Week Study With Additional 24-Week Blinded Active Extension and Open Label Extension to Evaluate the Safety and Efficacy of COYA 302 for the Treatment of Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -5986,10 +6400,12 @@
       "title": "Study of COYA 302 for the Treatment of ALS"
     },
     "NCT07174492": {
+      "brief_title": "Efficacy and Safety of Masitinib in Combination With SoC Versus Placebo in the Treatment of ALS Patients",
       "completion_date": "2029-12-31",
       "enrollment": 412,
       "has_results": false,
       "last_update_post_date": "2025-10-03",
+      "official_title": "A Prospective, Multicenter, Randomised, Double-blind, Placebo-controlled, Parallel Groups, Phase 3 Trial to Compare the Efficacy and Safety of Masitinib in Combination With Standard of Care Versus Placebo in Combination With Standard of Care in the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE3"
@@ -6000,10 +6416,12 @@
       "title": "Efficacy and Safety of Masitinib in Combination With SoC Versus Placebo in the Treatment of ALS Patients"
     },
     "NCT07191912": {
+      "brief_title": "Confirmatory Study of Govorestat in CMT-SORD",
       "completion_date": "2029-01",
       "enrollment": 0,
       "has_results": false,
       "last_update_post_date": "2026-05-29",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Long-Term Clinical Benefit of Govorestat in Patients With Charcot-Marie-Tooth-Sorbitol Dehydrogenase Deficiency (CMT-SORD)",
       "overall_status": "WITHDRAWN",
       "phases": [
         "PHASE3"
@@ -6014,10 +6432,12 @@
       "title": "Confirmatory Study of Govorestat in CMT-SORD"
     },
     "NCT07193953": {
+      "brief_title": "Intravenous Immunoglobulin (IVIG) and Blood-Brain Barrier Disruption in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2027-05-30",
       "enrollment": 6,
       "has_results": false,
       "last_update_post_date": "2026-11-19",
+      "official_title": "Targeting Neuroinflammation With Enhanced Delivery of Intravenous Immunoglobulin to the Motor Cortex Using Next Generation Dome Helmet Focused Ultrasound in Amyotrophic Lateral Sclerosis: A Phase I, Open Label Trial",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE1"
@@ -6028,10 +6448,12 @@
       "title": "Intravenous Immunoglobulin (IVIG) and Blood-Brain Barrier Disruption in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07204977": {
+      "brief_title": "Acamprosate in C9orf72 Hexanucleotide Repeat Expansion Amyotrophic Lateral Sclerosis (ACALS)",
       "completion_date": "2028-09-30",
       "enrollment": 30,
       "has_results": false,
       "last_update_post_date": "2026-11-27",
+      "official_title": "Acamprosate in C9orf72 Hexanucleotide Repeat Expansion Amyotrophic Lateral Sclerosis (ACALS)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -6042,22 +6464,26 @@
       "title": "Acamprosate in C9orf72 Hexanucleotide Repeat Expansion Amyotrophic Lateral Sclerosis (ACALS)"
     },
     "NCT07259980": {
+      "brief_title": "A Study to Learn More About the Long-Term Safety of Tofersen (Qalsody) in Participants With Superoxide Dismutase 1 (SOD-1) Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2033-12-30",
       "enrollment": 125,
       "has_results": false,
       "last_update_post_date": "2026-04-09",
+      "official_title": "An Observational Registry-Based Study to Evaluate the Long-Term Safety of Tofersen in People With SOD1-ALS",
       "overall_status": "RECRUITING",
       "phases": [],
       "primary_completion_date": "2033-12-30",
       "sponsor": "Biogen",
       "status": "RECRUITING",
-      "title": "An Observational Registry-Based Study to Evaluate the Long-Term Safety of Tofersen in People With SOD1-ALS"
+      "title": "A Study to Learn More About the Long-Term Safety of Tofersen (Qalsody) in Participants With Superoxide Dismutase 1 (SOD-1) Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07260877": {
+      "brief_title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 2a Study With an Open-Label Extension Evaluating the Efficacy and Safety of VENT-03 in Adult Participants With Active Cutaneous Lupus Erythematosus With or Without Systemic Lupus Erythematosus",
       "completion_date": "2027-03",
       "enrollment": 24,
       "has_results": false,
       "last_update_post_date": "2026-11-02",
+      "official_title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 2a Study With an Open-Label Extension Evaluating the Efficacy and Safety of VENT-03 in Adult Participants With Active Cutaneous Lupus Erythematosus With or Without Systemic Lupus Erythematosus",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2"
@@ -6068,10 +6494,12 @@
       "title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 2a Study With an Open-Label Extension Evaluating the Efficacy and Safety of VENT-03 in Adult Participants With Active Cutaneous Lupus Erythematosus With or Without Systemic Lupus Erythematosus"
     },
     "NCT07287397": {
+      "brief_title": "Study is to Assess the Safety and Tolerability of VTx-002 in Participants With ALS",
       "completion_date": "2027-10-15",
       "enrollment": 36,
       "has_results": false,
       "last_update_post_date": "2026-11-13",
+      "official_title": "Phase 1/2 Investigation of Novel Experimental Regimen in Amyotrophic Lateral Sclerosis (Pioneer-ALS): An Open-Label, Uncontrolled, Multicenter Study to Assess the Safety and Tolerability of Two Doses of VTx-002",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6080,13 +6508,15 @@
       "primary_completion_date": "2027-10-15",
       "sponsor": "Vector Y Therapeutics",
       "status": "RECRUITING",
-      "title": "Phase 1/2 Investigation of Novel Experimental Regimen in Amyotrophic Lateral Sclerosis (Pioneer-ALS): An Open-Label, Uncontrolled, Multicenter Study to Assess the Safety and Tolerability of Two Doses of VTx-002"
+      "title": "Study is to Assess the Safety and Tolerability of VTx-002 in Participants With ALS"
     },
     "NCT07290062": {
+      "brief_title": "A Study to Investigate the Safety and Pharmacodynamics of a Single Intrathecal Injection (IT) of INS1202 in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2030-03-31",
       "enrollment": 23,
       "has_results": false,
       "last_update_post_date": "2026-11-10",
+      "official_title": "A Phase 1, Multicenter, Open-label, Dose-Finding Study to Investigate the Safety and Pharmacodynamics of a Single Intrathecal Injection of INS1202 in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -6094,13 +6524,15 @@
       "primary_completion_date": "2030-03-31",
       "sponsor": "Insmed Gene Therapy LLC",
       "status": "RECRUITING",
-      "title": "A Phase 1, Multicenter, Open-label, Dose-Finding Study to Investigate the Safety and Pharmacodynamics of a Single Intrathecal Injection of INS1202 in Patients With Amyotrophic Lateral Sclerosis"
+      "title": "A Study to Investigate the Safety and Pharmacodynamics of a Single Intrathecal Injection (IT) of INS1202 in Participants With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07321860": {
+      "brief_title": "This Study Evaluates the Safety, Target Engagement, and Preliminary Efficacy of Galunisertib (TGF-βR1/ALK5 Inhibitor)Combined With Nerandomilast (PDE4 Inhibitor) in GREM2-positive ALS, a Biomarker-defined Subgroup Hypothesized to Reflect Heightened TGF-β/SMAD-driven Astrocytic and Fibrotic Signaling",
       "completion_date": "2028-01-01",
       "enrollment": 60,
       "has_results": false,
       "last_update_post_date": "2026-01-07",
+      "official_title": "Randomized, Double-Blind, Placebo-Controlled Phase 2a Study of Partial TGF-βR1 (ALK5) Inhibition With Galunisertib Combined With PDE4 Inhibition With Nerandomilast in GREM2-Positive ALS",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE2",
@@ -6112,10 +6544,12 @@
       "title": "This Study Evaluates the Safety, Target Engagement, and Preliminary Efficacy of Galunisertib (TGF-βR1/ALK5 Inhibitor)Combined With Nerandomilast (PDE4 Inhibitor) in GREM2-positive ALS, a Biomarker-defined Subgroup Hypothesized to Reflect Heightened TGF-β/SMAD-driven Astrocytic and Fibrotic Signaling"
     },
     "NCT07322003": {
+      "brief_title": "Pridopidine Phase 3 Study to Evaluate Efficacy and Safety in ALS",
       "completion_date": "2029-03",
       "enrollment": 500,
       "has_results": false,
       "last_update_post_date": "2026-11-17",
+      "official_title": "A Phase 3, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Efficacy and Safety of Pridopidine in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE3"
@@ -6126,10 +6560,12 @@
       "title": "Pridopidine Phase 3 Study to Evaluate Efficacy and Safety in ALS"
     },
     "NCT07325591": {
+      "brief_title": "Efficacy and Safety of Tazbentetol in ALS Participants",
       "completion_date": "2028-03-01",
       "enrollment": 430,
       "has_results": false,
       "last_update_post_date": "2026-09-10",
+      "official_title": "A Phase 2B/3, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Efficacy and Safety of Tazbentetol in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE2",
@@ -6141,10 +6577,12 @@
       "title": "Efficacy and Safety of Tazbentetol in ALS Participants"
     },
     "NCT07369076": {
+      "brief_title": "A Clinical Trial to Evaluate NB-4746 in Participants With Amyotrophic Lateral Sclerosis.",
       "completion_date": "2028-02",
       "enrollment": 80,
       "has_results": false,
       "last_update_post_date": "2026-09-17",
+      "official_title": "A Phase 1b/2 Study to Evaluate NB-4746 in Participants With Amyotrophic Lateral Sclerosis.",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6156,10 +6594,12 @@
       "title": "A Clinical Trial to Evaluate NB-4746 in Participants With Amyotrophic Lateral Sclerosis."
     },
     "NCT07410806": {
+      "brief_title": "HEALEY ALS Platform Trial - Regimen I NUZ-001",
       "completion_date": "2028-08-01",
       "enrollment": 240,
       "has_results": false,
       "last_update_post_date": "2026-07-20",
+      "official_title": "HEALEY ALS Platform Trial - Regimen I NUZ-001",
       "overall_status": "ACTIVE_NOT_RECRUITING",
       "phases": [
         "PHASE2",
@@ -6171,10 +6611,12 @@
       "title": "HEALEY ALS Platform Trial - Regimen I NUZ-001"
     },
     "NCT07414212": {
+      "brief_title": "Evaluation of the Combined Therapy of EH-301 and N-acetylcysteine Together With Riluzole in Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2027-11-25",
       "enrollment": 90,
       "has_results": false,
       "last_update_post_date": "2026-02-17",
+      "official_title": "A Phase II, Single-center, Randomized Double Blind, Placebo Controlled Study to Evaluate the Effect of the Combined Therapy of EH-301 and N-acetylcysteine Together With Riluzole in Ambulant Patients Diagnosed With Amyotrophic Lateral Sclerosis (ALS)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6186,10 +6628,12 @@
       "title": "Evaluation of the Combined Therapy of EH-301 and N-acetylcysteine Together With Riluzole in Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07421778": {
+      "brief_title": "A Multiple Ascending Dose Study Evaluating the Safety and Tolerability of a Novel Formulation of QRL-101 in Healthy Participants",
       "completion_date": "2026-08-31",
       "enrollment": 48,
       "has_results": false,
       "last_update_post_date": "2026-10-06",
+      "official_title": "A Randomized, Placebo-Controlled, Double-Blind, Multiple Ascending Dose Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of a Novel Formulation of QRL-101 in Healthy Participants",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -6200,10 +6644,12 @@
       "title": "A Multiple Ascending Dose Study Evaluating the Safety and Tolerability of a Novel Formulation of QRL-101 in Healthy Participants"
     },
     "NCT07442149": {
+      "brief_title": "An Investigational Study to Evaluate the Safety and Tolerability of Single and Multiple Ascending Doses of A-005",
       "completion_date": "2024-12-18",
       "enrollment": 135,
       "has_results": false,
       "last_update_post_date": "2026-03-02",
+      "official_title": "A Phase 1 Study to Assess the Safety, Tolerability, and Pharmacokinetics of Single and Multiple Ascending Doses of A-005 in Healthy Adult Subjects",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE1"
@@ -6214,10 +6660,12 @@
       "title": "An Investigational Study to Evaluate the Safety and Tolerability of Single and Multiple Ascending Doses of A-005"
     },
     "NCT07571174": {
+      "brief_title": "A Substudy of LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis",
       "completion_date": "2029-06",
       "enrollment": 32,
       "has_results": false,
-      "last_update_post_date": "2026-11-25",
+      "last_update_post_date": "2026-12-04",
+      "official_title": "A Study of Long-Term Safety, Tolerability, and Clinical Outcomes of Intrathecally Administered LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis: A Multicenter, Open-Label, Long-Term Extension of Study J6I-MC-OWAA",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -6228,10 +6676,12 @@
       "title": "A Substudy of LY4256984 in Participants With Sporadic Amyotrophic Lateral Sclerosis"
     },
     "NCT07571200": {
+      "brief_title": "A Master Protocol (OLMP): A Study of LY4256984 in Participants With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2029-06",
       "enrollment": 32,
       "has_results": false,
       "last_update_post_date": "2026-11-25",
+      "official_title": "A Master Protocol for Open-Label Extension Studies to Evaluate the Long-Term Safety and Tolerability of Interventions in Various Stages of Clinical Development in Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1"
@@ -6242,10 +6692,12 @@
       "title": "A Master Protocol (OLMP): A Study of LY4256984 in Participants With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07571486": {
+      "brief_title": "Therapeutic Approach of Repeated Transient Blood-brain Barrier Opening in Amyotrophic Lateral Sclerosis.",
       "completion_date": "2031-07-15",
       "enrollment": 23,
       "has_results": false,
       "last_update_post_date": "2026-08-10",
+      "official_title": "Therapeutic Approach of Repeated Transient Blood-brain Barrier Opening in Amyotrophic Lateral Sclerosis. A One-arm, Single-center, Proof-of-concept Study (Son-ALS)",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6254,13 +6706,15 @@
       "primary_completion_date": "2030-07-15",
       "sponsor": "Assistance Publique - Hôpitaux de Paris",
       "status": "RECRUITING",
-      "title": "Therapeutic Approach of Repeated Transient Blood-brain Barrier Opening in Amyotrophic Lateral Sclerosis. A One-arm, Single-center, Proof-of-concept Study (Son-ALS)"
+      "title": "Therapeutic Approach of Repeated Transient Blood-brain Barrier Opening in Amyotrophic Lateral Sclerosis."
     },
     "NCT07660614": {
+      "brief_title": "A Study of LTX-002 in Adult Participants With Amyotrophic Lateral Sclerosis",
       "completion_date": "2031-06",
       "enrollment": 56,
       "has_results": false,
       "last_update_post_date": "2026-12-03",
+      "official_title": "A First-in-Human, Double-Blind, Placebo-Controlled, Multiple Ascending Dose Study of Intrathecally Administered LTX-002 in Adult Participants With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6269,13 +6723,15 @@
       "primary_completion_date": "2031-06",
       "sponsor": "Leal Therapeutics, Inc",
       "status": "RECRUITING",
-      "title": "A First-in-Human, Double-Blind, Placebo-Controlled, Multiple Ascending Dose Study of Intrathecally Administered LTX-002 in Adult Participants With Amyotrophic Lateral Sclerosis"
+      "title": "A Study of LTX-002 in Adult Participants With Amyotrophic Lateral Sclerosis"
     },
     "NCT07674667": {
+      "brief_title": "FUNCtion ALS: Aiming to Restore UNC13A Function in People Living With ALS",
       "completion_date": "2027-09",
       "enrollment": 30,
       "has_results": false,
       "last_update_post_date": "2026-10-14",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, Phase 1 / 2 Trial Evaluating the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Exploratory Efficacy of TRCN-1023 Administered by Intrathecal Injections to Adult People Living With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6287,10 +6743,12 @@
       "title": "FUNCtion ALS: Aiming to Restore UNC13A Function in People Living With ALS"
     },
     "NCT07765446": {
+      "brief_title": "Study of SIR2501 in Solid Tumor Patients Receiving Paclitaxel",
       "completion_date": "2027-12-31",
       "enrollment": 18,
       "has_results": false,
       "last_update_post_date": "2026-11-25",
+      "official_title": "A Phase 2, Open-Label Study to Evaluate Safety, Tolerability, and Pharmacokinetics of SIR2501 and Its Potential to Address Paclitaxel-Induced Peripheral Neuropathy",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -6301,10 +6759,12 @@
       "title": "Study of SIR2501 in Solid Tumor Patients Receiving Paclitaxel"
     },
     "NCT07813858": {
+      "brief_title": "Colchicine Effect on Amyotrophic Lateral Sclerosis Patients",
       "completion_date": "2028-12",
       "enrollment": 87,
       "has_results": false,
       "last_update_post_date": "2026-09-10",
+      "official_title": "A Randomized, Placebo-controlled, Multicenter, Clinical Trial of Colchicine in Amyotrophic Lateral Sclerosis",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE2"
@@ -6315,10 +6775,12 @@
       "title": "Colchicine Effect on Amyotrophic Lateral Sclerosis Patients"
     },
     "NCT07833618": {
+      "brief_title": "A Phase II Study of ALT001 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2028-12-31",
       "enrollment": 150,
       "has_results": false,
       "last_update_post_date": "2026-11-24",
+      "official_title": "A Randomized, Double-blind, Placebo-controlled, Multicenter Phase II Dose-ranging Study to Evaluate the Efficacy and Safety of ALT001 in Patients With Amyotrophic Lateral Sclerosis",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE2"
@@ -6329,10 +6791,12 @@
       "title": "A Phase II Study of ALT001 in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07855211": {
+      "brief_title": "A Study to Learn About the Safety of BIIB147 and Its Effects in Adults With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2034-01-23",
       "enrollment": 69,
       "has_results": false,
       "last_update_post_date": "2026-11-12",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled MAD Study With Open-Label Extension to Evaluate Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Efficacy of BIIB147 Administered Intrathecally to Adult Participants With ALS",
       "overall_status": "RECRUITING",
       "phases": [
         "PHASE1",
@@ -6341,13 +6805,15 @@
       "primary_completion_date": "2034-01-23",
       "sponsor": "Biogen",
       "status": "RECRUITING",
-      "title": "A Randomized, Double-Blind, Placebo-Controlled MAD Study With Open-Label Extension to Evaluate Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Efficacy of BIIB147 Administered Intrathecally to Adult Participants With ALS"
+      "title": "A Study to Learn About the Safety of BIIB147 and Its Effects in Adults With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07862959": {
+      "brief_title": "Early Access Program for Ulefnersen in Children, Adolescents and Adults With FUS-associated Amyotrophic Lateral Sclerosis (FUS-ALS)",
       "completion_date": null,
       "enrollment": null,
       "has_results": false,
       "last_update_post_date": "2026-10-07",
+      "official_title": "Early Access Program for Ulefnersen in Children, Adolescents and Adults With FUS-associated Amyotrophic Lateral Sclerosis (FUS-ALS)",
       "overall_status": "AVAILABLE",
       "phases": [],
       "primary_completion_date": null,
@@ -6356,10 +6822,12 @@
       "title": "Early Access Program for Ulefnersen in Children, Adolescents and Adults With FUS-associated Amyotrophic Lateral Sclerosis (FUS-ALS)"
     },
     "NCT07875972": {
+      "brief_title": "Safety, Tolerability, and Pharmacodynamic Exploration of Orelabrutinib in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2028-10",
       "enrollment": 18,
       "has_results": false,
       "last_update_post_date": "2026-11-06",
+      "official_title": "Safety, Tolerability, and Pharmacodynamic Exploration of Orelabrutinib in Patients With Amyotrophic Lateral Sclerosis (ALS): A Single-Center, Open-Label, Single-Arm, Dose-Escalation Investigator-Initiated Clinical Study",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE1"
@@ -6370,10 +6838,12 @@
       "title": "Safety, Tolerability, and Pharmacodynamic Exploration of Orelabrutinib in Patients With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT07883590": {
+      "brief_title": "A Study of LY3873862 in Participants With Sporadic or Familial Amyotrophic Lateral Sclerosis (ALS).",
       "completion_date": "2027-11",
       "enrollment": 32,
       "has_results": false,
       "last_update_post_date": "2026-11-13",
+      "official_title": "A Phase 1b, Randomized, Placebo-Controlled, Participant and Investigator-Blinded, Multiple-Ascending Dose Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Cytochrome P450 Interaction of Orally Administered LY3873862 in Participants With Sporadic or Familial Amyotrophic Lateral Sclerosis",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE1"
@@ -6384,10 +6854,12 @@
       "title": "A Study of LY3873862 in Participants With Sporadic or Familial Amyotrophic Lateral Sclerosis (ALS)."
     },
     "NCT07906665": {
+      "brief_title": "A Study of Single Ascending Doses of NI112 in Adults With Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2028-03-01",
       "enrollment": 40,
       "has_results": false,
       "last_update_post_date": "2026-10-30",
+      "official_title": "Phase 1 Placebo-Controlled Study of NI112 in Adults With Amyotrophic Lateral Sclerosis (ALS): Evaluation of Safety, Tolerability, and Pharmacokinetics of Single Ascending Doses",
       "overall_status": "NOT_YET_RECRUITING",
       "phases": [
         "PHASE1"
@@ -6818,6 +7290,14 @@
       "journal": "Nat Chem Biol",
       "pubdate": "2013 May",
       "title": "Selective class IIa histone deacetylase inhibition via a nonchelating zinc-binding group."
+    },
+    "23532596": {
+      "doi": "10.1161/CIRCRESAHA.112.300227",
+      "first_author": "Xiao L",
+      "journal": "Circulation research",
+      "pubdate": "2013 May 10",
+      "title": "Unique cardiac Purkinje fiber transient outward current β-subunit composition: a potential molecular link to idiopathic ventricular fibrillation",
+      "year": 2013
     },
     "23613806": {
       "first_author": "Berry JD",
@@ -7951,6 +8431,14 @@
       "pubdate": "2020 Nov 19",
       "title": "Insights into Lysosomal PI(3,5)P(2) Homeostasis from a Structural-Biochemical Analysis of the PIKfyve Lipid Kinase Complex."
     },
+    "33139401": {
+      "doi": "10.1523/JNEUROSCI.1922-20.2020",
+      "first_author": "Zarebidaki F",
+      "journal": "J Neurosci",
+      "pubdate": "2020 Dec 2",
+      "title": "Disentangling the Roles of RIM and Munc13 in Synaptic Vesicle Localization and Neurotransmission.",
+      "year": 2020
+    },
     "33166726": {
       "doi": "10.1016/j.brs.2020.11.002",
       "first_author": "Tankisi H",
@@ -8960,6 +9448,14 @@
       "pubdate": "2024 Jan",
       "title": "Venous thromboembolism and amyotrophic lateral sclerosis: the Venous Thrombo-Embolism and Sclerosis Lateral Amyotrophic study."
     },
+    "38381392": {
+      "doi": "10.1007/s10072-024-07401-2",
+      "first_author": "Miah MM",
+      "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+      "pubdate": "2024 Jul",
+      "title": "Association between DPP6 gene rs10260404 polymorphism and increased risk of sporadic amyotrophic lateral sclerosis (sALS): a meta-analysis",
+      "year": 2024
+    },
     "38428880": {
       "first_author": "Hu CJ",
       "journal": "Medicine (Baltimore)",
@@ -9918,6 +10414,14 @@
       "pmid": "41121980",
       "pubdate": "2026 Jan",
       "title": "Quantifying subpercent nuclear TDP-43 loss in cells and ALS cortex using junction-specific cryptic exon RT-qPCR."
+    },
+    "41125872": {
+      "doi": "10.1038/s41588-025-02361-5",
+      "first_author": "Asadollahi R",
+      "journal": "Nat Genet",
+      "pubdate": "2025 Nov",
+      "title": "Pathogenic UNC13A variants cause a neurodevelopmental syndrome by impairing synaptic function.",
+      "year": 2025
     },
     "41137098": {
       "first_author": "Miedema SSM",

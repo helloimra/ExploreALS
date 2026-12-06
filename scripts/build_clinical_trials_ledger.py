@@ -27,6 +27,7 @@ VERIFIED_AS_OF_DATE = "2026-12-05"
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 LEDGER_COLS = [
     "nct_id",
+    "brief_title",
     "official_title",
     "overall_status",
     "phases",
@@ -60,6 +61,7 @@ ALS_EXPLICIT_NCTS = {
     "NCT04840823", "NCT05006352", "NCT05053035", "NCT05176093", "NCT06351592",
 }
 NON_ALS_EXPLICIT_NCTS = {"NCT04747431", "NCT05262023", "NCT04834778"}
+MIXED_NEURO_ALS_EXPLICIT_NCTS = {"NCT03174938"}
 
 # Authoritative atomic role & accession overrides (never polluted by multi-topic update joins)
 TRIAL_ROLE_OVERRIDES: dict[str, tuple[str, str]] = {
@@ -239,6 +241,8 @@ def _index_ncts_from_registries() -> dict[str, set[str]]:
 
 
 def _classify_indication_scope(nct_id: str, title: str) -> str:
+    if nct_id in MIXED_NEURO_ALS_EXPLICIT_NCTS:
+        return "MIXED_NEURODEGENERATION_INCLUDES_ALS"
     if nct_id in ALS_EXPLICIT_NCTS:
         return "ALS_CLINICAL"
     if nct_id in NON_ALS_EXPLICIT_NCTS:
@@ -258,7 +262,9 @@ def build_ledger() -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     for nct_id in sorted(ncts_dict):
         rec = ncts_dict[nct_id]
-        title = _clean_text(rec.get("title"))
+        brief_title = _clean_text(rec.get("brief_title") or rec.get("title"))
+        official_title = _clean_text(rec.get("official_title") or brief_title)
+        title = brief_title or official_title
         status = _clean_text(rec.get("overall_status") or rec.get("status"))
         phases_raw = rec.get("phases") or []
         phases = ";".join(_clean_text(p) for p in phases_raw if _clean_text(p)) if isinstance(phases_raw, list) else _clean_text(phases_raw)
@@ -289,7 +295,8 @@ def build_ledger() -> list[dict[str, str]]:
 
         rows.append({
             "nct_id": nct_id,
-            "official_title": title,
+            "brief_title": brief_title,
+            "official_title": official_title,
             "overall_status": status,
             "phases": phases or "NA",
             "enrollment": enrollment,

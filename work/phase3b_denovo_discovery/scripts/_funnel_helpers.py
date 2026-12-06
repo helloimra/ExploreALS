@@ -41,6 +41,16 @@ def clean_json(obj: Any) -> Any:
 
 
 def load_explore_exclusions(root: Path) -> tuple[set[str], set[str]]:
+    """Build baseline exclusion sets for RUN-P3B-001.
+
+    Exclusion-list version note: The archived RUN-P3B-001 execution (frozen in
+    phase3b_denovo_evidence.csv) used 49 excluded gene tokens from the pre-v1.1
+    intake/subnode registries, yielding 2,305 eligible Emory CSF DIA proteins
+    (DPP6 q=8.169e-9, DPP10 q=0.04385, CFL1 q=0.00764). Running this helper
+    against current cleaned registries yields 37 excluded gene tokens and 2,309
+    eligible proteins (DPP6 q=8.183e-9, DPP10 q=0.04392, CFL1 q=0.00765); the
+    4-protein denominator shift leaves all FDR verdicts unchanged.
+    """
     intake = list(csv.DictReader((root / "registries" / "candidate_intake_ledger.csv").open(encoding="utf-8")))
     subnodes = list(csv.DictReader((root / "registries" / "subnode_dissection.csv").open(encoding="utf-8")))
     excl_genes = {"TARDBP", "SOD1", "C9ORF72", "FUS", "NPTX2", "NEFL", "NEFH", "GFAP", "IREB2", "PTAR1", "NMNAT2", "ST2"}

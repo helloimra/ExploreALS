@@ -81,7 +81,7 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-024", "verdict"): [
         ("Directly falsified in a 249-patient randomized placebo-controlled Phase 2 ALS trial: subcutaneous", "- Phase 2 MERIDIAN Futility: Subcutaneous"),
-        ("ALSFRS-R p=0.6447) missed primary and all secondary endpoints alongside", "ALSFRS-R p=0.6447) missed primary and all secondary endpoints.\n- Systemic Complement Scope Boundary: Aligns with negative"),
+        ("ALSFRS-R p=0.6447) missed primary CAFS and formal hierarchical secondary endpoints while exploratory secondary ALSAQ-40 worsened (+6.5 pts, 95% CI 1.8 to 11.1, nominal p=0.0069; fixed-sequence testing stopped at primary failure) alongside", "ALSFRS-R p=0.6447) missed primary CAFS and formal hierarchical secondary endpoints while exploratory secondary ALSAQ-40 worsened (+6.5 pts, 95% CI 1.8 to 11.1, nominal p=0.0069; fixed-sequence testing stopped at primary failure).\n- Systemic Complement Scope Boundary: Aligns with negative"),
     ],
     ("EALS-024", "disproves"): [
         ("Randomized, double-blind, placebo-controlled Phase 2 MERIDIAN", "- Phase 2 MERIDIAN Futility & Systemic C5 Failures: Randomized, double-blind, placebo-controlled Phase 2 MERIDIAN"),
@@ -129,7 +129,7 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-043", "disproves"): [
         ("~82%-overlapping Emory Set 1", "- Null Overlapping MS2-TMTpro Omnibus ANOVA: ~82%-overlapping Emory Set 1"),
-        ("p=0.0673); PDB 1XFD (", "p=0.0673).\n- Non-Catalytic 3D Scaffold, Constraint & Null GWAS: PDB 1XFD ("),
+        ("p=0.0673); PDB 1XFD (", "p=0.0673).\n- Non-Catalytic 3D Scaffold, Constraint & Sub-GWS Genetics: PDB 1XFD ("),
     ],
     ("EALS-044", "disproves"): [
         ("~82%-overlapping Emory Set 1", "- Null Overlapping MS2-TMTpro Omnibus ANOVA: ~82%-overlapping Emory Set 1"),
