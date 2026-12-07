@@ -1,6 +1,6 @@
-# ExploreALS v2.7.1 Registry & Provenance Lock Schemas
+# ExploreALS v2.7.2 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.7.1` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.7.2` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `60` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-014`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `68`-pipeline Replication Workbench).
+Logs all `61` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-015`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `69`-pipeline Replication Workbench).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -103,13 +103,13 @@ Exact 1-to-1 statistical model, sample-unit, covariate-vs-multiplicity $p$-value
 `evidence_id,analysis_run_id,inference_class,statistical_unit,n_statistical_units,n_unique_donors_or_participants,exact_contrast,model_formula_or_test,effect_metric,effect_estimate,se_or_ci95,unadjusted_or_primary_nominal_p,covariate_adjusted_nominal_p,multiplicity_adjusted_p,multiple_testing_family,missingness_or_exclusion_rule,overlap_group_id,anchor_type,anchor_relpath,sha64`
 
 ## 16. `registries/cohort_overlap_map.csv`
-Explicit participant-sharing and nested-sampling matrix across all `16` empirical shared-donor / shared-lineage / shared-placebo cohort clusters (`OVL_NYGC_POSTMORTEM`, `OVL_MIT_PINEDA_CORTEX`, `OVL_EDINBURGH_SNRNA`, `OVL_TRAUTWIG_CSF`, `OVL_SPILLMAN_FRACTIONS`, `OVL_IN_VITRO_TDP43_KD`, `OVL_ANSWERALS_IPSC`, `OVL_PAIRED_AND_NESTED_TISSUE`, `OVL_ROSMAP_BANNER_DLPFC`, `OVL_CREATE_BENATAR_PREFALS`, `OVL_ULM_DZNE_BIOMARKERS`, `OVL_GUISE_2024_NANOPOTS`, `OVL_MIROCALS_N220`, `OVL_HEALEY_SHARED_PLACEBO`, `OVL_NEALS_CSF`, `OVL_NAGOYA_BOLOGNA_BIOFINDER`).
+Explicit participant-sharing and nested-sampling matrix across all `17` empirical shared-donor / shared-lineage / shared-placebo cohort clusters (`OVL_NYGC_POSTMORTEM`, `OVL_MIT_PINEDA_CORTEX`, `OVL_EDINBURGH_SNRNA`, `OVL_TRAUTWIG_CSF`, `OVL_SPILLMAN_FRACTIONS`, `OVL_IN_VITRO_TDP43_KD`, `OVL_ANSWERALS_IPSC`, `OVL_PAIRED_AND_NESTED_TISSUE`, `OVL_ROSMAP_BANNER_DLPFC`, `OVL_CREATE_BENATAR_PREFALS`, `OVL_ULM_DZNE_BIOMARKERS`, `OVL_GUISE_2024_NANOPOTS`, `OVL_MIROCALS_N220`, `OVL_HEALEY_SHARED_PLACEBO`, `OVL_NEALS_CSF`, `OVL_NAGOYA_BOLOGNA_BIOFINDER`, `OVL_OXFORD_AMBROSIA_UK_CSF`).
 
 **Columns:**
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`74` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`79` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`

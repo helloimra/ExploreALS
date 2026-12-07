@@ -201,6 +201,9 @@ function formatHurdle(code){
     .replace(/CHRONOS_MINUS1_26/g, 'Chronos=-1.26')
     .replace(/NON_ORTHOSTERIC/g, 'non-orthosteric')
     .replace(/NON_C9/g, 'non-C9')
+    .replace(/NON_TDP/g, 'non-TDP-43')
+    .replace(/BASELINE_34PCT/g, 'baseline_(34%)')
+    .replace(/COUNTER_SCREEN/g, 'counter-screen')
     .replace(/PRE_PH3/g, 'Pre-Ph3')
     .replace(/POST_QRL201/g, 'Post-QRL-201')
     .replace(/ALS_GLIA/g, 'ALS-Glia')
@@ -211,7 +214,7 @@ function formatHurdle(code){
     .replace(/NMD_BLOCKED/g, 'NMD-blocked');
   const words = pre.split('_').filter(Boolean).map(w => {
     if(HURDLE_TOK[w]) return HURDLE_TOK[w];
-    if(/^(#|<=|>=|<|>|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
+    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
     if(/^RS[0-9]+$/.test(w)) return w.toLowerCase();
     return w.toLowerCase();
   });

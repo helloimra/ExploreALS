@@ -256,4 +256,12 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "donor_accounting_and_anti_pseudoreplication_rule": "Vu & Bowser 2023 longitudinal Fast-vs-Slow ALS CSF proteomics (DS_PXD035026_NEALS_CSF, PMID:37646115, 14 PRIDE patients / 54 visits, Agilent Hu-6 immunodepleted, 0 healthy controls) and Oh et al. 2023 NEALS/UCSF CSF discovery/PRM proteomics (DS046_OH_XML, PMC10215566) draw from the shared Barrow/NEALS Biofluid Repository. Longitudinal within-patient synaptic slopes in PXD035026 (clean single-injection n=52: NPTX2 slope=-0.2673, perm_p=0.001; VGF slope=-0.1081, perm_p=0.002) are tracked as overlapping NEALS-pool validation rather than independent biobank replication.",
         "canonical_model_formula": "Within-patient longitudinal slope permutation & non-ALB plasma-transudation HC3 OLS (n=14 unique patients / n=52 single-injection visits)",
     },
+    {
+        "overlap_group_id": "OVL_OXFORD_AMBROSIA_UK_CSF",
+        "cluster_name": "UK AMBRoSIA & Oxford CSF Proteomics Pool (Sheffield PXD053927 & Oxford PXD044274 / PXD051859)",
+        "datasets_involved": "EXT:Pham2025_PXD053927_Sheffield_AMBRoSIA;EXT:Dellar2024_PXD044274_Oxford;EXT:Dellar2025_PXD051859_Oxford",
+        "overlap_mechanism": "SHARED_UK_AMBROSIA_AND_OXFORD_CLINICAL_CSF_NETWORK",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Sheffield NRF2 Biomarkers / MND Association AMBRoSIA longitudinal Agilent Human-14 depleted CSF proteomics (Pham 2025 PMID:40624572 [Letter], PXD053927, Visit 1 n=24 ALS vs 20 HC; 4-month attrition 37.5% ALS [24 to 15] and 45.0% HC [20 to 11] in published Letter text vs 40.0% HC [20 to 12] in the raw proteomics matrix) and Oxford DIA CSF cohorts (Dellar 2024 PMID:38087504, PXD044274, n=63 unique donors: 40 ALS, 15 HC, 8 mimics, 8 QC runs excluded; Dellar 2025 PMID:39548852, PXD051859, n=29 ALS vs 39 ordinary mutation-negative controls + 48 asymptomatic C9orf72 carriers) draw from the overlapping UK AMBRoSIA / Oxford clinical CSF network and count as one UK biobank cluster (not three independent national cohorts), unpooling ordinary mutation-negative controls from asymptomatic C9orf72 carriers in PXD051859.",
+        "canonical_model_formula": "Donor-level HC3 OLS / Welch t within UK cluster with unpooled ordinary mutation-negative controls (n=39), Human-14 depletion exclusions (C3/IGHM), and cytosolic-lysis sensitivity",
+    },
 ]

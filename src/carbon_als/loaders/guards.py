@@ -489,13 +489,170 @@ def iter_openpyxl_header_dicts(
     return rows_out
 
 
+def truncate_excel_header_at_blank(
+    raw_header: Sequence[Any],
+    *,
+    start_scan_col: int = 1,
+) -> list[str]:
+    """Truncate an Excel header row at the first blank gap cell after ``start_scan_col``.
+
+    Blocks silent sample-count doubling when authors paste a second copy of a table to the
+    right of empty spacer columns (e.g., Tanaka 2025 MOESM14 ``psi.GSE121569.Klim``).
+    """
+    out: list[str] = []
+    for idx, val in enumerate(raw_header):
+        cell = "" if val is None else str(val).strip()
+        if idx >= start_scan_col and not cell:
+            break
+        out.append(cell)
+    return out
+
+
+def assert_cross_file_id_join_parity(
+    left_id_to_parent: dict[str, str],
+    right_id_to_parent: dict[str, str],
+    *,
+    context: str = "cross_file_id_join",
+    max_mismatch: int = 0,
+    min_shared: int = 1,
+) -> dict[str, int]:
+    """Assert shared local assembly/quantification IDs map to the SAME parent gene/entity across files.
+
+    Blocks silent cross-run ID collisions (e.g., independent Bambu runs reassigning ``BambuTx*``
+    IDs to different genes across cohorts) before joining expression matrices onto GTF annotations.
+    """
+    shared = sorted(set(left_id_to_parent) & set(right_id_to_parent))
+    if len(shared) < min_shared:
+        raise AssertionError(
+            f"CROSS_FILE_JOIN_INSUFFICIENT_OVERLAP in {context}: shared={len(shared)} < min_shared={min_shared}"
+        )
+    mismatches = [
+        (k, left_id_to_parent[k], right_id_to_parent[k])
+        for k in shared
+        if str(left_id_to_parent[k]).strip() != str(right_id_to_parent[k]).strip()
+    ]
+    if len(mismatches) > max_mismatch:
+        raise AssertionError(
+            f"CROSS_FILE_ID_PARENT_COLLISION in {context}: {len(mismatches)}/{len(shared)} shared IDs map to "
+            f"DIFFERENT parent entities (examples: {mismatches[:5]})"
+        )
+    return {"n_shared": len(shared), "n_matched": len(shared) - len(mismatches), "n_mismatches": len(mismatches)}
+
+
+def assert_per_file_parse_yield(
+    label: str,
+    total_records: int,
+    parsed_records: int,
+    *,
+    positive_control_counts: dict[str, int] | None = None,
+    min_yield: float = 1.0,
+) -> dict[str, Any]:
+    """Enforce per-file record parse yield and positive-control marker detection.
+
+    Catches silent per-file attribute/quote dropouts (e.g., R CSV double-quoted GTF attributes
+    yielding 0/28 genes in one cell-type track while global track counts still look healthy).
+    """
+    if total_records <= 0:
+        raise AssertionError(f"EMPTY_PARSED_FILE in {label}: total_records={total_records}")
+    y = parsed_records / float(total_records)
+    if y + 1e-12 < min_yield:
+        raise AssertionError(
+            f"PER_FILE_PARSE_YIELD_DROP in {label}: parsed {parsed_records}/{total_records} "
+            f"({100.0 * y:.2f}% < {100.0 * min_yield:.2f}%)"
+        )
+    if positive_control_counts is not None:
+        zero_ctrls = sorted(k for k, v in positive_control_counts.items() if int(v) <= 0)
+        if zero_ctrls:
+            raise AssertionError(
+                f"PER_FILE_POSITIVE_CONTROL_DROPOUT in {label}: zero hits for {zero_ctrls} "
+                f"(counts={positive_control_counts})"
+            )
+    return {
+        "label": label,
+        "total_records": int(total_records),
+        "parsed_records": int(parsed_records),
+        "parse_yield": round(y, 6),
+        "positive_control_counts": dict(positive_control_counts or {}),
+    }
+
+
+def select_unambiguous_protein_group_rows(
+    rows: Sequence[dict[str, Any]],
+    *,
+    symbol_key: str = "symbol",
+    unique_genes_key: str = "grouped_symbols",
+    n_det_key: str = "n_det",
+    require_nonzero: bool = True,
+) -> dict[str, tuple[int, bool]]:
+    """Deterministically select one representative proteomics row index per gene symbol.
+
+    Enforces three recurring proteomics invariants:
+      1. Optional ``require_nonzero=True`` drops phantom 0-detection rows (e.g., all-zero LFQ rows).
+      2. Classifies single-gene unambiguity strictly by ``len(unique_genes) == 1`` (handling same-gene
+         UniProt synonyms cleanly while isolating true multi-gene paralog groups).
+      3. Strictly prioritizes unambiguous single-gene rows ahead of multi-gene paralog rows
+         regardless of detection count, tie-breaking within tier by ``max(n_det)``.
+
+    Returns ``{symbol: (row_index, is_unambiguous_single_gene)}``.
+    """
+    selected: dict[str, tuple[int, bool, int]] = {}
+    for idx, row in enumerate(rows):
+        sym = str(row.get(symbol_key) or "").strip()
+        if not sym:
+            continue
+        nd = int(row.get(n_det_key) or 0)
+        if require_nonzero and nd <= 0:
+            continue
+        ug = row.get(unique_genes_key)
+        if isinstance(ug, (list, tuple, set)):
+            uniq = {str(g).strip().upper() for g in ug if str(g).strip()}
+        else:
+            uniq = {sym.upper()}
+        is_unamb = len(uniq) == 1
+        prev = selected.get(sym)
+        if prev is None:
+            selected[sym] = (idx, is_unamb, nd)
+        else:
+            _, prev_unamb, prev_nd = prev
+            if (is_unamb and not prev_unamb) or (is_unamb == prev_unamb and nd > prev_nd):
+                selected[sym] = (idx, is_unamb, nd)
+    return {sym: (idx, is_unamb) for sym, (idx, is_unamb, _) in selected.items()}
+
+
+def assert_non_circular_panel(
+    queried_targets: Sequence[str] | set[str],
+    confounder_or_control_panel: Sequence[str] | set[str],
+    context: str,
+    *,
+    allowed_overlap: Sequence[str] | set[str] | None = None,
+) -> list[str]:
+    """Fail loud if a queried target/biomarker appears inside the confounder or control panel used to evaluate it.
+
+    Blocks circular composite/panel interpretation (e.g., including a queried cytoskeletal biomarker
+    inside the intracellular-lysis panel used to argue that the biomarker moves with cellular lysis).
+    """
+    q_set = {str(x).strip().upper() for x in queried_targets if str(x).strip()}
+    c_set = {str(x).strip().upper() for x in confounder_or_control_panel if str(x).strip()}
+    allow_set = {str(x).strip().upper() for x in (allowed_overlap or ()) if str(x).strip()}
+    overlap = sorted((q_set & c_set) - allow_set)
+    if overlap:
+        raise AssertionError(
+            f"CIRCULAR_PANEL_OVERLAP in {context}: queried target(s) {overlap} also appear in "
+            f"confounder/control panel (remove from confounder panel or pass explicit allowed_overlap)"
+        )
+    return sorted(c_set)
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "assert_1based_exon_coords",
     "assert_binary_covariate_encoded",
     "assert_contrast_pair",
+    "assert_cross_file_id_join_parity",
     "assert_disjoint_group_match",
     "assert_modality",
+    "assert_non_circular_panel",
+    "assert_per_file_parse_yield",
     "assert_unique_donors",
     "assert_unique_id_column",
     "audit_external_table_integrity",
@@ -507,4 +664,6 @@ __all__ = [
     "read_xlsx_sparse_safe",
     "resolve_col",
     "resolve_dataset_path",
+    "select_unambiguous_protein_group_rows",
+    "truncate_excel_header_at_blank",
 ]

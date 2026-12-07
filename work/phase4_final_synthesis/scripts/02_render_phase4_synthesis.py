@@ -293,9 +293,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-12-07T06:57:30Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-12-07T18:00:10Z"])
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     p4_r2 = {
@@ -305,7 +305,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.7.1 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 [with EALS-034 ATG4B under explicit Retention-Gate Watch] plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-056 DNAJC7 and EALS-057 CFAP410, {t4_cnt} Tier 4 Parked Watchlist adding EALS-054 NADSYN1 and EALS-016 FBXL5/IRP2, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 830-PMID citation lock, PXD062542 raw-only quarantine, full 57-row evidence-basis calibration across 13 unified enums under 10-step monotonic ordering, EALS-048 Lamotrigine reclassification to Deprioritized Tested Regimen, KCNQ2 concatemer biophysics, ordered CSF AQUA PRM-MS bridging, SARM1 BEXi/Wingo polarity, CGAS iptocigistat/anionic BBB gate, MIROCALS mechanistic deconvolution, TMEM175 off-portfolio watch, PRUNE2 Intron-12 U1-shunt mapping, BIIB147 HORIZON acronym, and 14 Dec-2026 human-first literature watches). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.7.2 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 [with EALS-034 ATG4B under explicit Retention-Gate Watch] plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-040 TRAPPC12 with an explicit Astrocyte Bystander Counter-Screen hurdle and EALS-056/EALS-057, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 836-PMID citation lock, 17th participant-overlap group OVL_OXFORD_AMBROSIA_UK_CSF, long-read isoform and FTLD-TDP splicing audit across CELF5/PRUNE2/TRAPPC12/PFKP, Phase 3 VALOR tofersen CSF GPNMB and PTPRT trajectories, EALS-002 soluble SCG10 lysis caveat, EALS-044 DPP10 parity stop-rule watch, Sheffield CSF redox sign-inversion and outlier audit, and symmetric gating of 10 off-portfolio watches with 0 additions). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

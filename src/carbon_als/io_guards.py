@@ -1454,6 +1454,98 @@ def ols_hc3_and_homoscedastic(
     }
 
 
+def bh_fdr_strict(pvals: list[float] | tuple[float, ...]) -> list[float]:
+    """Benjamini-Hochberg FDR enforcing strict `q[i] >= p[i]` monotonicity with zero 1-ULP underflow.
+
+    Eliminates floating-point `q = p * m / m < p` underflow when `p` is near `1.0` and enforces
+    `0.0 <= p[i] <= q[i] <= 1.0` across every returned entry.
+    """
+    m = len(pvals)
+    if m == 0:
+        return []
+    indexed = sorted(enumerate(float(p) for p in pvals), key=lambda t: t[1])
+    q_out = [1.0] * m
+    prev = 1.0
+    for rank in range(m, 0, -1):
+        idx, p = indexed[rank - 1]
+        p_clamped = min(1.0, max(0.0, p))
+        q = min(prev, p_clamped * float(m) / float(rank))
+        q = max(p_clamped, min(1.0, q))
+        q_out[idx] = q
+        prev = q
+    return q_out
+
+
+def ols_simple_with_influence(
+    xs: Any,
+    ys: Any,
+    *,
+    min_n: int = 5,
+    p_floor: float = 1e-300,
+) -> dict[str, Any]:
+    """Bivariate OLS bundled with Cook's D, Leave-One-Out (LOLO) worst-p, and Spearman rank correlation.
+
+    Prevents single-outlier leverage mirages in small-N clinical/biomarker regressions (e.g., one
+    extreme duration survivor driving OLS F-stats to p<0.01 while LOLO p>0.40 and Spearman is null).
+    """
+    import numpy as _np
+    from scipy import stats as _stats
+
+    xv_raw = _np.asarray(xs, dtype=_np.float64)
+    yv_raw = _np.asarray(ys, dtype=_np.float64)
+    if len(xv_raw) != len(yv_raw):
+        raise ValueError(f"LENGTH_MISMATCH: len(xs)={len(xv_raw)} != len(ys)={len(yv_raw)}")
+    ok = _np.isfinite(xv_raw) & _np.isfinite(yv_raw)
+    orig_idxs = _np.where(ok)[0].tolist()
+    xv, yv = xv_raw[ok], yv_raw[ok]
+    n = int(len(xv))
+    if n < int(min_n) or float(_np.std(xv)) == 0.0 or float(_np.std(yv)) == 0.0:
+        return {"status": f"INSUFFICIENT_OR_CONSTANT_N_{n}", "n": n}
+
+    lr = _stats.linregress(xv, yv)
+    r_val = float(lr.rvalue)
+    p_ols = max(float(p_floor), float(lr.pvalue)) if math.isfinite(float(lr.pvalue)) else 1.0
+    f_val = (r_val ** 2 / max(1e-12, 1.0 - r_val ** 2)) * float(n - 2)
+    rho_sp, p_sp, _ = exact_spearman_two_sided_p(xv, yv, exact_max_n=8, p_floor=p_floor)
+
+    X_d = _np.column_stack([_np.ones(n, dtype=_np.float64), xv])
+    b_d, _, _, _ = _np.linalg.lstsq(X_d, yv, rcond=None)
+    res_d = yv - X_d @ b_d
+    h_ii = _np.diag(X_d @ _np.linalg.pinv(X_d.T @ X_d) @ X_d.T)
+    mse_d = float(_np.sum(res_d ** 2) / max(1, n - 2))
+    cooks = (res_d ** 2 / max(1e-12, 2.0 * mse_d)) * (h_ii / _np.maximum(1e-12, (1.0 - h_ii) ** 2))
+    top_c = int(_np.argmax(cooks))
+
+    lolo_ps: list[float] = []
+    for j in range(n):
+        xj, yj = _np.delete(xv, j), _np.delete(yv, j)
+        if float(_np.std(xj)) == 0.0 or float(_np.std(yj)) == 0.0:
+            lolo_ps.append(1.0)
+        else:
+            pj = float(_stats.linregress(xj, yj).pvalue)
+            lolo_ps.append(max(float(p_floor), pj) if math.isfinite(pj) else 1.0)
+    worst_j = int(_np.argmax(lolo_ps))
+    lolo_worst_p = float(lolo_ps[worst_j])
+
+    return {
+        "status": "OK",
+        "n": n,
+        "slope": round(float(lr.slope), 6),
+        "r_pearson": round(r_val, 4),
+        "f_stat": round(float(f_val), 3),
+        "p_ols": p_ols,
+        "spearman_rho": round(float(rho_sp), 4),
+        "p_spearman": float(p_sp),
+        "max_cooks_d": round(float(cooks[top_c]), 3),
+        "max_cooks_d_orig_idx": int(orig_idxs[top_c]),
+        "max_cooks_d_x_val": round(float(xv[top_c]), 4),
+        "lolo_worst_p_ols": lolo_worst_p,
+        "lolo_dropped_orig_idx": int(orig_idxs[worst_j]),
+        "lolo_dropped_x_val": round(float(xv[worst_j]), 4),
+        "single_outlier_driven": bool(p_ols < 0.05 and lolo_worst_p >= 0.10),
+    }
+
+
 def verify_citations_non_vacuous(
     citations: dict[str, Any],
     expected_keys: list[str] | tuple[str, ...],
@@ -1708,3 +1800,48 @@ def write_work_json(
     out_fp.parent.mkdir(parents=True, exist_ok=True)
     out_fp.write_text(txt, encoding="utf-8")
     return out_fp
+
+
+_PROSE_COHORT_NEGATION_RE = re.compile(
+    r"\b(?:absent|null|missing|untested|undetected|excluded|not\s+in|no\s+\w+\s+rows|0\s+rows|0/\d+|non-?sig\w*|ns)\b",
+    re.I,
+)
+
+
+def check_prose_notes_cohort_concordance(
+    notes_by_entity: dict[str, str],
+    evidence_by_entity: dict[str, Any],
+    cohort_support_predicates: dict[str, Callable[[Any], bool]],
+    *,
+    context: str = "prose_notes",
+) -> list[str]:
+    """Verify non-negated cohort mentions in entity prose notes are backed by structured leaf evidence.
+
+    Splits each prose note into clause segments (`;`, `.`, `(`, `)`) and checks whether any
+    cohort token in ``cohort_support_predicates`` appears in a non-negated clause while its
+    predicate returns ``False`` on ``evidence_by_entity[entity]``. Resolves prefixed keys such
+    as ``PFKP_EALS039`` -> ``PFKP`` automatically.
+    """
+    errs: list[str] = []
+    for raw_key, prose in notes_by_entity.items():
+        if not isinstance(prose, str) or not prose.strip():
+            continue
+        ent_key = raw_key if raw_key in evidence_by_entity else raw_key.split("_")[0]
+        if ent_key not in evidence_by_entity:
+            continue
+        ev = evidence_by_entity[ent_key]
+        clauses = [c.strip() for c in re.split(r"[.;()]+", prose) if c.strip()]
+        for cohort_tok, pred in cohort_support_predicates.items():
+            tok_re = re.compile(rf"\b{re.escape(cohort_tok)}\b", re.I)
+            for cl in clauses:
+                if not tok_re.search(cl):
+                    continue
+                if _PROSE_COHORT_NEGATION_RE.search(cl):
+                    continue
+                if not bool(pred(ev)):
+                    errs.append(
+                        f"PROSE_COHORT_UNSUPPORTED_BY_LEAF: {context}[{raw_key}] claims non-negated "
+                        f"'{cohort_tok}' in clause {cl[:110]!r} while leaf evidence predicate is False"
+                    )
+                    break
+    return errs

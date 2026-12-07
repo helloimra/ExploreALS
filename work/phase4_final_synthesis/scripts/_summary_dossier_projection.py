@@ -216,17 +216,17 @@ DN_VERDICT_HEADLINES: dict[str, str] = {
     "DN-04": "Tier 3 Exploratory Discovery neuron-specific splicing-factor candidate (Row #{rk}/{n_port} · Standalone Deep-Dive Monograph):\n\n- Human Splicing & Protein Loss: Differential splicing appears at LeafCutter cluster clu_25763_+ in Australian ID-MND sporadic ALS patient iPSC motor neurons (Bye 2025 Supplementary Table 6, adjusted p=0.0090; exact coordinates unreported pending RT-PCR; Newton 2026 cord/BA4 qPCR; nominal BA4 p=0.0133, FDR=0.136). This accompanies i3Neuron CELF5 protein depletion (-1.72 log2FC, adjusted p=0.0087, PMID:38277467; Kozareva PMID:41256508, preprint; null in Spillman 2026 C9-FTD cortical homogenate DIA proteomics) and Zeng 2025 NMD-inhibition rescue (24.8% to 44.6%, FDR=0.0235).\n- Next Validation Step: Synthetic 2'-O-MOE Window #1 (Caution: zero protein-coding <=1-mm/wobble/25bp-SS hits, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant; inside UCL/KCL U7 patent WO2023237638A1 SEQ ID NOs: 451 & 463, 0 wet-lab CELF5 rescue data as of Dec 2026) requires endogenous Exon 1-7+ Oxford Nanopore phasing of the conditional 108-nt frame plus early pre-inclusion cervical alpha-MN BaseScope ISH.",
     "DN-05": "Tier 3 Exploratory Discovery target (Row #{rk}/{n_port}): surviving cervical MN-niche 55-um Visium RNA (-1.23 log2FC, Seurat MAST spot FDR=0.019, N=18), Barretto lumbar ventral-horn Visium depletion (-1.52, neuron-adjusted -0.93), Kozareva Table S15 reanalysis of Guise 2024 staged single-LCM ALS spinal MN PRUNE2 protein loss (PMID:38183652: non-depleted -2.37 and moderate TDP-43 pathology -3.65 log2FC, cell-level adjusted p=1.8e-6 across 3 ALS donors / 75 cells vs 2 CTL donors / 25 cells), and C9-FTD synaptosomal loss (-0.49, p=0.0068, FDR=0.212; LOEUF=0.689) anchor MANE Intron 12 (RefSeq Intron 11; exon-anchored junction chr9:76638288-76644739(-)), which interrupts amino acid 2910 inside the BCH domain with opposite-strand GCNT1 overlap (PCA3 sits 47,241 bp upstream in Intron 6, PMID:26080435; 0 Intron-12/11 R-loops). Because distal donor 76641789(-) (12.925 bits) triggers 100% 3-allele WT 9-bp microexon loss (-16% to -35%) and 3.4-to-5.2x shunting (+237% to +418%) into frameshifting donor 76641904(-), whereas provisional downstream flanks (chr9:76641752-76641777(-), led by chr9:76641760-76641777(-), spinal cord -3.58%, 0 shunting) avoid shunting, unconditional first-gate adult spinal RT-PCR plus ROCK-independent axon-outgrowth and pAKT/BCL2 survival testing must precede SSO promotion.",
     "DN-06": "Tier 3 Exploratory Discovery target (Row #{rk}/{n_port}): chr10:3099557-3099819(+) maps to endogenous GENCODE NMD poison exon ENSE00004576209 with >10% baseline inclusion in control human motor cortex and spinal cord (PMID:41332610, preprint). Low heterozygous LoF constraint (LOEUF=1.286), opposite-direction NYGC mRNA (+0.42, p=1.45e-6), and neuronal pentose phosphate pathway (PPP) NADPH/GSH redox risk (PMID:19448625) constrain priority; lead Window #1 is Pass (>=2 mismatches), whereas backup Window #2 fails on a full-length pre-mRNA 0-mm hit.",
-    "DN-07": "Tier 3 Exploratory Discovery (Row #{rk}/{n_port}): gene-level Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0%) acts as an internal 13-exon cassette, and unlocalized sALS iPSC-MN LeafCutter cluster clu_29117_+ splicing (Bye 2025 Supplementary Table 6, adjusted p=0.015; coordinates unreported) support exploratory study. High basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP, PMID:41120751; isoform-resolved full-length protein loss unverified) on a recessive gene (LOEUF=1.192, OMIM 617669) with null cortical DIA limits priority; Pass (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07C; flanking CLIP 11-bp distance caveat) serves as the lead over Window #1.",
+    "DN-07": "Tier 3 Exploratory Discovery (Row #{rk}/{n_port}): gene-level Ribo-seq loss, long-read BambuTx8770 confirmation that the 721-bp cryptic exon (+42.0%) acts as an internal 13-exon cassette, and unlocalized sALS iPSC-MN LeafCutter cluster clu_29117_+ splicing (Bye 2025 Supplementary Table 6, adjusted p=0.015; coordinates unreported) support exploratory study. High basal control inclusion (82.9% TDP+ vs. 34.0% non-TDP-43, PMID:41120751; isoform-resolved full-length protein loss unverified), healthy orbitofrontal astrocyte exon overlap (10.5281/zenodo.20301473, requiring an explicit astrocyte bystander counter-screen hurdle), recessive constraint (LOEUF=1.192, OMIM 617669), and null cortical DIA limit priority; Pass (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07C; flanking CLIP 11-bp distance caveat) serves as the lead over Window #1.",
     "DN-08": "Tier 3 Exploratory Discovery (Row #{rk}/{n_port}): TDP-43-selective Xp11.23 ELK1 3'-extension elevates FACS cortical neuronal nuclei (+76%), Ribo-seq (+1.12), and Western blot protein (PMID:41120751) despite null BA4 excitatory snRNA and HeLa ChIP-Atlas regulon divergence. With RNase H1 gapmer Window #1 excluded on constrained off-target hits (CTNNB1/GTF3C1/XPO4), Pass-Clean 19-nt steric distal-PAS/DSE Window #3 at chrX:47631600-47631618(-) (Tm=65.29C, CLIP-free; 0/9 direct ATTAAA/AATAAA overlap requiring 3'-RACE) advances alongside 3'-Ext siRNA with Exon 1-6 counter-screens.",
     "DN-09": "Tier 3 Exploratory Discovery (Row #{rk}/{n_port}): pathology-selective 5'-UTR Intron-2 ALE usage (17/926, or 1.84%, TDP+ vs. 0/750 non-TDP NYGC libraries; Fisher p=6.25e-5, PMID:41120751), i3Neuron Ribo-seq loss (-1.02, adjusted p=0.0064), and C9-FTLD bulk reduction (-0.59, FDR=0.036) support exploratory study. Inconclusive C9-FTD O14490-6 homogenate and synaptosomal DIA trends require spinal MN penetrance and downstream DLGAP1beta promoter-escape profiling.",
-    "DN-10": "Classified as a Candidate CSF Somatodendritic Attrition Marker (Pre-Validation · Row #{rk}/{n_port}): ranked #2 for heavy-isotope AQUA PRM-MS bridging (8 Tier-1 peptides) under a conditional stop-rule watch. Nominated by Trautwig et al. 2025 (PMID:40375307 Fig. 7a/Discussion), DPP6 is the top downregulated Emory DIA CSF protein (-0.50, balanced-batch -0.485, p=8.17e-11, FDR=8.18e-9 across 2,309 eligible proteins [8.17e-9 across the 2,305-protein reference subset]) on a non-catalytic Kv4.2 scaffold (PDB 1XFD 3.00 \u00c5 Asp712), yet Emory DIA fails canonical NEFL (p=0.618) and drops identically in balanced-batch non-TDP-43 SOD1 (adj. beta=-0.4615, p=0.00699) and asymptomatic C9orf72 carriers (adj. beta=-0.5457, p=0.014; sALS -0.4582), longitudinal PXD035026 full n=54 collapses (permutation p=0.094; NPTX2-adjusted p=0.051), and Emory TMT (p=0.575), Dellar ALS vs. healthy controls (p=0.130; ALS higher than FTD +0.2702, p=0.017), and Dergai SomaScan CSF (discovery adj. p=0.88, replication 0.47; PMID:41020397, PMC12894501) are null.",
-    "DN-11": "Classified as a Candidate CSF Somatodendritic Attrition Marker (Pre-Validation · Row #{rk}/{n_port}): ranked #3 for heavy-isotope AQUA PRM-MS bridging behind CFL1 and DPP6. Nominal depletion appears in Emory DIA balanced-batch (-0.23, p=0.0112; unbatched -0.32, FDR=0.044), MGH asymptomatic carriers (-0.2008, p=0.00786), and BA4 excitatory neurons on a non-catalytic Kv4 subunit (canonical Q8N608 Gly651; isoform Q8N608-3 Gly655), contrasting with null Emory TMT (p=0.649), underpowered Dellar Tobit (MDE80=1.079), and null Dergai SomaScan CSF (discovery adj. p=0.94, replication 0.99).",
-    "DN-12": "Classified as a Candidate CSF Cytoskeletal Injury Marker (Pre-Validation · Row #{rk}/{n_port}, 3 validation checks): ranked #1 for heavy-isotope AQUA PRM-MS bridging (2 unique Tier-1 peptides). Pan-Cofilin-1 reaches adjusted p<0.05 across Emory TMT (+0.2663, p=0.0319; 9/14 unique peptides mean +0.2853), batch-adjusted Emory DIA (+0.2166, p=0.00722), and Dellar ALS vs. FTD (+0.2272, p=0.00663; vs. healthy controls +0.1157, p=0.0861) while pairing with postmortem sALS spinal MN Ser3 hyperphosphorylation (PMID:41804798) on a pan-essential gene; contrasts with null Dergai SomaScan CSF (discovery adj. p=0.77, replication 0.19; plasma muscle CFL2 +0.42, adj. p=6.42e-7), flat PXD035026 (p=0.322), and inverted 1-peptide Bellvitge (-3.3455).",
+    "DN-10": "Classified as a Candidate CSF Somatodendritic Attrition Marker (Pre-Validation · Row #{rk}/{n_port}): ranked #2 for heavy-isotope AQUA PRM-MS bridging (8 Tier-1 peptides) under a conditional stop-rule watch. Nominated by Trautwig et al. 2025 (PMID:40375307 Fig. 7a/Discussion), DPP6 is the top downregulated Emory DIA CSF protein (-0.50, balanced-batch -0.485, p=8.17e-11, FDR=8.18e-9 across 2,309 eligible proteins [8.17e-9 across the 2,305-protein reference subset]) on a non-catalytic Kv4.2 scaffold (PDB 1XFD 3.00 \u00c5 Asp712), yet Emory DIA fails canonical NEFL (p=0.618) and drops identically in balanced-batch non-TDP-43 SOD1 (adj. beta=-0.4615, p=0.00699) and asymptomatic C9orf72 carriers (adj. beta=-0.5457, p=0.014; sALS -0.4582). In US NEALS PXD035026, a clean single-injection fixed-effects longitudinal slope (n=52, -0.125, BH-FDR=0.0451) attenuates in full n=54 permutation (p=0.094) and NPTX2-adjusted (p=0.051) testing, while Emory TMT (p=0.575), prior plate-adjusted Dellar PXD051859 pooled controls plus asymptomatic C9orf72 carriers (p=0.130; ALS higher than FTD +0.2702, p=0.017), and Dergai SomaScan CSF (discovery adj. p=0.88, replication 0.47; PMID:41020397, PMC12894501) are null.",
+    "DN-11": "Classified as a Candidate CSF Somatodendritic Attrition Marker (Pre-Validation · Row #{rk}/{n_port}): ranked #3 for heavy-isotope AQUA PRM-MS bridging behind CFL1 and DPP6 under a conditional stop-rule watch matching DPP6. Nominal depletion appears in Emory DIA balanced-batch (-0.23, p=0.0112; unbatched -0.32, FDR=0.044), MGH asymptomatic carriers (-0.2008, p=0.00786), and BA4 excitatory neurons on a non-catalytic Kv4 subunit (canonical Q8N608 Gly651; isoform Q8N608-3 Gly655), contrasting with 0 of 3 UK AMBRoSIA/Oxford CSF cohorts, absence in NEALS PXD035026, null Emory TMT (p=0.649), underpowered Dellar Tobit (MDE80=1.079), and null Dergai SomaScan CSF (discovery adj. p=0.94, replication 0.99).",
+    "DN-12": "Classified as a Candidate CSF Cytoskeletal Injury Marker (Pre-Validation · Row #{rk}/{n_port}, 3 validation checks): ranked #1 for heavy-isotope AQUA PRM-MS bridging (2 unique Tier-1 peptides). Pan-Cofilin-1 reaches adjusted p<0.05 across Emory TMT (+0.2663, p=0.0319; 9/14 unique peptides mean +0.2853), batch-adjusted Emory DIA (+0.2166, p=0.00722), and Dellar ALS vs. FTD (+0.2272, p=0.00663; vs. pooled controls plus asymptomatic C9orf72 carriers +0.1157, p=0.0861) while pairing with postmortem sALS spinal MN Ser3 hyperphosphorylation (PMID:41804798) on a pan-essential gene; contrasts with null Dergai SomaScan CSF (discovery adj. p=0.77, replication 0.19; plasma muscle CFL2 +0.42, adj. p=6.42e-7), flat PXD035026 (p=0.322), and inverted 1-peptide Bellvitge (-3.3455).",
     "DN-13": "Deprioritized following randomized human ALS clinical trials (Row #{rk}/{n_port} · Drop): postmortem MAOB elevation is consistent with reactive astrogliosis, and PET-saturated (>85–90% in N=3 HV) selective MAOB inhibition failed three double-blind placebo-controlled ALS RCTs plus one open-label trial.",
     "DN-14": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Row #{rk}/{n_port}, 4 hurdles): cyclic hexapeptide PMX 205 (ALS-205, PubChem CID:6918845; Woodruff/UQ hSOD1-G93A rescue PMID:28128456; completed subcutaneous Phase 1a/1b ACTRN12622000927729 incl. N=8 ALS single-dose Ph1b, conference-abstract-only DOI:10.1016/j.imbio.2025.153003; intrahelical Site-2 analog PMX-53 in PDB 6C1R PMID:29867214) has zero completed ALS efficacy trials as of Dec 2026 amid 3 failed systemic complement RCTs (NCT04436497, NCT04248465, NCT04579666; HEALEY zilucoplan DRR=1.08 PMID:39960672) and proximal C3-over-C5 efficacy (PMID:42492371).\n\n- Key Caveat: NYGC cord C5AR1 rises (CSC +1.089, LSC +0.694 vs. flat MTC p=0.799) amid surging local C3/C1QB, Drager 2022 LPS leaves C5AR1 flat (adjusted p=0.407; absent from CRISPRi library), and monocultures lacking exogenous C5/C5a make ligand-independent 2.5 uM off-target activity a primary alternative hypothesis pending C5AR1-knockout target validation.",
     "DN-15": "Deprioritized in tested oral human ALS trials (Row #{rk}/{n_port} · Drop · Deprioritized Tested Regimen): sub-FDR 2.5 uM survival (+0.90d, FDR=0.070) failed human ALS CSF glutamate/aspartate/BCAA and 4-scale clinical testing at 300 mg/d (Ryberg 2003 PMID:12807386, N=30 crossover completers) alongside 100 mg/d Eisen 1993 (PMID:7906190, N=67).\n\n- Comparator Na+ Channel Trials: Neither mexiletine (PMID:26911633, N=60; reduced muscle cramps without slowing ALSFRS-R/SVC) nor flecainide (FANS PMID:26844270, N=54; less secondary neurophysiological-index decline p=0.02 without slowing primary ALSFRS-R slope p=0.50) slowed ALSFRS-R decline.",
     "DN-16": "Deprioritized as fixed-dose Triumeq in Phase 3 human ALS testing (Row #{rk}/{n_port} · Drop · Deprioritized Tested Regimen): LIGHTHOUSE II Triumeq interim survival futility (NCT05193994, N=419; fixed-dose 3-drug regimen does not isolate dolutegravir alone).\n\n- Single-Agent PK & Mechanism: Dolutegravir alone faces a 58–263x measured total HIV CSF PK gap (9.5–42.9 nM, PMID:24944232) and autonomous human LINE-1 encodes zero integrase (preserving EALS-033 Censavudine in ALS-TE).",
-    "DN-17": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Row #{rk}/{n_port}): sub-FDR 2.5 uM survival (+0.95d, FDR=0.094) may reflect extracellular thiol buffering and NCT07414212 (recruiting as of Dec 2026) co-doses low-dose 600 mg/d oral NAC with 1,800 mg/d EH301, yet Louwerse 1995 (50 mg/kg/d SC, N=110: HR=0.74 [0.41–1.33]; limb 0.50 vs bulbar 1.66) was underpowered and 70 mg/kg oral BID NAC reaches 9.26 uM human CSF (PMID:25765302), supporting high-dose CNS GSH target-engagement testing.",
+    "DN-17": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Row #{rk}/{n_port}): sub-FDR 2.5 uM survival (+0.95d, FDR=0.094) may reflect extracellular thiol buffering and NCT07414212 (recruiting as of Dec 2026) co-doses low-dose 600 mg/d oral NAC with 1,800 mg/d EH301, yet Louwerse 1995 (50 mg/kg/d SC, N=110: HR=0.74 [0.41–1.33]; limb 0.50 vs bulbar 1.66) was underpowered and 70 mg/kg oral BID NAC reaches 9.26 uM human CSF (PMID:25765302), supporting high-dose CNS GSH target-engagement testing with immediate bedside-NEM thiol trapping.",
     "DN-18": "Deprioritized following randomized human ALS clinical testing (Row #{rk}/{n_port} · Drop · Deprioritized Tested Regimen): sub-FDR in vitro survival (+0.74d, FDR=0.183) failed in Phase II QALS at 2,700 mg/day (NCT00243932, N=185 / Stage 2 n=150: primary p=0.14 driven by 1 CoQ10 vs 5 placebo Month-9 deaths coded as ALSFRS-R=0; prespecified death=16 sensitivity p=0.025 < 0.10 futile; Table 2 GI absorption plateau).",
     "DN-19": "Parked in Tier 4 Watchlist (Insufficient Evidence · Keep · Exploratory · Row #{rk}/{n_port}): adding 2.5 uM L-serine shifts ~400 uM basal BrainPhys/DMEM-F12 media serine concentration by only +0.625% (survival +0.71d, p=0.0419, FDR=0.1707), and zero placebo-controlled sporadic ALS RCTs have completed as of Dec 2026 (randomized blinded 4-dose Ph1 NCT01835782 used historical controls; open-label Ph2a NCT03580616 posted 12/37, or 32.4%, all-cause SAEs without a concurrent placebo arm).\n\n- Genetic Safeguard: Variant-specific SPTLC1/SPTLC2 GoF ceramide overproduction supports a proposed prospective genetic and sphingolipid screening safeguard (PMID:34059824; PMID:43025655).",
     "L01": "Tier 3 Exploratory Discovery (Row #{rk}/{n_port}, 4 hurdles): single-gene human CGAS is prioritized over direct STING1 (4 common HAQ/H232 coding alleles up to 41.5% EAS; high vascular/lung GTEx expression) and excluded TBK1 (ALSFTD4 haploinsufficiency; neuronal monomeric TDP-43 clearance, PMID:42834122). It combines spinal ALS-Glia upregulation (+0.48 log2CPM, adjusted p=1.7e-6, n=168), LoF tolerance (LOEUF=1.529), and active-site crystallography across PDB 6MJW (2.41 \u00c5, PMID:31113940) plus high-resolution PDB 9MDC (1.25 \u00c5, Mn2+, PMID:39691514) and 9C8T (1.47 \u00c5, Mg2+, PMID:40121343; C-alpha RMSD=0.423 \u00c5, showing ATP-to-GTP ligand relocation contacting human-specific Thr321).\n\n- Validation Requirements: Disentangle catalytic 2'3'-cGAMP synthesis from reactive cord microgliosis across PCR-confirmed C9orf72-negative sALS (adjusted p=0.091 vs. SOD1 gliosis; peripheral serum cfDNA CpG-island methylation shows 0/24,874 Welch FDR hits and nested AUC=0.600 vs. non-nested 0.997, PMID:42222887), and resolve 4/15 human-mouse active-site divergences (G150 shows a 192-fold biochemical-to-THP-1 potency drop; pan-species GTP-subpocket Cpd 36 in PDB 9MDC has MPO=4.122, TPSA=91.34 square angstroms, HBD=2, and inferred hOAS1 PDB 4IG8 Thr321-to-Leu150 selectivity, but requires ether-alcohol/PAINS remediation and brain Kp,uu proof alongside a pH 7.4 anionic BBB gate). Clinical VENT-03 (WHO INN iptocigistat, CID:171819037, Ertl TPSA=142.63 square angstroms, MPO=3.854; lupus Phase 2a NCT07260877) is peripherally restricted with 0 CSF endpoints as of Dec 2026.",
@@ -330,6 +330,8 @@ def build_summary_dossiers(
                     "European r2=0.895 to African r2=0.2361, yet shared lead rs10142331 retains opposite cortical signs for SCFD1 and G2E3. "
                     "G2E3 spinal eQTL fails the initial cis-eQTL FDR threshold in both cervical (q=0.5112) and lumbar (q=0.1997) cord, and "
                     "G2E3 protein is detected in 0/6 untargeted shotgun proteomics cohorts (mass-spectrometry detectability ceiling), "
+                    "and unquantified healthy cortical sorted-nuclei (FANS) Iso-Seq (10.5281/zenodo.20301473, 8 tracks: 5 OFC + 3 DLPFC) "
+                    "detects SCFD1 in 8 of 8 populations, G2E3 in 4 of 4 glial versus 1 of 4 neuronal populations, and ARHGAP5 in 3 of 8, "
                     "leaving chr14q12 in Tier 3 with non-Alu 67-bp G2E3 SSO chr14:30564019-30564085 deferred pending targeted PRM-MS or "
                     "IP-immunoblot plus paired CRISPRi/CRISPRa dissection."
                 )
@@ -342,7 +344,7 @@ def build_summary_dossiers(
                 proves, _ = _split_top_level_dn(just)
                 disproves = (
                     "- Essentiality & Phospho-Inactivation: Cellularly pan-essential across dividing human lines (DepMap p10 Chronos = -1.3534; gnomAD v4.1 MANE ENST00000308162 LOEUF = 0.408, pLI = 0.990, mis_z = 3.38), while postmortem sporadic ALS spinal motor neurons show LIMK1-associated Ser3-cofilin hyperphosphorylation/inactivation and experimental models link CFL1 loss/inactivation to TDP-43 aggregation (Jagaraj et al. 2026 Brain PMID:41804798; opposite in phosphorylation state to dephosphorylated cofilin rods).\n"
-                    "- Clinical ROCK1/2 Comparator & Assay Requirements: Upstream ROCK1/2 blockade (Fasudil, which de-represses CFL1) showed no clinical separation in Phase 2a ROCK-ALS (NCT03792490, N = 120, PMID:39424560) or Bye 2025 (p = 0.209). Bottom-up tryptic MS measures unmodified pan-CFL1, requiring atraumatic-LP hemolysis/platelet QC (PMID:31566909), phosphatase-stabilized pSer3-CFL1:total CFL1 assays, and incremental prognostic value beyond NfL and pNfH."
+                    "- Clinical ROCK1/2 Comparator & Assay Requirements: Upstream ROCK1/2 blockade (Fasudil, which de-represses CFL1) showed no clinical separation in Phase 2a ROCK-ALS (NCT03792490, N = 120, PMID:39424560) or Bye 2025 (p = 0.209). Across the UK AMBRoSIA/Oxford CSF network, unpooling PXD051859 mutation-negative healthy controls (n=39) shifts CFL1 from 0 of 2 to 1 of 2 UK cohorts (+0.1724, p=0.00860, BH-FDR=0.0358; null in Sheffield Pham 2025 PMID:40624572 p=0.733), whereas Oxford Dellar 2024 (PMID:38087504, paralog-ambiguous CFL1;CFL2, cytosolic lysis rho=+0.6854) and Phase 3 VALOR tofersen CSF (PMID:41850233, +41.83%, BH-FDR=0.0949) track leukocyte/cytosolic lysis. Bottom-up tryptic MS measures unmodified pan-CFL1, requiring atraumatic-LP hemolysis/platelet QC (PMID:31566909), phosphatase-stabilized pSer3-CFL1:total CFL1 assays, and incremental prognostic value beyond NfL and pNfH."
                 )
             elif pid == "DN-15":
                 proves = "Bye 2025 iPSC-MN screen Rank #13/107 at 2.5 uM (+0.8992d across 16 sALS lines, nominal p=0.0143, sub-FDR=0.0695) and presynaptic Na+ channel hyperexcitability rationale."
@@ -360,7 +362,7 @@ def build_summary_dossiers(
                 proves = "Bye 2025 iPSC-MN screen Rank #12/107 at 2.5 uM (+0.9458d across 15 sALS lines, nominal p=0.02013, Wilcoxon p=0.00671), underpowered subcutaneous NAC survival signals in Louwerse et al. 1995 (PMID:7763202, 50 mg/kg/d SC, N=110: overall HR=0.74 [95% CI 0.41-1.33], p=0.31; limb-onset HR=0.50 [0.24-1.04], p=0.06), and high-dose oral NAC human CSF penetration (70 mg/kg BID reaching 9.26 +/- 1.62 uM CSF NAC, p<0.001, Katz et al. 2015 PMID:25765302)."
                 disproves = (
                     "- Media Buffering Caveat: Misses 107-drug screen FDR (FDR=0.09364), where 2.5 uM reactive thiol can buffer extracellular media cystine/ROS independently of neuronal glutathione synthesis.\n"
-                    "- Low-Dose Oral Bioavailability Gap: Phase 2 NCT07414212 (N=90, recruiting as of Dec 2026) co-administers 600 mg/d effervescent NAC with 1,800 mg/d EH301 (1,500 mg NR + 300 mg PTER) + riluzole (5.83x lower mass than 3,500 mg/d SC at 70 kg; ALSUntangled #82 PMID:41777232), and oral NAC undergoes ~90-94% first-pass gut/hepatic deacetylation vs neutral BBB-permeable N-acetylcysteine amide (NACA/AD4). Redox-assay QC also flags thiol auto-oxidation and sample-collection artifacts (PMID:23928499; PMID:37034095; PMID:36840949)."
+                    "- Low-Dose Oral Bioavailability Gap: Phase 2 NCT07414212 (N=90, recruiting as of Dec 2026) co-administers 600 mg/d effervescent NAC with 1,800 mg/d EH301 (1,500 mg NR + 300 mg PTER) + riluzole (5.83x lower mass than 3,500 mg/d SC at 70 kg; ALSUntangled #82 PMID:41777232), and oral NAC undergoes ~90-94% first-pass gut/hepatic deacetylation vs neutral BBB-permeable N-acetylcysteine amide (NACA/AD4). Redox-assay QC flags thiol auto-oxidation and sample-collection artifacts (PMID:23928499; PMID:37034095; PMID:36840949): raw reconstruction of Sheffield CSF (Pham 2025 PMID:40624572) shows 0 Visit 1 / 0 longitudinal and 3 more-reduced Visit 2 cysteine sites, baseline delayed-thiol oxidation (healthy-control GSSG/GSH=1.60), and collapse of all three glutathione-duration regressions on one 79-month survivor (Cook's D=3.381 to 6.673, leave-one-donor-out p=0.689, 0.905, and 0.408). Oxidation-invariant total GSH elevation (1.33-1.50x) argues against simple bulk CSF cysteine depletion, while elevated GSSG (1.54-2.0x; reduced GSH p=0.941) remains confounded by ex vivo auto-oxidation, requiring immediate bedside-NEM trapping."
                 )
             elif pid == "DN-18":
                 proves = "Bye 2025 iPSC-MN screen Rank #19/107 at 2.5 uM (+0.7430d across 16 sALS lines, nominal p=0.04951) and mitochondrial Complex I-III electron-transport rationale."
@@ -392,11 +394,17 @@ def build_summary_dossiers(
                 "- Why Inhibiting This Axis Fails Target Criteria: Homozygous",
             )
             disproves = (
-                f"{disproves}\n- Neuronal Chitinase Overlap, Native Peptidomics & Isogenic VCP Context: "
+                f"{disproves}\n- Neuronal Chitinase Overlap, Native Peptidomics & VALOR GPNMB Induction: "
                 "Single-nucleus M1 RNA-seq across 98,522 nuclei confirms neuronal alongside glial CHIT1 and CHI3L1 "
                 "expression correlating with NfL/pNfH (r=0.71-0.75; PMID:41762671). Ulm/DZNE CSF native peptidomics "
                 "detects zero endogenous CHIT1 peptides across 59 donors (PXD062419, PMID:40681694), and isogenic "
-                "VCP iPSC microglia show opposite-sign GPNMB shifts (PXD057586, PMID:39593143)."
+                "VCP iPSC microglia show opposite-sign GPNMB shifts (PXD057586, PMID:39593143). In Phase 3 VALOR "
+                "SOD1-ALS tofersen CSF proteomics (Guise 2026 PMID:41850233, NCT02623699), CSF GPNMB rises independently "
+                "of CSF white blood cell count (4.62x by TMT-MS3; 3.03x [95% CI 2.30-3.99] by Part C ELISA vs. an "
+                "intrathecal vehicle placebo [no control ASO]). Baseline GPNMB correlated with plasma NfL (Spearman r=0.65), yet "
+                "tofersen shifted GPNMB and NfL in opposite directions with no within-arm correlation in change, "
+                "supporting reactive microglial and lysosomal biology rather than a therapeutic inhibition target "
+                "(with SOD1-lowering vs. phosphorothioate ASO lysosomal processing unresolved under vehicle placebo)."
             )
         elif acc_id == "EALS-010":
             disproves = disproves.replace(
@@ -407,8 +415,24 @@ def build_summary_dossiers(
             sub = "Opposite-Direction Motor-Neuron vs. Microglial SCFD1 Regulation at chr14q12"
         elif acc_id == "EALS-043":
             sub = "Inactive Kv4.2 Auxiliary Subunit · Candidate CSF Attrition Marker"
+            disproves = (
+                f"{disproves}\n- UK AMBRoSIA/Oxford Network vs. US NEALS Replication: Across the UK AMBRoSIA/Oxford "
+                "CSF network, DPP6 replicates in 1 of 3 UK cohorts (Sheffield Pham 2025 PMID:40624572 Visit 1 "
+                "-0.3495, p=0.0421, with follow-up dropouts showing lower baseline DPP6 than completers at -0.5419; "
+                "null in Oxford Dellar 2024 PMID:38087504 p=0.806 and PXD051859 mutation-negative controls n=39 "
+                "p=0.689). In US NEALS PXD035026 (PMID:37646115), the clean single-injection fixed-effects "
+                "longitudinal slope (n=52, -0.125, BH-FDR=0.0451) attenuates in full n=54 permutation (p=0.094) "
+                "and NPTX2-adjusted (p=0.051) testing."
+            )
         elif acc_id == "EALS-044":
             sub = "Inactive Kv4 Auxiliary Subunit · Candidate CSF Attrition Marker"
+            disproves = (
+                f"{disproves}\n- UK AMBRoSIA/Oxford Nulls & Conditional Stop-Rule Watch: Across the UK AMBRoSIA/Oxford "
+                "CSF network, DPP10 is 0 of 3 across UK cohorts (Sheffield Pham 2025 PMID:40624572 Visit 1 p=0.122; "
+                "Oxford Dellar 2024 PMID:38087504 p=0.213; PXD051859 mutation-negative controls p=0.903) and absent "
+                "in NEALS PXD035026, placing DPP10 under a conditional stop-rule watch matching DPP6 ahead of targeted "
+                "heavy-isotope (AQUA) PRM-MS bridging."
+            )
         elif acc_id == "EALS-045":
             sub = "Actin-Severing Cofilin-1 · Candidate CSF Cytoskeletal Injury Marker"
         if acc_id == "EALS-030":
@@ -438,7 +462,9 @@ def build_summary_dossiers(
                 "Wingo 2025 brain cis-pQTLs (PMID:40921788) further show inverse ALS SARM1 (PWAS Z=-5.5318, FDR=2.36e-5, "
                 "HEIDI p=0.274; ALS lead rs739439 conditioned on Wingo pQTL lead rs2239910: p=7.31e-6; rs2239910 conditioned on rs739439: p=0.978, unresolved pending Synapse "
                 "weights) alongside Bipolar Disorder (PWAS Z=+3.3867, FDR=0.0196, inhibition aligned with BD-protective sign "
-                "under Wingo protein polarity; ALS-vs-BD PP.H4=0.464)."
+                "under Wingo protein polarity; ALS-vs-BD PP.H4=0.464). Single-donor Oxford Nanopore (ONT) TDP-43 "
+                "knockdown (Tanaka 2025 PMID:40670663) shows whole-gene SARM1 depletion (-1.0054 log2FC, adj. "
+                "p=4.85e-49) with zero concordant cryptic exons."
             )
         elif acc_id == "EALS-031":
             disproves = disproves.replace("Active, not recruiting,", "Active, not recruiting as of Dec 2026,")
@@ -479,7 +505,11 @@ def build_summary_dossiers(
                 "requires multi-draw baselines because 40.2% of consecutive ALS serum NfL pairs fluctuate by more than 30% (PMID:43104715). "
                 "SH-SY5Y E-MTAB-15653 confirms nuclear premature-polyadenylation decay distinct from cytosolic NMD, while BIIB078 "
                 "postmortem spinal proteomics (PXD055796, PMID:40865525; 0/9,073 Benjamini-Hochberg FDR<0.05) leaves RNASET2 and "
-                "DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE SSOs."
+                "DNASE2 shifts as an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE SSOs. "
+                "In Oxford DIA CSF (PXD044274, Dellar 2024 PMID:38087504), STMN2 (Q93045, detected in 39/40 ALS vs. 14/15 controls) "
+                "shifts upward after covariate adjustment (+0.2482, robust HC3 p=0.0376; homoscedastic p=0.127; "
+                "BH-FDR=0.188; unadjusted +0.0908, p=0.456) alongside cytosolic lysis (rho=+0.3522, p=0.00538), flagging an "
+                "opposite-direction soluble tryptic SCG10 lysis caveat."
             )
         elif acc_id == "EALS-005":
             disproves = (
@@ -494,7 +524,9 @@ def build_summary_dossiers(
                 "and a shared CLCN7 p.Y715C GoF disinhibition/vacuolation trade-off. Non-verdict-changing errata are logged on "
                 "Hung 2023 Cell (PMID:41581503 on PMID:36754049: TUJ1 blot reuse in Figs. 3B/3J/3F/S3F and Data S1 flip, "
                 "conclusions unchanged) and HEALEY Pridopidine comparator (PMID:42799586 on PMID:41406304: Figs. 2-4 SE "
-                "mislabeled as 95% CI)."
+                "mislabeled as 95% CI). Separately, Phase 3 VALOR SOD1-ALS tofersen CSF GPNMB induction (4.62x TMT-MS3, "
+                "3.03x Part C ELISA; Guise 2026 PMID:41850233, NCT02623699) contrasts with flat CSF sGPNMB (0.92x, "
+                "p=0.352) versus elevated plasma sGPNMB (2.31x) under oral AIT-101 in C9orf72-ALS (NCT05163886)."
             )
         elif acc_id == "EALS-021":
             disproves = (
@@ -597,20 +629,62 @@ def build_summary_dossiers(
                 "clinical SARM1 space now spans three Ph1/2 programs: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590 [Ph1 Not Yet Recruiting], PMID:33406435), oral reversible orthosteric inhibitor Nura/TRICALS NB-4746 (NCT07369076, undisclosed structure), and Sironax oral allosteric inhibitor SIR2501",
                 "clinical SARM1 space spans four clinical-stage programs as of Dec 2026: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590, Phase 1 ALS + 5-drug CYP450 DDI cocktail, Not Yet Recruiting as of Dec 2026; PMID:33406435), Nura/TRICALS reversible orthosteric NB-4746 (NCT07369076) plus Phase 1 healthy-volunteer covalent allosteric NB-9402 (ACTRN12626000650392), and Sironax oral allosteric SIR2501",
             )
+        elif acc_id == "EALS-036":
+            disproves = (
+                f"{disproves} In Phase 3 VALOR non-TDP-43 SOD1-ALS CSF proteomics (Guise 2026 PMID:41850233, "
+                "NCT02623699), tofersen-treated CSF PTPRT drops across all 4 visits (-41.22% at Day 29 to -47.04% at "
+                "Week 16; published family-wise error rate FWER=1.0, proteome-wide BH-FDR=0.0363, targeted FDR=0.0139, "
+                "blood-CSF barrier correlation rho=-0.2531; ectodomain-shedding and barrier-drift ambiguity in non-TDP-43 SOD1-ALS)."
+            )
         elif acc_id == "EALS-037":
             proves = proves.replace(
                 "intrathecal 20-nt 2'-MOE SSO #1 chr19:3278299-3278318(+) (Pass (>=2 mismatches), max AVI=13.02;",
                 "intrathecal 20-nt 2'-MOE SSO Window #1 chr19:3278299-3278318(+) (Caution: 0 protein-coding <=1-mm/wobble/25bp-SS/18-mer hits, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant, max AVI=13.02;",
+            )
+            proves = (
+                f"{proves} In cell-type-adjusted Mayo FTLD-TDP frontal cortex LeafCutter analysis (Faura 2025 "
+                "PMID:40478310), CELF5 is the sole TDP-43 splicing target (1 of 14) surviving at its exact locus as a "
+                "cryptic splicing event (Type A |dPSI|=0.0751, adj. p=0.0351, clearing Faura's FDR<0.05 cryptic "
+                "criterion below general |dPSI|>0.10 vs. pooled 0.0305); healthy sorted-nuclei (FANS) Iso-Seq "
+                "(10.5281/zenodo.20301473) detects expression in 1 of 4 neuronal and 0 of 4 glial populations."
             )
             disproves = (
                 f"{disproves} Rapid-autopsy sALS medulla GSE315777 (PMID:42141072) shows only a nominal bulbar contrast "
                 "(0 genome-wide FDR hits across 46 portfolio genes), while compartment-fractionated SH-SY5Y cells "
                 "(ArrayExpress E-MTAB-15653) confirm cytosolic NMD clearance."
             )
+        elif acc_id == "EALS-038":
+            disproves = (
+                f"{disproves} FTLD-TDP long-read and LeafCutter splicing analyses (Belchikov 2025 PMID:40913764; "
+                "Faura 2025 PMID:40478310) separate the Intron-12 target (LeafCutter cluster clu_8229_-, "
+                "|dPSI|=0.2177, adj. p=1.56e-7; annotated 9-bp microexon vs. Fig. S11 cryptic exon) from astrocyte "
+                "Exons 17-18 skipping (79% to 30%, FDR=0.09; non-neuronal NeuN- semi-quantitative RT-PCR p<0.001), "
+                "which is qualitatively detected in 2 of 8 healthy sorted-nuclei (FANS) cortical tracks "
+                "(10.5281/zenodo.20301473) and absent in orbitofrontal cortex astrocytes."
+            )
+        elif acc_id == "EALS-039":
+            proves = (
+                f"{proves}\n- Long-Read ONT Concordance (Single-Donor): Single-donor Oxford Nanopore (ONT) TDP-43 "
+                "knockdown (Tanaka 2025 PMID:40670663) detects PFKP as the sole active internal cassette-exon target "
+                "passing LeafCutter/SUPPA2 concordant splicing (2 rows) and 5 ONT transcripts (short-read gene "
+                "-1.5241 log2FC, adj. p=1.30e-72; terminating cryptic-exon lead STMN2 [EALS-002] is reconstructed "
+                "across 6/6 long-read tools in Table 1 / Fig. 4B)."
+            )
+            disproves = (
+                f"{disproves} Tanaka 2025 long-read confirmation rests on a single donor, and Sheffield CSF redox "
+                "data (Pham 2025 PMID:40624572) sustain the pentose phosphate pathway (PPP)/NADPH antioxidant safety check."
+            )
         elif acc_id == "EALS-040":
             proves = proves.replace(
                 "- Polypyrimidine-Shifted Window #1: 20-nt polypyrimidine-shifted #1 chr2:3457774-3457793(+) achieves Caution: non-constrained 1-mm/wobble or <=25-bp 2-mm (0 constrained hits, modeled 2'-MOE PO/PS Tm=49.97C depressed by weak poly-rU:dA 3'SS hybridization, 18-nt sub-core=6, solving #2 chr2:3457779-3457796(+) SRPK2/TENM2 Warn: constrained CNS gene hit).",
                 "- Long-Read Cassette Phasing & Clean Lead Window #3: Long-read BambuTx8770 confirmed the 721-bp cryptic exon (+42.0%) functions as an internal 13-exon cassette. Pass-Clean (>=2 mismatches) dual-site 3'SS Window #3 at chr2:3457781-3457800(+) (GC=40.0%, Tm=55.07°C; flanking CLIP 11-bp distance caveat) provides cleaner off-target and stability margins than Caution Window #1 at chr2:3457774-3457793(+) (Tm=49.97°C, 18-nt core=6) and Warn Window #2.",
+            )
+            disproves = (
+                f"{disproves} Bolger 2026 long-read transcript BambuTx8770 (0.0 to 18.527 CPM, "
+                "10.64898/2026.01.09.698641) matches a qualitatively detected healthy orbitofrontal cortex astrocyte "
+                "cassette exon at chr2:3457795-3458515(+) in unquantified sorted-nuclei (FANS) Iso-Seq "
+                "(10.5281/zenodo.20301473), requiring a primary human astrocyte bystander splicing and Golgi/TRAPPIII "
+                "counter-screen before advancing."
             )
         elif acc_id == "EALS-041":
             proves = proves.replace(

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (74 rows, 17 releases).
+"""Clean display projection for Living Research Log entries (79 rows, 18 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.7.2",
+        "dt": "2026-12-07",
+        "scope": "REGISTRY_GATE",
+        "badge": "17 Overlaps · 0 Tier Changes",
+        "summary": "Evaluated seven long-read isoform, FTLD-TDP splicing, and CSF proteomics cohorts across all 57 hypotheses with zero tier, rank, verdict, or evidence-basis changes (holding all 10 external watches off-portfolio). Added the 17th participant-overlap group (UK AMBRoSIA/Oxford CSF network), expanded verified citations to 836 PMIDs and 692 DOIs, added an astrocyte bystander counter-screen hurdle to TRAPPC12 (EALS-040), recorded VALOR tofersen GPNMB/PTPRT trajectories, added a soluble STMN2/SCG10 lysis caveat (EALS-002) and conditional stop-rule watch on DPP10 (EALS-044), and corrected Sheffield CSF redox cysteine polarity and outlier leverage.",
+    },
     {
         "tag": "v2.7.1",
         "dt": "2026-12-07",
@@ -130,6 +137,61 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-07-13": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Ten Off-Portfolio Splicing and CSF Watches Held; Citation Ledger Expanded to 836 PMIDs",
+        "dlt": ["0/10 Additions", "836 PMIDs · 692 DOIs", "30 Files Local-Only"],
+        "tk": "Scored all 10 off-portfolio long-read and CSF candidates against Hop 2026 exome burden, gnomAD v4.1, and DepMap without adding any target to the 57-hypothesis portfolio (ARHGAP32 leads splicing watches; MNAT1 is pan-essential; DPP7 is an ASO PD watch; ATAD3A is paralog-ambiguous). Expanded the live-verified citation ledger to 836 PMIDs and 692 DOIs while keeping all 30 non-CC-BY and PRIDE matrices strictly local-only.",
+        "plbl": "Prior 830-PMID Ledger & Ungated External Leads",
+        "sv": [
+            "Symmetric Gate Across Ten Off-Portfolio Splicing and CSF Watches (0/10 Eligible)",
+            "Verified Citation Ledger Expansion (836 PMIDs, 692 DOIs) and Local-Only Licensing Firewall",
+        ],
+    },
+    "UPD-2026-12-07-12": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Sheffield CSF Redox Audit: Cysteine Sign Inversion, Thiol Firewall, and GSH Outlier",
+        "dlt": ["3 More-Reduced Visit 2", "Control GSSG/GSH 1.60", "79-mo Outlier Collapse"],
+        "tk": "Raw Sheffield CSF thiol-alkylation (IAM/NEM) reconstruction inverted the published cysteine-oxidation sign (0 Visit 1, 0 longitudinal, and 3 more-reduced Visit 2 sites) while exposing delayed-thiol baseline oxidation (healthy-control GSSG/GSH=1.60) and Perseus artifacts. Removing one 79-month survivor collapses all three glutathione-duration regressions, while oxidation-invariant total GSH elevation argues against simple bulk CSF cysteine depletion pending bedside-NEM trapping.",
+        "plbl": "Prior Unreconstructed Sheffield Redox Tables",
+        "sv": [
+            "Raw IAM/NEM Sign Verification, Delayed-Thiol Firewall, Attrition, and Perseus Artifacts",
+            "Single-Survivor GSH Outlier Collapse and Redox Firewall on EALS-050 and EALS-039",
+        ],
+    },
+    "UPD-2026-12-07-11": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "UK AMBRoSIA/Oxford CSF Overlap Cluster, Candidate Biomarker Audit, and STMN2 Lysis Caveat",
+        "dlt": ["17th Overlap Group", "STMN2/SCG10 Lysis", "DPP10 Stop-Rule"],
+        "tk": "Registered the UK AMBRoSIA/Oxford CSF donor-overlap cluster uniting Sheffield and Oxford cohorts and flagged an opposite-direction soluble tryptic STMN2 (SCG10) rise in Oxford CSF tracking cytosolic lysis (rho=+0.3522). Retained DPP6, DPP10, and CFL1 as Candidate Biomarkers, adding a conditional stop-rule watch on DPP10 (0 of 3 UK) matching DPP6 while reconciling NEALS n=52 vs n=54 DPP6 sensitivities.",
+        "plbl": "Prior Unlinked UK CSF Cohorts & Pooled Controls",
+        "sv": [
+            "UK AMBRoSIA/Oxford CSF Donor-Overlap Cluster and EALS-002 Soluble SCG10 Lysis Caveat",
+            "UK Multi-Cohort Audit of Candidate CSF Biomarkers DPP6, DPP10, and CFL1",
+        ],
+    },
+    "UPD-2026-12-07-10": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "VALOR Tofersen CSF Proteomics: GPNMB Pharmacodynamic Polarity and PTPRT Trajectory",
+        "dlt": ["GPNMB 4.62x / 3.03x", "PTPRT -47.0%", "10/10 BCSFB Up"],
+        "tk": "Phase 3 VALOR SOD1-ALS tofersen CSF TMT-MS3 proteomics separates barrier and leukocyte-lysis drift (10/10 BCSFB and 11/11 lysis markers up) from on-target SOD1 lowering (-24.9%) and white-blood-cell-independent GPNMB induction (4.62x TMT-MS3, 3.03x Part C ELISA). This keeps EALS-017 strictly a candidate biomarker, contrasts intrathecal ASO GPNMB induction with flat Apilimod CSF sGPNMB (EALS-020), and logs tofersen-treated PTPRT drops (EALS-036).",
+        "plbl": "Prior Unaudited VALOR CSF Proteomics",
+        "sv": [
+            "VALOR Multiplicity, Barrier/Lysis Drift, and GPNMB Pharmacodynamic Polarity",
+            "Non-Inhibition Scope for EALS-017, Apilimod Contrast (EALS-020), and PTPRT Drop (EALS-036)",
+        ],
+    },
+    "UPD-2026-12-07-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Long-Read Isoform and FTLD-TDP Splicing Audit Across Active Cryptic Targets",
+        "dlt": ["CELF5 1/14 Exact", "TRAPPC12 Astrocyte Gate", "PRUNE2 Two-Locus"],
+        "tk": "Across four FTLD-TDP and long-read atlases, CELF5 (EALS-037) is the sole active target passing cell-type-adjusted Mayo frontal cortex LeafCutter at its exact cryptic locus, PRUNE2 separates Intron 12 from astrocyte Exons 17-18 skipping, and PFKP passes internal cassette-exon Tanaka ONT overlap alongside reconstructed STMN2. TRAPPC12 (EALS-040) stays in Tier 3 with an astrocyte bystander counter-screen hurdle after matching a healthy astrocyte exon.",
+        "plbl": "Prior Pre-Long-Read Isoform Baseline Audit",
+        "sv": [
+            "Active Cryptic Targets Across FTLD-TDP LeafCutter, SnISOr-Seq2, ONT, and Healthy FANS Iso-Seq",
+            "Healthy Cortical Cell-Type Baselines (EALS-015, NADSYN1) and Single-Donor Whole-Gene Drops",
+        ],
+    },
     "UPD-2026-12-07-08": {
         "sc": "REGISTRY_GATE",
         "shdr": "December 2026 Human-First Literature Digest and Clinical Catalyst Watchlist",

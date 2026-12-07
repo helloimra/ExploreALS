@@ -4983,7 +4983,259 @@ def main() -> None:
         _rep93_ok = _cwo65.audit_work_outputs(_r93, scope="active")
         assert _rep93_ok["passed"], _rep93_ok["errors"]
 
-    print("PASS: All 93 v0.6.34 shared-loader, Wave5-quarantine/fold-pct/SASA-conflation/CRLF-export/57-dossier-VM/DATA_EV-resolver, v2.7.1-enum+10step-monotonic-basis, Phase13-Wave4EF-release-guards-blast-radius/watch-abstract-caveats/multitissue-threshold/negation-safe-bool/pagination-stride-AST/ballot-vote-AST/blueprint-matrix/pipe-leak, Phase13-Wave4-finemapping-palindrome/COJO-VIF/SMR-bound/MiGA-hum-sign-AST, Phase13-Wave3-lock-aware-retraction-atomic-notice-filter/widened-double-negative/empirical-ballot-control-AST, Phase13-Wave2-crystallization-buffers/xray-symmetry-mates/oligomeric-triad/uncorrected-pval-panel/prose-vs-field-alert-contradiction, Phase13-Wave1-strict-DOI-parity/non-OK-model-stat-leak/hardcoded-digest-spec-AST, Phase13-Wave0-detected-null/mojibake-nan/citation-surname-alias, governance-enum/deterministic-sort/AST-override+README-parity+standalone-monograph-VM, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+/12+/13+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token+Gate-0+Gate-C/citation-missing-DOI/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+allosteric-inhibitor+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/finite-df-MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield+Phase12-Wave2-nongene-sentinel+silent-blocked-OLS+anti-tautology-transfer-noise-null+Wave3-unified-splice-rescue-modality+hgnc-alias-normalizer+inline-DOI-verification+Wave4A-extract-citations+ctgov-resultsSection+benchmark-cutoff+double-negative+nonpreprint-pmid+synth-hardstat-AST+Wave4B-release-lock-doc-parity-js-conservation-readability+agent-rule-hygiene guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
+    # 94. Phase 14 Track-1 Retrospective Code Gates:
+    #     (a) truncate_excel_header_at_blank (blocks author-pasted duplicate tables like MOESM14 Klim),
+    #     (b) assert_cross_file_id_join_parity (blocks cross-run BambuTx parent-gene collisions),
+    #     (c) assert_per_file_parse_yield (blocks silent quote/delimiter dropouts like DLPFC.OLIG),
+    #     (d) check_prose_notes_cohort_concordance (blocks unsupported non-negated cohort claims like PFKP/ABAT '+ Liu FACS'),
+    #     (e) Phase 14+ check_work_outputs ACCESSION_GENE_MISMATCH_IN_WORK_JSON & AMBIGUOUS_OR_PRECEDENCE_IN_CONTROL_GATE.
+    from carbon_als.io_guards import check_prose_notes_cohort_concordance as _cpncc94
+    from carbon_als.loaders import (
+        assert_cross_file_id_join_parity as _acfjp94,
+        assert_per_file_parse_yield as _apfpy94,
+        truncate_excel_header_at_blank as _tehb94,
+    )
+
+    assert _tehb94(["Gene", "SCR1", "SCR2", "KD1", "KD2", None, None, "SCR1", "KD1"]) == ["Gene", "SCR1", "SCR2", "KD1", "KD2"]
+    assert _tehb94(["Gene", "A", "B", "", "A"]) == ["Gene", "A", "B"]
+
+    _jp94_ok = _acfjp94({"BambuTx1": "ENSG1", "BambuTx2": "ENSG2"}, {"BambuTx1": "ENSG1", "BambuTx2": "ENSG2"}, context="test94_ok")
+    assert _jp94_ok == {"n_shared": 2, "n_matched": 2, "n_mismatches": 0}
+    try:
+        _acfjp94({"BambuTx1": "ENSG1", "BambuTx2": "ENSG2"}, {"BambuTx1": "ENSG999", "BambuTx2": "ENSG2"}, context="test94_bad")
+        raise AssertionError("Expected CROSS_FILE_ID_PARENT_COLLISION")
+    except AssertionError as _exc94a:
+        assert "CROSS_FILE_ID_PARENT_COLLISION" in str(_exc94a)
+
+    _py94_ok = _apfpy94("DLPFC.OLIG", 30427, 30427, positive_control_counts={"MBP": 48, "MOBP": 6})
+    assert _py94_ok["parse_yield"] == 1.0
+    try:
+        _apfpy94("DLPFC.OLIG", 30427, 0, positive_control_counts={"MBP": 0})
+        raise AssertionError("Expected PER_FILE_PARSE_YIELD_DROP")
+    except AssertionError as _exc94b:
+        assert "PER_FILE_PARSE_YIELD_DROP" in str(_exc94b)
+    try:
+        _apfpy94("DLPFC.OLIG", 30427, 30427, positive_control_counts={"MBP": 0})
+        raise AssertionError("Expected PER_FILE_POSITIVE_CONTROL_DROPOUT")
+    except AssertionError as _exc94c:
+        assert "PER_FILE_POSITIVE_CONTROL_DROPOUT" in str(_exc94c)
+
+    _ev94 = {"PFKP": {"moesm14_arms": ["inhouse"], "liu_padj": 0.798}, "MNAT1": {"moesm14_arms": ["inhouse", "liu"], "liu_padj": 6e-6}}
+    _preds94 = {"Liu": lambda e: "liu" in e["moesm14_arms"] or (e["liu_padj"] is not None and e["liu_padj"] < 0.05)}
+    _e94_bad_prose = _cpncc94({"PFKP_EALS039": "L3 MOESM13 + Liu FACS confirm acute repression."}, _ev94, _preds94, context="test94")
+    assert len(_e94_bad_prose) == 1 and "PROSE_COHORT_UNSUPPORTED_BY_LEAF" in _e94_bad_prose[0], _e94_bad_prose
+    _e94_ok_prose = _cpncc94(
+        {
+            "PFKP_EALS039": "L3 MOESM13 confirms in-house repression (absent from MOESM14 Liu tab; Liu gene DE null padj=0.798).",
+            "MNAT1": "Strongest L3 event with Liu FACS paired shift.",
+        },
+        _ev94,
+        _preds94,
+        context="test94",
+    )
+    assert _e94_ok_prose == [], _e94_ok_prose
+
+    with tempfile.TemporaryDirectory() as _td94:
+        _r94 = Path(_td94)
+        (_r94 / "registries").mkdir(parents=True)
+        (_r94 / "schemas").mkdir(parents=True)
+        (_r94 / "registries" / "phase4_unified_portfolio.csv").write_text(
+            "accession_id,portfolio_id,gene_or_drug\nEALS-007,C007,IL1RL1 / sST2 Decoy Suppression\nEALS-012,C012,Perampanel\n",
+            encoding="utf-8",
+        )
+        (_r94 / "schemas" / "verified_citations_lock.json").write_text(
+            _json65.dumps({"pmids": {"99999994": {"title": "Ref94", "first_author": "Test", "pubdate": "2026 Dec", "doi": "10.1000/test94"}}, "dois": {}, "ncts": {}}),
+            encoding="utf-8",
+        )
+        _p14_sc94 = _r94 / "work" / "phase14_test94" / "scripts" / "01_test94.py"
+        _p14_out94 = _r94 / "work" / "phase14_test94" / "outputs" / "wave1_test94.json"
+        _p14_sc94.parent.mkdir(parents=True)
+        _p14_out94.parent.mkdir(parents=True)
+        _p14_sc94.write_text("per_track_ok = a > 0 and b > 0 and c > 0 or d > 0\n", encoding="utf-8")
+        _j94 = {
+            "_meta": {"script": "01_test94.py", "controls_passed": True},
+            "controls_passed": True,
+            "study_design_context": {"source_coverage": "ok", "cohort_arm_reconciliation": "ok", "preanalytical_and_demographic_asymmetries": "ok", "published_benchmark_target": "ok"},
+            "calibration_gate": {"synthetic_self_test_passed": True, "synthetic_self_test_summary": {"passed": True}, "published_benchmark_passed": True, "published_benchmark_summary": {"ok": True}},
+            "status_digest": {"n_a": 1, "n_b": 2, "summary": "Excluded IL1RL1 (EALS-012; 0 endothelial nuclei)."},
+            "sanity_checks": {"ok": True},
+            "citations_verified": {"ref1": {"pmid": "99999994", "title": "Ref94", "first_author": "Test", "pubdate": "2026 Dec", "doi": "10.1000/test94", "journal": "J"}},
+            "contradictions_and_exclusions": {"adjusted_nulls": ["n1"], "opposite_or_companion_arms": ["a1"], "unmeasured_denominators": [], "status_downgrades": [], "confounding_notes": []},
+        }
+        _p14_out94.write_text(_json65.dumps(_j94), encoding="utf-8")
+        _rep94_bad = _cwo65.audit_work_outputs(_r94, scope="active")
+        assert any("AMBIGUOUS_OR_PRECEDENCE_IN_CONTROL_GATE" in e for e in _rep94_bad["errors"]), _rep94_bad["errors"]
+        assert any("ACCESSION_GENE_MISMATCH_IN_WORK_JSON" in e for e in _rep94_bad["errors"]), _rep94_bad["errors"]
+        _p14_sc94.write_text("per_track_ok = a > 0 and b > 0 and (c > 0 or d > 0)\n", encoding="utf-8")
+        _j94["status_digest"]["summary"] = "Excluded IL1RL1 (EALS-007; 0 endothelial nuclei)."
+        _p14_out94.write_text(_json65.dumps(_j94), encoding="utf-8")
+        _rep94_ok = _cwo65.audit_work_outputs(_r94, scope="active")
+        assert _rep94_ok["passed"], _rep94_ok["errors"]
+
+    # 95. Phase 14 Track-2 Retrospective Code Hardenings:
+    #     (a) bh_fdr_strict (zero 1-ULP q < p underflow),
+    #     (b) ols_simple_with_influence (Cook's D + LOLO single-outlier mirage detection + Spearman),
+    #     (c) select_unambiguous_protein_group_rows (drops 0-det phantoms, prioritizes single-gene over multi-gene paralogs, handles same-gene synonyms),
+    #     (d) assert_non_circular_panel (blocks queried target inside confounder/control panel),
+    #     (e) Phase 14+ check_work_outputs GENERIC_BH_FDR_MONOTONICITY_VIOLATION & SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR.
+    from carbon_als.io_guards import (
+        bh_fdr_strict as _bh95,
+        ols_simple_with_influence as _ols95,
+    )
+    from carbon_als.loaders import (
+        assert_non_circular_panel as _ancp95,
+        select_unambiguous_protein_group_rows as _supgr95,
+    )
+
+    assert _bh95([]) == []
+    _p95 = [0.001, 0.04, 0.9954120297680473]
+    _q95 = _bh95(_p95)
+    assert all(q >= p for q, p in zip(_q95, _p95)), (_p95, _q95)
+
+    _x_clean = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    _y_clean = [2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.9, 16.0, 18.1, 19.9]
+    _r95_clean = _ols95(_x_clean, _y_clean)
+    assert _r95_clean["status"] == "OK" and _r95_clean["single_outlier_driven"] is False and _r95_clean["lolo_worst_p_ols"] < 1e-4, _r95_clean
+
+    _x_out = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 79]
+    _y_out = [0.40, 0.35, 0.45, 0.38, 0.42, 0.39, 0.41, 0.37, 0.44, 0.36, 0.43, 1.35]
+    _r95_out = _ols95(_x_out, _y_out)
+    assert _r95_out["status"] == "OK" and _r95_out["p_ols"] < 0.001 and _r95_out["max_cooks_d"] > 3.0 and _r95_out["lolo_worst_p_ols"] > 0.30 and _r95_out["single_outlier_driven"] is True and _r95_out["lolo_dropped_orig_idx"] == 11, _r95_out
+
+    _pg_rows95 = [
+        {"symbol": "DPP6", "grouped_symbols": ["DPP10", "DPP6"], "n_det": 57},
+        {"symbol": "DPP6", "grouped_symbols": ["DPP6"], "n_det": 54},
+        {"symbol": "AARS1", "grouped_symbols": ["AARS1"], "n_det": 0},
+        {"symbol": "IGHM", "grouped_symbols": ["IGHM", "IGHM"], "n_det": 63},
+        {"symbol": "CFL1", "grouped_symbols": ["CFL1", "CFL2"], "n_det": 63},
+    ]
+    _sel95 = _supgr95(_pg_rows95)
+    assert _sel95["DPP6"] == (1, True), _sel95
+    assert "AARS1" not in _sel95, _sel95
+    assert _sel95["IGHM"] == (3, True), _sel95
+    assert _sel95["CFL1"] == (4, False), _sel95
+
+    assert _ancp95(["CFL1", "DPP6"], ["ENO1", "LDHA", "PPIA"], "test95_ok") == ["ENO1", "LDHA", "PPIA"]
+    try:
+        _ancp95(["CFL1", "DPP6"], ["ENO1", "CFL1", "PPIA"], "test95_bad")
+        raise AssertionError("Expected CIRCULAR_PANEL_OVERLAP")
+    except AssertionError as _exc95:
+        assert "CIRCULAR_PANEL_OVERLAP" in str(_exc95) and "CFL1" in str(_exc95)
+
+    with tempfile.TemporaryDirectory() as _td95:
+        _r95 = Path(_td95)
+        (_r95 / "schemas").mkdir(parents=True)
+        (_r95 / "schemas" / "verified_citations_lock.json").write_text(
+            _json65.dumps({"pmids": {"99999995": {"title": "Ref95", "first_author": "Test", "pubdate": "2026 Dec", "doi": "10.1000/test95"}}, "dois": {}, "ncts": {}}),
+            encoding="utf-8",
+        )
+        _p14_sc95 = _r95 / "work" / "phase14_test95" / "scripts" / "02_test95.py"
+        _p14_out95 = _r95 / "work" / "phase14_test95" / "outputs" / "wave2_test95.json"
+        _p14_sc95.parent.mkdir(parents=True)
+        _p14_out95.parent.mkdir(parents=True)
+        _p14_sc95.write_text("ok = True\n", encoding="utf-8")
+        _j95 = {
+            "_meta": {"script": "02_test95.py", "controls_passed": True},
+            "controls_passed": True,
+            "study_design_context": {"source_coverage": "ok", "cohort_arm_reconciliation": "ok", "preanalytical_and_demographic_asymmetries": "ok", "published_benchmark_target": "ok"},
+            "calibration_gate": {"synthetic_self_test_passed": True, "synthetic_self_test_summary": {"passed": True}, "published_benchmark_passed": True, "published_benchmark_summary": {"ok": True}},
+            "status_digest": {"n_a": 1, "n_b": 2, "summary": "Test 95 gate check."},
+            "sanity_checks": {"ok": True},
+            "citations_verified": {"ref1": {"pmid": "99999995", "title": "Ref95", "first_author": "Test", "pubdate": "2026 Dec", "doi": "10.1000/test95", "journal": "J"}},
+            "contradictions_and_exclusions": {"adjusted_nulls": ["n1"], "opposite_or_companion_arms": ["a1"], "unmeasured_denominators": [], "status_downgrades": [], "confounding_notes": []},
+            "bad_bh_row": {"welch_p": 0.995412, "panel_bh_fdr": 0.995410},
+            "bad_fam_bh_row": {"welch_p": 0.12, "p_hc3": 0.02, "hc3_bh_fdr": 0.015},
+            "ok_mixed_fam_bh_row": {"welch_p": 0.12, "p_hc3": 0.02, "hc3_bh_fdr": 0.06},
+            "bad_small_sp": {"n_proteins": 3, "spearman_rho": -1.0, "spearman_p": 1e-300},
+            "bad_small_sp2": {"n": 4, "spearman_rho": 1.0, "p_spearman": 1e-300},
+        }
+        _p14_out95.write_text(_json65.dumps(_j95), encoding="utf-8")
+        _rep95_bad = _cwo65.audit_work_outputs(_r95, scope="active")
+        assert sum("GENERIC_BH_FDR_MONOTONICITY_VIOLATION" in e for e in _rep95_bad["errors"]) == 2, _rep95_bad["errors"]
+        assert not any("ok_mixed_fam_bh_row" in e for e in _rep95_bad["errors"]), _rep95_bad["errors"]
+        assert sum("SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR" in e for e in _rep95_bad["errors"]) == 2, _rep95_bad["errors"]
+        _j95["bad_bh_row"] = {"welch_p": 0.995412, "panel_bh_fdr": 0.995412}
+        _j95["bad_fam_bh_row"] = {"welch_p": 0.12, "p_hc3": 0.02, "hc3_bh_fdr": 0.06}
+        _j95["bad_small_sp"] = {"n_proteins": 3, "spearman_rho": -1.0, "spearman_p": 1.0 / 3.0}
+        _j95["bad_small_sp2"] = {"n": 4, "spearman_rho": 1.0, "p_spearman": 2.0 / 24.0}
+        _p14_out95.write_text(_json65.dumps(_j95), encoding="utf-8")
+        _rep95_ok = _cwo65.audit_work_outputs(_r95, scope="active")
+        assert _rep95_ok["passed"], _rep95_ok["errors"]
+
+    # Test 96: ExploreALS v2.7.2 Retrospective Release Hardenings
+    #   (a) check_glossary_tooltip_collisions (UKB-PPP->PPP, Flecainide FANS->FANS, uppercase compound prefix)
+    #   (b) check_cross_surface_governance_sync (conditional stop-rule watch & COUNTER_SCREEN hurdle across verdict+edge_text)
+    #   (c) check_python_syntax_warnings (catches invalid JS-template regex escapes in .py modules)
+    #   (d) audit_site_readability pipeline shorthand / raw cohort-code / raw overlap-ID leak guards
+    from phase4_gates import (
+        check_cross_surface_governance_sync as _ccsg96,
+        check_glossary_tooltip_collisions as _cgtc96,
+        check_python_syntax_warnings as _cpsw96,
+    )
+
+    _bad_gl_html = """<script>
+const GLOSSARY_ABBR = {
+  'PPP': 'Pentose phosphate pathway',
+  'FANS': 'Fluorescence-activated nuclei sorting',
+  'XYZ': 'Dummy short key',
+};
+const GLOSSARY_PLURAL_OK = new Set([]);
+const GLOSSARY_RE = new RegExp(
+  '(?<![A-Za-z0-9_])(?:' +
+  Object.keys(GLOSSARY_ABBR).sort((a,b)=>b.length-a.length).join('|') +
+  ')(?![A-Za-z0-9_])',
+  'g'
+);
+const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecainide FANS PMID:26844270; AA-XYZ compound."}};
+</script>"""
+    _gl_errs = _cgtc96(_bad_gl_html, "test96_bad.html")
+    assert any("GLOSSARY_COLLISION_UKB_PPP" in e for e in _gl_errs), _gl_errs
+    assert any("GLOSSARY_COLLISION_FLECAINIDE_FANS" in e for e in _gl_errs), _gl_errs
+    assert any("GLOSSARY_COMPOUND_COLLISION" in e and "AA-XYZ" in e for e in _gl_errs), _gl_errs
+
+    _good_gl_html = """<script>
+const GLOSSARY_ABBR = {
+  'UKB-PPP': 'UK Biobank Pharma Proteomics Project',
+  'PPP': 'Pentose phosphate pathway',
+  'FANS': 'Fluorescence-activated nuclei sorting',
+};
+const GLOSSARY_PLURAL_OK = new Set([]);
+const GLOSSARY_RE = new RegExp(
+  '(?<![A-Za-z0-9_])(?:' +
+  Object.keys(GLOSSARY_ABBR).sort((a,b)=>b.length-a.length).map(k =>
+    k === 'FANS' ? '(?<!Flecainide\\\\s)(?<!flecainide\\\\s)(?<!Flecainide\\\\s\\\\()(?<!flecainide\\\\s\\\\()FANS(?!\\\\s+(?:PMID:26844270|Park\\\\b))' : k
+  ).join('|') +
+  ')(?![A-Za-z0-9_])',
+  'g'
+);
+const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecainide FANS PMID:26844270; sorted-nuclei FANS Iso-Seq; PPP NADPH."}};
+</script>"""
+    assert _cgtc96(_good_gl_html, "test96_ok.html") == [], _cgtc96(_good_gl_html, "test96_ok.html")
+
+    _port96 = [
+        {"accession_id": "EALS-040", "unsolved_hurdles_structured": "ASTROCYTE_BYSTANDER_COUNTER_SCREEN", "discriminating_next_test": "Test Window #3."},
+        {"accession_id": "EALS-044", "unsolved_hurdles_structured": "PRM_GATE", "discriminating_next_test": "Co-quantify under a conditional stop-rule watch matching DPP6."},
+    ]
+    _bad_sync_html = 'const DATA_SUM = {"EALS-040":{"verdict":"Tier 3 target.","edge_text":"Astrocyte counter-screen required."},"EALS-044":{"verdict":"Candidate marker.","edge_text":"Ranked third."}};\n'
+    _sync_errs = _ccsg96(_port96, _bad_sync_html, "test96_bad.html")
+    assert len(_sync_errs) == 3, _sync_errs
+    _ok_sync_html = 'const DATA_SUM = {"EALS-040":{"verdict":"Tier 3 with astrocyte counter-screen.","edge_text":"Astrocyte counter-screening required."},"EALS-044":{"verdict":"Under a conditional stop-rule watch.","edge_text":"Conditional stop-rule watch matching DPP6."}};\n'
+    assert _ccsg96(_port96, _ok_sync_html, "test96_ok.html") == []
+
+    with tempfile.TemporaryDirectory() as _td96:
+        _r96 = Path(_td96)
+        (_r96 / "scripts").mkdir(parents=True)
+        (_r96 / "scripts" / "bad_esc.py").write_text('x = "\\("\n', encoding="utf-8")
+        _sw_bad = _cpsw96(_r96)
+        assert len(_sw_bad) == 1 and "PYTHON_SYNTAX_WARNING" in _sw_bad[0], _sw_bad
+        (_r96 / "scripts" / "bad_esc.py").write_text('x = "\\\\("\n', encoding="utf-8")
+        assert _cpsw96(_r96) == []
+
+    if (ROOT / "scripts" / "audit_site_readability.py").is_file():
+        import audit_site_readability as _asr96
+        _asr96.run_self_test()
+
+    print("PASS: All 96 v0.6.37 shared-loader, v2.7.2-glossary-collision/cross-surface-gov-sync/py-SyntaxWarning/pipeline-shorthand-leak, Phase14-Track2-bh-fdr-strict/ols-influence-LOLO/unambig-protein-group/non-circular-panel/generic-BH-monotonicity/small-n-Spearman-floor, Phase14-Track1-excel-blank-trunc/cross-file-id-parity/per-file-parse-yield/prose-cohort-concordance/accession-gene-mismatch/control-gate-or-precedence-AST, Wave5-quarantine/fold-pct/SASA-conflation/CRLF-export/57-dossier-VM/DATA_EV-resolver, v2.7.1-enum+10step-monotonic-basis, Phase13-Wave4EF-release-guards-blast-radius/watch-abstract-caveats/multitissue-threshold/negation-safe-bool/pagination-stride-AST/ballot-vote-AST/blueprint-matrix/pipe-leak, Phase13-Wave4-finemapping-palindrome/COJO-VIF/SMR-bound/MiGA-hum-sign-AST, Phase13-Wave3-lock-aware-retraction-atomic-notice-filter/widened-double-negative/empirical-ballot-control-AST, Phase13-Wave2-crystallization-buffers/xray-symmetry-mates/oligomeric-triad/uncorrected-pval-panel/prose-vs-field-alert-contradiction, Phase13-Wave1-strict-DOI-parity/non-OK-model-stat-leak/hardcoded-digest-spec-AST, Phase13-Wave0-detected-null/mojibake-nan/citation-surname-alias, governance-enum/deterministic-sort/AST-override+README-parity+standalone-monograph-VM, Pineda global cell_type_index, PEP 562 lazy-import, pyproject top-level dependency parity, hardened offtarget_scanner/CLIP, check_work_outputs, Rule-10 & Wave-3/4+/Phase-7/8/9/10+/11+/12+/13+/14+ structural/citation/retraction/erratum-lock/program-label-concordance/XML-whitespace+scope+conjunctive-parity/COJO-SE-inflation/Nyholt-ddof1/AlphaGenome-signed-range/digest-workflow-token+Gate-0+Gate-C/citation-missing-DOI/literal-nan-string/high-nullness-dimension/mmCIF-raw-organism-tag/modality-safe-liability+negation-safe-lethality/single-copy-ligand+polar-chemistry/polarity-signed-ballot+allosteric-inhibitor+hardcoded-ballot-AST/concordance-drift/all-empty-nested-dict/citation-pubdate+DOI+orphan/biosecurity-cache/small-table/rank-percentile/finite-df-MDE80/VIF-sentinel/all-False-join/empty-adversarial-bucket/exact-zero-p/HTML/NBSP/widened-prose-None/concordance-polarity/non-basic-pKa/CT.gov-escape/require_hit(False)/OptionC-atomic-update/clinical-trials-bijection/nested-phase-bypass+PDB-polarity-citation+shared-cohort-overlap+WaveB-preprint-observational-truncation+WaveC-live-citation-AST-perm-floor-zero-p-finemapping+WaveD-exact-spearman-HC3-OLS-nonvacuous-citation-stale-retraction-AST-all-null-nested-subfield+Phase12-Wave2-nongene-sentinel+silent-blocked-OLS+anti-tautology-transfer-noise-null+Wave3-unified-splice-rescue-modality+hgnc-alias-normalizer+inline-DOI-verification+Wave4A-extract-citations+ctgov-resultsSection+benchmark-cutoff+double-negative+nonpreprint-pmid+synth-hardstat-AST+Wave4B-release-lock-doc-parity-js-conservation-readability+agent-rule-hygiene guards, post-parse disjoint/covariate/ID/openpyxl-header guards, shared medchem (incl. RDKit basic-N SMARTS, zwitterion, TPSA S/P, pKa sweep & Rankovic retraction flag)/CT.gov+ledger-diff+preprint-author+resolve_live_citations/EPMC-query/precision/idempotent-lock-delta/scientific-punctuation/primary-source/exact-perm+excel-date-parity/finemapping/WaveD-stats helpers, Phase 4 prose/override-dossier-parity/Tier-4/hurdle/chronology/manifest/cross-surface-numeric-drift gates, unconditional Pack C/AlphaGenome/minus-strand/VIF/1-UMI/BH-FDR/SMR, Keuss/Takeuchi integration, flagship-VerifiedCheck, EALS accession, directory-SHA256, mmCIF-heavy-atom/alt-conformer-occupancy/cocrystal-occupancy-clash-gate/MSE/resolution, splice-Tm/bystander, MWC/PKPD/CASM/CD38, Phase 3B/4, and biosecurity tests verified (0 errors).")
 
 
 if __name__ == "__main__":

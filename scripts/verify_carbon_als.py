@@ -409,11 +409,13 @@ def verify_all(
             if not per_file_ok:
                 errors.append(f"SHA-256 mismatch on staged dataset ({'file' if p.is_file() else 'dir'}): {d['local_relpath']}")
 
+    from _v1_2_manifest_specs import COHORT_OVERLAP_CLUSTERS
+    exp_ovl_n = len(COHORT_OVERLAP_CLUSTERS)
     ovl_rows = load_csv("cohort_overlap_map.csv")
     if ovl_rows and list(ovl_rows[0].keys()) != EXP_OVERLAP_COLS:
         errors.append(f"Schema header mismatch in cohort_overlap_map.csv: {list(ovl_rows[0].keys())}")
-    if len(ovl_rows) != 16:
-        errors.append(f"cohort_overlap_map.csv must define 16 overlap clusters (got {len(ovl_rows)})")
+    if len(ovl_rows) != exp_ovl_n:
+        errors.append(f"cohort_overlap_map.csv must define {exp_ovl_n} overlap clusters (got {len(ovl_rows)})")
     ovl_ids = {r["overlap_group_id"] for r in ovl_rows}
     for r in ovl_rows:
         for tok in filter(None, r["datasets_involved"].split(";")):

@@ -303,6 +303,17 @@ const GLOSSARY_ABBR = {
   'RMSD': 'Root-mean-square deviation (3D structural distance in Angstroms between aligned atomic coordinates)',
   'ISG': 'Interferon-stimulated gene (transcriptional response gene downstream of interferon signaling)',
   'LRR': 'Leucine-rich repeat (curved solenoid protein-interaction domain, as in CFAP410/C21orf2)',
+  'FANS': 'Fluorescence-activated nuclei sorting (isolation of lineage-specific neuronal or glial nuclei from brain tissue)',
+  'FWER': 'Family-wise error rate (strict multiple-testing correction controlling the probability of any single false positive)',
+  'TMT-MS3': 'Tandem Mass Tag MS3 synchronous precursor selection mass spectrometry (reduces MS2 ratio compression)',
+  'IAM': 'Iodoacetamide (thiol-alkylating reagent used to cap free reduced cysteine residues in redox proteomics)',
+  'NEM': 'N-ethylmaleimide (thiol-alkylating reagent used to trap free glutathione or label post-reduction cysteines)',
+  'GSH': 'Reduced glutathione (primary intracellular and CSF thiol antioxidant)',
+  'GSSG': 'Oxidized glutathione disulfide (oxidized dimer of two glutathione molecules)',
+  'GSR': 'Glutathione reductase (NADPH-dependent enzyme recycling oxidized GSSG back to reduced GSH)',
+  'PPP': 'Pentose phosphate pathway (metabolic shunt generating NADPH to sustain neuronal glutathione recycling)',
+  'UKB-PPP': 'UK Biobank Pharma Proteomics Project (large-scale population plasma Olink proteomics cohort)',
+  'MRP1': 'Multidrug resistance-associated protein 1 / ABCC1 (astrocytic transporter exporting glutathione and GSSG)',
   'SCF': 'Skp1-Cullin-F-box ubiquitin E3 ligase complex (e.g., SCF-FBXO3 targeting CFAP410 and NEK1)',
   'DDR': 'DNA damage response (homologous recombination and repair signaling pathway linked to NEK1/CFAP410)',
   'MAF': 'Minor allele frequency (frequency of the less common allele in a population)',
@@ -322,7 +333,7 @@ const GLOSSARY_RE = new RegExp(
     .sort((a,b) => b.length - a.length)
     .map(k => {
       const escK = k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch) + (GLOSSARY_PLURAL_OK.has(k) ? 's?' : '');
-      return k === 'MR' ? '(?<!-)MR(?!-)' : escK;
+      return k === 'MR' ? '(?<!-)MR(?!-)' : (k === 'FANS' ? '(?<!Flecainide\\\\s)(?<!flecainide\\\\s)(?<!Flecainide\\\\s\\\\()(?<!flecainide\\\\s\\\\()FANS(?!\\\\s+(?:PMID:26844270|Park\\\\b))' : escK);
     })
     .join('|') +
   ')(?![A-Za-z0-9_])',

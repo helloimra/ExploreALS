@@ -107,12 +107,12 @@ _HURDLE_PRE_PASS = (
     ("PMID_37317638", "PMID:37317638"), ("KP_UU", "KPUU"), ("GT99_9PCT", ">99.9%"), ("LT0_1PCT", "<0.1%"),
     ("PLUS0048", "+0.048"), ("8_7PCT", "8.7%"), ("LE_3700", "<=3,700"), ("PLI_0_996", "pLI=0.996"),
     ("CHRONOS_MINUS1_54", "Chronos=-1.54"), ("CHRONOS_MINUS1_26", "Chronos=-1.26"),
-    ("NON_ORTHOSTERIC", "non-orthosteric"), ("NON_C9", "non-C9"), ("PRE_PH3", "Pre-Ph3"), ("POST_QRL201", "Post-QRL-201"),
+    ("NON_ORTHOSTERIC", "non-orthosteric"), ("NON_C9", "non-C9"), ("NON_TDP", "non-TDP-43"), ("BASELINE_34PCT", "baseline_(34%)"), ("COUNTER_SCREEN", "counter-screen"), ("PRE_PH3", "Pre-Ph3"), ("POST_QRL201", "Post-QRL-201"),
     ("ALS_GLIA", "ALS-Glia"), ("AA324_328", "aa 324-328 SKECF"), ("Q48_TO_Q72H", "q48h-q72h"),
     ("NAMPT_NMNAT2", "NAMPT->NMNAT2"), ("NMN_NAD", "NMN/NAD+"), ("NMD_BLOCKED", "NMD-blocked"),
 )
 _HURDLE_KEEP_PREFIX_RE = re.compile(
-    r"^(?:#|<=|>=|<|>|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
+    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
     r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)"
@@ -347,14 +347,14 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
-    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014"):
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015"):
         r_sub = runs.get(p4_sub)
         if not r_sub:
             continue
         t_sub = r_sub.get("run_timestamp_utc", "")
         if t_p4_1 and t_sub and t_p4_1 < t_sub:
             errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
-        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014"}:
+        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015"}:
             for fld in ("script_relpath", "output_artifacts"):
                 for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
                     if not (carbon_root / rel).exists():
@@ -652,6 +652,7 @@ def verify_phase4_gates(
     from _living_v26_post_v25_specs import V26_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v27_post_v26_specs import V27_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v271_post_v270_specs import V271_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v272_post_v271_specs import V272_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -741,6 +742,7 @@ def verify_phase4_gates(
                     **V26_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V27_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V272_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -850,7 +852,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.7.1", "exploreals_v2_7_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.7.2", "exploreals_v2_7_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -927,7 +929,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
-                "Updated Dec 2026 (v2.7.0)", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
+                "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -945,7 +947,7 @@ def verify_phase4_gates(
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.7.1)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.7.2)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -960,6 +962,7 @@ def verify_phase4_gates(
                 "UPD-2026-12-05-06", "UPD-2026-12-05-07", "UPD-2026-12-05-08", "UPD-2026-12-05-09", "UPD-2026-12-05-10",
                 "UPD-2026-12-07-01", "UPD-2026-12-07-02", "UPD-2026-12-07-03", "UPD-2026-12-07-04",
                 "UPD-2026-12-07-05", "UPD-2026-12-07-06", "UPD-2026-12-07-07", "UPD-2026-12-07-08",
+                "UPD-2026-12-07-09", "UPD-2026-12-07-10", "UPD-2026-12-07-11", "UPD-2026-12-07-12", "UPD-2026-12-07-13",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -985,7 +988,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (74)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "5. Research Log (79)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1033,7 +1036,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -1047,7 +1050,7 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V271_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V272_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1159,6 +1162,19 @@ def verify_phase4_gates(
             ]
             v27_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-05-")])
             errors.extend(check_signed_stat_and_denom_concordance(v27_blob, v27_live_anchors))
+            v272_live_anchors = [
+                {"label": "UPD272_13_pmids_836", "kind": "exact_int", "regex": r"830\s+to\s+(\d+)\s+PMIDs", "expected": 836},
+                {"label": "UPD272_13_watches_0_10", "kind": "fraction", "regex": r"\((\d+)/(\d+)\s+clear\s+single-gene", "expected_num": 0, "expected_den": 10},
+                {"label": "UPD272_12_tgsh_f", "kind": "signed_float", "regex": r"total\s+GSH\s+F=([0-9.]+)", "expected": 9.582, "tol": 0.002},
+                {"label": "UPD272_12_hc_gssg_gsh", "kind": "signed_float", "regex": r"GSSG/GSH=([0-9.]+)", "expected": 1.60, "tol": 0.01},
+                {"label": "UPD272_11_ovl_17", "kind": "exact_int", "regex": r"16\s+to\s+(\d+)\s+Groups", "expected": 17},
+                {"label": "UPD272_11_stmn2_hc3", "kind": "signed_float", "regex": r"covariate\s+adjustment\s+\(([+-]?[0-9.]+),\s+robust\s+HC3", "expected": 0.2482, "tol": 0.0005},
+                {"label": "UPD272_10_gpnmb_tmt", "kind": "signed_float", "regex": r"GPNMB\s+rises\s+([0-9.]+)x\s+by\s+TMT-MS3", "expected": 4.62, "tol": 0.01},
+                {"label": "UPD272_10_ptprt_w16", "kind": "signed_float", "regex": r"to\s+([+-]?[0-9.]+)%\s+Week\s+16", "expected": -47.04, "tol": 0.02},
+                {"label": "UPD272_09_celf5_1_14", "kind": "fraction", "regex": r"sole\s+\((\d+)/(\d+)\)\s+TDP-43\s+splicing\s+target", "expected_num": 1, "expected_den": 14},
+            ]
+            v272_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")) in {f"UPD-2026-12-07-{i:02d}" for i in range(9, 14)}])
+            errors.extend(check_signed_stat_and_denom_concordance(v272_blob, v272_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"
@@ -1207,7 +1223,7 @@ def verify_phase4_gates(
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
         if gh_readme.is_file():
-            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.7.1"
+            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.7.2"
             trials_fp = reg_dir / "clinical_trials_ledger.csv"
             n_trials_cur = len(load_csv_fn("clinical_trials_ledger.csv")) if trials_fp.is_file() else 0
             ovl_fp = reg_dir / "cohort_overlap_map.csv"
@@ -1228,6 +1244,10 @@ def verify_phase4_gates(
         gh_idx = gh_docs / "index.html"
         if gh_idx.is_file():
             errors.extend(check_explorer_js_update_citation_conservation(gh_idx))
+            gh_idx_full = gh_idx.read_text(encoding="utf-8")
+            errors.extend(check_glossary_tooltip_collisions(gh_idx_full, gh_idx.relative_to(carbon_root).as_posix()))
+            errors.extend(check_cross_surface_governance_sync(port_rows, gh_idx_full, gh_idx.relative_to(carbon_root).as_posix()))
+        errors.extend(check_python_syntax_warnings(carbon_root))
         if gh_mono_htmls:
             errors.extend(check_standalone_monograph_js_runtime(gh_mono_htmls))
         helpers_fp = p4_work / "scripts" / "_phase4_helpers.py"
@@ -1632,3 +1652,159 @@ def check_standalone_monograph_js_runtime(mono_htmls: list[Path]) -> list[str]:
         return list(json.loads(proc.stdout or "[]"))
     finally:
         js_fp.unlink(missing_ok=True)
+
+
+_NODE_GLOSSARY_COLLISION_JS = r"""
+const fs = require("fs");
+const html = fs.readFileSync(process.argv[2], "utf8");
+const mGl = html.match(/const GLOSSARY_ABBR = \{[\s\S]*?\r?\n\};\r?\nconst GLOSSARY_PLURAL_OK = [\s\S]*?\r?\nconst GLOSSARY_RE = new RegExp\([\s\S]*?\r?\n\);/);
+if (!mGl) {
+  process.stdout.write(JSON.stringify(["GLOSSARY_COLLISION_MISSING_RE: could not locate GLOSSARY_RE"]));
+  process.exit(0);
+}
+const vm = require("vm");
+const sb = { RegExp, Object, Set, Array, String };
+vm.createContext(sb);
+try {
+  vm.runInContext(mGl[0] + "\n;this.__re = GLOSSARY_RE;", sb);
+} catch (e) {
+  process.stdout.write(JSON.stringify([`GLOSSARY_RE_SYNTAX_ERR: ${e && e.message ? e.message : String(e)}`]));
+  process.exit(0);
+}
+const re = sb.__re;
+const suffixAllow = new Set([
+  "ASO", "SSO", "LNA", "PMO", "JH2", "NMD", "ISE", "ISS", "TMT", "DIA", "PTV",
+  "SDTC", "SICI", "BEXi", "CASM", "scFv", "pNfH", "EEVD", "NEM", "GSH", "GSSG",
+  "GSR", "MRP1", "IAM", "FANS", "NfL", "PK", "PD", "TE", "MS", "KO", "KD", "WT",
+]);
+const errs = [];
+const seen = new Set();
+const surfaces = ["DATA_SUM", "DATA_UPDATES", "DATA_MONOGRAPHS", "DATA_PORT", "DATA_OVERLAP", "DATA_CONTRASTS"];
+for (const name of surfaces) {
+  const m = html.match(new RegExp(`^const ${name} = ([\\[{].*[\\]}]);$`, "m"));
+  if (!m) continue;
+  const txt = m[1];
+  re.lastIndex = 0;
+  let hit;
+  while ((hit = re.exec(txt)) !== null) {
+    const tok = hit[0];
+    const i = hit.index;
+    const ctx = txt.slice(Math.max(0, i - 28), Math.min(txt.length, i + tok.length + 28));
+    if (tok === "PPP" && /UKB-PPP/i.test(ctx)) {
+      const k = `GLOSSARY_COLLISION_UKB_PPP[${name}]`;
+      if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'PPP' matched inside UKB-PPP`); }
+    }
+    if (tok === "FANS") {
+      const preCtx = txt.slice(Math.max(0, i - 18), i);
+      const postCtx = txt.slice(i + tok.length, Math.min(txt.length, i + tok.length + 24));
+      if (/flecainide\s*\(?$/i.test(preCtx) || /^\s+(?:PMID:26844270|Park\b)/i.test(postCtx)) {
+        const k = `GLOSSARY_COLLISION_FLECAINIDE_FANS[${name}]`;
+        if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'FANS' matched Flecainide clinical trial`); }
+      }
+    }
+    if (tok === "MR" && ((i > 0 && txt[i - 1] === "-") || (i + 2 < txt.length && txt[i + 2] === "-"))) {
+      const k = `GLOSSARY_COLLISION_HYPHEN_MR[${name}]`;
+      if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'MR' matched hyphenated compound`); }
+    }
+    if (tok.length <= 4 && i >= 3 && txt[i - 1] === "-" && /[A-Z0-9]{2}$/.test(txt.slice(i - 3, i - 1)) && !suffixAllow.has(tok)) {
+      let s = i - 2;
+      while (s > 0 && /[A-Za-z0-9-]/.test(txt[s - 1])) s--;
+      const comp = txt.slice(s, i + tok.length);
+      const k = `GLOSSARY_COMPOUND_COLLISION[${name}:${tok}<=${comp}]`;
+      if (!seen.has(k)) { seen.add(k); errs.push(`${k}: short glossary key '${tok}' matched inside compound '${comp}'`); }
+    }
+  }
+}
+process.stdout.write(JSON.stringify(errs));
+"""
+
+
+def check_glossary_tooltip_collisions(html_text: str, lbl: str = "index.html") -> list[str]:
+    """Run live GLOSSARY_RE via Node VM across embedded Explorer JS blobs to block homonym & compound tooltip collisions."""
+    node_bin = shutil.which("node")
+    if not node_bin or not html_text or "const GLOSSARY_ABBR =" not in html_text:
+        return []
+    with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", newline="\n", delete=False) as tf_h:
+        tf_h.write(html_text)
+        h_fp = Path(tf_h.name)
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", newline="\n", delete=False) as tf_j:
+        tf_j.write(_NODE_GLOSSARY_COLLISION_JS)
+        j_fp = Path(tf_j.name)
+    try:
+        proc = subprocess.run(
+            [node_bin, str(j_fp), str(h_fp)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=20,
+        )
+        if proc.returncode != 0:
+            return [f"GLOSSARY_COLLISION_NODE_ERR[{lbl}]: {proc.stderr.strip()[:240]}"]
+        return [f"{e} ({lbl})" for e in json.loads(proc.stdout or "[]")]
+    finally:
+        h_fp.unlink(missing_ok=True)
+        j_fp.unlink(missing_ok=True)
+
+
+def check_cross_surface_governance_sync(
+    port_rows: list[dict], html_text: str, lbl: str = "index.html"
+) -> list[str]:
+    """Verify stop-rule watches and named counter-screen hurdles stay synced across portfolio nxt/hurdles and DATA_SUM verdict/edge_text."""
+    dsum = _extract_inline_json(html_text, "DATA_SUM")
+    if not isinstance(dsum, dict):
+        return []
+    errs: list[str] = []
+    for r in port_rows:
+        aid = str(r.get("accession_id", "")).strip()
+        if not aid or aid not in dsum:
+            continue
+        nxt = str(r.get("discriminating_next_test", "")).lower()
+        hurdles = str(r.get("unsolved_hurdles_structured", "")).upper()
+        verdict = str(dsum[aid].get("verdict", "")).lower()
+        edge = str(dsum[aid].get("edge_text", "")).lower()
+        if "conditional stop-rule watch" in nxt:
+            if "stop-rule" not in verdict:
+                errs.append(f"CROSS_SURFACE_SYNC_MISS[{aid}.verdict in {lbl}]: discriminating_next_test sets conditional stop-rule watch but DATA_SUM.verdict omits 'stop-rule'")
+            if "stop-rule" not in edge:
+                errs.append(f"CROSS_SURFACE_SYNC_MISS[{aid}.edge_text in {lbl}]: discriminating_next_test sets conditional stop-rule watch but DATA_SUM.edge_text omits 'stop-rule'")
+        if "COUNTER_SCREEN" in hurdles:
+            if "counter-screen" not in verdict:
+                errs.append(f"CROSS_SURFACE_SYNC_MISS[{aid}.verdict in {lbl}]: unsolved_hurdles_structured sets COUNTER_SCREEN but DATA_SUM.verdict omits 'counter-screen'")
+            if "counter-screen" not in edge:
+                errs.append(f"CROSS_SURFACE_SYNC_MISS[{aid}.edge_text in {lbl}]: unsolved_hurdles_structured sets COUNTER_SCREEN but DATA_SUM.edge_text omits 'counter-screen'")
+    return errs
+
+
+def check_python_syntax_warnings(root_dir: Path) -> list[str]:
+    """Compile all project Python modules with SyntaxWarning promoted to error (catches invalid JS-template regex escapes)."""
+    import warnings as _warnings
+
+    errs: list[str] = []
+    scan_dirs = [
+        root_dir / "scripts",
+        root_dir / "src",
+        root_dir / "work" / "phase4_final_synthesis" / "scripts",
+    ]
+    for sdir in scan_dirs:
+        if not sdir.is_dir():
+            continue
+        for py_fp in sorted(sdir.rglob("*.py")):
+            if "__pycache__" in py_fp.parts:
+                continue
+            try:
+                src = py_fp.read_text(encoding="utf-8")
+            except Exception as exc:
+                errs.append(f"PYTHON_UTF8_READ_ERR[{py_fp.relative_to(root_dir).as_posix()}]: {exc}")
+                continue
+            with _warnings.catch_warnings(record=True) as rec:
+                _warnings.simplefilter("always", SyntaxWarning)
+                try:
+                    compile(src, str(py_fp), "exec")
+                except SyntaxError as exc:
+                    errs.append(f"PYTHON_SYNTAX_ERR[{py_fp.relative_to(root_dir).as_posix()}]: {exc}")
+                    continue
+                for w in rec:
+                    errs.append(
+                        f"PYTHON_SYNTAX_WARNING[{py_fp.relative_to(root_dir).as_posix()}:{w.lineno}]: {w.message}"
+                    )
+    return errs

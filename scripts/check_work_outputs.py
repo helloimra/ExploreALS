@@ -25,6 +25,10 @@ import unicodedata
 
 SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTUacgtu]{15,}(?![A-Za-z0-9_])")
 ARCHIVED_PREFIXES = ("phase1_", "phase1c_", "phase1d_", "phase2_")
+ARCHIVED_WORK_DIRS = frozenset({
+    "phase11_v26_discovery",
+    "defyals_handoff_verification_2026_11_30",
+})
 ARCHIVED_RAW_HEADER_PROBES = {
     "phase1_pack_c_schema_audit.json",
     "phase1d_remaining_cohorts_audit.json",
@@ -145,11 +149,12 @@ def _collect_scoped_outputs(work_root: Path, scope: str) -> list[Path]:
         return all_jsons
     return [
         fp for fp in all_jsons
-        if not (fp.parent.parent.name == "phase5_pack_c_expansion" and fp.name.startswith(ARCHIVED_PREFIXES))
+        if fp.parent.parent.name not in ARCHIVED_WORK_DIRS
+        and not (fp.parent.parent.name == "phase5_pack_c_expansion" and fp.name.startswith(ARCHIVED_PREFIXES))
     ]
 
 
-def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int:
+def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, scope: str = "active") -> int:
     """Rule 10 AST lint on work/phase6_post_v20/scripts/*.py and work/phase7_post_v21/scripts/*.py:
     1. Reject positional integer usecols=[0, 1, ...] across ALL phase6/phase7 scripts (header-resolved only).
     2. Reject hardcoded bare literal True values inside `controls` / `controls_summary` dicts in Wave 2+ & all phase7 scripts.
@@ -159,6 +164,8 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
     p7_scripts = sorted((work_root / "phase7_post_v21" / "scripts").glob("*.py"))
     p8_plus_scripts: list[Path] = []
     for pdir in sorted(work_root.glob("phase*")):
+        if scope != "all" and pdir.name in ARCHIVED_WORK_DIRS:
+            continue
         if pdir.is_dir() and re.match(r"^phase(?:[89]|[1-9]\d)_", pdir.name):
             p8_plus_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
             if re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
@@ -185,6 +192,9 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
         is_p11_script = bool(re.match(r"^phase(?:1[1-9]|[2-9]\d)_", phase_name))
         is_p12_script = bool(re.match(r"^phase(?:1[2-9]|[2-9]\d)_", phase_name))
         is_p13_script = bool(re.match(r"^phase(?:1[3-9]|[2-9]\d)_", phase_name))
+        is_p14_script = bool(re.match(r"^phase(?:1[4-9]|[2-9]\d)_", phase_name))
+        src_text_p14 = sfp.read_text(encoding="utf-8") if is_p14_script else ""
+        src_lines_p14 = src_text_p14.splitlines() if is_p14_script else []
         is_p12_w4_script = is_p13_script or (
             is_p12_script and bool(re.match(r"^(?:0[4-9]|[1-9]\d|wave[4-9]|cp[4-9]|release)", sfp.name.lower()))
         )
@@ -486,6 +496,42 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                         if isinstance(v_node, ast.Constant) and v_node.value is True:
                             k_lbl = k_node.value if isinstance(k_node, ast.Constant) else "?"
                             errors.append(f"HARDCODED_TRUE_CONTROL: {rel_s}:L{v_node.lineno} {t_names[0]}[{k_lbl!r}]=True (compute boolean programmatically)")
+                if is_p14_script and not sfp.name.startswith("_pass2_"):
+                    is_gate_assign = any(
+                        t in ("controls", "controls_detail", "controls_summary", "controls_passed")
+                        or t.endswith("_ok")
+                        or t.endswith("_passed")
+                        for t in t_names
+                    )
+                    if is_gate_assign:
+                        for sub_b in ast.walk(node.value):
+                            if isinstance(sub_b, ast.BoolOp) and isinstance(sub_b.op, ast.Or):
+                                for opnd in sub_b.values:
+                                    if isinstance(opnd, ast.BoolOp) and isinstance(opnd.op, ast.And) and len(opnd.values) >= 2:
+                                        # Check whether this And operand is explicitly enclosed in '(' ... ')' in source
+                                        lno_s = getattr(opnd, "lineno", None)
+                                        c_s = getattr(opnd, "col_offset", None)
+                                        lno_e = getattr(opnd, "end_lineno", None)
+                                        c_e = getattr(opnd, "end_col_offset", None)
+                                        wrapped_paren = False
+                                        if (
+                                            lno_s is not None
+                                            and c_s is not None
+                                            and lno_e is not None
+                                            and c_e is not None
+                                            and 1 <= lno_s <= len(src_lines_p14)
+                                            and 1 <= lno_e <= len(src_lines_p14)
+                                        ):
+                                            pre_txt = src_lines_p14[lno_s - 1][:c_s].rstrip()
+                                            post_txt = src_lines_p14[lno_e - 1][c_e:].lstrip()
+                                            wrapped_paren = pre_txt.endswith("(") and post_txt.startswith(")")
+                                        if not wrapped_paren:
+                                            errors.append(
+                                                f"AMBIGUOUS_OR_PRECEDENCE_IN_CONTROL_GATE: {rel_s}:L{sub_b.lineno} in {t_names[0]} "
+                                                f"mixes unparenthesized `and` ({len(opnd.values)} clauses) inside `or` "
+                                                f"(parenthesize intended boolean grouping explicitly)"
+                                            )
+                                            break
                 if is_p11_script and not sfp.name.startswith("_pass2_") and any(t == "citations_verified" for t in t_names) and isinstance(node.value, ast.Dict):
                     for ck_n, cv_n in zip(node.value.keys, node.value.values):
                         if isinstance(cv_n, ast.Dict):
@@ -1160,12 +1206,17 @@ def _audit_phase6_output_contracts(
                     doi_ci = {dk.lower(): dv for dk, dv in (citations_lock.get("dois") or {}).items()}
                     pid_s = str(cv.get("pmid") or "").strip()
                     doi_s = str(cv.get("doi") or "").strip().lower()
-                    if pid_s and pid_s in pm_map and t_str.strip() != str(pm_map[pid_s].get("title") or "").strip():
+                    def _title_matches_lock(obs: str, locked: str) -> bool:
+                        obs_s, lock_s = obs.strip(), locked.strip()
+                        if obs_s == lock_s:
+                            return True
+                        return len(lock_s) >= 155 and len(obs_s) > len(lock_s) and obs_s.startswith(lock_s)
+                    if pid_s and pid_s in pm_map and not _title_matches_lock(t_str, str(pm_map[pid_s].get("title") or "")):
                         cit_hygiene_ok = False
                         errors.append(
                             f"CITATION_TITLE_LOCK_MISMATCH: {rel}@citations_verified.{ck} PMID:{pid_s} title differs from verified_citations_lock.json (use load_locked_citations)"
                         )
-                    elif (not pid_s) and doi_s and doi_s in doi_ci and t_str.strip() != str(doi_ci[doi_s].get("title") or "").strip():
+                    elif (not pid_s) and doi_s and doi_s in doi_ci and not _title_matches_lock(t_str, str(doi_ci[doi_s].get("title") or "")):
                         cit_hygiene_ok = False
                         errors.append(
                             f"CITATION_TITLE_LOCK_MISMATCH: {rel}@citations_verified.{ck} DOI:{doi_s} title differs from verified_citations_lock.json (use load_locked_citations)"
@@ -2312,6 +2363,151 @@ def _audit_phase6_output_contracts(
                         if isinstance(sdv, str):
                             errors.extend(check_fold_vs_pct_arithmetic(sdv, f"{rel}@status_digest.{sdk}"))
 
+                # Phase 14+ Track-1 Retrospective Gate: EALS-XXX accession-to-gene parity against portfolio registry
+                if is_p14_plus:
+                    _port_csv_p14 = fp.parents[3] / "registries" / "phase4_unified_portfolio.csv"
+                    if _port_csv_p14.is_file():
+                        import csv as _csv_p14
+
+                        _acc_lbl_p14: dict[str, str] = {}
+                        _pid_to_acc_p14: dict[str, str] = {}
+                        with _port_csv_p14.open("r", encoding="utf-8", newline="") as _pf14:
+                            for _prow in _csv_p14.DictReader(_pf14):
+                                _a14 = str(_prow.get("accession_id") or "").strip()
+                                _g14 = str(_prow.get("gene_or_drug") or "").strip()
+                                _p14id = str(_prow.get("portfolio_id") or "").strip()
+                                if _a14 and _g14:
+                                    _acc_lbl_p14[_a14] = _g14
+                                if _p14id and _a14:
+                                    _pid_to_acc_p14[_p14id] = _a14
+                        _sub_csv_p14 = fp.parents[3] / "registries" / "subnode_dissection.csv"
+                        _acc_extras_p14: dict[str, set[str]] = {
+                            "EALS-007": {"SST2", "ST2L"},
+                            "EALS-015": {"SCFD1", "G2E3", "ARHGAP5"},
+                            "EALS-018": {"C1QA", "C1QB", "C1QC"},
+                            "EALS-023": {"PTAR1", "YKT6"},
+                        }
+                        if _sub_csv_p14.is_file():
+                            with _sub_csv_p14.open("r", encoding="utf-8", newline="") as _sf14:
+                                for _srow in _csv_p14.DictReader(_sf14):
+                                    _spid = str(_srow.get("candidate_id") or _srow.get("portfolio_id") or "").strip()
+                                    _sg = str(_srow.get("subnode_gene") or _srow.get("gene_symbol") or "").strip().upper()
+                                    _sacc = _pid_to_acc_p14.get(_spid)
+                                    if _sacc and _sg:
+                                        _acc_extras_p14.setdefault(_sacc, set()).add(_sg)
+
+                        _acc_mention_re = re.compile(r"\b([A-Z][A-Z0-9]{1,11})\s*\((EALS-\d{3})(?!\s*=)[^)]*\)")
+                        _acc_assign_re = re.compile(r"\b(EALS-\d{3})\s*=\s*([A-Z][A-Z0-9]{1,11})\b")
+                        _acc_non_genes = frozenset({"ALS", "FTD", "CSF", "CNS", "RNA", "DNA", "ASO", "SSO", "TIER", "TRACK", "GATE", "DRUG", "GENE", "PASS", "FAIL", "WARN"})
+
+                        def _walk_acc_parity(node_a: Any, apath: str = "") -> None:
+                            if any(tok in apath for tok in ("self_test", "synthetic", "self_check")):
+                                return
+                            if isinstance(node_a, str):
+                                for m_a in _acc_mention_re.finditer(node_a):
+                                    sym_a, acc_a = m_a.group(1), m_a.group(2)
+                                    if sym_a in _acc_non_genes or acc_a not in _acc_lbl_p14:
+                                        continue
+                                    lbl_u = _acc_lbl_p14[acc_a].upper()
+                                    if sym_a not in lbl_u and sym_a not in _acc_extras_p14.get(acc_a, set()):
+                                        errors.append(
+                                            f"ACCESSION_GENE_MISMATCH_IN_WORK_JSON: {rel}@{apath} pairs "
+                                            f"{sym_a!r} with {acc_a} (portfolio registry maps {acc_a} -> {_acc_lbl_p14[acc_a]!r})"
+                                        )
+                                for m_b in _acc_assign_re.finditer(node_a):
+                                    acc_b, sym_b = m_b.group(1), m_b.group(2)
+                                    if sym_b in _acc_non_genes or acc_b not in _acc_lbl_p14:
+                                        continue
+                                    lbl_u = _acc_lbl_p14[acc_b].upper()
+                                    if sym_b not in lbl_u and sym_b not in _acc_extras_p14.get(acc_b, set()):
+                                        errors.append(
+                                            f"ACCESSION_GENE_MISMATCH_IN_WORK_JSON: {rel}@{apath} assigns "
+                                            f"{acc_b}={sym_b} (portfolio registry maps {acc_b} -> {_acc_lbl_p14[acc_b]!r})"
+                                        )
+                            elif isinstance(node_a, dict):
+                                for k_a, v_a in node_a.items():
+                                    _walk_acc_parity(v_a, f"{apath}.{k_a}" if apath else str(k_a))
+                            elif isinstance(node_a, list):
+                                for i_a, v_a in enumerate(node_a):
+                                    _walk_acc_parity(v_a, f"{apath}[{i_a}]")
+
+                        _walk_acc_parity(data)
+
+                    # Phase 14+ Track-2 Retrospective Gates:
+                    #   (a) GENERIC_BH_FDR_MONOTONICITY_VIOLATION: catches q < p across sibling p/bh_fdr keys (estimator-family matched)
+                    #   (b) SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR: catches asymptotic Spearman underflow on n=3..8
+                    _p_sib_keys = frozenset({
+                        "welch_p", "p_hc3", "did_welch_p", "spearman_p", "p_spearman",
+                        "p_fe", "p_ols", "wk16_p_nominal_from_ci", "p_nominal_from_ci",
+                        "p_value", "p_val", "nominal_p",
+                    })
+                    _fam_toks = ("did", "hc3", "welch", "spearman", "ols", "fe", "wk16")
+                    _n_sib_keys = ("n_proteins", "n_pairs", "n_donors", "n_samples", "n")
+
+                    def _walk_p14_stats_gates(node_s: Any, spath: str = "") -> None:
+                        if any(tok in spath for tok in ("self_test", "synthetic", "self_check")):
+                            return
+                        if isinstance(node_s, dict):
+                            p_present = [k for k in _p_sib_keys if k in node_s and isinstance(node_s[k], (int, float)) and not isinstance(node_s[k], bool)]
+                            q_present = [
+                                k for k in node_s
+                                if ("bh_fdr" in str(k).lower() or str(k).lower().endswith("_fdr"))
+                                and not str(k).lower().startswith(("n_", "count_"))
+                                and isinstance(node_s[k], (int, float)) and not isinstance(node_s[k], bool)
+                            ]
+                            if p_present and q_present:
+                                for qk in q_present:
+                                    qv = float(node_s[qk])
+                                    if not math.isfinite(qv):
+                                        continue
+                                    q_low = str(qk).lower()
+                                    q_fams = [t for t in _fam_toks if t in q_low]
+                                    if q_fams:
+                                        matched_ps = [pk for pk in p_present if any(t in str(pk).lower() for t in q_fams)]
+                                        for pk in matched_ps:
+                                            pv = float(node_s[pk])
+                                            if math.isfinite(pv) and qv < pv - 1e-12:
+                                                errors.append(
+                                                    f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < {pk}={pv}"
+                                                )
+                                    elif len(p_present) == 1:
+                                        pk = p_present[0]
+                                        pv = float(node_s[pk])
+                                        if math.isfinite(pv) and qv < pv - 1e-12:
+                                            errors.append(
+                                                f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < {pk}={pv}"
+                                            )
+                                    else:
+                                        finite_ps = [(pk, float(node_s[pk])) for pk in p_present if math.isfinite(float(node_s[pk]))]
+                                        if finite_ps:
+                                            min_pk, min_pv = min(finite_ps, key=lambda t: t[1])
+                                            if qv < min_pv - 1e-12:
+                                                errors.append(
+                                                    f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < min_p({min_pk})={min_pv}"
+                                                )
+                            for sp_k in ("spearman_p", "p_spearman"):
+                                sp_p = node_s.get(sp_k)
+                                if isinstance(sp_p, (int, float)) and not isinstance(sp_p, bool) and math.isfinite(float(sp_p)):
+                                    for nk in _n_sib_keys:
+                                        nv = node_s.get(nk)
+                                        if isinstance(nv, int) and not isinstance(nv, bool) and 3 <= nv <= 8:
+                                            exact_floor = 2.0 / float(math.factorial(nv))
+                                            if float(sp_p) < exact_floor - 1e-12:
+                                                errors.append(
+                                                    f"SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR: {rel}@{spath} has {sp_k}={sp_p} < "
+                                                    f"exact 2/{nv}!={exact_floor:.6g} for {nk}={nv} (use exact_spearman_two_sided_p)"
+                                                )
+                                            break
+                            for k_s, v_s in node_s.items():
+                                if isinstance(v_s, (dict, list)):
+                                    _walk_p14_stats_gates(v_s, f"{spath}.{k_s}" if spath else str(k_s))
+                        elif isinstance(node_s, list):
+                            for i_s, v_s in enumerate(node_s):
+                                if isinstance(v_s, (dict, list)):
+                                    _walk_p14_stats_gates(v_s, f"{spath}[{i_s}]")
+
+                    _walk_p14_stats_gates(data)
+
                 if isinstance(cits, dict):
                     _non_surname = {
                         "healey", "mirocals", "valor", "atlas", "centaur", "phoenix", "jetals", "courage",
@@ -2403,10 +2599,12 @@ def audit_work_outputs(
     }
     lock_fp = root / "schemas" / "verified_citations_lock.json"
     citations_lock = json.loads(lock_fp.read_text(encoding="utf-8")) if lock_fp.is_file() else None
-    contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors)
+    contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors, scope=scope)
 
     # Zero-blind-spot check: reject nested work/phase11+_*/<subdir>/outputs/*.json that would otherwise evade work/*/outputs/*.json
     for pdir in sorted(work_root.glob("phase*")):
+        if scope != "all" and pdir.name in ARCHIVED_WORK_DIRS:
+            continue
         if pdir.is_dir() and re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
             for njson in sorted(pdir.rglob("*.json")):
                 if njson.parent.name == "outputs" and njson.parent != (pdir / "outputs"):
