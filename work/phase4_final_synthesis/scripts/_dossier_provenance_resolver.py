@@ -79,7 +79,7 @@ MODEL_EIDS = {
     "EV-P3A-001", "EV-P3A-002", "EV-P3A-004", "EV-P3B-002", "EV-P3B-004",
     "EV-P4-001", "EV-P4-006",
 }
-LEVEL1_GENETICS_EIDS = {"EV-B2-001", "EV-B2-004", "EV-B2-006", "EV-B3-008", "EV-B6-012", "EV-B6-043", "EV-P4-005", "EV-P4-007"}
+LEVEL1_GENETICS_EIDS = {"EV-B2-001", "EV-B2-004", "EV-B2-006", "EV-B3-008", "EV-B6-012", "EV-B6-043", "EV-P4-005", "EV-P4-007", "EV-LIV-007", "EV-LIV-009"}
 LEVEL1_SOC_EIDS = {"EV-P4-009", "EV-B6-050", "EV-B5-006", "EV-B5-014", "EV-B5-015", "EV-B5-024", "EV-B3-020", "EV-P3B-022", "EV-P3B-030", "EV-P3B-031", "EV-P3B-032"}
 MAJIQ_NONFREQ_PF: dict[str, str] = {
     "EV-B1-001": "MAJIQ 'FDR' (p_d_psi_0.05)=2.310e-19",
@@ -116,14 +116,16 @@ def classify_basis_and_tier(row: dict[str, str]) -> tuple[str, str, str]:
         basis = "Human Clinical Trial / PK-PD"
     elif eid in {"EV-P4-001", "EV-P4-006"}:
         basis = "3D Structure / Model Synthesis"
+    elif "qtl" in st or "rare_variant" in st or "genetic" in st:
+        basis = "Human Genetics / QTL"
     elif "structural" in st or "3d" in st or "cif" in st or "crystal" in st:
         basis = "3D Cryo-EM / Crystal Structure"
-    elif "qtl" in st or "rare_variant" in st or "genetics" in st:
-        basis = "Human Genetics / QTL"
     elif "alphagenome" in st or "bulge_subcore" in st or "multiplex_design" in st or "offtarget" in st or "triage" in st:
         basis = "GRCh38 Cis / AlphaGenome Scan"
     elif "chembl" in st or "openfda" in st or "pk" in st or "chemical" in st or "toxicity" in st or "safety" in st:
         basis = "Pharmacology & Safety Analysis"
+    elif "cns_pathology" in st:
+        basis = "Human RNA / Splicing Recompute"
     elif "screen" in st:
         basis = "Patient iPSC-MN Drug Screen"
     elif "csf" in st or "proteom" in st or "pellet" in st or "fraction" in st:
@@ -154,7 +156,7 @@ def classify_basis_and_tier(row: dict[str, str]) -> tuple[str, str, str]:
     elif (
         "ds005_bye" in loc
         or "i3neuron" in coh
-        or ("ipsc" in coh and "aals" not in loc and "594" not in coh)
+        or ("ipsc" in coh and "aals" not in loc and "594" not in coh and "ds001_counts" not in loc)
         or ("ds_pdb" in loc and "ds045_traut" not in loc)
         or "structural" in st
         or ("depmap" in loc and "omim" not in coh and "gnomad" not in loc and "ds045_traut" not in loc)

@@ -16,6 +16,7 @@ __all__ = [
     "mmcif_parser",
     "offtarget_scanner",
     "public_apis",
+    "release_guards",
     "skill_cli",
     "splice_design",
 ]

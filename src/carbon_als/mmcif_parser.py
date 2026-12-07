@@ -4,15 +4,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import math
 import re
 from typing import Any
 
 import numpy as np
 
 CIF_TOKEN_RE = re.compile(r"'[^']*'|\"[^\"]*\"|\S+")
+CRYSTALLIZATION_BUFFERS = {
+    "CIT", "ACT", "MES", "TRS", "EPE", "MPD", "PGE", "FMT", "TLA", "TAR", "ACY", "BME", "DTT", "IMD",
+}
 SOLVENT_AND_IONS = {
     "HOH", "WAT", "DOD", "NA", "CL", "MG", "ZN", "CA", "K", "SO4", "PO4", "GOL", "EDO", "PEG", "DMS",
-}
+} | CRYSTALLIZATION_BUFFERS
 
 
 @dataclass
@@ -647,3 +651,201 @@ def select_primary_ligand_instance(
         "top_contact_residues": contact_residues[:18],
         "highlight_residue_distances": highlight_dists,
     }
+
+
+def parse_xray_unit_cell_and_symmetry(cif_path: Path) -> dict[str, Any] | None:
+    """Parse X-ray crystallographic unit cell orthogonalization matrices & space-group ops from an mmCIF.
+
+    Returns ``None`` for cryo-EM structures (dummy 1x1x1 cells <= 5.0 A) or missing cell records so
+    crystal lattice translations are NEVER applied to cryo-EM maps.
+    """
+    cell: dict[str, str] = {}
+    keys = (
+        "_cell.length_a", "_cell.length_b", "_cell.length_c",
+        "_cell.angle_alpha", "_cell.angle_beta", "_cell.angle_gamma",
+        "_symmetry.space_group_name_H-M",
+    )
+    for ln in cif_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        for k in keys:
+            if ln.startswith(k + " ") or ln.startswith(k + "\t"):
+                cell[k] = _unquote(ln[len(k):].strip())
+                break
+        if len(cell) == len(keys):
+            break
+    try:
+        a = float(cell["_cell.length_a"])
+        b = float(cell["_cell.length_b"])
+        c = float(cell["_cell.length_c"])
+        al = math.radians(float(cell["_cell.angle_alpha"]))
+        be = math.radians(float(cell["_cell.angle_beta"]))
+        ga = math.radians(float(cell["_cell.angle_gamma"]))
+    except (KeyError, ValueError):
+        return None
+    if a <= 5.0 or b <= 5.0 or c <= 5.0:
+        return None
+    ca, cb, cg, sg_ang = math.cos(al), math.cos(be), math.cos(ga), math.sin(ga)
+    vol = a * b * c * math.sqrt(max(1e-12, 1.0 - ca * ca - cb * cb - cg * cg + 2.0 * ca * cb * cg))
+    m_f2c = np.array([
+        [a, b * cg, c * cb],
+        [0.0, b * sg_ang, c * (ca - cb * cg) / sg_ang],
+        [0.0, 0.0, vol / (a * b * sg_ang)],
+    ], dtype=float)
+    m_c2f = np.linalg.inv(m_f2c)
+    sg_name = cell.get("_symmetry.space_group_name_H-M", "P 1")
+    sg_ops = [lambda x, y, z: (x, y, z)]
+    if sg_name == "P 21 21 2":
+        sg_ops = [
+            lambda x, y, z: (x, y, z),
+            lambda x, y, z: (-x, -y, z),
+            lambda x, y, z: (-x + 0.5, y + 0.5, -z),
+            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
+        ]
+    elif sg_name == "P 21 21 21":
+        sg_ops = [
+            lambda x, y, z: (x, y, z),
+            lambda x, y, z: (-x + 0.5, -y, z + 0.5),
+            lambda x, y, z: (-x, y + 0.5, -z + 0.5),
+            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
+        ]
+    elif sg_name == "P 1 21 1":
+        sg_ops = [
+            lambda x, y, z: (x, y, z),
+            lambda x, y, z: (-x, y + 0.5, -z),
+        ]
+    elif sg_name == "C 1 2 1":
+        sg_ops = [
+            lambda x, y, z: (x, y, z),
+            lambda x, y, z: (-x, y, -z),
+            lambda x, y, z: (x + 0.5, y + 0.5, z),
+            lambda x, y, z: (-x + 0.5, y + 0.5, -z),
+        ]
+    elif sg_name == "C 2 2 21":
+        sg_ops = [
+            lambda x, y, z: (x, y, z),
+            lambda x, y, z: (-x, -y, z + 0.5),
+            lambda x, y, z: (-x, y, -z + 0.5),
+            lambda x, y, z: (x, -y, -z),
+            lambda x, y, z: (x + 0.5, y + 0.5, z),
+            lambda x, y, z: (-x + 0.5, -y + 0.5, z + 0.5),
+            lambda x, y, z: (-x + 0.5, y + 0.5, -z + 0.5),
+            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
+        ]
+    return {"m_f2c": m_f2c, "m_c2f": m_c2f, "sg_ops": sg_ops, "space_group": sg_name}
+
+
+def compute_oligomeric_highlight_distances(
+    struct: ParsedMMCIF,
+    ccd: str,
+    highlight_residues: list[int],
+    *,
+    cif_path: Path | None = None,
+    exptl_method: str = "",
+    triad_residues: tuple[int, ...] = (),
+) -> dict[str, Any]:
+    """Compute exact minimum heavy-atom distances across ALL ligand copies and ALL polymer chains
+    (plus X-ray crystal symmetry mates when ``cif_path`` is an X-ray crystal structure).
+
+    When ``triad_residues`` are all present in the construct (e.g. ``(570, 642, 662)`` for SARM1 TIR),
+    selects the canonical interior oligomeric active site minimizing the worst-case triad distance
+    instead of arbitrarily grabbing the first ligand copy (which may be a filament-end or retracted copy).
+    """
+    lig_key = ccd.strip().upper()
+    lig_atoms = [a for a in struct.ligand_atoms if a.comp_id.upper() == lig_key and not a.is_hydrogen]
+    poly_atoms = [a for a in struct.polymer_atoms if not a.is_hydrogen]
+    by_inst: dict[tuple[str, int | None], list[AtomRecord]] = {}
+    for a in lig_atoms:
+        by_inst.setdefault((a.chain_id, a.seq_id), []).append(a)
+    if not by_inst:
+        return {}
+
+    xray_sym = (
+        parse_xray_unit_cell_and_symmetry(cif_path)
+        if (cif_path is not None and "X-RAY" in exptl_method.upper())
+        else None
+    )
+
+    by_rn_ch: dict[int, dict[tuple[str, str], np.ndarray]] = {}
+    for rn in highlight_residues:
+        ch_map: dict[tuple[str, str], list[list[float]]] = {}
+        for a in poly_atoms:
+            if a.seq_id == rn:
+                ch_map.setdefault((a.chain_id, a.comp_id), []).append([a.x, a.y, a.z])
+        by_rn_ch[rn] = {k: np.array(v, dtype=float) for k, v in ch_map.items()}
+
+    def _eval_inst(inst_key: tuple[str, int | None], inst_atoms: list[AtomRecord]) -> dict[str, Any]:
+        lcoords = np.array([[a.x, a.y, a.z] for a in inst_atoms], dtype=float)
+        res_out: dict[str, Any] = {}
+        for rn in highlight_residues:
+            ch_map = by_rn_ch[rn]
+            if not ch_map:
+                res_out[str(rn)] = {"present_in_construct": False, "closest_residue": None, "min_heavy_dist_A": None}
+                continue
+            best_d = 9999.0
+            best_lbl: str | None = None
+            best_src = "ASU"
+            best_is_trans = False
+            for (ch, comp), c_arr in ch_map.items():
+                d_asu = float(np.min(np.linalg.norm(lcoords[:, None, :] - c_arr[None, :, :], axis=-1)))
+                if d_asu < best_d:
+                    best_d = d_asu
+                    best_lbl = f"{ch}:{comp}{rn}"
+                    best_src = "ASU"
+                    best_is_trans = bool(ch != inst_key[0])
+                if xray_sym is not None:
+                    m_f2c = xray_sym["m_f2c"]
+                    m_c2f = xray_sym["m_c2f"]
+                    sg_name = xray_sym["space_group"]
+                    c_frac = (m_c2f @ c_arr.T).T
+                    for op_i, fn in enumerate(xray_sym["sg_ops"]):
+                        fx, fy, fz = fn(c_frac[:, 0], c_frac[:, 1], c_frac[:, 2])
+                        bf = np.stack([fx, fy, fz], axis=1)
+                        for dx in (-1, 0, 1):
+                            for dy in (-1, 0, 1):
+                                for dz in (-1, 0, 1):
+                                    if op_i == 0 and dx == 0 and dy == 0 and dz == 0:
+                                        continue
+                                    sc = (m_f2c @ (bf + np.array([dx, dy, dz], dtype=float)).T).T
+                                    d_sym = float(np.min(np.linalg.norm(lcoords[:, None, :] - sc[None, :, :], axis=-1)))
+                                    if d_sym < best_d:
+                                        best_d = d_sym
+                                        best_lbl = f"{ch}:{comp}{rn}"
+                                        best_src = f"CRYSTAL_SYMM_MATE[{sg_name}:op{op_i}+({dx},{dy},{dz})]"
+                                        best_is_trans = True
+            res_out[str(rn)] = {
+                "present_in_construct": True,
+                "closest_residue": best_lbl,
+                "min_heavy_dist_A": round(best_d, 3),
+                "is_trans_chain": best_is_trans,
+                "contact_source": best_src,
+            }
+        return res_out
+
+    inst_evals = {k: _eval_inst(k, v) for k, v in sorted(by_inst.items(), key=lambda kv: (kv[0][0], kv[0][1] or 0))}
+    t_keys = tuple(str(r) for r in triad_residues)
+    first_ev = next(iter(inst_evals.values()))
+    has_triad = bool(t_keys) and all(tk in first_ev and first_ev[tk].get("present_in_construct") for tk in t_keys)
+    if has_triad:
+        best_key = min(
+            inst_evals.keys(),
+            key=lambda k: (
+                max(inst_evals[k][tk]["min_heavy_dist_A"] for tk in t_keys),
+                sum(inst_evals[k][tk]["min_heavy_dist_A"] for tk in t_keys) / float(len(t_keys)),
+                -len(by_inst[k]),
+            ),
+        )
+        n_interior: int | None = sum(
+            1 for ev in inst_evals.values()
+            if all(ev[tk]["min_heavy_dist_A"] < 4.5 for tk in t_keys)
+        )
+    else:
+        best_key = max(by_inst.keys(), key=lambda k: len(by_inst[k]))
+        n_interior = None
+
+    out: dict[str, Any] = {
+        "ligand_instance": f"{best_key[0]}:{lig_key}{best_key[1]}",
+        "n_ligand_instances_evaluated": len(inst_evals),
+    }
+    if n_interior is not None:
+        out["n_interior_triad_sites_lt_4_5A"] = n_interior
+    out.update(inst_evals[best_key])
+    return out

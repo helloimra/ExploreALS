@@ -264,7 +264,7 @@ def sanitize_public_prose(txt: str) -> str:
     s = s.replace("(ese_motifs=0)", "(0 disrupted ESE motifs)")
     s = re.sub(r"(?:\bmodeled\s+)?Tm_phys~64C", "modeled Tm ~64C", s)
     s = re.sub(r"(modeled\s+(?:2'-MOE\s+)?Tm\s*~[0-9.]+C)\s*(?:\(modeled\s+estimate\)|modeled\b)", r"\1", s)
-    s = s.replace("Exon_up-chr9:76641980-76641790-Exon_dn", "flanking canonical Exon 11 (chr9:76644739-76644909(-)) and Exon 12 (chr9:76638186-76638288(-))")
+    s = s.replace("Exon_up-chr9:76641980-76641790-Exon_dn", "flanking canonical MANE Exon 12 (chr9:76644739-76644909(-)) and Exon 13 (chr9:76638186-76638288(-)) (RefSeq Exons 11-12)")
     s = s.replace("load_brown2022_splicing(verify_hash=True)", "Checksum-verified Brown 2022 MAJIQ junction table")
     s = re.sub(r"\bClean\s*>=2mm\b", "Clean (>=2 mismatches)", s)
     s = re.sub(r"\bclean\s*>=2mm\b", "clean (>=2 mismatches)", s)
@@ -291,6 +291,7 @@ def sanitize_public_prose(txt: str) -> str:
     )
     s = s.replace("Not a novel white-space discovery asset;", "Not a novel therapeutic target discovery candidate;")
     s = s.replace("GOVERNANCE GUARDRAIL:", "Protocol Scope:")
+    s = s.replace("GOVERNANCE_WATCH", "Retention-Gate Watch")
     s = s.replace("taste is downgraded to", "translational priority is tempered by")
     s = s.replace("Two major risks lower scientific taste", "Two major risks temper biological priority")
     s = s.replace("Tier 2 · Focused Gate First", "Tier 2 · Validation Gate")
@@ -451,7 +452,7 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
         ("formally retired due to", "excluded due to"),
         ("Arm A Retired on CNS PK/VTE", "Arm A excluded on CNS PK/VTE"),
         ("Pivoted from unidirectional neuronal IRP2 degradation (opposite-direction OMIM 618451 risk) to a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist.",
-         "Scoped as a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist rather than unidirectional neuronal IRP2 degradation, given OMIM 618451 iron-starvation risk."),
+         "Parked in Tier 4 Watchlist as a bidirectional FBXL5-IRP2 iron-sensor probe watchlist rather than unidirectional neuronal IRP2 degradation, given OMIM 618451 iron-starvation risk, zero human ALS genetics, and zero independent CNS protein replications."),
         ("both have no posted public clinical results (no posted ClinicalTrials.gov results; sponsor discontinued ALS development)",
          f"neither trial has posted ClinicalTrials.gov results as of {dated_as_of} (sponsor discontinued ALS development)"),
         ("outside the 28 frozen Tab 3 windows", "outside the 28-window Splice Window catalog"),
@@ -467,6 +468,8 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
         ("mmc1.pdf", "Supplementary Appendix"),
         ("symp_als ", "symptomatic ALS "),
         ("diff_inv=", "log2 difference="),
+        ("leverage h_66=", "leverage "),
+        ("h_66=", "leverage "),
         ("p_welch=", "Welch p="),
         ("p_mwu=", "Mann-Whitney U p="),
         ("mis_z=", "missense Z="),

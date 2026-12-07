@@ -316,14 +316,6 @@ V25_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
             ),
         ],
     },
-    "DN-02": {
-        "key_quantitative_anchor_replacements": [
-            (
-                "low GTEx v8 cervical cord expression (1.50 TPM vs BA9 22.00 TPM; cortical-only FTD-MND BaseScope in Guo 2026)",
-                "low GTEx v10 cervical spinal cord C1 expression (1.04 TPM vs BA9 15.45 TPM, 14.9x cortical-to-spinal gradient; cortical-only FTD-MND BaseScope in Guo 2026)",
-            ),
-        ],
-    },
     "DN-08": {
         "key_quantitative_anchor_replacements": [
             (

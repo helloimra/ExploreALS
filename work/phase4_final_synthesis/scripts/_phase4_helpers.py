@@ -33,15 +33,18 @@ TIER_ORDER = {
 
 EVIDENCE_BASIS_ORDER = {
     "MEASURED_HUMAN_GENETICS_AND_PATHOLOGY": 1,
-    "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE": 2,
-    "MEASURED_HUMAN_RCT_SUBGROUP": 3,
-    "MEASURED_C9FTD_FRACTION_PROTEOMICS": 4,
-    "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING": 4,
-    "MEASURED_HUMAN_SPATIAL_OR_SNRNA": 4,
-    "MEASURED_HUMAN_CSF_PROTEOMICS": 5,
-    "MEASURED_HUMAN_PK_AND_IPSC_SCREEN": 6,
-    "MEASURED_HUMAN_PK_AND_SAFETY": 6,
-    "PROTOCOL_STAGE_GATING_ONLY": 7,
+    "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL": 2,
+    "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE": 3,
+    "MEASURED_HUMAN_RCT_SUBGROUP": 4,
+    "MEASURED_C9FTD_FRACTION_PROTEOMICS": 5,
+    "MEASURED_HUMAN_SPATIAL_OR_SNRNA": 5,
+    "MEASURED_HUMAN_CSF_PROTEOMICS": 6,
+    "MEASURED_HUMAN_POSTMORTEM_SPLICING_AND_IN_VITRO_PROTEIN": 7,
+    "MEASURED_HUMAN_PK_AND_SAFETY": 8,
+    "MEASURED_HUMAN_PK_AND_IPSC_SCREEN": 8,
+    "MEASURED_HUMAN_BULK_RNA_AND_PRECLINICAL_RESCUE": 9,
+    "MEASURED_HUMAN_BULK_RNA_AND_IN_VITRO_SPLICING": 9,
+    "PROTOCOL_STAGE_GATING_ONLY": 10,
 }
 
 DROP_MODEL_PRIOR_MAP: dict[str, str] = {
@@ -66,7 +69,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C006": "0 ASO Trials (WO2023102548A1 · WO2024206195A1 · 2 Kv7 Openers)",
     "S07": "ILTOO ILT-101 Licensed (WO2021176044A1) · COYA 302 Ph2/3",
     "C001": "2 Clinical ASOs (4 Protocols) + Dual AAV-U7",
-    "C002": "2 Clinical STMN2 ASOs (QRL-201 CONQUR IND + BIIB147 Ph1/2) + Dual AAV-U7",
+    "C002": "2 Clinical STMN2 ASOs (QRL-201 CONQUR IND + BIIB147 HORIZON Ph1/2) + Dual AAV-U7",
     "C007": "0 ALS Trials (US20240376452A1 · WO2024246589A1)",
     "DN-01": "0 Active ALS Trials (Preclinical ASO 3J)",
     "DN-04": "0 Active ALS Trials (WO2023237638A1 SEQ 451/463)",
@@ -78,7 +81,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C014": "IND-Enabling CHMP7 ASO (Ionis/JHU WO2022072787A1)",
     "S09": "HEALEY Ph2/3 Selected (Ph2a C9 NCT04993755)",
     "C018": "IV C1q Ph2a NCT04569435 · Ph3 Ocular Fab ANX007",
-    "C019": "Oral Baricitinib Excluded (PK/VTE) · Arm B JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials as of Nov 2026)",
+    "C019": "Oral Baricitinib Excluded (PK/VTE) · Brain-Penetrant JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials as of Dec 2026)",
     "C020": "Ph2a C9 PD+ / NfL+ · VRG50635 Halted (Pulsed Untested)",
     "S02": "Discontinued (Ph2/3 Unreported)",
     "DN-14": "N=8 ALS Single-Dose Ph1b Done (ACTRN12622000927729)",
@@ -100,9 +103,9 @@ CROWDING_CLASS_MAP: dict[str, str] = {
 }
 
 EXPLORE_BENCHMARK_SPECS: dict[str, tuple[str, str, str, str, int, str]] = {
-    "C013": ("BENCHMARK_DRUG", "Oral_Riluzole_50mg_BID_NaV1_6_Persistent_INaP_Positive_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_PK_AND_IPSC_SCREEN", 0, "NONE"),
-    "S08": ("BENCHMARK_DRUG", "Intramuscular_50mg_Methylcobalamin_Rozebalamin_Japan_MHLW_SOC_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_SUBGROUP", 0, "NONE"),
-    "C003": ("BENCHMARK_DRUG", "Withdrawn_Ezogabine_Kv7_2_7_3_Cortical_TMS_SICI_and_SDTC_PD_Calibrator", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_PK_AND_IPSC_SCREEN", 0, "NONE"),
+    "C013": ("BENCHMARK_DRUG", "Oral_Riluzole_50mg_BID_NaV1_6_Persistent_INaP_Positive_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL", 0, "NONE"),
+    "S08": ("BENCHMARK_DRUG", "Intramuscular_50mg_Methylcobalamin_Rozebalamin_Japan_MHLW_SOC_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL", 0, "NONE"),
+    "C003": ("BENCHMARK_DRUG", "Withdrawn_Ezogabine_Kv7_2_7_3_Cortical_TMS_SICI_and_SDTC_PD_Calibrator", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL", 0, "NONE"),
     "C017": ("BIOMARKER_CSF", "Living_CSF_rs3831317_Adjusted_CHIT1_GPNMB_CHI3L1_CHI3L2_Candidate_Staging_and_Glia_Panel", "TRANSLATIONAL_BIOMARKER_OR_PH1B_PKPD_GATE", "MEASURED_HUMAN_CSF_PROTEOMICS", 1, "PROSPECTIVE_LONGITUDINAL_PD_SLOPE_CALIBRATION_UNDER_RS3831317_GENOTYPING"),
 }
 
@@ -176,9 +179,9 @@ def classify_explore_drop_basis(cid: str, intake_row: dict[str, str], epi: str) 
     if epi == "ARTIFACT_CONFOUNDED":
         return (f"Dropped_Confounded_Postmortem_Transcriptomic_Target_{intake_row['name']}", "MEASURED_HUMAN_SPATIAL_OR_SNRNA")
     if epi == "DEPRIORITIZED_TESTED_REGIMEN":
-        return (f"Dropped_Deprioritized_Tested_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_PK_AND_IPSC_SCREEN")
+        return (f"Dropped_Deprioritized_Tested_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL")
     if cid in {"C004", "C008", "C009", "C012", "C024"}:
-        return (f"Dropped_Failed_Human_ALS_Clinical_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_RCT_SUBGROUP")
+        return (f"Dropped_Failed_Human_ALS_Clinical_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL")
     if cid in {"C011", "S05"}:
         return (f"Dropped_PK_or_Safety_Infeasible_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_PK_AND_SAFETY")
     return (f"Dropped_PK_or_Safety_Infeasible_Regimen_{intake_row['name'].split()[0]}", "MEASURED_HUMAN_PK_AND_IPSC_SCREEN")

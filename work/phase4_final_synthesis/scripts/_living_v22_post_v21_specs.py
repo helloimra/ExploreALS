@@ -402,7 +402,7 @@ V22_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, str]] = {
             "[MEASURED] Recessive Mendelian dHMN5/juvenile-ALS Hsp40 co-chaperone (OMIM 614881; 25/25 single-gene "
             "GRCh38 ClinVar P/LP variants in shared Exons 2-9 vs 0/25 in Zone A; 0/6 TDP-43 cryptic/APA events) "
             "depleted in Ruf 2026 TDP-43-low Exc_LINC00507 nuclei (-0.234, paired p=0.0244), Pineda BA4 oligos, "
-            "NYGC cord, and C9-FTD homogenate DIA (-0.450, FDR=0.018; synaptosome -0.378, p=0.0081, FDR=0.224). "
+            "NYGC cord, and C9-FTD homogenate DIA (-0.447, FDR=0.018; synaptosome -0.382, p=0.0081, FDR=0.224). "
             "v2.2 Intron-9 scan promotes Clean Window #1 chr2:219285574-219285591(+) (Pass-Clean >=2 mismatches, "
             "18 bp, GC=55.6%, Tm=65.28C, dG37=-22.49 kcal, CpG=0, max AVI=24.58 [Top 0.35% splicing], 2 ISS motifs "
             "[hnRNP A1/A2 + PTBP1], CLIP-free, WT AlphaGenome safe [-0.07% mean / -2.79% worst; 0/6 WT gain hits]), "

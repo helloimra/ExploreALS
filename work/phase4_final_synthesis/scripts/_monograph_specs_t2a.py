@@ -36,7 +36,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 ("Lead Steric SSO (Window #2)", "chr19:17642537-17642554(-) masks 128-bp cryptic 3'SS; genotype-stratified multiplex"),
             ],
             "trap_title": "ASSAY, INTRON-31 RNA RATIO & GENOTYPE CAUTION: Read-Length Bias, Conditional ~58–62% Ratio & A/A Susceptibility",
-            "trap_desc": "In NYGC GSE153960, 100-bp NovaSeq misses UNC13A CE 3.89x versus 125-bp HiSeq (p=3.38e-4). Under severe TDP-43 KD, calculating ratios of local Intron-31 MAJIQ junction PSI values (dPSI=+0.354, MAJIQ 'FDR'=1.82e-15; Exon 31–32 PSI dropping from 0.791 to 0.461 and retained intron rising from 0.097 to 0.444) assuming LSV independence [MODEL_PRIOR] yields a conditional Intron-20-only mRNA scenario near 46.1–55.6% raw PSI, or ~58.3–61.6% of control baseline (not a measured protein ceiling). Keuss et al. 2026 (PMID:43015463) demonstrated synaptic rescue in human cortical and spinal neurons, while its cited >30% Munc13-1 protein threshold comes from earlier mouse neuronal cultures (Zarebidaki 2020 PMID:33139401; Asadollahi 2025 PMID:41125872; cf. ~25% STMN2 in Baughn 2023 PMID:36927019; human clinical threshold unmeasured). A/A homozygotes (~43% non-Finnish Europeans) inform stratification rather than exclusion.",
+            "trap_desc": "In NYGC GSE153960, 100-bp NovaSeq misses UNC13A CE 3.89x versus 125-bp HiSeq (p=3.38e-4). Under severe TDP-43 KD, calculating ratios of local Intron-31 MAJIQ junction PSI values (dPSI=+0.354, MAJIQ 'FDR'=1.82e-15; Exon 31–32 PSI dropping from 0.791 to 0.461 and retained intron rising from 0.097 to 0.444) yields a conditional Intron-20-only mRNA scenario near 46.1–55.6% raw PSI, or ~58.3–61.6% of control baseline under an LSV-independence modeling assumption [MODEL_PRIOR] (not a measured protein ceiling). Keuss et al. 2026 (PMID:43015463) demonstrated synaptic rescue in human cortical and spinal neurons, while its cited >30% Munc13-1 protein threshold comes from earlier mouse neuronal cultures (Zarebidaki 2020 PMID:33139401; Asadollahi 2025 PMID:41125872; cf. ~25% STMN2 in Baughn 2023 PMID:36927019; human clinical threshold unmeasured). A/A homozygotes (~43% non-Finnish Europeans) inform stratification rather than exclusion.",
         },
         "ev_matrix": {
             "tracks": [
@@ -96,7 +96,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
         "subtitle": "Promoted Intrathecal Steric SSO (Window #2) Masking Proximal STMN2 Exon-2a (+8..+25) to Suppress Cryptic 3'SS & Premature Polyadenylation",
         "ident": [
             ("Gene / HGNC", "STMN2 (HGNC:10577)"), ("MANE", "ENST00000220876 (+)"), ("UniProt", "Q93045 (SCG10, 179 aa)"),
-            ("Clinical Benchmark", "QRL-201 CONQUR IND / NCT05633459 · BIIB147"), ("Promoted SSO", "Window #2 chr8:79616829-79616846(+)"),
+            ("Clinical Benchmark", "QRL-201 CONQUR IND / NCT05633459 · BIIB147 HORIZON"), ("Promoted SSO", "Window #2 chr8:79616829-79616846(+)"),
             ("IDG TDL · Modality", "Tbio (Pivotal IND ASO) · Intrathecal 2'-MOE SSO"),
         ],
         "grades": [

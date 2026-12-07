@@ -24,7 +24,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-038", "proves"): [
         ("Sole Ma 2022 cryptic-spliced gene", "- Cervical Spatial & Cryptic Splicing: Sole Ma 2022 cryptic-spliced gene"),
-        ("PMID:42135512) and depleted in Kozareva et al. 2025", "PMID:42135512).\n- Staged Single-LCM Spinal MN Proteomics: Depleted in Kozareva et al. 2025"),
+        ("PMID:42135512) and depleted in Barretto", "PMID:42135512).\n- Ventral-Horn Spatial & Single-LCM Spinal MN Proteomics: Depleted in Barretto"),
         ("temporal precedence), replicated in NYGC cervical", "temporal precedence).\n- Spinal & Cortical Replication: Replicated in NYGC cervical"),
     ],
     ("EALS-038", "disproves"): [
@@ -239,15 +239,15 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-053", "disproves"): [
         ("Genotype-stratified NYGC spinal cord", "- Sporadic C9-Negative Attenuation & Microgliosis Confounding: Genotype-stratified NYGC spinal cord"),
         ("catalysis), flat NYGC motor cortex", "catalysis).\n- Flat Cortical/snRNA Cohorts & Absent CSF Detection: Flat NYGC motor cortex"),
-        ("PMID:40375307), 3/13 human-vs-mouse G150", "PMID:40375307).\n- Ortholog Pocket Divergence, Unmeasured CNS Kp,uu & Antiviral Risk: 3/13 human-vs-mouse G150"),
+        ("PMID:40375307), 4/15 key active-site pocket residues", "PMID:40375307).\n- Ortholog Pocket Divergence, Iptocigistat Peripheral Restriction & Antiviral Risk: 4/15 key active-site pocket residues"),
     ],
     ("EALS-054", "proves"): [
-        ("Pan-CNS human sALS protein depletion", "- Pan-CNS Proteomics & Motor-Cortex Bulk RNA: Pan-CNS human sALS protein depletion"),
+        ("Covariate-adjusted NYGC motor cortex bulk RNA depletion", "- Motor-Cortex Bulk RNA & Spinal Cord Trends: Covariate-adjusted NYGC motor cortex bulk RNA depletion"),
         ("n=232), Brown et al. 2022 i3Neuron TDP-43 KD", "n=232).\n- TDP-43 Intron-15 Retention & 2.84A Active-Site Structure: Brown et al. 2022 i3Neuron TDP-43 KD"),
         ("Ser515 3.83A), PacBio Iso-Seq postmortem BA46", "Ser515 3.83A).\n- Long-Read Isoforms, Neurite Depletion, CRISPRi & VCRL3 Genetics: PacBio Iso-Seq postmortem BA46"),
     ],
     ("EALS-054", "disproves"): [
-        ("Acute Brown 2022 i3Neuron total RNA", "- Flat Acute i3Neuron Translation & Non-Selective APA: Acute Brown 2022 i3Neuron total RNA"),
+        ("Parked in Tier 4 because prior Spiteri et al. 2025", "- Raw-Only Proteomics Quarantine & Acute i3Neuron Nulls: Parked in Tier 4 because prior Spiteri et al. 2025"),
         ("PMID:41120751), Spillman 2026 C9-FTD homogenate", "PMID:41120751).\n- Null Synaptosome, Visium & CSF Detection: Spillman 2026 C9-FTD homogenate"),
         ("0% detected) are null, and neuronal NAD+ synthesis", "0% detected) are null.\n- NAMPT->NMNAT2 Salvage Redundancy & Intron-Retention SSO Ceiling: Neuronal NAD+ synthesis"),
     ],
@@ -258,7 +258,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-055", "disproves"): [
         ("Non-NMD-blocked Brown 2022 MAJIQ", "- Modest Non-NMD-Blocked Splicing Amplitude: Non-NMD-blocked Brown 2022 MAJIQ"),
-        ("source MAJIQ 'FDR'=9.66e-5), Spiteri 2025 spinal cord bulk", "source MAJIQ 'FDR'=9.66e-5).\n- Null Bulk Spinal Cord Proteomics, Synaptosome & CSF: Spiteri 2025 spinal cord bulk"),
+        ("source MAJIQ 'FDR'=9.66e-5), Munich BA6 premotor bulk", "source MAJIQ 'FDR'=9.66e-5).\n- Null Premotor Cortex, Synaptosome & CSF Proteomics: Munich BA6 premotor bulk"),
         ("0% detected) are null, while paralog CYFIP1", "0% detected) are null.\n- Reciprocal Paralog CYFIP1 Buffering & Attrition Confounding: Paralog CYFIP1"),
     ],
     ("EALS-056", "proves"): [
@@ -267,7 +267,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("J-domain mean pLDDT=84.15), strong human LoF constraint", "J-domain mean pLDDT=84.15).\n- Human Constraint, Compact 1,485-bp AAV Payload & Spatial Trend: Strong human LoF constraint"),
     ],
     ("EALS-056", "disproves"): [
-        ("Bulk sporadic ALS CNS protein is unchanged", "- Unchanged Sporadic CNS Proteomics, Non-Mutated Elevation & RNA Nulls: Bulk sporadic ALS CNS protein is unchanged"),
+        ("Sporadic ALS single-MN CNS protein is unchanged", "- Unchanged Sporadic Single-MN Proteomics, Non-Mutated Elevation & RNA Nulls: Sporadic ALS single-MN CNS protein is unchanged"),
         ("exact p=0.555) are null, ClinGen GCEP stood at Limited", "exact p=0.555) are null.\n- Panel Absence, Zero Small-Molecule Pockets & Stoichiometry Toxicity: ClinGen GCEP stood at Limited"),
     ],
     ("EALS-057", "proves"): [

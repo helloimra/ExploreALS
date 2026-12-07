@@ -74,7 +74,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.7.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.7.1)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Synthesizes donor-level statistics across <span class="font-mono">__N_DATASETS__</span> SHA-256-locked core replication datasets (<span class="font-mono">__N_OVERLAP__</span> participant-overlap and donor-accounting groups, <span class="font-mono">__N_EV_STAT__</span> SHA-256-verified statistical records across <span class="font-mono">__N_UNIQUE_FILES__</span> unique source files; supplemented by external 2025&ndash;2026 cohorts and registries cross-checked in the Living Research Log; zero new wet-lab data), unbound human brain PK, and GENCODE v46 off-target scans across four triage verdicts:</p>
@@ -82,7 +82,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
               <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Four Evidence &amp; Triage Verdicts (<span class="font-mono">Untested &ne; Falsified</span>)</div>
               <ul class="space-y-1.5 text-xs leading-relaxed">
                 <li><span class="font-mono font-semibold text-[var(--success)]">Keep &middot; Core (__N_CORE__):</span> Supported by human ALS genetics and/or TDP-43 rescue with a CNS-viable modality.</li>
-                <li><span class="font-mono font-semibold text-[var(--warning)]">Keep &middot; Exploratory (__N_EXPL__):</span> Unresolved due to bulk-assay, dosing, or cohort blind spots, paired with 1 Go/No-Go test (includes <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs that remain exploratory, never dropped).</li>
+                <li><span class="font-mono font-semibold text-[var(--warning)]">Keep &middot; Exploratory (__N_EXPL__):</span> Unresolved due to bulk-assay, dosing, or cohort blind spots, paired with 1 Go/No-Go test (includes <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist hypotheses that remain exploratory, never dropped).</li>
                 <li><span class="font-mono font-semibold text-[var(--primary)]">Benchmark / Biomarker (__N_BENCH__):</span> <span class="font-mono">__N_BENCH_EST__</span> established clinical/PD references (2 approved SOC + 1 withdrawn Kv7 PD reference) and <span class="font-mono">__N_BENCH_CAND__</span> pre-validation candidate CSF biomarkers (1 staging panel + 3 candidate markers).</li>
                 <li><span class="font-mono font-semibold text-[var(--error)]">Drop &middot; Excluded (__N_DROP__):</span> Deprioritized strictly for the tested population, regimen, exposure, and endpoint based on human ALS RCT futility (<span class="font-mono">__N_DROP_CLIN__</span>), unbound CNS exposure or safety limits (<span class="font-mono">__N_DROP_PK__</span>), deprioritized tested regimens on biomarker/combination/sensitivity outcomes (<span class="font-mono">__N_DROP_DEP__</span>), or assay confounding (<span class="font-mono">__N_DROP_ART__</span>); never implies universal pathway falsification.</li>
               </ul>
@@ -614,7 +614,7 @@ def render_explorer_html_shell(
     n_drop_art = sum(1 for r in ordered if r["decision"] == "DROP" and r["epistemic_state"] == "ARTIFACT_CONFOUNDED")
     drop_parts_kpi = [f"{n_drop_clin} Trial", f"{n_drop_pk} PK/Tox"]
     if n_drop_dep > 0:
-        drop_parts_kpi.append(f"{n_drop_dep} Deprio")
+        drop_parts_kpi.append(f"{n_drop_dep} Deprioritized")
     if n_drop_art > 0:
         drop_parts_kpi.append(f"{n_drop_art} Confounded")
     drop_kpi_sub = "(" + " &middot; ".join(drop_parts_kpi) + ")"

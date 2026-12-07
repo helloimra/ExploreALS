@@ -21,7 +21,7 @@ LIVING_EVIDENCE_ROWS: list[dict[str, str]] = [
             "Raw Welch p=0.0001839; ALS-Glia vs ALS-Ox adj_beta=+0.2496 (adj_p=0.00347, n=189, AUC=0.7221); broad non-C9 non-SOD1 vs Control adj_beta=+0.3403 (adj_p=1.30e-4, n=199) "
             "attenuates in strict PCR-confirmed C9=='No' (n=120 vs 43: raw +0.1454, MWU p=0.0134, Welch p=0.0860, adj_p=0.0909 while IFI16 +0.4023 adj_p=4.79e-5 & PSMB8 adj_p=4.96e-6 stay elevated), "
             "and TDP-43-negative SOD1 cord (n=4 vs 43, 4/4 ALS-Glia) shows raw +0.3625 (MWU p=0.0242, adj_p=0.0898); NYGC motor cortex flat (All ALS adj_p=0.608, n=212; ALS-TE vs ALS-Ox +0.1264, adj_p=0.0451, n=153); "
-            "Edinburgh cortical microglia Welch p=0.727 (n=33); Zhang 2026 Visium CGAS absent vs IFI16 MN-niche +0.8911 (p=0.00973, BH=0.0709); 0 cryptic/APA shifts (Brown/Zeng/Bryce-Smith); 0% CSF detection in Trautwig 2025 (N=259 DIA, N=101 TMT). [Sample context: 125 ALS-Glia vs 43 Control unique NYGC spinal donors]"
+            "Edinburgh cortical microglia Welch p=0.2493 (n=33); Zhang 2026 Visium CGAS absent vs IFI16 MN-niche +0.8911 (p=0.00973, BH=0.0709); 0 cryptic/APA shifts (Brown/Zeng/Bryce-Smith); 0% CSF detection in Trautwig 2025 (N=259 DIA, N=101 TMT). [Sample context: 125 ALS-Glia vs 43 Control unique NYGC spinal donors]"
         ),
     },
     {
@@ -40,9 +40,10 @@ LIVING_EVIDENCE_ROWS: list[dict[str, str]] = [
         "sample_size_n": "",
         "epistemic_weight": "HIGH_STRUCTURAL",
         "notes": (
-            "PDB 6MJW (2.405A, K427E/K428E construct, Lama 2019 PMID:31113940) vs 68.31% human-mouse catalytic identity (aa 157-522) + K187->N172 / L195->R180 dsDNA-length spine (PMID:30007416); "
-            "6LRC PF-06928215 (1.831A, TPSA=111 A^2, PMID:32459092); mouse-active micromolar TDI-6570 (CID:137943015, TPSA=45.5 A^2, Liu 2026 PMID:41809005 [PREPRINT] PMC12970331) unmeasured on human CNS Kp,uu; "
-            "Ventus VENT-03 Phase 2a CLE/SLE NCT07260877 (N=24, ACTIVE_NOT_RECRUITING) has undisclosed structure, 0 CSF endpoints & excludes active NPSLE; "
+            "PDB 6MJW (2.405A, K427E/K428E construct, Lama 2019 PMID:31113940; 192-fold biochemical-to-THP-1 cellular drop; 10 Thr321 contacts in 9C8T) vs 68.31% human-mouse catalytic identity (9MDC vs 5XZE triad RMSD 0.321A; 4/15 divergent pocket residues: hTyr248->mPhe234, hThr321->mIle309, hSer434->mCys419, hAsn482->mHis467 + K187/L195 dsDNA spine PMID:30007416); "
+            "pan-species GTP-subpocket Cpd 36 (PDB 9MDC, PMID:39691514, 1 Thr321 contact, Wager v1 MPO=4.122, TPSA=91.34 A^2, HBD=2, inferred hOAS1 PDB 4IG8 Thr321->Leu150 selectivity) carries an unprotected -OCCO alcohol, indol_3yl_alk PAINS alert, and 0 disclosed brain Kp,uu; "
+            "6LRC PF-06928215 (1.831A, TPSA=111 A^2, pH 7.4 anionic BBB gate required beyond bare Wager MPO=4.136, PMID:32459092); mouse-active micromolar TDI-6570 (CID:137943015, TPSA=45.5 A^2, Liu 2026 PMID:41809005 [PREPRINT] PMC12970331) unmeasured on human CNS Kp,uu; "
+            "Ventus VENT-03 (WHO INN iptocigistat, CID:171819037, MW=450.48, Ertl TPSA=142.63 A^2 [170.87 A^2 with S], MPO=3.854; Phase 2a CLE/SLE NCT07260877, N=24) is peripherally restricted with 0 CSF endpoints & active NPSLE exclusion; "
             "CGAS MANE ENST00000370315 pLI=2.80e-10, LOEUF=1.529 (0 common pocket alleles vs 4 common STING1 R232H/G230A/R293Q/R71H alleles up to 41.5% EAS; PDB 6NT5/4KSY/6MXE), GTEx Heart 0.55 / Liver 0.47 / Cortex 0.50 TPM, MGI:4435548 viable with HSV-1 CNS caution (PMID:27830700)."
         ),
     },
@@ -116,7 +117,7 @@ UPD_2026_11_26_02: dict[str, str] = {
         "(2) Multi-Cohort & Genotype-Stratified Human ALS Re-Analysis (RUN-P4-005): NYGC spinal cord ALS-Glia elevates CGAS vs. Control (raw +0.3396, Welch p=1.84e-4; "
         "GC%+neuron+glia+RIN OLS adj_beta=+0.4779, adj_p=1.69e-6, n=168; All ALS +0.3510, adj_p=2.76e-5, n=232; C9orf72-ALS +0.4438, adj_p=0.00104, n=72), "
         "yet attenuates in strict PCR-confirmed C9-negative non-SOD1 ALS (n=120 vs. 43: raw +0.1454, MWU p=0.0134, adj_p=0.0909 while co-sensor IFI16 +0.4023 adj_p=4.79e-5 stays elevated) "
-        "and rises raw in TDP-43-negative SOD1 cord (n=4: +0.3625, MWU p=0.0242), while NYGC motor cortex (All ALS adj_p=0.608, n=212), Edinburgh microglia (p=0.727), "
+        "and rises raw in TDP-43-negative SOD1 cord (n=4: +0.3625, MWU p=0.0242), while NYGC motor cortex (All ALS adj_p=0.608, n=212), Edinburgh microglia (p=0.2493), "
         "Brown/Zeng/Bryce-Smith cryptic/3'-UTR APA (0 shifts), and Trautwig CSF (0% detected) are null/absent; "
         "(3) 3D Ortholog & Clinical-PK Boundaries: in 2.41A PDB 6MJW (human CGAS+G150, PMID:31113940), 3/13 contacts <=4.0A diverge between human Q8N884 and mouse Q8C6L5 "
         "(Tyr248->Phe234 3.09A, Ser434->Cys419 3.08A, Asn482->His467 3.24A + K187/L195 DNA-spine PMID:30007416), and Phase 2a lupus VENT-03 (NCT07260877, N=24) collects 0 CSF endpoints and excludes active CNS lupus."

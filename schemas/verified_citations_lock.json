@@ -61,6 +61,14 @@
   ],
   "description": "Deterministic live-verified bibliographic & trial registry lock enforced by scripts/verify_carbon_als.py",
   "dois": {
+    "10.1001/archneur.55.1.93": {
+      "doi": "10.1001/archneur.55.1.93",
+      "first_author": "Lange DJ",
+      "journal": "Arch Neurol",
+      "pmid": "9443715",
+      "title": "Selegiline is ineffective in a collaborative double-blind, placebo-controlled trial for treatment of amyotrophic lateral sclerosis.",
+      "year": "1998"
+    },
     "10.1001/jama.2024.26429": {
       "journal": "JAMA",
       "title": "Pridopidine in Amyotrophic Lateral Sclerosis: The HEALEY ALS Platform Trial.",
@@ -87,6 +95,14 @@
       "title": "Nicotinamide Riboside for Patients With Early-Stage Parkinson Disease: The NOPARK Randomized Clinical Trial.",
       "year": 2026
     },
+    "10.1001/jamanetworkopen.2024.59058": {
+      "doi": "10.1001/jamanetworkopen.2024.59058",
+      "first_author": "Paganoni S",
+      "journal": "JAMA Netw Open",
+      "pmid": "39960672",
+      "title": "Efficacy and Safety of Zilucoplan in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "year": "2025"
+    },
     "10.1001/jamanetworkopen.2024.61055": {
       "first_author": "Liu X",
       "journal": "JAMA Netw Open",
@@ -110,12 +126,36 @@
       "title": "Association of a Locus in the CAMTA1 Gene With Survival in Patients With Sporadic Amyotrophic Lateral Sclerosis.",
       "year": 2016
     },
+    "10.1001/jamaneurol.2020.4300": {
+      "doi": "10.1001/jamaneurol.2020.4300",
+      "first_author": "Wainger BJ",
+      "journal": "JAMA Neurol",
+      "pmid": "33226425",
+      "title": "Effect of Ezogabine on Cortical and Spinal Motor Neuron Excitability in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "year": "2021"
+    },
     "10.1001/jamaneurol.2021.2598": {
       "doi": "10.1001/jamaneurol.2021.2598",
       "journal": "JAMA Neurol",
       "pmid": "34459874",
       "title": "Association of Variants in the SPTLC1 Gene With Juvenile Amyotrophic Lateral Sclerosis.",
       "year": 2021
+    },
+    "10.1001/jamaneurol.2022.0901": {
+      "doi": "10.1001/jamaneurol.2022.0901",
+      "first_author": "Oki R",
+      "journal": "JAMA Neurol",
+      "pmid": "35532908",
+      "title": "Efficacy and Safety of Ultrahigh-Dose Methylcobalamin in Early-Stage Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "year": "2022"
+    },
+    "10.1001/jamaneurol.2023.2851": {
+      "doi": "10.1001/jamaneurol.2023.2851",
+      "first_author": "Genge A",
+      "journal": "JAMA Neurol",
+      "pmid": "37695623",
+      "title": "Efficacy and Safety of Ravulizumab, a Complement C5 Inhibitor, in Adults With Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "year": "2023"
     },
     "10.1001/jamaneurol.2025.0241": {
       "first_author": "Shefner JM",
@@ -179,6 +219,22 @@
       "pmid": "42934864",
       "title": "Phase 3 randomized trial of latozinemab in frontotemporal dementia due to GRN mutations.",
       "year": 2026
+    },
+    "10.1002/ana.21743": {
+      "doi": "10.1002/ana.21743",
+      "first_author": "Kaufmann P",
+      "journal": "Ann Neurol",
+      "pmid": "19743457",
+      "title": "Phase II trial of CoQ10 for ALS finds insufficient evidence to justify phase III.",
+      "year": "2009"
+    },
+    "10.1002/ana.25208": {
+      "doi": "10.1002/ana.25208",
+      "first_author": "Nakashima M",
+      "journal": "Ann Neurol",
+      "pmid": "29534297",
+      "title": "De novo hotspot variants in CYFIP2 cause early-onset epileptic encephalopathy.",
+      "year": "2018"
     },
     "10.1002/ana.26933": {
       "first_author": "Grassano M",
@@ -266,6 +322,14 @@
       "title": "Combined Pyruvate, Coenzyme Q10, and Nicotinamide Supplementation Preserves Mitochondrial Function and Axonal Integrity in Retinal Ganglion Cells.",
       "type": "journal-article"
     },
+    "10.1002/cns.71295": {
+      "doi": "10.1002/cns.71295",
+      "first_author": "Lin JH",
+      "journal": "CNS Neurosci Ther",
+      "pmid": "43108579",
+      "title": "Alterations of Brain Iron and Myelination in Amyotrophic Lateral Sclerosis: A Susceptibility Source Separation Imaging Study.",
+      "year": "2026"
+    },
     "10.1002/cpdd.1162": {
       "journal": "Clin Pharmacol Drug Dev",
       "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of the Oral NLRP3 Inflammasome Inhibitor ZYIL1: First-in-Human Phase 1 Studies (Single Ascending Dose and Multiple Ascending Dose).",
@@ -289,6 +353,22 @@
       "title": "The microglial NLRP3 inflammasome is activated by amyotrophic lateral sclerosis proteins.",
       "year": "2020"
     },
+    "10.1002/jcph.317": {
+      "doi": "10.1002/jcph.317",
+      "first_author": "Zhao Y",
+      "journal": "J Clin Pharmacol",
+      "pmid": "24771634",
+      "title": "Systemic pharmacokinetics and cerebrospinal fluid uptake of intravenous ceftriaxone in patients with amyotrophic lateral sclerosis.",
+      "year": "2014"
+    },
+    "10.1002/jcsm.70433": {
+      "doi": "10.1002/jcsm.70433",
+      "first_author": "Gokul-Nath R",
+      "journal": "J Cachexia Sarcopenia Muscle",
+      "pmid": "43104589",
+      "title": "Transcriptomic and Epigenomic Profiling Uncovers Shared Muscle-Intrinsic Remodelling Pathways in Spinal Muscular Atrophy and Amyotrophic Lateral Sclerosis.",
+      "year": "2026"
+    },
     "10.1002/jev2.12397": {
       "first_author": "Sandau US",
       "journal": "J Extracell Vesicles",
@@ -309,6 +389,14 @@
     "10.1002/mds.70229": {
       "title": "An Open-Label Phase 1b Study of the Safety, Pharmacokinetics, Pharmacodynamics, and Clinical Activity of ANX005 in Patients with Huntington's Disease.",
       "type": "journal-article"
+    },
+    "10.1002/mus.26335": {
+      "doi": "10.1002/mus.26335",
+      "first_author": "Statland JM",
+      "journal": "Muscle Nerve",
+      "pmid": "30192007",
+      "title": "Rasagiline for amyotrophic lateral sclerosis: A randomized, controlled trial.",
+      "year": "2019"
     },
     "10.1002/mus.27775": {
       "first_author": "Gelevski D",
@@ -372,6 +460,14 @@
       "title": "Alternative Splicing in Neurodegenerative Disorders: From Basic Mechanisms to Therapeutic Targets.",
       "type": "journal-article"
     },
+    "10.1007/BF00863772": {
+      "doi": "10.1007/BF00863772",
+      "first_author": "Mazzini L",
+      "journal": "J Neurol",
+      "pmid": "8195821",
+      "title": "An open-randomized clinical trial of selegiline in amyotrophic lateral sclerosis.",
+      "year": "1994"
+    },
     "10.1007/s00280-020-04146-5": {
       "journal": "Cancer Chemother Pharmacol",
       "title": "A preliminary assessment of oral monepantel's tolerability and pharmacokinetics in individuals with treatment-refractory solid tumors.",
@@ -399,6 +495,14 @@
       "pmid": "38526799",
       "title": "Loss of TMEM106B exacerbates Tau pathology and neurodegeneration in PS19 mice.",
       "year": 2024
+    },
+    "10.1007/s00401-024-02780-4": {
+      "doi": "10.1007/s00401-024-02780-4",
+      "first_author": "Torres P",
+      "journal": "Acta Neuropathol",
+      "pmid": "39305312",
+      "title": "TDP-43 regulates LC3ylation in neural tissue through ATG4B cryptic splicing inhibition.",
+      "year": "2024"
     },
     "10.1007/s00401-025-02901-7": {
       "title": "Analysis of the splicing landscape of the frontal cortex in FTLD-TDP reveals subtype specific patterns and cryptic splicing",
@@ -550,6 +654,22 @@
       "title": "Department of Error.",
       "year": "2025"
     },
+    "10.1016/S1474-4422(14)70222-4": {
+      "doi": "10.1016/S1474-4422(14)70222-4",
+      "first_author": "Cudkowicz ME",
+      "journal": "Lancet Neurol",
+      "pmid": "25297012",
+      "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial.",
+      "year": "2014"
+    },
+    "10.1016/S1474-4422(18)30176-5": {
+      "doi": "10.1016/S1474-4422(18)30176-5",
+      "first_author": "Ludolph AC",
+      "journal": "Lancet Neurol",
+      "pmid": "29934198",
+      "title": "Safety and efficacy of rasagiline as an add-on therapy to riluzole in patients with amyotrophic lateral sclerosis: a randomised, double-blind, parallel-group, placebo-controlled, phase 2 trial.",
+      "year": "2018"
+    },
     "10.1016/S1474-4422(19)30320-5": {
       "first_author": "Nalls MA",
       "journal": "Lancet Neurol",
@@ -601,6 +721,22 @@
       "title": "Thermal proteome profiling (TPP) reveals NAMPT as the anti-glioma target of phenanthroindolizidine alkaloid PF403.",
       "year": "2025"
     },
+    "10.1016/j.bbrep.2026.102879": {
+      "doi": "10.1016/j.bbrep.2026.102879",
+      "first_author": "Abgueguen E",
+      "journal": "Biochem Biophys Rep",
+      "pmid": "43036320",
+      "title": "Sephin1 protects from glutamate stress, consistent with negative allosteric modulation of GluN2B-containing NMDA receptor.",
+      "year": "2026"
+    },
+    "10.1016/j.bcp.2026.118498": {
+      "doi": "10.1016/j.bcp.2026.118498",
+      "first_author": "Ding XS",
+      "journal": "Biochem Pharmacol",
+      "pmid": "42790826",
+      "title": "Sephin1 directly targets PHB2 to activate PINK1-PRKN-dependent mitophagy and alleviate α-synuclein neurotoxicity in Parkinson's disease models.",
+      "year": "2026"
+    },
     "10.1016/j.bmc.2020.115735": {
       "first_author": "Lee KSS",
       "journal": "Bioorg Med Chem",
@@ -646,6 +782,14 @@
       "title": "Non-linear ventriculo - Lumbar protein gradients validate the diffusion-flow model for the blood-CSF barrier.",
       "year": 2021
     },
+    "10.1016/j.ccell.2017.11.005": {
+      "doi": "10.1016/j.ccell.2017.11.005",
+      "first_author": "Huang T",
+      "journal": "Cancer Cell",
+      "pmid": "29232556",
+      "title": "MST4 Phosphorylation of ATG4B Regulates Autophagic Activity, Tumorigenicity, and Radioresistance in Glioblastoma.",
+      "year": "2017"
+    },
     "10.1016/j.cell.2018.03.002": {
       "journal": "Cell",
       "pmcid": "PMC5911940",
@@ -668,6 +812,22 @@
       "title": "TDP-43 condensation properties specify its RNA-binding and regulatory repertoire.",
       "year": 2021
     },
+    "10.1016/j.cell.2022.05.021": {
+      "doi": "10.1016/j.cell.2022.05.021",
+      "first_author": "Hu M",
+      "journal": "Cell",
+      "pmid": "35750034",
+      "title": "Parkinson's disease-risk protein TMEM175 is a proton-activated proton channel in lysosomes.",
+      "year": "2022"
+    },
+    "10.1016/j.cell.2023.01.005": {
+      "doi": "10.1016/j.cell.2023.01.005",
+      "first_author": "Hung ST",
+      "journal": "Cell",
+      "pmid": "36754049",
+      "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
+      "year": "2023"
+    },
     "10.1016/j.cell.2024.02.031": {
       "title": "Single-cell dissection of the human motor and prefrontal cortices in ALS and FTLD",
       "type": "journal-article"
@@ -685,9 +845,41 @@
       "title": "SARM1 senses dsDNA to promote NAD(+) degradation and cell death.",
       "type": "journal-article"
     },
+    "10.1016/j.cell.2026.01.004": {
+      "doi": "10.1016/j.cell.2026.01.004",
+      "first_author": "Hung ST",
+      "journal": "Cell",
+      "pmid": "41581503",
+      "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
+      "year": "2026"
+    },
+    "10.1016/j.cell.2026.07.008": {
+      "doi": "10.1016/j.cell.2026.07.008",
+      "first_author": "Petrescu J",
+      "journal": "Cell",
+      "pmid": "42551425",
+      "title": "Distinct cellular phenotypes of language and executive decline in amyotrophic lateral sclerosis.",
+      "year": "2026"
+    },
+    "10.1016/j.celrep.2019.04.003": {
+      "doi": "10.1016/j.celrep.2019.04.003",
+      "first_author": "Liu EY",
+      "journal": "Cell Rep",
+      "pmid": "31042469",
+      "title": "Loss of Nuclear TDP-43 Is Associated with Decondensation of LINE Retrotransposons.",
+      "year": "2019"
+    },
     "10.1016/j.celrep.2019.09.066": {
       "title": "Postmortem Cortex Samples Identify Distinct Molecular Subtypes of ALS: Retrotransposon Activation, Oxidative Stress, and Activated Glia",
       "type": "journal-article"
+    },
+    "10.1016/j.celrep.2020.108588": {
+      "doi": "10.1016/j.celrep.2020.108588",
+      "first_author": "Hughes RO",
+      "journal": "Cell Rep",
+      "pmid": "33406435",
+      "title": "Small Molecule SARM1 Inhibitors Recapitulate the SARM1(-/-) Phenotype and Allow Recovery of a Metastable Pool of Axons Fated to Degenerate.",
+      "year": "2021"
     },
     "10.1016/j.celrep.2022.110598": {
       "doi": "10.1016/j.celrep.2022.110598",
@@ -710,6 +902,14 @@
       "pmid": "40067829",
       "title": "ALS molecular subtypes are a combination of cellular and pathological features learned by deep multiomics classifiers.",
       "year": 2025
+    },
+    "10.1016/j.celrep.2025.116485": {
+      "doi": "10.1016/j.celrep.2025.116485",
+      "first_author": "Xie H",
+      "journal": "Cell Rep",
+      "pmid": "41187061",
+      "title": "Identification of ATG7 as a protein ATG8ylation substrate.",
+      "year": "2025"
     },
     "10.1016/j.celrep.2025.116494": {
       "title": "Phospho-proteome profiling in human neurons reveals targets of TBK1 in ALS/FTD-associated autophagy networks.",
@@ -738,6 +938,14 @@
       "title": "Dual augmentation of STMN2 and GRN delays disease progression through coordinated axonal and neuroimmune support in ALS models.",
       "year": 2026
     },
+    "10.1016/j.chembiol.2008.08.007": {
+      "doi": "10.1016/j.chembiol.2008.08.007",
+      "first_author": "Liu Q",
+      "journal": "Chem Biol",
+      "pmid": "18940667",
+      "title": "Covalent and noncovalent intermediates of an NAD utilizing enzyme, human CD38.",
+      "year": "2008"
+    },
     "10.1016/j.csbj.2024.02.026": {
       "title": "Stabilization of the retromer complex: Analysis of novel binding sites of bis-1,3-phenyl guanylhydrazone 2a to the VPS29/VPS35 interface.",
       "type": "journal-article"
@@ -745,6 +953,22 @@
     "10.1016/j.devcel.2014.04.010": {
       "title": "VARP is recruited on to endosomes by direct interaction with retromer, where together they function in export to the cell surface.",
       "type": "journal-article"
+    },
+    "10.1016/j.ebiom.2015.11.022": {
+      "doi": "10.1016/j.ebiom.2015.11.022",
+      "first_author": "Park SB",
+      "journal": "EBioMedicine",
+      "pmid": "26844270",
+      "title": "Flecainide in Amyotrophic Lateral Sclerosis as a Neuroprotective Strategy (FANS): A Randomized Placebo-Controlled Trial.",
+      "year": "2015"
+    },
+    "10.1016/j.ebiom.2020.102844": {
+      "doi": "10.1016/j.ebiom.2020.102844",
+      "first_author": "Camu W",
+      "journal": "EBioMedicine",
+      "pmid": "32651161",
+      "title": "Repeated 5-day cycles of low dose aldesleukin in amyotrophic lateral sclerosis (IMODALS): A phase 2a randomised, double-blind, placebo-controlled trial.",
+      "year": "2020"
     },
     "10.1016/j.ebiom.2024.105323": {
       "first_author": "Benatar M",
@@ -922,6 +1146,14 @@
       "title": "N-of-1 investigational study of a novel antisense oligonucleotide drug in CHCHD10-related ALS shows early signs of efficacy.",
       "year": 2026
     },
+    "10.1016/j.molcel.2020.02.011": {
+      "doi": "10.1016/j.molcel.2020.02.011",
+      "first_author": "Wang H",
+      "journal": "Mol Cell",
+      "pmid": "32126207",
+      "title": "FBXL5 Regulates IRP2 Stability in Iron Homeostasis via an Oxygen-Responsive [2Fe2S] Cluster.",
+      "year": "2020"
+    },
     "10.1016/j.molcel.2022.03.007": {
       "title": "Structural basis of SARM1 activation, substrate recognition, and inhibition by small molecules.",
       "type": "journal-article"
@@ -958,10 +1190,26 @@
       "title": "Astrocyte-derived extracellular vesicle phosphorylated TDP-43 as a blood-based biomarker for amyotrophic lateral sclerosis.",
       "year": "2026"
     },
+    "10.1016/j.neulet.2011.08.037": {
+      "doi": "10.1016/j.neulet.2011.08.037",
+      "first_author": "Li S",
+      "journal": "Neurosci Lett",
+      "pmid": "21893162",
+      "title": "The expression and localization of Prune2 mRNA in the central nervous system.",
+      "year": "2011"
+    },
     "10.1016/j.neures.2025.104985": {
       "journal": "Neurosci Res",
       "title": "Drug discovery research with iPSC models of neurodegenerative diseases.",
       "year": 2026
+    },
+    "10.1016/j.neures.2026.105159": {
+      "doi": "10.1016/j.neures.2026.105159",
+      "first_author": "Kusui M",
+      "journal": "Neurosci Res",
+      "pmid": "43110317",
+      "title": "Imbalanced skeletal-muscle autophagy covaries with early body weight in an ALS mouse model with inducible cytoplasmic TDP-43.",
+      "year": "2026"
     },
     "10.1016/j.neurobiolaging.2012.04.005": {
       "doi": "10.1016/j.neurobiolaging.2012.04.005",
@@ -996,6 +1244,14 @@
       "journal": "Neuron",
       "title": "Rhesus macaque versus rat divergence in the corticospinal projectome.",
       "year": 2022
+    },
+    "10.1016/j.neuron.2022.08.017": {
+      "doi": "10.1016/j.neuron.2022.08.017",
+      "first_author": "Bratkowski M",
+      "journal": "Neuron",
+      "pmid": "36087583",
+      "title": "Uncompetitive, adduct-forming SARM1 inhibitors are neuroprotective in preclinical models of nerve injury and disease.",
+      "year": "2022"
     },
     "10.1016/j.neuron.2024.10.007": {
       "first_author": "Al-Azzam N",
@@ -1037,6 +1293,14 @@
       "first_author": "Shenouda M",
       "journal": "Neurotherapeutics",
       "title": "Small molecule JRMS modulating importin-β1 chaperone activity as a therapeutic strategy reducing TDP-43 pathology.",
+      "year": "2026"
+    },
+    "10.1016/j.neurot.2026.e00969": {
+      "doi": "10.1016/j.neurot.2026.e00969",
+      "first_author": "Majumder M",
+      "journal": "Neurotherapeutics",
+      "pmid": "42492371",
+      "title": "Site-targeted proximal complement C3 inhibition, but not C5 blockade, attenuates neurodegeneration in a mouse model of amyotrophic lateral sclerosis: Implications for failed clinical trials.",
       "year": "2026"
     },
     "10.1016/j.neurot.2026.e01070": {
@@ -1100,6 +1364,14 @@
       "title": "Phase 1/2a clinical trial in ALS with ropinirole, a drug candidate identified by iPSC drug discovery",
       "type": "journal-article"
     },
+    "10.1016/j.str.2005.05.012": {
+      "doi": "10.1016/j.str.2005.05.012",
+      "first_author": "Liu Q",
+      "journal": "Structure",
+      "pmid": "16154090",
+      "title": "Crystal structure of human CD38 extracellular domain.",
+      "year": "2005"
+    },
     "10.1016/j.str.2010.06.018": {
       "title": "Structural Insights into RNA Recognition by the Alternate-Splicing Regulator CUG-Binding Protein 1",
       "type": "journal-article"
@@ -1122,13 +1394,37 @@
       "title": "Single-nucleus transcriptome atlas of orbitofrontal cortex in ALS with a deep learning-based decoding of alternative polyadenylation mechanisms.",
       "year": "2025"
     },
+    "10.1016/s0022-510x(01)00613-x": {
+      "doi": "10.1016/s0022-510x(01)00613-x",
+      "first_author": "Groeneveld GJ",
+      "journal": "J Neurol Sci",
+      "pmid": "11677002",
+      "title": "Inter- and intraindividual variability of riluzole serum concentrations in patients with ALS.",
+      "year": "2001"
+    },
     "10.1016/s0140-6736(25)00262-4": {
       "title": "Efficacy and safety of low-dose IL-2 as an add-on therapy to riluzole (MIROCALS): a phase 2b, double-blind, randomised, placebo-controlled trial.",
       "type": "journal-article"
     },
+    "10.1016/s0140-6736(96)91680-3": {
+      "doi": "10.1016/s0140-6736(96)91680-3",
+      "first_author": "Lacomblez L",
+      "journal": "Lancet",
+      "pmid": "8676624",
+      "title": "Dose-ranging study of riluzole in amyotrophic lateral sclerosis. Amyotrophic Lateral Sclerosis/Riluzole Study Group II.",
+      "year": "1996"
+    },
     "10.1016/s0304-419x(03)00031-3": {
       "title": "Theanine and glutamate transporter inhibitors enhance the antitumor efficacy of chemotherapeutic agents.",
       "type": "journal-article"
+    },
+    "10.1017/s0317167100048204": {
+      "doi": "10.1017/s0317167100048204",
+      "first_author": "Eisen A",
+      "journal": "Can J Neurol Sci",
+      "pmid": "7906190",
+      "title": "Anti-glutamate therapy in amyotrophic lateral sclerosis: a trial using lamotrigine.",
+      "year": "1993"
     },
     "10.1021/acs.biochem.2c00655": {
       "journal": "Biochemistry",
@@ -1136,6 +1432,14 @@
       "source": "NCBI_ESUMMARY_LIVE",
       "title": "Mechanism of Allosteric Modulation of Nicotinamide Phosphoribosyltransferase to Elevate Cellular NAD().",
       "year": 2023
+    },
+    "10.1021/acs.jcim.0c00171": {
+      "doi": "10.1021/acs.jcim.0c00171",
+      "first_author": "Zhao W",
+      "journal": "J Chem Inf Model",
+      "pmid": "32459092",
+      "title": "In Silico Screening-Based Discovery of Novel Inhibitors of Human Cyclic GMP-AMP Synthase: A Cross-Validation Study of Molecular Docking and Experimental Testing.",
+      "year": "2020"
     },
     "10.1021/acs.jmedchem.3c02422": {
       "journal": "J Med Chem",
@@ -1235,6 +1539,30 @@
       "title": "Transcriptomic and quantitative proteomic analysis of transporters and drug metabolizing enzymes in freshly isolated human brain microvessels.",
       "type": "journal-article"
     },
+    "10.1034/j.1600-0404.2003.00111.x": {
+      "doi": "10.1034/j.1600-0404.2003.00111.x",
+      "first_author": "Ryberg H",
+      "journal": "Acta Neurol Scand",
+      "pmid": "12807386",
+      "title": "A double-blind randomized clinical trial in amyotrophic lateral sclerosis using lamotrigine: effects on CSF glutamate, aspartate, branched-chain amino acid levels and clinical parameters.",
+      "year": "2003"
+    },
+    "10.1038/bjc.1991.147": {
+      "doi": "10.1038/bjc.1991.147",
+      "first_author": "Lien EA",
+      "journal": "Br J Cancer",
+      "pmid": "2021551",
+      "title": "Distribution of tamoxifen and metabolites into brain tissue and brain metastases in breast cancer patients.",
+      "year": "1991"
+    },
+    "10.1038/cddis.2014.568": {
+      "doi": "10.1038/cddis.2014.568",
+      "first_author": "Tatsumi Y",
+      "journal": "Cell Death Dis",
+      "pmid": "25611382",
+      "title": "BMCC1, which is an interacting partner of BCL2, attenuates AKT activity, accompanied by apoptosis.",
+      "year": "2015"
+    },
     "10.1038/emboj.2009.80": {
       "title": "The structure of Atg4B–LC3 complex reveals the mechanism of LC3 processing and delipidation during autophagy",
       "type": "journal-article"
@@ -1276,12 +1604,36 @@
       "title": "Structural and mechanistic insights into regulation of the retromer coat by TBC1d5.",
       "type": "journal-article"
     },
+    "10.1038/ncomms9116": {
+      "doi": "10.1038/ncomms9116",
+      "first_author": "Kim RY",
+      "journal": "Nat Commun",
+      "pmid": "26333338",
+      "title": "Atomic basis for therapeutic activation of neuronal potassium channels.",
+      "year": "2015"
+    },
+    "10.1038/ng.2213": {
+      "doi": "10.1038/ng.2213",
+      "first_author": "Yang J",
+      "journal": "Nature genetics",
+      "pmid": "22426310",
+      "title": "Conditional and joint multiple-SNP analysis of GWAS summary statistics identifies additional variants influencing complex traits.",
+      "year": "2012"
+    },
     "10.1038/ng.2356": {
       "doi": "10.1038/ng.2356",
       "first_author": "Koenekoop RK",
       "journal": "Nat Genet",
       "title": "Mutations in NMNAT1 cause Leber congenital amaurosis and identify a new disease pathway for retinal degeneration.",
       "year": "2012"
+    },
+    "10.1038/ng.3538": {
+      "doi": "10.1038/ng.3538",
+      "first_author": "Zhu Z",
+      "journal": "Nature genetics",
+      "pmid": "27019110",
+      "title": "Integration of summary data from GWAS and eQTL studies predicts complex trait gene targets.",
+      "year": "2016"
     },
     "10.1038/ng.3626": {
       "doi": "10.1038/ng.3626",
@@ -1300,6 +1652,14 @@
     "10.1038/nmeth.2557": {
       "title": "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data.",
       "type": "journal-article"
+    },
+    "10.1038/nn.4065": {
+      "doi": "10.1038/nn.4065",
+      "first_author": "Prudencio M",
+      "journal": "Nat Neurosci",
+      "pmid": "26192745",
+      "title": "Distinct brain transcriptome profiles in C9orf72-associated and sporadic ALS.",
+      "year": "2015"
     },
     "10.1038/nprot.2013.095": {
       "first_author": "Giustarini D",
@@ -1342,6 +1702,22 @@
       "journal": "Eur J Hum Genet",
       "title": "A changed landscape: five-year retrospective on the paradigm shift in genetic testing practices for ALS in Canada.",
       "year": 2026
+    },
+    "10.1038/s41467-017-00303-2": {
+      "doi": "10.1038/s41467-017-00303-2",
+      "first_author": "Pengo N",
+      "journal": "Nat Commun",
+      "pmid": "28821708",
+      "title": "A reversible phospho-switch mediated by ULK1 regulates the activity of autophagy protease ATG4B.",
+      "year": "2017"
+    },
+    "10.1038/s41467-017-00833-9": {
+      "doi": "10.1038/s41467-017-00833-9",
+      "first_author": "Vincent J",
+      "journal": "Nat Commun",
+      "pmid": "28963528",
+      "title": "Small molecule inhibition of cGAS reduces interferon expression in primary macrophages from autoimmune mice.",
+      "year": "2017"
     },
     "10.1038/s41467-019-08620-4": {
       "title": "Development of human cGAS-specific small-molecule inhibitors for repression of dsDNA-triggered interferon expression.",
@@ -1488,6 +1864,14 @@
       "title": "TDP-43 represses cryptic exon inclusion in the FTD–ALS gene UNC13A",
       "type": "journal-article"
     },
+    "10.1038/s41586-022-04434-5": {
+      "doi": "10.1038/s41586-022-04434-5",
+      "first_author": "Trubetskoy V",
+      "journal": "Nature",
+      "pmid": "35396580",
+      "title": "Mapping genomic loci implicates genes and synaptic biology in schizophrenia.",
+      "year": "2022"
+    },
     "10.1038/s41586-022-04436-3": {
       "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A",
       "type": "journal-article"
@@ -1529,6 +1913,14 @@
       "title": "Plasma proteomic associations with genetics and health in the UK Biobank.",
       "year": "2023"
     },
+    "10.1038/s41586-024-08468-9": {
+      "doi": "10.1038/s41586-024-08468-9",
+      "first_author": "O'Connell KS",
+      "journal": "Nature",
+      "pmid": "39843750",
+      "title": "Genomics yields biological and phenotypic insights into bipolar disorder.",
+      "year": "2025"
+    },
     "10.1038/s41586-025-09588-6": {
       "first_author": "Michaelis T",
       "journal": "Nature",
@@ -1545,6 +1937,14 @@
     "10.1038/s41586-026-11256-2": {
       "title": "UNC13A splice correction rescues synaptic dysfunction induced by TDP-43 loss",
       "type": "journal-article"
+    },
+    "10.1038/s41588-021-00857-4": {
+      "doi": "10.1038/s41588-021-00857-4",
+      "first_author": "Mullins N",
+      "journal": "Nature genetics",
+      "pmid": "34002096",
+      "title": "Genome-wide association study of more than 40,000 bipolar disorder cases provides new insights into the underlying biology.",
+      "year": "2021"
     },
     "10.1038/s41588-021-00973-1": {
       "first_author": "van Rheenen W",
@@ -1709,6 +2109,14 @@
       "title": "Integrative transcriptomic analysis of the amyotrophic lateral sclerosis spinal cord implicates glial activation and suggests new risk genes",
       "type": "journal-article"
     },
+    "10.1038/s41593-023-01315-6": {
+      "doi": "10.1038/s41593-023-01315-6",
+      "first_author": "Udeochu JC",
+      "journal": "Nat Neurosci",
+      "pmid": "37095396",
+      "title": "Tau activation of microglial cGAS-IFN reduces MEF2C-mediated cognitive resilience.",
+      "year": "2023"
+    },
     "10.1038/s41593-025-01889-3": {
       "doi": "10.1038/s41593-025-01889-3",
       "journal": "Nat Neurosci",
@@ -1752,11 +2160,35 @@
       "title": "Astrocytes regulate axonal mitochondrial transport deficits in C9ORF72 amyotrophic lateral sclerosis motor neurons.",
       "year": 2026
     },
+    "10.1038/s41593-026-02516-5": {
+      "doi": "10.1038/s41593-026-02516-5",
+      "first_author": "Gao J",
+      "journal": "Nat Neurosci",
+      "pmid": "43139831",
+      "title": "Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD.",
+      "year": "2026"
+    },
     "10.1038/s41594-018-0137-2": {
       "doi": "10.1038/s41594-018-0137-2",
       "first_author": "Schmidt HR",
       "journal": "Nature structural & molecular biology",
       "title": "Structural basis for σ1 receptor ligand recognition.",
+      "year": "2018"
+    },
+    "10.1038/s41594-026-01959-5": {
+      "doi": "10.1038/s41594-026-01959-5",
+      "first_author": "von Loeffelholz O",
+      "journal": "Nat Struct Mol Biol",
+      "pmid": "43132976",
+      "title": "ALS- and FTD-associated C9orf72 G4C2 repeats interact with expansion segment ES9S to promote ribosome aggregation.",
+      "year": "2026"
+    },
+    "10.1038/s41598-018-27995-w": {
+      "doi": "10.1038/s41598-018-27995-w",
+      "first_author": "Hampel P",
+      "journal": "Sci Rep",
+      "pmid": "29959396",
+      "title": "Azosemide is more potent than bumetanide and various other loop diuretics to inhibit the sodium-potassium-chloride-cotransporter human variants hNKCC1A and hNKCC1B.",
       "year": "2018"
     },
     "10.1038/s41598-018-29845-1": {
@@ -1884,11 +2316,35 @@
       "title": "A minimal two-state allosteric dimer model for SARM1 regulation and paradoxical activation by orthosteric inhibitors.",
       "year": 2026
     },
+    "10.1038/sj.emboj.7601623": {
+      "doi": "10.1038/sj.emboj.7601623",
+      "first_author": "Scherz-Shouval R",
+      "journal": "EMBO J",
+      "pmid": "17347651",
+      "title": "Reactive oxygen species are essential for autophagy and specifically regulate the activity of Atg4.",
+      "year": "2007"
+    },
+    "10.1038/sj.onc.1209225": {
+      "doi": "10.1038/sj.onc.1209225",
+      "first_author": "Machida T",
+      "journal": "Oncogene",
+      "pmid": "16288218",
+      "title": "Increased expression of proapoptotic BMCC1, a novel gene with the BNIP2 and Cdc42GAP homology (BCH) domain, is associated with favorable prognosis in human neur",
+      "year": "2006"
+    },
     "10.1042/BCJ20200937_COR": {
       "first_author": "Malik AU",
       "journal": "Biochem J",
       "title": "Correction: Deciphering the LRRK code: LRRK1 and LRRK2 phosphorylate distinct Rab proteins and are regulated by diverse mechanisms.",
       "year": 2025
+    },
+    "10.1056/NEJM199403033300901": {
+      "doi": "10.1056/NEJM199403033300901",
+      "first_author": "Bensimon G",
+      "journal": "N Engl J Med",
+      "pmid": "8302340",
+      "title": "A controlled trial of riluzole in amyotrophic lateral sclerosis. ALS/Riluzole Study Group.",
+      "year": "1994"
     },
     "10.1056/NEJMoa1916945": {
       "journal": "N Engl J Med",
@@ -1900,6 +2356,14 @@
       "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
       "year": 2022
     },
+    "10.1056/NEJMoa2209254": {
+      "doi": "10.1056/NEJMoa2209254",
+      "first_author": "Devos D",
+      "journal": "N Engl J Med",
+      "pmid": "36449420",
+      "title": "Trial of Deferiprone in Parkinson's Disease.",
+      "year": "2022"
+    },
     "10.1056/NEJMoa2508681": {
       "first_author": "Muenzer J",
       "journal": "N Engl J Med",
@@ -1910,6 +2374,30 @@
       "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
       "type": "journal-article"
     },
+    "10.1073/pnas.1218528110": {
+      "doi": "10.1073/pnas.1218528110",
+      "first_author": "Donovan J",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pmid": "23319625",
+      "title": "Structural basis for cytosolic double-stranded RNA surveillance by human oligoadenylate synthetase 1.",
+      "year": "2013"
+    },
+    "10.1073/pnas.1318309110": {
+      "doi": "10.1073/pnas.1318309110",
+      "first_author": "Lobsiger CS",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pmid": "24170856",
+      "title": "C1q induction and global complement pathway activation do not contribute to ALS toxicity in mutant SOD1 mice.",
+      "year": "2013"
+    },
+    "10.1073/pnas.1507882112": {
+      "doi": "10.1073/pnas.1507882112",
+      "first_author": "Salameh A",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pmid": "26080435",
+      "title": "PRUNE2 is a human prostate cancer suppressor regulated by the intronic long noncoding RNA PCA3.",
+      "year": "2015"
+    },
     "10.1073/pnas.1706205114": {
       "doi": "10.1073/pnas.1706205114",
       "journal": "Proc Natl Acad Sci U S A",
@@ -1917,11 +2405,35 @@
       "title": "Ubiquitin- and ATP-dependent unfoldase activity of P97/VCP•NPLOC4•UFD1L is enhanced by a mutation that causes multisystem proteinopathy.",
       "year": 2017
     },
+    "10.1073/pnas.1905013116": {
+      "doi": "10.1073/pnas.1905013116",
+      "first_author": "Xie W",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pmid": "31142647",
+      "title": "Human cGAS catalytic domain has an additional DNA-binding interface that enhances enzymatic activity and liquid-phase condensation.",
+      "year": "2019"
+    },
     "10.1073/pnas.2208882119": {
       "first_author": "Oh S",
       "journal": "Proc Natl Acad Sci U S A",
       "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175.",
       "year": 2022
+    },
+    "10.1074/jbc.AC119.009977": {
+      "doi": "10.1074/jbc.AC119.009977",
+      "first_author": "Agrotis A",
+      "journal": "J Biol Chem",
+      "pmid": "31315929",
+      "title": "Human ATG4 autophagy proteases counteract attachment of ubiquitin-like LC3/GABARAP proteins to other cellular proteins.",
+      "year": "2019"
+    },
+    "10.1074/jbc.M110.199059": {
+      "doi": "10.1074/jbc.M110.199059",
+      "first_author": "Li M",
+      "journal": "J Biol Chem",
+      "pmid": "21177865",
+      "title": "Kinetics comparisons of mammalian Atg4 homologues indicate selective preferences toward diverse Atg8 substrates.",
+      "year": "2011"
     },
     "10.1074/jbc.M113.490706": {
       "first_author": "Lauffer BE",
@@ -1929,10 +2441,42 @@
       "title": "Histone deacetylase (HDAC) inhibitor kinetic rate constants correlate with cellular histone acetylation but not transcription and cell viability.",
       "year": 2013
     },
+    "10.1074/jbc.M115.658088": {
+      "doi": "10.1074/jbc.M115.658088",
+      "first_author": "Yang Z",
+      "journal": "J Biol Chem",
+      "pmid": "26378241",
+      "title": "ATG4B (Autophagin-1) phosphorylation modulates autophagy.",
+      "year": "2015"
+    },
     "10.1074/jbc.M307764200": {
       "journal": "J Biol Chem",
       "title": "The crystal structure of the globular head of complement protein C1q provides a basis for its versatile recognition properties.",
       "year": "2003"
+    },
+    "10.1074/jbc.M401461200": {
+      "doi": "10.1074/jbc.M401461200",
+      "first_author": "Tanida I",
+      "journal": "J Biol Chem",
+      "pmid": "15187094",
+      "title": "HsAtg4B/HsApg4B/autophagin-1 cleaves the carboxyl termini of three human Atg8 homologues and delipidates microtubule-associated protein light chain 3- and GABAA",
+      "year": "2004"
+    },
+    "10.1074/jbc.M509158200": {
+      "doi": "10.1074/jbc.M509158200",
+      "first_author": "Sugawara K",
+      "journal": "J Biol Chem",
+      "pmid": "16183633",
+      "title": "Structural basis for the specificity and catalysis of human Atg4B responsible for mammalian autophagy.",
+      "year": "2005"
+    },
+    "10.1074/jbc.M606365200": {
+      "doi": "10.1074/jbc.M606365200",
+      "first_author": "Liu Q",
+      "journal": "J Biol Chem",
+      "pmid": "16951430",
+      "title": "Structural basis for the mechanistic understanding of human CD38-controlled multiple catalysis.",
+      "year": "2006"
     },
     "10.1080/00480169.2017.1317222": {
       "journal": "N Z Vet J",
@@ -1960,6 +2504,70 @@
       "title": "Investigating oral blarcamesine for treatment of early Alzheimer's disease.",
       "year": "2026"
     },
+    "10.1080/15548627.2017.1287651": {
+      "doi": "10.1080/15548627.2017.1287651",
+      "first_author": "Skytte Rasmussen M",
+      "journal": "Autophagy",
+      "pmid": "28287329",
+      "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8.",
+      "year": "2017"
+    },
+    "10.1080/15548627.2017.1320467": {
+      "doi": "10.1080/15548627.2017.1320467",
+      "first_author": "Li Y",
+      "journal": "Autophagy",
+      "pmid": "28633005",
+      "title": "Autophagy impairment mediated by S-nitrosation of ATG4B leads to neurotoxicity in response to hyperglycemia.",
+      "year": "2017"
+    },
+    "10.1080/15548627.2017.1407887": {
+      "doi": "10.1080/15548627.2017.1407887",
+      "first_author": "Ni Z",
+      "journal": "Autophagy",
+      "pmid": "29165041",
+      "title": "AKT-mediated phosphorylation of ATG4B impairs mitochondrial activity and enhances the Warburg effect in hepatocellular carcinoma cells.",
+      "year": "2018"
+    },
+    "10.1080/15548627.2018.1437341": {
+      "doi": "10.1080/15548627.2018.1437341",
+      "first_author": "Kauffman KJ",
+      "journal": "Autophagy",
+      "pmid": "29458288",
+      "title": "Delipidation of mammalian Atg8-family proteins by each of the four ATG4 proteases.",
+      "year": "2018"
+    },
+    "10.1080/15548627.2018.1474311": {
+      "doi": "10.1080/15548627.2018.1474311",
+      "first_author": "Torres P",
+      "journal": "Autophagy",
+      "pmid": "29912613",
+      "title": "Cryptic exon splicing function of TARDBP interacts with autophagy in nervous tissue.",
+      "year": "2018"
+    },
+    "10.1080/15548627.2019.1569925": {
+      "doi": "10.1080/15548627.2019.1569925",
+      "first_author": "Agrotis A",
+      "journal": "Autophagy",
+      "pmid": "30661429",
+      "title": "Redundancy of human ATG4 protease isoforms in autophagy and LC3/GABARAP processing revealed in cells.",
+      "year": "2019"
+    },
+    "10.1080/15548627.2019.1709763": {
+      "doi": "10.1080/15548627.2019.1709763",
+      "first_author": "Zheng X",
+      "journal": "Autophagy",
+      "pmid": "31880198",
+      "title": "The protease activity of human ATG4B is regulated by reversible oxidative modification.",
+      "year": "2020"
+    },
+    "10.1080/15548627.2025.2609929": {
+      "doi": "10.1080/15548627.2025.2609929",
+      "first_author": "Xie H",
+      "journal": "Autophagy",
+      "pmid": "41450159",
+      "title": "The dual role of core autophagy E1 enzyme ATG7: revealing a new negative feedback mechanism as a substrate for protein ATG8ylation.",
+      "year": "2026"
+    },
     "10.1080/21678421.2017.1421666": {
       "first_author": "Fournier CN",
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
@@ -1972,6 +2580,14 @@
       "source": "pubmed_efetch_cp4",
       "title": "Safety and tolerability of Triumeq in amyotrophic lateral sclerosis: the Lighthouse trial.",
       "year": "2019"
+    },
+    "10.1080/21678421.2019.1672750": {
+      "doi": "10.1080/21678421.2019.1672750",
+      "first_author": "Babu S",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "pmid": "31608711",
+      "title": "Selection design phase II trial of high dosages of tamoxifen and creatine in amyotrophic lateral sclerosis.",
+      "year": "2020"
     },
     "10.1080/21678421.2025.2515900": {
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
@@ -1995,11 +2611,43 @@
       "title": "Types and frequencies of adverse events across clinical trials for patients with amyotrophic lateral sclerosis: an analysis of the Pooled Resource Open-Access ALS Clinical Trials (PRO-ACT) database.",
       "year": 2026
     },
+    "10.1080/21678421.2026.2740377": {
+      "doi": "10.1080/21678421.2026.2740377",
+      "first_author": "",
+      "journal": "Amyotrophic lateral sclerosis & frontotemporal degeneration",
+      "pmid": "42799586",
+      "title": "Correction.",
+      "year": "2026"
+    },
+    "10.1080/21678421.2026.2752342": {
+      "doi": "10.1080/21678421.2026.2752342",
+      "first_author": "Young CA",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "pmid": "43143615",
+      "title": "The Minimal Important Change (MIC) of the Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R): does it display invariance over time and by",
+      "year": "2026"
+    },
     "10.1080/21678421.2026.2768180": {
       "first_author": "Tilahun N",
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "title": "Neuronal pentraxin 2 is reduced in the cerebrospinal fluid of patients with amyotrophic lateral sclerosis.",
       "year": 2026
+    },
+    "10.1085/jgp.201812013": {
+      "doi": "10.1085/jgp.201812013",
+      "first_author": "Yau MC",
+      "journal": "J Gen Physiol",
+      "pmid": "30166314",
+      "title": "One drug-sensitive subunit is sufficient for a near-maximal retigabine effect in KCNQ channels.",
+      "year": "2018"
+    },
+    "10.1085/jgp.201812014": {
+      "doi": "10.1085/jgp.201812014",
+      "first_author": "Wang AW",
+      "journal": "J Gen Physiol",
+      "pmid": "30166313",
+      "title": "Four drug-sensitive subunits are required for maximal effect of a voltage sensor-targeted KCNQ opener.",
+      "year": "2018"
     },
     "10.1086/421475": {
       "title": "AICA-ribosiduria: a novel, neurologically devastating inborn error of purine biosynthesis caused by mutation of ATIC.",
@@ -2020,6 +2668,14 @@
       "journal": "Hum Gene Ther",
       "title": "Correction to: Adeno-Associated Virus-Induced Dorsal Root Ganglion Pathology by Juliette Hordeaux et al. Hum Gene Ther 2020;31:15-16. DOI: 10.1089/hum.2020.167.",
       "year": 2021
+    },
+    "10.1091/mbc.e08-03-0312": {
+      "doi": "10.1091/mbc.e08-03-0312",
+      "first_author": "Fujita N",
+      "journal": "Mol Biol Cell",
+      "pmid": "18768752",
+      "title": "An Atg4B mutant hampers the lipidation of LC3 paralogues and causes defects in autophagosome closure.",
+      "year": "2008"
     },
     "10.1093/annalsats/aaoag219": {
       "first_author": "Palm A",
@@ -2043,6 +2699,14 @@
     "10.1093/brain/awab184": {
       "title": "Pharmacological SARM1 inhibition protects axon structure and function in paclitaxel-induced peripheral neuropathy",
       "type": "journal-article"
+    },
+    "10.1093/brain/awad291": {
+      "doi": "10.1093/brain/awad291",
+      "first_author": "Baskerville V",
+      "journal": "Brain",
+      "pmid": "37639327",
+      "title": "SUN1 facilitates CHMP7 nuclear influx and injury cascades in sporadic amyotrophic lateral sclerosis.",
+      "year": "2024"
     },
     "10.1093/brain/awae331": {
       "first_author": "De Decker M",
@@ -2097,12 +2761,28 @@
       "title": "Motor neuron disease due to a novel PIK3R1 mutation.",
       "year": 2026
     },
+    "10.1093/brain/aww028": {
+      "doi": "10.1093/brain/aww028",
+      "first_author": "Chen HJ",
+      "journal": "Brain",
+      "pmid": "26936937",
+      "title": "The heat shock response plays an important role in TDP-43 clearance: evidence for dysfunction in amyotrophic lateral sclerosis.",
+      "year": "2016"
+    },
     "10.1093/brain/awx370": {
       "doi": "10.1093/brain/awx370",
       "journal": "Brain",
       "pmid": "29342275",
       "title": "Hot-spot KIF5A mutations cause familial ALS.",
       "year": 2018
+    },
+    "10.1093/cid/ciu477": {
+      "doi": "10.1093/cid/ciu477",
+      "first_author": "Letendre SL",
+      "journal": "Clin Infect Dis",
+      "pmid": "24944232",
+      "title": "ING116070: a study of the pharmacokinetics and antiviral activity of dolutegravir in cerebrospinal fluid in HIV-1-infected, antiretroviral therapy-naive subjects.",
+      "year": "2014"
     },
     "10.1093/emboj/cdg362": {
       "first_author": "Brychzy A",
@@ -2168,6 +2848,22 @@
       "title": "Quantification of SARM1 NADase Activity in Human Peripheral Blood Mononuclear Cells.",
       "year": 2026
     },
+    "10.1097/00000539-199711000-00033": {
+      "doi": "10.1097/00000539-199711000-00033",
+      "first_author": "Talke P",
+      "journal": "Anesth Analg",
+      "pmid": "9356115",
+      "title": "Postoperative pharmacokinetics and sympatholytic effects of dexmedetomidine.",
+      "year": "1997"
+    },
+    "10.1097/MD.0000000000020423": {
+      "doi": "10.1097/MD.0000000000020423",
+      "first_author": "Chen PC",
+      "journal": "Medicine (Baltimore)",
+      "pmid": "32481440",
+      "title": "Tamoxifen for amyotrophic lateral sclerosis: A randomized double-blind clinical trial.",
+      "year": "2020"
+    },
     "10.1097/MD.0000000000027421": {
       "first_author": "Henderson RD",
       "journal": "Medicine (Baltimore)",
@@ -2225,6 +2921,14 @@
       "title": "Integrative multiomic analysis links TDP-43-driven splicing defects to cascading proteomic disruption of ALS/FTD pathways.",
       "type": "posted-content"
     },
+    "10.1101/2025.11.23.689722": {
+      "doi": "10.1101/2025.11.23.689722",
+      "first_author": "Brown AL",
+      "journal": "bioRxiv",
+      "pmid": "41332610",
+      "title": "Sensitivity to TDP-43 loss and degradation resistance determine cryptic exon biomarker potential.",
+      "year": "2025"
+    },
     "10.1101/2025.11.26.690143": {
       "doi": "10.1101/2025.11.26.690143",
       "journal": "bioRxiv",
@@ -2265,6 +2969,30 @@
       "journal": "Clin Transl Sci",
       "title": "Safety, pharmacokinetics, and target engagement of a brain penetrant RIPK1 inhibitor, SAR443820 (DNL788), in healthy adult participants.",
       "year": 2024
+    },
+    "10.1111/cts.70790": {
+      "doi": "10.1111/cts.70790",
+      "first_author": "Busman IAM",
+      "journal": "Clin Transl Sci",
+      "pmid": "43106181",
+      "title": "Improving Reliability of Nerve Excitability Using a Standardized Warming Procedure-Implications for Early-Phase Clinical Trials.",
+      "year": "2026"
+    },
+    "10.1111/ene.16154": {
+      "doi": "10.1111/ene.16154",
+      "first_author": "Witzel S",
+      "journal": "Eur J Neurol",
+      "pmid": "37975796",
+      "title": "Longitudinal course of neurofilament light chain levels in amyotrophic lateral sclerosis-insights from a completed randomized controlled trial with rasagiline.",
+      "year": "2024"
+    },
+    "10.1111/ene.16204": {
+      "doi": "10.1111/ene.16204",
+      "first_author": "Schuster J",
+      "journal": "Eur J Neurol",
+      "pmid": "38240416",
+      "title": "In-depth analysis of data from the RAS-ALS study reveals new insights in rasagiline treatment for amyotrophic lateral sclerosis.",
+      "year": "2024"
     },
     "10.1111/ene.70360": {
       "journal": "Eur J Neurol",
@@ -2312,6 +3040,22 @@
       "title": "Neuropathological and Molecular Features Associated With a Heterozygous DNAJC7 Mutation in Amyotrophic Lateral Sclerosis.",
       "year": 2026
     },
+    "10.1113/JP291424": {
+      "doi": "10.1113/JP291424",
+      "first_author": "Busman IAM",
+      "journal": "J Physiol",
+      "pmid": "43108604",
+      "title": "Threshold variability in single human motor axons: Insights from low- and high-threshold motor units in amyotrophic lateral sclerosis patients, spinal muscular",
+      "year": "2026"
+    },
+    "10.1113/jphysiol.2013.265314": {
+      "doi": "10.1113/jphysiol.2013.265314",
+      "first_author": "Klomjai W",
+      "journal": "J Physiol",
+      "pmid": "24835171",
+      "title": "Changes in spinal inhibitory networks induced by furosemide in humans.",
+      "year": "2014"
+    },
     "10.1126/sciadv.adf4888": {
       "first_author": "Blesa J",
       "journal": "Sci Adv",
@@ -2331,6 +3075,14 @@
       "title": "An alternative cytoplasmic SFPQ isoform with reduced phase separation potential is up-regulated in ALS.",
       "year": "2025"
     },
+    "10.1126/science.aab0983": {
+      "doi": "10.1126/science.aab0983",
+      "first_author": "Ling JP",
+      "journal": "Science",
+      "pmid": "26250685",
+      "title": "TDP-43 repression of nonconserved cryptic exons is compromised in ALS-FTD.",
+      "year": "2015"
+    },
     "10.1126/science.aay8826": {
       "doi": "10.1126/science.aay8826",
       "journal": "Science",
@@ -2341,6 +3093,14 @@
     "10.1126/science.abq5622": {
       "title": "Mechanism of STMN2 cryptic splice-polyadenylation and its correction for TDP-43 proteinopathies.",
       "type": "journal-article"
+    },
+    "10.1126/scitranslmed.abe1923": {
+      "doi": "10.1126/scitranslmed.abe1923",
+      "first_author": "Coyne AN",
+      "journal": "Sci Transl Med",
+      "pmid": "34321318",
+      "title": "Nuclear accumulation of CHMP7 initiates nuclear pore complex injury and subsequent TDP-43 dysfunction in sporadic and familial ALS.",
+      "year": "2021"
     },
     "10.1126/scitranslmed.adg7162": {
       "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD",
@@ -2369,6 +3129,14 @@
       "source": "pubmed_efetch_cp4",
       "title": "Study protocol of RESCUE-ALS: A Phase 2, randomised, double-blind, placebo-controlled study in early symptomatic amyotrophic lateral sclerosis patients to assess bioenergetic catalysis with CNM-Au8 as a mechanism to slow disease progression.",
       "year": "2021"
+    },
+    "10.1136/jnnp-2018-319294": {
+      "doi": "10.1136/jnnp-2018-319294",
+      "first_author": "Kaji R",
+      "journal": "J Neurol Neurosurg Psychiatry",
+      "pmid": "30636701",
+      "title": "Ultra-high-dose methylcobalamin in amyotrophic lateral sclerosis: a long-term phase II/III randomised controlled study.",
+      "year": "2019"
     },
     "10.1136/jnnp-2024-333399": {
       "title": "Venous thromboembolism risk in amyotrophic lateral sclerosis: a hospital record-linkage study.",
@@ -2404,6 +3172,14 @@
       "title": "NMNAT2 Functional Landscape and Localization in Programmed Axon Degeneration.",
       "type": "journal-article"
     },
+    "10.1177/17562864261497035": {
+      "doi": "10.1177/17562864261497035",
+      "first_author": "Martinelli I",
+      "journal": "Ther Adv Neurol Disord",
+      "pmid": "43143887",
+      "title": "Intrathecal humoral response and blood-CSF barrier integrity in amyotrophic lateral sclerosis.",
+      "year": "2026"
+    },
     "10.1177/22143602251370586": {
       "doi": "10.1177/22143602251370586",
       "journal": "J Neuromuscul Dis",
@@ -2423,6 +3199,14 @@
       "journal": "Mol Neurodegener",
       "title": "Prevention of intestinal obstruction reveals progressive neurodegeneration in mutant TDP-43 (A315T) mice.",
       "year": "2014"
+    },
+    "10.1186/s12888-026-08603-y": {
+      "doi": "10.1186/s12888-026-08603-y",
+      "first_author": "Yang Y",
+      "journal": "BMC Psychiatry",
+      "pmid": "43114285",
+      "title": "Joint analysis of GWAS and blood and brain QTL summary statistics reveals potential therapeutic targets for neuropsychiatric disorders.",
+      "year": "2026"
     },
     "10.1186/s12916-025-04594-x": {
       "first_author": "Su WM",
@@ -2505,6 +3289,14 @@
       "title": "ALS-associated C21ORF2 variant disrupts DNA damage repair, mitochondrial metabolism, neuronal excitability and NEK1 levels in human motor neurons.",
       "year": 2024
     },
+    "10.1186/s40478-024-01916-7": {
+      "doi": "10.1186/s40478-024-01916-7",
+      "first_author": "Keeley O",
+      "journal": "Acta Neuropathol Commun",
+      "pmid": "39709457",
+      "title": "CHMP2B promotes CHMP7 mediated nuclear pore complex injury in sporadic ALS.",
+      "year": "2024"
+    },
     "10.1186/s40478-025-02077-x": {
       "title": "Proteomics of the temporal cortex in semantic dementia reveals brain-region specific molecular pathology and regulation of the TDP-43-ANXA11 interactome.",
       "type": "journal-article"
@@ -2545,13 +3337,45 @@
       "title": "Divergent TDP43-regulated and TDP43-independent cryptic splicing in the cortex and spinal cord",
       "type": "journal-article"
     },
+    "10.1200/JCO.2002.09.116": {
+      "doi": "10.1200/JCO.2002.09.116",
+      "first_author": "Crul M",
+      "journal": "J Clin Oncol",
+      "pmid": "12039935",
+      "title": "Phase I clinical and pharmacologic study of chronic oral administration of the farnesyl protein transferase inhibitor R115777 in advanced cancer.",
+      "year": "2002"
+    },
     "10.1200/JCO.2026.44.16_suppl.12148": {
       "title": "SARM1 inhibition to prevent chemotherapy-induced peripheral neuropathy: Translational and early clinical evaluation of SIR2501.",
       "type": "journal-article"
     },
+    "10.1212/01.wnl.0000187070.35365.d7": {
+      "doi": "10.1212/01.wnl.0000187070.35365.d7",
+      "first_author": "Ferrante KL",
+      "journal": "Neurology",
+      "pmid": "16344537",
+      "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS.",
+      "year": "2005"
+    },
+    "10.1212/CPJ.0000000000200689": {
+      "doi": "10.1212/CPJ.0000000000200689",
+      "first_author": "Dubin J",
+      "journal": "Neurol Clin Pract",
+      "pmid": "43138521",
+      "title": "A 2-Step Blood Neurofilament Algorithm for Biomarker-Supported Diagnosis of Amyotrophic Lateral Sclerosis.",
+      "year": "2027"
+    },
     "10.1212/WNL.0000000000000405": {
       "title": "Venous thromboembolism in amyotrophic lateral sclerosis: a prospective study.",
       "type": "journal-article"
+    },
+    "10.1212/WNL.0000000000002507": {
+      "doi": "10.1212/WNL.0000000000002507",
+      "first_author": "Weiss MD",
+      "journal": "Neurology",
+      "pmid": "26911633",
+      "title": "A randomized trial of mexiletine in ALS: Safety and effects on muscle cramps and progression.",
+      "year": "2016"
     },
     "10.1212/WNL.0000000000218712": {
       "first_author": "Manini A",
@@ -2587,6 +3411,14 @@
       "title": "Reversible ALS-like disorder in HIV infection. An ALS-like syndrome with new HIV infection and complete response to antiretroviral therapy.",
       "year": "2002"
     },
+    "10.1242/jcs.046250": {
+      "doi": "10.1242/jcs.046250",
+      "first_author": "Betin VM",
+      "journal": "J Cell Sci",
+      "pmid": "19549685",
+      "title": "Caspase cleavage of Atg4D stimulates GABARAP-L1 processing and triggers mitochondrial targeting and apoptosis.",
+      "year": "2009"
+    },
     "10.1371/journal.pdig.0001096": {
       "journal": "PLOS Digit Health",
       "title": "PREFER-IT: A transdisciplinary co-created framework to realise inclusive health AI.",
@@ -2619,6 +3451,22 @@
     "10.1371/journal.pone.0061177": {
       "title": "Design and Initial Results of a Multi-Phase Randomized Trial of Ceftriaxone in Amyotrophic Lateral Sclerosis",
       "type": "journal-article"
+    },
+    "10.1371/journal.pone.0073944": {
+      "doi": "10.1371/journal.pone.0073944",
+      "first_author": "Novoselov SS",
+      "journal": "PLoS One",
+      "pmid": "24023695",
+      "title": "Molecular chaperone mediated late-stage neuroprotection in the SOD1(G93A) mouse model of amyotrophic lateral sclerosis.",
+      "year": "2013"
+    },
+    "10.1371/journal.pone.0184843": {
+      "doi": "10.1371/journal.pone.0184843",
+      "first_author": "Hall J",
+      "journal": "PLoS One",
+      "pmid": "28934246",
+      "title": "Discovery of PF-06928215 as a high affinity inhibitor of cGAS enabled by a novel fluorescence polarization assay.",
+      "year": "2017"
     },
     "10.1371/journal.pone.0302280": {
       "first_author": "Lumi R",
@@ -2741,10 +3589,34 @@
       "title": "Central Nervous System Biodistribution and Pharmacokinetics of Radiolabeled Tofersen in Rodents, Nonhuman Primates, and Humans.",
       "year": 2026
     },
+    "10.3109/17482960903307805": {
+      "doi": "10.3109/17482960903307805",
+      "first_author": "Pascuzzi RM",
+      "journal": "Amyotroph Lateral Scler",
+      "pmid": "19961264",
+      "title": "A phase II trial of talampanel in subjects with amyotrophic lateral sclerosis.",
+      "year": "2010"
+    },
+    "10.3109/17482968.2010.498521": {
+      "doi": "10.3109/17482968.2010.498521",
+      "first_author": "de Carvalho M",
+      "journal": "Amyotroph Lateral Scler",
+      "pmid": "20565333",
+      "title": "A randomized, placebo-controlled trial of memantine for functional disability in amyotrophic lateral sclerosis.",
+      "year": "2010"
+    },
     "10.3109/17482968.2011.615513": {
       "journal": "Amyotroph Lateral Scler",
       "title": "C82 A randomized, double-blind, dose-ranging study of memantine in patients with amyotrophic lateral sclerosis (22nd International Symposium on ALS/MND)",
       "year": "2011"
+    },
+    "10.3389/fcell.2018.00148": {
+      "doi": "10.3389/fcell.2018.00148",
+      "first_author": "Pengo N",
+      "journal": "Front Cell Dev Biol",
+      "pmid": "30443548",
+      "title": "Identification of Kinases and Phosphatases That Regulate ATG4B Activity by siRNA and Small Molecule Screening in Cells.",
+      "year": "2018"
     },
     "10.3389/fgene.2023.1308116": {
       "doi": "10.3389/fgene.2023.1308116",
@@ -2825,6 +3697,14 @@
       "pmid": "42923269",
       "source": "pubmed_efetch_cp4",
       "title": "Selected traditional Chinese medicines for treating amyotrophic lateral sclerosis: a Bayesian network meta-analysis based on randomised controlled trials.",
+      "year": "2026"
+    },
+    "10.3390/biology15040308": {
+      "doi": "10.3390/biology15040308",
+      "first_author": "Chietera P",
+      "journal": "Biology (Basel)",
+      "pmid": "41744617",
+      "title": "CHMP7/ESCRT-III Is Localized at the Nuclear Envelope of Cortical Neurons and Required for Expression of Activity-Regulated Genes.",
       "year": "2026"
     },
     "10.3390/biomedicines11051250": {
@@ -2946,6 +3826,14 @@
       "title": "Efficacy of Sodium Phenylbutyrate-Taurursodiol in Amyotrophic Lateral Sclerosis: A Systematic Review and Meta-Analysis.",
       "year": 2026
     },
+    "10.4161/auto.5.7.9684": {
+      "doi": "10.4161/auto.5.7.9684",
+      "first_author": "Betin VM",
+      "journal": "Autophagy",
+      "pmid": "19713737",
+      "title": "Atg4D at the interface between autophagy and apoptosis.",
+      "year": "2009"
+    },
     "10.5281/zenodo.15637268": {
       "first_author": "Zeng, Yi",
       "journal": "Zenodo",
@@ -3027,6 +3915,13 @@
       "pmid": "41573891",
       "title": "Dual-targeting snRNA gene therapy rescues STMN2 and UNC13A splicing in TDP-43 proteinopathies.",
       "year": 2025
+    },
+    "10.64898/2026.01.09.698641": {
+      "doi": "10.64898/2026.01.09.698641",
+      "first_author": "Bolger I",
+      "journal": "bioRxiv (preprint)",
+      "title": "TDP-43 dysfunction leads to the accumulation of cryptic transposable element-derived exons, crypTEs, in iPSC derived neurons and ALS/FTD patient tissues",
+      "year": "2026"
     },
     "10.64898/2026.01.26.700683": {
       "first_author": "Filippa V",
@@ -3165,11 +4060,32 @@
       "title": "Exploring the genetic determinants of ALS in a North Indian cohort using a genomic screening approach",
       "type": "posted-content"
     },
+    "10.64898/2026.11.30.26368931": {
+      "doi": "10.64898/2026.11.30.26368931",
+      "first_author": "Saravanan, U. B.",
+      "journal": "medrxiv",
+      "title": "Synonymous variants alter splicing, RNA structure and miRNA binding in ALS genes",
+      "year": "2026"
+    },
     "10.64898/2026.12.01.770603": {
       "first_author": "Jiang R",
       "journal": "bioRxiv (preprint)",
       "title": "C/EBPγ-Associated Iron-Stress Dysregulation Links TDP-43 Pathology to Motor Neuron Vulnerability Providing Potential New Insights into Amyotrophic Lateral Sclerosis Pathogenesis",
       "year": 2026
+    },
+    "10.64898/2026.12.02.26369483": {
+      "doi": "10.64898/2026.12.02.26369483",
+      "first_author": "Crook, H.",
+      "journal": "medrxiv",
+      "title": "Differential microglial involvement in grey and white matter in frontotemporal dementia: PET, blood, clinical, and post mortem correlates",
+      "year": "2026"
+    },
+    "10.64898/2026.12.04.771248": {
+      "doi": "10.64898/2026.12.04.771248",
+      "first_author": "Chun, C.",
+      "journal": "biorxiv",
+      "title": "A Longitudinal Comparison of Human iPSC-derived Motor Neurons Against Embryonic and Fetal Neurogenesis Reveals Uneven Transcriptomic Fidelity",
+      "year": "2026"
     },
     "10.7150/thno.85356": {
       "doi": "10.7150/thno.85356",
@@ -3181,6 +4097,14 @@
     "10.7554/eLife.111349": {
       "title": "A validated antibody toolbox for ALS research.",
       "type": "journal-article"
+    },
+    "10.7554/eLife.26109": {
+      "doi": "10.7554/eLife.26109",
+      "first_author": "Crespillo-Casado A",
+      "journal": "Elife",
+      "pmid": "28447936",
+      "title": "PPP1R15A-mediated dephosphorylation of eIF2α is unaffected by Sephin1 or Guanabenz.",
+      "year": "2017"
     },
     "10.7554/eLife.50416": {
       "title": "PPM1H phosphatase counteracts LRRK2 signaling by selectively dephosphorylating Rab proteins.",
@@ -6901,13 +7825,15 @@
       "first_author": "Groeneveld GJ",
       "journal": "J Neurol Sci",
       "pubdate": "2001 Oct 15",
-      "title": "Inter- and intraindividual variability of riluzole serum concentrations in patients with ALS."
+      "title": "Inter- and intraindividual variability of riluzole serum concentrations in patients with ALS.",
+      "doi": "10.1016/s0022-510x(01)00613-x"
     },
     "12039935": {
       "first_author": "Crul M",
       "journal": "J Clin Oncol",
       "pubdate": "2002 Jun 1",
-      "title": "Phase I clinical and pharmacologic study of chronic oral administration of the farnesyl protein transferase inhibitor R115777 in advanced cancer."
+      "title": "Phase I clinical and pharmacologic study of chronic oral administration of the farnesyl protein transferase inhibitor R115777 in advanced cancer.",
+      "doi": "10.1200/JCO.2002.09.116"
     },
     "12177398": {
       "doi": null,
@@ -6933,7 +7859,8 @@
       "first_author": "Ryberg H",
       "journal": "Acta Neurol Scand",
       "pubdate": "2003 Jul",
-      "title": "A double-blind randomized clinical trial in amyotrophic lateral sclerosis using lamotrigine: effects on CSF glutamate, aspartate, branched-chain amino acid levels and clinical parameters."
+      "title": "A double-blind randomized clinical trial in amyotrophic lateral sclerosis using lamotrigine: effects on CSF glutamate, aspartate, branched-chain amino acid levels and clinical parameters.",
+      "doi": "10.1034/j.1600-0404.2003.00111.x"
     },
     "12853476": {
       "doi": "10.1093/emboj/cdg362",
@@ -6961,6 +7888,13 @@
       "pubdate": "2004 Jun",
       "title": "AICA-ribosiduria: a novel, neurologically devastating inborn error of purine biosynthesis caused by mutation of ATIC."
     },
+    "15187094": {
+      "first_author": "Tanida I",
+      "journal": "J Biol Chem",
+      "pubdate": "2004",
+      "title": "HsAtg4B/HsApg4B/autophagin-1 cleaves the carboxyl termini of three human Atg8 homologues and delipidates microtubule-associated protein light chain 3- and GABAA",
+      "doi": "10.1074/jbc.M401461200"
+    },
     "15285897": {
       "first_author": "Yeo G",
       "journal": "J Comput Biol",
@@ -6986,23 +7920,59 @@
       "pubdate": "2004",
       "title": "Failure to degrade poly(ADP-ribose) causes increased sensitivity to cytotoxicity and early embryonic lethality."
     },
+    "16154090": {
+      "first_author": "Liu Q",
+      "journal": "Structure",
+      "pubdate": "2005 Sep",
+      "title": "Crystal structure of human CD38 extracellular domain.",
+      "doi": "10.1016/j.str.2005.05.012"
+    },
+    "16183633": {
+      "first_author": "Sugawara K",
+      "journal": "J Biol Chem",
+      "pubdate": "2005",
+      "title": "Structural basis for the specificity and catalysis of human Atg4B responsible for mammalian autophagy.",
+      "doi": "10.1074/jbc.M509158200"
+    },
     "16204711": {
       "first_author": "Freedman NM",
       "journal": "J Nucl Med",
       "pubdate": "2005 Oct",
       "title": "In vivo measurement of brain monoamine oxidase B occupancy by rasagiline, using (11)C-l-deprenyl and PET."
     },
+    "16288218": {
+      "first_author": "Machida T",
+      "journal": "Oncogene",
+      "pubdate": "2006",
+      "title": "Increased expression of proapoptotic BMCC1, a novel gene with the BNIP2 and Cdc42GAP homology (BCH) domain, is associated with favorable prognosis in human neur",
+      "doi": "10.1038/sj.onc.1209225"
+    },
     "16344537": {
       "first_author": "Ferrante KL",
       "journal": "Neurology",
       "pubdate": "2005 Dec 13",
-      "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS."
+      "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS.",
+      "doi": "10.1212/01.wnl.0000187070.35365.d7"
     },
     "16750163": {
       "first_author": "Young GS",
       "journal": "Biochem Biophys Res Commun",
       "pubdate": "2006 Jul 21",
       "title": "Decreased cADPR and increased NAD+ in the Cd38-/- mouse."
+    },
+    "16951430": {
+      "first_author": "Liu Q",
+      "journal": "J Biol Chem",
+      "pubdate": "2006 Oct 27",
+      "title": "Structural basis for the mechanistic understanding of human CD38-controlled multiple catalysis.",
+      "doi": "10.1074/jbc.M606365200"
+    },
+    "17347651": {
+      "first_author": "Scherz-Shouval R",
+      "journal": "EMBO J",
+      "pubdate": "2007",
+      "title": "Reactive oxygen species are essential for autophagy and specifically regulate the activity of Atg4.",
+      "doi": "10.1038/sj.emboj.7601623"
     },
     "17360477": {
       "first_author": "Zhang X",
@@ -7059,6 +8029,20 @@
       "pubdate": "2008 Oct 2",
       "title": "STING is an endoplasmic reticulum adaptor that facilitates innate immune signalling."
     },
+    "18768752": {
+      "first_author": "Fujita N",
+      "journal": "Mol Biol Cell",
+      "pubdate": "2008",
+      "title": "An Atg4B mutant hampers the lipidation of LC3 paralogues and causes defects in autophagosome closure.",
+      "doi": "10.1091/mbc.e08-03-0312"
+    },
+    "18940667": {
+      "first_author": "Liu Q",
+      "journal": "Chem Biol",
+      "pubdate": "2008 Oct 20",
+      "title": "Covalent and noncovalent intermediates of an NAD utilizing enzyme, human CD38.",
+      "doi": "10.1016/j.chembiol.2008.08.007"
+    },
     "19118816": {
       "doi": "10.1016/j.ajhg.2008.12.010",
       "first_author": "Chow CY",
@@ -7085,11 +8069,26 @@
       "pubdate": "2009 Jun",
       "title": "The bioenergetic and antioxidant status of neurons is controlled by continuous degradation of a key glycolytic enzyme by APC/C-Cdh1."
     },
+    "19549685": {
+      "first_author": "Betin VM",
+      "journal": "J Cell Sci",
+      "pubdate": "2009",
+      "title": "Caspase cleavage of Atg4D stimulates GABARAP-L1 processing and triggers mitochondrial targeting and apoptosis.",
+      "doi": "10.1242/jcs.046250"
+    },
+    "19713737": {
+      "first_author": "Betin VM",
+      "journal": "Autophagy",
+      "pubdate": "2009",
+      "title": "Atg4D at the interface between autophagy and apoptosis.",
+      "doi": "10.4161/auto.5.7.9684"
+    },
     "19743457": {
       "first_author": "Kaufmann P",
       "journal": "Ann Neurol",
       "pubdate": "2009 Aug",
-      "title": "Phase II trial of CoQ10 for ALS finds insufficient evidence to justify phase III."
+      "title": "Phase II trial of CoQ10 for ALS finds insufficient evidence to justify phase III.",
+      "doi": "10.1002/ana.21743"
     },
     "19816407": {
       "first_author": "Lim SH",
@@ -7101,7 +8100,8 @@
       "first_author": "Pascuzzi RM",
       "journal": "Amyotroph Lateral Scler",
       "pubdate": "2010 May 3",
-      "title": "A phase II trial of talampanel in subjects with amyotrophic lateral sclerosis."
+      "title": "A phase II trial of talampanel in subjects with amyotrophic lateral sclerosis.",
+      "doi": "10.3109/17482960903307805"
     },
     "20159557": {
       "first_author": "Wen W",
@@ -7113,7 +8113,8 @@
       "first_author": "Lien EA",
       "journal": "Br J Cancer",
       "pubdate": "1991 Apr",
-      "title": "Distribution of tamoxifen and metabolites into brain tissue and brain metastases in breast cancer patients."
+      "title": "Distribution of tamoxifen and metabolites into brain tissue and brain metastases in breast cancer patients.",
+      "doi": "10.1038/bjc.1991.147"
     },
     "20363976": {
       "first_author": "Fridman JS",
@@ -7125,7 +8126,8 @@
       "first_author": "de Carvalho M",
       "journal": "Amyotroph Lateral Scler",
       "pubdate": "2010 Oct",
-      "title": "A randomized, placebo-controlled trial of memantine for functional disability in amyotrophic lateral sclerosis."
+      "title": "A randomized, placebo-controlled trial of memantine for functional disability in amyotrophic lateral sclerosis.",
+      "doi": "10.3109/17482968.2010.498521"
     },
     "20577052": {
       "first_author": "Mariño G",
@@ -7158,6 +8160,13 @@
       "pmcid": "PMC3032425",
       "pubdate": "2010 Dec 9",
       "title": "Exome sequencing reveals VCP mutations as a cause of familial ALS."
+    },
+    "21177865": {
+      "first_author": "Li M",
+      "journal": "J Biol Chem",
+      "pubdate": "2011",
+      "title": "Kinetics comparisons of mammalian Atg4 homologues indicate selective preferences toward diverse Atg8 substrates.",
+      "doi": "10.1074/jbc.M110.199059"
     },
     "21291474": {
       "first_author": "Uchida Y",
@@ -7203,6 +8212,13 @@
       "pubdate": "2011 Jul 15",
       "title": "A mutation in VPS35, encoding a subunit of the retromer complex, causes late-onset Parkinson disease."
     },
+    "21893162": {
+      "first_author": "Li S",
+      "journal": "Neurosci Lett",
+      "pubdate": "2011",
+      "title": "The expression and localization of Prune2 mRNA in the central nervous system.",
+      "doi": "10.1016/j.neulet.2011.08.037"
+    },
     "21907140": {
       "first_author": "Moroishi T",
       "journal": "Cell Metab",
@@ -7226,6 +8242,13 @@
       "journal": "Nat Rev Immunol",
       "pubdate": "2012 Feb 17",
       "title": "The role of interleukin-2 during homeostasis and activation of the immune system."
+    },
+    "22426310": {
+      "first_author": "Yang J",
+      "journal": "Nature genetics",
+      "pubdate": "2012 Mar 18",
+      "title": "Conditional and joint multiple-SNP analysis of GWAS summary statistics identifies additional variants influencing complex traits.",
+      "doi": "10.1038/ng.2213"
     },
     "22572540": {
       "doi": "10.1016/j.neurobiolaging.2012.04.005",
@@ -7277,6 +8300,13 @@
       "pmcid": null,
       "pubdate": "2012 Sep",
       "title": "EPHA4 is a disease modifier of amyotrophic lateral sclerosis in animal models and in humans."
+    },
+    "23319625": {
+      "first_author": "Donovan J",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pubdate": "2013 Jan 29",
+      "title": "Structural basis for cytosolic double-stranded RNA surveillance by human oligoadenylate synthetase 1.",
+      "doi": "10.1073/pnas.1218528110"
     },
     "23364049": {
       "first_author": "Taes I",
@@ -7348,13 +8378,15 @@
       "first_author": "Novoselov SS",
       "journal": "PLoS One",
       "pubdate": "2013",
-      "title": "Molecular chaperone mediated late-stage neuroprotection in the SOD1(G93A) mouse model of amyotrophic lateral sclerosis."
+      "title": "Molecular chaperone mediated late-stage neuroprotection in the SOD1(G93A) mouse model of amyotrophic lateral sclerosis.",
+      "doi": "10.1371/journal.pone.0073944"
     },
     "24170856": {
       "first_author": "Lobsiger CS",
       "journal": "Proc Natl Acad Sci U S A",
       "pubdate": "2013 Nov 12",
-      "title": "C1q induction and global complement pathway activation do not contribute to ALS toxicity in mutant SOD1 mice."
+      "title": "C1q induction and global complement pathway activation do not contribute to ALS toxicity in mutant SOD1 mice.",
+      "doi": "10.1073/pnas.1318309110"
     },
     "24658499": {
       "doi": "10.3390/md12031623",
@@ -7380,7 +8412,8 @@
       "first_author": "Zhao Y",
       "journal": "J Clin Pharmacol",
       "pubdate": "2014 Oct",
-      "title": "Systemic pharmacokinetics and cerebrospinal fluid uptake of intravenous ceftriaxone in patients with amyotrophic lateral sclerosis."
+      "title": "Systemic pharmacokinetics and cerebrospinal fluid uptake of intravenous ceftriaxone in patients with amyotrophic lateral sclerosis.",
+      "doi": "10.1002/jcph.317"
     },
     "24830394": {
       "first_author": "Giambartolomei C",
@@ -7392,7 +8425,8 @@
       "first_author": "Klomjai W",
       "journal": "J Physiol",
       "pubdate": "2014 Jul 1",
-      "title": "Changes in spinal inhibitory networks induced by furosemide in humans."
+      "title": "Changes in spinal inhibitory networks induced by furosemide in humans.",
+      "doi": "10.1113/jphysiol.2013.265314"
     },
     "24856514": {
       "first_author": "Hesketh GG",
@@ -7419,13 +8453,15 @@
       "first_author": "Letendre SL",
       "journal": "Clin Infect Dis",
       "pubdate": "2014 Oct",
-      "title": "ING116070: a study of the pharmacokinetics and antiviral activity of dolutegravir in cerebrospinal fluid in HIV-1-infected, antiretroviral therapy-naive subjects."
+      "title": "ING116070: a study of the pharmacokinetics and antiviral activity of dolutegravir in cerebrospinal fluid in HIV-1-infected, antiretroviral therapy-naive subjects.",
+      "doi": "10.1093/cid/ciu477"
     },
     "25297012": {
       "first_author": "Cudkowicz ME",
       "journal": "Lancet Neurol",
       "pubdate": "2014 Nov",
-      "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial."
+      "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial.",
+      "doi": "10.1016/S1474-4422(14)70222-4"
     },
     "25556531": {
       "first_author": "Cohen TJ",
@@ -7444,6 +8480,13 @@
       "journal": "Annals of clinical and translational neurology",
       "pubdate": "2014 Dec",
       "title": "Inhibiting drug efflux transporters improves efficacy of ALS therapeutics."
+    },
+    "25611382": {
+      "first_author": "Tatsumi Y",
+      "journal": "Cell Death Dis",
+      "pubdate": "2015",
+      "title": "BMCC1, which is an interacting partner of BCL2, attenuates AKT activity, accompanied by apoptosis.",
+      "doi": "10.1038/cddis.2014.568"
     },
     "25678563": {
       "first_author": "Lauranzano E",
@@ -7483,6 +8526,20 @@
       "pubdate": "2015 May 5",
       "title": "SIRT1-Mediated eNAMPT Secretion from Adipose Tissue Regulates Hypothalamic NAD+ and Function in Mice."
     },
+    "26080435": {
+      "first_author": "Salameh A",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pubdate": "2015",
+      "title": "PRUNE2 is a human prostate cancer suppressor regulated by the intronic long noncoding RNA PCA3.",
+      "doi": "10.1073/pnas.1507882112"
+    },
+    "26192745": {
+      "first_author": "Prudencio M",
+      "journal": "Nat Neurosci",
+      "pubdate": "2015",
+      "title": "Distinct brain transcriptome profiles in C9orf72-associated and sporadic ALS.",
+      "doi": "10.1038/nn.4065"
+    },
     "26197969": {
       "doi": "10.1007/s00401-015-1460-x",
       "first_author": "Walker AK",
@@ -7495,7 +8552,8 @@
       "first_author": "Ling JP",
       "journal": "Science",
       "pubdate": "2015 Aug 7",
-      "title": "TDP-43 repression of nonconserved cryptic exons is compromised in ALS-FTD."
+      "title": "TDP-43 repression of nonconserved cryptic exons is compromised in ALS-FTD.",
+      "doi": "10.1126/science.aab0983"
     },
     "26272519": {
       "doi": "10.1038/srep13135",
@@ -7504,6 +8562,20 @@
       "pmcid": "PMC4536637",
       "pubdate": "2015 Aug 14",
       "title": "Unique Toll-Like Receptor 4 Activation by NAMPT/PBEF Induces NFκB Signaling and Inflammatory Lung Injury."
+    },
+    "26333338": {
+      "first_author": "Kim RY",
+      "journal": "Nat Commun",
+      "pubdate": "2015 Sep",
+      "title": "Atomic basis for therapeutic activation of neuronal potassium channels.",
+      "doi": "10.1038/ncomms9116"
+    },
+    "26378241": {
+      "first_author": "Yang Z",
+      "journal": "J Biol Chem",
+      "pubdate": "2015",
+      "title": "ATG4B (Autophagin-1) phosphorylation modulates autophagy.",
+      "doi": "10.1074/jbc.M115.658088"
     },
     "26598717": {
       "doi": "10.1182/blood-2015-07-659185",
@@ -7530,19 +8602,22 @@
       "first_author": "Park SB",
       "journal": "EBioMedicine",
       "pubdate": "2015 Dec",
-      "title": "Flecainide in Amyotrophic Lateral Sclerosis as a Neuroprotective Strategy (FANS): A Randomized Placebo-Controlled Trial."
+      "title": "Flecainide in Amyotrophic Lateral Sclerosis as a Neuroprotective Strategy (FANS): A Randomized Placebo-Controlled Trial.",
+      "doi": "10.1016/j.ebiom.2015.11.022"
     },
     "26911633": {
       "first_author": "Weiss MD",
       "journal": "Neurology",
       "pubdate": "2016 Apr 19",
-      "title": "A randomized trial of mexiletine in ALS: Safety and effects on muscle cramps and progression."
+      "title": "A randomized trial of mexiletine in ALS: Safety and effects on muscle cramps and progression.",
+      "doi": "10.1212/WNL.0000000000002507"
     },
     "26936937": {
       "first_author": "Chen HJ",
       "journal": "Brain",
       "pubdate": "2016 May",
-      "title": "The heat shock response plays an important role in TDP-43 clearance: evidence for dysfunction in amyotrophic lateral sclerosis."
+      "title": "The heat shock response plays an important role in TDP-43 clearance: evidence for dysfunction in amyotrophic lateral sclerosis.",
+      "doi": "10.1093/brain/aww028"
     },
     "26988030": {
       "first_author": "Ono Y",
@@ -7557,6 +8632,13 @@
       "pmcid": null,
       "pubdate": "2016 Jun 15",
       "title": "Central Nervous System Multiparameter Optimization Desirability: Application in Drug Discovery."
+    },
+    "27019110": {
+      "first_author": "Zhu Z",
+      "journal": "Nature genetics",
+      "pubdate": "2016 May",
+      "title": "Integration of summary data from GWAS and eQTL studies predicts complex trait gene targets.",
+      "doi": "10.1038/ng.3538"
     },
     "27042935": {
       "doi": "10.1038/nature17391",
@@ -7679,7 +8761,8 @@
       "first_author": "Skytte Rasmussen M",
       "journal": "Autophagy",
       "pubdate": "2017 May 4",
-      "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8."
+      "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8.",
+      "doi": "10.1080/15548627.2017.1287651"
     },
     "28388050": {
       "doi": "10.1021/acs.jmedchem.6b01469",
@@ -7707,7 +8790,8 @@
       "first_author": "Crespillo-Casado A",
       "journal": "Elife",
       "pubdate": "2017 Apr 27",
-      "title": "PPP1R15A-mediated dephosphorylation of eIF2α is unaffected by Sephin1 or Guanabenz."
+      "title": "PPP1R15A-mediated dephosphorylation of eIF2α is unaffected by Sephin1 or Guanabenz.",
+      "doi": "10.7554/eLife.26109"
     },
     "28453775": {
       "first_author": "Lamore SD",
@@ -7729,6 +8813,20 @@
       "pubdate": "2017 May 30",
       "title": "Ubiquitin- and ATP-dependent unfoldase activity of P97/VCP•NPLOC4•UFD1L is enhanced by a mutation that causes multisystem proteinopathy."
     },
+    "28633005": {
+      "first_author": "Li Y",
+      "journal": "Autophagy",
+      "pubdate": "2017",
+      "title": "Autophagy impairment mediated by S-nitrosation of ATG4B leads to neurotoxicity in response to hyperglycemia.",
+      "doi": "10.1080/15548627.2017.1320467"
+    },
+    "28821708": {
+      "first_author": "Pengo N",
+      "journal": "Nat Commun",
+      "pubdate": "2017",
+      "title": "A reversible phospho-switch mediated by ULK1 regulates the activity of autophagy protease ATG4B.",
+      "doi": "10.1038/s41467-017-00303-2"
+    },
     "28888841": {
       "doi": "10.1016/j.brainres.2017.08.034",
       "first_author": "Markkanen M",
@@ -7741,6 +8839,20 @@
       "title": "Implications of the N-terminal heterogeneity for the neuronal K-Cl cotransporter KCC2 function.",
       "year": "2017"
     },
+    "28934246": {
+      "first_author": "Hall J",
+      "journal": "PLoS One",
+      "pubdate": "2017",
+      "title": "Discovery of PF-06928215 as a high affinity inhibitor of cGAS enabled by a novel fluorescence polarization assay.",
+      "doi": "10.1371/journal.pone.0184843"
+    },
+    "28963528": {
+      "first_author": "Vincent J",
+      "journal": "Nat Commun",
+      "pubdate": "2017 Sep 29",
+      "title": "Small molecule inhibition of cGAS reduces interferon expression in primary macrophages from autoimmune mice.",
+      "doi": "10.1038/s41467-017-00833-9"
+    },
     "29054919": {
       "first_author": "De Schaepdryver M",
       "journal": "J Neurol Neurosurg Psychiatry",
@@ -7752,6 +8864,20 @@
       "journal": "J Neurol Neurosurg Psychiatry",
       "pubdate": "2018 Mar",
       "title": "Chitotriosidase (CHIT1) is increased in microglia and macrophages in spinal cord of amyotrophic lateral sclerosis and cerebrospinal fluid levels correlate with disease severity and progression."
+    },
+    "29165041": {
+      "first_author": "Ni Z",
+      "journal": "Autophagy",
+      "pubdate": "2018",
+      "title": "AKT-mediated phosphorylation of ATG4B impairs mitochondrial activity and enhances the Warburg effect in hepatocellular carcinoma cells.",
+      "doi": "10.1080/15548627.2017.1407887"
+    },
+    "29232556": {
+      "first_author": "Huang T",
+      "journal": "Cancer Cell",
+      "pubdate": "2017",
+      "title": "MST4 Phosphorylation of ATG4B Regulates Autophagic Activity, Tumorigenicity, and Radioresistance in Glioblastoma.",
+      "doi": "10.1016/j.ccell.2017.11.005"
     },
     "29290615": {
       "first_author": "Kityk R",
@@ -7779,11 +8905,19 @@
       "pubdate": "2018 Mar",
       "title": "Haploinsufficiency leads to neurodegeneration in C9ORF72 ALS/FTD human induced motor neurons."
     },
+    "29458288": {
+      "first_author": "Kauffman KJ",
+      "journal": "Autophagy",
+      "pubdate": "2018",
+      "title": "Delipidation of mammalian Atg8-family proteins by each of the four ATG4 proteases.",
+      "doi": "10.1080/15548627.2018.1437341"
+    },
     "29534297": {
       "first_author": "Nakashima M",
       "journal": "Ann Neurol",
       "pubdate": "2018 Apr",
-      "title": "De novo hotspot variants in CYFIP2 cause early-onset epileptic encephalopathy."
+      "title": "De novo hotspot variants in CYFIP2 cause early-onset epileptic encephalopathy.",
+      "doi": "10.1002/ana.25208"
     },
     "29566793": {
       "doi": "10.1016/j.neuron.2018.02.027",
@@ -7856,19 +8990,22 @@
       "first_author": "Torres P",
       "journal": "Autophagy",
       "pubdate": "2018",
-      "title": "Cryptic exon splicing function of TARDBP interacts with autophagy in nervous tissue."
+      "title": "Cryptic exon splicing function of TARDBP interacts with autophagy in nervous tissue.",
+      "doi": "10.1080/15548627.2018.1474311"
     },
     "29934198": {
       "first_author": "Ludolph AC",
       "journal": "Lancet Neurol",
       "pubdate": "2018 Aug",
-      "title": "Safety and efficacy of rasagiline as an add-on therapy to riluzole in patients with amyotrophic lateral sclerosis: a randomised, double-blind, parallel-group, placebo-controlled, phase 2 trial."
+      "title": "Safety and efficacy of rasagiline as an add-on therapy to riluzole in patients with amyotrophic lateral sclerosis: a randomised, double-blind, parallel-group, placebo-controlled, phase 2 trial.",
+      "doi": "10.1016/S1474-4422(18)30176-5"
     },
     "29959396": {
       "first_author": "Hampel P",
       "journal": "Sci Rep",
       "pubdate": "2018 Jun 29",
-      "title": "Azosemide is more potent than bumetanide and various other loop diuretics to inhibit the sodium-potassium-chloride-cotransporter human variants hNKCC1A and hNKCC1B."
+      "title": "Azosemide is more potent than bumetanide and various other loop diuretics to inhibit the sodium-potassium-chloride-cotransporter human variants hNKCC1A and hNKCC1B.",
+      "doi": "10.1038/s41598-018-27995-w"
     },
     "29973723": {
       "first_author": "Haag SM",
@@ -7902,11 +9039,26 @@
       "pubdate": "2018 Oct",
       "title": "Modeling sporadic ALS in iPSC-derived motor neurons identifies a potential therapeutic agent."
     },
+    "30166313": {
+      "first_author": "Wang AW",
+      "journal": "J Gen Physiol",
+      "pubdate": "2018 Oct",
+      "title": "Four drug-sensitive subunits are required for maximal effect of a voltage sensor-targeted KCNQ opener.",
+      "doi": "10.1085/jgp.201812014"
+    },
+    "30166314": {
+      "first_author": "Yau MC",
+      "journal": "J Gen Physiol",
+      "pubdate": "2018 Oct",
+      "title": "One drug-sensitive subunit is sufficient for a near-maximal retigabine effect in KCNQ channels.",
+      "doi": "10.1085/jgp.201812013"
+    },
     "30192007": {
       "first_author": "Statland JM",
       "journal": "Muscle Nerve",
       "pubdate": "2019 Feb",
-      "title": "Rasagiline for amyotrophic lateral sclerosis: A randomized, controlled trial."
+      "title": "Rasagiline for amyotrophic lateral sclerosis: A randomized, controlled trial.",
+      "doi": "10.1002/mus.26335"
     },
     "30291362": {
       "doi": "10.1038/s41594-018-0137-2",
@@ -7929,6 +9081,13 @@
       ],
       "title": "Role of the K+-Cl- Cotransporter KCC2a Isoform in Mammalian Respiration at Birth.",
       "year": "2018"
+    },
+    "30443548": {
+      "first_author": "Pengo N",
+      "journal": "Front Cell Dev Biol",
+      "pubdate": "2018",
+      "title": "Identification of Kinases and Phosphatases That Regulate ATG4B Activity by siRNA and Small Molecule Screening in Cells.",
+      "doi": "10.3389/fcell.2018.00148"
     },
     "30554828": {
       "first_author": "Riva N",
@@ -7960,7 +9119,8 @@
       "first_author": "Kaji R",
       "journal": "J Neurol Neurosurg Psychiatry",
       "pubdate": "2019 Apr",
-      "title": "Ultra-high-dose methylcobalamin in amyotrophic lateral sclerosis: a long-term phase II/III randomised controlled study."
+      "title": "Ultra-high-dose methylcobalamin in amyotrophic lateral sclerosis: a long-term phase II/III randomised controlled study.",
+      "doi": "10.1136/jnnp-2018-319294"
     },
     "30643292": {
       "first_author": "Klim JR",
@@ -7979,6 +9139,13 @@
       "journal": "ACS Med Chem Lett",
       "pubdate": "2019 Jan 10",
       "title": "Discovery of a Novel cGAMP Competitive Ligand of the Inactive Form of STING."
+    },
+    "30661429": {
+      "first_author": "Agrotis A",
+      "journal": "Autophagy",
+      "pubdate": "2019",
+      "title": "Redundancy of human ATG4 protease isoforms in autophagy and LC3/GABARAP processing revealed in cells.",
+      "doi": "10.1080/15548627.2019.1569925"
     },
     "30668199": {
       "first_author": "de la Rubia JE",
@@ -8036,7 +9203,8 @@
       "first_author": "Liu EY",
       "journal": "Cell Rep",
       "pubdate": "2019 Apr 30",
-      "title": "Loss of Nuclear TDP-43 Is Associated with Decondensation of LINE Retrotransposons."
+      "title": "Loss of Nuclear TDP-43 Is Associated with Decondensation of LINE Retrotransposons.",
+      "doi": "10.1016/j.celrep.2019.04.003"
     },
     "31059641": {
       "first_author": "Tabrizi SJ",
@@ -8055,6 +9223,13 @@
       "journal": "J Neurol Neurosurg Psychiatry",
       "pubdate": "2019 Nov",
       "title": "CSF chitinase proteins in amyotrophic lateral sclerosis."
+    },
+    "31142647": {
+      "first_author": "Xie W",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pubdate": "2019 Jun 11",
+      "title": "Human cGAS catalytic domain has an additional DNA-binding interface that enhances enzymatic activity and liquid-phase condensation.",
+      "doi": "10.1073/pnas.1905013116"
     },
     "31180352": {
       "doi": "10.3791/59232",
@@ -8081,6 +9256,13 @@
       "journal": "Acta Neuropathol Commun",
       "pubdate": "2019",
       "title": "Reduction of ephrin-A5 aggravates disease progression in amyotrophic lateral sclerosis."
+    },
+    "31315929": {
+      "first_author": "Agrotis A",
+      "journal": "J Biol Chem",
+      "pubdate": "2019",
+      "title": "Human ATG4 autophagy proteases counteract attachment of ubiquitin-like LC3/GABARAP proteins to other cellular proteins.",
+      "doi": "10.1074/jbc.AC119.009977"
     },
     "31324777": {
       "doi": "10.1038/s41467-019-11078-z",
@@ -8130,7 +9312,8 @@
       "first_author": "Babu S",
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "pubdate": "2020 Feb",
-      "title": "Selection design phase II trial of high dosages of tamoxifen and creatine in amyotrophic lateral sclerosis."
+      "title": "Selection design phase II trial of high dosages of tamoxifen and creatine in amyotrophic lateral sclerosis.",
+      "doi": "10.1080/21678421.2019.1672750"
     },
     "31623962": {
       "doi": "10.1016/j.str.2019.09.011",
@@ -8198,6 +9381,13 @@
       "pubdate": "2019",
       "title": "Lowering EphA4 Does Not Ameliorate Disease in a Mouse Model for Severe Spinal Muscular Atrophy."
     },
+    "31880198": {
+      "first_author": "Zheng X",
+      "journal": "Autophagy",
+      "pubdate": "2020",
+      "title": "The protease activity of human ATG4B is regulated by reversible oxidative modification.",
+      "doi": "10.1080/15548627.2019.1709763"
+    },
     "31883644": {
       "first_author": "Szot JO",
       "journal": "Am J Hum Genet",
@@ -8250,7 +9440,8 @@
       "first_author": "Wang H",
       "journal": "Mol Cell",
       "pubdate": "2020 Apr 2",
-      "title": "FBXL5 Regulates IRP2 Stability in Iron Homeostasis via an Oxygen-Responsive [2Fe2S] Cluster."
+      "title": "FBXL5 Regulates IRP2 Stability in Iron Homeostasis via an Oxygen-Responsive [2Fe2S] Cluster.",
+      "doi": "10.1016/j.molcel.2020.02.011"
     },
     "32128853": {
       "first_author": "Shirakawa R",
@@ -8294,13 +9485,15 @@
       "first_author": "Zhao W",
       "journal": "J Chem Inf Model",
       "pubdate": "2020 Jun 22",
-      "title": "In Silico Screening-Based Discovery of Novel Inhibitors of Human Cyclic GMP-AMP Synthase: A Cross-Validation Study of Molecular Docking and Experimental Testing."
+      "title": "In Silico Screening-Based Discovery of Novel Inhibitors of Human Cyclic GMP-AMP Synthase: A Cross-Validation Study of Molecular Docking and Experimental Testing.",
+      "doi": "10.1021/acs.jcim.0c00171"
     },
     "32481440": {
       "first_author": "Chen PC",
       "journal": "Medicine (Baltimore)",
       "pubdate": "2020 May 29",
-      "title": "Tamoxifen for amyotrophic lateral sclerosis: A randomized double-blind clinical trial."
+      "title": "Tamoxifen for amyotrophic lateral sclerosis: A randomized double-blind clinical trial.",
+      "doi": "10.1097/MD.0000000000020423"
     },
     "32557644": {
       "first_author": "Ramond F",
@@ -8312,7 +9505,8 @@
       "first_author": "Camu W",
       "journal": "EBioMedicine",
       "pubdate": "2020 Sep",
-      "title": "Repeated 5-day cycles of low dose aldesleukin in amyotrophic lateral sclerosis (IMODALS): A phase 2a randomised, double-blind, placebo-controlled trial."
+      "title": "Repeated 5-day cycles of low dose aldesleukin in amyotrophic lateral sclerosis (IMODALS): A phase 2a randomised, double-blind, placebo-controlled trial.",
+      "doi": "10.1016/j.ebiom.2020.102844"
     },
     "32737286": {
       "first_author": "Muzio L",
@@ -8463,7 +9657,8 @@
       "first_author": "Wainger BJ",
       "journal": "JAMA Neurol",
       "pubdate": "2021 Feb 1",
-      "title": "Effect of Ezogabine on Cortical and Spinal Motor Neuron Excitability in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial."
+      "title": "Effect of Ezogabine on Cortical and Spinal Motor Neuron Excitability in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "doi": "10.1001/jamaneurol.2020.4300"
     },
     "33295873": {
       "first_author": "Preissler S",
@@ -8482,7 +9677,8 @@
       "first_author": "Hughes RO",
       "journal": "Cell Rep",
       "pubdate": "2021 Jan 5",
-      "title": "Small Molecule SARM1 Inhibitors Recapitulate the SARM1(-/-) Phenotype and Allow Recovery of a Metastable Pool of Axons Fated to Degenerate."
+      "title": "Small Molecule SARM1 Inhibitors Recapitulate the SARM1(-/-) Phenotype and Allow Recovery of a Metastable Pool of Axons Fated to Degenerate.",
+      "doi": "10.1016/j.celrep.2020.108588"
     },
     "33431491": {
       "doi": "10.1136/bmjopen-2020-041479",
@@ -8556,6 +9752,13 @@
       "pubdate": "2021 Nov 29",
       "title": "Pharmacological SARM1 inhibition protects axon structure and function in paclitaxel-induced peripheral neuropathy."
     },
+    "34002096": {
+      "first_author": "Mullins N",
+      "journal": "Nature genetics",
+      "pubdate": "2021 Jun",
+      "title": "Genome-wide association study of more than 40,000 bipolar disorder cases provides new insights into the underlying biology.",
+      "doi": "10.1038/s41588-021-00857-4"
+    },
     "34014397": {
       "doi": "10.1007/s10072-021-05319-7",
       "first_author": "Negida A",
@@ -8619,7 +9822,8 @@
       "first_author": "Coyne AN",
       "journal": "Sci Transl Med",
       "pubdate": "2021 Jul 28",
-      "title": "Nuclear accumulation of CHMP7 initiates nuclear pore complex injury and subsequent TDP-43 dysfunction in sporadic and familial ALS."
+      "title": "Nuclear accumulation of CHMP7 initiates nuclear pore complex injury and subsequent TDP-43 dysfunction in sporadic and familial ALS.",
+      "doi": "10.1126/scitranslmed.abe1923"
     },
     "34326236": {
       "first_author": "Tummino TA",
@@ -8779,11 +9983,19 @@
       "pubdate": "2022 Apr 5",
       "title": "ALS-associated KIF5A mutations abolish autoinhibition resulting in a toxic gain of function."
     },
+    "35396580": {
+      "first_author": "Trubetskoy V",
+      "journal": "Nature",
+      "pubdate": "2022 Apr",
+      "title": "Mapping genomic loci implicates genes and synaptic biology in schizophrenia.",
+      "doi": "10.1038/s41586-022-04434-5"
+    },
     "35532908": {
       "first_author": "Oki R",
       "journal": "JAMA Neurol",
       "pubdate": "2022 Jun 1",
-      "title": "Efficacy and Safety of Ultrahigh-Dose Methylcobalamin in Early-Stage Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial."
+      "title": "Efficacy and Safety of Ultrahigh-Dose Methylcobalamin in Early-Stage Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "doi": "10.1001/jamaneurol.2022.0901"
     },
     "35592494": {
       "first_author": "Liu Y",
@@ -8824,6 +10036,13 @@
       "pmcid": "PMC9346498",
       "pubdate": "2022 Aug 3",
       "title": "ALS-linked KIF5A ΔExon27 mutant causes neuronal toxicity through gain-of-function."
+    },
+    "35750034": {
+      "first_author": "Hu M",
+      "journal": "Cell",
+      "pubdate": "2022 Jun 23",
+      "title": "Parkinson's disease-risk protein TMEM175 is a proton-activated proton channel in lysosomes.",
+      "doi": "10.1016/j.cell.2022.05.021"
     },
     "35767949": {
       "first_author": "Krus KL",
@@ -8900,6 +10119,13 @@
       "pubdate": "2023 Feb",
       "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of the Oral NLRP3 Inflammasome Inhibitor ZYIL1: First-in-Human Phase 1 Studies (Single Ascending Dose and Multiple Ascending Dose)."
     },
+    "36087583": {
+      "first_author": "Bratkowski M",
+      "journal": "Neuron",
+      "pubdate": "2022 Nov 16",
+      "title": "Uncompetitive, adduct-forming SARM1 inhibitors are neuroprotective in preclinical models of nerve injury and disease.",
+      "doi": "10.1016/j.neuron.2022.08.017"
+    },
     "36129998": {
       "first_author": "Miller TM",
       "journal": "N Engl J Med",
@@ -8972,7 +10198,8 @@
       "first_author": "Devos D",
       "journal": "N Engl J Med",
       "pubdate": "2022 Dec 1",
-      "title": "Trial of Deferiprone in Parkinson's Disease."
+      "title": "Trial of Deferiprone in Parkinson's Disease.",
+      "doi": "10.1056/NEJMoa2209254"
     },
     "36482247": {
       "first_author": "Humphrey J",
@@ -9055,7 +10282,8 @@
       "first_author": "Hung ST",
       "journal": "Cell",
       "pubdate": "2023 Feb 16",
-      "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS."
+      "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
+      "doi": "10.1016/j.cell.2023.01.005"
     },
     "36829046": {
       "first_author": "Kurki MI",
@@ -9112,6 +10340,13 @@
       "pmcid": "PMC10115413",
       "pubdate": "2023 Apr 21",
       "title": "BBB opening with focused ultrasound in nonhuman primates and Parkinson's disease patients: Targeted AAV vector delivery and PET imaging."
+    },
+    "37095396": {
+      "first_author": "Udeochu JC",
+      "journal": "Nat Neurosci",
+      "pubdate": "2023 May",
+      "title": "Tau activation of microglial cGAS-IFN reduces MEF2C-mediated cognitive resilience.",
+      "doi": "10.1038/s41593-023-01315-6"
     },
     "37117777": {
       "first_author": "Jiang Y",
@@ -9235,7 +10470,8 @@
       "first_author": "Baskerville V",
       "journal": "Brain",
       "pubdate": "2024 Jan 4",
-      "title": "SUN1 facilitates CHMP7 nuclear influx and injury cascades in sporadic amyotrophic lateral sclerosis."
+      "title": "SUN1 facilitates CHMP7 nuclear influx and injury cascades in sporadic amyotrophic lateral sclerosis.",
+      "doi": "10.1093/brain/awad291"
     },
     "37642362": {
       "doi": "10.1080/13543784.2023.2252738",
@@ -9254,7 +10490,8 @@
       "first_author": "Genge A",
       "journal": "JAMA Neurol",
       "pubdate": "2023 Nov 1",
-      "title": "Efficacy and Safety of Ravulizumab, a Complement C5 Inhibitor, in Adults With Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial."
+      "title": "Efficacy and Safety of Ravulizumab, a Complement C5 Inhibitor, in Adults With Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "doi": "10.1001/jamaneurol.2023.2851"
     },
     "37740686": {
       "doi": "10.1080/13543784.2023.2263368",
@@ -9308,7 +10545,8 @@
       "first_author": "Witzel S",
       "journal": "Eur J Neurol",
       "pubdate": "2024 Mar",
-      "title": "Longitudinal course of neurofilament light chain levels in amyotrophic lateral sclerosis-insights from a completed randomized controlled trial with rasagiline."
+      "title": "Longitudinal course of neurofilament light chain levels in amyotrophic lateral sclerosis-insights from a completed randomized controlled trial with rasagiline.",
+      "doi": "10.1111/ene.16154"
     },
     "37996528": {
       "first_author": "López-Erauskin J",
@@ -9376,7 +10614,8 @@
       "first_author": "Schuster J",
       "journal": "Eur J Neurol",
       "pubdate": "2024 Apr",
-      "title": "In-depth analysis of data from the RAS-ALS study reveals new insights in rasagiline treatment for amyotrophic lateral sclerosis."
+      "title": "In-depth analysis of data from the RAS-ALS study reveals new insights in rasagiline treatment for amyotrophic lateral sclerosis.",
+      "doi": "10.1111/ene.16204"
     },
     "38241160": {
       "first_author": "López-Blanch R",
@@ -9715,7 +10954,8 @@
       "first_author": "Torres P",
       "journal": "Acta Neuropathol",
       "pubdate": "2024 Sep 21",
-      "title": "TDP-43 regulates LC3ylation in neural tissue through ATG4B cryptic splicing inhibition."
+      "title": "TDP-43 regulates LC3ylation in neural tissue through ATG4B cryptic splicing inhibition.",
+      "doi": "10.1007/s00401-024-02780-4"
     },
     "39307154": {
       "doi": "10.1016/S1474-4422(24)00326-0",
@@ -9843,7 +11083,8 @@
       "first_author": "Keeley O",
       "journal": "Acta Neuropathol Commun",
       "pubdate": "2024 Dec 21",
-      "title": "CHMP2B promotes CHMP7 mediated nuclear pore complex injury in sporadic ALS."
+      "title": "CHMP2B promotes CHMP7 mediated nuclear pore complex injury in sporadic ALS.",
+      "doi": "10.1186/s40478-024-01916-7"
     },
     "39731185": {
       "first_author": "Itou T",
@@ -9865,6 +11106,13 @@
       "pubdate": "2025 May",
       "title": "Genetic Ablation of Sarm1 Mitigates Disease Acceleration after Traumatic Brain Injury in the SOD1(G93A) Transgenic Mouse Model of Amyotrophic Lateral Sclerosis."
     },
+    "39843750": {
+      "first_author": "O'Connell KS",
+      "journal": "Nature",
+      "pubdate": "2025 Mar",
+      "title": "Genomics yields biological and phenotypic insights into bipolar disorder.",
+      "doi": "10.1038/s41586-024-08468-9"
+    },
     "39845951": {
       "doi": "10.3389/fimmu.2024.1508974",
       "first_author": "Zucchi E",
@@ -9883,7 +11131,8 @@
       "first_author": "Paganoni S",
       "journal": "JAMA Netw Open",
       "pubdate": "2025 Feb 3",
-      "title": "Efficacy and Safety of Zilucoplan in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial."
+      "title": "Efficacy and Safety of Zilucoplan in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+      "doi": "10.1001/jamanetworkopen.2024.59058"
     },
     "39979268": {
       "first_author": "Khoury N",
@@ -10453,6 +11702,13 @@
       "pubdate": "2025 Dec",
       "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD."
     },
+    "41187061": {
+      "first_author": "Xie H",
+      "journal": "Cell Rep",
+      "pubdate": "2025",
+      "title": "Identification of ATG7 as a protein ATG8ylation substrate.",
+      "doi": "10.1016/j.celrep.2025.116485"
+    },
     "41187881": {
       "first_author": "Ge TQ",
       "journal": "Biochem Pharmacol",
@@ -10544,7 +11800,8 @@
       "first_author": "Brown AL",
       "journal": "bioRxiv",
       "pubdate": "2025 Nov 23",
-      "title": "Sensitivity to TDP-43 loss and degradation resistance determine cryptic exon biomarker potential."
+      "title": "Sensitivity to TDP-43 loss and degradation resistance determine cryptic exon biomarker potential.",
+      "doi": "10.1101/2025.11.23.689722"
     },
     "41380476": {
       "first_author": "Gu Y",
@@ -10597,6 +11854,13 @@
       "pmcid": "PMC12836765",
       "pubdate": "2025 Dec 24",
       "title": "Loss of Y chromosome and its implications in male amyotrophic lateral sclerosis: insights from the UK Biobank."
+    },
+    "41450159": {
+      "first_author": "Xie H",
+      "journal": "Autophagy",
+      "pubdate": "2026",
+      "title": "The dual role of core autophagy E1 enzyme ATG7: revealing a new negative feedback mechanism as a substrate for protein ATG8ylation.",
+      "doi": "10.1080/15548627.2025.2609929"
     },
     "41467650": {
       "doi": "10.1056/NEJMoa2508681",
@@ -10653,6 +11917,13 @@
       "pmcid": "PMC12822690",
       "pubdate": "2025 Dec 3",
       "title": "Dual-targeting snRNA gene therapy rescues STMN2 and UNC13A splicing in TDP-43 proteinopathies."
+    },
+    "41581503": {
+      "first_author": "Hung ST",
+      "journal": "Cell",
+      "pubdate": "2026 Feb 5",
+      "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
+      "doi": "10.1016/j.cell.2026.01.004"
     },
     "41593242": {
       "first_author": "Hobson R",
@@ -10751,7 +12022,8 @@
       "first_author": "Chietera P",
       "journal": "Biology (Basel)",
       "pubdate": "2026 Feb 10",
-      "title": "CHMP7/ESCRT-III Is Localized at the Nuclear Envelope of Cortical Neurons and Required for Expression of Activity-Regulated Genes."
+      "title": "CHMP7/ESCRT-III Is Localized at the Nuclear Envelope of Cortical Neurons and Required for Expression of Activity-Regulated Genes.",
+      "doi": "10.3390/biology15040308"
     },
     "41746412": {
       "doi": "10.1007/s10072-025-08793-5",
@@ -11210,7 +12482,8 @@
       "first_author": "Majumder M",
       "journal": "Neurotherapeutics",
       "pubdate": "2026 Sep",
-      "title": "Site-targeted proximal complement C3 inhibition, but not C5 blockade, attenuates neurodegeneration in a mouse model of amyotrophic lateral sclerosis: Implications for failed clinical trials."
+      "title": "Site-targeted proximal complement C3 inhibition, but not C5 blockade, attenuates neurodegeneration in a mouse model of amyotrophic lateral sclerosis: Implications for failed clinical trials.",
+      "doi": "10.1016/j.neurot.2026.e00969"
     },
     "42495582": {
       "doi": "10.1212/NXG.0000000000200410",
@@ -11243,7 +12516,8 @@
       "first_author": "Petrescu J",
       "journal": "Cell",
       "pubdate": "2026 Sep 17",
-      "title": "Distinct cellular phenotypes of language and executive decline in amyotrophic lateral sclerosis."
+      "title": "Distinct cellular phenotypes of language and executive decline in amyotrophic lateral sclerosis.",
+      "doi": "10.1016/j.cell.2026.07.008"
     },
     "42556722": {
       "doi": "10.1016/j.jbc.2026.113394",
@@ -11284,6 +12558,13 @@
       "journal": "Mol Ther Adv",
       "pubdate": "2026 Sep 10",
       "title": "Neutralization of pathogenic PC-OxPL by AAV-delivered scFv as a therapeutic strategy for amyotrophic lateral sclerosis."
+    },
+    "42619860": {
+      "first_author": "Barretto N",
+      "journal": "bioRxiv",
+      "pubdate": "2026",
+      "title": "A multi-omics characterization reveals distinct molecular signatures in the human motor cortex and lumbar spinal cord in ALS.",
+      "doi": "10.64898/2026.07.24.740361"
     },
     "42627996": {
       "first_author": "Zanfardino P",
@@ -11393,7 +12674,8 @@
       "first_author": "Ding XS",
       "journal": "Biochem Pharmacol",
       "pubdate": "2026 Dec",
-      "title": "Sephin1 directly targets PHB2 to activate PINK1-PRKN-dependent mitophagy and alleviate α-synuclein neurotoxicity in Parkinson's disease models."
+      "title": "Sephin1 directly targets PHB2 to activate PINK1-PRKN-dependent mitophagy and alleviate α-synuclein neurotoxicity in Parkinson's disease models.",
+      "doi": "10.1016/j.bcp.2026.118498"
     },
     "42792593": {
       "first_author": "Zhan Y",
@@ -11423,7 +12705,8 @@
       "journal": "Amyotrophic lateral sclerosis & frontotemporal degeneration",
       "pmid": "42799586",
       "pubdate": "2026",
-      "title": "Correction."
+      "title": "Correction.",
+      "doi": "10.1080/21678421.2026.2740377"
     },
     "42810574": {
       "first_author": "An X",
@@ -11771,7 +13054,8 @@
       "first_author": "Abgueguen E",
       "journal": "Biochem Biophys Rep",
       "pubdate": "2026 Dec",
-      "title": "Sephin1 protects from glutamate stress, consistent with negative allosteric modulation of GluN2B-containing NMDA receptor."
+      "title": "Sephin1 protects from glutamate stress, consistent with negative allosteric modulation of GluN2B-containing NMDA receptor.",
+      "doi": "10.1016/j.bbrep.2026.102879"
     },
     "43036915": {
       "first_author": "Kuźma-Kozakiewicz M",
@@ -11884,6 +13168,13 @@
       "pubdate": "2026 Nov 27",
       "title": "TDP-43 across the neurodegenerative disease spectrum."
     },
+    "43104589": {
+      "first_author": "Gokul-Nath R",
+      "journal": "J Cachexia Sarcopenia Muscle",
+      "pubdate": "2026",
+      "title": "Transcriptomic and Epigenomic Profiling Uncovers Shared Muscle-Intrinsic Remodelling Pathways in Spinal Muscular Atrophy and Amyotrophic Lateral Sclerosis.",
+      "doi": "10.1002/jcsm.70433"
+    },
     "43104703": {
       "first_author": "Garcia-Montojo M",
       "journal": "Ann Neurol",
@@ -11896,11 +13187,46 @@
       "pubdate": "2026 Nov 27",
       "title": "Intraindividual Fluctuations of Neurofilament Light Chain in Amyotrophic Lateral Sclerosis: Implications for Repeated Measurements."
     },
+    "43106181": {
+      "first_author": "Busman IAM",
+      "journal": "Clin Transl Sci",
+      "pubdate": "2026",
+      "title": "Improving Reliability of Nerve Excitability Using a Standardized Warming Procedure-Implications for Early-Phase Clinical Trials.",
+      "doi": "10.1111/cts.70790"
+    },
     "43106601": {
       "first_author": "Ro SY",
       "journal": "NPJ Drug Discov",
       "pubdate": "2026 Nov 28",
       "title": "A minimal two-state allosteric dimer model for SARM1 regulation and paradoxical activation by orthosteric inhibitors."
+    },
+    "43108579": {
+      "first_author": "Lin JH",
+      "journal": "CNS Neurosci Ther",
+      "pubdate": "2026",
+      "title": "Alterations of Brain Iron and Myelination in Amyotrophic Lateral Sclerosis: A Susceptibility Source Separation Imaging Study.",
+      "doi": "10.1002/cns.71295"
+    },
+    "43108604": {
+      "first_author": "Busman IAM",
+      "journal": "J Physiol",
+      "pubdate": "2026",
+      "title": "Threshold variability in single human motor axons: Insights from low- and high-threshold motor units in amyotrophic lateral sclerosis patients, spinal muscular",
+      "doi": "10.1113/JP291424"
+    },
+    "43110317": {
+      "first_author": "Kusui M",
+      "journal": "Neurosci Res",
+      "pubdate": "2026",
+      "title": "Imbalanced skeletal-muscle autophagy covaries with early body weight in an ALS mouse model with inducible cytoplasmic TDP-43.",
+      "doi": "10.1016/j.neures.2026.105159"
+    },
+    "43114285": {
+      "first_author": "Yang Y",
+      "journal": "BMC Psychiatry",
+      "pubdate": "2026",
+      "title": "Joint analysis of GWAS and blood and brain QTL summary statistics reveals potential therapeutic targets for neuropsychiatric disorders.",
+      "doi": "10.1186/s12888-026-08603-y"
     },
     "43119956": {
       "first_author": "Tilahun N",
@@ -11913,6 +13239,41 @@
       "journal": "Neuron",
       "pubdate": "2026 Dec 02",
       "title": "TDP43 dysfunction and mitochondrial ATAD3A loss form a neurodegenerative feedback loop in amyotrophic lateral sclerosis."
+    },
+    "43132976": {
+      "first_author": "von Loeffelholz O",
+      "journal": "Nat Struct Mol Biol",
+      "pubdate": "2026",
+      "title": "ALS- and FTD-associated C9orf72 G4C2 repeats interact with expansion segment ES9S to promote ribosome aggregation.",
+      "doi": "10.1038/s41594-026-01959-5"
+    },
+    "43138521": {
+      "first_author": "Dubin J",
+      "journal": "Neurol Clin Pract",
+      "pubdate": "2027",
+      "title": "A 2-Step Blood Neurofilament Algorithm for Biomarker-Supported Diagnosis of Amyotrophic Lateral Sclerosis.",
+      "doi": "10.1212/CPJ.0000000000200689"
+    },
+    "43139831": {
+      "first_author": "Gao J",
+      "journal": "Nat Neurosci",
+      "pubdate": "2026",
+      "title": "Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD.",
+      "doi": "10.1038/s41593-026-02516-5"
+    },
+    "43143615": {
+      "first_author": "Young CA",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "pubdate": "2026",
+      "title": "The Minimal Important Change (MIC) of the Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R): does it display invariance over time and by",
+      "doi": "10.1080/21678421.2026.2752342"
+    },
+    "43143887": {
+      "first_author": "Martinelli I",
+      "journal": "Ther Adv Neurol Disord",
+      "pubdate": "2026",
+      "title": "Intrathecal humoral response and blood-CSF barrier integrity in amyotrophic lateral sclerosis.",
+      "doi": "10.1177/17562864261497035"
     },
     "6354290": {
       "first_author": "Schoenfeld DA",
@@ -11955,25 +13316,29 @@
       "first_author": "Eisen A",
       "journal": "Can J Neurol Sci",
       "pubdate": "1993 Nov",
-      "title": "Anti-glutamate therapy in amyotrophic lateral sclerosis: a trial using lamotrigine."
+      "title": "Anti-glutamate therapy in amyotrophic lateral sclerosis: a trial using lamotrigine.",
+      "doi": "10.1017/s0317167100048204"
     },
     "8195821": {
       "first_author": "Mazzini L",
       "journal": "J Neurol",
       "pubdate": "1994 Feb",
-      "title": "An open-randomized clinical trial of selegiline in amyotrophic lateral sclerosis."
+      "title": "An open-randomized clinical trial of selegiline in amyotrophic lateral sclerosis.",
+      "doi": "10.1007/BF00863772"
     },
     "8302340": {
       "first_author": "Bensimon G",
       "journal": "N Engl J Med",
       "pubdate": "1994 Mar 3",
-      "title": "A controlled trial of riluzole in amyotrophic lateral sclerosis. ALS/Riluzole Study Group."
+      "title": "A controlled trial of riluzole in amyotrophic lateral sclerosis. ALS/Riluzole Study Group.",
+      "doi": "10.1056/NEJM199403033300901"
     },
     "8676624": {
       "first_author": "Lacomblez L",
       "journal": "Lancet",
       "pubdate": "1996 May 25",
-      "title": "Dose-ranging study of riluzole in amyotrophic lateral sclerosis. Amyotrophic Lateral Sclerosis/Riluzole Study Group II."
+      "title": "Dose-ranging study of riluzole in amyotrophic lateral sclerosis. Amyotrophic Lateral Sclerosis/Riluzole Study Group II.",
+      "doi": "10.1016/s0140-6736(96)91680-3"
     },
     "9249114": {
       "first_author": "Talke P",
@@ -11985,13 +13350,15 @@
       "first_author": "Talke P",
       "journal": "Anesth Analg",
       "pubdate": "1997 Nov",
-      "title": "Postoperative pharmacokinetics and sympatholytic effects of dexmedetomidine."
+      "title": "Postoperative pharmacokinetics and sympatholytic effects of dexmedetomidine.",
+      "doi": "10.1097/00000539-199711000-00033"
     },
     "9443715": {
       "first_author": "Lange DJ",
       "journal": "Arch Neurol",
       "pubdate": "1998 Jan",
-      "title": "Selegiline is ineffective in a collaborative double-blind, placebo-controlled trial for treatment of amyotrophic lateral sclerosis."
+      "title": "Selegiline is ineffective in a collaborative double-blind, placebo-controlled trial for treatment of amyotrophic lateral sclerosis.",
+      "doi": "10.1001/archneur.55.1.93"
     },
     "9671053": {
       "first_author": "Zhang J",
@@ -12000,5 +13367,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.7.0"
+  "schema_version": "2.7.1"
 }

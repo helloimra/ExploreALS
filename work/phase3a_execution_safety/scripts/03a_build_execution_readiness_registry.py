@@ -125,7 +125,7 @@ def main() -> None:
          "TIER_3_EXPLORATORY_DISCOVERY"),
         ("C014", "ESCRT-III Nuclear-Pore Surveillance (CHMP7 / CHMP2B)", "Selective_Peptidomimetic_or_Allosteric_SUN1_CHMP7_Nuclear_Import_Blocker",
          "TRL_1_TARGET_TOOL_PROBE_WATCHLIST", "DE_NOVO_CHEMICAL_OR_BIOLOGIC_DISCOVERY_GATE",
-         "MEASURED_C9FTD_FRACTION_PROTEOMICS", "COARSE_PRIOR_ONLY:Uncalibrated_35_to_50pct_partial_CHMP7_knockdown_safety_window",
+         "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE", "COARSE_PRIOR_ONLY:Uncalibrated_35_to_50pct_partial_CHMP7_knockdown_safety_window",
          ["NO_VALIDATED_SMALL_MOLECULE_OR_PEPTIDOMIMETIC_SUN1_CHMP7_IMPORT_BLOCKER",
           "EXTREME_ESSENTIALITY_SATB2_LEMD2_SYNAPTIC_AND_ANXA11_MEMBRANE_REPAIR_LIABILITY",
           "SPORADIC_ALS_HUMAN_MN_PELLET_PARTITIONING_REPLICATION_BEYOND_N3_C9FTD_IPSC"],
@@ -136,7 +136,7 @@ def main() -> None:
          "TIER_3_EXPLORATORY_DISCOVERY"),
         ("S09", "Censavudine (TPN-101) / LINE-1 RT", "Oral_Nucleoside_LINE1_RT_Inhibitor_Censavudine_TPN101",
          "TRL_5_HUMAN_ALS_PK_PD_PROVEN", "TRANSLATIONAL_BIOMARKER_OR_PH1B_PKPD_GATE",
-         "MEASURED_HUMAN_SPATIAL_OR_SNRNA", "NONE",
+         "MEASURED_HUMAN_PK_AND_SAFETY", "NONE",
          ["UNPUBLISHED_PEER_REVIEWED_MIXED_N42_ALS_FTD_NCT04993755_AND_HEALEY_PH2_3_SPORADIC_EFFICACY",
           "DISAGGREGATED_PAN_TDP43_HDGFL2_VS_SUBTYPE_ORF1P_L1HS_ENRICHMENT_AND_IL6_PD_VALIDATION",
           "POSTMITOTIC_MN_VS_GLIAL_TPN101_TP_TRIPHOSPHORYLATION_AND_LIVING_CGAS_STING_PSTAT2_ACTIVITY"],
@@ -190,7 +190,7 @@ def main() -> None:
          "Edinburgh donor-collapsed microglial FBXL5 +0.46 (p=0.00334, n=33) vs flat excitatory neuronal FBXL5 (p=0.175, n=34) & depleted neuronal TFRC (-0.31, p_mwu=0.0275) + cortical IREB2 (-0.62, p=0.0259); PDB 6VCD (PMID:32126207) + paired Deferiprone +0.243d (p=0.3751) & PD FAIRPARK-II worsening (PMID:36449420) pivot C016 to bidirectional sensor probing",
          "Lineage_Restricted_CRISPRi_CRISPRa_FBXL5_IREB2_Sign_Dissection", "Biallelic_IREB2_loss_causes_OMIM_618451_neurodegeneration_while_FBXL5_loss_causes_iron_overload",
          "Genetic_perturbation_tool_only_lacking_clinical_CNS_cell_type_selective_delivery", "Cannot_separate_acute_post_translational_iron_sensing_from_chronic_transcriptional_compensation",
-         "TIER_3_EXPLORATORY_DISCOVERY"),
+         "TIER_4_PARKED_INSUFFICIENT_EVIDENCE"),
         ("C020", "Apilimod Pulsed PIKfyve Regimen", "Intermittent_Q48_to_Q72h_Oral_Apilimod_Pulsed_PIKfyve_Regimen",
          "TRL_4_ACTIVE_PH1_CLASS_OR_NCE", "TARGETED_PRECLINICAL_VALIDATION_GATE",
          "MEASURED_HUMAN_PK_AND_IPSC_SCREEN", "COARSE_PRIOR_ONLY:Bifurcated_PKPD_ODE_79pct_osmotic_deadzone_vs_30_to_0pct_coupled_PI3P_LRRK2_CASM",
@@ -259,7 +259,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     (OUT_DIR / "run_p3a_003_execution_readiness_summary.json").write_text(
-        json.dumps({"analysis_run_id": "RUN-P3A-003", "n_programs": len(rows), "rows": rows}, indent=2, allow_nan=False), encoding="utf-8"
+        json.dumps({"analysis_run_id": "RUN-P3A-003", "n_programs": len(rows), "rows": rows}, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"Wrote {len(rows)} rows to {out_fp}")
 

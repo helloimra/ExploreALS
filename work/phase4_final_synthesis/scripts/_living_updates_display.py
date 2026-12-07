@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (66 rows, 16 releases).
+"""Clean display projection for Living Research Log entries (74 rows, 17 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.7.1",
+        "dt": "2026-12-07",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "13 Bases · 2 Tier 4 · 74 Log",
+        "summary": "Calibrated all 57 evidence-basis labels (4 added, 1 retired; 10-step monotonic ordering), quarantined raw-only Spiteri PXD062542, parked NADSYN1 (EALS-054) and FBXL5/IRP2 (EALS-016) in Tier 4 Watchlist (19 Tier 3, 8 Tier 4; 0 new Drops), reclassified Lamotrigine (EALS-048) to Deprioritized Tested Regimen, set ATG4B Tier 2 Retention-Gate Watch, and logged 8 synthesis updates including 14 December 2026 human-first literature watches.",
+    },
     {
         "tag": "v2.7.0",
         "dt": "2026-12-05",
@@ -123,6 +130,94 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-07-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "December 2026 Human-First Literature Digest and Clinical Catalyst Watchlist",
+        "dlt": ["14 Curated Watches", "BIIB147 HORIZON", "0 Tier Flips"],
+        "tk": "Logged 14 human-first December 2026 PubMed and preprint watches across motor excitability, CSF barrier, QSM imaging, diagnostic blood NfL, TDP-43/C9orf72 mechanisms, and iPSC-MN maturation without altering any tier or verdict. Added the Biogen/Ionis BIIB147 HORIZON trial acronym on EALS-002 and queued upcoming late-December external clinical readouts for future releases.",
+        "plbl": "Prior Dec 5 Sweep Coverage",
+        "sv": [
+            "Fourteen Human-First Literature and Preprint Watches (11 PubMed + 3 Preprints)",
+            "BIIB147 HORIZON Trial Acronym and Upcoming Catalyst Queue",
+        ],
+    },
+    "UPD-2026-12-07-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "ATG4B Tier 2 Retention-Gate Watch and PRUNE2 Intron-12 Splice Shunt Analysis",
+        "dlt": ["ATG4B Watch (#6)", "PRUNE2 aa 2910 BCH", "U1 76-bp Shunt Guard"],
+        "tk": "Retained ATG4B (EALS-034) at Tier 2 #6 under Retention-Gate Watch backed by WT PDB 2CY7/2Z0D core exposure, spinal expression (31.9 TPM), and Barretto ventral-horn loss, gated on human iPSC-MN autophagic-flux rescue. Mapped PRUNE2 Intron 12 inside the BCH domain (aa 2910) with opposite-strand GCNT1 overlap, identifying a U1-shunting donor trap at 76641789(-) vs clean downstream flanks pending adult spinal RT-PCR.",
+        "plbl": "Prior Pre-Watch ATG4B & Unmapped PRUNE2",
+        "sv": [
+            "ATG4B (EALS-034) Wild-Type 3D Truncation, Peer Matrix, and Retention-Gate Watch",
+            "PRUNE2 (EALS-038) BCH aa 2910 Mapping, GCNT1 Guard, and 76-bp Shunt vs Downstream Flank",
+        ],
+    },
+    "UPD-2026-12-07-06": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "Portfolio-Wide Evidence-Basis Calibration: NADSYN1 and FBXL5 Parked; Lamotrigine Reclassified",
+        "dlt": ["4 Bases Added / 1 Retired", "Tier 4: 6\u21928", "EALS-048 Deprioritized"],
+        "tk": "Aligned all 57 evidence-basis labels under a monotonic 10-step ordering (retiring single-target CNS proteomics+splicing and adding 4 reusable classes, including Human ALS Clinical Trial / RCT across 13 trials) while holding Top-6 Tier 2 ranks unchanged. Parked NADSYN1 (EALS-054) and FBXL5/IRP2 (EALS-016) in Tier 4 Watchlist (19 Tier 3, 8 Tier 4; 0 new Drops) and reclassified Lamotrigine (EALS-048) to Deprioritized Tested Regimen.",
+        "plbl": "Prior 10-Category Basis & 21-Row Tier 3",
+        "sv": [
+            "Full 57-Hypothesis Basis Calibration, 10-Step Monotonic Ordering, and CGAS Typo Fix",
+            "NADSYN1 and FBXL5 Tier 4 Parking; Lamotrigine and Icerguastat Excluded-Regimen Symmetry",
+        ],
+    },
+    "UPD-2026-12-07-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Aldesleukin MIROCALS Mechanistic Matrix Held Unproven; TMEM175 Held Off-Portfolio",
+        "dlt": ["H1-H5 Unproven", "TMEM175 Held Watch", "0 Promotions"],
+        "tk": "Documented that all five candidate mechanisms for MIROCALS's >3,700 pg/mL CSF pNfH attenuation remain unproven pending stratum-stratified on-treatment Treg/CCL2/sCD25/NK tables while preserving the tryptic-MS vs immunoassay firewall. Held chr4p16.3 TMEM175 as an off-portfolio watch after null Hop 2026 exome burden (p=0.822), non-discriminating 8/9 spinal HEIDI passes with lumbar/cervical sign inversion, and distinct PGC3 SCZ GWAS (PP.H3=0.926).",
+        "plbl": "Prior Unmapped MIROCALS & TMEM175 Watch",
+        "sv": [
+            "EALS-031 Aldesleukin MIROCALS Five-Hypothesis Matrix and Biofluid Deconvolution",
+            "Off-Portfolio TMEM175 (chr4p16.3) Rare-Variant, HEIDI, and SCZ Fine-Mapping Gate",
+        ],
+    },
+    "UPD-2026-12-07-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SARM1 BEXi Paradox and Wingo Polarity; CGAS Iptocigistat Restriction and Cpd 36",
+        "dlt": ["10 SARM1 + 3 hCD38", "VENT-03 = Iptocigistat", "pH 7.4 BBB Gate"],
+        "tk": "Confirmed across 10 SARM1 and 3 hCD38 structures (22-structure cross-family audit) that BEXi parent bases form TIR-cleft ADPR adducts yet trigger sub-saturating activation (Lundback 2026), reinforcing allosteric/glue pivots alongside Wingo brain cis-pQTL polarity checks. Identified VENT-03 as peripherally restricted WHO INN iptocigistat (TPSA 142.6 square angstroms), defined a pH 7.4 anionic BBB gate, and profiled pan-species Cpd 36 (PDB 9MDC).",
+        "plbl": "Prior Undisclosed VENT-03 & SARM1 Medchem",
+        "sv": [
+            "EALS-030 SARM1 BEXi Sub-Saturating Paradox, CD38 Comparison, and Wingo Brain pQTL Polarity",
+            "EALS-053 CGAS Iptocigistat Peripheral Restriction, Anionic BBB Gate, and Pan-Species Cpd 36",
+        ],
+    },
+    "UPD-2026-12-07-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "CSF Deconvolution Orders CFL1 Ahead of DPP6 and DPP10 for PRM-MS Bridging",
+        "dlt": ["#1 CFL1 > #2 DPP6 > #3 DPP10", "DPP6 Watch", "10 AQUA Peptides"],
+        "tk": "Cross-cohort CSF deconvolution ranked CFL1 #1 for heavy-isotope AQUA PRM-MS bridging (passing adjusted p<0.05 across Emory TMT, batch-adjusted Emory DIA, and Dellar ALS vs FTD, though null in PXD035026 and SomaScan). Placed DPP6 (EALS-043) on conditional stop-rule watch after Emory DIA NEFL failure, non-TDP-43 SOD1 drop, and TMT/Dellar/SomaScan nulls, while holding DPP10 (EALS-044) unproven.",
+        "plbl": "Prior Unordered CSF Candidate Trio",
+        "sv": [
+            "Ordered AQUA PRM-MS Bridging Priority (#1 CFL1 > #2 DPP6 > #3 DPP10)",
+            "DPP6 Conditional Stop-Rule Watch and DPP10 Underpowered Multi-Cohort Status",
+        ],
+    },
+    "UPD-2026-12-07-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "KCNQ2 Heteromer Stoichiometry, Boltzmann Opener Ceilings, and Paired KCNQ2/KCNQ3 Co-Depletion",
+        "dlt": ["WFFF 82.2% Shift", "Fixed-Gmax Ceiling", "Ruf KCNQ2/3 Loss"],
+        "tk": "Anchored KCNQ2/3 heteromer stoichiometry on primary concatemer electrophysiology and Boltzmann modeling, showing resting M-current opener rescue still faces depolarized fixed-Gmax ceilings and WT resting conductance shifts. Shared-project fixed-effects NYGC OLS removed a cerebellar site/GC artifact, while Ruf 2026 paired TDP-43-Low M1 excitatory nuclei revealed co-depletion of both KCNQ2 (-0.242) and KCNQ3 (-0.367) with preserved ANK3.",
+        "plbl": "Prior Homomer Ceiling Assumption",
+        "sv": [
+            "Concatemer Opener Stoichiometry and Theoretical Boltzmann Ceilings",
+            "NYGC Shared-Project Deconfounding and Paired TDP-43-Low KCNQ2/KCNQ3 Co-Depletion",
+        ],
+    },
+    "UPD-2026-12-07-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Spiteri PXD062542 Quarantine, Munich BA6 Ceiling, Wingo Crosswalk, and Errata Resolution",
+        "dlt": ["PXD062542 Quarantined", "Munich BA6 Ceiling", "7/7 Errata Checked"],
+        "tk": "Quarantined raw-only Spiteri 2025 PXD062542 (0 processed human TMT tables in PRIDE; Subject 6 PMI=655 h leverage 0.9921) with zero tier/basis vote across all five citing records, classified Munich BA6 as an insensitive premotor bulk ceiling, and crosswalked Wingo 2025 causal ALS brain cis-pQTLs. Verified 7/7 2025-2026 errata notices, logging two non-verdict-changing corrections on Tier 4 EALS-020 and barring PubMed cross-link bug 42906629.",
+        "plbl": "Prior PXD062542 & Unresolved Errata",
+        "sv": [
+            "Spiteri PXD062542 Raw-Only Quarantine, Zero-Spiteri Proteomics, and Wingo Crosswalk",
+            "Seven-Notice 2025-2026 Errata Verification and Cross-Link Filtering",
+        ],
+    },
     "UPD-2026-12-05-10": {
         "sc": "REGISTRY_GATE",
         "shdr": "Clinical Trials Ledger Expanded to 226 Trials; Dual STMN2 ASO Crowding",

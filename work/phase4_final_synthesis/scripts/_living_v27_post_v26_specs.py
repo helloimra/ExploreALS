@@ -118,10 +118,6 @@ V27_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
     "L01": {
         "key_quantitative_anchor_replacements": [
             (
-                "sparing neuronal TBK1->IFN-beta->PSMB8 monomeric TDP-43 turnover PMID:42834122",
-                "hypothesized to spare upstream neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 turnover pending direct cGAS-KD testing [siSting abolishes clearance; cGAS KD untested in PMID:42834122]",
-            ),
-            (
                 "nested AUC=0.600 vs non-nested 0.997, PMID:42222887).",
                 "nested AUC=0.600 vs non-nested 0.997, PMID:42222887); Sakai 2026 [PMID:42834122] demonstrates neuronal TBK1-STING-IRF3-IFN-beta-IFNAR/JAK-PSMB8 clears monomeric TDP-43 [requiring neuronal PSMB8 counter-screening], while PDB 22UK NF023 [PMID:42810574] is a CNS-impermeant polyanionic tool and VENT-03 NCT07260877 remains lupus-only without CSF endpoints as of Dec 2026.",
             ),

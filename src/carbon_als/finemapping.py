@@ -19,11 +19,22 @@ import math
 from typing import Any
 
 import numpy as np
+from scipy import stats
 from scipy.optimize import minimize_scalar
 from scipy.special import logsumexp
 
 W_GWAS_CC = 0.04
 W_QTL_QUANT = 0.0225
+
+COMPLEMENT_BASES: dict[str, str] = {"A": "T", "T": "A", "C": "G", "G": "C"}
+PALINDROMIC_ALLELE_PAIRS: frozenset[tuple[str, str]] = frozenset({("A", "T"), ("T", "A"), ("C", "G"), ("G", "C")})
+# Canonical cp5_q1_extracted_windows.pkl.gz QTL allele-sign field per resource family (05a_q1 L669):
+# Bryois aligns via `bry_sign`, whereas BOTH Humphrey spinal QTLs and MiGA microglia eQTLs align via `hum_sign`.
+CP5_QTL_SIGN_KEY_MAP: dict[str, str] = {
+    "bryois": "bry_sign",
+    "humphrey": "hum_sign",
+    "miga": "hum_sign",
+}
 
 
 def wakefield_log_abf(beta: np.ndarray, se: np.ndarray, W: float) -> np.ndarray:
@@ -292,4 +303,221 @@ def susie_rss(
         "rejected_credible_sets": rejected_cs,
         "max_lbf_L1": round(max_lbf_L1, 3),
         "converged": converged,
+    }
+
+
+def _clean_num(val: Any, nd: int | None = 5) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    fv = float(val)
+    if not math.isfinite(fv):
+        return None
+    if fv == 0.0:
+        fv = 0.0
+    if nd is None:
+        return fv
+    out = round(fv, nd)
+    return 0.0 if out == 0.0 else out
+
+
+def resolve_cp5_qtl_sign_key(resource: str) -> str:
+    """Return the canonical cp5_q1 allele-sign key (`bry_sign` vs `hum_sign`) for a QTL resource.
+
+    Prevents silent sign mismatches (e.g. aligning MiGA microglia eQTLs with `bry_sign` instead of `hum_sign`).
+    """
+    low = str(resource or "").strip().lower()
+    for prefix, key in CP5_QTL_SIGN_KEY_MAP.items():
+        if low == prefix or low.startswith(f"{prefix}_"):
+            return key
+    raise ValueError(
+        f"Unknown cp5_q1 QTL resource {resource!r}; expected prefix in {sorted(CP5_QTL_SIGN_KEY_MAP)}"
+    )
+
+
+def harmonize_beta_strict(
+    ea_ref: str,
+    oa_ref: str,
+    ea_src: str,
+    oa_src: str,
+    beta_src: float,
+    *,
+    f_ref: float | None = None,
+    f_src: float | None = None,
+    eaf_tol: float = 0.12,
+    ambig_lo: float = 0.42,
+    ambig_hi: float = 0.58,
+) -> float | None:
+    """Strictly align `beta_src` (relative to `ea_src`) onto `ea_ref`/`oa_ref`.
+
+    For palindromic A/T or C/G SNPs, requires finite non-ambiguous EAFs outside `[ambig_lo, ambig_hi]`
+    and EAF concordance within `eaf_tol`; returns `None` (never silent fallthrough) on ambiguity or strand flip.
+    """
+    er, or_, es, os_ = ea_ref.upper(), oa_ref.upper(), ea_src.upper(), oa_src.upper()
+    if (er, or_) in PALINDROMIC_ALLELE_PAIRS:
+        if f_ref is None or f_src is None or not (math.isfinite(f_ref) and math.isfinite(f_src)):
+            return None
+        if ambig_lo <= f_ref <= ambig_hi or ambig_lo <= f_src <= ambig_hi:
+            return None
+        if er == es and or_ == os_:
+            if abs(f_ref - f_src) < eaf_tol:
+                return float(beta_src)
+            if abs(f_ref - (1.0 - f_src)) < eaf_tol:
+                return None
+            return None
+        if er == os_ and or_ == es:
+            if abs(f_ref - (1.0 - f_src)) < eaf_tol:
+                return -float(beta_src)
+            if abs(f_ref - f_src) < eaf_tol:
+                return None
+            return None
+        return None
+    if er == es and or_ == os_:
+        return float(beta_src)
+    if er == os_ and or_ == es:
+        return -float(beta_src)
+    if COMPLEMENT_BASES.get(es) == er and COMPLEMENT_BASES.get(os_) == or_:
+        return float(beta_src)
+    if COMPLEMENT_BASES.get(es) == or_ and COMPLEMENT_BASES.get(os_) == er:
+        return -float(beta_src)
+    return None
+
+
+def compute_dprime_bound(r: float, p1: float, p2: float) -> float | None:
+    """Compute exact two-locus |D'| = |D| / D_max from signed r and allele frequencies p1, p2."""
+    if not (0.0 < p1 < 1.0 and 0.0 < p2 < 1.0 and math.isfinite(r)):
+        return None
+    d_val = r * math.sqrt(p1 * (1.0 - p1) * p2 * (1.0 - p2))
+    d_max = min(p1 * (1.0 - p2), (1.0 - p1) * p2) if d_val >= 0.0 else min(p1 * p2, (1.0 - p1) * (1.0 - p2))
+    if d_max <= 1e-12:
+        return None
+    return min(1.0, abs(d_val) / d_max)
+
+
+def cojo_conditional_one(
+    idx_target: int,
+    idx_cond: list[int],
+    betas: np.ndarray,
+    ses: np.ndarray,
+    neffs: np.ndarray,
+    R: np.ndarray,
+    *,
+    collinear_r2_max: float = 0.80,
+    max_vif: float = 5.0,
+) -> dict[str, Any]:
+    """Exact Yang et al. (2012, PubMed 22426310) joint multivariable COJO estimate with unequal-N overlap
+    weighting and hard VIF >= `max_vif` (R^2 >= `collinear_r2_max`) identifiability refusal.
+    """
+    b_arr = np.asarray(betas, dtype=np.float64)
+    s_arr = np.asarray(ses, dtype=np.float64)
+    n_arr = np.asarray(neffs, dtype=np.float64)
+    R_arr = np.asarray(R, dtype=np.float64)
+    if idx_target in idx_cond:
+        return {
+            "status": "IS_CONDITIONING_SNP",
+            "r2_with_cond": 1.0,
+            "vif": None,
+            "beta_cond": None,
+            "se_cond": None,
+            "z_cond": None,
+            "p_cond": None,
+        }
+    z_all = b_arr / s_arr
+    c_arr = np.asarray(idx_cond, dtype=int)
+    n_c = n_arr[c_arr]
+    w_cc = np.sqrt(np.minimum.outer(n_c, n_c) / np.maximum.outer(n_c, n_c))
+    R_cc = R_arr[np.ix_(c_arr, c_arr)] * w_cc
+    if len(idx_cond) > 1:
+        eig_cc = np.linalg.eigvalsh(R_cc)
+        if float(np.min(eig_cc)) < 1e-3:
+            return {
+                "status": "COLLINEAR_CONDITIONING_SET",
+                "r2_with_cond": None,
+                "vif": None,
+                "beta_cond": None,
+                "se_cond": None,
+                "z_cond": None,
+                "p_cond": None,
+            }
+    w_jc = np.sqrt(np.minimum(n_arr[idx_target], n_c) / np.maximum(n_arr[idx_target], n_c))
+    r_jc = R_arr[idx_target, c_arr] * w_jc
+    r_jc_raw = R_arr[idx_target, c_arr]
+    try:
+        inv_R_cc = np.linalg.inv(R_cc)
+        inv_R_raw = np.linalg.inv(R_arr[np.ix_(c_arr, c_arr)])
+    except np.linalg.LinAlgError:
+        return {
+            "status": "SINGULAR_CONDITIONING_SET",
+            "r2_with_cond": None,
+            "vif": None,
+            "beta_cond": None,
+            "se_cond": None,
+            "z_cond": None,
+            "p_cond": None,
+        }
+    r2_raw = float(r_jc_raw @ inv_R_raw @ r_jc_raw)
+    r2_eff = float(r_jc @ inv_R_cc @ r_jc)
+    r2_clamped = min(0.99999, max(0.0, r2_raw))
+    vif_val = 1.0 / max(1e-5, 1.0 - max(r2_raw, r2_eff))
+    if r2_raw >= collinear_r2_max or r2_eff >= collinear_r2_max or vif_val >= max_vif or (1.0 - r2_eff) <= 1e-4:
+        return {
+            "status": "BLOCKED_HIGH_VIF_GE_5",
+            "r2_with_cond": _clean_num(r2_clamped, 5),
+            "vif": _clean_num(vif_val, 3),
+            "beta_marg": _clean_num(b_arr[idx_target], 5),
+            "se_marg": _clean_num(s_arr[idx_target], 5),
+            "z_marg": _clean_num(z_all[idx_target], 4),
+            "beta_cond": None,
+            "se_cond": None,
+            "z_cond": None,
+            "p_cond": None,
+        }
+    z_num = float(z_all[idx_target] - r_jc @ (inv_R_cc @ z_all[c_arr]))
+    denom_var = max(1e-8, 1.0 - r2_eff)
+    z_cond = z_num / math.sqrt(denom_var)
+    beta_cond = float(s_arr[idx_target]) * (z_num / denom_var)
+    se_cond = float(s_arr[idx_target]) / math.sqrt(denom_var)
+    p_cond = max(float(2.0 * stats.norm.sf(abs(z_cond))), 1e-300)
+    return {
+        "status": "OK",
+        "r2_with_cond": _clean_num(max(0.0, r2_raw), 5),
+        "vif": _clean_num(vif_val, 3),
+        "beta_marg": _clean_num(b_arr[idx_target], 5),
+        "se_marg": _clean_num(s_arr[idx_target], 5),
+        "z_marg": _clean_num(z_all[idx_target], 4),
+        "p_marg": _clean_num(max(float(2.0 * stats.norm.sf(abs(z_all[idx_target]))), 1e-300), None),
+        "beta_cond": _clean_num(beta_cond, 5),
+        "se_cond": _clean_num(se_cond, 5),
+        "z_cond": _clean_num(z_cond, 4),
+        "p_cond": _clean_num(p_cond, None),
+    }
+
+
+def check_smr_gwas_lower_bound(
+    smr_p: float,
+    candidate_abs_z_map: dict[str, float],
+) -> dict[str, Any]:
+    """Enforce Zhu et al. (2016) SMR algebraic bound: T_SMR = Z_g^2 Z_q^2 / (Z_g^2 + Z_q^2) < Z_g^2.
+
+    Any SNP proposed as the sole top-QTL driver of a published SMR p-value must strictly satisfy
+    |Z_GWAS| > sqrt(chi2_1_isf(smr_p)).
+    """
+    p_val = float(smr_p)
+    if not (0.0 < p_val < 1.0):
+        raise ValueError(f"smr_p must lie strictly in (0, 1); got {smr_p!r}")
+    t_smr = float(stats.chi2.isf(p_val, df=1))
+    min_abs_z = math.sqrt(t_smr)
+    per_cand: dict[str, dict[str, Any]] = {}
+    for label, az in candidate_abs_z_map.items():
+        az_f = abs(float(az))
+        per_cand[label] = {
+            "abs_z_gwas": _clean_num(az_f, 4),
+            "can_drive_smr_alone": bool(az_f > min_abs_z),
+        }
+    return {
+        "smr_p": _clean_num(p_val, None),
+        "t_smr_chi2_1df": _clean_num(t_smr, 4),
+        "strict_min_abs_z_gwas": _clean_num(min_abs_z, 4),
+        "strict_max_p_gwas": _clean_num(p_val, None),
+        "candidates": per_cand,
+        "any_candidate_can_drive_alone": any(v["can_drive_smr_alone"] for v in per_cand.values()),
     }

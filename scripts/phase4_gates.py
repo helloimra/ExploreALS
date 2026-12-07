@@ -347,14 +347,14 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
-    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013"):
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014"):
         r_sub = runs.get(p4_sub)
         if not r_sub:
             continue
         t_sub = r_sub.get("run_timestamp_utc", "")
         if t_p4_1 and t_sub and t_p4_1 < t_sub:
             errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
-        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013"}:
+        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014"}:
             for fld in ("script_relpath", "output_artifacts"):
                 for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
                     if not (carbon_root / rel).exists():
@@ -651,6 +651,7 @@ def verify_phase4_gates(
     from _living_v25_post_v24_specs import V25_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v26_post_v25_specs import V26_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v27_post_v26_specs import V27_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v271_post_v270_specs import V271_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -739,6 +740,7 @@ def verify_phase4_gates(
                     **V25_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V26_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V27_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -848,7 +850,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.7.0", "exploreals_v2_7_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.7.1", "exploreals_v2_7_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -925,6 +927,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
+                "Updated Dec 2026 (v2.7.0)", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -942,7 +945,7 @@ def verify_phase4_gates(
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.7.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.7.1)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -955,6 +958,8 @@ def verify_phase4_gates(
                 "UPD-2026-12-04-07", "UPD-2026-12-04-08", "UPD-2026-12-04-09",
                 "UPD-2026-12-05-01", "UPD-2026-12-05-02", "UPD-2026-12-05-03", "UPD-2026-12-05-04", "UPD-2026-12-05-05",
                 "UPD-2026-12-05-06", "UPD-2026-12-05-07", "UPD-2026-12-05-08", "UPD-2026-12-05-09", "UPD-2026-12-05-10",
+                "UPD-2026-12-07-01", "UPD-2026-12-07-02", "UPD-2026-12-07-03", "UPD-2026-12-07-04",
+                "UPD-2026-12-07-05", "UPD-2026-12-07-06", "UPD-2026-12-07-07", "UPD-2026-12-07-08",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -980,7 +985,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (66)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "5. Research Log (74)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1028,7 +1033,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -1042,7 +1047,7 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V27_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V271_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1202,7 +1207,7 @@ def verify_phase4_gates(
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
         if gh_readme.is_file():
-            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.7.0"
+            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.7.1"
             trials_fp = reg_dir / "clinical_trials_ledger.csv"
             n_trials_cur = len(load_csv_fn("clinical_trials_ledger.csv")) if trials_fp.is_file() else 0
             ovl_fp = reg_dir / "cohort_overlap_map.csv"
@@ -1228,6 +1233,46 @@ def verify_phase4_gates(
         helpers_fp = p4_work / "scripts" / "_phase4_helpers.py"
         if helpers_fp.is_file():
             errors.extend(check_deterministic_sort_no_id_overrides(helpers_fp))
+
+        # Wave-5 Retrospective Gate: Quarantined-dataset co-occurrence closure across active registries & rendered Explorer
+        import sys as _sys_q
+
+        _src_q = str(carbon_root / "src")
+        if _src_q not in _sys_q.path:
+            _sys_q.path.insert(0, _src_q)
+        from carbon_als.release_guards import audit_quarantined_dataset_cooccurrence
+
+        for r_pr in port_rows:
+            rid_q = r_pr.get("accession_id", "?")
+            for fld_q in ("key_quantitative_anchor", "discriminating_next_test"):
+                errors.extend(audit_quarantined_dataset_cooccurrence(r_pr.get(fld_q, ""), f"portfolio.{rid_q}.{fld_q}"))
+        for reg_q, cols_q in (
+            ("living_evidence_candidates.csv", ("mechanism_summary", "factual_justification", "discriminating_next_test")),
+            ("living_evidence_candidate_evidence.csv", ("cohort_and_stratum", "effect_estimate", "notes")),
+            ("statistical_models_and_contrasts.csv", ("exact_contrast", "model_formula_or_test", "effect_estimate")),
+        ):
+            if (reg_dir / reg_q).is_file():
+                for row_q in load_csv_fn(reg_q):
+                    row_id_q = row_q.get("evidence_id") or row_q.get("living_id") or "?"
+                    for fld_q in cols_q:
+                        errors.extend(audit_quarantined_dataset_cooccurrence(row_q.get(fld_q, ""), f"{reg_q}.{row_id_q}.{fld_q}"))
+        for ur_q in upd_rows_all:
+            m_uv = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", str(ur_q.get("release_tag", "")).strip())
+            if m_uv and (int(m_uv.group(1)), int(m_uv.group(2)), int(m_uv.group(3))) >= (2, 7, 1):
+                uid_q = ur_q.get("update_id", "?")
+                for fld_q in ("decision_impact", "new_evidence_or_revision", "portfolio_and_gate_consequence"):
+                    errors.extend(audit_quarantined_dataset_cooccurrence(ur_q.get(fld_q, ""), f"updates.{uid_q}.{fld_q}"))
+        if gh_idx.is_file():
+            gh_idx_txt = gh_idx.read_text(encoding="utf-8")
+            for cname_q in ("DATA_SUM", "DATA_MONOGRAPHS"):
+                m_cq = re.search(rf"const\s+{cname_q}\s*=\s*", gh_idx_txt)
+                if m_cq:
+                    try:
+                        cobj_q, _ = json.JSONDecoder().raw_decode(gh_idx_txt, m_cq.end())
+                        for ck_q, cv_q in (cobj_q.items() if isinstance(cobj_q, dict) else []):
+                            errors.extend(audit_quarantined_dataset_cooccurrence(json.dumps(cv_q), f"{cname_q}.{ck_q}"))
+                    except Exception:
+                        pass
 
         no_money_paths = [
             reg_dir / "phase3_execution_readiness.csv",
@@ -1365,25 +1410,33 @@ def check_deterministic_sort_no_id_overrides(helpers_fp: Path) -> list[str]:
 
 _NODE_UPDATE_CONSERVATION_JS = r"""
 const fs = require("fs");
+const path = require("path");
 const vm = require("vm");
-const html = fs.readFileSync(process.argv[2], "utf8");
+const htmlPath = process.argv[2];
+const html = fs.readFileSync(htmlPath, "utf8");
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const body = scripts.length > 1 ? scripts[1].split("\n['iv-status'")[0] : (scripts[0] || "");
-const makeEl = () => ({
-  style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
-  value: "", checked: false, innerHTML: "", textContent: "", scrollTop: 0,
+const els = new Map();
+const makeEl = (id = "") => ({
+  id, options: [], style: {}, dataset: {},
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+  value: "", checked: false, innerHTML: "", textContent: "", scrollTop: 0, scrollHeight: 0, clientHeight: 400,
   setAttribute() {}, getAttribute() { return ""; }, removeAttribute() {},
-  appendChild() {}, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [],
+  appendChild() {}, remove() {}, addEventListener() {},
+  querySelector: () => null, querySelectorAll: () => [],
   focus() {}, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, height: 100 }),
 });
+const getEl = (id) => { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); };
 const sb = {
-  window: { location: { hash: "", search: "", href: "http://127.0.0.1/" }, history: { replaceState() {}, pushState() {} }, addEventListener() {}, scrollTo() {}, innerWidth: 1440 },
-  document: { getElementById: () => makeEl(), querySelector: () => makeEl(), querySelectorAll: () => [], addEventListener() {}, documentElement: makeEl(), body: makeEl(), createElement: () => makeEl() },
+  location: { protocol: "https:", hash: "", search: "", href: "https://example.org/index.html", pathname: "/index.html" },
+  window: { PUBLIC_WEB_EXPORT: true, location: { hash: "", search: "", href: "https://example.org/index.html" }, history: { replaceState() {}, pushState() {} }, addEventListener() {}, scrollTo() {}, innerWidth: 1440, matchMedia: () => ({ matches: false, addEventListener() {} }), scrollY: 0, pageYOffset: 0 },
+  document: { getElementById: getEl, querySelector: () => makeEl(), querySelectorAll: () => [], addEventListener() {}, documentElement: makeEl("html"), body: makeEl("body"), createElement: () => makeEl("el"), title: "" },
   localStorage: { getItem: () => null, setItem() {} },
   navigator: { clipboard: { writeText: async () => {} } },
-  console, URL, URLSearchParams, Intl, Math, Date, JSON, RegExp, Array, Object, String, Number, Boolean, Map, Set,
+  console, URL, URLSearchParams, Intl, Math, Date, JSON, RegExp, Array, Object, String, Number, Boolean, Map, Set, WeakMap,
   setTimeout: () => 0, clearTimeout() {}, requestAnimationFrame: () => 0,
 };
+sb.globalThis = sb;
 vm.createContext(sb);
 vm.runInContext(body + `\n;this.__E__ = {
   DATA_PORT: typeof DATA_PORT !== "undefined" ? DATA_PORT : [],
@@ -1392,6 +1445,7 @@ vm.runInContext(body + `\n;this.__E__ = {
   DATA_RELEASE_META: typeof DATA_RELEASE_META !== "undefined" ? DATA_RELEASE_META : [],
   DATA_MONOGRAPHS: typeof DATA_MONOGRAPHS !== "undefined" ? DATA_MONOGRAPHS : {},
   splitLongClauseAtPivots: typeof splitLongClauseAtPivots !== "undefined" ? splitLongClauseAtPivots : null,
+  renderOneDossier: typeof renderDossierMain === "function" ? (id) => { dossierId = id; renderDossierMain(); return String((document.getElementById("d-content") || {}).innerHTML || ""); } : null,
 };`, sb);
 const E = sb.__E__;
 const errs = [];
@@ -1425,6 +1479,40 @@ walk(E.DATA_SUM, "DATA_SUM");
 walk(E.DATA_UPDATES, "DATA_UPDATES");
 walk(E.DATA_RELEASE_META, "DATA_RELEASE_META");
 walk(E.DATA_MONOGRAPHS, "DATA_MONOGRAPHS");
+
+// Non-vacuous 57-dossier render gate: verify every dossier renders cleanly with 0 raw schema enums or broken internal links
+if (E.renderOneDossier && E.DATA_PORT.length > 0) {
+  const validIds = new Set(E.DATA_PORT.map(r => r.id));
+  const monoDir = path.join(path.dirname(htmlPath), "monographs");
+  const validMonos = fs.existsSync(monoDir) ? new Set(fs.readdirSync(monoDir)) : null;
+  const rawEnumRe = /\b(?:MEASURED_[A-Z0-9_]+|TIER_[1-4]_[A-Z_]+|FALSIFIED_[A-Z_]+|DEPRIORITIZED_TESTED_REGIMEN|UNPROVEN_UNTESTED|KEEP_EXPLORATORY_UNPROVEN|KEEP_CORE|RECLASSIFY_BENCHMARK_OR_BIOMARKER|PROTOCOL_STAGE_GATING_ONLY|ESTABLISHED_BENCHMARK|CANDIDATE_BIOMARKER|TRL_\d_[A-Z0-9_]+|CAUTION_[A-Z0-9_]+|FAIL_[A-Z0-9_]+|PASS_[A-Z0-9_]+)\b/g;
+  for (const r of E.DATA_PORT) {
+    try {
+      const out = E.renderOneDossier(r.id);
+      if (out.length < 400 || !out.includes(r.id)) {
+        errs.push(`JS_DOSSIER_EMPTY_RENDER[${r.id}]: len=${out.length}`);
+        continue;
+      }
+      const mBad = badLit.exec(out);
+      if (mBad) errs.push(`JS_DOSSIER_LITERAL_CORRUPTION[${r.id}]: ${mBad[0]}`);
+      const visible = out.replace(/<[^>]+>/g, " ");
+      const rawHits = [...new Set(visible.match(rawEnumRe) || [])];
+      if (rawHits.length) errs.push(`JS_DOSSIER_RAW_ENUM_LEAK[${r.id}]: ${rawHits.join(", ")}`);
+      for (const hm of out.matchAll(/href="([^"]+)"/g)) {
+        const h = hm[1];
+        if (h.startsWith("#cand/")) {
+          const cid = h.replace("#cand/", "").split("/")[0];
+          if (!validIds.has(cid)) errs.push(`JS_DOSSIER_BROKEN_CAND_LINK[${r.id}]: ${h}`);
+        } else if (validMonos && h.startsWith("monographs/")) {
+          const fn = h.replace("monographs/", "").split("#")[0];
+          if (!validMonos.has(fn)) errs.push(`JS_DOSSIER_BROKEN_MONO_LINK[${r.id}]: ${h}`);
+        }
+      }
+    } catch (e) {
+      errs.push(`JS_DOSSIER_RUNTIME_ERR[${r.id}]: ${e && e.message ? e.message : String(e)}`);
+    }
+  }
+}
 process.stdout.write(JSON.stringify(errs));
 """
 

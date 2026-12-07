@@ -235,21 +235,53 @@ def fetch_study_design_context(
     return out
 
 
+def _norm_title_tokens(title: Any) -> tuple[str, set[str]]:
+    s = re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()
+    return s, {w for w in s.split() if len(w) >= 4}
+
+
+def _titles_compatible(t1: Any, t2: Any) -> bool:
+    n1, w1 = _norm_title_tokens(t1)
+    n2, w2 = _norm_title_tokens(t2)
+    if not n1 or not n2:
+        return True
+    if n1 == n2 or n1 in n2 or n2 in n1:
+        return True
+    if not w1 or not w2:
+        return True
+    return (len(w1 & w2) / min(len(w1), len(w2))) >= 0.6
+
+
 def load_locked_citations(
     entries: dict[str, dict[str, Any]],
     *,
     lock_path: str | Path | None = None,
+    strict_doi: bool = True,
 ) -> dict[str, dict[str, Any]]:
     """Build a verbatim `citations_verified` dict directly from `schemas/verified_citations_lock.json`.
 
-    Prevents paraphrased titles or missing journals by failing loud if any requested PMID, DOI,
-    or NCT is absent from the live-verified lock file.
+    Prevents paraphrased titles, missing journals, or memory-typed wrong DOIs by failing loud if any
+    requested PMID, DOI, or NCT is absent from the live-verified lock file, or if a caller-supplied DOI
+    on a PMID entry conflicts with or is absent from the lock (unless explicitly live-API verified via
+    `doi_live_verified=True`). When `doi` is omitted on a PMID entry, auto-backfills canonical DOI from
+    the lock's `pmids` or uniquely title-matched `dois` entries.
     """
     lfp = Path(lock_path) if lock_path is not None else (Path(__file__).resolve().parents[2] / "schemas" / "verified_citations_lock.json")
     lock = json.loads(lfp.read_text(encoding="utf-8"))
     pmids_map: dict[str, Any] = lock.get("pmids") or {}
     ncts_map: dict[str, Any] = lock.get("ncts") or {}
     dois_ci: dict[str, tuple[str, Any]] = {k.lower(): (k, v) for k, v in (lock.get("dois") or {}).items()}
+    dois_by_pmid: dict[str, str] = {}
+    dois_by_norm_title: dict[str, list[str]] = {}
+    for canon_d, drec in (lock.get("dois") or {}).items():
+        if not isinstance(drec, dict):
+            continue
+        dp = re.sub(r"^PMID[:\s]*", "", str(drec.get("pmid") or "").strip(), flags=re.I)
+        if dp and dp not in dois_by_pmid:
+            dois_by_pmid[dp] = canon_d
+        nt, _ = _norm_title_tokens(drec.get("title"))
+        if len(nt) >= 25:
+            dois_by_norm_title.setdefault(nt, []).append(canon_d)
 
     out: dict[str, dict[str, Any]] = {}
     for key, spec in entries.items():
@@ -269,8 +301,50 @@ def load_locked_citations(
                 "title": rec["title"],
                 **extras,
             }
+            rec_doi = str(rec.get("doi") or "").strip()
             if spec.get("doi"):
-                row["doi"] = str(spec["doi"]).strip()
+                d_raw = str(spec["doi"]).strip()
+                if rec_doi:
+                    if d_raw.lower() != rec_doi.lower():
+                        raise ValueError(
+                            f"CALLER_DOI_MISMATCH_VS_LOCKED_PMID: PMID:{pid} caller doi={d_raw!r} "
+                            f"!= locked doi={rec_doi!r} (key={key!r})"
+                        )
+                    row["doi"] = rec_doi
+                else:
+                    hit = dois_ci.get(d_raw.lower())
+                    if hit is not None:
+                        canon_doi, doi_rec = hit
+                        if isinstance(doi_rec, dict):
+                            doi_pid = re.sub(r"^PMID[:\s]*", "", str(doi_rec.get("pmid") or "").strip(), flags=re.I)
+                            if doi_pid and doi_pid != pid:
+                                raise ValueError(
+                                    f"CALLER_DOI_CROSS_PAPER_MISMATCH: PMID:{pid} caller doi={d_raw!r} "
+                                    f"is locked to PMID:{doi_pid} (key={key!r})"
+                                )
+                            if not _titles_compatible(rec.get("title"), doi_rec.get("title")):
+                                raise ValueError(
+                                    f"CALLER_DOI_CROSS_PAPER_MISMATCH: PMID:{pid} caller doi={d_raw!r} "
+                                    f"maps to a different locked title (key={key!r})"
+                                )
+                        row["doi"] = canon_doi
+                    elif strict_doi and spec.get("doi_live_verified") is not True:
+                        raise KeyError(
+                            f"UNLOCKED_CALLER_DOI_ON_PMID: PMID:{pid} caller doi={d_raw!r} is absent from "
+                            f"verified_citations_lock.json (key={key!r}; resolve via resolve_live_citations "
+                            f"or lock DOI first, or set doi_live_verified=True only from live-API verification)"
+                        )
+                    else:
+                        row["doi"] = d_raw
+            else:
+                if rec_doi:
+                    row["doi"] = rec_doi
+                elif pid in dois_by_pmid:
+                    row["doi"] = dois_by_pmid[pid]
+                else:
+                    rec_nt, _ = _norm_title_tokens(rec.get("title"))
+                    if len(rec_nt) >= 25 and len(dois_by_norm_title.get(rec_nt, [])) == 1:
+                        row["doi"] = dois_by_norm_title[rec_nt][0]
             out[key] = row
         elif spec.get("doi"):
             d_raw = str(spec["doi"]).strip()
@@ -1421,14 +1495,21 @@ def extract_work_citations(
     *,
     pmc_to_pmid_map: dict[str, dict[str, Any]] | None = None,
     substantive_erratum_pmids: set[str] | frozenset[str] | None = None,
+    excluded_notice_pmids: set[str] | frozenset[str] | None = None,
+    excluded_notice_dois: set[str] | frozenset[str] | None = None,
+    known_non_gating_retracted_pmids: set[str] | frozenset[str] | None = None,
     extra_preprint_dois: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Canonical cross-wave citation delta extractor unifying all Phase 12+ citation schemas.
 
     Extracts PMIDs across `pmid`, `pmid_live_verified`, `pubmed_id_pending_cp4a_lock`, and optional
     cached live `pmc_to_pmid_map` resolution, separates strictly disjoint buckets (research PMIDs,
-    substantive erratum PMIDs, unlocked DOIs, and locked-PMID DOI backfills), flags any non-preprint
-    journal DOIs lacking a numeric PMID, and detects retracted citations across all waves.
+    substantive erratum PMIDs, unlocked DOIs, and locked-PMID DOI backfills), atomically filters
+    excluded non-research notices (`excluded_notice_pmids`/`excluded_notice_dois`) across all 4
+    output buckets, flags non-preprint journal DOIs lacking a numeric PMID, and detects retracted
+    citations via BOTH work-JSON retraction metadata AND `verified_citations_lock.json` (`retracted=True`),
+    separating unexpected primary retractions (`retracted_primary_seen`) from explicitly barred
+    non-gating comparators (`known_retracted_non_gating_seen`).
     """
     _preprint_or_repo_prefixes = (
         "10.1101/",
@@ -1440,22 +1521,28 @@ def extract_work_citations(
         "10.6084/",
         "10.0000/",
     )
-    locked_pmids = set((locked_citations.get("pmids") or {}).keys())
+    locked_pmids_map = locked_citations.get("pmids") or {}
+    locked_pmids = set(locked_pmids_map.keys())
     locked_dois_explicit = {str(k).strip().lower() for k in (locked_citations.get("dois") or {}).keys()}
     locked_dois_on_pmids = {
         str(pv["doi"]).strip().lower()
-        for pv in (locked_citations.get("pmids") or {}).values()
+        for pv in locked_pmids_map.values()
         if isinstance(pv, dict) and pv.get("doi")
     }
     locked_dois_all = locked_dois_explicit | locked_dois_on_pmids
     pmc_map = {str(k).strip().upper(): v for k, v in (pmc_to_pmid_map or {}).items() if isinstance(v, dict)}
     err_set = {str(p).strip() for p in (substantive_erratum_pmids or set()) if str(p).strip().isdigit()}
+    excl_pmids = {str(p).strip() for p in (excluded_notice_pmids or set()) if str(p).strip().isdigit()}
+    excl_dois = {str(d).strip().lower() for d in (excluded_notice_dois or set()) if str(d).strip()}
+    known_ret_set = {str(p).strip() for p in (known_non_gating_retracted_pmids or set()) if str(p).strip().isdigit()}
 
     net_new_research_pmids: dict[str, dict[str, Any]] = {}
     net_new_erratum_pmids: dict[str, dict[str, Any]] = {}
     net_new_dois_unlocked_papers: dict[str, dict[str, Any]] = {}
     doi_backfills_for_locked_pmids: dict[str, dict[str, Any]] = {}
     retracted_seen: list[str] = []
+    retracted_primary_seen: list[str] = []
+    known_retracted_non_gating_seen: list[str] = []
 
     for code, payload in upstream_payloads.items():
         if not isinstance(payload, dict):
@@ -1466,8 +1553,6 @@ def extract_work_citations(
         for ck, cv in cits.items():
             if not isinstance(cv, dict):
                 continue
-            if cv.get("has_retraction_notice") is True or bool(cv.get("retraction_in_pmids")):
-                retracted_seen.append(f"{code}:{ck}")
             pid = ""
             for pfld in ("pmid", "pmid_live_verified", "pubmed_id_pending_cp4a_lock"):
                 cand = str(cv.get(pfld) or "").strip()
@@ -1479,6 +1564,25 @@ def extract_work_citations(
                 if pmcid_u in pmc_map and str(pmc_map[pmcid_u].get("pmid") or "").strip().isdigit():
                     pid = str(pmc_map[pmcid_u]["pmid"]).strip()
             doi = str(cv.get("doi") or "").strip()
+            is_ret_meta = bool(cv.get("has_retraction_notice") is True or cv.get("retraction_in_pmids"))
+            is_ret_lock = bool(pid and isinstance(locked_pmids_map.get(pid), dict) and locked_pmids_map[pid].get("retracted") is True)
+            if is_ret_meta or is_ret_lock or (pid and pid in known_ret_set):
+                lbl_r = f"{code}:{ck}"
+                if lbl_r not in retracted_seen:
+                    retracted_seen.append(lbl_r)
+                if pid and pid in known_ret_set:
+                    lbl_kn = f"{code}:{ck} (PMID:{pid})"
+                    if lbl_kn not in known_retracted_non_gating_seen:
+                        known_retracted_non_gating_seen.append(lbl_kn)
+                else:
+                    if lbl_r not in retracted_primary_seen:
+                        retracted_primary_seen.append(lbl_r)
+            if pid and pid in excl_pmids:
+                if doi:
+                    excl_dois.add(doi.lower())
+                continue
+            if doi and doi.lower() in excl_dois:
+                continue
             if pid and pid not in locked_pmids:
                 if pid in err_set:
                     if pid not in net_new_erratum_pmids:
@@ -1522,7 +1626,7 @@ def extract_work_citations(
         if not isinstance(ep, dict):
             continue
         pdoi = str(ep.get("doi") or "").strip()
-        if pdoi and pdoi.lower() not in locked_dois_all and pdoi.lower() not in net_new_dois_unlocked_papers:
+        if pdoi and pdoi.lower() not in excl_dois and pdoi.lower() not in locked_dois_all and pdoi.lower() not in net_new_dois_unlocked_papers:
             net_new_dois_unlocked_papers[pdoi.lower()] = {
                 "doi": pdoi,
                 "pubmed_id_numeric": None,
@@ -1533,6 +1637,14 @@ def extract_work_citations(
                 "journal": ep.get("journal") or "preprint",
                 "title": str(ep.get("title") or "")[:160],
             }
+
+    # Atomic excluded-notice scrubbing across all 4 buckets (handles notices whose DOI appeared in another wave before exclusion)
+    for ex_d in excl_dois:
+        net_new_dois_unlocked_papers.pop(ex_d, None)
+        doi_backfills_for_locked_pmids.pop(ex_d, None)
+    for bk_k, bk_v in list(doi_backfills_for_locked_pmids.items()):
+        if str(bk_v.get("locked_pmid") or "").strip() in excl_pmids:
+            doi_backfills_for_locked_pmids.pop(bk_k, None)
 
     # Strictly deduplicate unlocked DOIs against locked-PMID backfills (prevents cross-wave double-counts)
     for bk_low in list(doi_backfills_for_locked_pmids.keys()):
@@ -1555,6 +1667,8 @@ def extract_work_citations(
         "doi_backfills_for_locked_pmids": doi_backfills_for_locked_pmids,
         "non_preprint_dois_missing_pmid": non_preprint_dois_missing_pmid,
         "retracted_seen": retracted_seen,
+        "retracted_primary_seen": retracted_primary_seen,
+        "known_retracted_non_gating_seen": known_retracted_non_gating_seen,
     }
 
 

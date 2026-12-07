@@ -121,7 +121,7 @@ def write_standalone_monographs(
     mono_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     port_by_id = {r["id"]: r for r in js_port}
-    pilot_ids = ["EALS-001", "EALS-002", "EALS-006", "EALS-030", "EALS-031", "EALS-034", "EALS-037", "EALS-007"]
+    pilot_ids = ["EALS-001", "EALS-002", "EALS-006", "EALS-030", "EALS-031", "EALS-034", "EALS-007", "EALS-037"]
     keep_stems = set(pilot_ids)
     for stale_fp in mono_dir.glob("*.html"):
         if stale_fp.stem not in keep_stems:

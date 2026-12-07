@@ -165,7 +165,7 @@
       "epistemic_state": "UNPROVEN_UNTESTED",
       "clinical_readiness_trl": "TRL_1_TARGET_TOOL_PROBE_WATCHLIST",
       "next_gate_experimental_class": "DE_NOVO_CHEMICAL_OR_BIOLOGIC_DISCOVERY_GATE",
-      "primary_evidence_basis": "MEASURED_C9FTD_FRACTION_PROTEOMICS",
+      "primary_evidence_basis": "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE",
       "model_prior_dependency": "COARSE_PRIOR_ONLY:Uncalibrated_35_to_50pct_partial_CHMP7_knockdown_safety_window",
       "unsolved_hurdle_count": 3,
       "unsolved_hurdles_structured": "NO_VALIDATED_SMALL_MOLECULE_OR_PEPTIDOMIMETIC_SUN1_CHMP7_IMPORT_BLOCKER;EXTREME_ESSENTIALITY_SATB2_LEMD2_SYNAPTIC_AND_ANXA11_MEMBRANE_REPAIR_LIABILITY;SPORADIC_ALS_HUMAN_MN_PELLET_PARTITIONING_REPLICATION_BEYOND_N3_C9FTD_IPSC",
@@ -187,7 +187,7 @@
       "epistemic_state": "UNPROVEN_UNTESTED",
       "clinical_readiness_trl": "TRL_5_HUMAN_ALS_PK_PD_PROVEN",
       "next_gate_experimental_class": "TRANSLATIONAL_BIOMARKER_OR_PH1B_PKPD_GATE",
-      "primary_evidence_basis": "MEASURED_HUMAN_SPATIAL_OR_SNRNA",
+      "primary_evidence_basis": "MEASURED_HUMAN_PK_AND_SAFETY",
       "model_prior_dependency": "NONE",
       "unsolved_hurdle_count": 3,
       "unsolved_hurdles_structured": "UNPUBLISHED_PEER_REVIEWED_MIXED_N42_ALS_FTD_NCT04993755_AND_HEALEY_PH2_3_SPORADIC_EFFICACY;DISAGGREGATED_PAN_TDP43_HDGFL2_VS_SUBTYPE_ORF1P_L1HS_ENRICHMENT_AND_IL6_PD_VALIDATION;POSTMITOTIC_MN_VS_GLIAL_TPN101_TP_TRIPHOSPHORYLATION_AND_LIVING_CGAS_STING_PSTAT2_ACTIVITY",
@@ -285,7 +285,7 @@
       "backup_class_warning": "Biallelic_IREB2_loss_causes_OMIM_618451_neurodegeneration_while_FBXL5_loss_causes_iron_overload",
       "backup_delivery_pk_hurdle": "Genetic_perturbation_tool_only_lacking_clinical_CNS_cell_type_selective_delivery",
       "backup_lost_target": "Cannot_separate_acute_post_translational_iron_sensing_from_chronic_transcriptional_compensation",
-      "scientific_actionability_tier": "TIER_3_EXPLORATORY_DISCOVERY",
+      "scientific_actionability_tier": "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
       "analysis_run_id": "RUN-P3A-003"
     },
     {

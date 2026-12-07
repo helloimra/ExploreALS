@@ -131,12 +131,18 @@ def main() -> None:
             "evidence_id": "EV-P3A-004", "carbon_id": "C006", "subnode_id": "", "analysis_run_id": "RUN-P3A-003",
             "source_type": "TRL_VS_SCIENTIFIC_ACTIONABILITY_ATOMIC_HURDLE_AND_IND_TRIAGE",
             "source_id_or_locator": "registries/phase3_execution_readiness.csv",
-            "cohort_and_stratum": f"All 17 non-dropped survivors ({all_16_ids})",
+            "cohort_and_stratum": f"All {len(rd_rows)} non-dropped survivors ({all_16_ids})",
             "assay_and_contrast": "Separation of Clinical Readiness (TRL) from Scientific Actionability & Next-Gate Experimental Class, atomic 1-clause hurdles, and 4-column backup symmetry",
             "effect_direction": "TRL_SEPARATED_FROM_SCIENTIFIC_DISCOVERY_PRIORITY_ACROSS_17_SURVIVORS",
-            "effect_estimate": f"TIER_1={tier_counts['TIER_1_ACTIONABLE_NOW']} (0 programs), TIER_2={tier_counts['TIER_2_FOCUSED_GATE_FIRST']} (C001, C002, C006, S06, S07), TIER_3={tier_counts['TIER_3_EXPLORATORY_DISCOVERY']} (C022, C015, C014, S09, C018, C007, C023, C016), TIER_4_PARKED={tier_counts['TIER_4_PARKED_INSUFFICIENT_EVIDENCE']} (C020, C019, S02), PROTOCOL={tier_counts['COMPANION_PROTOCOL_ONLY']} (C005)",
+            "effect_estimate": (
+                f"TIER_1={tier_counts['TIER_1_ACTIONABLE_NOW']} ({', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='TIER_1_ACTIONABLE_NOW') or '0 programs'}), "
+                f"TIER_2={tier_counts['TIER_2_FOCUSED_GATE_FIRST']} ({', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='TIER_2_FOCUSED_GATE_FIRST')}), "
+                f"TIER_3={tier_counts['TIER_3_EXPLORATORY_DISCOVERY']} ({', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='TIER_3_EXPLORATORY_DISCOVERY')}), "
+                f"TIER_4_PARKED={tier_counts['TIER_4_PARKED_INSUFFICIENT_EVIDENCE']} ({', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='TIER_4_PARKED_INSUFFICIENT_EVIDENCE')}), "
+                f"PROTOCOL={tier_counts['COMPANION_PROTOCOL_ONLY']} ({', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='COMPANION_PROTOCOL_ONLY')})"
+            ),
             "p_value": "", "fdr_or_adjusted_p": "", "sample_size_n": "", "epistemic_weight": "HIGH",
-            "notes": f"Portfolio-wide triage covering {all_16_ids} (v2.0 governance revision): decomposes compound hurdles atomically, moves S06 (4 hurdles incl. Cys311Ala/intact-MS verification) and S07 (3 hurdles incl. Treg TSDR/CD56bright NK/sCD25 durability) to TIER_2_FOCUSED_GATE_FIRST (0 TIER_1), orders C001 > C002 > C006 > S06 > S07, demotes C007 to TIER_3_EXPLORATORY_DISCOVERY (3 hurdles incl. iPSC neurovascular-microglial tri-culture BBB-brake sign), parks stalled screen-driven drugs C020, C019, and S02 in TIER_4_PARKED_INSUFFICIENT_EVIDENCE while preserving KEEP_EXPLORATORY_UNPROVEN, applies ICH M3(R2) / 21 CFR 312.23(b) single-entity GLP tox rules prior to Stage 2 21 CFR 300.50 combination testing, populates COARSE_PRIOR_ONLY tags, and maintains symmetric 4-column backups.",
+            "notes": f"Portfolio-wide triage covering {all_16_ids} (v2.0 governance revision + v2.7.1 calibration): decomposes compound hurdles atomically, places S06 (4 hurdles incl. Cys311Ala/intact-MS verification) and S07 (3 hurdles incl. Treg TSDR/CD56bright NK/sCD25 durability) in TIER_2_FOCUSED_GATE_FIRST (0 TIER_1), orders C001 > C002 > C006 > S06 > S07, keeps C007 in TIER_3_EXPLORATORY_DISCOVERY (3 hurdles incl. iPSC neurovascular-microglial tri-culture BBB-brake sign), parks {', '.join(r['candidate_id'] for r in rd_rows if r['scientific_actionability_tier']=='TIER_4_PARKED_INSUFFICIENT_EVIDENCE')} in TIER_4_PARKED_INSUFFICIENT_EVIDENCE while preserving KEEP_EXPLORATORY_UNPROVEN, applies ICH M3(R2) / 21 CFR 312.23(b) single-entity GLP tox rules prior to Stage 2 21 CFR 300.50 combination testing, populates COARSE_PRIOR_ONLY tags, and maintains symmetric 4-column backups.",
         },
     ])
 

@@ -37,6 +37,13 @@ GAPPED_OLIGO_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[ACGTU][\s\-_:|,;/\\]+){14,}[
 
 TEXT_EXTS = {".py", ".md", ".csv", ".tsv", ".json", ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", ""}
 PROSE_OR_DOC_PREFIXES = ("docs/", "registries/", "pipelines/flagship/", "README.md", "CITATION.cff", "LICENSE")
+LF_REQUIRED_PREFIXES = (
+    "docs/", "registries/", "schemas/", "src/", "scripts/", "pipelines/",
+    "README.md", "CITATION.cff", "LICENSE", "pyproject.toml", "uv.lock",
+)
+LF_REQUIRED_WORK_RE = re.compile(
+    r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_001)_.*\.json$"
+)
 FORBIDDEN_WORK_BIN_EXTS = frozenset({".xlsx", ".xls", ".docx", ".pptx", ".pdf", ".npz", ".h5ad", ".xml", ".parquet", ".feather"})
 EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/phase(?:[5-9]|\d{2,})_")
 MAX_PUBLIC_FILE_BYTES = 10_000_000
@@ -98,7 +105,10 @@ def audit_directory(target_dir: Path) -> list[str]:
             else:
                 _scan_text_blob(rel, raw.decode("utf-8", errors="ignore"), errors)
         elif p.suffix.lower() in TEXT_EXTS or p.name in {".gitignore", ".python-version", "LICENSE"}:
-            _scan_text_blob(rel, p.read_text(encoding="utf-8", errors="ignore"), errors)
+            raw_bytes = p.read_bytes()
+            if (rel.startswith(LF_REQUIRED_PREFIXES) or LF_REQUIRED_WORK_RE.match(rel)) and b"\r\n" in raw_bytes:
+                errors.append(f"[CRLF_EOL_DRIFT] {rel}: exported public text file contains Windows CRLF bytes (require LF)")
+            _scan_text_blob(rel, raw_bytes.decode("utf-8", errors="ignore"), errors)
     return errors
 
 

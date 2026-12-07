@@ -283,6 +283,191 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str]) -> int
                 else:
                     _scan_synth_literals(top_stmt, "<module>")
 
+            # Phase 13+ Wave-3 Retrospective Gate: EMPIRICAL_OUTCOME_IN_BALLOT_CONTROL
+            # Enforces Rule 3 in code: synthesis/ballot scripts must check structural concordance in
+            # `controls` / `assert` rather than hardcoding empirical outcomes (`eligible is False`,
+            # `urgent_erratum_required is False`, `n_t12_direct == 0`, etc.).
+            if is_p13_script:
+                _emp_outcome_tokens = (
+                    "eligible",
+                    "urgent_erratum_required",
+                    "n_notices_touching_tier1",
+                    "n_t12_direct",
+                    "n_verdict_chg",
+                    "n_verdict_changing",
+                    "n_tier_or_decision_flips",
+                    "n_option2_promotions",
+                    "promotion_verdict",
+                    "routing_verdict",
+                )
+
+                def _lhs_has_emp_token(expr: ast.AST) -> str | None:
+                    for sn in ast.walk(expr):
+                        if isinstance(sn, ast.Name) and any(t in sn.id.lower() for t in _emp_outcome_tokens):
+                            return sn.id
+                        if isinstance(sn, ast.Constant) and isinstance(sn.value, str) and any(t in sn.value.lower() for t in _emp_outcome_tokens):
+                            return sn.value
+                    return None
+
+                def _check_emp_cmp(cmp_n: ast.Compare, ctx_lbl: str) -> None:
+                    if len(cmp_n.ops) != 1 or not isinstance(cmp_n.ops[0], (ast.Is, ast.IsNot, ast.Eq, ast.NotEq)):
+                        return
+                    rhs_c = cmp_n.comparators[0]
+                    if not (isinstance(rhs_c, ast.Constant) and (isinstance(rhs_c.value, (bool, int)) or (isinstance(rhs_c.value, str) and rhs_c.value.startswith(("HOLD_", "NO_URGENT_", "PROMOTE_", "DROP", "NONE"))))):
+                        return
+                    tok_hit = _lhs_has_emp_token(cmp_n.left)
+                    if tok_hit:
+                        errors.append(
+                            f"EMPIRICAL_OUTCOME_IN_BALLOT_CONTROL: {rel_s}:L{cmp_n.lineno} in {ctx_lbl} "
+                            f"hardcodes empirical ballot outcome check on {tok_hit!r} against literal {rhs_c.value!r} "
+                            f"(Rule 3: assert structural concordance between computed gates instead)"
+                        )
+
+                for top_stmt in tree.body:
+                    if isinstance(top_stmt, ast.FunctionDef) and any(
+                        tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
+                    ):
+                        continue
+                    ctx_f = top_stmt.name if isinstance(top_stmt, ast.FunctionDef) else "<module>"
+                    for sn in ast.walk(top_stmt):
+                        if isinstance(sn, ast.Assert):
+                            for cmp_n in ast.walk(sn.test):
+                                if isinstance(cmp_n, ast.Compare):
+                                    _check_emp_cmp(cmp_n, f"{ctx_f}:assert")
+                        elif isinstance(sn, ast.Assign):
+                            t_ids = [t.id.lower() for t in sn.targets if isinstance(t, ast.Name)]
+                            if any(tid == "controls" or tid.endswith("_controls") for tid in t_ids) and isinstance(sn.value, ast.Dict):
+                                for ck_n, cv_n in zip(sn.value.keys, sn.value.values):
+                                    ck_lbl = ck_n.value if isinstance(ck_n, ast.Constant) else "?"
+                                    for cmp_n in ast.walk(cv_n):
+                                        if isinstance(cmp_n, ast.Compare):
+                                            _check_emp_cmp(cmp_n, f"{ctx_f}:controls[{ck_lbl!r}]")
+
+                # Phase 13+ Wave-4 Retrospective Gate: MIGA_WRONG_BRY_SIGN_KEY
+                # In cp5_q1_extracted_windows.pkl.gz, MiGA microglia eQTLs align via `hum_sign` (not `bry_sign`).
+                # Catch any Phase 13+ For-loop iterating over `miga_data` that indexes literal `"bry_sign"`.
+                for f_node in ast.walk(tree):
+                    if isinstance(f_node, ast.For):
+                        iter_strs = {
+                            c.value for c in ast.walk(f_node.iter)
+                            if isinstance(c, ast.Constant) and isinstance(c.value, str)
+                        }
+                        if "miga_data" in iter_strs:
+                            for b_stmt in f_node.body:
+                                for c_n in ast.walk(b_stmt):
+                                    if isinstance(c_n, ast.Constant) and c_n.value == "bry_sign":
+                                        errors.append(
+                                            f"MIGA_WRONG_BRY_SIGN_KEY: {rel_s}:L{c_n.lineno} uses literal 'bry_sign' "
+                                            f"inside a 'miga_data' QTL loop (use resolve_cp5_qtl_sign_key('miga') -> 'hum_sign')"
+                                        )
+
+        if is_p13_script and not sfp.name.startswith("_pass2_"):
+            # Phase 13+ Wave-4E/4F Retrospective AST Gate 1: FIXED_CURSOR_STRIDE_IN_PAGINATION
+            # Rejects `cursor += <int>=20` / `offset += <int>=20` inside API pagination loops (use dynamic `cursor += len(batch)`).
+            _pag_hint_re = re.compile(r"(?:urlopen|fetch|request|http|api|details|cursor|batch|page|records|collection)", re.IGNORECASE)
+            for w_node in ast.walk(tree):
+                if isinstance(w_node, ast.While):
+                    w_tokens = " ".join(
+                        [n.id for n in ast.walk(w_node) if isinstance(n, ast.Name)]
+                        + [n.attr for n in ast.walk(w_node) if isinstance(n, ast.Attribute)]
+                        + [n.value for n in ast.walk(w_node) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+                    )
+                    if not _pag_hint_re.search(w_tokens):
+                        continue
+                    for st_n in ast.walk(w_node):
+                        if (
+                            isinstance(st_n, ast.AugAssign)
+                            and isinstance(st_n.op, ast.Add)
+                            and isinstance(st_n.target, ast.Name)
+                            and any(k in st_n.target.id.lower() for k in ("cursor", "offset"))
+                            and isinstance(st_n.value, ast.Constant)
+                            and isinstance(st_n.value.value, int)
+                            and not isinstance(st_n.value.value, bool)
+                            and st_n.value.value >= 20
+                        ):
+                            errors.append(
+                                f"FIXED_CURSOR_STRIDE_IN_PAGINATION: {rel_s}:L{st_n.lineno} increments "
+                                f"{st_n.target.id} by fixed integer {st_n.value.value} inside a pagination loop "
+                                f"(use dynamic `{st_n.target.id} += len(batch)` + exact-total check)"
+                            )
+
+            # Phase 13+ Wave-4E/4F Retrospective AST Gate 2: TIMESTAMP_ONLY_BALLOT_VERIFIER
+            # Owner-ballot parsers must verify explicit vote/decision strings, not UTC timestamps alone.
+            _ts_lit_re = re.compile(r"20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}")
+            _vote_tok_re = re.compile(r"\b(?:approve|approved|reject|yes|no|option|confirm|confirmed|bundle|hold|drop|keep|retain|demote)\b", re.IGNORECASE)
+            for fn_node in ast.walk(tree):
+                if isinstance(fn_node, ast.FunctionDef):
+                    fn_l = fn_node.name.lower()
+                    if (
+                        "ballot" in fn_l
+                        and any(k in fn_l for k in ("verify", "parse", "receipt", "check"))
+                        and not any(k in fn_l for k in ("self_test", "synthetic", "test_"))
+                    ):
+                        body_nodes = fn_node.body
+                        if body_nodes and isinstance(body_nodes[0], ast.Expr) and isinstance(body_nodes[0].value, ast.Constant) and isinstance(body_nodes[0].value.value, str):
+                            body_nodes = body_nodes[1:]
+                        fn_strs = [
+                            c.value
+                            for stmt in body_nodes
+                            for c in ast.walk(stmt)
+                            if isinstance(c, ast.Constant) and isinstance(c.value, str)
+                        ]
+                        has_ts = any(_ts_lit_re.search(s) for s in fn_strs)
+                        has_vote = any(_vote_tok_re.search(s) for s in fn_strs)
+                        if has_ts and not has_vote:
+                            errors.append(
+                                f"TIMESTAMP_ONLY_BALLOT_VERIFIER: {rel_s}:L{fn_node.lineno} in {fn_node.name} "
+                                f"verifies ISO timestamps without checking explicit owner vote/decision tokens"
+                            )
+
+        if is_p13_script and not sfp.name.startswith("_pass2_") and not is_p12_synth_script:
+            _p13_target_key_re = re.compile(
+                r"(?:status_digest|contradictions_and_exclusions|rationale|_spec$|^spec$|summary_note|conclusion)",
+                re.IGNORECASE,
+            )
+            _p13_hardstat_re = re.compile(
+                r"(?:\b(?:p|q|fdr|padj|p_adj|p_hc3|p_welch|h4|pp\.h4|loeuf|pli|auc|beta|dip_p|l2fc|log2fc|dpsi|mde80|rho|pearson_r|spearman_r|r)\s*(?:=|~)\s*-?\d+\.\d+(?:e-?\d+)?\b"
+                r"|\b(?:pearson_r|spearman_r|rho|r)\s*(?:>|>=)\s*0\.[89]\d*\b"
+                r"|\ball\s+[2-9]\d*\s+(?:fdr-passing|genes|cohorts|studies|trials|regions)\b)",
+                re.IGNORECASE,
+            )
+            _p13_seen_hs: set[tuple[int, str]] = set()
+
+            def _scan_p13_prose_literals(st_node: ast.AST, ctx_name: str) -> None:
+                if isinstance(st_node, ast.FunctionDef) and any(
+                    tok in st_node.name.lower() for tok in ("self_test", "synthetic", "test_")
+                ):
+                    return
+                if isinstance(st_node, ast.Constant) and isinstance(st_node.value, str):
+                    m_hs = _p13_hardstat_re.search(st_node.value)
+                    if m_hs is not None:
+                        sig = (st_node.lineno, m_hs.group(0).lower())
+                        if sig not in _p13_seen_hs:
+                            _p13_seen_hs.add(sig)
+                            errors.append(
+                                f"HARDCODED_STAT_IN_DIGEST_OR_SPEC: {rel_s}:L{st_node.lineno} in {ctx_name} "
+                                f"hardcodes stat/quantifier literal {m_hs.group(0)!r} inside prose string "
+                                f"(compute and interpolate dynamically via f-string)"
+                            )
+                    return
+                for child in ast.iter_child_nodes(st_node):
+                    _scan_p13_prose_literals(child, ctx_name)
+
+            for top_stmt in tree.body:
+                if isinstance(top_stmt, ast.FunctionDef) and any(
+                    tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
+                ):
+                    continue
+                for sub_n in ast.walk(top_stmt):
+                    if isinstance(sub_n, ast.Dict):
+                        for k_n, v_n in zip(sub_n.keys, sub_n.values):
+                            if isinstance(k_n, ast.Constant) and isinstance(k_n.value, str) and _p13_target_key_re.search(k_n.value):
+                                _scan_p13_prose_literals(v_n, f"dict[{k_n.value}]")
+                    elif isinstance(sub_n, ast.Assign):
+                        for t_n in sub_n.targets:
+                            if isinstance(t_n, ast.Name) and _p13_target_key_re.search(t_n.id):
+                                _scan_p13_prose_literals(sub_n.value, f"var[{t_n.id}]")
+
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
                 for kw in node.keywords:
@@ -1674,13 +1859,15 @@ def _audit_phase6_output_contracts(
                     f"verified_citations_lock.json: {sample_d} (interpolate DOIs from live API cache; never type DOI literals)"
                 )
 
-            # Phase 12+ Wave-4A Retrospective Guards:
-            # (6) DOUBLE_NEGATIVE_DETECTION_PHRASE: reject 'undetected in 0/6' / 'absent across 0/4' logical inversions.
+            # Phase 12+ Wave-4A & Phase 13 Wave-3 Retrospective Guards:
+            # (6) DOUBLE_NEGATIVE_DETECTION_PHRASE: reject 'undetected in 0/6', 'absent across 0/4',
+            #     and 'fails 0/5' / 'misses 0/4' logical inversions.
             # (7) NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID (Wave 4+ / Phase 13+): reject citations_verified journal DOI
             #     entries (excluding preprint/data-repo DOI prefixes) that omit a numeric PMID unless explicitly marked
             #     not_indexed_in_pubmed=True.
             _dbl_neg_re = re.compile(
-                r"\b(?:undetected|absent|not\s+detected|unobserved)\s+(?:in|across|of)\s+0/\d+\b",
+                r"\b(?:(?:undetected|absent|not\s+detected|unobserved)\s+(?:in|across|of)\s+0/\d+"
+                r"|(?:fail(?:s|ed|ing)?|miss(?:es|ed|ing)?)\s+(?:in\s+|across\s+|of\s+)?0/[1-9]\d*)\b",
                 re.IGNORECASE,
             )
             _dbl_neg_hits: list[tuple[str, str]] = []
@@ -1745,6 +1932,438 @@ def _audit_phase6_output_contracts(
                             f"DOI {doi_s!r} without numeric pmid/pmid_live_verified/pubmed_id_pending_cp4a_lock "
                             f"(resolve via NCBI PMC/PubMed API or set not_indexed_in_pubmed=True if verified absent)"
                         )
+
+            # Phase 13+ Wave-0 & Wave-1 Retrospective Guards:
+            # (8) DETECTED_TRUE_ALL_NULL_STATS: reject per-row detected=True dicts whose stat fields are all null.
+            # (9) JSON_MOJIBAKE_OR_NAN_KEY: reject Excel blank-header keys ('nan'/'unnamed:*') & MacRoman/UTF-8 mojibake.
+            # (10) CITATION_ALIAS_SURNAME_MISMATCH: reject author-year citation keys (e.g. feneberg2025) pointing to a
+            #      locked PMID/DOI whose first_author and title lack that surname.
+            # (11) NON_OK_MODEL_NUMERIC_STAT_LEAK: reject BLOCKED_*/INSUFFICIENT_*/ZERO_VARIANCE_*/SINGULAR_* dicts
+            #      that still emit non-null numeric model estimates/p-values (e.g. p_hc3=1.0).
+            if is_p13:
+                _p13_stat_key_re = re.compile(
+                    r"(?:^|_)(?:l2fc|log2fc|dpsi|delta_psi|beta|effect|z_?score|p_?val(?:ue)?|p_?adj|padj|"
+                    r"q_?val(?:ue)?|bh_?fdr|fdr|welch_p|perm_p|p_hc3|p_homoscedastic|rho|pearson_r|spearman_r|"
+                    r"odds_ratio|hr)(?:$|_)|(?:_p|_q)$",
+                    re.IGNORECASE,
+                )
+                _p13_mojibake_re = re.compile(r"(?:\u00ac\u2020|\u00c2\u00a0|\u00e2\u20ac|\ufffd)")
+                _p13_nonok_prefixes = ("BLOCKED_", "INSUFFICIENT_", "ZERO_VARIANCE_", "SINGULAR_")
+                _p13_model_stat_keys = frozenset({
+                    "beta", "beta_case", "p_hc3", "p_homoscedastic", "p_value", "p_lrt", "p_wald", "p_welch",
+                })
+                _p13_det_null_hits: list[tuple[str, list[str]]] = []
+                _p13_moji_hits: list[tuple[str, str]] = []
+                _p13_nonok_num_hits: list[tuple[str, str, list[str]]] = []
+
+                def _has_nested_nonnull_num(o: Any) -> bool:
+                    if isinstance(o, (int, float)) and not isinstance(o, bool):
+                        return True
+                    if isinstance(o, dict):
+                        return any(
+                            _has_nested_nonnull_num(vv)
+                            for kk, vv in o.items()
+                            if kk not in ("detected", "n_rows_matching_symbol")
+                        )
+                    if isinstance(o, list):
+                        return any(_has_nested_nonnull_num(vv) for vv in o)
+                    return False
+
+                def _scan_p13_hygiene(o: Any, pth: str = "") -> None:
+                    pth_low = pth.lower()
+                    if any(tok in pth_low for tok in ("self_check", "self_test", "synthetic", "calibration_gate", "raw_parser_calibration")):
+                        return
+                    if isinstance(o, dict):
+                        st_u = str(o.get("status") or "").strip().upper()
+                        if st_u.startswith(_p13_nonok_prefixes):
+                            bad_nums = sorted(
+                                kk for kk in _p13_model_stat_keys
+                                if kk in o and isinstance(o[kk], (int, float)) and not isinstance(o[kk], bool)
+                            )
+                            if bad_nums:
+                                _p13_nonok_num_hits.append((pth or "<root>", st_u, bad_nums))
+                        if o.get("detected") is True:
+                            sks = [str(kk) for kk in o if _p13_stat_key_re.search(str(kk))]
+                            if (
+                                sks
+                                and all(o[kk] is None for kk in sks)
+                                and not any(isinstance(vv, (dict, list)) and _has_nested_nonnull_num(vv) for vv in o.values())
+                                and not st_u.startswith(("INSUFFICIENT", "PRESENCE", "BELOW_MIN_N", "UNDERPOWERED", "UNMEASURED", "BLOCKED"))
+                            ):
+                                _p13_det_null_hits.append((pth or "<root>", sks[:5]))
+                        for kk, vv in o.items():
+                            ks = str(kk)
+                            kl = ks.strip().lower()
+                            nxt = f"{pth}.{ks}" if pth else ks
+                            if kl == "nan" or kl.startswith("unnamed:") or _p13_mojibake_re.search(ks):
+                                _p13_moji_hits.append((nxt, f"key={ks!r}"))
+                            if isinstance(vv, str) and _p13_mojibake_re.search(vv):
+                                _p13_moji_hits.append((nxt, f"val={vv[:50]!r}"))
+                            elif isinstance(vv, (dict, list)):
+                                _scan_p13_hygiene(vv, nxt)
+                    elif isinstance(o, list):
+                        for ii, vv in enumerate(o):
+                            nxt = f"{pth}[{ii}]"
+                            if isinstance(vv, str) and _p13_mojibake_re.search(vv):
+                                _p13_moji_hits.append((nxt, f"val={vv[:50]!r}"))
+                            elif isinstance(vv, (dict, list)):
+                                _scan_p13_hygiene(vv, nxt)
+
+                _scan_p13_hygiene(data)
+                if _p13_det_null_hits:
+                    errors.append(
+                        f"DETECTED_TRUE_ALL_NULL_STATS: {rel}@{_p13_det_null_hits[0][0]} sets detected=True "
+                        f"with all-null stat fields {_p13_det_null_hits[0][1]} (total={len(_p13_det_null_hits)}; "
+                        f"set detected=False or populate non-null metrics)"
+                    )
+                if _p13_moji_hits:
+                    errors.append(
+                        f"JSON_MOJIBAKE_OR_NAN_KEY: {rel}@{_p13_moji_hits[0][0]} ({_p13_moji_hits[0][1]}; "
+                        f"total={len(_p13_moji_hits)}; clean Excel blank headers and mojibake before writing JSON)"
+                    )
+                if _p13_nonok_num_hits:
+                    errors.append(
+                        f"NON_OK_MODEL_NUMERIC_STAT_LEAK: {rel}@{_p13_nonok_num_hits[0][0]} has "
+                        f"status={_p13_nonok_num_hits[0][1]!r} with non-null numeric stat field(s) "
+                        f"{_p13_nonok_num_hits[0][2]} (total={len(_p13_nonok_num_hits)}; "
+                        f"emit null on blocked/insufficient/singular fits)"
+                    )
+
+                # Phase 13 Wave-2 Retrospective Guards:
+                # (12) UNCORRECTED_MULTI_TARGET_PVAL_PANEL (Phase 13 Wave 2+ & Phase 14+): reject >=5-target gene/protein
+                #      panels emitting nominal p-values without any companion BH-FDR / adjusted-p field.
+                # (13) PROSE_VS_FIELD_ALERT_CONTRADICTION (Phase 13+): reject internal contradictions between structured
+                #      medchem/covalent fields (brenk_alerts_count==0 / pains_alerts_count==0 / COVALENT structure) and
+                #      prose asserting a positive Brenk/PAINS alert or 'Canonical polar H-bond'.
+                is_p13_w2_plus = bool(re.match(r"^phase(?:1[4-9]|[2-9]\d)_", phase_name)) or bool(
+                    re.match(r"^(?:wave[2-9]|cp[2-9]|0[2-9])", fp.name.lower())
+                )
+                if is_p13_w2_plus:
+                    _w2_nom_p_re = re.compile(
+                        r"(?:^|_)(?:p_hc3|exact_signflip_p|p_welch|p_mwu|p_lrt|p_wald|perm_p|p_value|spearman_p)$",
+                        re.IGNORECASE,
+                    )
+                    _w2_fdr_re = re.compile(r"(?:fdr|padj|p_adj|q_val|q_bh|bonf|adjusted_p)", re.IGNORECASE)
+                    _w2_gene_key_re = re.compile(r"^[A-Z][A-Z0-9-]{1,10}$")
+                    _w2_skip_path_toks = (
+                        "self_test", "self_check", "synthetic", "calibration", "sensitivity",
+                        "loo_", "drop1", "orthogonal", "positive_control", "negative_control",
+                        "benchmark", "study_design_context", "status_digest", "citations_verified", "structures",
+                    )
+                    _w2_uncorr_hits: list[tuple[str, int, list[str]]] = []
+
+                    def _dict_has_fdr(d_in: dict[str, Any]) -> bool:
+                        for k_i, v_i in d_in.items():
+                            if _w2_fdr_re.search(str(k_i)):
+                                return True
+                            if isinstance(v_i, dict) and any(_w2_fdr_re.search(str(kk)) for kk in v_i):
+                                return True
+                        return False
+
+                    def _scan_uncorr_panels(o: Any, pth: str = "") -> None:
+                        pth_low = pth.lower()
+                        if any(tok in pth_low for tok in _w2_skip_path_toks):
+                            return
+                        if isinstance(o, dict):
+                            if (
+                                len(o) >= 5
+                                and all(isinstance(v, dict) for v in o.values())
+                                and not o.get("exploratory_unadjusted_panel")
+                                and (len(o) >= 8 or sum(1 for k in o if _w2_gene_key_re.match(str(k))) >= 5)
+                            ):
+                                dir_pkeys = sorted({
+                                    str(k) for v in o.values() for k, val in v.items()
+                                    if _w2_nom_p_re.search(str(k)) and isinstance(val, (int, float)) and not isinstance(val, bool)
+                                })
+                                if dir_pkeys:
+                                    n_dp = sum(
+                                        1 for v in o.values()
+                                        if any(k in v and isinstance(v[k], (int, float)) and not isinstance(v[k], bool) for k in dir_pkeys)
+                                    )
+                                    n_dfdr = sum(1 for v in o.values() if _dict_has_fdr(v))
+                                    if n_dp >= 5 and n_dfdr == 0:
+                                        _w2_uncorr_hits.append((pth or "<root>", n_dp, dir_pkeys[:4]))
+                                sub_ks = sorted({str(sk) for v in o.values() for sk, sv in v.items() if isinstance(sv, dict)})
+                                for sk in sub_ks:
+                                    if any(tok in sk.lower() for tok in _w2_skip_path_toks):
+                                        continue
+                                    sp_keys = sorted({
+                                        str(k) for v in o.values() if isinstance(v.get(sk), dict)
+                                        for k, val in v[sk].items()
+                                        if _w2_nom_p_re.search(str(k)) and isinstance(val, (int, float)) and not isinstance(val, bool)
+                                    })
+                                    if sp_keys:
+                                        n_sp = sum(
+                                            1 for v in o.values()
+                                            if isinstance(v.get(sk), dict)
+                                            and any(k in v[sk] and isinstance(v[sk][k], (int, float)) and not isinstance(v[sk][k], bool) for k in sp_keys)
+                                        )
+                                        n_sfdr = sum(
+                                            1 for v in o.values()
+                                            if (isinstance(v.get(sk), dict) and any(_w2_fdr_re.search(str(k)) for k in v[sk]))
+                                            or any(_w2_fdr_re.search(str(k)) for k in v)
+                                        )
+                                        if n_sp >= 5 and n_sfdr == 0:
+                                            _w2_uncorr_hits.append((f"{pth}.*.{sk}" if pth else f"*.{sk}", n_sp, sp_keys[:4]))
+                            for kk, vv in o.items():
+                                if isinstance(vv, (dict, list)):
+                                    _scan_uncorr_panels(vv, f"{pth}.{kk}" if pth else str(kk))
+                        elif isinstance(o, list):
+                            for ii, vv in enumerate(o):
+                                if isinstance(vv, (dict, list)):
+                                    _scan_uncorr_panels(vv, f"{pth}[{ii}]")
+
+                    _scan_uncorr_panels(data)
+                    if _w2_uncorr_hits:
+                        errors.append(
+                            f"UNCORRECTED_MULTI_TARGET_PVAL_PANEL: {rel}@{_w2_uncorr_hits[0][0]} emits "
+                            f"{_w2_uncorr_hits[0][1]} nominal p-values ({_w2_uncorr_hits[0][2]}) with 0 BH-FDR/adjusted-p "
+                            f"fields (total={len(_w2_uncorr_hits)}; compute bh_fdr across the panel)"
+                        )
+
+                _w2_brenk_pos_re = re.compile(r"\bbrenk\b[^.;\n]{0,35}\balert\b", re.IGNORECASE)
+                _w2_pains_pos_re = re.compile(r"\bpains\b[^.;\n]{0,35}\balert\b", re.IGNORECASE)
+                _w2_alert_neg_re = re.compile(r"\b(?:none|no|zero|0|misses|missed|blind|absent|free|clean|pass(?:ed)?|without)\b", re.IGNORECASE)
+                _w2_hbond_re = re.compile(r"canonical\s+polar\s+h-?bond", re.IGNORECASE)
+                _w2_alert_contradictions: list[str] = []
+                _brenk_zero_names: set[str] = set()
+                _brenk_pos_names: set[str] = set()
+                _pains_zero_names: set[str] = set()
+                _pains_pos_names: set[str] = set()
+
+                def _compound_tokens(nm: str) -> list[str]:
+                    toks = [nm.strip()]
+                    if "_" in nm:
+                        toks.append(nm.split("_", 1)[0].strip())
+                    return [t for t in toks if len(t) >= 3]
+
+                def _scan_alert_contradictions(o: Any, pth: str = "") -> None:
+                    pth_low = pth.lower()
+                    if any(tok in pth_low for tok in ("self_test", "self_check", "synthetic", "calibration_gate")):
+                        return
+                    if isinstance(o, dict):
+                        nm = str(o.get("name") or "").strip()
+                        b_zero = (o.get("brenk_alerts_count") == 0) or (str(o.get("brenk_alerts_summary") or "").strip().upper() == "NONE")
+                        b_pos = isinstance(o.get("brenk_alerts_count"), int) and o.get("brenk_alerts_count") > 0
+                        p_zero = (o.get("pains_alerts_count") == 0) or (str(o.get("pains_alerts_summary") or "").strip().upper() == "NONE")
+                        p_pos = isinstance(o.get("pains_alerts_count"), int) and o.get("pains_alerts_count") > 0
+                        if nm:
+                            if b_zero:
+                                _brenk_zero_names.update(_compound_tokens(nm))
+                            elif b_pos:
+                                _brenk_pos_names.update(_compound_tokens(nm))
+                            if p_zero:
+                                _pains_zero_names.update(_compound_tokens(nm))
+                            elif p_pos:
+                                _pains_pos_names.update(_compound_tokens(nm))
+                        if b_zero or p_zero:
+                            for kk, vv in o.items():
+                                if isinstance(vv, str):
+                                    if b_zero:
+                                        for m_b in _w2_brenk_pos_re.finditer(vv):
+                                            if not _w2_alert_neg_re.search(m_b.group(0)):
+                                                _w2_alert_contradictions.append(
+                                                    f"{pth}.{kk} asserts {m_b.group(0)!r} despite brenk_alerts==NONE/0"
+                                                )
+                                    if p_zero:
+                                        for m_p in _w2_pains_pos_re.finditer(vv):
+                                            if not _w2_alert_neg_re.search(m_p.group(0)):
+                                                _w2_alert_contradictions.append(
+                                                    f"{pth}.{kk} asserts {m_p.group(0)!r} despite pains_alerts==NONE/0"
+                                                )
+                        # Covalent structure/adduct vs 'Canonical polar H-bond' check
+                        cov_tags = " ".join(
+                            str(o.get(ck) or "") for ck in ("species_role", "target_family", "pharmacological_polarity")
+                        ).upper()
+                        has_cov_audit = any(
+                            isinstance(vv, dict)
+                            and any("covalently_linked" in str(sk) and isinstance(sv, int) and sv > 0 for sk, sv in vv.items())
+                            for kk, vv in o.items()
+                            if "covalent" in str(kk).lower()
+                        )
+                        if "COVALENT" in cov_tags or has_cov_audit:
+                            for cap_holder in (o, o.get("primary_ligand_selection")):
+                                if isinstance(cap_holder, dict) and isinstance(cap_holder.get("closest_atom_pair"), dict):
+                                    cap = cap_holder["closest_atom_pair"]
+                                    for ck in ("chemistry_note", "interaction_type"):
+                                        cv = str(cap.get(ck) or "")
+                                        if _w2_hbond_re.search(cv) and "not a" not in cv.lower():
+                                            _w2_alert_contradictions.append(
+                                                f"{pth}.closest_atom_pair.{ck} claims Canonical polar H-bond on covalent complex"
+                                            )
+                        for kk, vv in o.items():
+                            if isinstance(vv, (dict, list)):
+                                _scan_alert_contradictions(vv, f"{pth}.{kk}" if pth else str(kk))
+                    elif isinstance(o, list):
+                        for ii, vv in enumerate(o):
+                            if isinstance(vv, (dict, list)):
+                                _scan_alert_contradictions(vv, f"{pth}[{ii}]")
+
+                _scan_alert_contradictions(data)
+                # Cross-surface prose check in status_digest & contradictions_and_exclusions
+                _brenk_clean_only = _brenk_zero_names - _brenk_pos_names
+                _pains_clean_only = _pains_zero_names - _pains_pos_names
+                if _brenk_clean_only or _pains_clean_only:
+                    def _scan_prose_alerts(o: Any, pth: str) -> None:
+                        if isinstance(o, str):
+                            for clause in re.split(r"[.;\n]+", o):
+                                for m_b in _w2_brenk_pos_re.finditer(clause):
+                                    if not _w2_alert_neg_re.search(m_b.group(0)):
+                                        for ctok in sorted(_brenk_clean_only):
+                                            if re.search(rf"\b{re.escape(ctok)}\b", clause):
+                                                _w2_alert_contradictions.append(
+                                                    f"{pth} pairs {ctok!r} with {m_b.group(0)!r} despite brenk_alerts==NONE/0"
+                                                )
+                                                break
+                                for m_p in _w2_pains_pos_re.finditer(clause):
+                                    if not _w2_alert_neg_re.search(m_p.group(0)):
+                                        for ctok in sorted(_pains_clean_only):
+                                            if re.search(rf"\b{re.escape(ctok)}\b", clause):
+                                                _w2_alert_contradictions.append(
+                                                    f"{pth} pairs {ctok!r} with {m_p.group(0)!r} despite pains_alerts==NONE/0"
+                                                )
+                                                break
+                        elif isinstance(o, dict):
+                            for kk, vv in o.items():
+                                _scan_prose_alerts(vv, f"{pth}.{kk}")
+                        elif isinstance(o, list):
+                            for ii, vv in enumerate(o):
+                                _scan_prose_alerts(vv, f"{pth}[{ii}]")
+
+                    for top_k in ("status_digest", "contradictions_and_exclusions"):
+                        if top_k in data:
+                            _scan_prose_alerts(data[top_k], top_k)
+
+                if _w2_alert_contradictions:
+                    errors.append(
+                        f"PROSE_VS_FIELD_ALERT_CONTRADICTION: {rel}@{_w2_alert_contradictions[0]} "
+                        f"(total={len(_w2_alert_contradictions)}; interpolate computed alert/bond fields dynamically)"
+                    )
+
+                # Phase 13+ Wave-4E/4F Retrospective Output Gates:
+                #   (a) BLUEPRINT_MATRIX_MISSING_DISK_FILE & BLUEPRINT_MATRIX_DUPLICATE_PATH
+                #   (b) UNESCAPED_PIPE_IN_TABLE_CELL_STRING on curated_watch_items[*].verified_finding
+                #   (c) MULTITISSUE_UNQUALIFIED_THRESHOLD_CLAIM when secondary tissue breaches <5% in clean window set
+                _mt_sp_max: list[float] = []
+
+                def _scan_w4ef_contracts(o: Any, pth: str = "") -> None:
+                    if isinstance(o, dict):
+                        tmat = o.get("target_file_change_matrix")
+                        if isinstance(tmat, list):
+                            seen_rp: set[str] = set()
+                            for idx_m, row_m in enumerate(tmat):
+                                if not isinstance(row_m, dict):
+                                    continue
+                                rp = str(row_m.get("relpath") or "").replace("\\", "/").strip()
+                                if rp in seen_rp:
+                                    errors.append(f"BLUEPRINT_MATRIX_DUPLICATE_PATH: {rel}@{pth}.target_file_change_matrix[{idx_m}] duplicate {rp!r}")
+                                seen_rp.add(rp)
+                                if row_m.get("existence_status") == "MISSING_ERROR" or (
+                                    row_m.get("expected_kind") == "EXISTING" and row_m.get("exists_on_disk") is False
+                                ):
+                                    errors.append(f"BLUEPRINT_MATRIX_MISSING_DISK_FILE: {rel}@{pth}.target_file_change_matrix[{idx_m}] missing {rp!r}")
+                        w_items = o.get("curated_watch_items")
+                        if isinstance(w_items, list):
+                            for idx_w, w_row in enumerate(w_items):
+                                if isinstance(w_row, dict) and "|" in str(w_row.get("verified_finding") or ""):
+                                    errors.append(
+                                        f"UNESCAPED_PIPE_IN_TABLE_CELL_STRING: {rel}@{pth}.curated_watch_items[{idx_w}] "
+                                        f"({w_row.get('record_id')}) contains raw '|' in verified_finding (breaks Markdown tables)"
+                                    )
+                        sw_v2 = o.get("survivor_window_wt_audits_v2")
+                        if isinstance(sw_v2, list):
+                            for w_row in sw_v2:
+                                if isinstance(w_row, dict) and w_row.get("passes_3allele_unanimous_clean_screen") is True:
+                                    sp_v = w_row.get("sp_median_microexon_9bp_rel_pct")
+                                    if isinstance(sp_v, (int, float)) and not isinstance(sp_v, bool):
+                                        _mt_sp_max.append(abs(float(sp_v)))
+                        for kk, vv in o.items():
+                            if isinstance(vv, (dict, list)):
+                                _scan_w4ef_contracts(vv, f"{pth}.{kk}" if pth else str(kk))
+                    elif isinstance(o, list):
+                        for ii, vv in enumerate(o):
+                            if isinstance(vv, (dict, list)):
+                                _scan_w4ef_contracts(vv, f"{pth}[{ii}]")
+
+                _scan_w4ef_contracts(data)
+                if _mt_sp_max and max(_mt_sp_max) >= 5.0 and isinstance(data.get("status_digest"), dict):
+                    _unq_lt5_re = re.compile(r"(?:median\s+\|delta\|\s*<\s*5%|\|median\s+delta\|\s*<\s*5%)", re.IGNORECASE)
+                    _tissue_qual_re = re.compile(r"(?:motor[- ]neuron|\bmn\b|spc1|spinal)", re.IGNORECASE)
+                    for sdk, sdv in data["status_digest"].items():
+                        if isinstance(sdv, str):
+                            for m_lt5 in _unq_lt5_re.finditer(sdv):
+                                pre_ctx = sdv[max(0, m_lt5.start() - 32) : m_lt5.start()]
+                                if not _tissue_qual_re.search(pre_ctx):
+                                    errors.append(
+                                        f"MULTITISSUE_UNQUALIFIED_THRESHOLD_CLAIM: {rel}@status_digest.{sdk} uses "
+                                        f"unqualified {m_lt5.group(0)!r} while secondary tissue sp_median reaches "
+                                        f"{max(_mt_sp_max):.2f}% (>=5.0%; scope explicitly to motor-neuron/MN)"
+                                    )
+
+                # Phase 14+ Wave-5 Retrospective Gate: inline fold-change vs percent-increase arithmetic parity
+                is_p14_plus = bool(re.match(r"^phase(?:1[4-9]|[2-9]\d)_", phase_name))
+                if is_p14_plus and isinstance(data.get("status_digest"), dict):
+                    _src_p14 = str(Path(__file__).resolve().parents[1] / "src")
+                    if _src_p14 not in sys.path:
+                        sys.path.insert(0, _src_p14)
+                    from carbon_als.release_guards import check_fold_vs_pct_arithmetic
+
+                    for sdk, sdv in data["status_digest"].items():
+                        if isinstance(sdv, str):
+                            errors.extend(check_fold_vs_pct_arithmetic(sdv, f"{rel}@status_digest.{sdk}"))
+
+                if isinstance(cits, dict):
+                    _non_surname = {
+                        "healey", "mirocals", "valor", "atlas", "centaur", "phoenix", "jetals", "courage",
+                        "lighthouse", "refals", "triage", "answer", "mine", "project", "target", "compass",
+                        "beacon", "als", "ftd", "ftld", "nygc", "gtex", "ukb", "gnomad", "clinvar", "ensembl",
+                        "gencode", "encode", "reactome", "chembl", "pdb", "pride", "pmid", "pmcid", "doi",
+                        "nct", "study", "trial", "cohort", "paper", "ref", "update", "upd", "erratum",
+                        "corrigendum", "preprint", "fda", "ema", "clsi", "ich", "treg", "imn", "csf",
+                        "pwas", "gwas", "eqtl", "pqtl", "sqtl",
+                    }
+                    _alias_re = re.compile(r"^([a-z][a-z_]{2,28}?)_?(?:19|20)\d{2}(?:_[a-z0-9_]+)?$")
+                    _pm_lk = (citations_lock.get("pmids") or {}) if isinstance(citations_lock, dict) else {}
+                    _doi_lk = {dk.lower(): dv for dk, dv in ((citations_lock.get("dois") or {}).items())} if isinstance(citations_lock, dict) else {}
+
+                    def _norm_ascii(s: Any) -> str:
+                        t = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii").lower()
+                        return re.sub(r"[^a-z]", "", t)
+
+                    for ck, cv in cits.items():
+                        if not isinstance(cv, dict) or cv.get("alias_is_senior_or_consortium") is True:
+                            continue
+                        am = _alias_re.match(str(ck).lower())
+                        if not am:
+                            continue
+                        pref = am.group(1).strip("_")
+                        toks = [t for t in pref.split("_") if t]
+                        if not toks or toks[0] in _non_surname or pref in _non_surname:
+                            continue
+                        pid_k = str(cv.get("pmid") or "").strip()
+                        doi_k = str(cv.get("doi") or "").strip().lower()
+                        lk_rec = _pm_lk.get(pid_k) or _doi_lk.get(doi_k) or {}
+                        fa_raw = str(cv.get("first_author") or lk_rec.get("first_author") or "").strip()
+                        if not fa_raw:
+                            continue
+                        fa_n = _norm_ascii(fa_raw)
+                        hay = (
+                            fa_n
+                            + " "
+                            + _norm_ascii(cv.get("authors") or lk_rec.get("authors"))
+                            + " "
+                            + _norm_ascii(cv.get("senior_author"))
+                            + " "
+                            + _norm_ascii(cv.get("title") or lk_rec.get("title"))
+                        )
+                        pref_n = _norm_ascii(pref)
+                        if pref_n not in hay and not any(len(t) >= 4 and _norm_ascii(t) in fa_n for t in toks):
+                            cit_hygiene_ok = False
+                            errors.append(
+                                f"CITATION_ALIAS_SURNAME_MISMATCH: {rel}@citations_verified.{ck} alias prefix {pref!r} "
+                                f"absent from first_author={fa_raw!r} and title (verify PMID/DOI lock match or set "
+                                f"alias_is_senior_or_consortium=True)"
+                            )
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True

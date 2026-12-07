@@ -81,7 +81,7 @@ def main() -> None:
             "datasets_used": "DS_CRYPTIC;DS_BRYCE_APA;DS029_SPILL;DS045_TRAUT;DS031_ZHANG;DS005_BYE;DS_GENCODE_V46_TX;DS_PDB_2Z0D;DS_PDB_1XFD;DS001_COUNTS;DS001_META",
             "tools_and_skills_used": "scripts.phase3b_gates;scripts.provenance_gates;uv-python",
             "reproduced_verified": "yes", "run_timestamp_utc": ts,
-            "summary": "Adjudicated 19 atomic de novo candidates (1 TIER_2_FOCUSED_GATE_FIRST [ATG4B], 8 TIER_3_EXPLORATORY_DISCOVERY [CELF5 top Tier 3, PRUNE2, KALRN, PTPRT, DLGAP1, ELK1, TRAPPC12, PFKP], 3 TIER_4_PARKED_INSUFFICIENT_EVIDENCE [PMX 205, Acetylcysteine, L-Serine], 3 RECLASSIFY_BENCHMARK_OR_BIOMARKER, 4 DROP [4 FALSIFIED_CLINICAL]; 0 KEEP_CORE) and 32 single-contrast evidence rows integrating portfolio-wide primary-source clinical, PK, and CSF hardening + RUN-P3B-004 deep dives.",
+            "summary": "Adjudicated 19 atomic de novo candidates (1 TIER_2_FOCUSED_GATE_FIRST [ATG4B under Retention-Gate Watch], 8 TIER_3_EXPLORATORY_DISCOVERY [CELF5, PRUNE2, KALRN, PTPRT, DLGAP1, ELK1, TRAPPC12, PFKP], 3 TIER_4_PARKED_INSUFFICIENT_EVIDENCE [PMX 205, Acetylcysteine, L-Serine], 3 RECLASSIFY_BENCHMARK_OR_BIOMARKER [CANDIDATE_BIOMARKER], 4 DROP [1 FALSIFIED_CLINICAL, 3 DEPRIORITIZED_TESTED_REGIMEN]; 0 KEEP_CORE) and 32 single-contrast evidence rows integrating primary-source clinical, PK, CSF, and structural hardening + RUN-P3B-004 deep dives.",
         },
         {
             "analysis_run_id": "RUN-P3B-004", "phase_batch": "Phase3B_DeNovo_Discovery",
@@ -90,7 +90,7 @@ def main() -> None:
             "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT;DS_BRYCE_APA;DS003_PB;DS_EDIN_PB;DS031_ZHANG;DS_GC_REF;DS_PDB_2Z0D",
             "tools_and_skills_used": "alphagenome-single-variant-analysis;opentargets-database;gtex-database;chembl-database;uniprot-database;literature-search-openalex;tooluniverse-gene-liability;biomolecular-structure-viewer;uv-python",
             "reproduced_verified": "yes", "run_timestamp_utc": ts,
-            "summary": "Targeted deep dive: KALRN MANE KALRN-226 Intron-53 / Kalirin-12/DuET isoform fix + AlphaGenome-predicted rs2173852 76.18x 5'SS collapse + Open Targets v4 0-ALS-GWAS check; NYGC neuronal-mass-residualized mn_neur_z tSTMN2 benchmark + ALS-SOD1/FUS negative control; ATG4B PDB 2Z0D/ChEMBL analysis; PRUNE2 Exon 11-12 / 9-bp & 34-bp exon analysis; ELK1 6-cohort ST7 ChIP-Atlas HeLa null.",
+            "summary": "Targeted deep dive: KALRN MANE KALRN-226 Intron-53 / Kalirin-12/DuET isoform fix + AlphaGenome-predicted rs2173852 76.18x 5'SS collapse + Open Targets v4 0-ALS-GWAS check; NYGC neuronal-mass-residualized mn_neur_z tSTMN2 benchmark + ALS-SOD1/FUS negative control; ATG4B PDB 2Z0D/ChEMBL analysis; PRUNE2 MANE Exon 12-13 (RefSeq Exon 11-12) / 9-bp & 34-bp exon analysis; ELK1 6-cohort ST7 ChIP-Atlas HeLa null.",
         },
     ]
     runs_fp = REG_DIR / "analysis_runs.csv"
@@ -107,7 +107,7 @@ def main() -> None:
     REP_FP.write_text(md_txt, encoding="utf-8")
 
     sum_obj = {"analysis_run_id": "RUN-P3B-003", "sha_stamp": sha_stamp, "n_candidates": len(cand_rows), "n_sso_intervals": len(sso_rows), "n_evidence": len(ev_rows)}
-    (OUT_DIR / "run_p3b_003_adjudication_summary.json").write_text(json.dumps(sum_obj, indent=2, allow_nan=False), encoding="utf-8")
+    (OUT_DIR / "run_p3b_003_adjudication_summary.json").write_text(json.dumps(sum_obj, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
     for fp in (ev_fp, cand_fp, sso_fp, REP_FP):
         assert not SEQ_GUARD_RE.search(fp.read_text(encoding="utf-8")), f"Biosecurity sequence leak in {fp.name}!"
     print("RUN-P3B-003 OK:", json.dumps(sum_obj, indent=2))
