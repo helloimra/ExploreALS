@@ -1,0 +1,589 @@
+"""Gate tests for scripts/check_work_outputs.py using fresh, phase-explicit synthetic repos."""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+from tests._bootstrap import ensure_paths
+
+ensure_paths()
+
+import check_work_outputs as cwo  # noqa: E402
+from carbon_als.io_guards import (  # noqa: E402
+    build_adversarial_ledger,
+    build_calibration_gate,
+    build_study_design_context,
+    write_work_json,
+)
+
+
+def make_clean_work_repo(
+    tmp_dir: Path,
+    *,
+    phase: str,
+    output_name: str = "wave1_demo.json",
+    script_name: str | None = "01_demo.py",
+    script_src: str = "def main():\n    return True\n",
+    payload_overrides: dict[str, Any] | None = None,
+    lock_pmids: dict[str, Any] | None = None,
+    lock_dois: dict[str, Any] | None = None,
+    lock_ncts: dict[str, Any] | None = None,
+    include_portfolio_csv: bool = False,
+    staging_files: dict[str, str] | None = None,
+    sibling_outputs: dict[str, dict[str, Any]] | None = None,
+) -> tuple[Path, Path, Path | None, dict[str, Any]]:
+    """Build a fresh, clean synthetic workspace passing audit_work_outputs(root, scope='active')."""
+    root = tmp_dir
+    (root / "schemas").mkdir(parents=True, exist_ok=True)
+    pmids = {
+        "34873335": {
+            "title": "Common and rare variant association analyses in amyotrophic lateral sclerosis.",
+            "first_author": "van Rheenen W",
+            "journal": "Nat Genet",
+            "pubdate": "2021 Dec",
+            "year": 2021,
+            "doi": "10.1038/s41588-021-00973-1",
+        }
+    }
+    if lock_pmids:
+        pmids.update(lock_pmids)
+    lock_obj = {"pmids": pmids, "dois": dict(lock_dois or {}), "ncts": dict(lock_ncts or {})}
+    (root / "schemas" / "verified_citations_lock.json").write_text(json.dumps(lock_obj), encoding="utf-8")
+
+    if include_portfolio_csv:
+        (root / "registries").mkdir(parents=True, exist_ok=True)
+        (root / "registries" / "phase4_unified_portfolio.csv").write_text(
+            "accession_id,portfolio_id,gene_or_drug\n"
+            "EALS-007,C007,IL1RL1 / sST2 Decoy Suppression\n"
+            "EALS-012,C012,Perampanel\n",
+            encoding="utf-8",
+        )
+
+    if staging_files:
+        for rel_p, body in staging_files.items():
+            fp = root / "data" / rel_p
+            fp.parent.mkdir(parents=True, exist_ok=True)
+            fp.write_text(body, encoding="utf-8")
+
+    scr_fp: Path | None = None
+    if script_name is not None:
+        scr_fp = root / "work" / phase / "scripts" / script_name
+        scr_fp.parent.mkdir(parents=True, exist_ok=True)
+        scr_fp.write_text(script_src, encoding="utf-8")
+
+    out_dir = root / "work" / phase / "outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_fp = out_dir / output_name
+
+    payload: dict[str, Any] = {
+        "_meta": {
+            "script": script_name or "demo.py",
+            "generated_utc": "2026-12-08T00:00:00Z",
+            "controls_passed": True,
+            "controls_summary": {"synthetic_self_test": True},
+            "strict_rfc8259": True,
+            "has_adversarial_ledger": True,
+        },
+        "controls_passed": True,
+        "study_design_context": build_study_design_context(
+            source_coverage="SYNTH",
+            cohort_arm_reconciliation={"n": 20},
+            preanalytical_and_demographic_asymmetries=["Balanced synthetic arms"],
+            published_benchmark_target="Synthetic benchmark",
+        ),
+        "calibration_gate": build_calibration_gate(
+            synthetic_self_test_passed=True,
+            synthetic_self_test_summary={"passed": True},
+            published_benchmark_passed=True,
+            published_benchmark_summary={"ok": True},
+        ),
+        "status_digest": {
+            "n_genes": 2,
+            "n_citations": 1,
+            "summary": "Clean biological digest citing van Rheenen PMID:34873335.",
+        },
+        "sanity_checks": {"ok": True},
+        "citations_verified": {
+            "vanrheenen2021": {
+                "pmid": "34873335",
+                "doi": "10.1038/s41588-021-00973-1",
+                "title": pmids["34873335"]["title"],
+                "first_author": "van Rheenen W",
+                "journal": "Nat Genet",
+                "pubdate": "2021 Dec",
+                "year": 2021,
+            }
+        },
+        "contradictions_and_exclusions": build_adversarial_ledger(
+            adjusted_nulls=["Synthetic null arm"],
+            opposite_or_companion_arms=["Synthetic companion arm"],
+            unmeasured_denominators=["Synthetic unmeasured stratum"],
+            status_downgrades=["Synthetic hold"],
+        ),
+    }
+    if payload_overrides:
+        payload.update(payload_overrides)
+
+    out_fp.write_text(json.dumps(payload), encoding="utf-8")
+
+    if sibling_outputs:
+        for sib_name, sib_over in sibling_outputs.items():
+            sib_doc = copy.deepcopy(payload)
+            sib_doc.update(sib_over)
+            (out_dir / sib_name).write_text(json.dumps(sib_doc), encoding="utf-8")
+
+    return root, out_fp, scr_fp, payload
+
+
+class TestCoreAndPhase5to8Gates(unittest.TestCase):
+    def test_core_rfc8259_biosecurity_mtime_posctrl_swallowed_error_and_controls(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tr = Path(td)
+            (tr / "src" / "carbon_als").mkdir(parents=True)
+            (tr / "work" / "phase5_pack_c_expansion" / "scripts").mkdir(parents=True)
+            (tr / "work" / "phase5_pack_c_expansion" / "outputs").mkdir(parents=True)
+            dep_py = tr / "src" / "carbon_als" / "dummy_mod.py"
+            dep_py.write_text("X = 1\n", encoding="utf-8")
+            scr_py = tr / "work" / "phase5_pack_c_expansion" / "scripts" / "99_demo.py"
+            scr_py.write_text("from carbon_als.dummy_mod import X\nOUT_FP = 'v15_followup_demo.json'\n", encoding="utf-8")
+            out_fp = tr / "work" / "phase5_pack_c_expansion" / "outputs" / "v15_followup_demo.json"
+            out_fp.write_text(
+                json.dumps(
+                    {
+                        "summary_table": [{"role": "CANON_5SS_POSCTRL", "polarity_mn": "DISRUPTS_EXISTING_OR_CANONICAL_SPLICING", "mn_canon_pct": -95.0}],
+                        "intervals": [{"interval_id": "chr1:1-20(+)", "on_target_0mm_self_hits": 1, "premRNA_0mm": 0, "offtarget_safety_status": "PASS_CLEAN_GE2MM"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            os.utime(dep_py, (1000, 1000))
+            os.utime(scr_py, (1000, 1000))
+            os.utime(out_fp, (2000, 2000))
+            ok_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True)
+            self.assertTrue(ok_rep["passed"], ok_rep)
+
+            # Stale dependency under strict_mtime
+            os.utime(dep_py, (3000, 3000))
+            st_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True)
+            self.assertTrue(any("STALE_OUTPUT" in e for e in st_rep["errors"]), st_rep["errors"])
+            os.utime(dep_py, (1000, 1000))
+
+            # Non-RFC8259 NaN
+            out_fp.write_text('{"x": NaN}', encoding="utf-8")
+            self.assertTrue(any("INVALID_RFC8259_JSON" in e for e in cwo.audit_work_outputs(tr, scope="active")["errors"]))
+
+            # Biosecurity leak (>=15-nt assembled dynamically)
+            out_fp.write_text(json.dumps({"leak": "ACGT" * 4}), encoding="utf-8")
+            self.assertTrue(any("BIOSECURITY_HIT" in e for e in cwo.audit_work_outputs(tr, scope="active")["errors"]))
+
+            # Misclassified POSCTRL & masked 0mm off-target
+            out_fp.write_text(
+                json.dumps(
+                    {
+                        "summary_table": [{"role": "CANON_5SS_POSCTRL", "polarity_mn": "GAINS_CRYPTIC_SPLICE_SITE_OR_JUNCTION", "mn_canon_pct": None}],
+                        "intervals": [{"interval_id": "chr1:1-20(-)", "on_target_0mm_self_hits": 0, "premRNA_0mm": 1, "offtarget_safety_status": "CAUTION"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertGreaterEqual(len(cwo.audit_work_outputs(tr, scope="active")["errors"]), 4)
+
+            # Swallowed error key + BH-FDR < p
+            out_fp.write_text(
+                json.dumps({"stratum_a": {"error": "Stratum not found"}, "stats": {"G1": {"covariate_adjusted_nominal_p": 0.051, "q_bh_ws3": 0.049}}}),
+                encoding="utf-8",
+            )
+            rec_errs = cwo.audit_work_outputs(tr, scope="active")["errors"]
+            self.assertTrue(any("SWALLOWED_ERROR_KEY" in e for e in rec_errs) and any("BH_FDR_LESS_THAN_P" in e for e in rec_errs))
+
+            # controls_passed=False
+            write_work_json(out_fp, {"ok": 1}, script="99_demo.py", controls_passed=False)
+            self.assertTrue(any("CONTROLS_FAILED" in e for e in cwo.audit_work_outputs(tr, scope="active")["errors"]))
+
+    def test_phase6_wave2_wave4_ast_and_structural_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase6_post_v20",
+                output_name="cp6_demo.json",
+                script_name="06_demo.py",
+                script_src="def f(df):\n    row0 = df.iloc[0]\n    return df[['A', 'B']]\n",
+            )
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "import pandas as pd\ndef f(df):\n    a = pd.read_csv('x.tsv', usecols=[1, 2])\n"
+                "    b = df.iloc[:, 1:4]\n    controls = {'hard': True}\n    try:\n        return a, b, controls\n    except Exception:\n        pass\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(payload)
+            bad["q8_rows"] = [{"interval_id": "chr1:1-18(+)", "offtarget_status_v060": "PASS", "gggenome_max_mm_queried": 0, "premRNA_1mm_sense_genes": 0}]
+            bad["sanity_checks"] = {"loo": {"lrt_p": 0.0}, "apms": {"pd_log2_ratio": 99.0}}
+            bad["status_digest"]["note"] = "Rule 8 check passed"
+            bad["citations_verified"] = {"paper1": {"title": "Missing ID"}}
+            del bad["contradictions_and_exclusions"]
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "POSITIONAL_USECOLS_INT",
+                "POSITIONAL_ILOC_COL_INDEX",
+                "SILENT_EXCEPT_PASS",
+                "HARDCODED_TRUE_CONTROL",
+                "INTERVAL_MISSING_BIOPHYSICS",
+                "CENSORED_1MM_ZERO_LEAK",
+                "MISSING_ADVERSARIAL_LEDGER",
+                "ROUNDED_P_ZERO_UNDERFLOW",
+                "NUMERIC_SENTINEL_LEAK",
+                "MISSING_VERIFIED_CITATIONS",
+                "DIGEST_WORKFLOW_JARGON",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase7_and_phase8_hygiene_vif_zero_var_citation_and_epistemic_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(Path(td), phase="phase8_post_v22", output_name="cp4_demo.json", script_name="04_demo.py")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            assert scr_fp is not None
+            scr_fp.write_text("def f(w):\n    w(controls_summary={'ok': True})\n", encoding="utf-8")
+            bad = copy.deepcopy(payload)
+            bad["contradictions_and_exclusions"] = {"bespoke_key": ["bad"]}
+            bad["citations_verified"] = {"c1": {"title": "Wrong &lt;i&gt;title&lt;/i&gt;", "pmid": "34873335", "journal": None}}
+            bad["leaked_html"] = "Role of <i>SOD1</i> &lt;i&gt;SLCO1A2&lt;/i&gt; DDR \\<1 p==0.9203"
+            bad["bad_ols"] = {"status": "OK", "max_vif": 5.42, "beta": -1.2, "p_value": 0.04}
+            bad["bad_welch"] = {"diff_mean": 2.5, "p_welch": 1.0}
+            bad["bad_repr"] = "{'publisher': 'medRxiv'}"
+            bad["bad_times"] = "<2.0 \u2a09 10-16"
+            bad["bad_stray_cit"] = "Unlocked PMID:40349717 and NCT98765432"
+            bad["panel_8rows"] = [{"gene": f"G{i}", "dead_col": None, "val": float(i)} for i in range(8)]
+            bad["status_digest"]["epistemic_decision"] = "KEEP_EXPLORATORY_UNPROVEN"
+            bad["status_digest"]["verdict"] = "MONOTHERAPY_CONTRAINDICATED_TEST"
+            bad["guise_bad"] = {"G1": {"stages": {"S": {"neg_log10_p": 0.0, "p_value": 1.0}}}, "G2": {"stages": {"S": {"neg_log10_p": 0.0, "p_value": 1.0}}}}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "HARDCODED_TRUE_CONTROL",
+                "NON_CANONICAL_ADVERSARIAL_LEDGER",
+                "CITATION_TITLE_LOCK_MISMATCH",
+                "CITATION_HTML_ENTITY_LEAK",
+                "CITATION_MISSING_JOURNAL",
+                "HTML_ENTITY_LEAK",
+                "RAW_HTML_TAG_LEAK",
+                "ESCAPED_CTGOV_MARKDOWN_LEAK",
+                "DOUBLE_EQUALS_FORMAT_LEAK",
+                "VIF_GE_5_UNBLOCKED",
+                "SEPARATED_ZERO_VAR_PWELCH_ONE",
+                "RAW_PYTHON_REPR_LEAK",
+                "ALL_NULL_EMITTED_COLUMN",
+                "UNLOCKED_CITATION_IN_JSON",
+                "UNPROVEN_CONTRADICTS_FALSIFIED_VERDICT",
+                "CENSORED_ZERO_NEG_LOG10_P_AS_RAW_P",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+
+class TestPhase9to15DurableGates(unittest.TestCase):
+    def test_phase9_and_phase10_scientific_and_xml_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase10_v25",
+                output_name="cp3a_demo.json",
+                lock_pmids={"28388050": {"title": "Retracted", "journal": "J", "retracted": True, "retraction_notice_pmid": "30717590"}},
+            )
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            bad = copy.deepcopy(payload)
+            bad["calibration_gate"]["published_benchmark_summary"]["synthetic_self_test"] = True
+            bad["bad_rank"] = "Linked to EALS-030 (SARM1 #4)"
+            bad["bad_retracted"] = "Based on PMID:28388050"
+            bad["foo_primary_xml"] = {"citation": "Unopened XML"}
+            bad["nbsp_tbl"] = {"Triton\u00a0X": "val\u00a0x"}
+            bad["bad_conc"] = {"ponpc_degs_spearman_p": 0.086, "ponpc_degs_same_sign_pct": 29.1, "concordance_gate_passed": True}
+            bad["bad_med"] = {"non_basic_pka_warning": "NON_BASIC_MOLECULE_PKA_BASE_MISMATCH"}
+            bad["bad_none_prose"] = "Trial p=None and BA9=None"
+            bad["status_digest"]["n_program_label_mismatches"] = 1
+            bad["status_digest"]["summary"] = "CP-2 Wave 2 v2 remediation Gate-0 Gate C2"
+            bad["sanity_checks"]["pmids_with_errata"] = {"34873335": ["99999999"]}
+            bad["contradictions_and_exclusions"]["adjusted_nulls"] = []
+            bad["contradictions_and_exclusions"]["opposite_or_companion_arms"] = []
+            bad["panel_rows"] = [{"gene": f"G{i}", "muscle_detected": False} for i in range(5)]
+            bad["corr_check"] = {"rho": 1.0, "p": 0.0, "p_kruskal": 0.0}
+            bad["vif_check"] = {"status": "BLOCKED_HIGH_VIF", "max_vif": 999999.0, "beta": None, "p_value": None}
+            bad["cojo_block"] = {"ld_adjusted_ivw_unconditioned": {"se_fe": 0.05}, "ld_adjusted_ivw_cond_X": {"se_fe": 0.03}}
+            bad["ag_window"] = {"worst_canonical_rel_pct": 0.0, "wt_safety_pass_lt_5pct": True}
+            bad["stub_xml"] = {"xml_scope": "ABSTRACT_STUB_XML", "has_body_tag": False, "file_bytes": 500, "claimed_fulltext": True}
+            bad["pdb_audit"] = {"organisms_detected": ["_entity_src_gen.pdbx_gene_src_ncbi_taxonomy_id"]}
+            bad["gnomad_row"] = {"gene": "SBF1", "chromosome": "nan"}
+            bad["gene_liability_panel"] = [{"gene": f"G{i}", "dimensions": {"dim3_gtex": {"points": None}}} for i in range(5)]
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "SYNTHETIC_KEY_IN_PUBLISHED_BENCHMARK",
+                "HARDCODED_PORTFOLIO_RANK_IN_WORK_JSON",
+                "RETRACTED_CITATION_UNFLAGGED",
+                "UNVERIFIED_PRIMARY_XML_BLOCK",
+                "NBSP_UNICODE_LEAK",
+                "CONCORDANCE_GATE_POLARITY_BUG",
+                "NON_BASIC_PKA_BASE_MISMATCH",
+                "PROSE_NONE_INTERPOLATION_LEAK",
+                "PROGRAM_LABEL_MISMATCH_UNRESOLVED",
+                "ERRATUM_PMID_UNLOCKED",
+                "EMPTY_ADVERSARIAL_BUCKET",
+                "ALL_FALSE_BOOLEAN_JOIN_COL",
+                "EXACT_ZERO_PVAL_FIELD",
+                "LARGE_NUMERIC_VIF_SENTINEL",
+                "COJO_CONDITIONAL_SE_SHRINKAGE",
+                "ALPHAGENOME_CLAMPED_ZERO_MISSING_SIGNED_RANGE",
+                "XML_ABSTRACT_STUB_CLAIMED_FULLTEXT",
+                "STATUS_DIGEST_WORKFLOW_TOKEN_LEAK",
+                "LITERAL_NAN_OR_NONE_STRING",
+                "HIGH_NULLNESS_SCORING_DIMENSION",
+                "MMCIF_RAW_TAG_IN_ORGANISM",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase11_and_phase12_ballot_nested_preprint_perm_and_panel_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase12_v27_execution",
+                output_name="wave4_test.json",
+                script_name="04b_ballot_test.py",
+                lock_pmids={"99999999": {"title": "Orphan", "first_author": "Orphan X", "journal": "Cell", "pubdate": "2025 May"}},
+                lock_dois={"10.1016/j.demo.2025.0001": {"title": "Abs1", "first_author": "Fung I", "journal": "Immuno", "year": "2025"}},
+                lock_ncts={"NCT03174938": {"title": "BioFINDER"}},
+            )
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            assert scr_fp is not None
+            scr_fp.write_text(
+                'citations_verified = {"PMID:34873335": {"pmid": "34873335", "title": "Hard"}}\n'
+                "def build_ballot_rows(rows):\n    return [r for r in rows if r['gene'] != 'EHMT2' and (lambda g: g == 'CFAP410')(r['gene'])]\n"
+                "def main():\n    return 'all 5 FDR-passing genes H4=0.876 p=1.26e-7'\n",
+                encoding="utf-8",
+            )
+            nested_scr = root / "work" / "phase12_v27_execution" / "sub" / "nested.py"
+            nested_scr.parent.mkdir(parents=True, exist_ok=True)
+            nested_scr.write_text("x = 1\n", encoding="utf-8")
+            nested_out = root / "work" / "phase12_v27_execution" / "sub" / "outputs" / "nested.json"
+            nested_out.parent.mkdir(parents=True, exist_ok=True)
+            nested_out.write_text("{}", encoding="utf-8")
+
+            bad = copy.deepcopy(payload)
+            bad["orphan_table"] = [{"gene": f"G{i}", "gtex_concordance_note": "EXACT (-31.0%)", "rel_diff_pct": -31.0, "snrna_summary": {}} for i in range(4)]
+            bad["citations_verified"]["vanrheenen2021"]["pubdate"] = None
+            bad["citations_verified"]["vanrheenen2021"]["doi"] = ""
+            bad["citations_verified"]["DOI:10.1016/j.demo.2025.0001"] = {"doi": "10.1016/j.demo.2025.0001", "title": "Abs1", "first_author": None, "journal": "Immuno", "year": "2025"}
+            bad["citations_verified"]["PMID:99999999"] = {"pmid": "99999999", "title": "Orphan", "first_author": "Orphan X", "journal": "Cell", "pubdate": "2025 May", "doi": "10.1000/o"}
+            bad["citations_verified"]["PMC11850491"] = {"pmcid": "PMC11850491", "doi": "10.1007/s40263-024-01155-3", "title": "Perucca", "first_author": "Perucca E", "journal": "CNS Drugs", "pubdate": "2025 Mar", "year": 2025}
+            bad["structures"] = {"22SB": {"pharmacology_verified": {"functional_polarity": "KV7_BLOCKER", "primary_pmid": ""}}}
+            bad["pmc_fulltext_details"] = {"PMC1": {"accessions_in_xml": ["NCT03174938"]}, "PMC2": {"accessions_in_xml": ["NCT03174938"]}}
+            bad["papers"] = [{"journal": "bioRxiv", "pub_types": ["Preprint"], "is_preprint": False}]
+            bad["trials"] = [{"modality_class": "THERAPEUTIC_DRUG_ALS", "ctgov_live": {"study_type": "OBSERVATIONAL"}, "eu_ctis_live": {"temporary_halt_count": 9, "temporary_halts": [{}]}}]
+            bad["contrast_perm"] = {"exact_permutation_min_p": 0.2, "genes": {"UNC13A": {"exact_perm_p": 0.1}}}
+            bad["zero_p"] = {"descriptive_pooled_reads_fisher_p_ge_1e300": 0.0}
+            bad["cross_wave_join"] = [{"gene": f"G{i}", "wave_c_summary": {"pure_iMN": True, "n_replicated_arms": None}} for i in range(5)]
+            bad["panel_results"] = {"NON_GENE_HYPOTHESIS": {"detected": False}}
+            bad["cohort_primary"] = {"ols_hc3_bcsfb_effect": {"status": "BLOCKED_RANK_DEFICIENT"}}
+            bad["cross_cohort_transfer_and_specificity"] = {"iid_gaussian_noise_negative_control_auc": 0.99, "transfer_to_b": {"auc_predicting_out": 0.85}}
+            bad["status_digest"]["summary"] = "G2E3 undetected in 0/6 cohorts; hallucinated DOI:10.1093/brain/awag062 and PMID:34873335."
+            bad["gene_liability_5dim"] = {"gene": "SETD5", "modality_assumed": "steric_splice_rescue_sso", "rubric_mode": "LOF_INHIBITION_RUBRIC", "liability_score_0_100": 75.0}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "HARDCODED_CANDIDATE_BALLOT_BRANCH",
+                "HARDCODED_CITATIONS_VERIFIED_DICT",
+                "HARDCODED_STAT_IN_SYNTHESIS_SCRIPT",
+                "NESTED_PHASE_SCRIPT_BYPASS",
+                "NESTED_PHASE_OUTPUT_BYPASS",
+                "CONCORDANCE_LABEL_DRIFT_MISMATCH",
+                "ALL_EMPTY_NESTED_DICT_COLUMN",
+                "CITATION_MISSING_PUBDATE",
+                "CITATION_MISSING_DOI",
+                "CITATION_DOI_INCOMPLETE_METADATA",
+                "UNCITED_ORPHAN_CITATION",
+                "NON_PREPRINT_JOURNAL_CITATION_MISSING_PMID",
+                "PDB_POLARITY_UNVERIFIED_CITATION",
+                "SHARED_COHORT_OVERLAP_UNLOGGED",
+                "PUBMED_PREPRINT_MISCLASSIFIED",
+                "OBSERVATIONAL_TRIAL_MISCLASSIFIED_INTERVENTIONAL",
+                "SAFETY_ARRAY_TRUNCATION_DETECTED",
+                "PERM_P_BELOW_MIN_FLOOR",
+                "LITERAL_ZERO_PVALUE_UNDERFLOW",
+                "ALL_NULL_NESTED_SUBFIELD",
+                "NON_GENE_SENTINEL_IN_GENE_PANEL",
+                "SILENT_BLOCKED_PRIMARY_OLS",
+                "TAUTOLOGICAL_TRANSFER_MISSING_NOISE_NULL",
+                "DOUBLE_NEGATIVE_DETECTION_PHRASE",
+                "INLINE_DOI_UNVERIFIED_OR_MISMATCH",
+                "SPLICE_RESCUE_MISSCORED_AS_LOF_LIABILITY",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase13_to_phase15_durable_gates_including_wave5_license_firewall(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase15_unmined_modalities",
+                output_name="wave5_synthesis_demo.json",
+                script_name="05a_wave5_synthesis_and_ballot.py",
+                include_portfolio_csv=True,
+                lock_pmids={"32884139": {"title": "KCNQ2", "first_author": "Li X", "journal": "Cell Res", "pubdate": "2021 Jan"}},
+                staging_files={
+                    "expansion_2026_12_p15/PHASE15_STAGING_MANIFEST.csv": "file\na\n",
+                    "expansion_2026_12_p15/f1.tsv": "x\n1\n",
+                    "expansion_2026_12_p15/f2.tsv": "x\n2\n",
+                    "expansion_2026_12_p15/wave3/f3.xml": "<doc/>",
+                },
+                sibling_outputs={
+                    "wave3_sib.json": {
+                        "screen_inventory": [{"screen_id": "bad_screen_nc", "pmid": "99999999", "is_non_cc_by_nc_or_nd": True}],
+                        "staged_oa_pmc_xml_audit": {"study_nc_PMC7777777.xml": {"is_non_cc_by_nc_or_nd": True}},
+                    }
+                },
+                payload_overrides={
+                    "license_firewall": {
+                        "n_staged_files_on_disk_total": 3,
+                        "n_non_cc_by_local_only_quarantines": 2,
+                        "non_cc_by_local_only_quarantines": [
+                            {"asset_key": "w3:bad_screen_nc", "study_or_asset": "bad_screen_nc"},
+                            {"asset_key": "w4:study_nc_PMC7777777.xml", "study_or_asset": "study_nc_PMC7777777.xml"},
+                        ],
+                    }
+                },
+            )
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def fetch_pages(api_fn):\n    cursor = 0\n    while cursor < 200:\n        batch = api_fn(cursor)\n        cursor += 100\n"
+                "def run(sm, y, X, art, rec, w4b, tmem_res, urgent_erratum_required, n_t12_direct):\n"
+                '    doi_x = rec.get("doi") or "10.1038/s41586-020-2703-0"\n'
+                '    res = sm.OLS(y, X).fit(cov_type="HC3")\n'
+                "    per_track_ok = True and True and False or True\n"
+                '    adv = build_adversarial_ledger(adjusted_nulls=["Null (p=0.68-1.0)."])\n'
+                '    ids = art.findall(".//PubmedData/ArticleIdList/ArticleId")\n'
+                '    note = f"Calibration {w4b[\'n_pass\']}/{w4b[\'n_pass\']} controls"\n'
+                "    assert tmem_res['eligible'] is False\n"
+                "    controls = {'urgent_bad': urgent_erratum_required is False and n_t12_direct == 0}\n"
+                "    return doi_x, res, per_track_ok, adv, ids, note, controls\n"
+                "def render_ballot_markdown(rows):\n"
+                "    lines = []\n"
+                "    for r in rows:\n"
+                '        lines.append(f"| {r[\'gene\']} | {\'; \'.join(r[\'opposite_flags\'][:2])} | {r[\'sha256\'][:12]} |")\n'
+                '    return "\\n".join(lines)\n'
+                "def _run_synthetic_self_tests():\n    return {'ok': (0.045 < 2.0)}\n",
+                encoding="utf-8",
+            )
+            (scr_fp.parent / "01_wave1_analysis.py").write_text(
+                'def main():\n    return {"eals053_synthesis": {"note": "High TPSA=146.35 blocks BBB."}}\n',
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(payload)
+            bad["genes"] = {"BAD_NULL": {"detected": True, "als_vs_ctrl_l2fc": None, "als_vs_ctrl_p": None}}
+            bad["mojibake_row"] = {"Trait": "ALS\u00ac\u2020", "nan": None}
+            bad["models"] = {"SNAP25": {"status": "BLOCKED_RANK_DEFICIENT", "beta_case": 0.0, "p_hc3": 1.0}}
+            bad["myeloid_panel"] = {g: {"within_patient": {"exact_signflip_p": 0.05}} for g in ("G1", "G2", "G3", "G4", "G5", "G6")}
+            bad["curated_watch_items"] = [{"record_id": "P1", "verified_finding": "Diamagnetic (|chi_dia|) shift."}]
+            bad["status_digest"]["summary"] = "Excluded IL1RL1 (EALS-012); trigger 4-to-5x shunting (+237% to +418%); fails 0/5 controls; PMID:34873335."
+            bad["bad_bh_row"] = {"welch_p": 0.995412, "panel_bh_fdr": 0.995410}
+            bad["bad_small_sp"] = {"n_proteins": 3, "spearman_rho": -1.0, "spearman_p": 1e-300}
+            bad["citations_verified"]["feneberg2025"] = {
+                "pmid": "34873335",
+                "pmcid": "6323933",
+                "doi": "10.1038/s41588-021-00973-1",
+                "title": payload["citations_verified"]["vanrheenen2021"]["title"],
+                "first_author": "van Rheenen W",
+                "journal": "Nat Genet",
+                "pubdate": "2021 Dec",
+            }
+            bad["citations_verified"]["kcnq2_7cr2"] = {
+                "pmid": "32884139",
+                "doi": "10.1038/s41586-020-2703-0",
+                "title": "KCNQ2",
+                "first_author": "Li X",
+                "journal": "Cell Res",
+                "pubdate": "2021 Jan",
+            }
+            bad["license_firewall"] = {"n_staged_files_on_disk_total": 2, "n_non_cc_by_local_only_quarantines": 0, "non_cc_by_local_only_quarantines": []}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "FIXED_CURSOR_STRIDE_IN_PAGINATION",
+                "INLINE_FALLBACK_DOI_LITERAL",
+                "HC3_OLS_MISSING_USE_T_TRUE",
+                "AMBIGUOUS_OR_PRECEDENCE_IN_CONTROL_GATE",
+                "STATIC_PROSE_PVALUE_RANGE_LITERAL",
+                "UNSCOPED_PUBMED_ARTICLEID_XPATH",
+                "TAUTOLOGICAL_SELF_DENOMINATOR_IN_SYNTHESIS",
+                "SILENT_TABLE_SLICE_IN_SYNTHESIS",
+                "HARDCODED_STAT_IN_DIGEST_OR_SPEC",
+                "EMPIRICAL_OUTCOME_IN_BALLOT_CONTROL",
+                "VACUOUS_CONSTANT_SYNTHETIC_TEST",
+                "DETECTED_TRUE_ALL_NULL_STATS",
+                "JSON_MOJIBAKE_OR_NAN_KEY",
+                "NON_OK_MODEL_NUMERIC_STAT_LEAK",
+                "UNCORRECTED_MULTI_TARGET_PVAL_PANEL",
+                "UNESCAPED_PIPE_IN_TABLE_CELL_STRING",
+                "ACCESSION_GENE_MISMATCH_IN_WORK_JSON",
+                "FOLD_PCT_ARITHMETIC_MISMATCH",
+                "DOUBLE_NEGATIVE_DETECTION_PHRASE",
+                "GENERIC_BH_FDR_MONOTONICITY_VIOLATION",
+                "SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR",
+                "CITATION_ALIAS_SURNAME_MISMATCH",
+                "MALFORMED_PMCID_FORMAT",
+                "UNVERIFIED_DOI_PATCHED_ONTO_LOCKED_PMID",
+                "SYNTHESIS_LICENSE_FIREWALL_DISK_DRIFT",
+                "SYNTHESIS_LICENSE_FIREWALL_MISSING_QUARANTINE",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase_version_gating_boundaries(self) -> None:
+        """Verify explicit phase-threshold boundaries: Phase 6 cp3 vs cp4, Phase 7/8/9 null-table min rows (20/8/4), and archived scope."""
+        # 1. Phase 6 cp3_* does NOT require adversarial ledger, whereas cp4_* DOES
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(Path(td), phase="phase6_post_v20", output_name="cp3_early.json", script_name="03_early.py")
+            p_no_adv = copy.deepcopy(payload)
+            del p_no_adv["contradictions_and_exclusions"]
+            out_fp.write_text(json.dumps(p_no_adv), encoding="utf-8")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+            out_fp.unlink()
+            (out_fp.parent / "cp4_late.json").write_text(json.dumps(p_no_adv), encoding="utf-8")
+            errs_cp4 = cwo.audit_work_outputs(root, scope="active")["errors"]
+            self.assertTrue(any("MISSING_ADVERSARIAL_LEDGER" in e for e in errs_cp4), errs_cp4)
+
+        # 2. ALL_NULL table thresholds: Phase 7 >= 20, Phase 8 >= 8 (ALL_NULL_EMITTED_COLUMN), Phase 9 >= 4 (ALL_NULL_SMALL_REGRESSION_TABLE)
+        for phase_dir, n_pass, n_fail, null_col, expected_tag in (
+            ("phase7_post_v21", 19, 20, "dead_metric", "ALL_NULL_EMITTED_COLUMN"),
+            ("phase8_post_v22", 7, 8, "dead_metric", "ALL_NULL_EMITTED_COLUMN"),
+            ("phase9_post_v23", 3, 4, "beta_case", "ALL_NULL_SMALL_REGRESSION_TABLE"),
+        ):
+            with tempfile.TemporaryDirectory() as td:
+                root, out_fp, _, payload = make_clean_work_repo(Path(td), phase=phase_dir, output_name="cp2_thr.json", script_name="02_thr.py")
+                p_ok = copy.deepcopy(payload)
+                p_ok["tbl"] = [{"gene": f"G{i}", null_col: None, "ok": float(i)} for i in range(n_pass)]
+                out_fp.write_text(json.dumps(p_ok), encoding="utf-8")
+                self.assertFalse(any(expected_tag in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]), f"{phase_dir} n={n_pass}")
+
+                p_bad = copy.deepcopy(payload)
+                p_bad["tbl"] = [{"gene": f"G{i}", null_col: None, "ok": float(i)} for i in range(n_fail)]
+                out_fp.write_text(json.dumps(p_bad), encoding="utf-8")
+                self.assertTrue(any(expected_tag in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]), f"{phase_dir} n={n_fail}")
+
+        # 3. _pass2_ scripts are exempted from Phase 13+ prose-literal AST linting
+        with tempfile.TemporaryDirectory() as td:
+            root, _, _, _ = make_clean_work_repo(
+                Path(td),
+                phase="phase13_pre_dec15",
+                output_name="wave1_p2.json",
+                script_name="_pass2_audit.py",
+                script_src="status_digest = {'summary': 'Hardcoded p=0.032 across all 5 cohorts'}\n",
+            )
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+
+
+if __name__ == "__main__":
+    unittest.main()

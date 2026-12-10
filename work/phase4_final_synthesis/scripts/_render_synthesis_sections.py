@@ -86,7 +86,7 @@ def build_exec_and_transition_md(
     ]
     c019_hc = by_id_exec["C019"]["unsolved_hurdle_count"]
     notes = {
-        "Tier_1_White_Space_Core": f"`C013` -> SOC benchmark; `C015` (`chr14q12` `SCFD1/G2E3`) & `C023` (`YKT6` `p.Tyr64Cys`) -> `TIER_3`; `C016` (glial iron) & `C019` (`{c019_hc}`-hurdle Arm B `JAK1`/`TYK2`; Arm A Baricitinib retired on CNS PK/VTE) -> `TIER_4_PARKED`",
+        "Tier_1_White_Space_Core": f"`C013` -> SOC benchmark; `C015` (`chr14q12` `SCFD1/G2E3`) & `C023` (`YKT6` `p.Tyr64Cys`) -> `TIER_3`; `C016` (glial iron) & `C019` (`{c019_hc}`-hurdle Arm B `TYK2`-selective vs dual `TYK2`/`JAK1`; Arm A Baricitinib retired on CNS PK/VTE) -> `TIER_4_PARKED`",
         "Tier_2_Crowded_Clinical_Benchmarks_And_Combinatorial_Anchors": "`C001` (`UNC13A #2`, `#1`) & `C002` (`STMN2 #2`, `#2`) retained as top `KEEP_CORE` (`TIER_2` Stage 2 multiplex anchors; standalone 1-plex crowded)",
         "Tier_3_Subtype_Restricted_Class_Caution_Or_Safety_Hold": "`C017` -> candidate CSF staging biomarker (`rs3831317` KO null, `GPNMB` protective); `C018` (`C1q` IT watchlist) -> `TIER_3`; `C020` (pulsed PIKfyve) -> `TIER_4_PARKED`; `C021` -> `DROP`",
         "Tier_4_Exploratory_Mechanistic_Comparators": f"`C006` (`KCNQ2` exon-5 SSO) -> `KEEP_CORE` (`TIER_2` `#3`); `C007` (`TIER_3` `#{il1rl1_rk}` Deep-Dive), `C022` (`DNAJB2` Mendelian chaperone, `TIER_3`), `C014` (`TIER_3`), `C005` (companion); `C010` (`Ropinirole`) -> `DROP` (`DEPRIORITIZED_TESTED_REGIMEN`)",

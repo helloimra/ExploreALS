@@ -39,6 +39,7 @@ SUBNODE_TSA: dict[str, str] = {
 
 VERDICT_LABELS: dict[str, str] = {
     "KEEP_EXPLORATORY_UNPROVEN": "Keep · Exploratory",
+    "KEEP_EXPLORATORY_UNPROVEN (DEEP/PAN SCFD1 KNOCKDOWN FALSIFIED_PK_SAFETY)": "Keep · Exploratory (Deep KD Excluded)",
     "KEEP_EXPLORATORY_UNPROVEN (LEAD SUB-NODE)": "Keep · Exploratory (Primary Target)",
     "KEEP_EXPLORATORY_UNPROVEN (C9-ASYM CLAIM REFUTED)": "Keep · Exploratory (C9orf72-Asymmetry Refuted)",
     "KEEP_EXPLORATORY_UNPROVEN_PRIMARY_SUBNODE": "Keep · Exploratory (Primary Subunit)",
@@ -55,7 +56,7 @@ VERDICT_LABELS: dict[str, str] = {
 
 COLONLESS_VERDICT_PROSE: dict[str, str] = {
     "KEEP_EXPLORATORY_UNPROVEN_PRIMARY_SUBNODE": (
-        "Retained as primary EALS-014 nuclear-envelope surveillance subunit requiring titrated <=35–50% knockdown or selective SUN1-CHMP7 nuclear-import blockade."
+        "Retained as primary EALS-014 nuclear-envelope surveillance subunit favoring selective SUN1-CHMP7 nuclear-import blockade over pan-CHMP7 knockdown ASOs, given post-mitotic human i3Neuron CRISPRi knockdown survival impairment (-3.5625 / -4.291, Tian 2021 PMID:34031600)."
     ),
     "KEEP_EXPLORATORY_UNPROVEN_SECONDARY_SUBUNIT": (
         "Evaluated separately with CHMP7 retained as sole primary target: pan-allele CHMP2B knockdown carries high neuronal ANXA11 membrane-repair and autophagy liability, restricting any exploratory comparator to 1-based Exon-6 3'-UTR (sparing c.532-1G)."
@@ -66,6 +67,7 @@ PREFIX_REPLACEMENTS = (
     ("HIGH_LIABILITY_FOR_COMPLETE_ABLATION:", "High liability for complete ablation:"),
     ("PARALOG_COMPENSATED_IN_MITOSIS_BUT_NEURONAL_REPAIR_AND_AUTOPHAGY_REQUIRED:", "Paralog-compensated in mitosis, neuronal repair & autophagy required:"),
     ("INTRATHECAL_ASO_PARTIAL_LOWERING_OR_NUCLEAR_IMPORT_BLOCKADE:", "Intrathecal ASO partial lowering or nuclear-import blockade:"),
+    ("SUN1_CHMP7_NUCLEAR_IMPORT_BLOCKADE_PRIMARY_PAN_KD_ASO_DEMOTED:", "Selective SUN1-CHMP7 nuclear-import blockade prioritized over pan-CHMP7 knockdown ASO:"),
     ("SUBUNIT_SELECTIVE_EXPLORATORY_PARTIAL_ASO:", "Subunit-selective exploratory partial ASO:"),
 )
 

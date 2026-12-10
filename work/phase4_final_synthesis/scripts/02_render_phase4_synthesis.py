@@ -41,6 +41,7 @@ from _updates_tab_js import UPDATES_TAB_JS  # noqa: E402
 from _replication_payload_builder import build_replication_payloads  # noqa: E402
 from _replication_sandboxes_js import REPLICATION_SANDBOXES_JS  # noqa: E402
 from _replication_tab_js import REPLICATION_TAB_JS  # noqa: E402
+from _trials_tab_js import TRIALS_TAB_JS  # noqa: E402
 from carbon_als.accessions import PRIMARY_SYMBOL_AND_ALIASES, legacy_to_accession, translate_legacy_tokens_in_prose  # noqa: E402
 import tempfile  # noqa: E402
 
@@ -240,11 +241,24 @@ def main() -> None:
     ovl_rows = _read_csv("cohort_overlap_map.csv")
     upd_rows = _read_csv("living_evidence_updates.csv")
     trials_rows = _read_csv("clinical_trials_ledger.csv")
+    tr_sum_fp = ROOT / "cache" / "api_snapshots" / "ctgov_brief_summaries.json"
+    tr_summaries: dict[str, str] = (
+        json.loads(tr_sum_fp.read_text(encoding="utf-8")).get("summaries", {})
+        if tr_sum_fp.is_file()
+        else {}
+    )
+    intl_fp = ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json"
+    js_intl_trials: list[dict] = (
+        json.loads(intl_fp.read_text(encoding="utf-8")).get("trials", [])
+        if intl_fp.is_file()
+        else []
+    )
     js_trials = [
         {
             "nct": t["nct_id"],
             "btl": t.get("brief_title", t["official_title"]),
             "ttl": t["official_title"],
+            "bsum": tr_summaries.get(t["nct_id"], ""),
             "st": t["overall_status"],
             "ph": t["phases"],
             "enr": t["enrollment"],
@@ -293,9 +307,9 @@ def main() -> None:
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-001", "RUN-P4-002"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016", "RUN-P4-001", "RUN-P4-002"}
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-12-07T18:00:10Z"])
+    p4_2_ts = max([*_p4_up_ts, "2026-12-10T07:10:10Z"])
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     p4_r2 = {
@@ -305,7 +319,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.7.2 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 [with EALS-034 ATG4B under explicit Retention-Gate Watch] plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-040 TRAPPC12 with an explicit Astrocyte Bystander Counter-Screen hurdle and EALS-056/EALS-057, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 836-PMID citation lock, 17th participant-overlap group OVL_OXFORD_AMBROSIA_UK_CSF, long-read isoform and FTLD-TDP splicing audit across CELF5/PRUNE2/TRAPPC12/PFKP, Phase 3 VALOR tofersen CSF GPNMB and PTPRT trajectories, EALS-002 soluble SCG10 lysis caveat, EALS-044 DPP10 parity stop-rule watch, Sheffield CSF redox sign-inversion and outlier audit, and symmetric gating of 10 off-portfolio watches with 0 additions). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.8.0 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 [with EALS-034 ATG4B at 4 hurdles under explicit WT native-TARDBP bystander counter-screen and Retention-Gate Watch] plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-039 PFKP at 5 hurdles, EALS-040 TRAPPC12 with Astrocyte Bystander Counter-Screen, and EALS-015/EALS-014 subunit de-bundling, {t4_cnt} Tier 4 Parked Watchlist including re-scoped EALS-019 TYK2-selective vs dual TYK2/JAK1 at 4 hurdles, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including Dec 2026 863-PMID / 723-DOI citation lock, 18th participant-overlap group Barretto spinal/motor-cortex multiome and Visium plus dual Zenodo 18370646 links, 2025-2026 3D cryo-EM/X-ray structural mechanics, spinal/M1 multiome and CyTOF/TBK1 confounder firewalls, 12-screen iPSC-CNS CRISPR atlas, ENCODE eCLIP and phyloP100way cis-overlay, 11 ALS clinical benchmarks and reconciled EU CTIS/ISRCTN registries, calibrated OpenFDA FAERS/SPL/Wager MPO v1 and 10 harmonized Tier 2/3 PheWAS sign-chains, symmetric gating of 17 off-portfolio targets with 0 additions, and next-cycle priority parity review queued for 6 canonical ALS blindspots). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials, 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]
@@ -346,6 +360,7 @@ def main() -> None:
         f"const DATA_UPDATES = {_safe_json_for_script(js_updates)};",
         f"const DATA_RELEASE_META = {_safe_json_for_script(RELEASE_META)};",
         f"const DATA_TRIALS = {_safe_json_for_script(js_trials)};",
+        f"const DATA_INTL_TRIALS = {_safe_json_for_script(js_intl_trials)};",
     ])
     st = summary["registry_sha12"]
     sha_stamp = (
@@ -366,6 +381,8 @@ def main() -> None:
         stat_rows=stat_rows,
         ds_rows=ds_rows,
         n_trials=len(trials_rows),
+        trials_rows=trials_rows,
+        intl_trials=js_intl_trials,
     )
     html_text = (
         html_head_stamped
@@ -378,6 +395,7 @@ def main() -> None:
         + UPDATES_TAB_JS
         + REPLICATION_TAB_JS
         + REPLICATION_SANDBOXES_JS
+        + TRIALS_TAB_JS
         + EXPLORER_JS_TABS234
     )
     assert not RAW_OLIGO_SEQ_RE.search(html_text) and not GAPPED_OLIGO_RE.search(html_text), "Biosecurity sequence guard failed on HTML!"
@@ -393,7 +411,7 @@ def main() -> None:
         f"exportRegistryBlob json_all out of sync with CITATION.cff ({cff_full} / {exp_bundle_fn})!"
     )
     assert not re.search(
-        r"\bcarbonals\b|\bwiki\b|\bv0\b|\bstream\s+[ab]\b|wave\s+2|\bD003\b|\bD045\b|\bDS045\b|(?<![/a-z0-9_])Phase\s+3A\b|fixing\s+intake",
+        r"\bcarbonals\b|\bwiki\b|(?-i:\bv0\b)|\bstream\s+[ab]\b|wave\s+2|\bD003\b|\bD045\b|\bDS045\b|(?<![/a-z0-9_])Phase\s+3A\b|fixing\s+intake",
         html_text,
         re.IGNORECASE,
     ), "Residual internal nomenclature in Explorer HTML!"

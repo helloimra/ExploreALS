@@ -66,10 +66,11 @@ def _assert_option_c_atomicity(updates: list[dict[str, str]]) -> None:
 def main() -> None:
     _assert_option_c_atomicity(V272_LIVING_UPDATES)
 
-    # 1. Verify schemas/verified_citations_lock.json schema_version is 2.7.2
+    # 1. Verify schemas/verified_citations_lock.json schema_version >= 2.7.2
     cite_fp = SCHEMA_DIR / "verified_citations_lock.json"
     cite_obj = json.loads(cite_fp.read_text(encoding="utf-8"))
-    assert cite_obj.get("schema_version") == "2.7.2", f"Expected citation lock v2.7.2, got {cite_obj.get('schema_version')}"
+    ver_t = tuple(int(x) for x in str(cite_obj.get("schema_version", "0.0.0")).split("."))
+    assert ver_t >= (2, 7, 2), f"Expected citation lock >= 2.7.2, got {cite_obj.get('schema_version')}"
 
     # 2. Idempotently upsert OVL_OXFORD_AMBROSIA_UK_CSF in registries/cohort_overlap_map.csv (preserving existing 16 rows)
     ovl_fp = REG_DIR / "cohort_overlap_map.csv"

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (79 rows, 18 releases).
+"""Clean display projection for Living Research Log entries (87 rows, 19 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,13 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.8.0",
+        "dt": "2026-12-10",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "18 Overlaps · 5 Refinements",
+        "summary": "Reviewed 2025-2026 3D cryo-EM/X-ray structures, spinal and motor-cortex multiomes, 12 human iPSC-CNS CRISPR screens, expression-gated ENCODE eCLIP footprints, 11 ALS clinical trials, reconciled EU CTIS/ISRCTN registries, calibrated OpenFDA FAERS/monotherapy SPL/Wager CNS MPO v1, and bidirectional Open Targets v4 PheWAS across all 57 hypotheses with zero tier, verdict, evidence-basis, or Tier-2 rank changes (0/17 off-portfolio additions). Added the 18th participant-overlap group (Barretto spinal/M1 multiome and Visium), expanded verified citations to 863 PMIDs and 723 DOIs (0 unexpected retractions), excluded deep/pan SCFD1 knockdown in subunit dissection (EALS-015) to decouple non-lethal G2E3, prioritized SUN1-CHMP7 blockade over pan-CHMP7 knockdown (EALS-014), re-scoped the brain-penetrant EALS-019 track to TYK2-selective vs dual TYK2/JAK1 with a reactive-astrocyte counter-screen hurdle, added native-TARDBP wild-type bystander counter-screen hurdles to ATG4B (EALS-034) and PFKP (EALS-039), and queued 6 priority canonical ALS genes for structured next-cycle dossier review.",
+    },
     {
         "tag": "v2.7.2",
         "dt": "2026-12-07",
@@ -137,6 +144,94 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-10-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Eighteenth Overlap Cluster, Citation Ledger at 863 PMIDs, and Local Licensing Firewall",
+        "dlt": ["18 Overlap Groups", "863 PMIDs · 723 DOIs", "80 Files Local-Only"],
+        "tk": "Registered the 18th participant-overlap group uniting Barretto spinal/M1 multiomes and Visium (22 shared donors), linked multi-center Zenodo 18370646 to both Edinburgh and Ulm/DZNE overlap groups, and expanded verified citations to 863 PMIDs and 723 DOIs (0 unexpected retractions). All 80 newly reviewed files, including 11 non-CC-BY or license-restricted assets, remain outside the public redistribution bundle, keeping the 55 core public datasets unchanged.",
+        "plbl": "Prior 17 Overlap Groups & 836-PMID Ledger",
+        "sv": [
+            "Participant-Overlap Expansion (17 to 18 Clusters) and Multi-Center Donor Deduplication",
+            "Verified Citation Ledger (863 PMIDs, 723 DOIs, 226 NCTs) and Local Licensing Firewall",
+        ],
+    },
+    "UPD-2026-12-10-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Calibrated OpenFDA FAERS, Monotherapy SPL, Wager MPO v1, and Tier 2/3 PheWAS Review",
+        "dlt": ["4/4 FAERS Controls", "10 Clean PheWAS Chains", "6 IL2RB +eQTL/+Risk"],
+        "tk": "Calibrated OpenFDA FAERS, monotherapy SPL filtering, and Wager CNS MPO v1 across 19 marketed drugs (clearing Dolutegravir monotherapy boxed warning, noting withdrawn Ezogabine retinal history, and flagging MPA anionic efflux). Bidirectional Open Targets v4 PheWAS resolved 10 clean eQTL/pQTL sign-chains including 6 IL2RB +eQTL/+risk allergic/thyroid/dermatitis monitoring chains on EALS-031 with zero tier changes.",
+        "plbl": "Uncalibrated FAERS & Unharmonized PheWAS",
+        "sv": [
+            "Calibrated FAERS, Monotherapy SPL Filtering, and Wager CNS MPO v1 Across 19 Marketed Drugs",
+            "Bidirectional Open Targets v4 PheWAS Across 30 Gene Subunits (10 Clean Harmonized Sign-Chains)",
+        ],
+    },
+    "UPD-2026-12-10-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Eleven ALS Clinical Benchmarks and Reconciled EU CTIS and ISRCTN Registry Review",
+        "dlt": ["11 Trials Reviewed", "5 Novel EU CTIS", "Bosutinib Excluded"],
+        "tk": "Forensically reviewed 11 high-enrollment ALS trials across 5 posted results tables and 7 open-access XMLs (including failed CARDINALS utreloxastat and ALSpire BIIB105, AP-101, Sotuletinib, ROCK-ALS, RAP-ALS, and uncontrolled Bosutinib iDReAM, which stays excluded on CNS PK and hepatotoxicity). Deduplicating EU CTIS and ISRCTN against the 226-trial CT.gov ledger identified 5 genuinely novel EU CTIS programs while quarantining 7 press-only congress readouts.",
+        "plbl": "Unreconciled Non-US Registries & Trial Results",
+        "sv": [
+            "Forensic Review of Eleven High-Enrollment ALS Clinical Benchmarks (5 Posted Tables, 7 XMLs)",
+            "Reconciled EU CTIS (55 Records) and ISRCTN (45 Trials) Against CT.gov",
+        ],
+    },
+    "UPD-2026-12-10-05": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Zero Off-Portfolio Additions Across 17 Targets; Six Canonical ALS Blindspots Queued",
+        "dlt": ["0/17 Additions", "92/110 VA MVP GWAS", "6 Canonical Genes Queued"],
+        "tk": "Symmetrically evaluated 15 primary external targets plus 2 calibrated peers with 0/17 clearing addition gates (6/17 opposite-direction human CNS shifts; GRM5, CAPN2, and BTK bulk-only). Reverse-genetics provenance showed 92/110 Open Targets GWAS leads stem solely from unreplicated VA MVP (n=975 cases) while queuing 6 priority canonical ALS genetic genes (SQSTM1, TBK1, TUBA4A, VCP, ANXA11, OPTN) for structured next-cycle dossier review.",
+        "plbl": "Ungated External Nominations & GWAS Leads",
+        "sv": [
+            "Symmetric Off-Portfolio Gate Across 15 Primary Targets and 2 Peers (0/17 Eligible)",
+            "Reverse-Genetics Study-Provenance Review and Six-Gene Canonical ALS Queue",
+        ],
+    },
+    "UPD-2026-12-10-04": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "ENCODE eCLIP Native-TARDBP Counter-Screen Hurdles on ATG4B and PFKP; Dual-U7 Bounds",
+        "dlt": ["EALS-034: 3→4 Hurdles", "EALS-039: 4→5 Hurdles", "U2AF2 on EALS-040"],
+        "tk": "Expression-gated ENCODE eCLIP across 12 promoted lead windows confirmed U2AF2 target occupancy on TRAPPC12 (EALS-040), cleared KALRN (EALS-035), and revealed native TARDBP repressor footprints on ATG4B (EALS-034) and PFKP (EALS-039) lead windows in K562/HepG2. Added formal wild-type bystander counter-screen hurdles on EALS-034 (Tier 2 #6/57 retention trigger) and EALS-039 (Tier 3) while bounding Gomberg 2025 dual-U7 rescue.",
+        "plbl": "Unchecked eCLIP Footprints & Dual-U7 Claims",
+        "sv": [
+            "Expression-Gated ENCODE eCLIP and Vertebrate phyloP100way Overlay Across 35 Windows",
+            "Formal Wild-Type Bystander Counter-Screen Hurdles on ATG4B and PFKP; Dual-U7 Bounds",
+        ],
+    },
+    "UPD-2026-12-10-03": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "Twelve-Screen Human iPSC-CNS CRISPR Atlas De-Bundles SCFD1, CHMP7, and TYK2 vs JAK1",
+        "dlt": ["Deep SCFD1 KD Excluded", "SUN1-CHMP7 Primary", "EALS-019: 3→4 Hurdles"],
+        "tk": "Cross-lineage human iPSC-CNS CRISPR screens (12 independent screens, 32 arms) proved catastrophic SCFD1 post-mitotic neuron lethality (-10.2624, excluding deep/pan knockdown and decoupling G2E3) and impaired survival on CHMP7 knockdown (prioritizing SUN1-CHMP7 blockade over pan-CHMP7 ASOs). Microglial TYK2 suppression vs JAK1-KD VCAM1+ reactive-astrocyte induction re-scoped the brain-penetrant EALS-019 track to TYK2-selective vs dual TYK2/JAK1 with a 4th hurdle in Tier 4 Parked.",
+        "plbl": "Unseparated Multi-Gene & Glial CRISPR Safety",
+        "sv": [
+            "Post-Mitotic Lethality De-Bundling Across Twelve Independent Human CNS CRISPR Screens",
+            "TYK2 vs JAK1 Glial Divergence Re-Scopes Brain-Penetrant EALS-019 Track with Astrocyte Counter-Screen",
+        ],
+    },
+    "UPD-2026-12-10-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Spinal and M1 Multiomes, Peripheral CyTOF, TBK1 Phospho-Proteome, and CSF Confounder Review",
+        "dlt": ["C1QB/C1QC Spinal snRNA", "G2E3/DNAJB2 M1 snATAC", "CyTOF & TMT Firewalls"],
+        "tk": "Donor-level Barretto GSE330130 multiomes added intrinsic spinal Microglia C1QB/C1QC elevation (EALS-018) and brain-bank-adjusted M1 snATAC glial G2E3 (EALS-015) and OPC DNAJB2 (EALS-022) survivors while exposing Takeuchi somatomotor alpha-MN collapse/interneuron admixture. Installed demographic, lineage, and TMT ratio-compression firewalls across CyTOF (8/11 controls Age=0), Smeyers TBK1 phosphoproteomics (0/66,278 KO FDR hits), Nakamura CSF, and GSE279980 SLAM-seq.",
+        "plbl": "Unadjusted Multiomes, CyTOF & Phospho Tables",
+        "sv": [
+            "Donor-Level Spinal and Motor-Cortex Multiome Reanalysis (GSE330130 and Takeuchi 2026)",
+            "Demographic, Lineage, and TMT-Depletion Firewalls Across CyTOF, TBK1, CSF, and SLAM-seq",
+        ],
+    },
+    "UPD-2026-12-10-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "2025-2026 3D Structural Mechanics: KCNQ2/KCNQ3 PIP2 Gate, cGAS LLPS, NLRP3, and TREM2",
+        "dlt": ["KCNQ2 24VI/24VJ/24VK", "cGAS 9J2W MPO 2.287", "NLRP3 Cys463 & TREM2 32MG"],
+        "tk": "Reviewed 8 experimental 2025-2026 mmCIF structures: 3:1 KCNQ2/KCNQ3 cryo-EM (24VI/24VJ/24VK) confirmed CLM142 remains strictly dependent on canonical Kv7 PIP2 co-binding to open Ser314/Ser353 (4.838 \u00c5 closed vs 8.399 \u00c5 open), while cGAS X-ray 9J2W (XL-3156) showed poor CNS medchem (Wager CNS MPO v1=2.287). Mapped 3 NLRP3 NACHT pockets (species-divergent Cys463; Usnoflast zwitterion ceiling) and TREM2 VHB937 (32MG) endogenous-ligand apex clamping.",
+        "plbl": "Prior Pre-2026 Structural Coordinates",
+        "sv": [
+            "Portfolio 3D Mechanics on EALS-006 (KCNQ2/KCNQ3 PIP2 Gate) and EALS-053 (cGAS LLPS)",
+            "Clinical NLRP3 Three-Pocket Species Selectivity and TREM2 VHB937 Apex Clamping",
+        ],
+    },
     "UPD-2026-12-07-13": {
         "sc": "REGISTRY_GATE",
         "shdr": "Ten Off-Portfolio Splicing and CSF Watches Held; Citation Ledger Expanded to 836 PMIDs",

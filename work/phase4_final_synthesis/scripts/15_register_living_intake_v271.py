@@ -74,10 +74,11 @@ def _map_anchor_tok(tok: str) -> str:
 
 
 def main() -> None:
-    # 1. Verify schemas/verified_citations_lock.json schema_version is 2.7.1
+    # 1. Verify schemas/verified_citations_lock.json schema_version >= 2.7.1 (never downgrade newer locks)
     cite_fp = SCHEMA_DIR / "verified_citations_lock.json"
     cite_obj = json.loads(cite_fp.read_text(encoding="utf-8"))
-    if cite_obj.get("schema_version") != "2.7.1":
+    ver_t = tuple(int(x) for x in str(cite_obj.get("schema_version", "0.0.0")).split("."))
+    if ver_t < (2, 7, 1):
         cite_obj["schema_version"] = "2.7.1"
         cite_fp.write_text(json.dumps(cite_obj, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 

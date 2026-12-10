@@ -115,7 +115,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-015", "nxt"): [
         ("trafficking (given SuSiE mean LD R2=0.988", "trafficking; (3) Stratify by 1000G EUR/AFR haplotype purity (SuSiE mean LD R2=0.988"),
         ("rs229143-A, paired with opposite SCFD1", "rs229143-A); (4) Reconcile opposite SCFD1"),
-        ("barring pan-CNS knockdown).", "barring pan-CNS knockdown."),
+        ("while leaving rescue vs any sub-lethal cell-type modulation open]).", "while leaving rescue vs any sub-lethal cell-type modulation open]."),
     ],
     ("EALS-014", "proves"): [
         ("Human sALS/C9orf72 postmortem nuclei", "- Nuclear CHMP7 Retention & ASO Rescue: Human sALS/C9orf72 postmortem nuclei"),
@@ -188,8 +188,8 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("10.26508/lsa.202603939); (2) Pair intracellular", "10.26508/lsa.202603939; (3) Pair intracellular"),
     ],
     ("EALS-019", "verdict"): [
-        ("EALS-019 evaluates two distinct JAK/TYK2 approaches. Oral baricitinib", "- EALS-019 · Oral Baricitinib (2-4 mg Daily) Excluded on CNS PK & VTE Limits: Oral baricitinib"),
-        ("null Ruf neuronal ISGs. Untested brain-penetrant", "null Ruf neuronal ISGs.\n- Brain-Penetrant JAK2-Sparing JAK1/TYK2 Watchlist: Untested brain-penetrant"),
+        ("EALS-019 evaluates two distinct TYK2/JAK1 approaches (4 open hurdles in Tier 4 Parked Watchlist). Oral baricitinib", "- EALS-019 · Oral Baricitinib (2-4 mg Daily) Excluded on CNS PK & VTE Limits (4 Open Hurdles): Oral baricitinib"),
+        ("null Ruf neuronal ISGs. Untested brain-penetrant", "null Ruf neuronal ISGs.\n- Brain-Penetrant JAK2-Sparing TYK2-Selective vs. Dual TYK2/JAK1 Watchlist: Untested brain-penetrant"),
     ],
     ("EALS-019", "proves"): [
         ("Rank #2/107 in Bye 2025", "- Patient iPSC-MN Screen & Neuronal JAK2 APA: Rank #2/107 in Bye 2025"),
@@ -324,7 +324,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-016", "verdict"): [
         ("Parkinson's FAIRPARK-II motor worsening", "- Negative Bulk Iron-Chelation Precedents: Parkinson's FAIRPARK-II motor worsening"),
-        ("microglia untested; pivoted from unidirectional", "microglia untested.\n- Bidirectional Sensor Watchlist Scope: Pivoted from unidirectional"),
+        ("microglia untested; pivoted from unidirectional neuronal IRP2 degradation (opposite-direction OMIM 618451 risk) to a Tier 3 bidirectional FBXL5-IRP2 iron-sensor probe watchlist.", "microglia untested.\n- Bidirectional Sensor Watchlist Scope: Scoped as a Tier 4 Parked Watchlist bidirectional FBXL5-IRP2 iron-sensor probe rather than unidirectional neuronal IRP2 degradation (which carries opposite-direction OMIM 618451 iron-starvation risk)."),
     ],
     ("EALS-016", "proves"): [
         ("TDP-43 depletion induces coordinated", "- Coordinated TDP-43 Iron-Axis 3'-UTR Lengthening: TDP-43 depletion induces coordinated"),

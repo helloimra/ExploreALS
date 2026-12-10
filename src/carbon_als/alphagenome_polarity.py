@@ -283,8 +283,7 @@ def filter_track_by_ontology_strand(data: Any, curie: str, strand: str) -> Any:
     mask = md["ontology_curie"].astype(str) == curie
     if "strand" in md.columns:
         s_mask = md["strand"].astype(str).isin([strand, "."])
-        if (mask & s_mask).any():
-            mask = mask & s_mask
+        mask = mask & s_mask
     if not mask.any():
         return None
     return data.filter_tracks(mask.to_numpy())

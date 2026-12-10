@@ -1,4 +1,4 @@
-"""Client-side Tab 4 Inspector, Deep-Link Router, CSV/JSON Blob Downloader & 3 Interactive Biophysical & Trial-Power Sensitivity Sandboxes."""
+"""Client-side Tab 5 Inspector, Deep-Link Router, CSV/JSON Blob Downloader & 3 Interactive Biophysical & Trial-Power Sensitivity Sandboxes."""
 from __future__ import annotations
 
 REPLICATION_SANDBOXES_JS = r"""
@@ -36,6 +36,16 @@ function fmtRepEnum(v){
   if(!v) return '';
   if(REP_ENUM_LABELS[v]) return REP_ENUM_LABELS[v];
   return String(v).toLowerCase().replace(/_/g, ' ').replace(/\b[a-z]/g, m => m.toUpperCase());
+}
+function humanizeOvlIds(txt){
+  if(!txt) return '';
+  const s = String(txt);
+  if(s === 'NONE') return 'Independent cohort';
+  const lookup = {};
+  if(typeof DATA_OVERLAP !== 'undefined' && Array.isArray(DATA_OVERLAP)){
+    DATA_OVERLAP.forEach(o => { if(o && o.id) lookup[o.id] = o.name || o.id; });
+  }
+  return s.replace(/\bOVL_[A-Z0-9_]+\b/g, m => lookup[m] || m.replace(/^OVL_/, '').toLowerCase().replace(/_/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase()));
 }
 
 function renderRepInspector(isEmpty=false){
@@ -80,7 +90,7 @@ function renderRepInspector(isEmpty=false){
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Repository Script Path(s)</div><div class="space-y-1 leading-normal">${sLinks}</div>${isLivSynth ? `<div class="text-[var(--muted-foreground)] mt-1.5 leading-snug">Scope note: compiles Living Research Log registry records from verified primary-source extractions; external 2025&ndash;2026 GEO, ClinicalTrials.gov, and PDB cohorts cited in the log sit outside the ${DATA_DATASETS.length} core staged datasets.</div>` : ''}</div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-1">Staged Input Datasets (Click to Inspect SHA-256)</div><div class="flex flex-wrap gap-1">${dsChips}</div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Verified Output Artifact(s)</div><div class="font-mono break-words leading-normal">${esc(r.out)}</div></div>
-        <div><div class="font-semibold text-[var(--foreground)] mb-1">Computational Scope &amp; Statistical Method:</div>${formatProseParas(r.sum, '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
+        <div><div class="font-semibold text-[var(--foreground)] mb-1">Computational Scope &amp; Statistical Method:</div>${formatProseParas(humanizeOvlIds(r.sum), '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
         ${cChips ? `<div class="border-t border-[var(--card-border)] pt-2"><div class="text-[var(--muted-foreground)] font-mono mb-1">Backed Candidate Dossiers:</div><div class="flex flex-wrap gap-1">${cChips}</div></div>` : ''}
       </div>`;
   } else if(repMode === 'datasets'){
@@ -99,35 +109,8 @@ function renderRepInspector(isEmpty=false){
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Primary Accession / DOI</div><div class="font-mono break-words mt-0.5 leading-normal">${escLink(d.acc, '')}</div></div>
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Canonical Retrieval URL / Fetcher Rule</div><div class="font-mono break-all text-[var(--muted-foreground)] leading-normal">${esc(d.url)}</div></div>
-        <div><div class="font-semibold mb-1">Cohort Description:</div>${formatProseParas(d.desc, '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
+        <div><div class="font-semibold mb-1">Cohort Description:</div>${formatProseParas(humanizeOvlIds(d.desc), '', 'space-y-1.5', 'text-[var(--muted-foreground)]')}</div>
         ${consRuns ? `<div class="border-t border-[var(--card-border)] pt-2"><div class="text-[var(--muted-foreground)] font-mono mb-1">Consuming Analysis Runs:</div><div class="flex flex-wrap gap-1">${consRuns}</div></div>` : ''}
-      </div>`;
-  } else if(repMode === 'trials'){
-    const trAll = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : [];
-    const t = trAll.find(x => x.nct === selectedRepKey) || trAll[0];
-    if(!t){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching clinical trial.</div>'; return; }
-    const eChips = (t.eals && t.eals !== 'NONE')
-      ? t.eals.split(';').filter(Boolean).map(c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)} Dossier &rarr;</button>`).join(' ')
-      : '<span class="text-[var(--muted-foreground)] font-mono">Unlinked (External / Comparator Reference)</span>';
-    const ctUrl = 'https://clinicaltrials.gov/study/' + encodeURIComponent(t.nct);
-    const scopeChip = t.ind ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${esc(fmtTrialScope(t.ind))}</span>` : '';
-    box.innerHTML = `${retBar}
-      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
-        <div><div class="flex flex-wrap items-center gap-1.5"><a href="${ctUrl}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid">${esc(t.nct)} &nearr;</a> <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>${t.res === 'true' ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}${scopeChip}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(t.role))} &middot; ${esc(fmtTrialPhase(t.ph))} &middot; Verified ${esc(t.asof || '2026-12-04')}</div></div>
-        <button type="button" data-copy-sha="${esc(t.nct)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy NCT ID</button>
-      </div>
-      <div class="space-y-2.5 text-xs">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5"><div><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Brief ClinicalTrials.gov Title</div><div class="font-medium leading-relaxed text-[var(--foreground)]">${esc(t.btl || t.ttl)}</div></div>${(t.ttl && t.btl && t.ttl !== t.btl) ? `<div class="pt-1.5 border-t border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Official ClinicalTrials.gov Title</div><div class="leading-relaxed text-[var(--muted-foreground)]">${esc(t.ttl)}</div></div>` : ''}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal">${esc(t.sp || 'Not specified')}</div></div>
-          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="font-mono mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="mt-0.5">${esc(t.pcd || 'N/A')}</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="mt-0.5">${esc(t.cd || 'N/A')}</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">CT.gov Last Update</div><div class="mt-0.5">${esc(t.lup || 'N/A')}</div></div>
-        </div>
-        <div class="border-t border-[var(--card-border)] pt-2"><div class="text-[var(--muted-foreground)] font-mono mb-1">Linked ExploreALS Candidate Dossiers:</div><div class="flex flex-wrap gap-1">${eChips}</div></div>
       </div>`;
   } else {
     const f = DATA_FORMULAS.find(x => x.eid === selectedRepKey) || DATA_FORMULAS[0];
@@ -146,7 +129,7 @@ function renderRepInspector(isEmpty=false){
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Statistical Unit &amp; True Donor N</div><div class="font-mono mt-0.5">${esc(f.unit)} (units=${esc(f.nu||'N/A')} &middot; donors=${esc(f.ndon||'N/A')})</div></div>
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Effect &amp; Precision</div><div class="font-mono mt-0.5 break-words leading-normal">${esc(f.est)}${f.ci?` (${esc(f.ci)})`:''}</div></div>
         </div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Model Equation / Statistical Test &amp; Exclusion Rule</div><div class="font-mono text-[var(--foreground)] break-words leading-relaxed">${esc(f.mod)}</div><div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">Rule: ${esc(f.excl)} &middot; Overlap: <span class="font-mono">${esc(f.ovl)}</span></div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Model Equation / Statistical Test &amp; Exclusion Rule</div><div class="font-mono text-[var(--foreground)] break-words leading-relaxed">${esc(f.mod)}</div><div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">Rule: ${esc(f.excl)} &middot; Overlap: <span>${esc(humanizeOvlIds(f.ovl))}</span></div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono leading-relaxed"><span class="text-[var(--muted-foreground)]">Covariate vs. Multiplicity Split:</span> unadjusted p=${esc(f.up||'N/A')} &middot; covariate-adjusted p=${esc(f.cp||'N/A')} &middot; multiplicity-adjusted p=${esc(f.mp||'N/A')} (${esc(f.mfam)})</div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono break-all leading-normal"><span class="text-[var(--muted-foreground)]">Source File (<button type="button" data-open-rep-run="${esc(f.run)}" class="text-[var(--link)] hover:underline cursor-pointer">${esc(f.run)}</button>):</span> ${esc(f.arel)}<div class="text-[var(--muted-foreground)] mt-0.5">${esc(f.sha)}</div></div>
       </div>`;
@@ -154,6 +137,10 @@ function renderRepInspector(isEmpty=false){
 }
 
 function openReplicationTarget(kind, key, fromDossier='', fromTab='', historyMode='push'){
+  if(kind === 'trials' && typeof openTrialTarget === 'function'){
+    openTrialTarget(key, fromDossier, fromTab, historyMode);
+    return;
+  }
   if(fromTab !== 'replication'){
     if(fromTab === 'home' || fromTab === 'updates'){ repReturnDossier = 'Updates'; repReturnTab = 'updates'; }
     else if(fromDossier){ repReturnDossier = fromDossier; repReturnTab = fromTab || 'dossiers'; }
@@ -164,7 +151,6 @@ function openReplicationTarget(kind, key, fromDossier='', fromTab='', historyMod
   if(kind === 'run'){ setRepMode('runs', false, true); selectedRepKey = key; }
   else if(kind === 'ds'){ setRepMode('datasets', false, true); selectedRepKey = key; }
   else if(kind === 'ev'){ setRepMode('evidence', false, true); selectedRepKey = key; }
-  else if(kind === 'trials'){ setRepMode('trials', false, true); if(key && key !== 'trials') selectedRepKey = key; }
   else if(kind === 'cand'){ setRepMode('evidence', false, true); document.getElementById('rep-search').value = key; }
   const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
   const targetEl = (isMob && kind !== 'cand') ? 'rep-detail' : 'rep-workbench-bar';
@@ -249,8 +235,10 @@ function exportRegistryBlob(which){
       overlap_group_id:o.id, cluster_name:o.name, datasets_involved:o.ds,
       donor_accounting_rule:o.rule, canonical_model_formula:o.formula
     }))],
-    trials: ['exploreals_clinical_trials_ledger.csv', () => (typeof DATA_TRIALS !== 'undefined' ? DATA_TRIALS : []).map(t => ({
-      nct_id:t.nct, brief_title:t.btl || t.ttl, official_title:t.ttl, overall_status:t.st, phases:t.ph,
+    trials: ['exploreals_clinical_trials_ledger.csv', () => (typeof getAllTrials === 'function' ? getAllTrials() : (typeof DATA_TRIALS !== 'undefined' ? DATA_TRIALS : [])).map(t => ({
+      trial_id:t.nct, registry:t.reg || 'ClinicalTrials.gov', cross_registration:t.cross || '',
+      registry_url:t.url || (/^NCT\d{8}$/i.test(t.nct) ? ('https://clinicaltrials.gov/study/' + t.nct) : ''),
+      brief_title:t.btl || t.ttl, official_title:t.ttl, brief_summary:t.bsum || '', overall_status:t.st, phases:t.ph,
       enrollment:t.enr, has_results:t.res, primary_completion_date:t.pcd,
       completion_date:t.cd, last_update_post_date:t.lup, sponsor:t.sp,
       affected_eals_ids:t.eals, trial_role:t.role,
@@ -258,9 +246,9 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.7.2'};
+    const outObj = {version:'2.8.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_7_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_8_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];

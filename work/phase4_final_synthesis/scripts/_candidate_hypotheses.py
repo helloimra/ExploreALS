@@ -4,7 +4,7 @@ from __future__ import annotations
 CANDIDATE_HYPOTHESES: dict[str, str] = {
     "C001": (
         "UNC13A (ENSG00000130477) encodes presynaptic Munc13-1, an essential synaptic vesicle-priming protein required for neurotransmitter release at motor synapses. "
-        "Nuclear TDP-43 depletion, potentiated by human ALS GWAS risk alleles rs12608932 and rs12973192, unmasks a frameshifting intron 20–21 cryptic exon whose steric splice correction restores human cortical/spinal motor neuron synaptic transmission and network synchrony (>30% protein threshold; DOI:10.1038/s41586-026-11256-2) independently of STMN2 and KCNQ2 mis-splicing, supporting a multiplexed splice-rescue regimen."
+        "Nuclear TDP-43 depletion, potentiated by human ALS GWAS risk alleles rs12608932 and rs12973192, unmasks a frameshifting intron 20–21 cryptic exon whose steric splice correction restores human cortical/spinal motor neuron synaptic transmission and network synchrony (citing an earlier mouse-culture >30% protein threshold; DOI:10.1038/s41586-026-11256-2) independently of STMN2 and KCNQ2 mis-splicing, supporting a multiplexed splice-rescue regimen."
     ),
     "C002": (
         "STMN2 (ENSG00000104435) encodes stathmin-2, a dynamic microtubule-regulating phosphoprotein indispensable for motor axon outgrowth, repair, and neuromuscular junction maintenance. "
@@ -60,7 +60,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C015": (
         "SCFD1 (ENSG00000092108) and G2E3 (ENSG00000092140) span the genome-wide significant human ALS chr14q12 GWAS locus, where risk allele rs229143-A shows opposite-direction SCFD1 expression associations between iPSC motor-neuron eQTLs (PMC12919128) and stimulated/resting iPSC-microglia colocalization (PMID:43045849; Brain Catalog PMID:36243988) alongside TDP-43-regulated G2E3 Intron-1 cryptic polyadenylation. "
-        "Because G2E3's Alu-derived cryptic exon fails 0-mismatch transcriptome alignment safety, SCFD1 is cellularly pan-essential, and net sporadic ALS treatment direction remains open, this hypothesis tests allele-specific motor-neuron and microglial secretory dissection."
+        "Because G2E3's Alu-derived cryptic exon fails 0-mismatch transcriptome alignment safety, deep/pan SCFD1 knockdown is catastrophically lethal in post-mitotic human neurons (PMID:34031600, excluding deep/pan SCFD1 knockdown), and net sporadic ALS treatment direction remains open, this hypothesis tests allele-specific motor-neuron and microglial secretory dissection."
     ),
     "C016": (
         "FBXL5 (ENSG00000118564) is a dual-cofactor iron- and oxygen-sensing SCF E3 ubiquitin ligase subunit (PDB 3V5Z / PDB 6VCD, PMID:32126207) that recruits iron-regulatory protein IRP2 (IREB2) when cytosolic iron is replete. "
@@ -76,7 +76,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "C019": (
         "JAK1 and TYK2 mediate pro-inflammatory microglial interferon and cytokine signaling (IL-6, IFN-alpha, IL-23), whereas neuronal JAK2 supports survival and peripheral JAK2 governs thrombopoiesis. "
-        "Separating oral baricitinib (2-4 mg daily, limited by low CSF penetration and thrombosis risk) from untested brain-penetrant, JAK2-sparing selective JAK1 or dual TYK2/JAK1 inhibitors, this hypothesis tests whether CNS-selective neuroimmune blockade attenuates glial toxicity while preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
+        "Separating oral baricitinib (2-4 mg daily, limited by low CSF penetration and thrombosis risk) from untested brain-penetrant, JAK2-sparing TYK2-selective or dual TYK2/JAK1 inhibitors, this hypothesis tests whether CNS-selective neuroimmune blockade attenuates microglial toxicity without inducing VCAM1+ reactive astrocytes (PMID:36303069) while preserving cell-autonomous neuronal TBK1-IFN-beta-PSMB8 monomeric TDP-43 clearance (PMID:42834122)."
     ),
     "C020": (
         "Apilimod (CHEMBL4297643; clinical dimesylate salt AIT-101) is a potent lipid kinase inhibitor of endolysosomal PIKfyve (ENSG00000115020), which synthesizes PI(3,5)P2 to regulate autophagosome-lysosome fusion and unconventional secretory clearance. "
@@ -220,7 +220,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "L03": (
         "CYFIP2 (ENSG00000055163, UniProt Q96F07) encodes an extremely constrained subunit of the Rac1-regulated WAVE regulatory complex (gnomAD v4.1 pLI=1.000, LOEUF=0.274, mis_z=6.94; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WRC PDB 3P8C, PMID:21107423) governing dendritic and axonal actin remodeling. "
-        "Backed by severe TDP-43 knockdown translation collapse (Brown Ribo-seq), independent protein depletion across iNeurons and FTLD-TDP cortex (raw-only Spiteri 2025 PXD062542 quarantined with zero tiering vote; Munich BA6 premotor cortex null under an insensitive anatomical bulk ceiling), plus lumbar spinal ventral horn Visium depletion, this exploratory hypothesis tests NMD-blocked cryptic-junction mapping and steric splice rescue against reciprocal CYFIP1 paralog upregulation and dosage bounds."
+        "Backed by severe TDP-43 knockdown translation collapse (Brown Ribo-seq), independent protein depletion across iNeurons and FTLD-TDP cortex (raw-only Spiteri 2025 PXD062542 excluded from evidence grading; Munich BA6 premotor cortex null under an insensitive anatomical bulk ceiling), plus lumbar spinal ventral horn Visium depletion, this exploratory hypothesis tests NMD-blocked cryptic-junction mapping and steric splice rescue against reciprocal CYFIP1 paralog upregulation and dosage bounds."
     ),
     "L04": (
         "DNAJC7 (ENSG00000168259, UniProt Q99615) encodes the Hsp40/J-domain co-chaperone TPR2 (three tetratricopeptide repeats plus a C-terminal J-domain) that hands misfolded clients between Hsp70 and Hsp90, with rare heterozygous truncating and missense variants conferring exome-wide ALS risk (Farhan 2019 PMID:31768050; Hop et al. 2026 PMID:41917433; Elmaleh 2026 PMID:41531269). "

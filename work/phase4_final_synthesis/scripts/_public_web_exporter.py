@@ -11,12 +11,12 @@ CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*['"]([^'"]+)['"]""")
 JS_QUOTED_STR_RE = re.compile(r"""['"]([A-Za-z0-9_:\-\[\]\(\)\./%]+(?:\s+[A-Za-z0-9_:\-\[\]\(\)\./%]+)*)['"]""")
 TAILWIND_LIKE_RE = re.compile(
     r"^(?:(?:sm|md|lg|xl|hover|focus|last):)?(?:"
-    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|sec-toc|auto-hide-bar|sl-trunc|tbl-region|mwg-tip|mwg-tip-inner|mwg-hc|mwg-pop|target-current|truncated|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
+    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|sec-toc|auto-hide-bar|sl-trunc|tbl-region|tr-table-cap|tr-detail-cap|mwg-tip|mwg-tip-inner|mwg-hc|mwg-pop|target-current|truncated|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
     r"top-\d+|bottom-\d+|left-0|right-\d+|inset-0|z-\d+|flex-1|flex-col|flex-wrap|flex-nowrap|shrink-0|"
-    r"items-(?:start|center|baseline)|justify-between|grid-cols-[^\s]+|col-span-\d+|"
+    r"items-(?:start|center|baseline)|justify-(?:between|center|start)|grid-cols-[^\s]+|col-span-\d+|"
     r"(?:w|h)-(?:full|auto|px|0\.5|1|1\.5|2|2\.5|3|4)|min-[wh]-[^\s]+|max-[wh]-[^\s]+|overflow-[^\s]+|truncate|line-clamp-2|break-words|break-all|whitespace-nowrap|list-disc|"
     r"(?:p|m)(?:x|y|t|r|b|l)?-(?:0|0\.5|1|1\.5|2|2\.5|3|3\.5|4|6|auto)|gap(?:-[xy])?-(?:0\.5|1|1\.5|2|2\.5|3)|"
-    r"space-y-(?:0\.5|1|1\.5|2|2\.5|3|3\.5)|rounded(?:-(?:sm|lg|full))?|border(?:-(?:2|t|r|b|b-0|l-2|l-4|dashed|collapse))?|"
+    r"space-y-(?:0\.5|1|1\.5|2|2\.5|3|3\.5)|rounded(?:-(?:sm|lg|full))?|border(?:-(?:2|t|r|b|b-0|l-2|l-4|l-transparent|dashed|collapse))?|"
     r"(?:bg|text|border|border-l|divide|accent|ring)-\[var\(--[a-z-]+\)\]|divide-y|"
     r"font-(?:mono|normal|medium|semibold|bold)|italic|text-(?:xs|sm|base|lg|left|center|right)|"
     r"leading-(?:snug|normal|relaxed)|tabular-nums|align-(?:top|middle)|underline|decoration-(?:dotted|solid)|underline-offset-2|"
@@ -29,8 +29,8 @@ def _build_theme_head_init(n_port: int = 57, n_cis: int = 35, description: str |
         description
         if description
         else (
-            f"ExploreALS v2.7: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
-            f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, and Open Computational Replication Package."
+            f"ExploreALS v2.8: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
+            f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, 249 Verified Clinical Trials, and Open Computational Replication Package."
         ),
         quote=True,
     )
@@ -332,20 +332,20 @@ THEME_BODY_JS = """
 })();
 """
 
-GITHUB_README_MD = """# ExploreALS v2.7: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
+GITHUB_README_MD = """# ExploreALS v2.8: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
 
-**Live Interactive Explorer (6 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
+**Live Interactive Explorer (7 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
 **Author:** Ricardo Agoga · [ricardo.agoga@proton.me](mailto:ricardo.agoga@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
-`ExploreALS v2.7` is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
+`ExploreALS v2.8` is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
 - **57 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-057`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
 - **18 subunit and selectivity dissections** (`EALS-014.1`–`EALS-023.6`) decomposing 5 multi-gene loci and protein complexes (`EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`).
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
-- **226 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 17 international trials registered exclusively outside ClinicalTrials.gov tracked in the Living Research Log).
+- **226 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 23 international trials tracked outside the 226-NCT ClinicalTrials.gov ledger, 249 verified studies total).
 
-**Evidence base:** `55` SHA-256-locked core replication datasets & reference maps (`53` external accessions + `2` bundled reference maps: `36` open/redistributable [Tier A], `17` direct publisher downloads [Tier B], `2` registered-access Synapse [Tier C]; `29` human tissue/CSF/iPSC/in-vitro cohort & assay files, `19` 3D structure entries, `7` genome/feature/constraint references; published tables/counts, zero new wet-lab data), supplemented by external 2025–2026 validation cohorts cross-checked in the `79`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)). The cohort and trial data resolve into **`17` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
-- **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022 and Bryce-Smith 2025 reanalyses) · Pineda 2024 BA4/BA9 snRNA-seq · Edinburgh `GSE290359` snRNA-seq · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
+**Evidence base:** `55` SHA-256-locked core replication datasets & reference maps (`53` external accessions + `2` bundled reference maps: `36` open/redistributable [Tier A], `17` direct publisher downloads [Tier B], `2` registered-access Synapse [Tier C]; `29` human tissue/CSF/iPSC/in-vitro cohort & assay files, `19` 3D structure entries, `7` genome/feature/constraint references; published tables/counts, zero new wet-lab data), supplemented by external 2025–2026 validation cohorts cross-checked in the `87`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)). The cohort and trial data resolve into **`18` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
+- **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022 and Bryce-Smith 2025 reanalyses) · Pineda 2024 BA4/BA9 snRNA-seq · Edinburgh `GSE290359` snRNA-seq (incl. Zenodo 18370646 multi-center M1 multiome link) · Barretto lumbar spinal cord and motor cortex multiome plus spatial Visium (`GSE330130` & `GSE330224`, 22 shared donors) · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
 - **Antemortem biofluids & clinical trials:** Trautwig 2025 multi-center CSF proteomics (+ Oh 2023 independent external CSF cohort, 40/61 discovery-protein overlap) · NEALS CSF biorepository overlap (`PXD035026` longitudinal immunodepleted DIA + Oh 2023 parallel reaction monitoring [PRM]) · UK AMBRoSIA/Oxford CSF network (Sheffield `PXD053927` + Oxford `PXD044274` / `PXD051859`) · CReATe/Pre-fALS, Ulm/DZNE & Nagoya/Bologna/BioFINDER (`NCT03174938`) biomarker pools · MIROCALS `N=220` single-cohort publications · HEALEY platform shared-placebo pool (Regimens F/G, 126/139 = 90.65% overlap)
 - **Patient-derived and in-vitro models:** Australian ID-MND (`Bye 2025`) sALS iPSC-MN drug screen & Day-49 splicing + US Answer ALS (`N=594`) iPSC-MN eQTLs · TDP-43 knockdown neuron series (Brown 2022, Zeng 2025, Bryce-Smith 2025) + Konig 2026 CRISPRi (`PXD043641`), Scialo 2025 seeded DIA (`PXD058981`), Boyden-chamber neurite proteomics (`PXD054548`), cytoplasmic TDP-43 (delta-NLS) fractionation (`PXD063188`), and Zenodo 3D Hi-C/DRIP-seq sets
 
@@ -365,7 +365,7 @@ uv run python scripts/reproduce_all.py --flagship-only
 uv run python scripts/fetch_open_datasets.py --list
 uv run python scripts/fetch_open_datasets.py --source release
 
-# Level 3 (~2s): Rebuild self-contained 6-view Explorer & 8 Monographs into docs/
+# Level 3 (~2s): Rebuild self-contained 7-view Explorer & 8 Monographs into docs/
 uv run python scripts/build_explorer.py --public-docs-only
 ```
 
@@ -547,10 +547,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.7 Translational Monograph for #{pr['unified_rank']} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.8 Translational Monograph for #{pr['unified_rank']} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.7 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.8 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

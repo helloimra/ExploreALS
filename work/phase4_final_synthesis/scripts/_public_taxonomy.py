@@ -554,6 +554,7 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
     s = s.replace("L2/3 Exc_LINC00507 cortical excitatory nuclei", "L2/3 excitatory cortical nuclei (LINC00507+ subtype)")
     s = s.replace("L2/3 Exc_LINC00507 neurons", "L2/3 excitatory neurons (LINC00507+ subtype)")
     s = re.sub(r"\bExc_LINC00507\b", "L2/3 excitatory neurons (LINC00507+ subtype)", s)
+    s = re.sub(r"\(\s+", "(", s)
     s = re.sub(r"[ \t]{2,}", " ", s)
     return s.strip()
 
@@ -647,6 +648,7 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio", dated_as_of:
         s = re.sub(r"\(EV-[A-Z0-9.\-/]+(?:,\s*|\s*:\s*)", "(", s)
         s = re.sub(r";?\s*EV-[A-Z0-9.\-/]+(?:\.\.EV-[A-Z0-9.\-/]+)?", "", s)
     s = re.sub(r"\s*\n\s*", " ", s)
+    s = re.sub(r"\(\s+", "(", s)
     return re.sub(r"[ \t]{2,}", " ", s).strip()
 
 

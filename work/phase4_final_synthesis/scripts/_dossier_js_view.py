@@ -157,6 +157,7 @@ const HURDLE_TOK = {
   JDOMAIN:'J-domain', HSP70:'Hsp70', ATPASE:'ATPase', AAV:'AAV', '1485BP':'1,485-bp', CDS:'CDS',
   V58L:'p.V58L', E425K:'p.E425K', FBXO3:'FBXO3', NEK1:'NEK1', NYGC:'NYGC',
   CFAP410:'CFAP410', C21ORF2:'C21orf2', DNAJC7:'DNAJC7', TPR:'TPR', LRR:'LRR',
+  TARDBP:'TARDBP', KD:'KD', VCAM1:'VCAM1+',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -738,8 +739,8 @@ function renderSummaryDomainPanels(r){
     const isNygcCand = /^EALS-0(?:3[4-9]|4[0-2])$/.test(r.id);
     if(isSubCand || isNygcCand){
       const panelNote = isSubCand
-        ? 'Interactive single-gene subunit cards are available in the full 6-view Explorer.'
-        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 6-view Explorer.';
+        ? 'Interactive single-gene subunit cards are available in the full 7-view Explorer.'
+        : 'Interactive 3-region NYGC RNA-seq profiles are available in the full 7-view Explorer.';
       out += `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex items-center justify-between gap-2 flex-wrap text-xs">
         <span class="text-[var(--muted-foreground)]">${panelNote}</span>
         <a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono cursor-pointer">Open in Full Explorer &rarr;</a>
@@ -1018,9 +1019,15 @@ function renderDossierMain(){
     : ((!isFullExplorer && typeof location !== 'undefined' && location.protocol !== 'about:')
       ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#updates/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs" title="View living research updates for ${esc(r.id)}">&#8634; Living Log &nearr;</a>`
       : '');
+  const candTrials = (isFullExplorer && typeof getAllTrials === 'function') ? getAllTrials().filter(t => t.eals && t.eals !== 'NONE' && t.eals.split(';').includes(r.id)) : [];
+  const trialsPill = candTrials.length
+    ? `<button type="button" data-open-trials="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer" title="Inspect ${candTrials.length} linked clinical trial${candTrials.length>1?'s':''} in Tab 4 (Clinical Trials)">Trials (${candTrials.length}) &rarr;</button>`
+    : ((!isFullExplorer && typeof location !== 'undefined' && location.protocol !== 'about:' && r.crowd && !r.crowd.startsWith('N/A'))
+      ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#trials/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs" title="Inspect clinical trials for ${esc(r.id)} in Explorer">Clinical Trials &nearr;</a>`
+      : '');
   const evRows = DATA_EV[r.id] || [];
   const evFilterBtn = isFullExplorer
-    ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Filter All ${evRows.length} in Tab 4 &rarr;</button>`
+    ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Filter All ${evRows.length} in Tab 5 &rarr;</button>`
     : '';
   const evTable = evRows.length ? `<div id="sec-ledger" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
     <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1047,8 +1054,8 @@ function renderDossierMain(){
         const repHref = '../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication' + (e.run ? '/' + encodeURIComponent(e.run) : '');
         const runChip = e.run
           ? (isFullExplorer
-            ? `<button type="button" data-open-rep-run="${esc(e.run)}" class="text-[var(--link)] hover:underline font-mono text-xs cursor-pointer" title="${provTip}">Verify in Tab 4 &rarr;</button>`
-            : (location.protocol !== 'about:' ? `<a href="${repHref}" class="text-[var(--link)] hover:underline font-mono text-xs" title="${provTip}">Verify in Replication Workbench &rarr;</a>` : ''))
+            ? `<button type="button" data-open-rep-run="${esc(e.run)}" class="inline-block text-[var(--link)] hover:underline font-mono text-xs cursor-pointer" title="${provTip}">Verify in Tab 5 &rarr;</button>`
+            : (location.protocol !== 'about:' ? `<a href="${repHref}" class="inline-block text-[var(--link)] hover:underline font-mono text-xs" title="${provTip}">Verify in Replication Workbench &rarr;</a>` : ''))
           : '';
         const shaChip = (isFullExplorer && e.sha64) ? ` &middot; <button type="button" data-copy-sha="${esc(e.sha64)}" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer" title="Click to copy 64-char SHA-256: ${esc(e.sha64)}">Copy SHA</button>` : '';
         return `<tr class="align-top" title="${provTip}">
@@ -1125,8 +1132,9 @@ function renderDossierMain(){
         </div>
         <div class="flex items-center gap-1.5 flex-wrap min-w-0">
           ${fromPortBtn}
+          ${trialsPill}
           ${updPill}
-          ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Tab 4 &rarr;</button>` : ''}
+          ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Tab 5 &rarr;</button>` : ''}
           <button type="button" data-open-dossier="${prevId}" class="inline-block px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Previous candidate ([ key)">&larr; ${esc(prevLbl)}</button>
           <button type="button" data-open-dossier="${nextId}" class="inline-block px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="Next candidate (] key)">${esc(nextLbl)} &rarr;</button>
         </div>
@@ -1197,8 +1205,9 @@ function renderDossierMain(){
         </div>
         <div class="flex items-center gap-1.5 flex-wrap min-w-0">
           ${fromPortBtn}
+          ${trialsPill}
           ${updPill}
-          ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Tab 4 &rarr;</button>` : ''}
+          ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Tab 5 &rarr;</button>` : ''}
           ${(typeof window !== 'undefined' && window.PUBLIC_WEB_EXPORT && isFullExplorer) ? `<a href="./monographs/${esc(r.id)}.html" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs" title="Open lightweight standalone monograph page">Standalone Page &nearr;</a>` : ''}
           <button type="button" data-open-dossier="${prevId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Previous candidate ([ key)' : 'Previous monograph ([ key)'}">&larr; ${esc(prevLbl)}</button>
           <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Next candidate (] key)' : 'Next monograph (] key)'}">${esc(nextLbl)} &rarr;</button>

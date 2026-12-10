@@ -653,11 +653,206 @@ def select_primary_ligand_instance(
     }
 
 
-def parse_xray_unit_cell_and_symmetry(cif_path: Path) -> dict[str, Any] | None:
-    """Parse X-ray crystallographic unit cell orthogonalization matrices & space-group ops from an mmCIF.
+# Exact International Tables for Crystallography (ITA) standard-origin chiral space-group affine operators (M @ f + t)
+# Verified for group closure, chiral det=+1, and zero CA-CA clashes across real staged X-ray PDBs.
+CHIRAL_SPACE_GROUP_AFFINE_OPS: dict[str, list[tuple[tuple[tuple[int, int, int], ...], tuple[float, float, float]]]] = {
+    "P 1": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+    ],
+    "P 1 21 1": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.5, 0.0)),
+    ],
+    "C 1 2 1": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.5, 0.5, 0.0)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.0)),
+    ],
+    "P 21 21 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.0)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.0)),
+    ],
+    "P 21 21 21": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.5, 0.0, 0.5)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.5, 0.5)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.0)),
+    ],
+    "C 2 2 21": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.5)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.5, 0.5, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.5, 0.5, 0.5)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.5)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.0)),
+    ],
+    "I 2 2 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.5, 0.5, 0.5)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.5, 0.5, 0.5)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.5)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.5)),
+    ],
+    "P 41": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((0, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.25)),
+        (((0, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.75)),
+    ],
+    "P 43": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((0, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.75)),
+        (((0, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.25)),
+    ],
+    "P 41 21 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((0, -1, 0), (1, 0, 0), (0, 0, 1)), (0.5, 0.5, 0.25)),
+        (((0, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.5, 0.5, 0.75)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.25)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.75)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((0, -1, 0), (-1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.5)),
+    ],
+    "P 43 21 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((0, -1, 0), (1, 0, 0), (0, 0, 1)), (0.5, 0.5, 0.75)),
+        (((0, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.5, 0.5, 0.25)),
+        (((-1, 0, 0), (0, 1, 0), (0, 0, -1)), (0.5, 0.5, 0.75)),
+        (((1, 0, 0), (0, -1, 0), (0, 0, -1)), (0.5, 0.5, 0.25)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((0, -1, 0), (-1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.5)),
+    ],
+    "P 31 2 1": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 0, 0), (-1, 1, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 3.0)),
+    ],
+    "P 32 2 1": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 0, 0), (-1, 1, 0), (0, 0, -1)), (0.0, 0.0, 2.0 / 3.0)),
+    ],
+    "H 3 2": [
+        (m, ((t[0] + c[0]) % 1.0, (t[1] + c[1]) % 1.0, (t[2] + c[2]) % 1.0))
+        for c in ((0.0, 0.0, 0.0), (2.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0), (1.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0))
+        for m, t in (
+            (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+            (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+            (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+            (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+            (((1, -1, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+            (((-1, 0, 0), (-1, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        )
+    ],
+    "P 61": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 6.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 5.0 / 6.0)),
+    ],
+    "P 65": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 5.0 / 6.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 6.0)),
+    ],
+    "P 62": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+    ],
+    "P 64": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+    ],
+    "P 63": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+    ],
+    "P 61 2 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 6.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 5.0 / 6.0)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((-1, 1, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.5)),
+        (((-1, 0, 0), (-1, 1, 0), (0, 0, -1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((0, -1, 0), (-1, 0, 0), (0, 0, -1)), (0.0, 0.0, 5.0 / 6.0)),
+        (((1, -1, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (1, -1, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 6.0)),
+    ],
+    "P 65 2 2": [
+        (((1, 0, 0), (0, 1, 0), (0, 0, 1)), (0.0, 0.0, 0.0)),
+        (((1, -1, 0), (1, 0, 0), (0, 0, 1)), (0.0, 0.0, 5.0 / 6.0)),
+        (((0, -1, 0), (1, -1, 0), (0, 0, 1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 0, 0), (0, -1, 0), (0, 0, 1)), (0.0, 0.0, 0.5)),
+        (((-1, 1, 0), (-1, 0, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, 1, 0), (-1, 1, 0), (0, 0, 1)), (0.0, 0.0, 1.0 / 6.0)),
+        (((0, 1, 0), (1, 0, 0), (0, 0, -1)), (0.0, 0.0, 2.0 / 3.0)),
+        (((-1, 1, 0), (0, 1, 0), (0, 0, -1)), (0.0, 0.0, 0.5)),
+        (((-1, 0, 0), (-1, 1, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 3.0)),
+        (((0, -1, 0), (-1, 0, 0), (0, 0, -1)), (0.0, 0.0, 1.0 / 6.0)),
+        (((1, -1, 0), (0, -1, 0), (0, 0, -1)), (0.0, 0.0, 0.0)),
+        (((1, 0, 0), (1, -1, 0), (0, 0, -1)), (0.0, 0.0, 5.0 / 6.0)),
+    ],
+}
+
+
+def _make_affine_op(mat: tuple[tuple[int, int, int], ...], tr: tuple[float, float, float]):
+    r0, r1, r2 = mat
+    t0, t1, t2 = tr
+    return lambda x, y, z: (
+        r0[0] * x + r0[1] * y + r0[2] * z + t0,
+        r1[0] * x + r1[1] * y + r1[2] * z + t1,
+        r2[0] * x + r2[1] * y + r2[2] * z + t2,
+    )
+
+
+def parse_xray_unit_cell_and_symmetry(
+    cif_path: Path,
+    *,
+    strict_space_group: bool = False,
+) -> dict[str, Any] | None:
+    """Parse X-ray crystallographic unit cell orthogonalization matrices & ITA space-group ops from an mmCIF.
 
     Returns ``None`` for cryo-EM structures (dummy 1x1x1 cells <= 5.0 A) or missing cell records so
-    crystal lattice translations are NEVER applied to cryo-EM maps.
+    crystal lattice translations are NEVER applied to cryo-EM maps. Supports 21 standard chiral protein
+    space groups, emits ``space_group_supported`` explicitly, and raises ``UNSUPPORTED_SPACE_GROUP``
+    when ``strict_space_group=True`` on an unrecognized space group.
     """
     cell: dict[str, str] = {}
     keys = (
@@ -691,46 +886,22 @@ def parse_xray_unit_cell_and_symmetry(cif_path: Path) -> dict[str, Any] | None:
         [0.0, 0.0, vol / (a * b * sg_ang)],
     ], dtype=float)
     m_c2f = np.linalg.inv(m_f2c)
-    sg_name = cell.get("_symmetry.space_group_name_H-M", "P 1")
-    sg_ops = [lambda x, y, z: (x, y, z)]
-    if sg_name == "P 21 21 2":
-        sg_ops = [
-            lambda x, y, z: (x, y, z),
-            lambda x, y, z: (-x, -y, z),
-            lambda x, y, z: (-x + 0.5, y + 0.5, -z),
-            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
-        ]
-    elif sg_name == "P 21 21 21":
-        sg_ops = [
-            lambda x, y, z: (x, y, z),
-            lambda x, y, z: (-x + 0.5, -y, z + 0.5),
-            lambda x, y, z: (-x, y + 0.5, -z + 0.5),
-            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
-        ]
-    elif sg_name == "P 1 21 1":
-        sg_ops = [
-            lambda x, y, z: (x, y, z),
-            lambda x, y, z: (-x, y + 0.5, -z),
-        ]
-    elif sg_name == "C 1 2 1":
-        sg_ops = [
-            lambda x, y, z: (x, y, z),
-            lambda x, y, z: (-x, y, -z),
-            lambda x, y, z: (x + 0.5, y + 0.5, z),
-            lambda x, y, z: (-x + 0.5, y + 0.5, -z),
-        ]
-    elif sg_name == "C 2 2 21":
-        sg_ops = [
-            lambda x, y, z: (x, y, z),
-            lambda x, y, z: (-x, -y, z + 0.5),
-            lambda x, y, z: (-x, y, -z + 0.5),
-            lambda x, y, z: (x, -y, -z),
-            lambda x, y, z: (x + 0.5, y + 0.5, z),
-            lambda x, y, z: (-x + 0.5, -y + 0.5, z + 0.5),
-            lambda x, y, z: (-x + 0.5, y + 0.5, -z + 0.5),
-            lambda x, y, z: (x + 0.5, -y + 0.5, -z),
-        ]
-    return {"m_f2c": m_f2c, "m_c2f": m_c2f, "sg_ops": sg_ops, "space_group": sg_name}
+    sg_name = " ".join(cell.get("_symmetry.space_group_name_H-M", "P 1").split())
+    if sg_name in CHIRAL_SPACE_GROUP_AFFINE_OPS:
+        sg_ops = [_make_affine_op(m, t) for m, t in CHIRAL_SPACE_GROUP_AFFINE_OPS[sg_name]]
+        sg_supported = True
+    else:
+        if strict_space_group:
+            raise ValueError(f"UNSUPPORTED_SPACE_GROUP: {sg_name!r} in {cif_path.name}")
+        sg_ops = [lambda x, y, z: (x, y, z)]
+        sg_supported = False
+    return {
+        "m_f2c": m_f2c,
+        "m_c2f": m_c2f,
+        "sg_ops": sg_ops,
+        "space_group": sg_name,
+        "space_group_supported": sg_supported,
+    }
 
 
 def compute_oligomeric_highlight_distances(
@@ -795,21 +966,24 @@ def compute_oligomeric_highlight_distances(
                     m_f2c = xray_sym["m_f2c"]
                     m_c2f = xray_sym["m_c2f"]
                     sg_name = xray_sym["space_group"]
+                    lig_cent_f = (m_c2f @ lcoords.mean(axis=0))
                     c_frac = (m_c2f @ c_arr.T).T
                     for op_i, fn in enumerate(xray_sym["sg_ops"]):
                         fx, fy, fz = fn(c_frac[:, 0], c_frac[:, 1], c_frac[:, 2])
                         bf = np.stack([fx, fy, fz], axis=1)
+                        base_shift = np.round(lig_cent_f - bf.mean(axis=0)).astype(int)
                         for dx in (-1, 0, 1):
                             for dy in (-1, 0, 1):
                                 for dz in (-1, 0, 1):
-                                    if op_i == 0 and dx == 0 and dy == 0 and dz == 0:
+                                    sx, sy, sz = int(base_shift[0]) + dx, int(base_shift[1]) + dy, int(base_shift[2]) + dz
+                                    if op_i == 0 and sx == 0 and sy == 0 and sz == 0:
                                         continue
-                                    sc = (m_f2c @ (bf + np.array([dx, dy, dz], dtype=float)).T).T
+                                    sc = (m_f2c @ (bf + np.array([sx, sy, sz], dtype=float)).T).T
                                     d_sym = float(np.min(np.linalg.norm(lcoords[:, None, :] - sc[None, :, :], axis=-1)))
                                     if d_sym < best_d:
                                         best_d = d_sym
                                         best_lbl = f"{ch}:{comp}{rn}"
-                                        best_src = f"CRYSTAL_SYMM_MATE[{sg_name}:op{op_i}+({dx},{dy},{dz})]"
+                                        best_src = f"CRYSTAL_SYMM_MATE[{sg_name}:op{op_i}+({sx},{sy},{sz})]"
                                         best_is_trans = True
             res_out[str(rn)] = {
                 "present_in_construct": True,
@@ -849,3 +1023,519 @@ def compute_oligomeric_highlight_distances(
         out["n_interior_triad_sites_lt_4_5A"] = n_interior
     out.update(inst_evals[best_key])
     return out
+
+
+MAINCHAIN_HEAVY_ATOMS = frozenset({"N", "O", "OXT", "CA", "C"})
+AA3_TO_1 = {
+    "ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C",
+    "GLN": "Q", "GLU": "E", "GLY": "G", "HIS": "H", "ILE": "I",
+    "LEU": "L", "LYS": "K", "MET": "M", "PHE": "F", "PRO": "P",
+    "SER": "S", "THR": "T", "TRP": "W", "TYR": "Y", "VAL": "V",
+    "MSE": "M", "SEP": "S", "TPO": "T", "PTR": "Y", "CSO": "C",
+}
+
+
+def parse_mmcif_exptl_method(cif_path: Path) -> dict[str, Any]:
+    """Parse experimental structure determination method(s) from `_exptl.method` (key-value or `loop_`).
+
+    Eliminates manual prose guesses (e.g. mislabeling an X-ray comparator such as 7ALV as cryo-EM).
+    """
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    methods: list[str] = []
+    i = 0
+    while i < n:
+        s = lines[i].strip()
+        if s == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            if "_exptl.method" in cols:
+                m_idx = cols.index("_exptl.method")
+                k = j
+                while k < n:
+                    st = lines[k].strip()
+                    if lines[k].startswith(";"):
+                        k += 1
+                        while k < n and not lines[k].startswith(";"):
+                            k += 1
+                        k += 1
+                        continue
+                    if st.startswith("#") or st == "loop_" or st.startswith("_") or st.startswith("data_"):
+                        break
+                    k += 1
+                toks = _tokenize_cif_block(lines, j, k)
+                width = len(cols)
+                for off in range(0, len(toks) - (len(toks) % width), width):
+                    val = toks[off + m_idx].strip()
+                    if val and val not in ("?", ".") and val not in methods:
+                        methods.append(val)
+                i = k
+                continue
+        elif s.startswith("_exptl.method"):
+            toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(s)]
+            if len(toks) >= 2 and toks[0] == "_exptl.method":
+                val = toks[1].strip()
+                if val and val not in ("?", ".") and val not in methods:
+                    methods.append(val)
+            elif i + 1 < n and lines[i + 1].startswith(";"):
+                buf = [lines[i + 1][1:]]
+                m = i + 2
+                while m < n and not lines[m].startswith(";"):
+                    buf.append(lines[m])
+                    m += 1
+                val = " ".join(x.strip() for x in buf if x.strip())
+                if val and val not in ("?", ".") and val not in methods:
+                    methods.append(val)
+                i = m + 1
+                continue
+        i += 1
+    primary = methods[0] if methods else None
+    upper_all = " ".join(methods).upper()
+    return {
+        "primary_method": primary,
+        "methods": methods,
+        "is_xray": "X-RAY" in upper_all,
+        "is_cryo_em": ("ELECTRON MICROSCOPY" in upper_all) or ("CRYO" in upper_all),
+    }
+
+
+def parse_mmcif_struct_conn(
+    cif_path: Path,
+    *,
+    conn_type_ids: set[str] | tuple[str, ...] | None = None,
+) -> list[dict[str, Any]]:
+    """Quote-safe, multiline-safe parser for mmCIF `_struct_conn` covalent/metal/disulfide records."""
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    wanted = {c.lower() for c in conn_type_ids} if conn_type_ids is not None else None
+    out: list[dict[str, Any]] = []
+    i = 0
+    while i < n:
+        s = lines[i].strip()
+        if s == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            if cols and all(c.startswith("_struct_conn.") for c in cols):
+                k = j
+                while k < n:
+                    st = lines[k].strip()
+                    if lines[k].startswith(";"):
+                        k += 1
+                        while k < n and not lines[k].startswith(";"):
+                            k += 1
+                        k += 1
+                        continue
+                    if st.startswith("#") or st == "loop_" or st.startswith("_") or st.startswith("data_"):
+                        break
+                    k += 1
+                toks = _tokenize_cif_block(lines, j, k)
+                cnames = [c.split(".", 1)[1] for c in cols]
+                width = len(cnames)
+                for off in range(0, len(toks) - (len(toks) % width), width):
+                    rec = dict(zip(cnames, toks[off : off + width]))
+                    ctype = rec.get("conn_type_id", "").strip()
+                    if wanted is not None and ctype.lower() not in wanted:
+                        continue
+                    dist_raw = rec.get("pdbx_dist_value", "")
+                    try:
+                        dist_f: float | None = round(float(dist_raw), 4)
+                    except ValueError:
+                        dist_f = None
+                    out.append({
+                        "id": rec.get("id", ""),
+                        "conn_type_id": ctype,
+                        "ptnr1_chain": rec.get("ptnr1_auth_asym_id", rec.get("ptnr1_label_asym_id", "")),
+                        "ptnr1_comp": rec.get("ptnr1_auth_comp_id", rec.get("ptnr1_label_comp_id", "")),
+                        "ptnr1_seq": rec.get("ptnr1_auth_seq_id", rec.get("ptnr1_label_seq_id", "")),
+                        "ptnr1_atom": rec.get("ptnr1_label_atom_id", ""),
+                        "ptnr2_chain": rec.get("ptnr2_auth_asym_id", rec.get("ptnr2_label_asym_id", "")),
+                        "ptnr2_comp": rec.get("ptnr2_auth_comp_id", rec.get("ptnr2_label_comp_id", "")),
+                        "ptnr2_seq": rec.get("ptnr2_auth_seq_id", rec.get("ptnr2_label_seq_id", "")),
+                        "ptnr2_atom": rec.get("ptnr2_label_atom_id", ""),
+                        "dist_A": dist_f,
+                    })
+                i = k
+                continue
+        i += 1
+    return out
+
+
+def parse_mmcif_waters(cif_path: Path) -> list[AtomRecord]:
+    """Extract crystallographic heavy water oxygen records (`HOH`/`WAT`/`DOD`, model 1) from `_atom_site`."""
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    waters: list[AtomRecord] = []
+    i = 0
+    while i < n:
+        if lines[i].strip() == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            if cols and cols[0].startswith("_atom_site."):
+                cidx = {c.split(".", 1)[1]: idx for idx, c in enumerate(cols)}
+                g_i = cidx["group_PDB"]
+                atom_i = cidx.get("label_atom_id", cidx.get("auth_atom_id", 0))
+                comp_i = cidx.get("label_comp_id", cidx.get("auth_comp_id", 0))
+                asym_i = cidx.get("auth_asym_id", cidx.get("label_asym_id", 0))
+                aseq_i = cidx.get("auth_seq_id", cidx.get("label_seq_id"))
+                alt_i = cidx.get("label_alt_id")
+                occ_i = cidx.get("occupancy")
+                model_i = cidx.get("pdbx_PDB_model_num")
+                elem_i = cidx.get("type_symbol")
+                x_i, y_i, z_i = cidx["Cartn_x"], cidx["Cartn_y"], cidx["Cartn_z"]
+                b_i = cidx.get("B_iso_or_equiv")
+                while j < n:
+                    raw = lines[j].strip()
+                    if not raw or raw.startswith("#") or raw == "loop_" or raw.startswith("_") or raw.startswith("data_"):
+                        break
+                    toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(raw)]
+                    j += 1
+                    if len(toks) < len(cols):
+                        continue
+                    if model_i is not None and toks[model_i] not in {"1", ".", "?"}:
+                        continue
+                    comp = toks[comp_i].upper()
+                    if comp not in {"HOH", "WAT", "DOD"}:
+                        continue
+                    if alt_i is not None and toks[alt_i] not in {".", "?", "A"}:
+                        continue
+                    elem = toks[elem_i].strip().upper() if (elem_i is not None and toks[elem_i] not in {".", "?"}) else "O"
+                    if elem in {"H", "D"}:
+                        continue
+                    seq_val: int | None = None
+                    if aseq_i is not None and toks[aseq_i] not in {".", "?"}:
+                        try:
+                            seq_val = int(toks[aseq_i])
+                        except ValueError:
+                            seq_val = None
+                    waters.append(AtomRecord(
+                        group_pdb=toks[g_i],
+                        atom_name=toks[atom_i],
+                        comp_id=comp,
+                        chain_id=toks[asym_i],
+                        seq_id=seq_val,
+                        x=float(toks[x_i]),
+                        y=float(toks[y_i]),
+                        z=float(toks[z_i]),
+                        b_iso_or_plddt=float(toks[b_i]) if (b_i is not None and toks[b_i] not in {".", "?"}) else 0.0,
+                        element=elem,
+                        occupancy=float(toks[occ_i]) if (occ_i is not None and toks[occ_i] not in {".", "?"}) else 1.0,
+                    ))
+                i = j
+                continue
+        i += 1
+    return waters
+
+
+def analyze_ligand_polar_and_water_contacts(
+    struct: ParsedMMCIF,
+    lig_atoms: list[AtomRecord],
+    *,
+    waters: list[AtomRecord] | None = None,
+    contact_cutoff_a: float = 4.0,
+    polar_cutoff_a: float = 3.5,
+    borderline_cutoff_a: float = 3.6,
+    water_cutoff_a: float = 3.5,
+    include_modified: bool = True,
+) -> dict[str, Any]:
+    """All-pair heavy-atom ligand contact chemistry analyzer (eliminates argmin polar-contact blind spots).
+
+    Separates:
+      1. Classical N/O/S polar H-bonds (<= polar_cutoff_a), split into MAINCHAIN vs SIDECHAIN,
+         tracking BOTH distinct residue count (`n_polar_nos_residues`) AND polar atom-pair count
+         (`n_polar_nos_atom_pairs`) plus per-residue exact polar minimum distance (never carbon distance).
+      2. Dipolar C-F (ligand F <-> protein N/O/S or ligand N/O/S <-> protein F) contacts with exact
+         `dipolar_cf_min_dist_A` (never closest overall carbon atom distance).
+      3. Borderline N/O/S polar contacts in (polar_cutoff_a, borderline_cutoff_a] (exposing 3.50 A cutoff cliffs).
+      4. Crystallographic bridging HOH/WAT waters within `water_cutoff_a` of both ligand and protein polar atoms.
+    """
+    if not lig_atoms:
+        return {
+            "n_contact_residues": 0,
+            "n_polar_nos_residues": 0,
+            "n_polar_nos_atom_pairs": 0,
+            "n_polar_mainchain_only": 0,
+            "n_polar_sidechain": 0,
+            "polar_nos_residues": [],
+            "dipolar_cf_contacts": [],
+            "borderline_polar_nos": [],
+            "bridging_waters": [],
+            "contacts": [],
+        }
+
+    lig_xyz = np.array([a.coord for a in lig_atoms], dtype=np.float64)
+    lig_elems = [(a.element.upper() or a.atom_name[:1].upper()) for a in lig_atoms]
+    rgroups = struct.residue_groups(include_modified=include_modified)
+
+    contacts: list[dict[str, Any]] = []
+    polar_nos_residues: list[dict[str, Any]] = []
+    dipolar_cf_contacts: list[dict[str, Any]] = []
+    borderline_polar_nos: list[dict[str, Any]] = []
+    total_polar_pairs = 0
+    n_mc_only = 0
+    n_sc = 0
+
+    for (ch, seq, rcomp), ratoms in sorted(rgroups.items()):
+        rxyz = np.array([a.coord for a in ratoms], dtype=np.float64)
+        dmat = np.linalg.norm(lig_xyz[:, None, :] - rxyz[None, :, :], axis=2)
+        dmin = float(dmat.min())
+        if dmin > max(contact_cutoff_a, borderline_cutoff_a):
+            continue
+
+        rel_elems = [(a.element.upper() or a.atom_name[:1].upper()) for a in ratoms]
+        nos_pairs: list[tuple[float, str, str, bool]] = []
+        cf_pairs: list[tuple[float, str, str]] = []
+        border_pairs: list[tuple[float, str, str]] = []
+
+        for li, le in enumerate(lig_elems):
+            for ri, re_el in enumerate(rel_elems):
+                d_ij = float(dmat[li, ri])
+                if le in ("N", "O", "S") and re_el in ("N", "O", "S"):
+                    if d_ij <= polar_cutoff_a:
+                        is_mc = ratoms[ri].atom_name in MAINCHAIN_HEAVY_ATOMS
+                        nos_pairs.append((d_ij, lig_atoms[li].atom_name, ratoms[ri].atom_name, is_mc))
+                    elif d_ij <= borderline_cutoff_a:
+                        border_pairs.append((d_ij, lig_atoms[li].atom_name, ratoms[ri].atom_name))
+                elif (le == "F" and re_el in ("N", "O", "S")) or (re_el == "F" and le in ("N", "O", "S")):
+                    if d_ij <= polar_cutoff_a:
+                        cf_pairs.append((d_ij, lig_atoms[li].atom_name, ratoms[ri].atom_name))
+
+        if dmin <= contact_cutoff_a:
+            contacts.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "min_heavy_dist_A": round(dmin, 3),
+                "n_polar_nos_pairs": len(nos_pairs),
+            })
+
+        if nos_pairs:
+            nos_pairs.sort(key=lambda t: t[0])
+            total_polar_pairs += len(nos_pairs)
+            has_sc = any(not t[3] for t in nos_pairs)
+            if has_sc:
+                n_sc += 1
+            else:
+                n_mc_only += 1
+            polar_nos_residues.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "polar_min_dist_A": round(nos_pairs[0][0], 3),
+                "min_heavy_dist_A": round(dmin, 3),
+                "n_polar_nos_pairs": len(nos_pairs),
+                "hbond_scope": "SIDECHAIN" if has_sc else "MAINCHAIN",
+                "closest_pair": f"{ch}:{rcomp}{seq}.{nos_pairs[0][2]}-{lig_atoms[0].comp_id}.{nos_pairs[0][1]}",
+            })
+        elif border_pairs:
+            border_pairs.sort(key=lambda t: t[0])
+            borderline_polar_nos.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "polar_min_dist_A": round(border_pairs[0][0], 3),
+                "protein_atom": f"{ch}:{rcomp}{seq}.{border_pairs[0][2]}",
+                "ligand_atom": border_pairs[0][1],
+            })
+
+        if cf_pairs:
+            cf_pairs.sort(key=lambda t: t[0])
+            dipolar_cf_contacts.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "dipolar_cf_min_dist_A": round(cf_pairs[0][0], 3),
+                "min_heavy_dist_A": round(dmin, 3),
+                "closest_pair": f"{ch}:{rcomp}{seq}.{cf_pairs[0][2]}-{lig_atoms[0].comp_id}.{cf_pairs[0][1]}",
+            })
+
+    bridging_waters: list[dict[str, Any]] = []
+    if waters:
+        lig_polar_idx = [i for i, el in enumerate(lig_elems) if el in ("N", "O", "S")]
+        poly_polar = [
+            a for a in (struct.polymer_atoms + (struct.modified_polymer_atoms if include_modified else []))
+            if (a.element.upper() or a.atom_name[:1].upper()) in ("N", "O", "S")
+        ]
+        if lig_polar_idx and poly_polar:
+            lp_xyz = lig_xyz[lig_polar_idx]
+            pp_xyz = np.array([a.coord for a in poly_polar], dtype=np.float64)
+            for w in waters:
+                wxyz = w.coord
+                ld = np.linalg.norm(lp_xyz - wxyz[None, :], axis=1)
+                if float(ld.min()) > water_cutoff_a:
+                    continue
+                pd_arr = np.linalg.norm(pp_xyz - wxyz[None, :], axis=1)
+                p_hits = np.where(pd_arr <= water_cutoff_a)[0]
+                if len(p_hits) == 0:
+                    continue
+                li_best = lig_polar_idx[int(np.argmin(ld))]
+                p_list = sorted(
+                    (float(pd_arr[pi]), poly_polar[pi]) for pi in p_hits
+                )
+                bridging_waters.append({
+                    "water": f"{w.chain_id}:{w.comp_id}{w.seq_id}",
+                    "ligand_atom": lig_atoms[li_best].atom_name,
+                    "water_to_ligand_A": round(float(ld.min()), 3),
+                    "protein_contacts": [
+                        f"{pa.chain_id}:{pa.comp_id}{pa.seq_id}.{pa.atom_name}({round(d_p, 3)}A)"
+                        for d_p, pa in p_list[:4]
+                    ],
+                })
+
+    contacts.sort(key=lambda r: r["min_heavy_dist_A"])
+    polar_nos_residues.sort(key=lambda r: r["polar_min_dist_A"])
+    dipolar_cf_contacts.sort(key=lambda r: r["dipolar_cf_min_dist_A"])
+    borderline_polar_nos.sort(key=lambda r: r["polar_min_dist_A"])
+    return {
+        "n_contact_residues": len(contacts),
+        "n_polar_nos_residues": len(polar_nos_residues),
+        "n_polar_nos_atom_pairs": total_polar_pairs,
+        "n_polar_mainchain_only": n_mc_only,
+        "n_polar_sidechain": n_sc,
+        "polar_nos_residues": polar_nos_residues,
+        "dipolar_cf_contacts": dipolar_cf_contacts,
+        "borderline_polar_nos": borderline_polar_nos,
+        "bridging_waters": bridging_waters,
+        "contacts": contacts,
+    }
+
+
+def map_chain_auth_to_uniprot(
+    struct: ParsedMMCIF,
+    chain_id: str,
+    uniprot_seq: str,
+    *,
+    include_modified: bool = True,
+    min_segment_identity: float = 0.70,
+) -> dict[str, Any]:
+    """Segment-aware alignment mapping PDB `auth_seq_id` -> 1-based canonical UniProt residue position.
+
+    Handles uniform depositor numbering offsets (e.g. -1 on KCNQ2 24VI/24VJ/24VK), mid-chain numbering
+    jumps (e.g. +600 S6 jump on 24VJ chain D auth 902-927 = O43526 302-327), and surface crystallization
+    point mutations (e.g. 6MJW K427E/K428E) while reporting exact coverage and mutation mismatches.
+    """
+    u_seq = uniprot_seq.strip().upper()
+    u_len = len(u_seq)
+    rgroups = struct.residue_groups(chain_id=chain_id, include_modified=include_modified)
+    res_list: list[tuple[int, str]] = []
+    seen_seq: set[int] = set()
+    for (_, seq_id, comp), _atoms in sorted(rgroups.items(), key=lambda kv: kv[0][1]):
+        if seq_id in seen_seq:
+            continue
+        aa1 = AA3_TO_1.get(comp.upper())
+        if aa1 is not None:
+            seen_seq.add(seq_id)
+            res_list.append((seq_id, aa1))
+
+    if not res_list or u_len == 0:
+        return {
+            "chain_id": chain_id,
+            "n_chain_residues": len(res_list),
+            "n_mapped": 0,
+            "n_unmapped": len(res_list),
+            "coverage_pct": 0.0,
+            "offset_segments": [],
+            "mutation_mismatches": [],
+            "auth_to_uniprot": {},
+            "uniprot_to_auth": {},
+        }
+
+    # Split into contiguous auth_seq_id segments (break on jumps > 15 so mid-chain depositor jumps isolate cleanly)
+    segments: list[list[tuple[int, str]]] = [[res_list[0]]]
+    for item in res_list[1:]:
+        if item[0] - segments[-1][-1][0] > 15:
+            segments.append([item])
+        else:
+            segments[-1].append(item)
+
+    auth_to_uni: dict[int, int] = {}
+    offset_segments: list[dict[str, Any]] = []
+    dominant_delta: int | None = None
+    best_seg_len = -1
+
+    for seg in segments:
+        if len(seg) < 4:
+            continue
+        s0 = seg[0][0]
+        s_span = seg[-1][0] - s0
+        best_hits = -1
+        best_delta: int | None = None
+        for u_start in range(1, max(2, u_len - s_span + 1)):
+            delta = u_start - s0
+            hits = 0
+            valid = 0
+            for a_id, aa1 in seg:
+                upos = a_id + delta
+                if 1 <= upos <= u_len:
+                    valid += 1
+                    if u_seq[upos - 1] == aa1:
+                        hits += 1
+            if valid == len(seg) and hits > best_hits:
+                best_hits = hits
+                best_delta = delta
+        if best_delta is not None and (best_hits / float(len(seg))) >= min_segment_identity:
+            for a_id, _ in seg:
+                auth_to_uni[a_id] = a_id + best_delta
+            offset_segments.append({
+                "auth_range": [seg[0][0], seg[-1][0]],
+                "uniprot_range": [seg[0][0] + best_delta, seg[-1][0] + best_delta],
+                "offset_uniprot_minus_auth": best_delta,
+                "n_residues": len(seg),
+                "identity_pct": round(100.0 * best_hits / float(len(seg)), 1),
+            })
+            if len(seg) > best_seg_len:
+                best_seg_len = len(seg)
+                dominant_delta = best_delta
+
+    # Try dominant offset on any short (<4-residue) orphaned fragments if they match >=75%
+    if dominant_delta is not None:
+        for seg in segments:
+            if len(seg) >= 4 or seg[0][0] in auth_to_uni:
+                continue
+            valid = [
+                (a_id, aa1) for a_id, aa1 in seg
+                if 1 <= (a_id + dominant_delta) <= u_len
+            ]
+            if len(valid) == len(seg):
+                hits = sum(1 for a_id, aa1 in valid if u_seq[a_id + dominant_delta - 1] == aa1)
+                if hits / float(len(seg)) >= 0.75:
+                    for a_id, _ in seg:
+                        auth_to_uni[a_id] = a_id + dominant_delta
+
+    mismatches: list[dict[str, Any]] = []
+    uniprot_to_auth: dict[int, int] = {}
+    for a_id, aa1 in res_list:
+        upos = auth_to_uni.get(a_id)
+        if upos is not None:
+            uniprot_to_auth[upos] = a_id
+            u_aa = u_seq[upos - 1]
+            if u_aa != aa1:
+                mismatches.append({
+                    "auth_seq_id": a_id,
+                    "uniprot_pos": upos,
+                    "pdb_aa": aa1,
+                    "uniprot_aa": u_aa,
+                    "label": f"{u_aa}{upos}{aa1}",
+                })
+
+    n_total = len(res_list)
+    n_mapped = len(auth_to_uni)
+    return {
+        "chain_id": chain_id,
+        "n_chain_residues": n_total,
+        "n_mapped": n_mapped,
+        "n_unmapped": n_total - n_mapped,
+        "coverage_pct": round(100.0 * n_mapped / float(n_total), 2) if n_total else 0.0,
+        "offset_segments": offset_segments,
+        "mutation_mismatches": mismatches,
+        "auth_to_uniprot": auth_to_uni,
+        "uniprot_to_auth": uniprot_to_auth,
+    }

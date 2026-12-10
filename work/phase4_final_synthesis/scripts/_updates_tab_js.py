@@ -1,4 +1,4 @@
-"""Client-side Home Release Digest & Tab 5 (5. Updates) Master-Detail Workbench JS."""
+"""Client-side Home Release Digest & Tab 6 (6. Research Log) Master-Detail Workbench JS."""
 from __future__ import annotations
 
 UPDATES_TAB_JS = r"""
@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
+    expandedUpdReleases['v2.8.0'] = true;
     expandedUpdReleases['v2.7.2'] = true;
-    expandedUpdReleases['v2.7.1'] = true;
   }
 }
 initDefaultExpandedReleases();
@@ -39,7 +39,6 @@ function humanizeUpdateProse(raw){
     .replace(/\bTRL_(\d)\b/g, (_m, n) => 'Stage ' + n)
     .replace(/\boutside the 28 frozen Tab 3 catalog windows\b/gi, 'outside the 28 existing Splice Windows')
     .replace(/\bTab\s*3\b/g, 'Splice Windows')
-    .replace(/\bTab\s*4\b/g, 'Replication')
     .replace(/\bPass[- ]Clean\b/g, 'Clean')
     .replace(/\bWarn\/Fail\b/g, 'flagged off-target')
     .replace(/\bnon-flagship\b/gi, 'triage-dossier')
@@ -450,7 +449,7 @@ function renderHomeReleaseDigest(){
     const relCards = topRels.map((rm, rIdx) => {
       const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
       const hiLimit = rIdx < 2 ? 2 : 1;
-      const picks = relRows.toSorted((a, b) => {
+      const picks = relRows.slice().sort((a, b) => {
         const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
         return rankSc(a.sc) - rankSc(b.sc);
       }).slice(0, hiLimit);
@@ -579,7 +578,7 @@ function renderUpdateDetail(rows){
   const hlRx = buildTermRegex(hlTerms, false);
 
   const deltaHtml = (u.dlt || []).map(d => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] whitespace-nowrap">${esc(d)}</span>`).join('');
-  const orderedIds = q ? u.ids.toSorted((a, b) => {
+  const orderedIds = q ? u.ids.slice().sort((a, b) => {
     const ca = DATA_PORT.find(x => x.id === a), cb = DATA_PORT.find(x => x.id === b);
     const sa = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === a) : null;
     const sb = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.find(x => x.id === b) : null;
@@ -662,16 +661,18 @@ function renderUpdateDetail(rows){
   };
   const allAncs = u.ancs || [];
   const ancCap = 6;
-  const trCnt = (typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS.length : 226;
-  const firstMatchedNct = (typeof DATA_TRIALS !== 'undefined')
-    ? (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && DATA_TRIALS.some(t => t.nct === s))
-    : '';
-  const isPortfolioTrialsLedger = u.id === 'UPD-2026-12-03-11' || u.id === 'UPD-2026-12-04-09' || u.id === 'UPD-2026-12-05-10' || ((u.ids || []).includes('PORTFOLIO_WIDE') && u.cat === 'CLINICAL_TRIAL');
+  const allTrList = (typeof getAllTrials === 'function') ? getAllTrials() : ((typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : []);
+  const trCnt = allTrList.length || 249;
+  const updTxtBlob = (u.srcs || []).join(' ') + ' ' + String(u.post || '') + ' ' + String(u.hdr || '');
+  const firstMatchedNct = (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && allTrList.some(t => t.nct === s))
+    || (allTrList.find(t => t.reg && t.reg !== 'ClinicalTrials.gov' && (updTxtBlob.includes(t.nct) || (t.nct.startsWith('EUCT:') && updTxtBlob.includes(t.nct.slice(5))) || (t.cross && String(t.cross).split(/[;,\s]+/).some(cx => cx && updTxtBlob.includes(cx))))) || {}).nct
+    || '';
+  const isPortfolioTrialsLedger = u.id === 'UPD-2026-12-03-11' || u.id === 'UPD-2026-12-04-09' || u.id === 'UPD-2026-12-05-10' || u.id === 'UPD-2026-12-10-06' || ((u.ids || []).includes('PORTFOLIO_WIDE') && u.cat === 'CLINICAL_TRIAL');
   const showTrialsChip = isPortfolioTrialsLedger || u.cat === 'CLINICAL_TRIAL' || Boolean(firstMatchedNct);
   const trTarget = (isPortfolioTrialsLedger || !firstMatchedNct) ? 'trials' : firstMatchedNct;
   const trChipLbl = trTarget === 'trials' ? `Browse Clinical Trials (${trCnt})` : `Inspect ${trTarget} in Clinical Trials`;
   const trialsChip = showTrialsChip
-    ? ` <button type="button" data-open-rep-trials="${esc(trTarget)}" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial clinical ledger in Replication">${esc(trChipLbl)} &rarr;</button>`
+    ? ` <button type="button" data-open-trials="${esc(trTarget)}" class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--background)] font-mono text-xs text-[var(--primary)] whitespace-nowrap cursor-pointer" title="Open the searchable ${trCnt}-trial Clinical Trials tab">${esc(trChipLbl)} &rarr;</button>`
     : '';
   const ancPills = (allAncs.length > ancCap
     ? allAncs.slice(0, ancCap).map(mkAncPill).join(' ') + ` <details class="inline"><summary class="inline cursor-pointer px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap select-none">+${allAncs.length - ancCap} more</summary><div class="flex flex-wrap items-center gap-1 mt-1.5">${allAncs.slice(ancCap).map(mkAncPill).join(' ')}</div></details>`
@@ -753,7 +754,7 @@ function renderUpdatesWorkbench(){
   const isFiltered = Boolean(q || activeUpdScope !== 'ALL' || activeUpdRel !== 'ALL' || activeUpdCat !== 'ALL');
   if(typeof syncResetCta === 'function') syncResetCta('upd-filter-bar', '[data-reset-updates]', isFiltered);
   const updRetBar = (updReturnDossier && q)
-    ? `<div class="p-2 border-b border-[var(--primary)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs font-mono"><span>Updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Triage Table</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; ${esc(updReturnDossier)} Report</button>`}</div>`
+    ? `<div class="p-2 border-b border-[var(--primary)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs font-mono"><span>Updates for <strong>${esc(updReturnDossier)}</strong></span>${updReturnTab === 'portfolio' ? `<button type="button" data-return-portfolio="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Triage Table</button>` : (updReturnTab === 'trials' ? `<button type="button" data-return-trials="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; Clinical Trials</button>` : `<button type="button" data-open-dossier="${esc(updReturnDossier)}" class="text-[var(--link)] underline font-semibold cursor-pointer">&larr; ${esc(updReturnDossier)} Report</button>`)}</div>`
     : '';
   const retSlot = document.getElementById('upd-ret-slot');
   if(retSlot) retSlot.innerHTML = updRetBar;

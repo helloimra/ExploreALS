@@ -224,10 +224,12 @@ def sweep_sarm1_mwc_threshold_synergy(
 
     grid_rows: list[dict[str, float | str | None]] = []
     valid_ratios: list[float] = []
+    rel_ratios: list[float] = []
     for l_res in l_rescued_grid:
         b_res, y_res = curve_for_l(l_res)
         ic90_rel_res = float(next(d for d, a in zip(doses, y_res) if a <= 0.10 * b_res))
         rel_ratio = round(ic90_rel_dep / max(ic90_rel_res, 1e-12), 4)
+        rel_ratios.append(rel_ratio)
         for flr in nadase_floor_grid:
             d_dep = next((float(d) for d, a in zip(doses, y_dep) if a <= flr), None)
             d_res = next((float(d) for d, a in zip(doses, y_res) if a <= flr), None) if b_res > flr else 0.0
@@ -245,10 +247,14 @@ def sweep_sarm1_mwc_threshold_synergy(
                 "regime_note": "already_below_floor_without_drug" if b_res <= flr else "active_threshold_crossing",
             })
     arr = np.asarray(valid_ratios, dtype=float)
+    rel_arr = np.asarray(rel_ratios, dtype=float)
     return {
         "l_depleted_baseline": l_depleted,
         "relative_ic90_kd_units_depleted": round(ic90_rel_dep, 4),
-        "intrinsic_relative_ic90_fold_shift": 1.0,
+        "intrinsic_relative_ic90_fold_shift": round(float(np.median(rel_arr)), 4) if len(rel_arr) else None,
+        "intrinsic_relative_ic90_fold_shift_range": (
+            [round(float(np.min(rel_arr)), 4), round(float(np.max(rel_arr)), 4)] if len(rel_arr) else None
+        ),
         "n_grid_total": len(grid_rows),
         "n_active_threshold_combinations": len(valid_ratios),
         "threshold_sparing_p10_fold": round(float(np.percentile(arr, 10)), 2) if len(arr) else None,

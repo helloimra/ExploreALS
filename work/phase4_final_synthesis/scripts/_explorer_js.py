@@ -81,14 +81,27 @@ function defaultHashForCurrentState(){
     const iq = valOf('iv-search').trim();
     return iq ? '#intervals/' + encodeURIComponent(iq) : '#intervals';
   }
+  if(activeTab === 'trials'){
+    const tq = valOf('tr-search').trim();
+    if(tq) return '#trials/' + encodeURIComponent(tq);
+    const tfv = valOf('tr-filter', 'ALL');
+    const hasHit = Boolean(document.querySelector('#tr-tbody tr[data-trial-select]'));
+    const allTr = (typeof getAllTrials === 'function') ? getAllTrials() : ((typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : []);
+    if(tfv === 'INTL'){
+      const firstIntl = allTr.find(t => t && t.reg && t.reg !== 'ClinicalTrials.gov');
+      if(hasHit && typeof selectedTrialNct !== 'undefined' && selectedTrialNct && (!firstIntl || selectedTrialNct !== firstIntl.nct)){
+        return '#trials/' + encodeURIComponent(selectedTrialNct);
+      }
+      return '#trials/intl';
+    }
+    if(hasHit && typeof selectedTrialNct !== 'undefined' && selectedTrialNct && allTr.length && selectedTrialNct !== allTr[0].nct){
+      return '#trials/' + encodeURIComponent(selectedTrialNct);
+    }
+    return '#trials';
+  }
   if(activeTab === 'replication'){
     const rq = valOf('rep-search').trim();
     if(typeof repMode !== 'undefined' && repMode === 'evidence' && rq) return '#replication/cand/' + encodeURIComponent(rq);
-    if(typeof repMode !== 'undefined' && repMode === 'trials'){
-      const hasHit = Boolean(document.querySelector('#rep-tbody tr[data-rep-select]'));
-      if(hasHit && typeof selectedRepKey !== 'undefined' && /^NCT\\d{8}$/.test(selectedRepKey)) return '#replication/' + encodeURIComponent(selectedRepKey);
-      return '#replication/trials';
-    }
     if(typeof selectedRepKey !== 'undefined' && selectedRepKey && selectedRepKey !== 'FLAGSHIP-EALS-001') return '#replication/' + encodeURIComponent(selectedRepKey);
     return '#replication';
   }
@@ -129,9 +142,13 @@ function buildHistorySnapshot(targetHash){
     repMode: (typeof repMode !== 'undefined' ? repMode : 'runs'),
     selectedRepKey: (typeof selectedRepKey !== 'undefined' ? selectedRepKey : 'FLAGSHIP-EALS-001'),
     repSearch: valOf('rep-search'), repFilter: valOf('rep-filter','ALL'),
-    repTrialSort: (typeof repTrialSort !== 'undefined' ? repTrialSort : 'nct'),
     repReturnDossier: (typeof repReturnDossier !== 'undefined' ? repReturnDossier : ''),
     repReturnTab: (typeof repReturnTab !== 'undefined' ? repReturnTab : 'dossiers'),
+    selectedTrialNct: (typeof selectedTrialNct !== 'undefined' ? selectedTrialNct : ''),
+    trialSort: (typeof trialSort !== 'undefined' ? trialSort : 'nct'),
+    trSearch: valOf('tr-search'), trFilter: valOf('tr-filter','ALL'), trScope: valOf('tr-scope','ALL'),
+    trialReturnDossier: (typeof trialReturnDossier !== 'undefined' ? trialReturnDossier : ''),
+    trialReturnTab: (typeof trialReturnTab !== 'undefined' ? trialReturnTab : ''),
     scrollY: (historyInitialized && typeof window !== 'undefined' ? Math.round(window.scrollY || window.pageYOffset || 0) : 0),
     hash: targetHash
   };
@@ -254,8 +271,6 @@ function shortMod(s){
 
 function renderContrastsTable(){
   const tb = document.getElementById('contrasts-tbody');
-  const dr = document.getElementById('contrasts-drawer');
-  if(dr) dr.open = false;
   if(!tb || typeof DATA_CONTRASTS === 'undefined') return;
   tb.innerHTML = DATA_CONTRASTS.map(row => {
     const ctx = row.ids[0] || 'EALS-030';
@@ -486,6 +501,10 @@ function renderDetail(selHidden=false){
   const updDetailBtn = candUpds.length
     ? `<button type="button" data-jump-updates="${esc(r.id)}" aria-label="${candUpds.length} Update${candUpds.length>1?'s':''} for ${esc(r.id)} in Research Log" class="px-2 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs shrink-0 cursor-pointer" title="View living research updates for ${esc(r.id)}">&#8634; ${candUpds.length} Update${candUpds.length>1?'s':''}</button>`
     : '';
+  const candTrials = (typeof getAllTrials === 'function') ? getAllTrials().filter(t => t.eals && t.eals !== 'NONE' && t.eals.split(';').includes(r.id)) : [];
+  const trialsDetailBtn = candTrials.length
+    ? `<button type="button" data-open-trials="${esc(r.id)}" aria-label="${candTrials.length} Clinical Trial${candTrials.length>1?'s':''} for ${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs shrink-0 cursor-pointer" title="Inspect ${candTrials.length} linked clinical trial${candTrials.length>1?'s':''} in Tab 4">${candTrials.length} Trial${candTrials.length>1?'s':''} &rarr;</button>`
+    : '';
   const crowdChip = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="inline-block px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] break-words">${escLink(r.crowd, r.id)}</span>` : '';
   const prevBody = document.getElementById('p-detail-body');
   const keepScroll = (prevBody && lastDetailCandId === r.id) ? prevBody.scrollTop : 0;
@@ -493,7 +512,7 @@ function renderDetail(selHidden=false){
   document.getElementById('p-detail').innerHTML = `<div class="shrink-0 p-3.5 pb-2.5 border-b border-[var(--card-border)] bg-[var(--card)] space-y-1.5">
       <div class="flex items-center justify-between gap-1.5 flex-wrap">
         <div class="flex items-center gap-1.5 flex-wrap"><span class="font-mono font-bold text-sm" title="${isTopPriorityTier(r.tier) ? `Translational Priority Rank #${r.rk} · Evidence #${r.brk}` : `${esc(shortTier(r.tier))} deterministic row #${r.rk} (not an ordinal probability rank) · Evidence #${r.brk}`}">${isTopPriorityTier(r.tier) ? `#${r.rk}` : `${tierBandPrefix(r.tier)} &middot; Row #${r.rk}`} <span class="font-normal text-xs text-[var(--muted-foreground)]">(Evid #${r.brk})</span> &middot; <span class="text-[var(--muted-foreground)] font-normal">${esc(r.id)}</span></span> ${decBadge(r.dec, r.id, r.epi)} <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap" title="${esc(humanizeEnum(r.tier))}">${esc(shortTier(r.tier))}</span></div>
-        <div class="flex items-center gap-1 shrink-0">${updDetailBtn}${pubMonoLink}</div>
+        <div class="flex items-center gap-1 shrink-0">${trialsDetailBtn}${updDetailBtn}${pubMonoLink}</div>
       </div>
       <div class="text-sm font-semibold leading-snug">${esc(r.name)}</div>
       <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -530,7 +549,7 @@ function renderDetail(selHidden=false){
       <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
         <div class="flex items-center justify-between gap-1 font-mono text-[var(--muted-foreground)]">
           <span>Inside Candidate Report (Tab 2):</span>
-          <button type="button" data-jump-rep-cand="${esc(r.id)}" class="text-[var(--link)] hover:underline cursor-pointer">Verify in Tab 4 &rarr;</button>
+          <button type="button" data-jump-rep-cand="${esc(r.id)}" class="text-[var(--link)] hover:underline cursor-pointer">Verify in Tab 5 &rarr;</button>
         </div>
         <div class="flex flex-wrap gap-1">${secBar}</div>
       </div>
@@ -667,7 +686,7 @@ function ivStatusRank(st){
   return 3;
 }
 function sortCisRows(arr){
-  return arr.toSorted((a, b) => (Number(b.lead) - Number(a.lead)) || (ivStatusRank(a.st) - ivStatusRank(b.st)) || (a.ord - b.ord));
+  return arr.slice().sort((a, b) => (Number(b.lead) - Number(a.lead)) || (ivStatusRank(a.st) - ivStatusRank(b.st)) || (a.ord - b.ord));
 }
 function defaultLeadIvOrd(){
   const sorted = sortCisRows(DATA_CIS);
@@ -788,7 +807,7 @@ function renderIntervalDetail(rows){
         </div>
         <div class="flex items-center justify-between gap-2 font-mono text-[var(--muted-foreground)]">
           <span>${rows.length} / ${DATA_CIS.length} windows shown</span>
-          <button type="button" data-jump-rep-cand="${esc(linkId)}" class="text-[var(--link)] hover:underline cursor-pointer">Verify Provenance in Tab 4 &rarr;</button>
+          <button type="button" data-jump-rep-cand="${esc(linkId)}" class="text-[var(--link)] hover:underline cursor-pointer">Verify Provenance in Tab 5 &rarr;</button>
         </div>
       </div>
     </div>`;
@@ -913,6 +932,7 @@ function syncActiveTabHighlights(tab){
   if(tab === 'portfolio') applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search'));
   else if(tab === 'intervals') applyCssSearchHighlights(['iv-tbody', 'iv-detail'], valOf('iv-search'));
   else if(tab === 'dossiers') applyCssSearchHighlights(['d-nav'], valOf('d-search'));
+  else if(tab === 'trials') applyCssSearchHighlights(['tr-tbody', 'tr-detail'], valOf('tr-search'));
   else if(tab === 'replication') applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search'));
   else if(tab === 'updates') applyCssSearchHighlights(['upd-list'], valOf('upd-search'));
   else applyCssSearchHighlights([], '');
@@ -925,17 +945,18 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   }
   activeTab = tab;
   const TAB_TITLES = {
-    home: 'ExploreALS v2.7: ALS Target Triage, Splice Windows & Replication Explorer',
-    portfolio: 'Triage Table | ExploreALS v2.7',
-    dossiers: 'Candidate Reports | ExploreALS v2.7',
-    intervals: 'Splice Windows | ExploreALS v2.7',
-    replication: 'Replication Workbench | ExploreALS v2.7',
-    updates: 'Research Log | ExploreALS v2.7'
+    home: 'ExploreALS v2.8: ALS Target Triage, Clinical Trials & Evidence Explorer',
+    portfolio: 'Triage Table | ExploreALS v2.8',
+    dossiers: 'Candidate Reports | ExploreALS v2.8',
+    intervals: 'Splice Windows | ExploreALS v2.8',
+    trials: 'Clinical Trials | ExploreALS v2.8',
+    replication: 'Replication Workbench | ExploreALS v2.8',
+    updates: 'Research Log | ExploreALS v2.8'
   };
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   const rpEl = document.getElementById('reading-progress');
   if(rpEl) rpEl.classList.toggle('hidden', tab !== 'dossiers');
-  ['home','portfolio','dossiers','intervals','replication','updates'].forEach(t => {
+  ['home','portfolio','dossiers','intervals','trials','replication','updates'].forEach(t => {
     const el = document.getElementById('view-'+t);
     if(!el) return;
     if(SUPPORTS_UNTIL_FOUND){
@@ -949,10 +970,10 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const on = btn.dataset.tab === tab;
     const isHome = btn.dataset.tab === 'home';
-    const layoutCls = isHome ? 'flex items-center gap-1.5 ' : '';
+    const layoutCls = isHome ? 'col-span-2 flex items-center justify-center sm:justify-start gap-1.5 ' : '';
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
     btn.setAttribute('tabindex', on ? '0' : '-1');
-    btn.className = 'tab-btn ' + layoutCls + 'px-2.5 py-1.5 rounded border font-medium text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
+    btn.className = 'tab-btn ' + layoutCls + 'px-2 xl:px-2.5 py-1.5 rounded border font-medium text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
   });
   const hdrSub = document.getElementById('hdr-sub');
   if(hdrSub) hdrSub.classList.toggle('hidden', tab !== 'home');
@@ -975,6 +996,14 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
     if(tab==='intervals'){
       renderIntervals();
       scrollRowInPane('iv-tbody', 'tr[data-select-iv="'+selectedIvOrd+'"]');
+    }
+    if(tab==='trials' && typeof renderTrialsWorkbench === 'function'){
+      if(!trialInitReady){
+        trialInitReady = true;
+        if(typeof populateTrialFilterOptions === 'function') populateTrialFilterOptions();
+      }
+      renderTrialsWorkbench();
+      if(typeof selectedTrialNct !== 'undefined' && selectedTrialNct) scrollRowInPane('tr-tbody', 'tr[data-trial-select="'+selectedTrialNct+'"]');
     }
     if(tab==='replication' && typeof renderReplicationWorkbench === 'function'){
       if(!repInitReady){
@@ -1028,7 +1057,7 @@ function restoreHistorySnapshot(snap){
   setValOf('p-tier', snap.pTier || 'ALL');
   setValOf('p-sort', snap.pSort || 'rank');
   const dr = document.getElementById('contrasts-drawer');
-  if(dr) dr.open = Boolean(snap.contrastsOpen);
+  if(dr) dr.open = (snap.contrastsOpen !== undefined) ? Boolean(snap.contrastsOpen) : true;
   if(typeof homeDigestFilter !== 'undefined'){
     homeDigestFilter = snap.homeDigestFilter || 'ALL';
     if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
@@ -1062,11 +1091,21 @@ function restoreHistorySnapshot(snap){
     });
   }
   if(typeof selectedRepKey !== 'undefined' && snap.selectedRepKey) selectedRepKey = snap.selectedRepKey;
-  if(typeof repTrialSort !== 'undefined') repTrialSort = snap.repTrialSort || 'nct';
   setValOf('rep-search', snap.repSearch ?? '');
   setValOf('rep-filter', snap.repFilter || 'ALL');
   if(typeof repReturnDossier !== 'undefined') repReturnDossier = snap.repReturnDossier || '';
   if(typeof repReturnTab !== 'undefined') repReturnTab = snap.repReturnTab || 'dossiers';
+  if(typeof populateTrialFilterOptions === 'function'){
+    const tfEl = document.getElementById('tr-filter');
+    if(tfEl && !tfEl.options.length) populateTrialFilterOptions();
+  }
+  if(typeof selectedTrialNct !== 'undefined' && snap.selectedTrialNct) selectedTrialNct = snap.selectedTrialNct;
+  if(typeof trialSort !== 'undefined') trialSort = snap.trialSort || 'nct';
+  setValOf('tr-search', snap.trSearch ?? '');
+  setValOf('tr-filter', snap.trFilter || 'ALL');
+  setValOf('tr-scope', snap.trScope || 'ALL');
+  if(typeof trialReturnDossier !== 'undefined') trialReturnDossier = snap.trialReturnDossier || '';
+  if(typeof trialReturnTab !== 'undefined') trialReturnTab = snap.trialReturnTab || '';
   pendingScrollY = (typeof snap.scrollY === 'number') ? snap.scrollY : 0;
   switchTab(snap.tab, 'none');
   return true;
@@ -1132,7 +1171,13 @@ function syncFromHash(fromPop=false){
       return true;
     }
   }
-  const mr = /^#replication(?:[/](?:cand[/]([^/]+)|([A-Za-z0-9_.-]+)))?$/.exec(h);
+  const mt = /^#trials(?:[/](.+))?$/.exec(h);
+  if(mt && typeof openTrialTarget === 'function'){
+    if(mt[1]) openTrialTarget(safeDecode(mt[1]), '', '', 'none');
+    else { if(typeof resetTrialFilters === 'function') resetTrialFilters(false); switchTab('trials', 'none'); }
+    return true;
+  }
+  const mr = /^#replication(?:[/](?:cand[/]([^/]+)|trial[/]([^/]+)|([^/]+)))?$/.exec(h);
   if(mr && typeof openReplicationTarget === 'function'){
     if(mr[1]){
       const decCand = safeDecode(mr[1]);
@@ -1140,7 +1185,13 @@ function syncFromHash(fromPop=false){
       const cKey = rc ? rc.id : decCand;
       openReplicationTarget('cand', cKey, cKey, 'dossiers', 'none');
     }
-    else if(mr[2]){ openReplicationTarget((mr[2]==='trials' || /^NCT\\d{8}$/.test(mr[2])) ? 'trials' : (mr[2].startsWith('DS') ? 'ds' : (mr[2].startsWith('EV-') ? 'ev' : 'run')), mr[2], '', '', 'none'); }
+    else if(mr[2] && typeof openTrialTarget === 'function'){ openTrialTarget(safeDecode(mr[2]), '', '', 'none'); }
+    else if(mr[3]){
+      const decRep = safeDecode(mr[3]);
+      const isLegacyTrial = decRep === 'trials' || decRep.toLowerCase() === 'intl' || /^(?:NCT\\d{8}|EUCT:|ACTRN|ISRCTN|ChiCTR|jRCT|CTR\\d)/i.test(decRep);
+      if(isLegacyTrial && typeof openTrialTarget === 'function') openTrialTarget(decRep, '', '', 'none');
+      else openReplicationTarget(decRep.startsWith('DS') ? 'ds' : (decRep.startsWith('EV-') ? 'ev' : 'run'), decRep, '', '', 'none');
+    }
     else { switchTab('replication', 'none'); }
     return true;
   }
@@ -1289,16 +1340,16 @@ document.addEventListener('click', e => {
   const ruBtn = tgt.closest('[data-reset-updates]');
   if(ruBtn){ e.preventDefault(); resetUpdatesFilters(true); commitHistory('replace', '#updates'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
-  if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : ''); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
+  if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : (activeTab === 'trials' ? selectedTrialNct : '')); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
   const hcBtn = tgt.closest('[data-home-contrasts]');
-  if(hcBtn){ e.preventDefault(); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); return; }
+  if(hcBtn){ e.preventDefault(); pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; return; }
   const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : (activeTab==='updates' ? 'Updates' : '')));
   const reBtn = tgt.closest('[data-open-rep-ev]');
   if(reBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ev', reBtn.getAttribute('data-open-rep-ev'), curRepFrom(), activeTab); return; }
   const rrBtn = tgt.closest('[data-open-rep-run]');
   if(rrBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('run', rrBtn.getAttribute('data-open-rep-run'), curRepFrom(), activeTab); return; }
-  const rtBtn = tgt.closest('[data-open-rep-trials]');
-  if(rtBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('trials', rtBtn.getAttribute('data-open-rep-trials') || 'trials', curRepFrom(), activeTab); return; }
+  const rtBtn = tgt.closest('[data-open-trials],[data-open-rep-trials]');
+  if(rtBtn){ e.preventDefault(); e.stopPropagation(); const tk = rtBtn.getAttribute('data-open-trials') || rtBtn.getAttribute('data-open-rep-trials') || 'trials'; if(typeof openTrialTarget === 'function') openTrialTarget(tk, curRepFrom(), activeTab); return; }
   const rdBtn = tgt.closest('[data-open-rep-ds]');
   if(rdBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ds', rdBtn.getAttribute('data-open-rep-ds'), curRepFrom(), activeTab); return; }
   const rcBtn = tgt.closest('[data-jump-rep-cand]');
@@ -1308,7 +1359,18 @@ document.addEventListener('click', e => {
   const retIvBtn = tgt.closest('[data-return-intervals]');
   if(retIvBtn){ e.preventDefault(); jumpToIntervals(retIvBtn.getAttribute('data-return-intervals')||''); return; }
   const retUpdBtn = tgt.closest('[data-return-updates]');
-  if(retUpdBtn){ e.preventDefault(); if(typeof repReturnDossier !== 'undefined') repReturnDossier = ''; if(typeof repReturnTab !== 'undefined') repReturnTab = 'dossiers'; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push'); return; }
+  if(retUpdBtn){ e.preventDefault(); if(typeof repReturnDossier !== 'undefined') repReturnDossier = ''; if(typeof repReturnTab !== 'undefined') repReturnTab = 'dossiers'; if(typeof trialReturnDossier !== 'undefined') trialReturnDossier = ''; if(typeof trialReturnTab !== 'undefined') trialReturnTab = ''; pendingScrollId = 'upd-filter-bar'; switchTab('updates', 'push'); return; }
+  const retTrBtn = tgt.closest('[data-return-trials]');
+  if(retTrBtn){
+    e.preventDefault();
+    const tid = retTrBtn.getAttribute('data-return-trials') || '';
+    if(typeof updReturnDossier !== 'undefined') updReturnDossier = '';
+    if(typeof updReturnTab !== 'undefined') updReturnTab = 'dossiers';
+    if(tid && typeof selectedTrialNct !== 'undefined') selectedTrialNct = tid;
+    pendingScrollId = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) ? 'tr-detail' : 'tr-filter-bar';
+    switchTab('trials', 'push');
+    return;
+  }
   const rmBtn = tgt.closest('[data-rep-mode]');
   if(rmBtn){
     e.preventDefault();
@@ -1335,19 +1397,49 @@ document.addEventListener('click', e => {
     commitHistory('replace');
     return;
   }
-  const srtTrBtn = tgt.closest('[data-sort-rep-trials]');
+  const tKpiBtn = tgt.closest('[data-trial-kpi]');
+  if(tKpiBtn){
+    e.preventDefault();
+    const nextK = tKpiBtn.getAttribute('data-trial-kpi') || 'ALL';
+    const tfEl = document.getElementById('tr-filter');
+    const tsEl = document.getElementById('tr-scope');
+    const tqEl = document.getElementById('tr-search');
+    const curK = (tfEl ? tfEl.value : 'ALL');
+    const sameActive = nextK !== 'ALL' && curK === nextK && (!tsEl || tsEl.value === 'ALL') && (!tqEl || !tqEl.value.trim());
+    if(tqEl) tqEl.value = '';
+    if(tsEl) tsEl.value = 'ALL';
+    if(tfEl) tfEl.value = sameActive ? 'ALL' : nextK;
+    if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
+    commitHistory('replace');
+    return;
+  }
+  const tsfBtn = tgt.closest('[data-trial-subfilter]');
+  if(tsfBtn){
+    e.preventDefault();
+    const nextF = tsfBtn.getAttribute('data-trial-subfilter') || 'ALL';
+    const tfEl = document.getElementById('tr-filter');
+    if(tfEl) tfEl.value = (nextF !== 'ALL' && tfEl.value === nextF) ? 'ALL' : nextF;
+    if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
+    commitHistory('replace');
+    return;
+  }
+  const srtTrBtn = tgt.closest('[data-sort-trials]');
   if(srtTrBtn){
     e.preventDefault();
-    repTrialSort = repTrialSort === 'nct' ? 'date_desc' : (repTrialSort === 'date_desc' ? 'date_asc' : 'nct');
-    renderReplicationWorkbench();
+    trialSort = trialSort === 'nct' ? 'date_desc' : (trialSort === 'date_desc' ? 'date_asc' : 'nct');
+    if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
     commitHistory('replace');
-    const dirTxt = repTrialSort === 'date_desc' ? 'descending by completion date' : (repTrialSort === 'date_asc' ? 'ascending by completion date' : 'default NCT order');
-    const trRows = document.querySelectorAll('#rep-tbody tr[data-rep-select]').length;
+    const dirTxt = trialSort === 'date_desc' ? 'descending by completion date' : (trialSort === 'date_asc' ? 'ascending by completion date' : 'default registry order');
+    const trRows = document.querySelectorAll('#tr-tbody tr[data-trial-select]').length;
     announceCopyStatus(`Sorted Clinical Trials ${dirTxt}, ${trRows} rows`);
-    const nf = document.querySelector('[data-sort-rep-trials]');
+    const nf = document.querySelector('[data-sort-trials]');
     if(nf && nf.focus) nf.focus();
     return;
   }
+  const tsRow = tgt.closest('[data-trial-select]');
+  if(tsRow){ selectedTrialNct = tsRow.getAttribute('data-trial-select'); if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('tr-detail', true); commitHistory('replace'); return; }
+  const rtrBtn = tgt.closest('[data-reset-trials]');
+  if(rtrBtn){ e.preventDefault(); if(typeof resetTrialFilters === 'function') resetTrialFilters(true); commitHistory('replace', '#trials'); return; }
   const mcBtn = tgt.closest('[data-run-mc-power]');
   if(mcBtn){ e.preventDefault(); if(typeof runMirocalsMonteCarlo === 'function') runMirocalsMonteCarlo(); return; }
   const rsRow = tgt.closest('[data-rep-select]');
@@ -1374,9 +1466,8 @@ document.addEventListener('click', e => {
     if(rsEl) rsEl.value = '';
     const rfEl = document.getElementById('rep-filter');
     if(rfEl) rfEl.value = 'ALL';
-    if(typeof repTrialSort !== 'undefined') repTrialSort = 'nct';
     renderReplicationWorkbench();
-    commitHistory('replace', repMode === 'trials' ? '#replication/trials' : '#replication');
+    commitHistory('replace', '#replication');
     return;
   }
   const dlBtn = tgt.closest('[data-dl-reg]');
@@ -1427,7 +1518,7 @@ document.addEventListener('keydown', e => {
   const act = document.activeElement;
   const tag = act && act.tagName ? String(act.tagName).toUpperCase() : '';
   if(act && act.dataset && act.dataset.tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){
-    const tabs = ['home','portfolio','dossiers','intervals','replication','updates'];
+    const tabs = ['home','portfolio','dossiers','intervals','trials','replication','updates'];
     const ti = tabs.indexOf(act.dataset.tab);
     if(ti >= 0){
       e.preventDefault();
@@ -1471,6 +1562,7 @@ document.addEventListener('keydown', e => {
     };
     if(moveRow('data-select-cand', 'p-tbody', v => selectCand(v, false))) return;
     if(moveRow('data-select-iv', 'iv-tbody', v => selectInterval(v, false))) return;
+    if(moveRow('data-trial-select', 'tr-tbody', v => { selectedTrialNct = v; if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); commitHistory('replace'); })) return;
     if(moveRow('data-rep-select', 'rep-tbody', v => { selectedRepKey = v; renderReplicationWorkbench(); commitHistory('replace'); })) return;
     const uOpt = rawA && rawA.closest ? rawA.closest('[data-select-upd]') : null;
     if(uOpt && rawA === uOpt){
@@ -1495,8 +1587,28 @@ document.addEventListener('keydown', e => {
   const raw = e.target;
   const dgBtn = raw && raw.closest ? raw.closest('[data-rep-dag]') : null;
   if(dgBtn && raw === dgBtn){ e.preventDefault(); const actVal = dgBtn.getAttribute('data-rep-dag'); const [m,f] = actVal.split('|'); const rfEl = document.getElementById('rep-filter'); const nextF = (m === repMode && f !== 'ALL' && rfEl && rfEl.value === f) ? 'ALL' : f; setRepMode(m, false, true); if(rfEl) rfEl.value = nextF; renderReplicationWorkbench(); const rfDag = document.querySelector('[data-rep-dag="' + actVal + '"]'); if(rfDag && rfDag.focus) rfDag.focus(); scrollViewportTo('rep-workbench-bar', true); return; }
+  const tsRowK = raw && raw.closest ? raw.closest('tr[data-trial-select]') : null;
+  if(tsRowK && raw === tsRowK){
+    e.preventDefault();
+    selectedTrialNct = tsRowK.getAttribute('data-trial-select');
+    if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
+    commitHistory('replace');
+    const tf = document.querySelector('#tr-tbody tr[data-trial-select="' + selectedTrialNct + '"]');
+    if(tf && tf.focus) tf.focus({preventScroll:true});
+    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('tr-detail', true);
+    return;
+  }
   const rsRow = raw && raw.closest ? raw.closest('tr[data-rep-select]') : null;
-  if(rsRow && raw === rsRow){ e.preventDefault(); selectedRepKey = rsRow.getAttribute('data-rep-select'); renderReplicationWorkbench(); return; }
+  if(rsRow && raw === rsRow){
+    e.preventDefault();
+    selectedRepKey = rsRow.getAttribute('data-rep-select');
+    renderReplicationWorkbench();
+    commitHistory('replace');
+    const rf = document.querySelector('#rep-tbody tr[data-rep-select="' + selectedRepKey + '"]');
+    if(rf && rf.focus) rf.focus({preventScroll:true});
+    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('rep-detail', true);
+    return;
+  }
   const cRow = raw && raw.closest ? raw.closest('tr[data-select-cand]') : null;
   if(cRow && raw === cRow){ e.preventDefault(); selectCand(cRow.getAttribute('data-select-cand'), true); return; }
   const ivRow = raw && raw.closest ? raw.closest('tr[data-select-iv]') : null;
@@ -1532,6 +1644,11 @@ bindDebouncedSearch(document.getElementById('d-search'), () => { renderDossierSi
 const dLensEl = document.getElementById('d-lens');
 if(dLensEl) dLensEl.addEventListener('change', e => { setDossierLens(e.target.value); commitHistory('replace'); });
 document.getElementById('d-mobile-select').addEventListener('change', e => openDossier(e.target.value));
+bindDebouncedSearch(document.getElementById('tr-search'), () => { if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); applyCssSearchHighlights(['tr-tbody', 'tr-detail'], valOf('tr-search')); commitHistory('replace'); });
+const trF = document.getElementById('tr-filter');
+if(trF) trF.addEventListener('change', () => { if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); applyCssSearchHighlights(['tr-tbody', 'tr-detail'], valOf('tr-search')); commitHistory('replace'); });
+const trS = document.getElementById('tr-scope');
+if(trS) trS.addEventListener('change', () => { if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); applyCssSearchHighlights(['tr-tbody', 'tr-detail'], valOf('tr-search')); commitHistory('replace'); });
 bindDebouncedSearch(document.getElementById('rep-search'), () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });
 const repF = document.getElementById('rep-filter');
 if(repF) repF.addEventListener('change', () => { renderReplicationWorkbench(); applyCssSearchHighlights(['rep-tbody', 'rep-detail'], valOf('rep-search')); commitHistory('replace'); });

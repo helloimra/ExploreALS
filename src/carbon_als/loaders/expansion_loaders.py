@@ -334,17 +334,36 @@ def _welch_mwu(case_v: np.ndarray, ctrl_v: np.ndarray) -> dict[str, Any]:
             "p_welch": 1.0,
             "p_mwu": 1.0,
         }
-    t_res = stats.ttest_ind(c, n, equal_var=False)
+    mean_c = float(np.mean(c))
+    mean_n = float(np.mean(n))
+    diff_val = mean_c - mean_n
     u_res = stats.mannwhitneyu(c, n, alternative="two-sided")
+    zero_var_both = float(np.std(c, ddof=1)) == 0.0 and float(np.std(n, ddof=1)) == 0.0
+    if zero_var_both:
+        if abs(diff_val) > 1e-12:
+            t_val = float("nan")
+            p_welch_val = float("nan")
+        else:
+            t_val = 0.0
+            p_welch_val = 1.0
+    else:
+        t_res = stats.ttest_ind(c, n, equal_var=False)
+        t_val = round(float(t_res.statistic), 4) if np.isfinite(t_res.statistic) else float("nan")
+        if np.isfinite(t_res.pvalue) and np.isfinite(t_res.statistic):
+            p_welch_val = float(t_res.pvalue)
+        elif abs(diff_val) > 1e-12:
+            p_welch_val = float("nan")
+        else:
+            p_welch_val = 1.0
     return {
         "n_case": int(len(c)),
         "n_ctrl": int(len(n)),
-        "mean_case": round(float(np.mean(c)), 4),
-        "mean_ctrl": round(float(np.mean(n)), 4),
-        "diff": round(float(np.mean(c) - np.mean(n)), 4),
-        "t_welch": round(float(t_res.statistic), 4) if np.isfinite(t_res.statistic) else float("nan"),
-        "p_welch": float(t_res.pvalue) if np.isfinite(t_res.pvalue) else 1.0,
-        "p_mwu": float(u_res.pvalue) if np.isfinite(u_res.pvalue) else 1.0,
+        "mean_case": round(mean_c, 4),
+        "mean_ctrl": round(mean_n, 4),
+        "diff": round(diff_val, 4),
+        "t_welch": t_val,
+        "p_welch": p_welch_val,
+        "p_mwu": float(u_res.pvalue) if np.isfinite(u_res.pvalue) else float("nan"),
     }
 
 

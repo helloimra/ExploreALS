@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 import hashlib
 from pathlib import Path
+import re
 import sys
 from typing import Any
 import urllib.request
@@ -643,6 +644,227 @@ def assert_non_circular_panel(
     return sorted(c_set)
 
 
+def read_h5ad_obs_column(group: Any, col: str) -> Any:
+    """AnnData-safe HDF5 `.obs`/`.var` column reader handling categorical, nullable, nested, and raw datasets.
+
+    Duck-types HDF5 groups (`hasattr(obj, "keys")`) so callers and unit tests work identically on real
+    `h5py.Group` objects and pure-Python mapping mocks without requiring `h5py` to be installed.
+
+    Handles:
+      - AnnData categorical groups (`categories` + `codes`)
+      - AnnData nullable-array groups (`values` + `mask`)
+      - Single-child nested HDF5 groups created by slash-containing column names (e.g. `ALSFRS-R/time`)
+      - Raw byte/UTF-8 string and numeric HDF5 datasets
+    """
+    import numpy as np
+
+    obj = group[col]
+    if hasattr(obj, "keys") and callable(obj.keys):
+        if "categories" in obj and "codes" in obj:
+            cats = [
+                x.decode("utf-8", errors="replace") if isinstance(x, (bytes, bytearray)) else str(x)
+                for x in obj["categories"][:]
+            ]
+            codes = np.asarray(obj["codes"][:], dtype=np.int64)
+            # Vectorized lookup with -1 -> "NA"
+            cats_arr = np.array(cats + ["NA"], dtype=object)
+            safe_idx = np.where((codes >= 0) & (codes < len(cats)), codes, len(cats))
+            return cats_arr[safe_idx]
+        if "values" in obj and "mask" in obj:
+            vals = np.asarray(obj["values"][:])
+            mask = np.asarray(obj["mask"][:], dtype=bool)
+            if vals.dtype.kind in ("S", "O"):
+                dec = np.array(
+                    [v.decode("utf-8", errors="replace") if isinstance(v, (bytes, bytearray)) else str(v) for v in vals],
+                    dtype=object,
+                )
+            else:
+                dec = vals.astype(object)
+            return np.where(mask, "NA", dec)
+        subkeys = list(obj.keys())
+        if len(subkeys) == 1:
+            return read_h5ad_obs_column(obj, subkeys[0])
+        raise TypeError(f"UNSUPPORTED_H5AD_GROUP_ENCODING for {col!r}: keys={subkeys}")
+    arr = np.asarray(obj[:])
+    if arr.dtype.kind in ("S", "O"):
+        return np.array(
+            [x.decode("utf-8", errors="replace") if isinstance(x, (bytes, bytearray)) else str(x) for x in arr],
+            dtype=object,
+        )
+    return arr
+
+
+def classify_open_license(raw_license: Any) -> dict[str, Any]:
+    """Fail-closed license classifier (`dict`/`None`-safe); defaults `is_non_cc_by_nc_or_nd=True` unless verified open.
+
+    Prevents nested null API dicts (e.g. Figshare `{"name": None}`) from evaluating truthy or bypassing
+    the CC BY / CC0 / US-Gov public-domain export gate.
+    """
+    if isinstance(raw_license, dict):
+        cand = raw_license.get("id") or raw_license.get("name") or raw_license.get("title") or raw_license.get("url") or ""
+        s = str(cand or "").strip()
+    elif raw_license is None:
+        s = ""
+    else:
+        s = str(raw_license).strip()
+    low = re.sub(r"[\s_]+", "-", s.lower())
+    compact = re.sub(r"[\s_\-]+", "", s.lower())
+    if not low or low in ("none", "null", "unspecified", "unknown"):
+        return {"normalized_license": "UNSPECIFIED_NULL", "is_non_cc_by_nc_or_nd": True}
+    is_restricted = any(
+        tok in low
+        for tok in (
+            "by-nc",
+            "by-nd",
+            "nc-nd",
+            "nc-sa",
+            "-nc-",
+            "-nd-",
+            "noncommercial",
+            "non-commercial",
+            "no-derivatives",
+            "noderivatives",
+            "no-deriv",
+            "noderiv",
+            "all-rights-reserved",
+            "proprietary",
+        )
+    ) or any(tok in compact for tok in ("noncommercial", "noderiv", "allrightsreserved", "bync", "bynd", "ncnd", "ncsa"))
+    is_verified_open = (not is_restricted) and (
+        any(
+            tok in low
+            for tok in (
+                "cc-by",
+                "cc0",
+                "public-domain",
+                "us-gov",
+                "mit",
+                "apache-2",
+                "bsd-",
+                "creative-commons-attribution",
+            )
+        )
+        or bool(re.search(r"creativecommons\.org/(?:licenses/by/|publicdomain/zero/)", low))
+    )
+    return {
+        "normalized_license": s,
+        "is_non_cc_by_nc_or_nd": not is_verified_open,
+    }
+
+
+def assert_donor_diagnosis_bijection(
+    donor_ids: Sequence[Any],
+    dx_labels: Sequence[Any],
+    context: str,
+) -> dict[str, str]:
+    """Verify every unique donor/sample ID maps to exactly one diagnosis label (catches ALS-vs-HC ID collisions).
+
+    Raises `AssertionError("DONOR_DIAGNOSIS_COLLISION ...")` if any ID appears with >1 distinct diagnosis
+    (e.g. CyTOF numeric `Patient_ID=857` shared between `Sample=857` [ALS] and `Sample=857HC` [Control]).
+    """
+    if len(donor_ids) != len(dx_labels):
+        raise ValueError(f"Length mismatch in {context}: {len(donor_ids)} vs {len(dx_labels)}")
+    mapping: dict[str, set[str]] = {}
+    # Vectorized unique-pair scan handles 10M+ cell arrays in <1s
+    import numpy as np
+
+    d_arr = np.asarray(donor_ids, dtype=object)
+    x_arr = np.asarray(dx_labels, dtype=object)
+    # Fast path: encode unique values via pandas Factorize / unique pairs
+    pairs = pd.DataFrame({"d": d_arr, "x": x_arr}).drop_duplicates()
+    for d_val, x_val in zip(pairs["d"].tolist(), pairs["x"].tolist()):
+        mapping.setdefault(str(d_val), set()).add(str(x_val))
+    collisions = {k: sorted(v) for k, v in sorted(mapping.items()) if len(v) > 1}
+    if collisions:
+        sample_c = dict(list(collisions.items())[:8])
+        raise AssertionError(
+            f"DONOR_DIAGNOSIS_COLLISION in {context}: {len(collisions)} ID(s) map to multiple diagnoses "
+            f"(e.g. {sample_c}); group by unique Sample ID instead of colliding Patient_ID"
+        )
+    return {k: next(iter(v)) for k, v in mapping.items()}
+
+
+def flag_cross_lineage_soup_and_closed_atac(
+    ct_gene_cpm_summary: dict[str, dict[str, tuple[float, float]]],
+    *,
+    cell_type: str,
+    gene: str,
+    is_atac: bool = False,
+    min_primary_cpm: float = 25.0,
+    rna_max_ratio: float = 0.10,
+    atac_max_cpm: float = 15.0,
+    atac_max_ratio: float = 0.25,
+) -> dict[str, Any]:
+    """Flag snRNA cross-lineage ambient-RNA soup or snATAC low-CPM non-lineage closed-chromatin background.
+
+    For snRNA (`is_atac=False`): flags when another cell type expresses `>= min_primary_cpm` (default `25.0` CPM,
+    catching neuronal genes like `UNC13A` ~65 CPM as well as high-abundance markers like `AQP4`/`PTPRT`) and the
+    target cell type's max(case, ctrl) CPM is `< rna_max_ratio` (`10%`) of that primary lineage.
+    For snATAC (`is_atac=True`): flags low-CPM closed-chromatin background promoters (`target < 15.0 CPM` and
+    `< 25%` of a primary lineage with `>= 25.0 CPM`) vulnerable to ATAC/RNA signal-to-noise shifts.
+    """
+    my_pair = ct_gene_cpm_summary.get(cell_type, {}).get(gene)
+    if my_pair is None:
+        return {"flagged": False, "flag_class": None, "primary_lineage": None, "ratio_to_primary": None}
+    my_max = max(float(my_pair[0]), float(my_pair[1]))
+    best_ct: str | None = None
+    best_cpm = 0.0
+    for oct_name, gmap in ct_gene_cpm_summary.items():
+        if oct_name == cell_type or gene not in gmap:
+            continue
+        om = max(float(gmap[gene][0]), float(gmap[gene][1]))
+        if om > best_cpm:
+            best_cpm = om
+            best_ct = oct_name
+    if best_ct is None or best_cpm < min_primary_cpm:
+        return {"flagged": False, "flag_class": None, "primary_lineage": None, "ratio_to_primary": None}
+    ratio = my_max / best_cpm if best_cpm > 0 else 1.0
+    if not is_atac:
+        flagged = my_max < best_cpm * rna_max_ratio
+        flag_cls = "CROSS_LINEAGE_AMBIENT_RNA_SOUP" if flagged else None
+    else:
+        flagged = (my_max < atac_max_cpm) and (my_max < best_cpm * atac_max_ratio)
+        flag_cls = "LOW_CPM_NON_LINEAGE_CLOSED_CHROMATIN" if flagged else None
+    return {
+        "flagged": bool(flagged),
+        "flag_class": flag_cls,
+        "primary_lineage": f"{best_ct}({round(best_cpm, 1)}_CPM)" if flagged else None,
+        "ratio_to_primary": round(ratio, 4),
+    }
+
+
+def is_snrna_pair_cross_lineage_ambient_soup(
+    target_pb: dict[str, Any],
+    other_pb: dict[str, Any],
+    *,
+    min_primary_cpm: float = 25.0,
+    max_ratio: float = 0.10,
+) -> bool:
+    """Detect cross-lineage snRNA ambient-RNA soup on a 2-lineage donor-pseudobulk pair (`mean_*_log2cpm`).
+
+    Uses the same `>= 25.0 CPM` primary-lineage expression and `< 10%` target-to-primary ratio thresholds
+    as `flag_cross_lineage_soup_and_closed_atac` (catching neuronal soup like `GRM5` at `4.12 log2CPM`
+    in microglia vs `10.21 log2CPM` in excitatory neurons while sparing intrinsic microglial genes).
+    """
+    import math as _math
+
+    def _mean_log2cpm(rec: dict[str, Any]) -> float | None:
+        vals: list[float] = []
+        for k in ("mean_case_log2cpm", "mean_ctrl_log2cpm"):
+            v = rec.get(k)
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and _math.isfinite(float(v)):
+                vals.append(float(v))
+        return (sum(vals) / len(vals)) if vals else None
+
+    m_tgt = _mean_log2cpm(target_pb)
+    m_oth = _mean_log2cpm(other_pb)
+    if m_tgt is None or m_oth is None:
+        return False
+    cpm_tgt = max(0.0, (2.0 ** m_tgt) - 1.0)
+    cpm_oth = max(0.0, (2.0 ** m_oth) - 1.0)
+    return bool(cpm_oth >= float(min_primary_cpm) and cpm_tgt < cpm_oth * float(max_ratio))
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "assert_1based_exon_coords",
@@ -650,17 +872,22 @@ __all__ = [
     "assert_contrast_pair",
     "assert_cross_file_id_join_parity",
     "assert_disjoint_group_match",
+    "assert_donor_diagnosis_bijection",
     "assert_modality",
     "assert_non_circular_panel",
     "assert_per_file_parse_yield",
     "assert_unique_donors",
     "assert_unique_id_column",
     "audit_external_table_integrity",
+    "classify_open_license",
     "download_https_structure",
+    "flag_cross_lineage_soup_and_closed_atac",
     "flag_relative_depth_outliers",
+    "is_snrna_pair_cross_lineage_ambient_soup",
     "iter_openpyxl_header_dicts",
     "load_portfolio_gene_symbols",
     "numeric_clean",
+    "read_h5ad_obs_column",
     "read_xlsx_sparse_safe",
     "resolve_col",
     "resolve_dataset_path",

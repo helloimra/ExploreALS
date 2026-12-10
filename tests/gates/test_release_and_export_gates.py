@@ -1,0 +1,471 @@
+"""Gate tests for phase4_gates, provenance_gates, release_guards, audit_public_sanitization, and governance invariants."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests._bootstrap import HAS_NODE, ROOT, ensure_paths, has_ds, load_csv, skip_unless_tag
+
+ensure_paths()
+
+
+class TestPhase4AndExportHygieneGates(unittest.TestCase):
+    def test_rendered_prose_tier4_hurdle_and_chronology_gates(self) -> None:
+        import phase4_gates as p4g
+
+        good_html = (
+            'const DATA_PORT = [{"id":"EALS-026","tier":"TIER_4_PARKED_INSUFFICIENT_EVIDENCE","dec":"KEEP_EXPLORATORY_UNPROVEN","epi":"UNPROVEN_UNTESTED"}];\n'
+            'const DATA_SUM = {"EALS-026":{"verdict":"Parked on Tier 4 Watchlist.","edge_kind":"TIER4_PARKED_WATCHLIST"}};\n'
+            'const DATA_MONOGRAPHS = {"EALS-001":{"ev_matrix":{"tracks":[{"tag":"MODEL_PRIOR","lbl":"clean"}]}}};\n'
+            'const DATA_CONTRASTS = [{"finding":"Clean modeled estimate"}];\n'
+            'const DATA_SUB = [{"id":"EALS-018.4","vbody":"not detected","drug":"clean","gnomad":"clean","vlbl":"Excluded"}];\n'
+            'const DATA_UPDATES = [{"id":"UPD-TEST","post":"Tier 4 Parked Watchlist"}];\n'
+            "const HURDLE_TOK = {TE:'TE', EC80:'EC80', DRG:'DRG', IPSC:'iPSC', PLI1:'pLI=1.0'};\n"
+            "const selHidden = !rows.some(r=>r.id===selectedId);\n"
+        )
+        self.assertEqual(p4g.check_rendered_prose_and_tier4_integrity(good_html, "syn_ok"), [])
+        self.assertEqual(p4g.check_hurdle_token_coverage(good_html, [{"accession_id": "EALS-001", "unsolved_hurdles_structured": "IPSC_EC80_DRG_TE_CHECK;PLI1_CHECK"}], "syn_ok"), [])
+
+        bad_html = (
+            'const DATA_PORT = [{"id":"EALS-026","tier":"TIER_4_PARKED_INSUFFICIENT_EVIDENCE","dec":"KEEP_EXPLORATORY_UNPROVEN","epi":"UNPROVEN_UNTESTED"}];\n'
+            'const DATA_SUM = {"EALS-026":{"verdict":"Retained on Tier 3 watchlist (OG000, TRL 3).","edge_kind":"HIGH_HURDLE_WATCHLIST"}};\n'
+            'const DATA_MONOGRAPHS = {"EALS-001":{"note":"[MODEL_PRIOR, murine]"}};\n'
+            'const DATA_UPDATES = [{"id":"UPD-BAD","post":"TIER_4_PARKED_INSUFFICIENT_EVIDENCE KEEP_EXPLORATORY_UNPROVEN UNPROVEN_PANEL_ABSENT CTL_vs_NON TPR-like_helical_dom_sf h_66=0.99 [v2.2 erratum: x] NYGC DS051 cryptic \\u00c5\\u00b3SS"}];\n'
+            'const DATA_RUNS = [{"summary":"DNAJC7 (EALS-056 / EALS-056, ENSG00000168259)"}];\n'
+            "const HURDLE_TOK = {IPSC:'iPSC'};\n"
+            "const selHidden = rows.length > 0 && !rows.some(r=>r.id===selectedId);\n"
+            "bad_backspace=\x08\n"
+        )
+        errs = p4g.check_rendered_prose_and_tier4_integrity(bad_html, "syn_bad")
+        for expected in (
+            "ASCII backspace",
+            "0-row inspector",
+            "OG000",
+            "MODEL_PRIOR",
+            "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
+            "stale 'Tier 3'",
+            "HIGH_HURDLE_WATCHLIST",
+            "UNPROVEN_PANEL_ABSENT",
+            "CTL_vs_NON",
+            "EALS-056 / EALS-056",
+            "DS051",
+            "corrupted unit-symbol",
+        ):
+            self.assertTrue(any(expected in e for e in errs), f"Missing {expected!r} in {errs}")
+
+        h_errs = p4g.check_hurdle_token_coverage(bad_html, [{"accession_id": "EALS-006", "unsolved_hurdles_structured": "EC80_DRG_MUNE_LC3YLATION_TE_TEST"}], "syn_bad")
+        for tok in ("EC80", "DRG", "MUNE", "LC3YLATION", "TE"):
+            self.assertTrue(any(f"'{tok}'" in e for e in h_errs), f"Missing hurdle token {tok} in {h_errs}")
+
+        def _bad_loader(name: str):
+            if name == "analysis_runs.csv":
+                return [
+                    {"analysis_run_id": "RUN-P3A-003", "run_timestamp_utc": "2026-11-28T09:00:00Z"},
+                    {"analysis_run_id": "RUN-P4-001", "run_timestamp_utc": "2026-11-27T18:00:00Z"},
+                ]
+            return [{"dataset_id": "DS_UNREGISTERED_FAKE_999"}]
+
+        c_errs = p4g.check_manifest_and_run_chronology(ROOT, _bad_loader)
+        self.assertTrue(any("chronology inversion" in e for e in c_errs) and any("DS_UNREGISTERED_FAKE_999" in e for e in c_errs))
+
+    def test_src_and_exported_scripts_tests_import_hygiene_gates(self) -> None:
+        import phase4_gates as p4g
+
+        self.assertEqual(p4g.check_src_pyproject_dependency_parity(ROOT), [])
+        self.assertEqual(p4g.check_exported_scripts_and_tests_import_hygiene(ROOT), [])
+
+        with tempfile.TemporaryDirectory() as td:
+            tr = Path(td)
+            bad_pkg = tr / "bad_pkg"
+            bad_pkg.mkdir()
+            (bad_pkg / "bad_mod.py").write_text("import rdkit\nfrom scanpy import AnnData\n", encoding="utf-8")
+            e_bad = p4g.check_src_pyproject_dependency_parity(ROOT, src_override_dir=bad_pkg)
+            self.assertTrue(e_bad and "UNDECLARED_TOP_LEVEL_IMPORT" in e_bad[0] and "rdkit" in e_bad[0])
+
+            ok_pkg = tr / "ok_pkg"
+            ok_pkg.mkdir()
+            (ok_pkg / "ok_mod.py").write_text(
+                "from __future__ import annotations\nfrom typing import TYPE_CHECKING\nimport numpy as np\n"
+                "if TYPE_CHECKING:\n    import rdkit\ndef lazy_fn():\n    from rdkit import Chem\n    return Chem\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(p4g.check_src_pyproject_dependency_parity(ROOT, src_override_dir=ok_pkg), [])
+
+            # Exported test/script import hygiene MUST block unguarded h5py & unguarded workspace-only lint_markdown_doc
+            bad_test = tr / "test_bad_imports.py"
+            bad_test.write_text(
+                "def run():\n    import h5py\n    import lint_markdown_doc\n    return h5py, lint_markdown_doc\n",
+                encoding="utf-8",
+            )
+            imp_errs = p4g.check_exported_scripts_and_tests_import_hygiene(ROOT, files_override=[bad_test])
+            self.assertTrue(any("h5py" in e for e in imp_errs), imp_errs)
+            self.assertTrue(any("lint_markdown_doc" in e for e in imp_errs), imp_errs)
+
+            # Properly guarded imports (find_spec / @skip_unless_tag / try-except) MUST pass!
+            ok_test = tr / "test_ok_imports.py"
+            ok_test.write_text(
+                "import importlib.util\n"
+                "def f():\n"
+                "    if importlib.util.find_spec('h5py') is not None:\n"
+                "        import h5py\n"
+                "        return h5py\n"
+                "@skip_unless_tag(HAS_RDKIT, 'rdkit', 'opt')\n"
+                "def g():\n"
+                "    import rdkit\n"
+                "    return rdkit\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(p4g.check_exported_scripts_and_tests_import_hygiene(ROOT, files_override=[ok_test]), [])
+
+    def test_cross_surface_numeric_drift_override_parity_and_signed_stat_synthetic(self) -> None:
+        import phase4_gates as p4g
+        from _public_taxonomy import polish_evergreen_prose
+
+        # Pure synthetic Explorer + Monograph fixture (zero live 2.1 MB HTML I/O!)
+        port = [
+            {"accession_id": "EALS-001", "unified_rank": "1", "unsolved_hurdle_count": "2", "scientific_actionability_tier": "TIER_2_FOCUSED_GATE_FIRST", "decision": "KEEP_CORE", "epistemic_state": "VALIDATED_PRECLINICAL_HUMAN_PATHOLOGY", "clinical_readiness_trl": "TRL_3_PRECLINICAL_SSO_COORDINATE"},
+            {"accession_id": "EALS-056", "unified_rank": "2", "unsolved_hurdle_count": "3", "scientific_actionability_tier": "TIER_3_EXPLORATORY_DISCOVERY", "decision": "KEEP_EXPLORATORY_UNPROVEN", "epistemic_state": "UNPROVEN_UNTESTED", "clinical_readiness_trl": "TRL_2_PRECLINICAL_MODALITY_DISCOVERY"},
+        ]
+        cis = [{"interval_id": "chr1:1-18(+)", "is_promoted_lead": "true"}]
+        upd = [{"update_id": "UPD-1"}]
+        ds = [{"dataset_id": "DS001"}]
+        runs = [{"analysis_run_id": "RUN-1"}]
+        idx_html = (
+            'const DATA_PORT = [{"id":"EALS-001","rk":1,"hcnt":2,"tier":"TIER_2_FOCUSED_GATE_FIRST","dec":"KEEP_CORE","epi":"VALIDATED_PRECLINICAL_HUMAN_PATHOLOGY","trl":"TRL_3_PRECLINICAL_SSO_COORDINATE"},'
+            '{"id":"EALS-056","rk":2,"hcnt":3,"tier":"TIER_3_EXPLORATORY_DISCOVERY","dec":"KEEP_EXPLORATORY_UNPROVEN","epi":"UNPROVEN_UNTESTED","trl":"TRL_2_PRECLINICAL_MODALITY_DISCOVERY"}];\n'
+            'const DATA_CIS = [{"iv":"chr1:1-18(+)","lead":true}];\n'
+            'const DATA_UPDATES = [{"id":"UPD-1"}];\n'
+            'const DATA_DATASETS = [{"id":"DS001"}];\n'
+            'const DATA_RUNS = [{"id":"RUN-1"},{"id":"FLAGSHIP-EALS-001"}];\n'
+            'const DATA_SUM = {"EALS-001":{"verdict":"ok"},"EALS-056":{"verdict":"ok"}};\n'
+            'const DATA_MONOGRAPHS = {"EALS-001":{"id":"EALS-001"}};\n'
+        )
+        monos = {"EALS-001": "<title>ExploreALS \u00b7 #1 STMN2 (EALS-001)</title>"}
+
+        self.assertEqual(p4g.check_cross_surface_numeric_drift(port_rows=port, cis_rows=cis, upd_rows=upd, ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="syn_ok", synth_text="Ranked #1/2."), [])
+
+        port_rk = [port[0], dict(port[1], unified_rank="23")]
+        e_rk = p4g.check_cross_surface_numeric_drift(port_rows=port_rk, cis_rows=cis, upd_rows=upd, ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="rk", synth_text=None)
+        self.assertTrue(any("NON_CONTIGUOUS_CSV_RANKS" in e for e in e_rk) and any("RANK_DRIFT[EALS-056]" in e for e in e_rk))
+
+        port_h = [port[0], dict(port[1], unsolved_hurdle_count="99")]
+        self.assertTrue(any("HURDLE_DRIFT[EALS-056]" in e for e in p4g.check_cross_surface_numeric_drift(port_rows=port_h, cis_rows=cis, upd_rows=upd, ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="h", synth_text=None)))
+        self.assertTrue(any("STALE_RANK_DENOM[SYNTHESIS_MD]" in e for e in p4g.check_cross_surface_numeric_drift(port_rows=port, cis_rows=cis, upd_rows=upd, ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="st", synth_text="Stale #24/55.")))
+        self.assertTrue(any("COUNT_DRIFT[updates_csv_vs_DATA_UPDATES]" in e for e in p4g.check_cross_surface_numeric_drift(port_rows=port, cis_rows=cis, upd_rows=[], ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="u", synth_text=None)))
+        self.assertTrue(any("ID_SET_DRIFT[DATA_UPDATES_ids]" in e for e in p4g.check_cross_surface_numeric_drift(port_rows=port, cis_rows=cis, upd_rows=[{"update_id": "UPD-99"}], ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls=monos, lbl="id", synth_text=None)))
+        self.assertTrue(any("MONOGRAPH_RANK_MISMATCH[EALS-001]" in e for e in p4g.check_cross_surface_numeric_drift(port_rows=port, cis_rows=cis, upd_rows=upd, ds_rows=ds, run_rows=runs, idx_html=idx_html, monograph_htmls={"EALS-001": "<title>Rank #99</title>"}, lbl="m", synth_text=None)))
+
+        # Override <-> DATA_SUM parity
+        ov = {"C009": {"key_quantitative_anchor_replacements": [("DNL343 (p=0.03)", "DNL343 (PMID:42771346, null ERO)")]}, "S09": {"key_quantitative_anchor": "Old PMID:39307154 new PMID:43104703"}}
+        prior = {"S09": {"key_quantitative_anchor": "Old PMID:39307154"}}
+        bad_ds = 'const DATA_SUM = {"EALS-009": {"verdict": "Stale"}, "EALS-033": {"disproves": "Stale"}};\n'
+        ok_ds = 'const DATA_SUM = {"EALS-009": {"verdict": "PMID:42771346"}, "EALS-033": {"disproves": "PMID:43104703"}};\n'
+        self.assertEqual(len(p4g.check_portfolio_override_dossier_parity(bad_ds, ov, prior, {}, "bad")), 2)
+        self.assertEqual(p4g.check_portfolio_override_dossier_parity(ok_ds, ov, prior, {}, "ok"), [])
+
+        # Signed-stat & denominator concordance
+        e_sgn = p4g.check_signed_stat_and_denom_concordance(
+            "SCFD1 log2FC=-0.425; 0/55 genes passed; first beta=+0.425 and second beta=-0.425.",
+            [
+                {"label": "SCFD1_sign", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": 0.425},
+                {"label": "Visium_denom", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+genes\s+passed", "expected_num": 0, "expected_den": 70},
+                {"label": "dup_beta", "kind": "signed_float", "regex": r"beta=([+-]?\d+\.\d+)", "expected": 0.425},
+                {"label": "Bad_kind", "kind": "float_typo", "regex": r"(\d+)", "expected": 1},
+                {"label": "NaN_spec", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": float("nan")},
+            ],
+        )
+        for tok in ("SIGN_INVERSION[SCFD1_sign]", "DENOM_OR_COUNT_DRIFT[Visium_denom]", "SIGN_INVERSION[dup_beta]", "UNKNOWN_KIND[Bad_kind]", "INVALID_ANCHOR_SPEC[NaN_spec]"):
+            self.assertTrue(any(tok in e for e in e_sgn), f"Missing {tok} in {e_sgn}")
+        self.assertEqual(
+            p4g.check_signed_stat_and_denom_concordance(
+                "log2FC=+0.020; 0/70 genes passed; N=1,362 donors.",
+                [
+                    {"label": "ok1", "kind": "signed_float", "regex": r"log2FC=([+-]?\d+\.\d+)", "expected": 0.020},
+                    {"label": "ok2", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+genes\s+passed", "expected_num": 0, "expected_den": 70},
+                    {"label": "ok3", "kind": "exact_int", "regex": r"N=([0-9,]+)\s+donors", "expected": 1362},
+                ],
+            ),
+            [],
+        )
+
+        pep_out = polish_evergreen_prose("Intron-26 cryptic A3SS extension; TDP-43 A315T; cavity 201.2 A3 and 170.9 A^3.")
+        self.assertTrue("A3SS" in pep_out and "A315T" in pep_out and "201.2 \u00c5\u00b3" in pep_out and "170.9 \u00c5\u00b3" in pep_out)
+
+    def test_doc_parity_ast_sort_governance_sync_syntax_warning_and_build_help(self) -> None:
+        import _public_taxonomy as pt
+        import phase4_gates as p4g
+
+        self.assertEqual(pt.sanitize_public_modality("Dropped_Deprioritized_Tested_Regimen_Ropinirole"), "Deprioritized tested regimen: Ropinirole")
+        self.assertEqual(pt.MONOGRAPH_SHORT_LABELS["EALS-007"], "IL1RL1 / sST2")
+        self.assertEqual(p4g.check_deterministic_sort_no_id_overrides(ROOT / "work" / "phase4_final_synthesis" / "scripts" / "_phase4_helpers.py"), [])
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            bad_h = p / "bad_helpers.py"
+            bad_h.write_text('BIO_EVIDENCE_PRIORITY = ["C001"]\ndef portfolio_sort_key(row, p3a_rank_map=None):\n    return (0 if row["portfolio_id"] == "L05" else 1, p3a_rank_map.get(row["portfolio_id"], 9))\n', encoding="utf-8")
+            errs_h = p4g.check_deterministic_sort_no_id_overrides(bad_h)
+            self.assertTrue(any("BIO_EVIDENCE_PRIORITY" in e for e in errs_h) and any("L05" in e for e in errs_h) and any("legacy rank map" in e for e in errs_h))
+
+            (p / "CITATION.cff").write_text('version: "2.7.0"\n', encoding="utf-8")
+            (p / "README.md").write_text("# ExploreALS v2.7: Title\n`ExploreALS v2.7`\n**57 ALS therapeutic**\n**35 1-based GRCh38**\n**226 verified ClinicalTrials.gov**\n`55` SHA-256-locked core (`53` external accessions)\n`66`-entry Living Research Log **`16` participant-overlap**\n", encoding="utf-8")
+            (p / "LICENSE-DATA.md").write_text("## 2. (`53` External Datasets)\n55 SHA-256-locked\n", encoding="utf-8")
+            self.assertEqual(p4g.check_public_doc_release_parity(p, expected_version="2.7.0", n_port=57, n_cis=35, n_ds=55, n_ovl=16, n_upd=66, n_trials=226), [])
+
+            (p / "CITATION.cff").write_text('version: "2.6.0"\n', encoding="utf-8")
+            (p / "README.md").write_text("# ExploreALS v2.6: Stale\n", encoding="utf-8")
+            (p / "LICENSE-DATA.md").write_text("## 2. (`45` External Datasets)\n47 SHA-256-locked\n", encoding="utf-8")
+            bad_doc = p4g.check_public_doc_release_parity(p, expected_version="2.7.0", n_port=57, n_cis=35, n_ds=55, n_ovl=16, n_upd=66, n_trials=226)
+            self.assertTrue(any("CITATION.cff" in e for e in bad_doc) and any("README.md" in e for e in bad_doc) and any("LICENSE-DATA.md" in e for e in bad_doc))
+
+            (p / "scripts").mkdir()
+            (p / "scripts" / "bad_esc.py").write_text('x = "\\("\n', encoding="utf-8")
+            self.assertTrue(any("PYTHON_SYNTAX_WARNING" in e for e in p4g.check_python_syntax_warnings(p)))
+            (p / "scripts" / "bad_esc.py").write_text('x = "\\\\("\n', encoding="utf-8")
+            self.assertEqual(p4g.check_python_syntax_warnings(p), [])
+
+        port96 = [
+            {"accession_id": "EALS-040", "unsolved_hurdles_structured": "ASTROCYTE_BYSTANDER_COUNTER_SCREEN", "discriminating_next_test": "Test Window #3."},
+            {"accession_id": "EALS-044", "unsolved_hurdles_structured": "PRM_GATE", "discriminating_next_test": "Co-quantify under a conditional stop-rule watch matching DPP6."},
+        ]
+        bad_sync = 'const DATA_SUM = {"EALS-040":{"verdict":"Tier 3 target.","edge_text":"Astrocyte counter-screen required."},"EALS-044":{"verdict":"Candidate marker.","edge_text":"Ranked third."}};\n'
+        ok_sync = 'const DATA_SUM = {"EALS-040":{"verdict":"Tier 3 with astrocyte counter-screen.","edge_text":"Astrocyte counter-screening required."},"EALS-044":{"verdict":"Under a conditional stop-rule watch.","edge_text":"Conditional stop-rule watch matching DPP6."}};\n'
+        self.assertEqual(len(p4g.check_cross_surface_governance_sync(port96, bad_sync, "bad")), 3)
+        self.assertEqual(p4g.check_cross_surface_governance_sync(port96, ok_sync, "ok"), [])
+
+        help_res = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_explorer.py"), "--help"], capture_output=True, text=True, timeout=15, check=False)
+        self.assertEqual(help_res.returncode, 0, help_res.stderr)
+        self.assertIn("--public-docs-only", help_res.stdout)
+
+    @skip_unless_tag(HAS_NODE, "node", "Node.js not available on PATH for JS VM gate tests")
+    def test_node_js_citation_monograph_runtime_and_glossary_collision_gates(self) -> None:
+        import phase4_gates as p4g
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            ok_html = p / "ok.html"
+            ok_html.write_text(
+                '<script>/*noop*/</script><script>const DATA_PORT=[{"id":"EALS-001"}]; const DATA_SUM={}; const DATA_RELEASE_META=[]; const DATA_MONOGRAPHS={};'
+                'const DATA_UPDATES=[{"id":"UPD-1","post":"(1) Verified PMID:34873335 and NCT07855211."}];'
+                "function splitLongClauseAtPivots(s){ return [s]; }</script>",
+                encoding="utf-8",
+            )
+            self.assertEqual(p4g.check_explorer_js_update_citation_conservation(ok_html), [])
+            bad_html = p / "bad.html"
+            bad_html.write_text(
+                '<script>/*noop*/</script><script>const DATA_PORT=[{"id":"EALS-001","txt":"bad undefined value"}]; const DATA_SUM={}; const DATA_RELEASE_META=[]; const DATA_MONOGRAPHS={};'
+                'const DATA_UPDATES=[{"id":"UPD-1","post":"(1) Verified PMID:34873335 (unbalanced"}];'
+                "function splitLongClauseAtPivots(s){ return [s.replace('PMID:34873335', '')]; }</script>",
+                encoding="utf-8",
+            )
+            bad_js = p4g.check_explorer_js_update_citation_conservation(bad_html)
+            for tag in ("JS_SPLIT_DROPPED_ACCESSION", "JS_SPLIT_UNBALANCED_PAREN", "JS_PAYLOAD_LITERAL_CORRUPTION"):
+                self.assertTrue(any(tag in e for e in bad_js), f"Missing {tag} in {bad_js}")
+
+            bad_m = p / "EALS-999.html"
+            bad_m.write_text("<script>const DATA_PORT = []; function renderDossierMain(){ return missingHelperFn(); } renderDossierMain();</script>", encoding="utf-8")
+            m_errs = p4g.check_standalone_monograph_js_runtime([bad_m])
+            self.assertTrue(any("STANDALONE_MONOGRAPH_JS_RUNTIME_ERR[EALS-999]" in e and "ReferenceError" in e for e in m_errs), m_errs)
+
+        bad_gl = """<script>
+const GLOSSARY_ABBR = {
+  'PPP': 'Pentose phosphate pathway',
+  'FANS': 'Fluorescence-activated nuclei sorting',
+  'XYZ': 'Dummy short key',
+};
+const GLOSSARY_PLURAL_OK = new Set([]);
+const GLOSSARY_RE = new RegExp(
+  '(?<![A-Za-z0-9_])(?:' +
+  Object.keys(GLOSSARY_ABBR).sort((a,b)=>b.length-a.length).join('|') +
+  ')(?![A-Za-z0-9_])',
+  'g'
+);
+const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecainide FANS PMID:26844270; AA-XYZ compound."}};
+</script>"""
+        gl_errs = p4g.check_glossary_tooltip_collisions(bad_gl, "bad.html")
+        for tag in ("GLOSSARY_COLLISION_UKB_PPP", "GLOSSARY_COLLISION_FLECAINIDE_FANS", "GLOSSARY_COMPOUND_COLLISION"):
+            self.assertTrue(any(tag in e for e in gl_errs), f"Missing {tag} in {gl_errs}")
+
+        good_gl = """<script>
+const GLOSSARY_ABBR = {
+  'UKB-PPP': 'UK Biobank Pharma Proteomics Project',
+  'PPP': 'Pentose phosphate pathway',
+  'FANS': 'Fluorescence-activated nuclei sorting',
+};
+const GLOSSARY_PLURAL_OK = new Set([]);
+const GLOSSARY_RE = new RegExp(
+  '(?<![A-Za-z0-9_])(?:' +
+  Object.keys(GLOSSARY_ABBR).sort((a,b)=>b.length-a.length).map(k =>
+    k === 'FANS' ? '(?<!Flecainide\\\\s)(?<!flecainide\\\\s)(?<!Flecainide\\\\s\\\\()(?<!flecainide\\\\s\\\\()FANS(?!\\\\s+(?:PMID:26844270|Park\\\\b))' : k
+  ).join('|') +
+  ')(?![A-Za-z0-9_])',
+  'g'
+);
+const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecainide FANS PMID:26844270; sorted-nuclei FANS Iso-Seq; PPP NADPH."}};
+</script>"""
+        self.assertEqual(p4g.check_glossary_tooltip_collisions(good_gl, "ok.html"), [])
+
+
+class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
+    def test_provenance_gates_comprehensive_negative_coverage(self) -> None:
+        from provenance_gates import verify_provenance_gates
+
+        clean_in = [{"carbon_id": "C001", "genes_or_drug_ids": "CHEMBL12345;NCT04414345"}]
+        clean_ev = [{"evidence_id": "EV-1", "p_value": "0.002", "fdr_or_adjusted_p": "0.01", "sample_size_n": "42", "source_id_or_locator": "PMID:34873335", "source_dataset_or_id": "DS001", "notes": "clean"}]
+        clean_rn = [{"analysis_run_id": "RUN-1", "reproduced_verified": "yes"}]
+        self.assertEqual(verify_provenance_gates(clean_in, clean_ev, clean_rn), [])
+
+        bad_in = [{"carbon_id": "C001", "genes_or_drug_ids": "CHEMBL_BAD;NCT1234"}]
+        bad_rn = [{"analysis_run_id": "RUN-1", "reproduced_verified": "maybe"}]
+        bad_ev = [
+            {"evidence_id": "EV-MIX", "p_value": "0.08", "fdr_or_adjusted_p": "0.02", "sample_size_n": "10", "source_id_or_locator": "PMID:34873335", "source_dataset_or_id": "", "notes": ""},
+            {"evidence_id": "EV-PH", "p_value": "0.99", "fdr_or_adjusted_p": "1.5", "sample_size_n": "n/a", "source_id_or_locator": "PMID:ABC123", "source_dataset_or_id": "", "notes": ""},
+            {"evidence_id": "EV-N", "p_value": "notnum", "fdr_or_adjusted_p": "", "sample_size_n": "0", "source_id_or_locator": "CHEMBL99BAD", "source_dataset_or_id": "", "notes": ""},
+        ]
+        errs = verify_provenance_gates(bad_in, bad_ev, bad_rn)
+        for token in (
+            "INTAKE ID VIOLATION",
+            "RUN BOOLEAN VIOLATION",
+            "CONTRAST MIXING VIOLATION",
+            "banned placeholder '0.99'",
+            "out of [0, 1]",
+            "banned placeholder 'n/a'",
+            "EXTERNAL ID VIOLATION",
+            "non-numeric p_value",
+            "must be >= 1",
+        ):
+            self.assertTrue(any(token in e for e in errs), f"Missing {token!r} in {errs}")
+
+    def test_option_c_trials_ledger_and_dataset_lock_schema(self) -> None:
+        from verify_carbon_als import (
+            validate_dataset_files_lock_schema,
+            verify_clinical_trials_ledger,
+            verify_option_c_atomic_update,
+        )
+
+        old_row = {"update_id": "UPD-1", "release_tag": "v2.4.0", "headline": " ".join(["w"] * 25), "decision_impact": " ".join(["w"] * 60), "new_evidence_or_revision": "(1) A (2) B (3) C ShieldALS", "prior_state_or_assumption": "x", "portfolio_and_gate_consequence": "y"}
+        self.assertEqual(verify_option_c_atomic_update(old_row), [])
+        good_row = {"update_id": "UPD-2", "release_tag": "v2.5.0", "headline": "Concise Ten Word Headline Covering Single Scientific Decision cleanly", "decision_impact": "Short decision impact summarizing clinical consequences.", "new_evidence_or_revision": "(1) First atomic point. (2) Second atomic point.", "prior_state_or_assumption": "Prior.", "portfolio_and_gate_consequence": "Consequence."}
+        self.assertEqual(verify_option_c_atomic_update(good_row), [])
+        bad_row = {"update_id": "UPD-3", "release_tag": "v2.5.0", "headline": " ".join(["w"] * 18), "decision_impact": " ".join(["w"] * 55), "new_evidence_or_revision": "(1) A (2) B (3) C ShieldALS " + " ".join(["w"] * 270), "prior_state_or_assumption": "ForgeALS", "portfolio_and_gate_consequence": "G1-Q1"}
+        e_optc = verify_option_c_atomic_update(bad_row)
+        for tok in ("headline must be 1..14 words", "decision_impact must be 1..50 words", "exceeds 260-word atomic cap", "at most 2 sub-points", "internal sibling/plan token"):
+            self.assertTrue(any(tok in e for e in e_optc), f"Missing {tok} in {e_optc}")
+
+        lock = {"ncts": {"NCT00000001": {"title": "T1", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "has_results": False, "enrollment": 40}}}
+        ok_tr = [{"nct_id": "NCT00000001", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"}]
+        self.assertEqual(verify_clinical_trials_ledger(ok_tr, lock, {"EALS-001"}), [])
+        e_tr = verify_clinical_trials_ledger([dict(ok_tr[0], affected_eals_ids="EALS-999")], lock, {"EALS-001"})
+        self.assertTrue(any("invalid affected_eals_ids" in e for e in e_tr))
+
+        sha_ok = "a" * 64
+        self.assertEqual(validate_dataset_files_lock_schema({"DS_S": {"is_dir": False, "files": [{"rel": ".", "size_bytes": 12, "sha256": sha_ok}]}, "DS_D": {"is_dir": True, "files": [{"rel": "sub/a.csv", "size_bytes": 4, "sha256": sha_ok}]}}, {"DS_S", "DS_D"}), [])
+        bad_dfl = validate_dataset_files_lock_schema({"DS_S": {"is_dir": False, "files": [{"rel": "x.xlsx", "size_bytes": 12, "sha256": sha_ok}]}, "DS_D": {"is_dir": True, "files": [{"rel": "../esc.csv", "size_bytes": -1, "sha256": "bad"}]}}, {"DS_S", "DS_D"})
+        for tok in ("DATASET_FILES_LOCK_SINGLE_FILE_REL", "DATASET_FILES_LOCK_DIR_REL", "DATASET_FILES_LOCK_SHA", "DATASET_FILES_LOCK_SIZE"):
+            self.assertTrue(any(tok in e for e in bad_dfl), f"Missing {tok} in {bad_dfl}")
+
+    def test_release_guards_provenance_resolver_enum_parity_and_sanitization(self) -> None:
+        from _dossier_provenance_resolver import classify_basis_and_tier
+        from _phase4_helpers import EVIDENCE_BASIS_ORDER
+        from audit_public_sanitization import audit_directory
+        from carbon_als.release_guards import (
+            audit_quarantined_dataset_cooccurrence,
+            audit_target_matrix_blast_radius,
+            audit_watch_card_abstract_caveats,
+            check_area_subset_conflation,
+            check_fold_vs_pct_arithmetic,
+            check_multitissue_threshold_scope,
+            check_paginated_api_completeness,
+            check_prose_compression_and_ext_hygiene,
+            parse_negation_safe_boolean,
+        )
+        from phase3_gates import ALLOWED_EVIDENCE_BASIS
+        from phase3b_gates import ALLOWED_P3B_BASIS
+
+        # Dynamic cross-module enum parity & ordering (zero brittle hardcoded count)
+        self.assertNotIn("MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING", ALLOWED_EVIDENCE_BASIS)
+        self.assertEqual(set(EVIDENCE_BASIS_ORDER.keys()), set(ALLOWED_P3B_BASIS))
+        self.assertTrue(set(ALLOWED_EVIDENCE_BASIS).issubset(set(ALLOWED_P3B_BASIS)))
+        self.assertLess(EVIDENCE_BASIS_ORDER["MEASURED_HUMAN_GENETICS_AND_PATHOLOGY"], EVIDENCE_BASIS_ORDER["MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL"])
+        self.assertLess(EVIDENCE_BASIS_ORDER["MEASURED_HUMAN_SPATIAL_OR_SNRNA"], EVIDENCE_BASIS_ORDER["PROTOCOL_STAGE_GATING_ONLY"])
+
+        # Release guards
+        self.assertFalse(parse_negation_safe_boolean("0 ALS/FTD GWAS; 0 Mendelian OMIM", [r"\bGWAS\b", r"\bMendelian\b", r"\bOMIM\b"])["matched"])
+        self.assertTrue(parse_negation_safe_boolean("0 ALS GWAS; Autosomal recessive Mendelian DSMA5 (OMIM #614881)", [r"\bGWAS\b", r"\bMendelian\b", r"\bOMIM\b"])["matched"])
+
+        mt_rows = [{"interval_id": "w1", "mn_med": -2.87, "sp_med": -3.58}, {"interval_id": "w2", "mn_med": -3.11, "sp_med": -5.13}]
+        self.assertFalse(check_multitissue_threshold_scope(mt_rows, metric_cols=("mn_med", "sp_med"), threshold=5.0, claimed_scope="all_tissues")["passed"])
+        self.assertTrue(check_multitissue_threshold_scope(mt_rows, metric_cols=("mn_med", "sp_med"), threshold=5.0, claimed_scope="single_tissue", single_tissue_col="mn_med")["requires_secondary_tissue_disclosure"])
+
+        abs_map = {"P1": "CSF concentrations fell below detection limit so imputation findings are exploratory.", "P2": "In TDP-43 mouse models, muscle flux rises."}
+        wc_bad = audit_watch_card_abstract_caveats([{"record_id": "P1", "verified_finding": "Higher K-index (|chi| effect)."}, {"record_id": "P2", "verified_finding": "Muscle flux rises."}], abs_map)
+        self.assertFalse(wc_bad["passed"])
+        self.assertIn("P1", wc_bad["unescaped_pipe_ids"])
+        self.assertTrue(audit_watch_card_abstract_caveats([{"record_id": "P1", "verified_finding": "Below detection limit imputation is exploratory."}, {"record_id": "P2", "verified_finding": "In TDP-43 mouse model, muscle flux rises."}], abs_map)["passed"])
+
+        self.assertTrue(check_paginated_api_completeness(570, 1851, page_sizes=[30, 30, 30, 12], assumed_fixed_step=100)["fixed_step_mismatch_detected"])
+        self.assertTrue(check_paginated_api_completeness(1856, 1856, page_sizes=[30] * 61 + [26])["exact_complete"])
+
+        self.assertTrue(audit_quarantined_dataset_cooccurrence("Spiteri 2025 motor cortex TMTpro -0.304 (p=0.048)", "bad"))
+        self.assertFalse(audit_quarantined_dataset_cooccurrence("Spiteri 2025 PXD062542 quarantined raw-only with 0 processed human TMT tables", "ok"))
+        self.assertTrue(check_fold_vs_pct_arithmetic("4-to-5x shunting (+237% to +418%) into donor", "bad"))
+        self.assertFalse(check_fold_vs_pct_arithmetic("3.4-to-5.2x shunting (+237% to +418%) into donor", "ok"))
+        self.assertTrue(check_prose_compression_and_ext_hygiene("PRIDE PXD062542 deposits 50 human.raw files", "bad"))
+        self.assertFalse(check_prose_compression_and_ext_hygiene("PRIDE PXD062542 deposits 50 human raw-MS files", "ok"))
+        self.assertTrue(check_area_subset_conflation("WT 2CY7 + H280A 2Z0D (+1,281\u20131,316 \u00c5\u00b2 apolar core exposure)", "Val319 truncation exposes 1,280.88 \u00c5\u00b2 (2CY7, 70.4% apolar) to 1,316.37 \u00c5\u00b2 (2Z0D, 72.6% apolar)", "bad"))
+        self.assertFalse(check_area_subset_conflation("WT 2CY7 + H280A 2Z0D (+1,281\u20131,316 \u00c5\u00b2 core exposure, 70\u201373% apolar)", "Val319 truncation exposes 1,280.88 \u00c5\u00b2 (2CY7, 70.4% apolar) to 1,316.37 \u00c5\u00b2 (2Z0D, 72.6% apolar)", "ok"))
+
+        self.assertEqual(classify_basis_and_tier({"evidence_id": "EV-LIV-007", "source_type": "RARE_VARIANT_GENETICS_AND_STRUCTURAL", "source_id_or_locator": "PMID:41917433", "cohort_and_stratum": "Project MinE", "epistemic_weight": "HIGH"})[:2], ("Human Genetics / QTL", "Human RCT / Genetics"))
+        self.assertEqual(classify_basis_and_tier({"evidence_id": "EV-LIV-010", "source_type": "CNS_PATHOLOGY_AND_SPLICING_CHECK", "source_id_or_locator": "DS001_COUNTS;GSE310723_iPSC", "cohort_and_stratum": "NYGC", "epistemic_weight": "MODERATE"})[0], "Human RNA / Splicing Recompute")
+
+        # Blast-radius + audit_public_sanitization (CRLF + forbidden local-only test export)
+        with tempfile.TemporaryDirectory() as td:
+            r = Path(td)
+            (r / "scripts").mkdir(parents=True)
+            (r / "scripts" / "a.py").write_text("ENUM = 'RETIRED_X'\n", encoding="utf-8")
+            (r / "scripts" / "b.py").write_text("ENUM = 'RETIRED_X'\n", encoding="utf-8")
+            br_bad = audit_target_matrix_blast_radius(r, ["scripts/a.py", "scripts/a.py", "scripts/miss.py"], {"RET": r"RETIRED_X"}, scan_dirs=("scripts",), include_files=())
+            self.assertFalse(br_bad["passed"])
+            self.assertIn("scripts/b.py", br_bad["outside_matrix_leaks"]["RET"])
+            self.assertTrue(audit_target_matrix_blast_radius(r, ["scripts/a.py", "scripts/b.py"], {"RET": r"RETIRED_X"}, scan_dirs=("scripts",), include_files=())["passed"])
+
+            pub = r / "pub_export"
+            (pub / "registries").mkdir(parents=True)
+            (pub / "work" / "phase3a_execution_safety" / "outputs").mkdir(parents=True)
+            (pub / "registries" / "clean.csv").write_bytes(b"a,b\n1,2\n")
+            self.assertEqual(audit_directory(pub), [])
+
+            (pub / "work" / "phase3a_execution_safety" / "outputs" / "run_p3a_003_execution_readiness_summary.json").write_bytes(b'{"ok": true}\r\n')
+            (pub / "tests" / "workspace").mkdir(parents=True)
+            (pub / "tests" / "workspace" / "leak.py").write_bytes(b"x = 1\n")
+            san_errs = audit_directory(pub)
+            self.assertTrue(any("CRLF_EOL_DRIFT" in e for e in san_errs), san_errs)
+            self.assertTrue(any("FORBIDDEN_LOCAL_TEST_EXPORT" in e for e in san_errs), san_errs)
+
+    def test_bundled_ds_elig_bed_lf_checkout_and_tamper_rejection(self) -> None:
+        if not has_ds("DS_ELIG_BED"):
+            self.skipTest("[TAG:staged_data] Bundled DS_ELIG_BED not present")
+        from carbon_als.loaders import resolve_dataset_path
+        from scripts.phase1_batches.batch_runner_utils import _dir_matches_per_file_lock
+
+        ds_rows = {r["dataset_id"]: r["sha256"] for r in load_csv("datasets_manifest.csv")}
+        exp_sha = ds_rows["DS_ELIG_BED"].strip().lower()
+        elig_src = resolve_dataset_path("DS_ELIG_BED", verify_hash=True)
+        with tempfile.TemporaryDirectory() as td:
+            lf_copy = Path(td) / "elig_lf"
+            shutil.copytree(elig_src, lf_copy)
+            for fp in lf_copy.rglob("*"):
+                if fp.is_file():
+                    fp.write_bytes(fp.read_bytes().replace(b"\r\n", b"\n"))
+            self.assertTrue(_dir_matches_per_file_lock("DS_ELIG_BED", lf_copy, exp_sha))
+            tampered = lf_copy / "package.json"
+            tampered.write_bytes(tampered.read_bytes() + b" ")
+            self.assertFalse(_dir_matches_per_file_lock("DS_ELIG_BED", lf_copy, exp_sha))
+
+
+if __name__ == "__main__":
+    unittest.main()

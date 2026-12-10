@@ -138,6 +138,7 @@ def compute_cns_mpo_profile(
     rotb = int(rdMolDescriptors.CalcNumRotatableBonds(mol))
 
     is_zwitterion = (pka_base is not None and pka_acid is not None and float(pka_acid) < float(pka_base))
+    zwitterion_logd_assumption_note: str | None = None
     if is_zwitterion:
         ionization_class = "ZWITTERION_PH74"
         logd74_hh: float | None = None
@@ -145,16 +146,25 @@ def compute_cns_mpo_profile(
             logd74_for_mpo = float(experimental_logd74)
             logd_source = "EXPERIMENTAL_LOGD74_OVERRIDE"
         else:
-            # Conservative upper bound: zwitterions typically partition >=1.5-2.5 log units below cLogP
+            # NOTE: In Wager CNS MPO v1, logD7.4 has lower_is_better=True (desirability=1.0 for logD <= 2.0).
+            # Setting logD7.4 <= 2.0 therefore grants FULL 1.0 logD credit (an OPTIMISTIC CEILING, NOT a
+            # conservative lower bound). Always inspect `wager_mpo_v1_zwitterion_sensitivity_range` ([floor, ceiling]).
             logd74_for_mpo = min(clogp - 1.5, 2.0)
-            logd_source = "ZWITTERION_UPPER_BOUND_ESTIMATE_NO_EXP_LOGD"
+            logd_source = "ZWITTERION_OPTIMISTIC_LOGD_CEILING_NO_EXP_LOGD"
+            zwitterion_logd_assumption_note = (
+                "No experimental logD7.4 supplied for pH 7.4 zwitterion: logd74_for_mpo<=2.0 awards full 1.0 "
+                "Wager v1 logD desirability (OPTIMISTIC CEILING, not conservative); see "
+                "wager_mpo_v1_zwitterion_sensitivity_range for exact [logD_credit=0.0 floor, logD_credit=1.0 ceiling]."
+            )
     else:
         if pka_base is not None and pka_acid is not None:
             ionization_class = "AMPHOLYTE_NON_ZWITTERIONIC"
         elif pka_base is not None and float(pka_base) >= ph - 1.0:
             ionization_class = "BASIC_PH74"
-        elif pka_acid is not None and float(pka_acid) <= ph + 1.0:
+        elif pka_acid is not None and float(pka_acid) <= ph:
             ionization_class = "ACIDIC_PH74"
+        elif pka_acid is not None and float(pka_acid) <= ph + 1.0:
+            ionization_class = "WEAKLY_ACIDIC_PREDOMINANTLY_NEUTRAL_PH74"
         else:
             ionization_class = "NEUTRAL_PH74"
         logd74_hh = henderson_hasselbalch_logd(clogp, pka_base=pka_base, pka_acid=pka_acid, ph=ph)
@@ -173,6 +183,10 @@ def compute_cns_mpo_profile(
         "pka": round(linear_desirability(pka_eff, 8.0, 10.0), 4),
     }
     mpo_v1 = sum(v1_terms.values())
+    zwit_mpo_range: list[float] | None = None
+    if is_zwitterion and experimental_logd74 is None:
+        mpo_v1_no_logd = mpo_v1 - v1_terms["logd74"]
+        zwit_mpo_range = [round(mpo_v1_no_logd, 3), round(mpo_v1_no_logd + 1.0, 3)]
 
     # Rankovic 2017 CNS MPO.v2 (5 terms with 2x HBD weight, drops cLogD7.4, max 6.0; PMID:28388050)
     v2_terms = {
@@ -191,6 +205,12 @@ def compute_cns_mpo_profile(
     brenk_params = FilterCatalog.FilterCatalogParams()
     brenk_params.AddCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.BRENK)
     brenk_hits = [m.GetDescription() for m in FilterCatalog.FilterCatalog(brenk_params).GetMatches(mol)]
+
+    wager_v1_domain_flags: list[str] = []
+    if mw > 500.0 or tpsa > 140.0:
+        wager_v1_domain_flags.append("OUT_OF_WAGER_V1_DOMAIN_MW_GT_500_OR_TPSA_GT_140")
+    if pka_acid is not None and float(pka_acid) <= 5.5 and not is_zwitterion:
+        wager_v1_domain_flags.append("ANIONIC_CARBOXYLIC_ACID_PH74_WAGER_V1_UNPENALIZED_EFFLUX_BLINDSPOT")
 
     return {
         "name": name,
@@ -218,6 +238,9 @@ def compute_cns_mpo_profile(
         "primary_mpo_metric": "WAGER_2010_2016_V1",
         "wager_2010_mpo_v1": round(mpo_v1, 3),
         "wager_2010_mpo_v1_terms": v1_terms,
+        "wager_v1_applicability_domain_flags": wager_v1_domain_flags,
+        "wager_mpo_v1_zwitterion_sensitivity_range": zwit_mpo_range,
+        "zwitterion_logd_assumption_note": zwitterion_logd_assumption_note,
         "rankovic_2017_cns_mpo_v2": round(mpo_v2, 3),
         "rankovic_2017_cns_mpo_v2_terms": v2_terms,
         "rankovic_2017_retracted_warning": True,
@@ -235,16 +258,20 @@ def sweep_cns_mpo_pka(
     pka_acid: float | None = None,
     ph: float = 7.4,
     experimental_logd74: float | None = None,
+    forbid_zwitterion_flip: bool = False,
 ) -> dict[str, Any]:
     """Sweep basic pKa across a grid and quantify Wager v1 & Rankovic v2 sensitivity programmatically.
 
     Prevents prose claims of pKa-invariance without an explicit computed sweep (both Wager v1
     and Rankovic v2 contain a pKa desirability term and therefore vary across basic pKa > 8.0).
+    Tracks whether any grid point crosses `pka_acid` into zwitterion mode (`any_point_flipped_zwitterion`)
+    and raises `PKA_SWEEP_ZWITTERION_FLIP` when `forbid_zwitterion_flip=True`.
     """
     grid = [float(x) for x in pka_grid]
     if len(grid) < 2:
         raise ValueError(f"PKA_SWEEP_TOO_SHORT: need >=2 grid points, got {grid}")
     points: list[dict[str, Any]] = []
+    any_zwit_flip = False
     for pk in grid:
         prof = compute_cns_mpo_profile(
             name,
@@ -255,9 +282,17 @@ def sweep_cns_mpo_pka(
             ph=ph,
             experimental_logd74=experimental_logd74,
         )
+        if prof["is_zwitterion_ph74"]:
+            any_zwit_flip = True
+            if forbid_zwitterion_flip:
+                raise ValueError(
+                    f"PKA_SWEEP_ZWITTERION_FLIP: {name!r} grid point pka_base={pk} exceeded pka_acid={pka_acid}, "
+                    "silently triggering zwitterion logd74_hh=None mode"
+                )
         points.append(
             {
                 "pka_base": round(pk, 3),
+                "is_zwitterion_ph74": bool(prof["is_zwitterion_ph74"]),
                 "logd74_hh": prof["logd74_hh"],
                 "wager_2010_mpo_v1": prof["wager_2010_mpo_v1"],
                 "rankovic_2017_cns_mpo_v2": prof["rankovic_2017_cns_mpo_v2"],
@@ -272,6 +307,7 @@ def sweep_cns_mpo_pka(
         "primary_mpo_metric": "WAGER_2010_2016_V1",
         "pka_grid": grid,
         "points": points,
+        "any_point_flipped_zwitterion": any_zwit_flip,
         "wager_v1_range": [min(v1_vals), max(v1_vals)],
         "wager_v1_span": v1_span,
         "wager_v1_pka_sensitive": bool(v1_span > 1e-6),

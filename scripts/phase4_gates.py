@@ -290,6 +290,164 @@ def check_src_pyproject_dependency_parity(
     return errs
 
 
+def check_exported_scripts_and_tests_import_hygiene(
+    carbon_root: Path,
+    files_override: list[Path] | None = None,
+) -> list[str]:
+    """Fail loud if exported scripts/ or tests/{unit,gates} import undeclared 3rd-party or local-only modules without a guard."""
+    import sys as _sys_dep
+    import tomllib
+
+    errs: list[str] = []
+    pp = carbon_root / "pyproject.toml"
+    if not pp.is_file():
+        return errs
+    cfg = tomllib.loads(pp.read_text(encoding="utf-8"))
+    raw_deps = cfg.get("project", {}).get("dependencies", [])
+    dist_to_mod = {
+        "biopython": "Bio",
+        "scikit-learn": "sklearn",
+        "python-dateutil": "dateutil",
+        "pyyaml": "yaml",
+        "beautifulsoup4": "bs4",
+        "pillow": "PIL",
+    }
+    allowed: set[str] = set(_sys_dep.stdlib_module_names) | {"carbon_als", "scripts", "tests", "__future__"}
+    for spec in raw_deps:
+        dist = re.split(r"[<>=!~;\[\s]", str(spec).strip(), maxsplit=1)[0].strip().lower()
+        if dist:
+            allowed.add(dist_to_mod.get(dist, dist.replace("-", "_")))
+
+    exp_script_relpaths: list[str] | None = None
+    exp_fp = carbon_root / "scripts" / "export_public_repo.py"
+    if exp_fp.is_file():
+        try:
+            exp_tree = ast.parse(exp_fp.read_text(encoding="utf-8"), filename=str(exp_fp))
+            for st in exp_tree.body:
+                if isinstance(st, ast.Assign):
+                    for tgt in st.targets:
+                        if isinstance(tgt, ast.Name) and tgt.id == "PUBLIC_SCRIPTS":
+                            val = ast.literal_eval(st.value)
+                            if isinstance(val, (list, tuple)):
+                                exp_script_relpaths = [str(x) for x in val]
+        except Exception:
+            exp_script_relpaths = None
+
+    script_files: list[Path] = []
+    if exp_script_relpaths is not None:
+        for rel_s in exp_script_relpaths:
+            sfp = carbon_root / "scripts" / rel_s
+            if sfp.is_file():
+                script_files.append(sfp)
+    elif (carbon_root / "scripts").is_dir():
+        script_files.extend(sorted((carbon_root / "scripts").glob("*.py")))
+        if (carbon_root / "scripts" / "phase1_batches").is_dir():
+            script_files.extend(sorted((carbon_root / "scripts" / "phase1_batches").glob("*.py")))
+
+    test_files: list[Path] = []
+    tests_dir = carbon_root / "tests"
+    if tests_dir.is_dir():
+        for root_tf in ("__init__.py", "_bootstrap.py"):
+            if (tests_dir / root_tf).is_file():
+                test_files.append(tests_dir / root_tf)
+        for sub_name in ("unit", "gates"):
+            sub_dir = tests_dir / sub_name
+            if sub_dir.is_dir():
+                test_files.extend(
+                    p for p in sorted(sub_dir.rglob("*.py")) if "__pycache__" not in p.parts
+                )
+
+    for loc_fp in script_files + test_files:
+        allowed.add(loc_fp.stem)
+    for extra_dir in (
+        carbon_root / "pipelines" / "flagship",
+        carbon_root / "work" / "phase4_final_synthesis" / "scripts",
+    ):
+        if extra_dir.is_dir():
+            for p in extra_dir.glob("*.py"):
+                allowed.add(p.stem)
+
+    def _is_guard_if(node: ast.If) -> bool:
+        try:
+            expr = ast.unparse(node.test)
+        except Exception:
+            expr = ""
+        return any(
+            tok in expr
+            for tok in ("TYPE_CHECKING", "find_spec", "HAS_", "_has_", ".is_file(", ".exists(", "which(")
+        )
+
+    def _is_guard_try(node: ast.Try) -> bool:
+        for h in node.handlers:
+            if h.type is None:
+                return True
+            try:
+                htxt = ast.unparse(h.type)
+            except Exception:
+                htxt = ""
+            if any(k in htxt for k in ("ImportError", "ModuleNotFoundError", "Exception")):
+                return True
+        return False
+
+    def _has_skip_decorator(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> bool:
+        for dec in node.decorator_list:
+            try:
+                dtxt = ast.unparse(dec)
+            except Exception:
+                dtxt = ""
+            if any(k in dtxt for k in ("skipUnless", "skipIf", "skip_unless_tag")):
+                return True
+        return False
+
+    def _scan_stmts(stmts: list[ast.stmt], guarded: bool, bad_hits: list[tuple[int, str]]) -> None:
+        for st in stmts:
+            if isinstance(st, ast.Import):
+                if not guarded:
+                    for al in st.names:
+                        top = al.name.split(".", 1)[0]
+                        if top not in allowed:
+                            bad_hits.append((st.lineno, top))
+            elif isinstance(st, ast.ImportFrom):
+                if not guarded and st.level == 0 and st.module:
+                    top = st.module.split(".", 1)[0]
+                    if top not in allowed:
+                        bad_hits.append((st.lineno, top))
+            elif isinstance(st, ast.If):
+                g_if = guarded or _is_guard_if(st)
+                _scan_stmts(st.body, g_if, bad_hits)
+                _scan_stmts(st.orelse, guarded, bad_hits)
+            elif isinstance(st, ast.Try):
+                g_try = guarded or _is_guard_try(st)
+                _scan_stmts(st.body, g_try, bad_hits)
+                for h in st.handlers:
+                    _scan_stmts(h.body, guarded, bad_hits)
+                _scan_stmts(st.orelse, guarded, bad_hits)
+                _scan_stmts(st.finalbody, guarded, bad_hits)
+            elif isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                g_dec = guarded or _has_skip_decorator(st)
+                _scan_stmts(st.body, g_dec, bad_hits)
+            elif isinstance(st, (ast.With, ast.AsyncWith, ast.For, ast.AsyncFor, ast.While)):
+                _scan_stmts(st.body, guarded, bad_hits)
+                if hasattr(st, "orelse") and st.orelse:
+                    _scan_stmts(st.orelse, guarded, bad_hits)
+
+    targets = files_override if files_override is not None else (script_files + test_files)
+    for py_fp in targets:
+        if not py_fp.is_file():
+            continue
+        tree = ast.parse(py_fp.read_text(encoding="utf-8"), filename=str(py_fp))
+        bad_hits: list[tuple[int, str]] = []
+        _scan_stmts(tree.body, False, bad_hits)
+        if bad_hits:
+            rel = py_fp.relative_to(carbon_root).as_posix() if py_fp.is_relative_to(carbon_root) else py_fp.name
+            uniq = sorted({f"L{ln}:{mod}" for ln, mod in bad_hits})
+            errs.append(
+                f"UNDECLARED_OR_UNGUARDED_EXPORT_IMPORT in {rel}: {uniq} "
+                f"(must be in pyproject.toml / PUBLIC_SCRIPTS or guarded by find_spec/try-ImportError/skip_unless_tag)"
+            )
+    return errs
+
+
 def check_hurdle_token_coverage(htxt: str, port_rows: list[dict[str, str]], lbl: str) -> list[str]:
     """Verify every structured hurdle token formats cleanly via HURDLE_TOK without mangled acronyms or leading-case bugs."""
     errs: list[str] = []
@@ -347,14 +505,14 @@ def check_manifest_and_run_chronology(carbon_root: Path, load_csv_fn) -> list[st
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < RUN-P3B-003 ({t_p3b})")
     if t_p4_2 and t_p4_1 and t_p4_2 < t_p4_1:
         errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-002 ({t_p4_2}) < RUN-P4-001 ({t_p4_1})")
-    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015"):
+    for p4_sub in ("RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016"):
         r_sub = runs.get(p4_sub)
         if not r_sub:
             continue
         t_sub = r_sub.get("run_timestamp_utc", "")
         if t_p4_1 and t_sub and t_p4_1 < t_sub:
             errs.append(f"analysis_runs.csv chronology inversion: RUN-P4-001 ({t_p4_1}) < {p4_sub} ({t_sub})")
-        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015"}:
+        if p4_sub in {"RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016"}:
             for fld in ("script_relpath", "output_artifacts"):
                 for rel in (x.strip() for x in str(r_sub.get(fld, "")).split(";") if x.strip()):
                     if not (carbon_root / rel).exists():
@@ -653,6 +811,7 @@ def verify_phase4_gates(
     from _living_v27_post_v26_specs import V27_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v271_post_v270_specs import V271_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v272_post_v271_specs import V272_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v280_post_v272_specs import V280_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -743,6 +902,7 @@ def verify_phase4_gates(
                     **V27_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V272_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V280_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -852,7 +1012,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.7.2", "exploreals_v2_7_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.8.0", "exploreals_v2_8_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -929,7 +1089,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
-                "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
+                "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -941,13 +1101,13 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.7", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.8", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.7.2)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.8.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -963,6 +1123,8 @@ def verify_phase4_gates(
                 "UPD-2026-12-07-01", "UPD-2026-12-07-02", "UPD-2026-12-07-03", "UPD-2026-12-07-04",
                 "UPD-2026-12-07-05", "UPD-2026-12-07-06", "UPD-2026-12-07-07", "UPD-2026-12-07-08",
                 "UPD-2026-12-07-09", "UPD-2026-12-07-10", "UPD-2026-12-07-11", "UPD-2026-12-07-12", "UPD-2026-12-07-13",
+                "UPD-2026-12-10-01", "UPD-2026-12-10-02", "UPD-2026-12-10-03", "UPD-2026-12-10-04",
+                "UPD-2026-12-10-05", "UPD-2026-12-10-06", "UPD-2026-12-10-07", "UPD-2026-12-10-08",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -972,10 +1134,10 @@ def verify_phase4_gates(
                 "LOEUF = 0.258", "LOEUF = 0.344", "LOEUF = 0.261", "107 bp upstream of rs12973192",
                 "Primary Evidence &amp; Reproducibility Table", "Right Target", "Right Modality & Exposure",
                 "const DATA_NYGC_META =", "const DATA_FUNNEL =", "const DATA_DROPS =", "const DATA_SUM =",
-                "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =",
+                "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =", "const DATA_INTL_TRIALS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
                 "1. Triage Table (57)", "2. Candidate Reports (57)",
-                "3. Splice Windows (35)", "4. Replication", 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "3. Splice Windows (35)", "4. Clinical Trials (249)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
                 "Subunit &amp; Selectivity", "212 / 212 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
@@ -988,7 +1150,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "5. Research Log (79)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "6. Research Log (87)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1036,7 +1198,7 @@ def verify_phase4_gates(
                         errors.append(f"{lbl} DATA_DATASETS links living candidate {liv_id} to only {n_linked} dataset(s) (expected >=2)")
             errors.extend(check_rendered_prose_and_tier4_integrity(htxt, lbl))
             prior_p_ovs: dict[str, dict] = {}
-            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES):
+            for _ov_src in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES, V272_PORTFOLIO_CELL_OVERRIDES):
                 for _k, _v in _ov_src.items():
                     prior_p_ovs[_k] = {**prior_p_ovs.get(_k, {}), **_v}
             src_anchors: dict[str, str] = {}
@@ -1050,7 +1212,7 @@ def verify_phase4_gates(
                 src_anchors[_src_k] = _src_v.get("factual_justification", "")
             errors.extend(
                 check_portfolio_override_dossier_parity(
-                    htxt, V272_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                    htxt, V280_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1175,6 +1337,23 @@ def verify_phase4_gates(
             ]
             v272_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")) in {f"UPD-2026-12-07-{i:02d}" for i in range(9, 14)}])
             errors.extend(check_signed_stat_and_denom_concordance(v272_blob, v272_live_anchors))
+            v280_live_anchors = [
+                {"label": "UPD280_08_pmids_863", "kind": "exact_int", "regex": r"Citation\s+Ledger\s+\((\d+)\s+PMIDs", "expected": 863},
+                {"label": "UPD280_08_ovl_18", "kind": "exact_int", "regex": r"17\s+to\s+(\d+)\s+Clusters", "expected": 18},
+                {"label": "UPD280_07_phewas_10", "kind": "exact_int", "regex": r"(\d+)\s+clean\s+harmonized\s+eQTL/pQTL\s+sign-chains", "expected": 10},
+                {"label": "UPD280_07_il2rb_6", "kind": "exact_int", "regex": r"(\d+)\s+IL2RB\s+\(EALS-031\)\s+on-target\s+risks", "expected": 6},
+                {"label": "UPD280_06_novel_eu_5", "kind": "exact_int", "regex": r"and\s+(\d+)\s+genuinely\s+novel\s+EU\s+CTIS\s+programs", "expected": 5},
+                {"label": "UPD280_05_offport_0_17", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+clear\s+portfolio\s+addition\s+criteria", "expected_num": 0, "expected_den": 17},
+                {"label": "UPD280_05_mvp_92_110", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+\(83\.6%\)\s+exploratory\s+ALS\s+GWAS\s+leads", "expected_num": 92, "expected_den": 110},
+                {"label": "UPD280_04_eclip_6_12", "kind": "fraction", "regex": r"(\d+)/(\d+)\s+host\s+genes\s+are\s+unexpressed/untested", "expected_num": 6, "expected_den": 12},
+                {"label": "UPD280_03_scfd1_neg1026", "kind": "signed_float", "regex": r"catastrophic\s+SCFD1\s+lethality\s+\(([+-]?[0-9.]+)\)", "expected": -10.2624, "tol": 0.0005},
+                {"label": "UPD280_03_tyk2_lfc", "kind": "signed_float", "regex": r"(?:lfc|log2FC)=([+-]?[0-9.]+),\s+q=1\.89e-08", "expected": -0.9255, "tol": 0.0005},
+                {"label": "UPD280_02_c1qb_beta", "kind": "signed_float", "regex": r"C1QB\s+\(beta=([+-]?[0-9.]+)", "expected": 1.1735, "tol": 0.0005},
+                {"label": "UPD280_01_24vk_open", "kind": "signed_float", "regex": r"24VK\s+CLM142\+PIP2\s+([0-9.]+)\s+(?:A|\\u00c5|\u00c5)", "expected": 8.399, "tol": 0.002},
+                {"label": "UPD280_01_cgas_mpo", "kind": "signed_float", "regex": r"Wager\s+(?:CNS\s+MPO\s+)?v1=([0-9.]+)\s+vs\s+active-site", "expected": 2.287, "tol": 0.002},
+            ]
+            v280_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-10-")])
+            errors.extend(check_signed_stat_and_denom_concordance(v280_blob, v280_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"
@@ -1223,7 +1402,7 @@ def verify_phase4_gates(
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
         if gh_readme.is_file():
-            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.7.2"
+            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.8.0"
             trials_fp = reg_dir / "clinical_trials_ledger.csv"
             n_trials_cur = len(load_csv_fn("clinical_trials_ledger.csv")) if trials_fp.is_file() else 0
             ovl_fp = reg_dir / "cohort_overlap_map.csv"
@@ -1248,11 +1427,28 @@ def verify_phase4_gates(
             errors.extend(check_glossary_tooltip_collisions(gh_idx_full, gh_idx.relative_to(carbon_root).as_posix()))
             errors.extend(check_cross_surface_governance_sync(port_rows, gh_idx_full, gh_idx.relative_to(carbon_root).as_posix()))
         errors.extend(check_python_syntax_warnings(carbon_root))
+        errors.extend(check_exported_scripts_and_tests_import_hygiene(carbon_root))
         if gh_mono_htmls:
             errors.extend(check_standalone_monograph_js_runtime(gh_mono_htmls))
         helpers_fp = p4_work / "scripts" / "_phase4_helpers.py"
         if helpers_fp.is_file():
             errors.extend(check_deterministic_sort_no_id_overrides(helpers_fp))
+            if port_override is None:
+                import sys as _sys_p4h
+
+                _p4s_str = str(p4_work / "scripts")
+                if _p4s_str not in _sys_p4h.path:
+                    _sys_p4h.path.insert(0, _p4s_str)
+                import _phase4_helpers as _p4h_live
+
+                if hasattr(_p4h_live, "BIO_EVIDENCE_PRIORITY"):
+                    errors.append("RETIRED_EDITORIAL_SORT_LIST: _phase4_helpers.BIO_EVIDENCE_PRIORITY must not exist")
+                _resorted_ids = [r["accession_id"] for r in sorted(port_rows, key=_p4h_live.portfolio_sort_key)]
+                _actual_ids = [r["accession_id"] for r in port_rows]
+                if _resorted_ids != _actual_ids:
+                    errors.append(
+                        "PORTFOLIO_RUNTIME_SORT_DRIFT: phase4_unified_portfolio.csv row order disagrees with pure deterministic portfolio_sort_key"
+                    )
 
         # Wave-5 Retrospective Gate: Quarantined-dataset co-occurrence closure across active registries & rendered Explorer
         import sys as _sys_q
@@ -1308,6 +1504,8 @@ def verify_phase4_gates(
         for mfp in no_money_paths:
             if mfp.is_file():
                 m_txt = mfp.read_text(encoding="utf-8").replace("PHASE3A_EXECUTION_SAFETY_AND_EVOI_TRIAGE.md", "")
+                if mfp.suffix.lower() == ".html":
+                    m_txt = re.sub(r"^const DATA_(?:INTL_)?TRIALS = \[.*\];$", "", m_txt, flags=re.M)
                 m_fin = CAPITAL_DOLLAR_LEAK_RE.search(m_txt)
                 if m_fin:
                     errors.append(f"CAPITAL/DOLLAR FRAMING LEAK in {mfp.relative_to(carbon_root).as_posix()}: '{m_fin.group(0)}'")
@@ -1783,6 +1981,7 @@ def check_python_syntax_warnings(root_dir: Path) -> list[str]:
     scan_dirs = [
         root_dir / "scripts",
         root_dir / "src",
+        root_dir / "tests",
         root_dir / "work" / "phase4_final_synthesis" / "scripts",
     ]
     for sdir in scan_dirs:

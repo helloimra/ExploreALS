@@ -1,4 +1,4 @@
-"""Public CLI entrypoint for building the zero-CDN ExploreALS v2.7 interactive Explorer and 8 Monographs."""
+"""Public CLI entrypoint for building the zero-CDN ExploreALS v2.8 interactive Explorer and 8 Monographs."""
 from __future__ import annotations
 
 import argparse

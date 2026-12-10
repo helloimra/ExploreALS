@@ -38,9 +38,10 @@ GAPPED_OLIGO_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[ACGTU][\s\-_:|,;/\\]+){14,}[
 TEXT_EXTS = {".py", ".md", ".csv", ".tsv", ".json", ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", ""}
 PROSE_OR_DOC_PREFIXES = ("docs/", "registries/", "pipelines/flagship/", "README.md", "CITATION.cff", "LICENSE")
 LF_REQUIRED_PREFIXES = (
-    "docs/", "registries/", "schemas/", "src/", "scripts/", "pipelines/",
+    "docs/", "registries/", "schemas/", "src/", "scripts/", "tests/", "pipelines/",
     "README.md", "CITATION.cff", "LICENSE", "pyproject.toml", "uv.lock",
 )
+FORBIDDEN_LOCAL_TEST_PREFIXES = ("tests/workspace/", "tests/integration/")
 LF_REQUIRED_WORK_RE = re.compile(
     r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_001)_.*\.json$"
 )
@@ -79,6 +80,9 @@ def audit_directory(target_dir: Path) -> list[str]:
         name_low = p.name.lower()
         if EXPLORATORY_WORK_DIR_RE.match(rel):
             errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: exploratory phase5+ workspace must not be exported to public repo")
+            continue
+        if rel.startswith(FORBIDDEN_LOCAL_TEST_PREFIXES):
+            errors.append(f"[FORBIDDEN_LOCAL_TEST_EXPORT] {rel}: workspace/integration test directory must not be exported to public repo")
             continue
         if rel.startswith("work/") and p.suffix.lower() in FORBIDDEN_WORK_BIN_EXTS:
             errors.append(f"[FORBIDDEN_WORK_BINARY] {rel}: forbidden binary/publisher-supplement extension in public work/")

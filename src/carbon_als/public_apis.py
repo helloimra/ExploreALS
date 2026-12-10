@@ -579,6 +579,32 @@ def resolve_preprint_canonical_author(
     }
 
 
+def extract_pubmed_article_ids(art: Any) -> dict[str, str]:
+    """Extract an article's OWN PubMed IDs strictly from `./PubmedData/ArticleIdList/ArticleId`.
+
+    Never uses `.//ArticleIdList/ArticleId` (which descends into `ReferenceList/Reference/ArticleIdList`
+    and hijacks a cited paper's DOI or malformed numeric PMC ID onto the citing article) and validates
+    that any returned `pmcid` matches `^PMC\\d+$`.
+    """
+    import re as _re
+
+    pmid = ""
+    doi = ""
+    pmcid = ""
+    for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
+        id_type = str(aid.attrib.get("IdType") or "").strip().lower()
+        val = str(aid.text or "").strip()
+        if not val:
+            continue
+        if id_type == "pubmed" and not pmid and val.isdigit():
+            pmid = val
+        elif id_type == "doi" and not doi:
+            doi = val
+        elif id_type == "pmc" and not pmcid and _re.fullmatch(r"PMC\d+", val):
+            pmcid = val
+    return {"pmid": pmid, "doi": doi, "pmcid": pmcid}
+
+
 def resolve_live_citations(
     keys: list[str],
     cache_path: str | Path | None = None,
@@ -641,13 +667,12 @@ def resolve_live_citations(
             for cc in art.findall(".//CommentsCorrectionsList/CommentsCorrections")
             if cc.attrib.get("RefType") == "ErratumIn"
         ]
-        dois = [a.text.strip() for a in art.findall(".//ArticleIdList/ArticleId") if a.attrib.get("IdType") == "doi" and a.text]
-        pmcs = [a.text.strip() for a in art.findall(".//ArticleIdList/ArticleId") if a.attrib.get("IdType") == "pmc" and a.text]
+        art_ids = extract_pubmed_article_ids(art)
         is_preprint = any(pt.lower() == "preprint" for pt in pubtypes) or "biorxiv" in journal.lower() or "medrxiv" in journal.lower()
         out_rec: dict[str, Any] = {
             "pmid": pid,
-            "doi": dois[0] if dois else "",
-            "pmcid": pmcs[0] if pmcs else "",
+            "doi": art_ids["doi"],
+            "pmcid": art_ids["pmcid"],
             "title": title,
             "first_author": require_hit(aus[0] if aus else "", f"first_author_{pid}"),
             "senior_author": aus[-1] if aus else "",

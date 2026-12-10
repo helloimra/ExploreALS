@@ -499,6 +499,7 @@ LEGACY_HGNC_ALIAS_MAP: dict[str, str] = {
     "C21ORF2": "CFAP410",
     "FAM129A": "NIBAN1",
     "H2AFX": "H2AX",
+    "HDGFRP2": "HDGFL2",
     "KIAA1826": "MSANTD4",
     "TARS": "TARS1",
     "SARS": "SARS1",

@@ -54,6 +54,8 @@ from _living_v271_post_v270_specs import RUN_P4_014_ROW  # noqa: E402
 from _living_v271_updates_specs import V271_LIVING_UPDATES  # noqa: E402
 from _living_v272_post_v271_specs import RUN_P4_015_ROW  # noqa: E402
 from _living_v272_updates_specs import V272_LIVING_UPDATES  # noqa: E402
+from _living_v280_post_v272_specs import RUN_P4_016_ROW, apply_v280_subnode_updates  # noqa: E402
+from _living_v280_updates_specs import V280_LIVING_UPDATES  # noqa: E402
 from _public_taxonomy import deaudit_prose, sanitize_active_csv_prose  # noqa: E402
 from _retrospective_tbk1_specs import UPD_2026_11_26_01  # noqa: E402
 from _retrospective_v1_3_specs import UPD_2026_11_23_01  # noqa: E402
@@ -90,10 +92,11 @@ def _append_ev(cur: str, new_eid: str) -> str:
 
 
 def main() -> None:
-    # 1. analysis_runs.csv (insert RUN-P4-003..015 right before RUN-P4-001)
+    # 1. analysis_runs.csv (insert RUN-P4-003..016 right before RUN-P4-001)
     r_cols, r_rows = _load("analysis_runs.csv")
-    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015"}]
+    r_rows = [r for r in r_rows if r["analysis_run_id"] not in {"RUN-P4-003", "RUN-P4-005", "RUN-P4-006", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016"}]
     idx_p4 = next((i for i, r in enumerate(r_rows) if r["analysis_run_id"] == "RUN-P4-001"), len(r_rows))
+    r_rows.insert(idx_p4, dict(RUN_P4_016_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_015_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_014_ROW))
     r_rows.insert(idx_p4, dict(RUN_P4_013_ROW))
@@ -326,6 +329,7 @@ def main() -> None:
                 ).replace("[MODEL_PRIOR] [MODEL_PRIOR]", "[MODEL_PRIOR]")
         elif sid in {"C018-N1", "C018-N2", "C018-N3"} and "PDB 1PK6" not in sn["druggability_check"]:
             sn["druggability_check"] += " Crystal PDB 1PK6 (1.85A gC1q head, 187 inter-chain pairs <=4.5A, PMID:12960167) vs AF-P02745-F1/AF-P02746-F1/AF-P02747-F1 predicted mature CLR stalk (collagen-like domain required for neuronal RNP uptake/LLPS in PMID:38942014 Figs. 3 & 6; project sequence count: 27 mature Arg/Lys residues across C1QA 23-109, C1QB 28-114, C1QC 29-112 [30 up to aa 114], residue-level necessity untested) splits anti-gC1q Fab (head-only) from C1QA/B ASO (head+stalk)."
+    apply_v280_subnode_updates(sn_rows)
     _save("subnode_dissection.csv", sn_cols, sn_rows)
 
     # 6. living_evidence_updates.csv
@@ -337,7 +341,8 @@ def main() -> None:
     v27_upd_ids = {x["update_id"] for x in V27_LIVING_UPDATES}
     v271_upd_ids = {x["update_id"] for x in V271_LIVING_UPDATES}
     v272_upd_ids = {x["update_id"] for x in V272_LIVING_UPDATES}
-    u_rows = [u for u in u_rows if u["update_id"] not in ({"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04", "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05"} | v23_upd_ids | v24_upd_ids | v25_upd_ids | v26_upd_ids | v27_upd_ids | v271_upd_ids | v272_upd_ids)]
+    v280_upd_ids = {x["update_id"] for x in V280_LIVING_UPDATES}
+    u_rows = [u for u in u_rows if u["update_id"] not in ({"UPD-2026-11-19-01", "UPD-2026-11-20-01", "UPD-2026-11-20-02", "UPD-2026-11-21-01", "UPD-2026-11-21-02", "UPD-2026-11-21-03", "UPD-2026-11-22-01", "UPD-2026-11-23-01", "UPD-2026-11-26-01", "UPD-2026-11-26-02", "UPD-2026-11-27-01", "UPD-2026-11-27-02", "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04", "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04", "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05"} | v23_upd_ids | v24_upd_ids | v25_upd_ids | v26_upd_ids | v27_upd_ids | v271_upd_ids | v272_upd_ids | v280_upd_ids)]
     for u in u_rows:
         uid = u["update_id"]
         if uid == "UPD-2026-11-18-05":
@@ -397,6 +402,8 @@ def main() -> None:
         u_rows.insert(0, dict(_vu271))
     for _vu272 in reversed(V272_LIVING_UPDATES):
         u_rows.insert(0, dict(_vu272))
+    for _vu280 in reversed(V280_LIVING_UPDATES):
+        u_rows.insert(0, dict(_vu280))
     def _map_anchor_tok(tok: str) -> str:
         t = tok.strip()
         if t.startswith("FLAGSHIP-") and not t.startswith("FLAGSHIP-EALS-"):

@@ -6,8 +6,8 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ExploreALS v2.7: ALS Target Triage, Splice Windows &amp; Replication Explorer</title>
-  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}details>summary.flex::-webkit-details-marker{display:none}details>summary.flex>span:first-child::before{content:"\25B8\00A0"}details[open]>summary.flex>span:first-child::before{content:"\25BE\00A0"}mark.upd-hit{background:var(--hit-bg,color-mix(in srgb,var(--warning) 24%,transparent));color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}}</style>
+  <title>ExploreALS v2.8: ALS Target Triage, Clinical Trials &amp; Evidence Explorer</title>
+  <style>:where(.hidden){display:none}.text-xs:not(.leading-snug):not(.leading-relaxed){line-height:1.5}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;vertical-align:top}abbr[title]{text-decoration-color:color-mix(in srgb,var(--muted-foreground) 42%,transparent);transition:text-decoration-color .15s}abbr[title]:hover,abbr[title]:focus{text-decoration-color:var(--primary)}details>summary.flex::-webkit-details-marker{display:none}details>summary.flex>span:first-child::before{content:"\25B8\00A0"}details[open]>summary.flex>span:first-child::before{content:"\25BE\00A0"}mark.upd-hit{background:var(--hit-bg,color-mix(in srgb,var(--warning) 24%,transparent));color:var(--foreground);padding:0 2px;border-radius:2px}.gate-clamp[data-clamped="true"]{position:relative;max-height:7.25rem;overflow:hidden}.gate-clamp[data-clamped="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.75rem;background:linear-gradient(to bottom,transparent,var(--background));pointer-events:none}@media(min-width:1024px){.p-workbench{height:clamp(310px,calc(100vh - 13.25rem),760px);height:clamp(310px,calc(100dvh - 13.25rem),760px)}}@media(min-width:1280px){.p-workbench{height:clamp(340px,calc(100vh - 11.75rem),780px);height:clamp(340px,calc(100dvh - 11.75rem),780px)}}.iv-table-cap{max-height:420px}@media(min-width:1024px){.iv-table-cap,.iv-detail-cap{max-height:clamp(310px,calc(100vh - 5.75rem),820px);max-height:clamp(310px,calc(100dvh - 5.75rem),820px)}.tr-table-cap,.tr-detail-cap{max-height:clamp(420px,calc(100vh - 11rem),740px);max-height:clamp(420px,calc(100dvh - 11rem),740px)}}.tr-table-cap{max-height:420px}@media(min-width:1024px){.tr-table-cap{max-height:clamp(420px,calc(100vh - 11rem),740px);max-height:clamp(420px,calc(100dvh - 11rem),740px)}}</style>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0 text-xs">
@@ -17,24 +17,26 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="flex-1 min-w-[200px]">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS v2.7</span>
-            <h1 class="text-base font-semibold text-[var(--foreground)]">ALS Therapeutic &amp; Genetic Target Triage, Candidate Reports &amp; Replication Explorer</h1>
+            <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-xs">ExploreALS</span>
+            <h1 class="text-base font-semibold text-[var(--foreground)]">ALS Target Triage, Clinical Trials &amp; Evidence Explorer</h1>
           </div>
-          <div id="hdr-sub">
-            <p class="text-[var(--muted-foreground)] text-xs mt-1">Independent computational triage of __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across __N_DATASETS__ SHA-256-locked human &amp; preclinical datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse)<span class="hidden sm:inline"> spanning Mendelian/GWAS genetics, TDP-43 cryptic splicing &amp; polyadenylation, spatial/snRNA/subcellular omics, CSF proteomics, clinical trial subgroups &amp; patient iPSC-MN screens</span> &middot; __N_SUB__ complex/panel subunits &middot; __N_CIS__ 1-based GRCh38 cis-regulatory target windows &middot; __N_TRIALS__ verified ClinicalTrials.gov records</p>
-            <p class="text-[var(--muted-foreground)] text-xs mt-1">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
+          <div id="hdr-sub" class="mt-1.5 space-y-1">
+            <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Independent computational triage of <strong class="font-medium text-[var(--foreground)]">__N_PORT__ ALS therapeutic and biomarker hypotheses</strong> across human and preclinical datasets, integrating rare and common human genetics, TDP-43 cryptic splicing and polyadenylation, single-cell and spatial omics, CSF proteomics, patient iPSC-motor neuron screens, brain pharmacokinetics, and global clinical trials.</p>
+            <p class="text-[var(--muted-foreground)] text-xs font-mono leading-relaxed"><span class="text-[var(--foreground)]">__N_DATASETS__</span> datasets &middot; <span class="text-[var(--foreground)]">__N_SUB__</span> pathway subunits &middot; <span class="text-[var(--foreground)]">__N_CIS__</span> GRCh38 splice windows &middot; <span class="text-[var(--foreground)]">__N_TRIALS_ALL__</span> clinical trials</p>
+            <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0"><!-- THEME_TOGGLE_SLOT --></div>
       </div>
       <div class="pt-2 border-t border-[var(--card-border)]">
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 w-full sm:w-auto" id="tab-bar" role="tablist" aria-label="Explorer Views">
-          <button id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="view-home" data-tab="home" class="tab-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
-          <button id="tab-btn-portfolio" type="button" role="tab" aria-selected="false" aria-controls="view-portfolio" data-tab="portfolio" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">1. Triage Table (__N_PORT__)</button>
-          <button id="tab-btn-dossiers" type="button" role="tab" aria-selected="false" aria-controls="view-dossiers" data-tab="dossiers" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">2. Candidate Reports (__N_PORT__)</button>
-          <button id="tab-btn-intervals" type="button" role="tab" aria-selected="false" aria-controls="view-intervals" data-tab="intervals" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">3. Splice Windows (__N_CIS__)</button>
-          <button id="tab-btn-replication" type="button" role="tab" aria-selected="false" aria-controls="view-replication" data-tab="replication" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">4. Replication</button>
-          <button id="tab-btn-updates" type="button" role="tab" aria-selected="false" aria-controls="view-updates" data-tab="updates" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">5. Research Log (__N_UPD__)</button>
+          <button id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="view-home" data-tab="home" class="tab-btn col-span-2 flex items-center justify-center sm:justify-start gap-1.5 px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
+          <button id="tab-btn-portfolio" type="button" role="tab" aria-selected="false" aria-controls="view-portfolio" data-tab="portfolio" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">1. Triage Table (__N_PORT__)</button>
+          <button id="tab-btn-dossiers" type="button" role="tab" aria-selected="false" aria-controls="view-dossiers" data-tab="dossiers" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">2. Candidate Reports (__N_PORT__)</button>
+          <button id="tab-btn-intervals" type="button" role="tab" aria-selected="false" aria-controls="view-intervals" data-tab="intervals" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">3. Splice Windows (__N_CIS__)</button>
+          <button id="tab-btn-trials" type="button" role="tab" aria-selected="false" aria-controls="view-trials" data-tab="trials" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">4. Clinical Trials (__N_TRIALS_ALL__)</button>
+          <button id="tab-btn-replication" type="button" role="tab" aria-selected="false" aria-controls="view-replication" data-tab="replication" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">5. Replication</button>
+          <button id="tab-btn-updates" type="button" role="tab" aria-selected="false" aria-controls="view-updates" data-tab="updates" class="tab-btn px-2 xl:px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs cursor-pointer">6. Research Log (__N_UPD__)</button>
         </div>
       </div>
     </header>
@@ -74,7 +76,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.7.2)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.8.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Synthesizes donor-level statistics across <span class="font-mono">__N_DATASETS__</span> SHA-256-locked core replication datasets (<span class="font-mono">__N_OVERLAP__</span> participant-overlap and donor-accounting groups, <span class="font-mono">__N_EV_STAT__</span> SHA-256-verified statistical records across <span class="font-mono">__N_UNIQUE_FILES__</span> unique source files; supplemented by external 2025&ndash;2026 cohorts and registries cross-checked in the Living Research Log; zero new wet-lab data), unbound human brain PK, and GENCODE v46 off-target scans across four triage verdicts:</p>
@@ -107,12 +109,16 @@ __HOME_MONO_PILLS__
                 <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">3. Inspect the __N_CIS__ GRCh38 Splice Windows</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">Target coordinates, SantaLucia Tm &amp; 254,070-transcript off-target scan</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
+              <button type="button" data-switch-tab="trials" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Browse __N_TRIALS_ALL__ Clinical Trials (__N_TRIALS__ CT.gov + __N_TRIALS_INTL__ Intl)</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">ClinicalTrials.gov v2 + EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR: __N_TRIALS_ACT__ active/recruiting, __N_TRIALS_LINK__ portfolio-linked &amp; __N_TRIALS_RES__ with posted results</div></div>
+                <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
+              </button>
               <button type="button" data-switch-tab="replication" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">4. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_DATASETS__ SHA-256-locked datasets (__N_DS_TA__ open, __N_DS_TB__ publisher, __N_DS_TC__ Synapse), __N_PIPELINES__ Python pipelines, __N_TRIALS__ clinical trials &amp; 3 biophysical/trial-power models</div></div>
+                <div><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Reproduce Any Analysis &amp; Explore PK-PD Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-normal">__N_DATASETS__ SHA-256-locked datasets (__N_DS_TA__ open, __N_DS_TB__ publisher, __N_DS_TC__ Synapse), __N_PIPELINES__ Python pipelines &amp; 3 biophysical/trial-power models</div></div>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
               <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                <span class="text-[var(--muted-foreground)] leading-normal"><strong class="font-mono text-[var(--foreground)]">Field Contrasts:</strong> Nine standard assumptions vs. re-analyzed data</span>
+                <span class="text-[var(--muted-foreground)] leading-normal"><strong class="font-mono text-[var(--foreground)]">Evidence Checks:</strong> Assumptions, findings &amp; validation rules</span>
                 <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
               </button>
             </div>
@@ -127,32 +133,50 @@ __HOME_MONO_PILLS__
       <details id="methodology-drawer" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-xs">
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] select-none">Methodology &amp; Decision Guide: Clinical Regimens, Molecular Targets &amp; Evidence Triage</summary>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">
-          <div><strong class="text-[var(--foreground)]">1. Clinical Regimens &amp; Molecular Targets:</strong> Evaluates __N_PORT__ ALS therapeutic &amp; biomarker hypotheses across 6 biological evidence sources (including __N_SUB__ complex/panel subunits and selectivity comparators) using donor-level statistics (51 ALS cases in Trautwig Emory TMT are a nested subset of the 77 ALS cases in Trautwig DIA; multi-region NYGC/Pineda donors analyzed per-region without pooling) and unbound human CNS PK (Cu,brain / Kp,uu).</div>
-          <div><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Never discards an untested hypothesis due to bulk-assay, fixed-library-concentration, or unstratified-cohort blind spots. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> denotes an untested preclinical/biofluid triage queue (not therapeutic endorsement; including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs held behind exposure or trial-data gates, never dropped) paired with prospective Go/No-Go criteria; <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> is strictly scoped to the tested population, regimen, exposure, and endpoint (never universal pathway falsification) and distinguishes clinical futility, CNS exposure/safety limits, tested-regimen deprioritization, and assay confounding.</div>
+          <div><strong class="text-[var(--foreground)]">1. Clinical Regimens &amp; Molecular Targets:</strong> Evaluates __N_PORT__ ALS therapeutic and biomarker hypotheses across 6 biological evidence sources (including __N_SUB__ pathway subunits and selectivity comparators) using donor-level statistics and unbound human CNS pharmacokinetics (<span class="font-mono">Cu,brain</span> / <span class="font-mono">Kp,uu</span>). Overlapping cohorts (such as the 51 Trautwig Emory TMT cases nested inside 77 DIA cases) and multi-region NYGC/Pineda donors are analyzed per cohort or region without pooling.</div>
+          <div><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Hypotheses are never discarded solely because bulk assays, fixed-dose screens, or unstratified cohorts could not resolve them. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> marks an untested queue paired with prospective Go/No-Go criteria (including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs awaiting CNS exposure or trial data), whereas <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> applies strictly to the tested population, regimen, exposure, and endpoint.</div>
           <div><strong class="text-[var(--foreground)]">3. Combinatorial Portfolio Thesis:</strong>
             <ul class="list-disc pl-4 space-y-1 mt-1">
-              <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue:</strong> Genotype-stratified 2-plex (KCNQ2 EALS-006 + STMN2 EALS-002) vs. 3-plex (+ UNC13A EALS-001 across rs12973192/rs12608932), targeting 6&ndash;9 mg (&le;3 mg/strand) total intrathecal ASO dose vs. 12&ndash;50 mg nusinersen &amp; 100 mg tofersen (&ge;24&ndash;48 mg flagged for DRG/radiculotoxicity).</li>
+              <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue:</strong> Genotype-stratified 2-plex (KCNQ2 EALS-006 + STMN2 EALS-002) or 3-plex (+ UNC13A EALS-001 across rs12973192/rs12608932), targeting 6&ndash;9 mg (&le;3 mg/strand) total intrathecal ASO dose vs. 12&ndash;50 mg nusinersen and 100 mg tofersen (&ge;24&ndash;48 mg flagged for DRG/radiculotoxicity).</li>
               <li><strong class="text-[var(--foreground)]">Oral axon stabilization:</strong> Non-covalent SARM1 ARM&ndash;TIR octamer stabilizers (EALS-030; 1.0x parallel Bliss floor to ~2&ndash;7x modeled NMNAT2-coupled MWC bounds).</li>
               <li><strong class="text-[var(--foreground)]">Biomarker-gated neuroimmune arms:</strong> Low-dose IL-2 (EALS-031; BioVendor-bridged pNfH &le;3,700 pg/mL), Tier 3 oximetry-verified sST2 (EALS-007), and Tier 4 Parked high-chitinase glial stratification (EALS-019).</li>
             </ul>
           </div>
         </div>
-        <div class="pt-2 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] font-mono text-xs leading-relaxed space-y-1">
-          <div><strong class="text-[var(--foreground)]">Rank &amp; Triage Key:</strong> Priority #Rk = pure deterministic structural ordering (tier &middot; Keep&middot;Core &middot; validation steps &middot; primary evidence basis &middot; accession ID; zero editorial within-tier overrides; Tier 3/4/Benchmark/Drop row indices reflect deterministic band listing rather than comparative probability of success; see <span class="font-mono">SCHEMAS.md</span>) &middot; <span class="text-[var(--primary)]">Evidence #Rk</span> = deterministic human genetic &amp; CNS pathology evidence-basis ordering (zero hardcoded ID lists) &middot; <span class="text-[var(--warning)]">Keep&middot;Exploratory (__N_EXPL__)</span> = untested triage queue (not endorsement) &middot; Modeled estimates never rank candidates.</div>
-          <div>Data &amp; Provenance Standards: Open Targets / NIH IDG TDL &amp; TSA &middot; GENCODE v46 Off-Target Alignment Screen &middot; Linked Scripts, SHA-256 Checksums &amp; Study-Type Evidence Categories &middot; __N_DATASETS__ SHA-256-locked published datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse; 1-based GRCh38 target windows; SantaLucia Tm/&Delta;G37 &amp; AlphaGenome AVI never rank candidates).</div>
+        <div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)] space-y-2 text-xs leading-relaxed">
+          <div class="font-semibold text-[var(--foreground)]">Rank &amp; Triage Key:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[var(--muted-foreground)]">
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-[var(--foreground)]">Priority #Rk (Default Sort)</div>
+              <p>Rule-based order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) fewest validation steps, (4) primary evidence basis, and (5) EALS ID (<span class="font-mono">SCHEMAS.md</span>). Within Tier 3, Tier 4, Benchmark, and Drop bands, row numbers reflect deterministic band listing rather than comparative success odds.</p>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #)</div>
+              <p>Orders candidates strictly by human ALS genetics and human CNS pathology strength first, with zero manual or editorial within-tier ID overrides.</p>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-[var(--warning)]">Keep &middot; Exploratory (__N_EXPL__)</div>
+              <p>Denotes an untested preclinical or biofluid triage queue (not a clinical endorsement), paired with a discriminating Go/No-Go validation step.</p>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-[var(--foreground)]">Modeled Scores Never Rank</div>
+              <p>Biophysical and heuristic estimates (such as <span class="font-mono">SantaLucia Tm/&Delta;G37</span>, <span class="font-mono">AlphaGenome AVI</span> scores, or modeled <span class="font-mono">Kp,uu</span> priors) are descriptive only and never rank candidates.</p>
+            </div>
+          </div>
+          <div class="text-[var(--muted-foreground)] pt-0.5"><strong class="text-[var(--foreground)]">Data &amp; Provenance Standards:</strong> <span class="font-mono text-[var(--foreground)]">__N_DATASETS__</span> SHA-256-locked published datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse) &middot; Open Targets / NIH IDG target classes &middot; GENCODE v46 Off-Target Alignment Screen (1-based GRCh38 target windows) &middot; linked scripts, SHA-256 checksums &amp; study-type evidence categories.</div>
         </div>
       </details>
-      <details id="contrasts-drawer" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
+      <details id="contrasts-drawer" open class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
-          <span>Nine Key Mechanistic Contrasts &amp; Translational Lessons: Field Assumptions vs. Re-Analyzed Primary Evidence</span>
-          <span class="font-mono font-normal text-[var(--muted-foreground)]">9 Cross-Portfolio Insights &middot; Click ID for Dossier</span>
+          <span>Cross-Portfolio Evidence Checks: Assumptions, Findings &amp; Validation Rules</span>
+          <span class="font-mono font-normal text-[var(--muted-foreground)]">Click ID for Report</span>
         </summary>
-        <div tabindex="0" role="region" aria-label="Nine Key Mechanistic Contrasts table" class="tbl-region mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="Cross-Portfolio Evidence Checks table" class="tbl-region mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
-            <caption class="sr-only">Nine Key Mechanistic Contrasts and Translational Lessons</caption>
+            <caption class="sr-only">Cross-Portfolio Evidence Checks: Assumptions, Findings, and Validation Rules</caption>
             <thead class="sticky top-0 z-10 bg-[var(--card)]">
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th scope="col" class="py-1.5 px-2 font-medium">Dossier(s)</th>
+                <th scope="col" class="py-1.5 px-2 font-medium">Candidate(s)</th>
                 <th scope="col" class="py-1.5 px-2 font-medium">Domain</th>
                 <th scope="col" class="py-1.5 px-2 font-medium">Standard Field Assumption</th>
                 <th scope="col" class="py-1.5 px-2 font-medium">Verified Re-Analysis Finding</th>
@@ -327,6 +351,61 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       </div>
     </div>
 
+    <div id="view-trials" role="tabpanel" aria-labelledby="tab-btn-trials" class="hidden space-y-3">
+      <div id="tr-kpi-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button type="button" data-trial-kpi="ALL" aria-pressed="true" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
+          <div class="text-[var(--muted-foreground)] text-xs">All Verified Trials</div>
+          <div class="text-lg font-bold font-mono tabular-nums mt-0.5">__N_TRIALS_ALL__ <span class="text-xs font-normal text-[var(--muted-foreground)]">(__N_TRIALS__ CT.gov &middot; __N_TRIALS_INTL__ Intl)</span></div>
+        </button>
+        <button type="button" data-trial-kpi="ACTIVE" aria-pressed="false" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
+          <div class="text-[var(--muted-foreground)] text-xs">Active / Recruiting</div>
+          <div class="text-lg font-bold font-mono tabular-nums text-[var(--success)] mt-0.5">__N_TRIALS_ACT__ <span class="text-xs font-normal text-[var(--muted-foreground)]">(__N_TRIALS_RD__ Portfolio Readouts)</span></div>
+        </button>
+        <button type="button" data-trial-kpi="PORTFOLIO_LINKED" aria-pressed="false" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
+          <div class="text-[var(--muted-foreground)] text-xs">Portfolio-Linked</div>
+          <div class="text-lg font-bold font-mono tabular-nums text-[var(--primary)] mt-0.5">__N_TRIALS_LINK__ <span class="text-xs font-normal text-[var(--muted-foreground)]">(Linked to EALS Reports)</span></div>
+        </button>
+        <button type="button" data-trial-kpi="INTL" aria-pressed="false" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
+          <div class="text-[var(--muted-foreground)] text-xs">International (Non-CT.gov)</div>
+          <div class="text-lg font-bold font-mono tabular-nums text-[var(--warning)] mt-0.5">__N_TRIALS_INTL__ <span class="text-xs font-normal text-[var(--muted-foreground)]">(EU &middot; UK &middot; AU &middot; CN &middot; JP)</span></div>
+        </button>
+      </div>
+      <search id="tr-filter-bar" aria-label="Filter clinical trials ledger" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
+        <label for="tr-search" class="sr-only">Search clinical trials</label>
+        <input id="tr-search" aria-label="Search clinical trials" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search NCT / EUCT / ISRCTN / ACTRN / ChiCTR / jRCT, title, summary, sponsor, EALS ID..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <select id="tr-filter" aria-label="Filter clinical trials by registry, status, or role" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]"></select>
+        <select id="tr-scope" aria-label="Filter clinical trials by indication scope" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+          <option value="ALL">Scope: All (__N_TRIALS_ALL__)</option>
+          <option value="ALS_CLINICAL">ALS Clinical (__N_TRIALS_ALS__)</option>
+          <option value="HEALTHY_VOLUNTEER_PK_PD">Healthy-Volunteer PK/PD (__N_TRIALS_HV__)</option>
+          <option value="MIXED_NEURODEGENERATION_INCLUDES_ALS">Mixed Neurodegeneration (__N_TRIALS_MIX__)</option>
+          <option value="NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR">Non-ALS Comparator (__N_TRIALS_NONALS__)</option>
+        </select>
+        <button type="button" data-reset-trials="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <span id="tr-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs">__N_TRIALS_ALL__ / __N_TRIALS_ALL__</span>
+          <button type="button" data-dl-reg="trials" title="Download all __N_TRIALS_ALL__ Clinical Trials records (__N_TRIALS__ ClinicalTrials.gov + __N_TRIALS_INTL__ International CSV)" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">&darr; Clinical Trials (CSV)</button>
+        </div>
+        <div class="w-full pt-2 mt-0.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
+          <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5 shrink-0">Quick Filter:</span>
+          <div id="tr-subfilter-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 max-w-full"></div>
+        </div>
+        <div class="w-full text-xs text-[var(--muted-foreground)]">__N_TRIALS__ ClinicalTrials.gov v2 records + __N_TRIALS_INTL__ international non-CT.gov studies (EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026).</div>
+      </search>
+      <div id="tr-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="tr-table-cap lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
+          <div tabindex="0" role="region" aria-label="Clinical Trials table" class="tbl-region max-h-[420px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <caption class="sr-only">Verified Clinical Trials Ledger (ClinicalTrials.gov and International Registries)</caption>
+              <thead id="tr-thead" class="sticky top-0 z-10 bg-[var(--card)] shadow-sm"></thead>
+              <tbody id="tr-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="tr-detail" class="tr-detail-cap lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 lg:overflow-hidden"></div>
+      </div>
+    </div>
+
     <div id="view-replication" role="tabpanel" aria-labelledby="tab-btn-replication" class="hidden space-y-3">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
@@ -356,7 +435,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <span class="font-mono font-semibold text-xs text-[var(--warning)]">LEVEL 3 &middot; REBUILD EXPLORER &amp; MONOGRAPHS</span>
             <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">Zero-CDN</span>
           </div>
-          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 6-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
+          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 7-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
             <span class="sl-trunc min-w-0 flex-1" tabindex="0"><span>uv run python scripts/build_explorer.py --public-docs-only</span></span>
             <button type="button" data-copy-cmd="uv run python scripts/build_explorer.py --public-docs-only" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] shrink-0 cursor-pointer">Copy</button>
@@ -400,10 +479,9 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_MONO__ Flagship + __N_RUNS__ Runs (__N_PIPELINES__)</button>
           <button type="button" data-rep-mode="datasets" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Datasets (__N_DATASETS__)</button>
           <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Evidence SHA-256 &amp; Formulas</button>
-          <button type="button" data-rep-mode="trials" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Clinical Trials (__N_TRIALS__)</button>
         </div>
         <label for="rep-search" class="sr-only">Search replication workbench</label>
-        <input id="rep-search" aria-label="Search replication workbench" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search Run, Dataset, NCT, sponsor, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="rep-search" aria-label="Search replication workbench" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search Run, Dataset, Evidence ID, candidate, SHA-256..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="rep-filter" aria-label="Filter replication workbench" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]"></select>
         <button type="button" data-reset-rep="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         <span id="rep-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PIPELINES__ / __N_PIPELINES__</span>
@@ -442,7 +520,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <button type="button" data-dl-reg="runs" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_RUNS__ Runs + __N_MONO__ Flagship (CSV)</button>
             <button type="button" data-dl-reg="overlap" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; __N_OVERLAP__ Cohort Overlaps (CSV)</button>
             <button type="button" data-dl-reg="updates" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Research Log (__N_UPD__ CSV)</button>
-            <button type="button" data-dl-reg="trials" title="Download all __N_TRIALS__ ClinicalTrials.gov records (NCT ID, title, status, phase, enrollment, results flag, dates, sponsor, linked EALS accessions, trial role, indication scope, and verification date)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Clinical Trials (__N_TRIALS__ CSV)</button>
+            <button type="button" data-dl-reg="trials" title="Download all __N_TRIALS_ALL__ verified clinical trial records (__N_TRIALS__ ClinicalTrials.gov + __N_TRIALS_INTL__ international non-CT.gov studies with titles, summaries, status, phase, enrollment, dates, sponsor, linked EALS accessions, trial role, and indication scope)" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; Clinical Trials (__N_TRIALS_ALL__ CSV)</button>
             <button type="button" data-dl-reg="json_all" class="px-2.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">&darr; Full Provenance Bundle (JSON)</button>
           </div>
         </div>
@@ -546,6 +624,8 @@ def render_explorer_html_shell(
     stat_rows: list[dict[str, str]] | None = None,
     ds_rows: list[dict[str, str]] | None = None,
     n_trials: int = 192,
+    trials_rows: list[dict[str, str]] | None = None,
+    intl_trials: list[dict] | None = None,
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
     from _living_updates_display import UPDATES_DISPLAY
@@ -644,6 +724,29 @@ def render_explorer_html_shell(
         if n_t1 == 0
         else f"Tier 1+2 Validation Leads ({n_t12}) &amp; Tier 3 Deep-Dive Monographs ({len(t3_deep)})"
     )
+    tr_list = trials_rows or []
+    intl_list = intl_trials or []
+    tr_active_st = {"RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION", "AVAILABLE"}
+    n_trials_actual = len(tr_list) if tr_list else n_trials
+    n_trials_intl = len(intl_list)
+    n_trials_all = n_trials_actual + n_trials_intl
+    combined_tr = [
+        {"ind": t.get("indication_scope", ""), "st": t.get("overall_status", ""), "eals": t.get("affected_eals_ids", ""), "res": t.get("has_results", ""), "role": t.get("trial_role", "")}
+        for t in tr_list
+    ] + [
+        {"ind": t.get("ind", ""), "st": t.get("st", ""), "eals": t.get("eals", ""), "res": t.get("res", ""), "role": t.get("role", "")}
+        for t in intl_list
+    ]
+    n_tr_als = sum(1 for t in combined_tr if t["ind"] == "ALS_CLINICAL")
+    n_tr_hv = sum(1 for t in combined_tr if t["ind"] == "HEALTHY_VOLUNTEER_PK_PD")
+    n_tr_mix = sum(1 for t in combined_tr if t["ind"] == "MIXED_NEURODEGENERATION_INCLUDES_ALS")
+    n_tr_nonals = sum(1 for t in combined_tr if t["ind"] == "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR")
+    n_tr_other = max(0, n_trials_all - n_tr_als)
+    n_tr_act = sum(1 for t in combined_tr if t["st"] in tr_active_st)
+    n_tr_link = sum(1 for t in combined_tr if t["eals"] and t["eals"] != "NONE")
+    n_tr_res = sum(1 for t in combined_tr if t["res"] == "true")
+    n_tr_rd = sum(1 for t in combined_tr if t["role"] == "ACTIVE_PORTFOLIO_READOUT")
+    n_tr_fut = sum(1 for t in combined_tr if t["role"] == "SAFETY_OR_FUTILITY_BENCHMARK")
     subs = {
         "<!-- __SHA12_STAMP__ -->": f"<!-- {sha_stamp} -->",
         "__UPD_COUNT__": f"{n_updates} / {n_updates}",
@@ -651,7 +754,19 @@ def render_explorer_html_shell(
         "__N_UPD_CHG__": str(n_upd_chg),
         "__N_UPD_REG__": str(n_upd_reg),
         "__N_UPD_AUD__": str(n_upd_aud),
-        "__N_TRIALS__": str(n_trials),
+        "__N_TRIALS__": str(n_trials_actual),
+        "__N_TRIALS_INTL__": str(n_trials_intl),
+        "__N_TRIALS_ALL__": str(n_trials_all),
+        "__N_TRIALS_ALS__": str(n_tr_als),
+        "__N_TRIALS_OTHER__": str(n_tr_other),
+        "__N_TRIALS_HV__": str(n_tr_hv),
+        "__N_TRIALS_MIX__": str(n_tr_mix),
+        "__N_TRIALS_NONALS__": str(n_tr_nonals),
+        "__N_TRIALS_ACT__": str(n_tr_act),
+        "__N_TRIALS_LINK__": str(n_tr_link),
+        "__N_TRIALS_RES__": str(n_tr_res),
+        "__N_TRIALS_RD__": str(n_tr_rd),
+        "__N_TRIALS_FUT__": str(n_tr_fut),
         "__N_PORT__": str(n_port),
         "__N_NON_DROP__": str(n_port - n_drop),
         "__N_SUB__": str(n_sub),

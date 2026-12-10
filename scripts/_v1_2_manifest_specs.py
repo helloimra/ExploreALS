@@ -146,10 +146,10 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     },
     {
         "overlap_group_id": "OVL_EDINBURGH_SNRNA",
-        "cluster_name": "Edinburgh Cortical snRNA-seq Multi-Brodmann Cohort (GSE290359)",
-        "datasets_involved": "DS_EDIN_PB",
-        "overlap_mechanism": "MULTIPLE_BRODMANN_LIBRARIES_PER_DONOR",
-        "donor_accounting_and_anti_pseudoreplication_rule": "48 cortical snRNA-seq libraries (BA4/BA6/BA9/BA44/BA46) derive from 34 unique donors; expression is aggregated to 1 observation per unique donor within each cellular lineage prior to Welch/OLS testing (noting small n=7 control donor count in rare endothelial lineage).",
+        "cluster_name": "Edinburgh Cortical snRNA-seq Multi-Brodmann Cohort (GSE290359 & Multi-Center M1 Multiome)",
+        "datasets_involved": "DS_EDIN_PB;EXT:Zenodo18370646_MultiCenter_M1_Multiome",
+        "overlap_mechanism": "MULTIPLE_BRODMANN_LIBRARIES_PER_DONOR_AND_MULTICENTER_AUTOPSY_OVERLAP",
+        "donor_accounting_and_anti_pseudoreplication_rule": "48 cortical snRNA-seq libraries (BA4/BA6/BA9/BA44/BA46) derive from 34 unique donors; expression is aggregated to 1 observation per unique donor within each cellular lineage prior to Welch/OLS testing (noting small n=7 control donor count in rare endothelial lineage). Multi-center M1 multiome Zenodo 18370646 (DOI:10.5281/zenodo.18370646, 79 donors) overlaps Edinburgh and Ulm/DZNE autopsy sites and is held outside independent replication credit due to missing per-donor cohort/age covariates and Netherlands Brain Bank control age confounding (82-96 yr vs ALS 33-78 yr).",
         "canonical_model_formula": "Donor-collapsed lineage OLS / Welch t: donor_mean_log2CPM ~ diagnosis + gc_shift_z (N<=34 unique donors)",
     },
     {
@@ -211,9 +211,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_ULM_DZNE_BIOMARKERS",
         "cluster_name": "Ulm University / DZNE Postmortem, CSF & cfDNA Cohort Pool",
-        "datasets_involved": "EXT:PMC13221225_Michels2026;EXT:Feneberg2025_CSF;EXT:Ruf2026_FANS;EXT:Steffke2025_PMID40781905;EXT:Muqaku2025_PXD062419",
+        "datasets_involved": "EXT:PMC13221225_Michels2026;EXT:Feneberg2025_CSF;EXT:Ruf2026_FANS;EXT:Steffke2025_PMID40781905;EXT:Muqaku2025_PXD062419;EXT:Zenodo18370646_MultiCenter_M1_Multiome",
         "overlap_mechanism": "SHARED_ULM_DZNE_CLINICAL_AND_AUTOPSY_CENTER",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Michels/Ruf 2026 cfDNA EM-seq (PMID:42222887, PMC13221225), Ruf 2026 sorted-nuclei FANS (PMID:41803120), Feneberg 2025 CSF/tissue proteomics, Steffke 2025 tofersen CSF proteomics (PMID:40781905), and Muqaku 2025 native CSF peptidomics (PXD062419, PMID:40681694, n=24 vs 24) originate from Ulm University / DZNE clinical and autopsy biobanks; single-center overlap is flagged whenever cross-validating.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Michels/Ruf 2026 cfDNA EM-seq (PMID:42222887, PMC13221225), Ruf 2026 sorted-nuclei FANS (PMID:41803120), Feneberg 2025 CSF/tissue proteomics, Steffke 2025 tofersen CSF proteomics (PMID:40781905), and Muqaku 2025 native CSF peptidomics (PXD062419, PMID:40681694, n=24 vs 24) originate from Ulm University / DZNE clinical and autopsy biobanks; single-center overlap is flagged whenever cross-validating. Multi-center M1 multiome Zenodo 18370646 (DOI:10.5281/zenodo.18370646, 79 donors) also overlaps Ulm/DZNE and Edinburgh sites and is held outside independent replication credit due to missing per-donor cohort/age covariates and control age confounding.",
         "canonical_model_formula": "Donor-level permutation and covariate-adjusted models with single-center Ulm/DZNE overlap accounting",
     },
     {
@@ -263,5 +263,13 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "SHARED_UK_AMBROSIA_AND_OXFORD_CLINICAL_CSF_NETWORK",
         "donor_accounting_and_anti_pseudoreplication_rule": "Sheffield NRF2 Biomarkers / MND Association AMBRoSIA longitudinal Agilent Human-14 depleted CSF proteomics (Pham 2025 PMID:40624572 [Letter], PXD053927, Visit 1 n=24 ALS vs 20 HC; 4-month attrition 37.5% ALS [24 to 15] and 45.0% HC [20 to 11] in published Letter text vs 40.0% HC [20 to 12] in the raw proteomics matrix) and Oxford DIA CSF cohorts (Dellar 2024 PMID:38087504, PXD044274, n=63 unique donors: 40 ALS, 15 HC, 8 mimics, 8 QC runs excluded; Dellar 2025 PMID:39548852, PXD051859, n=29 ALS vs 39 ordinary mutation-negative controls + 48 asymptomatic C9orf72 carriers) draw from the overlapping UK AMBRoSIA / Oxford clinical CSF network and count as one UK biobank cluster (not three independent national cohorts), unpooling ordinary mutation-negative controls from asymptomatic C9orf72 carriers in PXD051859.",
         "canonical_model_formula": "Donor-level HC3 OLS / Welch t within UK cluster with unpooled ordinary mutation-negative controls (n=39), Human-14 depletion exclusions (C3/IGHM), and cytosolic-lysis sensitivity",
+    },
+    {
+        "overlap_group_id": "OVL_BARRETTO_LSC_MTC",
+        "cluster_name": "Barretto Human Spinal Cord & Motor Cortex Multiome + Spatial Visium Cohort (GSE330130 & GSE330224)",
+        "datasets_involved": "EXT:GSE330130_LSC_SNRNA_SNATAC_MTC_SNATAC;EXT:GSE330224_Spatial_Visium",
+        "overlap_mechanism": "SHARED_POSTMORTEM_DONORS_ACROSS_LSC_MTC_MULTIOME_AND_SPATIAL_VISIUM",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Barretto human lumbar spinal cord snRNA/snATAC and motor cortex snATAC multiomes (GSE330130) share 22 unique donors with Barretto lumbar ventral horn spatial Visium (GSE330224) and count as one donor cohort cluster rather than independent replications; motor cortex snATAC regressions must adjust for brain-bank (NEU vs NY7) ATAC-to-RNA signal-to-noise ratio and postmortem interval (separating 11 open-lineage MTC snATAC survivors from 8 closed-chromatin background artifacts).",
+        "canonical_model_formula": "Donor-pseudobulk HC3 OLS (use_t=True) within compartment with brain-bank/PMI + ATAC/RNA SNR sensitivity and cross-lineage ambient-soup gating (>=25 CPM primary floor)",
     },
 ]
