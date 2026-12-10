@@ -12,9 +12,20 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
         "grades": [
             ("Human GWAS & Postmortem", "van Rheenen GWAS P=3.0e-25 (PMID:34873335; OT 6-study p=4.04e-25); Spillman C9-FTD 6/10 (PMID:42789089)"),
             ("Splicing & Synaptic Rescue", "Brown CE dPSI=+0.463 & Intron-31 IR +0.354; Keuss 2026 Nature PMID:43015463"),
-            ("GENCODE v46 Scan Prior", "Lead Window #2 Caution (0 exact/1-mm/wobble mRNA hits, 0 50bp-SS 1-mm, 0 bulges; 4 25bp-SS 2-mm, DNA AVI=23.1)"),
+            ("GENCODE v46 Scan Prior", "Lead Window #2 Caution (zero <=50-nt splice-site 1-mm or bulge hits; 4 non-constrained <=25-nt 2-mm hits, DNA AVI=23.1)"),
         ],
         "verdict_box": {
+            "exec_bluf": "UNC13A is the strongest genetically anchored TDP-43 cryptic-splicing target in ALS (GWAS P=3.0e-25), with direct human neuronal synaptic rescue (PMID:43015463). Because standalone ASOs are already in Phase 1/2 (LY4256984, TRCN-1023) and Ionis patents overlap reference lead Window #2, EALS-001 pairs Window #2 and clean 19-mer backup Window #4 with NDEV engagement assays and genotype-stratified multiplex testing.",
+            "pass_short": [
+                ("Standalone GLP Tox & NHP EC80", "Complete ICH M3(R2) GLP intrathecal toxicology on lead Window #2 (or FTO-cleared backup Window #4) and verify NHP cervical (C3-C5) and BA4 cortical splice rescue at <=3 mg/strand without 178-bp upstream 3'SS shunting."),
+                ("Three-Layer Phase 1b PK/TE/PD", "Pair strand-specific CSF PK with pre-amplified L1CAM+/ATP1A3+ NDEV dPCR, exploratory synaptic secretome (NPTX2/VGF/SNAP25), and >=16-24 wk CSF pNfH/NfL PD."),
+                ("Genotype-Stratified Multiplex Dosing", "Run factorial 2-plex versus 3-plex testing across rs12973192/rs12608932 genotypes at 6-9 mg total dose (<=3 mg/strand), achieving >=65% rescue without endosomal saturation or DRG toxicity."),
+            ],
+            "kill_short": [
+                ("Uptake or Endosomal Saturation", "Competitive scavenger-receptor uptake or late-endosomal escape loss >30% versus 1-plex."),
+                ("Upstream Shunting or Sub-Efficacy", "Shunting to the upstream 178-bp cryptic 3'SS (chr19:17642591) or inadequate cervical/BA4 parenchymal rescue."),
+                ("Neurotoxicity or Synaptic Non-Recovery", "Acute human neuron Ca2+-oscillation/DRG toxicity or failure to restore Munc13-1 synaptic vesicle priming."),
+            ],
             "pass_gate": (
                 "- Preclinical Toxicology & NHP Biodistribution: Single-agent UNC13A Window #2 completes dedicated single-agent ICH M3(R2) GLP intrathecal toxicology (standalone qualification independent of LY4256984/TRCN-1023) and establishes NHP cervical (C3–C5 phrenic) & BA4 Betz parenchymal splice-rescue EC80 curves (verifying <=3 mg lumbar-to-BA4 rostral delivery and absence of 178-bp upstream cryptic 3'SS shunting at chr19:17642591, PMID:35197626).\n"
                 "- Three-Layer Phase 1b PK/TE/PD: Strand-specific CSF PK, L1CAM+/ATP1A3+ NDEV pre-amplified dPCR/Nanopore with ISEV EV controls (PMID:38158550) + exploratory CSF synaptic secretome (NPTX2 classified strictly as exploratory per PMC12682945 / PMID:40781905 alongside VGF/SNAP25), and >=16–24 wk post-loading CSF pNfH/NfL PD accounting for ANQUR 3 mg vs 10 mg dissociation ahead of pivotal CONQUR.\n"
@@ -36,7 +47,8 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 ("Lead Steric SSO (Window #2)", "chr19:17642537-17642554(-) masks 128-bp cryptic 3'SS; genotype-stratified multiplex"),
             ],
             "trap_title": "ASSAY, INTRON-31 RNA RATIO & GENOTYPE CAUTION: Read-Length Bias, Conditional ~58–62% Ratio & A/A Susceptibility",
-            "trap_desc": "In NYGC GSE153960, 100-bp NovaSeq misses UNC13A CE 3.89x versus 125-bp HiSeq (p=3.38e-4). Under severe TDP-43 KD, calculating ratios of local Intron-31 MAJIQ junction PSI values (dPSI=+0.354, MAJIQ 'FDR'=1.82e-15; Exon 31–32 PSI dropping from 0.791 to 0.461 and retained intron rising from 0.097 to 0.444) yields a conditional Intron-20-only mRNA scenario near 46.1–55.6% raw PSI, or ~58.3–61.6% of control baseline under an LSV-independence modeling assumption (modeled scenario, not a measured protein ceiling). Keuss et al. 2026 (PMID:43015463) demonstrated synaptic rescue in human cortical and spinal neurons, while its cited >30% Munc13-1 protein threshold comes from earlier mouse neuronal cultures (Zarebidaki 2020 PMID:33139401; Asadollahi 2025 PMID:41125872; cf. ~25% STMN2 in Baughn 2023 PMID:36927019; human clinical threshold unmeasured). A/A homozygotes (~43% non-Finnish Europeans) inform stratification rather than exclusion.",
+            "trap_short": "100-bp NovaSeq misses UNC13A cryptic exons 3.89x versus 125-bp HiSeq in NYGC cords (p=3.38e-4), and Intron-31 retention yields a modeled ~58.3-61.6% conditional Intron-20-only RNA scenario. Keuss 2026 proved human synaptic rescue (PMID:43015463), while A/A homozygotes (~43% NFE) warrant stratification rather than exclusion.",
+            "trap_desc": "In NYGC GSE153960, 100-bp NovaSeq misses UNC13A CE 3.89x versus 125-bp HiSeq (p=3.38e-4). Under severe TDP-43 KD, local Intron-31 MAJIQ junction PSI shifts (dPSI=+0.354, MAJIQ 'FDR'=1.82e-15; Exon 31–32 drops from 0.791 to 0.461 as retained intron rises from 0.097 to 0.444). Dividing those local ratios under an LSV-independence assumption yields a conditional Intron-20-only mRNA scenario near 46.1–55.6% raw PSI (~58.3–61.6% of control baseline; modeled scenario, not a measured protein ceiling). Keuss et al. 2026 (PMID:43015463) demonstrated synaptic rescue in human cortical and spinal neurons, while its cited >30% Munc13-1 protein threshold comes from earlier mouse neuronal cultures (Zarebidaki 2020 PMID:33139401; Asadollahi 2025 PMID:41125872; cf. ~25% STMN2 in Baughn 2023 PMID:36927019; human clinical threshold unmeasured). A/A homozygotes (~43% non-Finnish Europeans) inform stratification rather than exclusion.",
         },
         "ev_matrix": {
             "tracks": [
@@ -84,12 +96,138 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ("GENCODE v46 Reference Hybridization", "GATE", "CAUTION on Window #2 under the zero-hit <=25-bp 2-mismatch rule (spliced mRNA 0 exact/1-mm/wobble, 50bp-SS 1mm=0, bulge=0, 0 PC 18-mer hits; 25bp-SS 2mm=4); empirical PS protein-binding, TLR9, DRG & 178-bp upstream 3'SS checks required"),
             ("Polymorphism Masking (gnomAD v4)", "LOW", "Window #2 starts 107 bp upstream of rs12973192 (106 intervening bases), ensuring genotype-agnostic binding"),
         ],
+        "safety_meta": {
+            "status": "Partial · Off-Target & 3'SS Gate",
+            "tone": "gate",
+            "bluf": "UNC13A is highly constrained (pLI 1.000; biallelic LoF is lethal), making preservation of canonical splicing mandatory. Lead Window #2 sits 107 bp upstream of rs12973192 for genotype-agnostic binding and clears 1-mm screens, requiring empirical 178-bp upstream 3'SS, TLR9, and DRG checks.",
+        },
         "struct_note": "Munc13-1 (Q9UPW8) MUN domain catalyzes SNARE syntaxin-1 opening; pairs with C006 (excitability) and C002 (axonal outgrowth) via genotype-stratified multiplex testing across rs12973192/rs12608932 genotypes.",
         "sections": [
-            ("Right Target: Disease Mechanism & Human Genetics", "UNC13A (ENSG00000130477, gnomAD v4.1 MANE LOEUF = 0.389; Open Targets / gnomAD v4.1.1 LOEUF = 0.344) is the strongest genetically supported TDP-43 cryptic-splicing target in ALS:\n\n- GWAS Risk Alleles & A/A Susceptibility: Risk alleles rs12608932-C (van Rheenen et al. 2021, PMID:34873335, P=3.0e-25; Open Targets p=4.04e-25 across 6 catalog studies) and cryptic-exon-internal rs12973192-G weaken TDP-43 repression and potentiate Intron 20–21 cryptic exon inclusion with NMD loss of presynaptic Munc13-1. Severe nuclear TDP-43 depletion nonetheless triggers cryptic splicing in A/A homozygotes (~43% in gnomAD v4 non-Finnish Europeans vs. ~35–38% in European ALS cohorts; Brown et al. 2022, PMID:35197628; Ma et al. 2022, PMID:35197626).\n- Human Neuronal Synaptic Rescue vs. Cited Mouse-Culture Threshold: Keuss et al. 2026 (Nature, PMID:43015463, DOI:10.1038/s41586-026-11256-2) evaluated HaloTDP human cortical iNeurons (rs12608932 A/A, rs12973192 C/C) and human iPSC spinal motor neurons (rs12608932 A/C and C/C). CRISPR deletion of the Intron-20 cryptic exon (~75% protein recovery) or 18/21-nt 2'-O-MOE steric ASOs (~35.8% full-length splicing, ~62.2% protein, Fig. 3c,f; testing discrete cortical iNeuron ASO clones at ~30% and >50% recovery, Fig. 4a–b, and spinal motor neurons, Fig. 4d) restored presynaptic UNC13A, mEPSC frequency, evoked AMPA eEPSCs, and MEA network synchrony (Fig. 4c–e p=0.052 on one pooled MN electrophysiology sub-panel; postsynaptic mEPSC amplitude reduction remained unrescued). The >30% protein deficit threshold discussed in Keuss et al. 2026 comes from earlier mouse neuronal culture studies (Zarebidaki et al. 2020 PMID:33139401; Asadollahi et al. 2025 PMID:41125872; cf. ~25% STMN2 regeneration benchmark in Baughn et al. 2023 PMID:36927019), rather than a human motor-neuron dose-titration curve or validated clinical threshold.\n- Independent Splicing & Conditional Intron-31 RNA Ratio Calculation: Intron-20 UNC13A rescue acts independently of STMN2 polyadenylation (C002), KCNQ2 Exon-5 skipping (C006), and downstream UNC13A Intron-31 retention. In Brown MAJIQ data, Intron-31 retention rises from PSI 0.097 to 0.444 (dPSI=+0.3543, source MAJIQ 'FDR'=1.82e-15), while Exon 31–32 canonical splicing drops from 0.791 to 0.461. Dividing these local LSV junction PSI values, 0.461 / 0.791 = 58.3% and 0.556 / 0.903 = 61.6% from non-retained fractions, under an explicit LSV-independence assumption yields a conditional 46.1–55.6% raw PSI (~58.3–61.6% of control baseline) Intron-20-only mRNA scenario under severe CRISPRi TDP-43 KD rather than a measured protein ceiling [MODEL_PRIOR]."),
-            ("Right Tissue: Human CNS Pathology & Biomarkers", "Postmortem RNA-seq, subcellular proteomics, and CSF vesicle assays guide tissue and biofluid measurement:\n\n- Read-Length Bias, Compartment Decay & FTLD-TDP-C Proteomics: Re-computing NYGC postmortem RNA-seq (GSE153960) showed 100-bp NovaSeq under-detects UNC13A cryptic junctions 3.89-fold versus 125-bp HiSeq (p=3.38e-4), while lumbar cord mRNA depletion (-0.355 log2FC, 95% CI -0.554 to -0.157, p=7.38e-4) emerges after GC and cell-composition adjustment. Postmortem proteomics confirms cortical synaptosome Munc13-1 loss in C9-FTD (1/10 FTD-MND; -0.250 log2FC, p=0.0502, n=20; Spillman et al. 2026, PMID:42789089, PXD083082) and independent FTLD-TDP-C temporal cortex DIA depletion (-0.302 log2FC, p=4.20e-5; Miedema et al. 2025, PMID:40713859). Matching an internal-NMD cryptic cassette regime, sorted TDP-43-low homogeneous L2/3 excitatory cortical nuclei (LINC00507+ subtype) show flat pre-NMD UNC13A nuclear retention (+0.014, paired p=0.843, exact sign-flip p=0.836 across n=8 QC-passing paired donors; pooled excitatory neurons +0.162 reflects L2/3 layer-composition shift; Ruf et al. 2026, PMID:41803120). Cytoplasmic and axonal collapse follows in depth-filtered TDP-43-KD i3Neuron compartments (Soma -0.382, p=0.00168; Neurite -0.734, p=0.00100; Dargan et al. 2025, GSE299341, PMID:40737092).\n- Phase 1b NDEV, HDGFL2 Assay Attribution & Synaptic Secretome Strategy: Unfractionated lumbar CSF EVs sit in the late-cycle RT-qPCR (Cq>35) and Poisson-limited (<3–10 copies/mL) ddPCR regime (exact Poisson NDEV dPCR modeling clears LoD>=95% in only 12/120 modeled assay scenarios and LoQ CV<=20% in 4/120 scenarios, requiring >=5–10 mL pre-RT NDEV capture or bespoke PRM-MS; baseline WT iNeuron proteomics PXD054548 PMID:40737092 confirms neurite UNC13A enrichment). Assay sensitivity is equally critical: in Koide et al. 2026 (PMID:41121980), RT-qPCR separated ALS from controls for cryptic STMN2 (42.04x, p=0.00433) but failed for cryptic UNC13A (1.11x, p=0.874), underscoring probe-sensitivity ceilings alongside cross-cohort albumin-adjusted CSF MS NPTX2 heterogeneity (Dellar p=0.00747 vs. Trautwig DIA p=0.0758 and TMT p=0.364). Moreover, CSF pNfH showed inverse dose dissociation in QRL-201 ANQUR data (3 mg Day-197 -46% drop vs. ~5% at 10 mg, with Day-421 10 mg-to-3 mg ongoing OLE as of Dec 2026 -36% plasma NfL co-driven by washout, remodeling lag, and 41/52 attrition ahead of CONQUR). Phase 1b therefore pairs strand-specific CSF PK bridged to NHP splicing with L1CAM+/ATP1A3+ NDEV pre-amplified dPCR/Nanopore (with ISEV EV controls, PMID:38158550), exploratory CSF synaptic secretome (NPTX2/VGF/SNAP25) target engagement, and >=16–24 week post-loading pNfH/NfL PD. Endogenous antemortem CSF cryptic HDGFL2 assays anchor on Irwin et al. 2024 (Nature Medicine, PMID:38278991), distinct from the Citrano/Petrucelli 2026 autopsy frontal-cortex LP087 assay (Cell Rep Med, PMID:42854693; robustly positive in FTLD-TDP/FTLD-MND, whereas pure-MND frontal cortex adjusted p=0.114 and AUC=0.591 reflect frontal sparing vs. BA4/cord, with CSF tested by spike-in only). In compartment-verified SH-SY5Y neuroblastoma cells (ArrayExpress E-MTAB-15653), NMD inhibition (SMG1-11j) stabilizes cytosolic UNC13A PTC transcripts (difference-in-differences +1.485), confirming NMD clearance rather than protein rescue."),
-            ("Right Modality & Exposure: Pharmacology, Delivery & Clinical Trials", "Specific rescue requires intrathecal 2'-MOE steric splicing modulation within an active clinical and patent landscape:\n\n- Clinical ASO Trials & Patent Estate: As of Dec 2026, two clinical ASO programs span four registry protocols: Lilly/QurAlis LY4256984/QRL-204 (EXCEED parent basket NCT07100119, substudy NCT07571174, and open-label maintenance period NCT07571200) and Trace Neuroscience TRCN-1023 (Phase 1/2 FUNCtion ALS NCT07674667, recruiting n=30, plus China investigator-initiated LAUNCH ALS). Separately, European MAGNET (NCT06008249, N=88) terminated at interim analysis after lithium showed no survival benefit in homozygous UNC13A ALS, while postmortem BIIB078 DNA-gapmer spinal proteomics (PXD055796, PMID:40865525, n=34; 0/9,073 Benjamini-Hochberg FDR<0.05; nominal RNASET2 +0.5082 and DNASE2 +0.3891 log2FC) defines an exploratory, unproven safety monitoring gate for DNA-free uniform 2'-MOE steric SSOs. Published 2'-MOE ASOs in humanized hUNC13A mice (Keuss et al. 2026) sit alongside patent estates from UCL (WO2022122872A1), Stanford (WO2022216759A1 / CA3213590A1 Table 7B ASO-121 and ASO-132 containing Window #2 and Window #1), Roche (CA-repeat WO2022018187A1 / US12084657B2), and Takeda (WO2025186619A1 / US20250283083A1). Ionis US20240301415A1 Compound 1616106 (SEQ ID NO: 86) is an exact 18-mer match to Window #2 with SH-SY5Y cryptic-RNA (38%) and canonical-RNA (84%) rescue.\n- Gene-Therapy & Upstream Comparators: Upstream comparators include preclinical AS-241, the SYF2 spliceosome ASO (PMID:36736291), VectorY AAV anti-TDP-43 VTx-002, and exploratory TDP-43 small molecules XL20 (PMID:42399370) and JRMS/INI-43 (PMID:41549027; both unproven on human UNC13A/STMN2 cryptic-exon rescue and unbound CNS PK). Dual STMN2+UNC13A U7 snRNA platforms (UCL/KCL WO2023237638A1; Mehta et al. 2025, PMID:41394711; UCSD SURF-sg1/sg2, Gomberg et al. 2025, PMID:41573891, preprint: tested dual TwinFin lentivirally in SH-SY5Y cells without in vivo dual AAV9 rescue as of Dec 2026) avoid multi-oligo dosing via nuclear Sm-ring RNP engagement, but face irreversible adult intrathecal AAV transduction and DRG immunogenicity limits.\n- Lead GRCh38 Window #2 & Pass-Clean Backup Window #4: Window #2 at chr19:17642537-17642554(-) (modeled Tm ~64°C, DNA-variant AVI=23.1, 107 bp upstream of polymorphic rs12973192) passed WT AlphaGenome safety and Kozareva core neuronal TDP-43 CLIP parity, as do UNC13A Windows #1–#3 (100% WT-neutral and CLIP-free). It is paired with Pass-Clean 19-mer backup Window #4 at chr19:17642553-17642571(-) (0 hits across all off-target tiers, Tm=62.64°C, max AVI=23.1, CpG=1 requiring 5-MeC, WT-neutral). Both windows reflect in silico GENCODE v46 reference-hybridization selection within the canonical 3'SS hotspot (chr19:17642541) rather than claiming potency superiority or freedom-to-operate, requiring empirical 1-nt microwalk suppression of both the 128-bp CE 3'SS and the 178-bp upstream cryptic 3'SS (chr19:17642591, PMID:35197626) plus Ca2+-oscillation, TLR9, and DRG safety. Expression-gated ENCODE eCLIP marks UNC13A unexpressed in K562/HepG2, while lead Window #2 retains positive 100-vertebrate conservation (mean phyloP=+0.27) despite the primate-specific cryptic exon."),
-            ("Right Patient: Patient Stratification & Combination Design", "Evaluates factorial, genotype-stratified randomization comparing 2-plex (KCNQ2 C006 + STMN2 C002) vs. 3-plex (+UNC13A C001; noting Chi et al. 2024 Les Turner ALS Symposium Poster 24 proposed co-targeting UNC13A, STMN2, and KCNQ2 via spherical nucleic acids) across both rs12973192-G/rs12608932-C risk carriers and A/A homozygotes.\n\n- Dose Margin & Preclinical Qualification: Target a total intrathecal ASO dose of EC80 <=3 mg/strand (6 mg 2-plex to 9.0 mg equimolar 18-bp 3-plex Q8W–Q12W, calibrated to ANQUR 3 mg vs. 10 mg pNfH dissociation). Single-agent nusinersen (12–50 mg, PMID:41634391; NfL table/p-value erratum PMID:42026265) and tofersen (100 mg, PMID:36129998; 2.352:1 acute chelation margin yet 7% neurologic SAEs and 5/8 autopsy meningeal infiltrates) tolerate higher single-ASO IT masses. Exact stoichiometry gives an 8.536:1 divalent-cation margin at 9 mg/5 mL versus 1.601:1 at 48 mg/5 mL (0.15–0.58 mg-equivalent per strand at BA4; CpG=0 on Window #2), confirming chronic CSF neuroinflammation rather than acute chelation bounds BA4-engaging multiplex loads. Progression requires dedicated single-agent ICH M3(R2) GLP NHP IT toxicology, C3–C5 and BA4 splice rescue, and <1–2% endosomal-escape competition curves."),
+            {
+                "key": "target",
+                "num": "01",
+                "pillar": "Right Target",
+                "title": "Disease Mechanism & Human Genetics",
+                "status": "Strong",
+                "tone": "strong",
+                "bluf": "UNC13A is the strongest genetically anchored TDP-43 cryptic-splicing target in ALS, with causal GWAS risk alleles and direct human neuronal synaptic rescue.",
+                "metrics": [
+                    ["ALS GWAS Signal", "rs12608932-C P=3.0e-25 (Open Targets 4.04e-25)"],
+                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.389 (gnomAD v4.1.1 0.344)"],
+                    ["Human Synaptic Rescue", "CRISPR ~75% / 2'-MOE ASO ~62.2% protein"],
+                    ["Key Boundary", "Mouse >30% threshold uncalibrated in humans"],
+                ],
+                "bullets": [
+                    ("GWAS Risk & A/A Susceptibility", "Risk alleles rs12608932-C (PMID:34873335) and exon-internal rs12973192-G weaken TDP-43 repression and drive Intron 20-21 cryptic splicing with NMD loss of presynaptic Munc13-1. Severe nuclear TDP-43 loss still triggers cryptic inclusion in A/A homozygotes (~43% of non-Finnish Europeans), supporting stratification rather than exclusion (PMID:35197628; PMID:35197626)."),
+                    ("Human Neuronal Synaptic Rescue", "In HaloTDP cortical iNeurons and human iPSC spinal motor neurons, CRISPR deletion or 18/21-nt 2'-O-MOE ASOs restored Munc13-1 protein, mEPSC frequency, AMPA eEPSCs, and network synchrony (PMID:43015463). Postsynaptic mEPSC amplitude remained unrescued."),
+                    ("Independent Splicing & Calibration Boundary", "Intron-20 rescue operates independently of STMN2 polyadenylation (EALS-002), KCNQ2 Exon-5 skipping (EALS-006), and downstream UNC13A Intron-31 retention. The >30% protein deficit threshold cited for synaptic rescue comes from earlier mouse culture work rather than a human motor-neuron dose-titration curve."),
+                ],
+                "audit_notes": [
+                    ("Gene Identifiers & Population Frequencies", "UNC13A (ENSG00000130477) carries gnomAD v4.1 MANE LOEUF = 0.389 and Open Targets / gnomAD v4.1.1 LOEUF = 0.344. In European ALS cohorts, rs12608932 A/A homozygotes represent ~35-38% of patients versus ~43% in gnomAD v4 non-Finnish Europeans. GWAS replication spans van Rheenen et al. 2021 (PMID:34873335, P=3.0e-25) and Open Targets 6-study catalog p=4.04e-25."),
+                    ("Keuss 2026 Experimental Breakdown & Mouse Threshold Citations", "Keuss et al. 2026 (Nature, PMID:43015463, DOI:10.1038/s41586-026-11256-2) tested HaloTDP cortical iNeurons (rs12608932 A/A, rs12973192 C/C) and spinal motor neurons (rs12608932 A/C and C/C). CRISPR deletion reached ~75% protein recovery, while 18/21-nt 2'-O-MOE ASOs reached ~35.8% full-length splicing and ~62.2% protein (Fig. 3c,f). Discrete cortical clones tested ~30% and >50% recovery (Fig. 4a-b) alongside spinal motor neurons (Fig. 4d), with p=0.052 on one pooled MN electrophysiology sub-panel (Fig. 4c-e). The cited >30% Munc13-1 threshold originates from mouse neuronal cultures (Zarebidaki et al. 2020 PMID:33139401; Asadollahi et al. 2025 PMID:41125872; compare ~25% STMN2 regeneration in Baughn et al. 2023 PMID:36927019)."),
+                    ("Conditional Intron-31 Local-LSV Ratio Calculation", "In Brown et al. 2022 MAJIQ data (PMID:35197628), Intron-31 retention rises from PSI 0.097 to 0.444 (dPSI=+0.3543, source MAJIQ 'FDR'=1.82e-15), while Exon 31-32 canonical splicing drops from 0.791 to 0.461. Dividing local junction ratios (0.461 / 0.791 = 58.3% and 0.556 / 0.903 = 61.6%) under an explicit LSV-independence assumption yields a conditional 46.1-55.6% raw PSI (~58.3-61.6% control-normalized) Intron-20-only mRNA scenario under severe CRISPRi TDP-43 KD rather than a measured protein ceiling [MODEL_PRIOR]."),
+                ],
+            },
+            {
+                "key": "tissue",
+                "num": "02",
+                "pillar": "Right Tissue & Exposure",
+                "title": "Human CNS Pathology, Proteomics & Biofluid PD",
+                "status": "Partial · Assay Sensitivity Gap",
+                "tone": "partial",
+                "bluf": "Postmortem spinal RNA and cortical synaptosome proteomics confirm Munc13-1 loss, but short-read sequencing bias and ultra-low CSF EV transcript copy numbers constrain clinical target-engagement assays.",
+                "metrics": [
+                    ["NYGC Lumbar RNA", "-0.355 log2FC (p=7.38e-4, GC+cell adj.)"],
+                    ["Postmortem Proteomics", "C9-FTD -0.250 (p=0.0502) · FTLD-C -0.302"],
+                    ["Read-Length Bias", "100-bp misses CE 3.89x vs 125-bp"],
+                    ["CSF Biomarker Plan", "Pre-amp NDEV dPCR + NPTX2/VGF/SNAP25"],
+                ],
+                "bullets": [
+                    ("Postmortem RNA & Synaptosome Protein Depletion", "Covariate-adjusted NYGC lumbar cord mRNA (-0.355 log2FC, p=7.38e-4) and independent cortical DIA proteomics in C9-FTD synaptosomes and FTLD-TDP-C temporal cortex confirm human Munc13-1 protein depletion (PMID:42789089; PMID:40713859). In NYGC RNA-seq, 100-bp NovaSeq under-detects the cryptic junction 3.89-fold versus 125-bp HiSeq (p=3.38e-4)."),
+                    ("Nuclear Pre-NMD Retention vs. Cytoplasmic Decay", "Consistent with cytosolic NMD clearance of an internal cryptic exon, TDP-43-low L2/3 cortical nuclei show flat nuclear UNC13A RNA (+0.014, p=0.843; PMID:41803120), whereas TDP-43-depleted i3Neuron somata and neurites show steep collapse (PMID:40737092)."),
+                    ("Three-Layer Phase 1b Biomarker Strategy", "Unfractionated CSF EVs sit in the Poisson-limited ddPCR regime, and bulk RT-qPCR misses cryptic UNC13A (1.11x, p=0.874; PMID:41121980). Phase 1b therefore pairs NHP-bridged CSF PK with pre-amplified L1CAM+/ATP1A3+ NDEV dPCR, exploratory CSF synaptic markers (NPTX2/VGF/SNAP25), and >=16-24 week pNfH/NfL PD."),
+                ],
+                "tables": [
+                    {
+                        "caption": "Human Tissue, Compartment & Biofluid Concordance",
+                        "cols": ["Cohort / Assay", "Compartment", "Effect & Significance", "Interpretation / Caveat"],
+                        "rows": [
+                            ["NYGC Cord (GSE153960)", "Lumbar bulk RNA (GC+cell)", "-0.355 log2FC (p=7.38e-4)", "100-bp reads miss CE 3.89x vs 125-bp (p=3.38e-4)"],
+                            ["Spillman 2026 (PMID:42789089)", "C9-FTD synaptosome DIA (n=20)", "-0.250 log2FC (p=0.0502)", "1/10 FTD-MND; CE detected in 6/10 vs 0/10 Ctrl"],
+                            ["Miedema 2025 (PMID:40713859)", "FTLD-TDP-C temporal DIA", "-0.302 log2FC (p=4.20e-5)", "Independent human cortical protein replication"],
+                            ["Ruf 2026 (PMID:41803120)", "TDP-43-low L2/3 nuclei (n=8)", "+0.014 (paired p=0.843)", "Pre-NMD nuclear retention; pooled +0.162 is layer shift"],
+                            ["Dargan 2025 (GSE299341)", "i3Neuron Soma / Neurite", "Soma -0.382 / Neurite -0.734", "Post-export cytoplasmic & axonal NMD decay"],
+                            ["Koide 2026 (PMID:41121980)", "CSF/tissue RT-qPCR", "UNC13A 1.11x (p=0.874)", "Probe ceiling vs STMN2 42.04x (p=0.00433)"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Compartment Kinetics, SH-SY5Y NMD & Proteomics Details", "NYGC lumbar cord 95% CI is -0.554 to -0.157 (GSE153960). Spillman et al. 2026 uses PXD083082. Ruf et al. 2026 spans n=8 QC-passing paired LINC00507+ donors (exact sign-flip p=0.836). Dargan et al. 2025 (PMID:40737092; WT neurite proteomics PXD054548) shows Soma p=0.00168 and Neurite p=0.00100. In SH-SY5Y cells (ArrayExpress E-MTAB-15653), NMD inhibition (SMG1-11j) stabilizes cytosolic UNC13A PTC transcripts (difference-in-differences +1.485), confirming NMD clearance rather than protein rescue."),
+                    ("NDEV Calibration, NPTX2 Heterogeneity, ANQUR Dissociation & HDGFL2 Attribution", "Unfractionated lumbar CSF EVs sit at Cq>35 and <3-10 copies/mL, clearing LoD>=95% in 12/120 and LoQ CV<=20% in 4/120 Poisson dPCR scenarios; pre-RT capture (>=5-10 mL) with ISEV EV controls (PMID:38158550) or bespoke PRM-MS is required. Albumin-adjusted CSF MS NPTX2 varies across cohorts (Dellar p=0.00747 vs Trautwig DIA p=0.0758 and TMT p=0.364). QRL-201 ANQUR CSF pNfH showed inverse dose dissociation (3 mg Day-197 -46% vs ~5% at 10 mg; Day-421 10 mg-to-3 mg ongoing OLE as of Dec 2026 -36% plasma NfL co-driven by washout, remodeling lag, and 41/52 attrition ahead of CONQUR). Antemortem CSF cryptic HDGFL2 anchors on Irwin et al. 2024 (Nature Medicine, PMID:38278991), distinct from Citrano/Petrucelli 2026 autopsy frontal-cortex LP087 (Cell Rep Med, PMID:42854693; positive in FTLD-TDP/FTLD-MND, pure-MND frontal adj. p=0.114 and AUC=0.591, CSF tested by spike-in only)."),
+                ],
+            },
+            {
+                "key": "modality",
+                "num": "04",
+                "pillar": "Right Modality & Exposure",
+                "title": "Pharmacology, Clinical Landscape & Patent FTO",
+                "status": "Partial · Active FTO Overlap",
+                "tone": "gate",
+                "bluf": "As of Dec 2026, two intrathecal UNC13A ASOs are in Phase 1/2 trials, and Ionis US20240301415A1 Compound 1616106 (SEQ ID NO: 86) matches promoted Lead Window #2.",
+                "metrics": [
+                    ["Clinical ASOs", "LY4256984 (EXCEED) · TRCN-1023 (FUNCtion)"],
+                    ["Headline FTO Flag", "Ionis SEQ ID 86 exact 18-mer match to Window #2"],
+                    ["Lead / Backup", "Window #2 (CpG=0) · Pass-Clean 19-mer Window #4"],
+                    ["Conservation / eCLIP", "phyloP +0.27 · Unexpressed in K562/HepG2"],
+                ],
+                "bullets": [
+                    ("Crowded Clinical & Patent FTO Reality", "Lilly/QurAlis LY4256984 and Trace TRCN-1023 are active in Phase 1/2 ALS trials as of Dec 2026. Promoted Window #2 matches Ionis US20240301415A1 Compound 1616106 (SEQ ID NO: 86) base-for-base and sits inside Stanford WO2022216759A1 ASO-121, so Window #2 represents a reference-hybridization coordinate rather than unclaimed IP."),
+                    ("Upstream & Dual-U7 Comparators", "Reversible intrathecal 2'-MOE ASOs avoid the irreversible AAV9 transduction and DRG immunogenicity liabilities of dual STMN2+UNC13A U7 snRNA platforms (PMID:41394711; PMID:41573891). Upstream TDP-43 small molecules XL20 and JRMS/INI-43 remain unproven on human cryptic-exon rescue and unbound CNS PK."),
+                    ("Lead Window #2 & Pass-Clean Backup Window #4", "Window #2 (107 bp upstream of rs12973192) and Pass-Clean 19-mer Window #4 (0 off-target hits, CpG=1) are WT-neutral and CLIP-free. Both require empirical 1-nt microwalk suppression of both the 128-bp and upstream 178-bp cryptic 3'SS (chr19:17642591) plus Ca2+/TLR9/DRG screens; see Splice Windows table for full metrics."),
+                ],
+                "tables": [
+                    {
+                        "caption": "UNC13A Clinical, Preclinical & Patent Landscape (as of Dec 2026)",
+                        "cols": ["Program / Patent", "Sponsor / Assignee", "Modality", "Stage / Registry", "Differentiation / FTO Flag"],
+                        "rows": [
+                            ["LY4256984 (QRL-204)", "Lilly / QurAlis", "IT steric ASO", "Ph1/2 EXCEED (NCT07100119 / NCT07571174 / NCT07571200)", "Active clinical basket + OLE maintenance"],
+                            ["TRCN-1023", "Trace Neuroscience", "IT steric ASO", "Ph1/2 FUNCtion (NCT07674667, n=30) + LAUNCH ALS", "Recruiting clinical UNC13A ASO as of Dec 2026"],
+                            ["Compound 1616106 (SEQ ID 86)", "Ionis", "2'-MOE ASO patent", "US20240301415A1", "Exact 18-mer match to Win #2 (38% CE / 84% canon in SH-SY5Y)"],
+                            ["ASO-121 / ASO-132", "Stanford", "ASO patent", "WO2022216759A1 / CA3213590A1 Table 7B", "Contains Window #2 and Window #1 coordinates"],
+                            ["UCL / Roche / Takeda", "Multiple", "ASO / CA-repeat patents", "WO2022122872A1 · WO2022018187A1 / US12084657B2 · WO2025186619A1 / US20250283083A1", "Dense 3'SS hotspot patent estate"],
+                            ["Dual U7 snRNA (SURF-sg1/2)", "UCL/KCL · UCSD", "AAV / lentiviral U7", "WO2023237638A1 · PMID:41394711 · PMID:41573891", "Dual TwinFin lentiviral in SH-SY5Y; 0 in vivo dual AAV9 as of Dec 2026"],
+                            ["Lithium (MAGNET)", "European consortium", "Oral repurposing", "NCT06008249 (N=88, Terminated)", "Interim futility in homozygous UNC13A ALS"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Additional Upstream Comparators & Postmortem ASO Monitoring", "Additional upstream comparators include preclinical AS-241, the SYF2 spliceosome ASO (PMID:36736291), VectorY AAV anti-TDP-43 VTx-002, and exploratory TDP-43 small molecules XL20 (PMID:42399370) and JRMS/INI-43 (PMID:41549027). Postmortem BIIB078 DNA-gapmer spinal proteomics (PXD055796, PMID:40865525, n=34) showed 0/9,073 BH-FDR < 0.05 shifts, with nominal RNASET2 (+0.5082 log2FC) and DNASE2 (+0.3891 log2FC) defining an exploratory safety monitoring gate."),
+                    ("Lead Window #2 & Backup Window #4 Coordinates & Conservation", "Window #2 sits at chr19:17642537-17642554(-) (modeled Tm ~64C, DNA-variant AVI=23.1, 107 bp upstream of rs12973192) and passed WT AlphaGenome safety and Kozareva core neuronal TDP-43 CLIP parity alongside Windows #1-#3. Pass-Clean 19-mer backup Window #4 sits at chr19:17642553-17642571(-) (0 off-target hits, Tm=62.64C, max AVI=23.1, CpG=1 requiring 5-MeC). Both target the canonical 3'SS hotspot (chr19:17642541) and require empirical suppression of the upstream 178-bp cryptic 3'SS (chr19:17642591, PMID:35197626). Expression-gated ENCODE eCLIP marks UNC13A unexpressed in K562/HepG2, while Window #2 retains positive 100-vertebrate conservation (mean phyloP=+0.27) despite the primate-specific cryptic exon."),
+                ],
+            },
+            {
+                "key": "patient",
+                "num": "05",
+                "pillar": "Right Patient",
+                "title": "Genotype Stratification & Multiplex Trial Design",
+                "status": "Strong · Stratified 2- vs 3-Plex",
+                "tone": "strong",
+                "bluf": "Factorial genotype-stratified randomization compares 2-plex (KCNQ2 + STMN2) versus 3-plex (+UNC13A) across both rs12973192/rs12608932 risk carriers and A/A homozygotes at <=3 mg/strand.",
+                "metrics": [
+                    ["Stratification SNPs", "rs12973192-G & rs12608932-C vs A/A"],
+                    ["Target Multiplex Mass", "6-9 mg total (<=3 mg/strand Q8W-Q12W)"],
+                    ["Window #2 CpG", "CpG = 0 (unmethylated backbone)"],
+                    ["Stage 1 Gate", "Single-agent ICH M3(R2) GLP NHP IT tox"],
+                ],
+                "bullets": [
+                    ("Genotype-Stratified Factorial Architecture", "Phase 2 enrolls both rs12973192-G / rs12608932-C risk carriers and A/A homozygotes to quantify marginal 3-plex benefit (+UNC13A EALS-001) over 2-plex KCNQ2 (EALS-006) + STMN2 (EALS-002). Prior co-targeting proposals include spherical nucleic acids spanning UNC13A, STMN2, and KCNQ2 (Chi et al. 2024, Les Turner ALS Symposium Poster 24)."),
+                    ("Multiplex Mass Ceiling & Preclinical Qualification", "This regimen targets EC80 <=3 mg/strand (6 mg 2-plex to 9.0 mg equimolar 18-bp 3-plex Q8W-Q12W, calibrated to ANQUR 3 mg vs 10 mg pNfH dissociation). Progression requires dedicated single-agent ICH M3(R2) GLP NHP IT toxicology, C3-C5/BA4 splice EC80 curves, and <1-2% endosomal-escape competition curves."),
+                ],
+                "audit_notes": [
+                    ("Clinical Intrathecal Mass Citations & Window #2 CpG", "Single-agent intrathecal benchmarks (nusinersen 12-50 mg, PMID:41634391; NfL erratum PMID:42026265; tofersen 100 mg, PMID:36129998) and shared divalent-cation/BA4 stoichiometry are summarized in the Shared Platform Priors drawer below; Window #2 carries CpG=0."),
+                ],
+                "platform_priors": "it_moe_multiplex",
+            },
         ],
     },
     "C002": {
@@ -102,9 +240,20 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
         "grades": [
             ("Human Pathology & CONQUR IND", "NYGC lumbar -0.771; QRL-201 ANQUR DRF (N=52) / OLE (N=41) + 16 Nov 2026 CONQUR IND (sponsor disclosure; CT.gov unposted as of Dec 2026)"),
             ("Ribo-seq, NMJ & Parallel Axons", "Ribo-seq -2.924; Matson 2026 TIRF/NMJ [PREPRINT]; Baughn 2023 PMID:36927019; Beccari 2025 PMID:40392845"),
-            ("GENCODE v46 Scan Prior", "Lead Window #2 Caution (0 exact/1-mm/wobble mRNA hits, 0 50bp-SS 1-mm, 0 bulges; 2 25bp-SS 2-mm, DNA AVI=20.86)"),
+            ("GENCODE v46 Scan Prior", "Lead Window #2 Caution (zero <=50-nt splice-site 1-mm or bulge hits; 2 non-constrained <=25-nt 2-mm hits, DNA AVI=20.86)"),
         ],
         "verdict_box": {
+            "exec_bluf": "STMN2 undergoes penetrant TDP-43 cryptic Exon-2a polyadenylation across human ALS motor neurons, cutting microtubule dynamicity and axonal repair. With dual clinical ASOs already advancing (QRL-201 CONQUR IND cleared; BIIB147 HORIZON recruiting as of Dec 2026), EALS-002 focuses on clean backup Window #4 and rational multiplex pairing with SARM1 blockade.",
+            "pass_short": [
+                ("Axonal Additivity with SARM1 T-Lock", "Prove Bliss or Loewe additivity on axon outgrowth and NAD+ preservation combining STMN2 Window #2 with sub-IC80 SARM1 stabilization (EALS-030) in axotomized TDP-43-KD human iPSC-MNs."),
+                ("Standalone GLP Tox & NHP EC80", "Complete ICH M3(R2) GLP intrathecal toxicology and confirm NHP cervical (C3-C5) and BA4 Betz splice EC80 bridging at <=3 mg/strand."),
+                ("Three-Layer PK/TE/PD & Dose Ceiling", "Pair CSF PK with NDEV tSTMN2, lysis-controlled soluble SCG10, and >=16-24 wk CSF pNfH/NfL PD (multi-draw baselines), keeping total multiplex mass at 6-9 mg (<=3 mg/strand)."),
+            ],
+            "kill_short": [
+                ("Redundant with SARM1 Blockade", "No additive functional benefit beyond allosteric SARM1 octamer stabilization alone."),
+                ("Multiplex Uptake or Sub-Efficacy", ">30% competitive uptake or endosomal-escape loss, or inadequate cervical/BA4 rescue in 2-plex/3-plex co-delivery."),
+                ("Neuronal or Autonomic Toxicity", "Acute human neuron Ca2+-oscillation, DRG, or peripheral autonomic neurotoxicity."),
+            ],
             "pass_gate": (
                 "- Combinatorial Axonal Additivity: Demonstrate Bliss or Loewe additivity or synergy on axon outgrowth and NAD+ preservation when combining STMN2 Window #2 SSO with sub-IC80 allosteric SARM1 octamer stabilization (S06) in axotomized TDP-43-KD human iPSC-MNs, testing 1.0x parallel Bliss protection against the illustrative ~2–7x MWC scenario [MODEL_PRIOR].\n"
                 "- Preclinical Toxicology & NHP Biodistribution: Dedicated single-agent ICH M3(R2) GLP intrathecal toxicology & NHP cervical (C3–C5) / BA4 Betz splice EC80 bridging (checking <=3 mg lumbar-to-BA4 rostral delivery).\n"
@@ -126,6 +275,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 ("Lead SSO (Window #2) + SARM1 T-Lock", "chr8:79616829-79616846(+) (+8..+25 Exon-2a) restores SCG10 alongside non-redundant SARM1 T-lock"),
             ],
             "trap_title": "COMBINATORIAL & PD CAUTION: Parallel Stmn2/Sarm1 Genetics & ANQUR 10 mg-to-3 mg OLE (Ongoing as of Dec 2026)",
+            "trap_short": "Stmn2 acts in parallel to Sarm1 in mice (PMID:35767949) alongside NMNAT2 transport roles (PMID:40392845). In QRL-201 ANQUR (sponsor disclosure, CT.gov results unposted as of Dec 2026), Day-197 CSF pNfH fell -46% at 3 mg versus ~5% at 10 mg, while Day-421 OLE NfL co-reflects washout and 41/52 attrition.",
             "trap_desc": "Krus et al. 2022 (PMID:35767949) showed Stmn2 acts in parallel to Sarm1 in mice, while Beccari et al. 2025 (PMID:40392845) added NMNAT2 transport and tubulin-independent roles. In QRL-201 ANQUR (N=69: completed N=52 DRF + ongoing N=41 3 mg OLE as of Dec 2026; CONQUR IND 16 Nov 2026; sponsor disclosure, CT.gov results unposted as of Dec 2026), Day-197 CSF pNfH fell -46% versus baseline at 3 mg versus ~5% at 10 mg. Day-421 10 mg-to-3 mg OLE NfL (-36% vs. baseline) co-reflects washout, remodeling lag, and 41/52 attrition.",
         },
         "ev_matrix": {
@@ -167,27 +317,134 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ("GENCODE v46 Reference Hybridization", "GATE", "CAUTION on Window #2 under the harmonized zero-hit <=25-bp 2-mismatch rule (spliced mRNA 0 exact/1-mm/wobble, 50bp-SS 1mm=0, bulge=0, 0 PC 18-mer hits; 25bp-SS 2mm=2); empirical PS protein-binding & TLR9 screens required"),
             ("Biophysical Melting Window", "LOW", "Window #2 modeled Tm ~64°C avoids Window #1's hyper-stable ~74°C self-dimerization risk"),
         ],
+        "safety_meta": {
+            "status": "Partial · DRG & Hybridization Gate",
+            "tone": "gate",
+            "bluf": "STMN2 is highly constrained (pLI 1.000) and expressed in peripheral sympathetic and DRG neurons, requiring intrathecal autonomic and DRG monitoring. Window #2 avoids Window #1's ~74°C self-dimer risk and clears 1-mm scans, pending empirical TLR9 and PS protein-binding screens.",
+        },
         "struct_note": "SCG10 (Q93045, 179 aa) carries an N-terminal palmitoylated Golgi/vesicle membrane anchor and tubulin-binding stathmin repeats. It promotes plus-end microtubule dynamicity and catastrophe while suppressing runaway tubulin polymerization to sustain post-stress axonal regeneration and NMJ resilience (10.64898/2026.11.07.764673, preprint), alongside tubulin-dimer-independent axonal regeneration and NMNAT2 vesicular co-transport (Beccari et al. 2025, PMID:40392845) in parallel with SARM1 signaling (PMID:35767949).",
         "sections": [
-            ("Right Target: Causal Biology & Human Genetics", (
-                "- Cryptic Polyadenylation Penetrance: STMN2 (ENSG00000104435, gnomAD v4.1 MANE LOEUF = 0.250; Open Targets / gnomAD v4.1.1 LOEUF = 0.261) is the most abundant and penetrant TDP-43 cryptic-polyadenylation loss in human motor neurons (Klim et al. 2019 PMID:30643292; Melamed et al. 2019 PMID:30643298; Bryce-Smith et al. 2025 PMID:41120751: 383/926 ALS-TDP vs 0/750 controls).\n"
-                "- Preclinical Rescue Threshold: ~25% in vitro STMN2 rescue restores neurite regeneration and lysosomal trafficking in TDP-43-deficient human motor neurons (Baughn et al. 2023 PMID:36927019, a model-specific preclinical benchmark rather than an established human clinical threshold).\n"
-                "- Microtubule & Axonal Biology: SCG10 promotes plus-end microtubule dynamicity and catastrophe while suppressing runaway tubulin polymerization. STMN2 loss impairs post-stress neurite outgrowth and human iPSC-MN–myocyte NMJ resilience via a SARM1-independent pathway (Matson & Holzbaur 2026, preprint, 10.64898/2026.11.07.764673; Krus et al. 2022, PMID:35767949), alongside tubulin-dimer-independent axonal regeneration and vesicular NMNAT2 co-transport deficits (Beccari et al. 2025, PMID:40392845)."
-            )),
-            ("Right Tissue: Human CNS Pathology & Assay Considerations", (
-                "- Spinal Cord, Spatial & Proteomic Depletion: Translational loss in TDP-43-depleted human i3Neurons (-2.924 log2FC Ribo-seq, FDR=1.6e-173; PMID:35197628) replicates across NYGC lumbar bulk cord (-0.771 log2FC, 95% CI -1.110 to -0.433, p=2.47e-5; GSE153960) and DESeq2 non-MT QC-filtered NYGC lumbar Visium ventral horn (beta=-2.048, p=5.09e-4, q=0.0059; neuronal-mass-adjusted beta=-0.777, p=0.00222, n=24 ALS vs. 8 control; GSE330224). Depletion also replicates in paired TDP-43-low sorted cortical excitatory nuclei (L2/3 LINC00507+ excitatory neurons -0.445, exact sign-flip p=0.00781, n=8 paired donors; Ruf et al. 2026, PMID:41803120) and depth-filtered TDP-43-KD i3Neuron compartments (Soma -2.045, p=8.65e-8; Neurite -1.401, p=1.28e-6; Dargan et al. 2025, GSE299341, PMID:40737092). Postmortem FTLD-TDP proteomics corroborates protein loss in Spillman et al. 2026 C9-FTD homogenates (-0.4825 log2FC, p=0.0140, FDR=0.11, n=20; PMID:42789089, PXD083082) and Miedema et al. 2025 FTLD-TDP-C temporal cortex (-0.239 log2FC, p=0.00728; PMID:40713859), alongside GRN-STMN2 mechanistic rescue (Liang et al. 2026, Cell Rep, PMID:43043758) and sensitive Koide 2026 RT-qPCR separation (42.04x, p=0.00433, LoD 0.109–0.130% TDP-43 loss; PMID:41121980).\n"
-                "- Cortical tSTMN2 RNA Paradox & Sorted-Nuclei Reconciliation: Whole-gene cortical STMN2 RNA rises in NYGC frontal bulk (+0.318, p=6.29e-6) and unsorted surviving BA4 layer-5 excitatory neuron snRNA-seq (+0.497, p=2.23e-4; Pineda et al. 2024, PMID:38521060), sharply contrasting with sorted TDP-43-low nuclei (-0.445 in homogeneous L2/3 LINC00507+ excitatory neurons; -0.634 pooled excitatory neurons in Ruf et al. 2026). Ruf 2026 isolates TDP-43-depleted nuclei directly (where Intron-1 premature polyadenylation truncates canonical 3'-end reads), whereas Pineda 2024 aggregates all surviving BA4 L5 excitatory neurons (combining survivor or compensatory upregulation in TDP-43-intact neurons with intron-inclusive 3'-tag capture of non-NMD tSTMN2, which accumulates without translating full-length SCG10).\n"
-                "- Soluble CSF SCG10 Lysis Caveat: In Oxford DIA CSF proteomics (PXD044274, Dellar et al. 2024, PMID:38087504), STMN2 (Q93045, detected in 39/40 ALS vs. 14/15 controls; sole unambiguous detection among 17 Faura 2025 cryptic parent genes) shifts upward after covariate adjustment (+0.2482, robust HC3 p=0.0376; homoscedastic p=0.127; BH-FDR=0.188; unadjusted +0.0908, p=0.456) while tracking cytosolic lysis markers (rho=+0.3522, p=0.00538). Soluble tryptic CSF SCG10 assays therefore require strict preanalytical lysis QC before interpreting directionality opposite to intracellular TDP-43 loss."
-            )),
-            ("Right Modality & Exposure: CNS PK/PD, Selectivity & Clinical Landscape", (
-                "- Clinical & Patent Landscape (as of Dec 2026): Sponsor disclosures for Phase 1 ANQUR QRL-201 (NCT05633459, ClinicalTrials.gov results unposted as of Dec 2026; N=69 total: completed N=52 placebo-controlled DRF at 3 mg/10 mg with 0 DRF SAEs, ongoing N=41 3 mg OLE as of Dec 2026, and 16 Nov 2026 US FDA IND clearance for pivotal CONQUR planned for H1 2027) sit alongside patents from QurAlis (WO2020247419A2; WO2023102242A2) and Harvard/UMass (WO2021195446A2). Adjacent programs include Biogen/Ionis BIIB147 (HORIZON NCT07855211, N=69 recruiting as of Dec 2026; SEC filings confirm an intrathecal STMN2 ASO with 12–20 wk randomized MAD + OLE, creating dual intrathecal STMN2 ASO clinical crowding alongside QRL-201) and Ionis/Ludwig (US11833168; WO2019241648A1). Upstream and small-molecule comparators include SYF2 ASO (PMID:36736291), VectorY single-ICM AAV5 anti-TDP-43 intrabody VTx-002 (NCT07287397, N=36 recruiting as of Dec 2026), and exploratory TDP-43 small molecules XL20 (PMID:42399370) and JRMS/INI-43 (PMID:41549027; both unproven on human STMN2 cryptic-exon rescue and unbound CNS PK). Seeded TDP-43 SH-SY5Y DIA proteomics (PXD058981, PMID:40157355) further replicates neoaggregate STMN2 protein depletion (-0.976 log2FC), while promoted STMN2 Window #2 carries the sole CpG=1 (5-methylcytosine) motif among the 4 Tier-2 steric SSO leads. Dual STMN2+UNC13A U7 snRNA platforms include UCL/KCL (WO2023237638A1) and UCSD SURF-sg1/sg2 (Gomberg et al. 2025, PMID:41573891, preprint: tested scAAV9 STMN2-only in N=2 neonatal mice versus lentiviral dual TwinFin in SH-SY5Y cells). Separately, Open Targets v4 PheWAS (PMID:39657122) resolves a harmonized beneficial schizophrenia sign-chain (H4=0.965), while expression-gated ENCODE eCLIP marks STMN2 unexpressed in K562/HepG2 (lead Window #2 retains positive 100-vertebrate phyloP=+0.63).\n"
-                "- ANQUR Dose-Response & Neurofilament Kinetics: Day-197 CSF pNfH fell -46% versus baseline at 3 mg (p<0.01) versus ~5% at 10 mg. Unreviewed Day-253 10 mg -50% ALSFRS-R slowing versus placebo relied on NEALS (5 Nov 2026) post-hoc exclusion of the top baseline-NfL fast-progressor tertile, while Day-337 3 mg plasma NfL was -31% versus placebo (p=0.07). Day-421 10 mg-to-3 mg OLE plasma NfL (-36% vs. baseline, p=0.01 in 41/52 entrants) co-reflects 10 mg-to-3 mg down-dosing washout of high-bolus PS-ASO radicular/DRG shedding (tominersen/WVE-004 precedent), post-loading STMN2 remodeling lag, and 21.2% OLE attrition without a Day-421 placebo arm.\n"
-                "- Target Window #2 & Pass-Clean Backup Window #4: Guided by Baughn et al. 2023 steric Exon-2a rescue principles (PMID:36927019, rASO5), proximal Exon-2a (+8..+25) Window #2 at chr8:79616829-79616846(+) is WT-neutral and CLIP-free, as are STMN2 Windows #1–#3. It is joined by Pass-Clean 19-mer backup Window #4 at chr8:79616821-79616839(+) (0 hits across all tiers, Tm=73.65C, max AVI=23.57, CpG=1 requiring 5-MeC, WT-neutral); these represent in silico GENCODE v46 reference-hybridization selections within the patented Exon-2a hotspot rather than clinical potency superiority or unclaimed IP, contrasting reversible 6–9 mg KCNQ2+STMN2+/-UNC13A ASO dosing against irreversible AAV-U7 (WO2023237638A1). Phase 1b pairs strand-specific CSF PK bridged to NHP splicing with L1CAM+/ATP1A3+ NDEV pre-amplified tSTMN2 dPCR/Nanopore, ultrasensitive soluble SCG10 target engagement, and >=16–24 week post-loading pNfH/NfL PD. Endogenous living-CSF cryptic HDGFL2 assays anchor on Irwin et al. 2024 (PMID:38278991), distinct from Citrano/Petrucelli 2026 autopsy LP087 (PMID:42854693; positive in FTLD-TDP while pure-MND frontal cortex adjusted p=0.114 reflects frontal sparing)."
-            )),
-            ("Right Patient: Stratification & Combination Positioning", (
-                "- Stage 1 Single-Entity Safety & Rostral Reach: Rather than duplicating standalone STMN2 ASOs, this synthesis gates STMN2 Window #2 on Stage 1 ICH M3(R2) single-entity GLP NHP IT tox (zero 21 CFR 312.23(b) right of reference to QRL-201/BIIB147) and C3–C5/BA4 full-length vs tSTMN2 rescue (evaluating <=3 mg lumbar-to-BA4 rostral dilution).\n"
-                "- Stage 2 Genotype-Stratified Co-Administration: Evaluates 21 CFR 300.50 genotype-stratified 2-plex versus 3-plex testing across rs12973192/rs12608932 genotypes, targeting a multiplex polyanion/DRG margin of EC80 <=3 mg/strand (6 mg 2-plex to 9.0 mg equimolar 18-bp 3-plex Q8W–Q12W, calibrated to ANQUR 3 mg vs. 10 mg pNfH dissociation). Single-agent nusinersen (12–50 mg, PMID:41634391; NfL table/p-value erratum PMID:42026265) and tofersen (100 mg, PMID:36129998) tolerate higher single-ASO IT masses. Exact stoichiometry (8.536:1 divalent-cation margin at 9 mg/5 mL vs. 1.601:1 at 48 mg/5 mL; 0.15–0.58 mg-equivalent per strand at BA4) confirms chronic CSF neuroinflammation rather than acute chelation bounds multiplex doses, while unvalidated 24–48 mg 3-plex loads remain a hazard. Combination design also complements parallel oral SARM1 T-lock protection (S06: 1.0x parallel Bliss lower bound to ~2–7x, median ~3x, MWC upper bound) [MODEL_PRIOR]."
-            )),
+            {
+                "key": "target",
+                "num": "01",
+                "pillar": "Right Target",
+                "title": "Causal Biology & Human Genetics",
+                "status": "Strong",
+                "tone": "strong",
+                "bluf": "STMN2 is the most penetrant TDP-43 cryptic-polyadenylation target in human motor neurons, acting via SARM1-independent microtubule dynamicity and NMNAT2 vesicular co-transport.",
+                "metrics": [
+                    ["Human Specificity", "383/926 ALS-TDP vs 0/750 controls"],
+                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.250 (gnomAD v4.1.1 0.261)"],
+                    ["In Vitro Rescue Floor", "~25% STMN2 restores regeneration (Baughn)"],
+                    ["Axonal Pathway", "Parallel to SARM1 (no dose sparing) + NMNAT2"],
+                ],
+                "bullets": [
+                    ("Cryptic Polyadenylation Penetrance", "Nuclear TDP-43 depletion derepresses Intron-1 cryptic Exon-2a polyadenylation, truncating STMN2 across human ALS-TDP tissues (383/926 vs 0/750 controls; PMID:30643292; PMID:30643298; PMID:41120751)."),
+                    ("Preclinical Rescue Threshold", "Restoring ~25% of full-length STMN2 rescues neurite regeneration and lysosomal trafficking in TDP-43-deficient human motor neurons (PMID:36927019). This remains a model-specific preclinical benchmark rather than a validated clinical threshold."),
+                    ("Microtubule & Axonal Biology", "SCG10 promotes plus-end microtubule dynamicity and catastrophe while suppressing runaway tubulin polymerization. Loss impairs post-stress outgrowth and human NMJ resilience independently of SARM1 (10.64898/2026.11.07.764673; PMID:35767949), alongside tubulin-independent axonal regeneration and NMNAT2 co-transport roles (PMID:40392845)."),
+                ],
+                "audit_notes": [
+                    ("Gene Identifiers & Constraint", "STMN2 (ENSG00000104435) carries gnomAD v4.1 MANE LOEUF = 0.250 and Open Targets / gnomAD v4.1.1 LOEUF = 0.261. Preprint Matson & Holzbaur 2026 (10.64898/2026.11.07.764673) demonstrated TIRF microtubule catastrophe and human iPSC-MN-myocyte NMJ resilience deficits independently of SARM1."),
+                ],
+            },
+            {
+                "key": "tissue",
+                "num": "02",
+                "pillar": "Right Tissue & Exposure",
+                "title": "Human CNS Pathology & Assay Considerations",
+                "status": "Strong · Lysis QC Required",
+                "tone": "strong",
+                "bluf": "STMN2 loss replicates across spinal cord, ventral-horn spatial transcriptomics, sorted TDP-43-low nuclei, and postmortem proteomics, resolving apparent bulk cortical paradoxes and requiring CSF lysis QC.",
+                "metrics": [
+                    ["i3Neuron Ribo-seq", "-2.924 log2FC (FDR=1.6e-173)"],
+                    ["Lumbar Ventral Horn", "Visium -2.048 (-0.777 neuron-adj.)"],
+                    ["RT-qPCR Sensitivity", "42.04x separation (p=0.00433, Koide)"],
+                    ["CSF SCG10 Caveat", "Tracks cytosolic lysis (rho=+0.3522)"],
+                ],
+                "bullets": [
+                    ("Multi-Modal Spinal & Proteomic Depletion", "Steep translational loss in TDP-43-depleted i3Neurons replicates in NYGC lumbar cord, ventral-horn Visium, sorted TDP-43-low L2/3 nuclei, i3Neuron somata/neurites, and two independent FTLD-TDP postmortem proteomes (PMID:35197628; PMID:41803120; PMID:42789089; PMID:40713859)."),
+                    ("Cortical tSTMN2 RNA Paradox Reconciled", "Apparent whole-gene STMN2 increases in NYGC frontal bulk (+0.318) and unsorted surviving BA4 L5 excitatory snRNA (+0.497; PMID:38521060) invert cleanly to depletion (-0.445) once TDP-43-low nuclei are isolated directly (PMID:41803120). Unsorted 3'-tag reads capture surviving TDP-43-intact neurons plus non-NMD truncated tSTMN2."),
+                    ("Soluble CSF SCG10 Preanalytical Lysis Caveat", "In Oxford DIA CSF proteomics (PXD044274, PMID:38087504), soluble STMN2 shifts nominally upward after adjustment (+0.2482, HC3 p=0.0376, BH-FDR=0.188) while correlating with cytosolic lysis markers (rho=+0.3522, p=0.00538). Soluble CSF SCG10 assays therefore require strict lysis QC."),
+                ],
+                "tables": [
+                    {
+                        "caption": "Human CNS & Biofluid Replication Matrix",
+                        "cols": ["Cohort / Study", "Tissue / Compartment", "Effect & Significance", "Key Assay Note"],
+                        "rows": [
+                            ["Brown 2022 (PMID:35197628)", "i3Neuron Ribo-seq", "-2.924 log2FC (FDR=1.6e-173)", "Strongest TDP-43 translational drop"],
+                            ["NYGC Cord (GSE153960)", "Lumbar bulk (GC+cell)", "-0.771 log2FC (p=2.47e-5)", "95% CI -1.110 to -0.433"],
+                            ["Barretto Visium (GSE330224)", "Lumbar ventral horn (n=32)", "-2.048 (-0.777 neuron-adj., p=0.0022)", "24 ALS vs 8 control; non-mitochondrial DESeq2"],
+                            ["Ruf 2026 (PMID:41803120)", "TDP-43-low L2/3 nuclei (n=8)", "-0.445 (exact p=0.00781)", "Pooled excitatory -0.634; reconciles Pineda +0.497"],
+                            ["Dargan 2025 (GSE299341)", "i3Neuron Soma / Neurite", "Soma -2.045 / Neurite -1.401", "p=8.65e-8 (Soma) / p=1.28e-6 (Neurite)"],
+                            ["Spillman & Miedema", "C9-FTD / FTLD-TDP-C DIA", "-0.483 (p=0.014) / -0.239 (p=0.0073)", "PMID:42789089 (PXD083082) & PMID:40713859"],
+                            ["Dellar 2024 (PXD044274)", "Oxford CSF DIA (39/40 ALS)", "+0.2482 (HC3 p=0.0376, FDR=0.188)", "Unadjusted +0.0908 p=0.456; lysis rho=+0.3522"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Additional Mechanistic & Assay Sensitivity Details", "Liang et al. 2026 (Cell Rep, PMID:43043758) corroborated GRN-STMN2 mechanistic rescue. Koide et al. 2026 (PMID:41121980) achieved 42.04x RT-qPCR separation (p=0.00433) with a 0.109-0.130% TDP-43 loss limit of detection. NYGC frontal bulk RNA shows +0.318 (p=6.29e-6) and Pineda BA4 L5 excitatory snRNA shows +0.497 (p=2.23e-4). In Oxford DIA (PMID:38087504), STMN2 (Q93045) is detected in 39/40 ALS vs 14/15 controls as the sole unambiguous detection among 17 Faura 2025 cryptic parent genes (homoscedastic p=0.127). Dargan et al. 2025 is PMID:40737092; Barretto Visium q=0.0059."),
+                ],
+            },
+            {
+                "key": "modality",
+                "num": "04",
+                "pillar": "Right Modality & Exposure",
+                "title": "CNS PK/PD, Clinical Crowding & Patent Landscape",
+                "status": "Partial · Crowded Clinical Class",
+                "tone": "gate",
+                "bluf": "Two intrathecal STMN2 ASOs are in human trials (QRL-201 CONQUR IND cleared, BIIB147 HORIZON recruiting as of Dec 2026), limiting Window #2 to rational multiplex combinations.",
+                "metrics": [
+                    ["Clinical ASOs", "QRL-201 (CONQUR IND) · BIIB147 (HORIZON)"],
+                    ["ANQUR 3 vs 10 mg", "Day-197 CSF pNfH -46% vs ~5% (sponsor)"],
+                    ["Lead / Backup", "Window #2 (CpG=1, 5-MeC) · Pass-Clean Window #4"],
+                    ["Conservation & eCLIP", "100-vert phyloP +0.63 · Unexpressed K562"],
+                ],
+                "bullets": [
+                    ("Dual Intrathecal Clinical Crowding", "QurAlis QRL-201 cleared US FDA IND for pivotal CONQUR (16 Nov 2026, planned H1 2027) after Phase 1 ANQUR, while Biogen/Ionis BIIB147 is recruiting HORIZON (NCT07855211, N=69 as of Dec 2026). Both sit inside a dense Exon-2a patent estate from QurAlis, Harvard/UMass, and Ionis."),
+                    ("ANQUR Dose-Response & OLE Caution", "Sponsor disclosures report -46% Day-197 CSF pNfH at 3 mg (p<0.01) versus ~5% at 10 mg. Day-421 10 mg-to-3 mg OLE plasma NfL (-36%, p=0.01) co-reflects high-dose PS-ASO radicular washout, remodeling lag, and 21.2% attrition without placebo. Day-253 10 mg ALSFRS-R slowing (-50%) relied on post-hoc exclusion of the top NfL tertile."),
+                    ("Lead Window #2, Backup Window #4 & Phase 1b PD", "Window #2 (+8..+25 Exon-2a, sole CpG=1 motif among Tier-2 leads requiring 5-MeC) and Pass-Clean 19-mer Window #4 are WT-neutral and CLIP-free. Phase 1b pairs CSF PK with pre-amplified NDEV tSTMN2, soluble SCG10, and >=16-24 week pNfH/NfL PD (anchoring antemortem HDGFL2 on Irwin 2024)."),
+                ],
+                "tables": [
+                    {
+                        "caption": "STMN2 Clinical, Preclinical & Patent Landscape (as of Dec 2026)",
+                        "cols": ["Program / Patent", "Sponsor / Assignee", "Modality", "Stage / Registry", "Key Differentiation / Caveat"],
+                        "rows": [
+                            ["QRL-201", "QurAlis", "IT steric ASO", "ANQUR (NCT05633459, N=69) · CONQUR IND", "N=52 DRF (0 SAEs), N=41 3 mg OLE; CT.gov results unposted as of Dec 2026"],
+                            ["BIIB147", "Biogen / Ionis", "IT STMN2 ASO", "HORIZON (NCT07855211, N=69 recruiting as of Dec 2026)", "12-20 wk randomized MAD + OLE; dual IT crowding"],
+                            ["Exon-2a ASO Estates", "QurAlis · Harvard/UMass · Ionis", "ASO patents", "WO2020247419A2 · WO2023102242A2 · WO2021195446A2 · US11833168 · WO2019241648A1", "Window #2 and Window #4 are reference coordinates inside patented hotspot"],
+                            ["Dual U7 snRNA", "UCL/KCL · UCSD", "AAV / lentiviral U7", "WO2023237638A1 · PMID:41573891 (SURF-sg1/2)", "scAAV9 STMN2-only in N=2 neonatal mice; irreversible AAV"],
+                            ["VTx-002 / SYF2 / XL20", "VectorY · Academic", "AAV5 intrabody / ASO / SM", "NCT07287397 (N=36) · PMID:36736291 · PMID:42399370 · PMID:41549027", "Upstream TDP-43; XL20 & JRMS/INI-43 unproven on human CE/PK"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("ANQUR Kinetics, Neoaggregate Proteomics, PheWAS & eCLIP", "In ANQUR (NCT05633459), Day-337 3 mg plasma NfL was -31% vs placebo (p=0.07); Day-253 10 mg -50% ALSFRS-R slowing used NEALS (5 Nov 2026) post-hoc exclusion of the top baseline-NfL tertile. High-bolus PS-ASO washout parallels tominersen/WVE-004 precedents. Seeded TDP-43 SH-SY5Y DIA proteomics (PXD058981, PMID:40157355) replicates neoaggregate STMN2 loss (-0.976 log2FC). Open Targets v4 PheWAS (PMID:39657122) resolves a harmonized beneficial schizophrenia sign-chain (H4=0.965). Expression-gated ENCODE eCLIP marks STMN2 unexpressed in K562/HepG2, and Window #2 retains positive 100-vertebrate phyloP=+0.63."),
+                    ("Window #2 and Window #4 Biophysics & HDGFL2 Assay Distinction", "Guided by Baughn et al. 2023 rASO5 (PMID:36927019), Window #2 at chr8:79616829-79616846(+) and Pass-Clean 19-mer Window #4 at chr8:79616821-79616839(+) (0 hits across all tiers, Tm=73.65C, max AVI=23.57, CpG=1 requiring 5-MeC) are WT-neutral and CLIP-free alongside Windows #1-#3. Living-CSF cryptic HDGFL2 anchors on Irwin et al. 2024 (PMID:38278991), distinct from Citrano/Petrucelli 2026 autopsy frontal-cortex LP087 (PMID:42854693; positive in FTLD-TDP while pure-MND frontal adj. p=0.114 reflects frontal sparing)."),
+                ],
+            },
+            {
+                "key": "patient",
+                "num": "05",
+                "pillar": "Right Patient",
+                "title": "Regulatory Path & Combination Positioning",
+                "status": "Strong · Multiplex Anchor",
+                "tone": "strong",
+                "bluf": "Rather than duplicating standalone STMN2 ASOs, Window #2 anchors Stage 2 genotype-stratified 2-plex/3-plex intrathecal splice rescue and complements oral SARM1 T-lock stabilization.",
+                "metrics": [
+                    ["Stage 1 Gate", "Single-agent ICH M3(R2) GLP NHP IT tox"],
+                    ["Regulatory Scope", "Zero 21 CFR 312.23(b) right of reference"],
+                    ["Multiplex Regimen", "21 CFR 300.50 2- vs 3-plex (<=3 mg/strand)"],
+                    ["Oral SARM1 Synergy", "1.0x parallel Bliss to ~2-7x MWC (EALS-030)"],
+                ],
+                "bullets": [
+                    ("Stage 1 Single-Entity Safety & Rostral Reach", "Because this program holds zero 21 CFR 312.23(b) right of reference to QRL-201 or BIIB147, Stage 1 requires standalone ICH M3(R2) GLP NHP IT toxicology and C3-C5/BA4 full-length versus tSTMN2 rescue verification at <=3 mg lumbar dosing."),
+                    ("Stage 2 Co-Administration & Parallel SARM1 Pairing", "Stage 2 evaluates factorial 2-plex versus 3-plex dosing across rs12973192/rs12608932 genotypes (6-9 mg total Q8W-Q12W). Parallel oral SARM1 T-lock stabilization (EALS-030) spans a 1.0x parallel Bliss floor to a ~2-7x (median ~3x) MWC upper bound [MODEL_PRIOR]."),
+                ],
+                "audit_notes": [
+                    ("Clinical Single-Agent Mass Citations", "Single-agent intrathecal benchmarks (nusinersen 12-50 mg, PMID:41634391; NfL erratum PMID:42026265; tofersen 100 mg, PMID:36129998) and shared divalent-cation/BA4 stoichiometry are summarized in the Shared Platform Priors drawer below; unvalidated 24-48 mg 3-plex loads remain a hazard."),
+                ],
+                "platform_priors": "it_moe_multiplex",
+            },
         ],
     },
     "C007": {
@@ -203,6 +460,17 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ("Isoform, Oximetry & BBB Role", "Oximetry FVC>=80% CSF Simoa + microvessel ddPCR + iPSC neurovascular-microglial tri-culture directionality check"),
         ],
         "verdict_box": {
+            "exec_bluf": "Neurovascular IL1RL1 rises in cortical endothelium (p=0.00698) and cervical Visium niches (+3.76 log2FC), yet motor-cortex vascular cohorts are flat and decoy sST2 versus protective Treg ST2L isoforms remain unresolved. Normoxic CSF isoform verification and BBB directionality testing must precede shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSOs.",
+            "pass_short": [
+                ("Normoxic CSF & Microvessel Isoform Proof", "Measure antemortem CSF Simoa sST2 and free IL-33 in oximetry-verified normoxic non-NIV ALS (n>=80, FVC>=80%) paired with ventilation-matched CNS microvessel ddPCR (n>=25 ALS vs 20 Ctrl) to prove pre-hypoxic sST2 decoy excess."),
+                ("Neurovascular Tri-Culture Directionality", "Verify in ALS-CSF-exposed human iPSC neurovascular-microglial tri-cultures that sST2 acts as a pathogenic IL-33 sink rather than a compensatory BBB-protective signal."),
+                ("Isoform-Selective CNS sST2 Clearance", "Achieve >=70% CNS sST2 clearance while sparing Treg ST2L and GTEx Lung (140.08 TPM) via IT CD98hc/TfR1-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSO Window #1 (nuclear gapmers banned)."),
+            ],
+            "kill_short": [
+                ("Hypoxia Confounding or ST2L Shift", "CSF sST2 rise restricted to nocturnal-hypoxic/NIV ALS, or microvessel ddPCR showing protective ST2L induction rather than decoy sST2."),
+                ("Compensatory BBB-Protective Role", "Human iPSC neurovascular tri-culture showing sST2 knockdown worsens IL-33-driven BBB tight-junction breakdown."),
+                ("ST2L Depletion or Capillary Miss", "Co-transcriptional ST2L loss (Exon-8 5'SS/gapmer) or failure to engage brain capillary endothelium and pericytes."),
+            ],
             "pass_gate": (
                 "- Normoxic Clinical CSF & Microvessel Isoform Verification: Measure antemortem CSF and plasma Simoa sST2 and free IL-33 across n>=80 donors stratified into oximetry/capnography-verified normoxic non-NIV sALS (supine/upright FVC >= 80%, PMID:41635251) versus nocturnal-hypoxic/NIV ALS to control for confounding from 3–20x pulmonary vascular/alveolar mechanical-strain and ventilator-associated sST2 induction (PMID:30562096; PMID:40402026). Pair with ventilation-matched isolated CNS microvessel and pericyte sST2/ST2L ddPCR (n>=25 sALS vs. n>=20 control; PMID:41857656) to confirm pre-hypoxic sST2 decoy excess and resolve Secreted Decoy sST2 versus Membrane ST2L.\n"
                 "- Neurovascular Tri-Culture Directionality Check: Human iPSC neurovascular-microglial tri-culture exposed to ALS CSF confirms a pathogenic IL-33 sink rather than a compensatory BBB-tight-junction protective role (PMID:37117777).\n"
@@ -224,6 +492,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 ("IT Shuttled sST2 siRNA / Zone 1 PAS SSO", "IT CD98hc/TfR1-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS 2'-MOE SSO at 102346045-102346062(+) spares Treg ST2L"),
             ],
             "trap_title": "NUCLEAR GAPMER, EXON-8 5'SS & CYS327 HAZARD: Co-Transcriptional ST2L Loss & Unpaired Thiol",
+            "trap_short": "Nuclear RNase H1 Intron-8 gapmers and Zone 2 Exon-8 5'SS masking at chr2:102343400-102343435(+) cleave or block nascent ST2L pre-mRNA and are prohibited. In PDB 4KC3, Cys327 in sST2's 5-aa tail is an unpaired 11th thiol with a 4/5 endothelial match on SLC3A2 (-SKEDF).",
             "trap_desc": "Nuclear RNase H1 Intron-8 gapmers cleave nascent ST2L pre-mRNA before Exon 8-to-9 splicing, and Zone 2 Exon-8 5'SS masking at chr2:102343400-102343435(+) depletes ST2L. In PDB 4KC3, all 10 D1–D3 cysteines form 5 disulfides, leaving Cys327 in 324-SKECF-328 as an odd unpaired thiol (with 4/5 C-terminal match SLC3A2 -SKEDF), while catalytic sweeping requires intact pH-6.0 FcRn salvage.",
         },
         "ev_matrix": {
@@ -266,12 +535,142 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ("Cys327 Thiol & SLC3A2 Counter-Screen", "GATE", "Backup intact-FcRn sweeping mAb on 324-SKECF-328 faces unpaired Cys327 thiol adducts (+119/+305 Da, dimers) & sole 4/5 human C-terminome match SLC3A2 (-SKEDF)"),
             ("Oximetry & BBB-Role Directionality Check", "GATE", "Overnight oximetry/capnography FVC >= 80% CSF Simoa (PMID:41635251) + iPSC neurovascular-microglial tri-culture test pathogenic decoy vs compensatory BBB-protective role"),
         ],
+        "safety_meta": {
+            "status": "High Risk · Isoform & Shuttle Gates",
+            "tone": "gate",
+            "bluf": "Although population het-pLoF is tolerated (LOEUF 1.063), pan-ST2 antibodies and nuclear Intron-8 gapmers ablate protective Treg ST2L. Safe translation requires capillary-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSOs, normoxic CSF verification, and Cys327/SLC3A2 screening on backup biologics.",
+            "struct_bluf": "In PDB 4KC3 (ST2 D1-D3 bound to IL-33, resolved aa 21-317), all 30 IL-33 interface residues are 100% shared between decoy sST2 and membrane ST2L. All 10 D1-D3 cysteines form 5 closed disulfides, leaving Cys327 in sST2's unique 5-aa C-tail (324-SKECF-328) as an unpaired 11th thiol whose CSF redox state is unmeasured.",
+            "struct_table": {
+                "caption": "PDB 4KC3 Shared Interface vs. sST2 Unique C-Tail Structural Mapping",
+                "cols": ["Structural Element", "Coordinates / PDB 4KC3", "Isoform Specificity", "Drug-Design Consequence"],
+                "rows": [
+                    ["IL-33 Binding Interface", "30 ST2 res (224 contacts <4.0 Å; last Arg313)", "100% shared (sST2 & ST2L)", "Pan-ST2 mAbs (astegolimab) ablate Treg ST2L"],
+                    ["D1-D3 Core Disulfides", "10 cysteines forming 5 SS (2.03-2.05 Å)", "100% shared (aa 21-317)", "Leaves no free partner for C-terminal Cys327"],
+                    ["Unique sST2 C-Tail", "aa 324-328 (-SKECF; past Glu317 cutoff)", "sST2-unique (1/89,484)", "Unpaired Cys327 thiol (+119/+305 Da adducts) & SLC3A2 -SKEDF"],
+                ],
+            },
+        },
         "struct_note": "In PDB 4KC3 (PMID:23980170, IL-33 bound to ST2 D1–D3; construct aa 19–321, resolved coordinates aa 21–317), all 30 ST2 interface residues (224 heavy-atom contacts <4.0A; last IL-33 contact Arg313) are 100% shared between sST2 (328 aa) and ST2L (556 aa). All 10 D1–D3 cysteines form 5 closed disulfides (SG–SG 2.03–2.05A), establishing by sequence deduction past resolved Glu317 that Cys327 inside sST2's unique 5-aa C-tail (324-SKECF-328; 320-GKS shared with ST2L 320-GKSL) is an odd 11th unpaired extracellular thiol whose redox/adduct state in human ALS CSF remains unmeasured.",
         "sections": [
-            ("Right Target: Disease Mechanism & Human Genetics", "IL1RL1 (ENSG00000115602, Q01638) bifurcates via Intron-8 alternative polyadenylation into neuroprotective transmembrane ST2L (ENST00000233954.6) on meningeal/CNS FOXP3+ Tregs versus secreted decoy sST2 (ENST00000311734.6):\n\n- Alzheimer's Disease CNS sST2 Precedents: Genetic, CRISPR, and ASO/siRNA precedents in Alzheimer's disease (Jiang et al. 2022, PMID:37117777; HKUST patent US20240376452A1 claiming sST2 3'-UTR/rs1921622 RNA modulation; selective-sST2 decoy prior art US20080003199A1 and WO2024246589A1) motivate CNS decoy biology. Separately, Wong et al. 2026 (PMID:42446992) reported AD plasma sST2 reduction (beta=-1.716, P=0.008 in n=29 vs. 430, with 0 CSF measurements), but required 10–30 uM trazodone for -35% protein and -15% mRNA in hCMEC/D3 cells, 23–160x above human Cu,plasma (~187–430 nM at the MND-SMART EALS-009 200 mg/d dose, PMID:39307154).\n- Mixed ALS Biofluid & Preclinical Literature: Earlier ALS cohorts reported lower serum IL-33 and higher serum sST2 (Lin et al. 2012, PMID:22633272) versus null sALS serum and CSF sST2/IL-33 (Italiani et al. 2014, PMID:24884937). Pan et al. 2026 (PMID:42698373) showed compartment-divergent signals: plasma IL1RL1/ST2 case-status elevation (Suppl. Table 5, q=0.00464) paired with null survival (Suppl. Tables 8–9) and null corrected plasma functional progression (Suppl. Table 10), whereas CSF IL1RL1 associated with respiratory decline (Suppl. Tables 11 and 14); in SOD1-G93A mice, IL-33 delayed disease in females but was null in males (Korhonen et al. 2019, PMID:30705990).\n- Unresolved Isoform & BBB Directionality: Zero CNS or isoform-selective sST2 interventions have been tested in ALS as of Dec 2026, and gene-level endothelial IL1RL1 induction could reflect either a pathogenic IL-33 sink or a compensatory neurovascular brake limiting excess IL-33 BBB permeability. EALS-007 therefore requires verifying isoform identity, sex-stratified effects, archived MND-SMART CSF sST2 (<30% vs. >=50%), and pathogenic-versus-compensatory directionality in human iPSC neurovascular-microglial tri-cultures.\n- Fluid cis-pQTL Mendelian Randomization Polarity Hazard: Across four open-access CSF and plasma pQTL tables (Western 2024 CSF SomaScan, Yang 2021 CSF and plasma, and Sun 2023 UKB-PPP plasma Olink), higher genetically predicted fluid IL1RL1 protein shows a consistent nominal protective direction against ALS risk (negative Wald-ratio polarity across all four tables, not surviving proteome-wide FDR). Because bulk fluid proteomics is isoform-blind and single-SNP Wald ratios cannot separate colocalized causality from LD confounding, this opposite-sign genetic trend reinforces the need to resolve soluble sST2 decoy versus neuroprotective ST2L signaling before therapeutic knockdown."),
-            ("Right Tissue: Human CNS Pathology & Biomarkers", "Vascular cell-fraction dilution and respiratory mechanical strain govern tissue and biofluid interpretation:\n\n- Vascular snRNA & Spatial Enrichment vs. Cross-Cohort Nulls & Bulk Dilution: Because endothelial cells and pericytes (Jansson et al. 2026, PMID:41857656) comprise <2% of cortical nuclei, bulk cortical RNA-seq is flat (NYGC N=67, p=0.651; Prudencio N=15 of 18 paired frontal-cerebellar donors, p=0.660) and Pineda BA4 pooled vascular snRNA-seq is flat (+0.075 log2CPM, p=0.918 across n=31 donors; PMID:38521060). Conversely, 55-um multicellular cervical anterior-horn MN-niche Visium spots show gene-level IL1RL1 induction (+3.761 log2FC, within-donor pseudoreplicated Seurat MAST spot FDR=1.85e-9 across n=14 of 18 cervical sections from the 18-donor Visium cohort: 9 HC, 5 sALS, 4 C9-ALS; Zhang et al. 2026, PMID:42135512). UMI-pooled BA39/BA44/BA46 cortical endothelial nuclei likewise show induction (+3.107 log2CPM, Welch p=0.00698 across n=28 donors: 21 non-C9 sALS vs. 7 control at >=10 nuclei; Petrescu et al. 2026, PMID:42551425, GSE290359, sex-marker verified via XIST/UTY against sample-label swaps). However, additional postmortem vascular cohorts are null or pan-neurodegenerative: in Omar et al. 2025 BA10 cortical vascular nuclei (PMID:40087396, N=20 ALS vs. 20 older controls), Capillary (+1.071, p=0.194, q=0.765) and Artery (-0.269, p=0.841) are null, with nominal elevation only in Vein (+1.661, p=0.0165, q=0.302) and pan-ND ordering across n=42 inCITE-seq donors of FTD (6.98) > AD (6.23) > ALS (5.15) >> Controls (2.64–3.15). In Barretto et al. 2026 lumbar spinal cord multiome (DOI:10.64898/2026.07.24.740361, GSE330130, preprint), Endothelial IL1RL1 is null (-0.999, p=0.494, q=0.924 across n=19/20 lumbar endothelial donors passing >=25 nuclei: 11 ALS vs. 8 control, inside a cohort confounded 0/11 vs. 7/9 by single-site coroner controls, p=4.64e-4) and Meninges is unexpressed. Companion DESeq2 non-MT QC-filtered GSE330224 Visium is null in motor cortex Layer 5 (+0.984, p=0.195) and isoform-blind in lumbar ventral horn. Likewise, non-NYGC Zelic 2025 cervical spinal cord endothelial snRNA (8 ALS vs. 4 control donors) shows severe venular remodeling (1.85x capillary loss from 0.125 to 0.067; 13.9x ACKR1 surge from 23.9 to 333.2 CPM) and oligodendrocyte ambient contamination. Similarly, Liao et al. 2026 spinal-vs-cortical vascular profiling (PMID:42864685) reports 0 IL1RL1/sST2 mentions in main text (untested/not highlighted, not a confirmed null DE) and cell-level Wilcoxon pseudoreplication. Complete-covariate NYGC spinal endothelial plus agonal-stress OLS leaves bulk IL1RL1 null (cervical cord beta=+0.099, p=0.851; lumbar cord beta=+0.801, p=0.092) alongside massive spinal IL33 upregulation (cervical p=6.72e-11), and proposed CSF proteomic alpha/beta subtypes collapse to a unimodal blood-CSF barrier continuum across 4 ALS strata (Hartigan dip p=0.292–0.859), keeping endothelial replication unproven. Untargeted CSF DIA missed IL1RL1 below LOQ (0 proteins detected across N=259, PMC12082929).\n- Long-Read BA46 Iso-Seq vs. Antemortem CSF & Pre-Symptomatic Boundary: In postmortem NYGC BA46 PacBio Iso-Seq (GSE315972, n=6 ALS vs. 2 control; unadjusted for terminal ventilatory/agonal hypoxia and bulk depth-limited for rare Treg ST2L), canonical soluble sST2 (ENST00000311734.6) reaches 24.03 CPM across 6/6 ALS versus 0.00 CPM in 0/2 control. This isoform accounts for nearly all detected reads within the 3-isoform short soluble class aggregate (26.82 CPM vs. 0.79 CPM in 1/2 control, adding ENST00000409584.5 and NMD isoform ENST00000427077.1). Transmembrane ST2L sits at 0.00 CPM (0/6 ALS and 0/2 control), and Humphrey 2023 spinal sQTLs (PMID:36482247) map strictly to proximal shared Exons 1–8 rather than the Intron-8 PAS. By contrast, antemortem CSF bottom-up tryptic MS cohorts sit below MS LOQ for pg/mL soluble receptors (Dellar et al. 2025 C9orf72-focused CSF DIA, PMID:39548852; Roca-Pereira et al. 2026 n=28 vs. 15 SWATH-MS, PMID:41776751; Trautwig et al. 2025 DIA). Pan et al. 2026 Olink proximity-extension immunoassays (PMID:42698373) show null case-control antemortem ALS CSF (-0.05 NPX, p=0.856; isoform-blind and unstratified by nocturnal hypoventilation) and null pre-symptomatic UK Biobank plasma (-0.07 NPX, p=0.169), despite symptomatic ALS plasma elevation (+0.41 NPX, p=4.63e-4, FDR=0.00464; survival HR=1.15, p=0.221).\n- Nocturnal Hypoventilation Confounding Guard: Because pulmonary vascular/alveolar mechanical strain and invasive ventilation spike circulating sST2 3-20x (PMID:30562096; PMID:40402026) and FVC >= 80% does not exclude nocturnal hypoventilation in mild ALS (PMID:41635251), validation requires overnight-oximetry/capnography-verified normoxic CSF Simoa plus ventilation-matched microvessel/pericyte sST2/ST2L ddPCR (n>=25/20)."),
-            ("Right Modality & Exposure: Pharmacology, Delivery & Clinical Trials", "Structural disulfide mapping and capillary delivery constraints shape modality selection:\n\n- Pan-ST2 Antibody, Capillary & Cys327 Constraints: PDB 4KC3 (resolved aa 21–317, PMID:23980170) shows systemic pan-ST2 antibodies block protective Treg ST2L signaling, as exemplified by astegolimab (COPD Phase 2b NCT05037929 and Phase 3 ARNASA NCT05595642 missed p=0.068; Papi et al. 2026, PMID:42150581). Meanwhile, NHP and mouse ASO atlases (Mortberg et al. 2023, PMID:37188501) show brain capillary endothelial cells resist unconjugated intrathecal 2'-MOE ASOs, and systemic IV conjugates face a 140.08 TPM GTEx Lung sink. In PDB 4KC3, all 10 D1–D3 cysteines form 5 disulfides (2.03–2.05A), leaving Cys327 inside sST2's 5-aa neo-epitope (324-SKECF-328) as an odd 11th unpaired thiol susceptible to S-cysteinylation (+119 Da), S-glutathionylation (+305 Da), and homodimerization. GENCODE v46 C-terminome scanning across 89,484 transcripts further identifies endothelial CD98hc/SLC3A2 (-SKEDF) as the sole 4/5 human C-terminal match.\n- Primary Neurovascular-Shuttled RNA vs. Backup Sweeping Biologic: Contingent on confirming pathogenic sST2 excess, EALS-007 prioritizes low-dose intrathecal neurovascular-shuttled cytoplasmic Ago2/RISC siRNA targeting exported mature sST2 3'-UTR RNA at chr2:102343416-102346100(+) (shuttled via CD98hc/SLC3A2 PMID:37598178; PMID:39979268, scale-bar erratum PMID:41986322; or monovalent TfR1 PMID:39141703; CNS C16-siRNA precedent PMID:35654979). The alternative primary modality is uniform 2'-O-MOE steric PAS/DSE blockade inside Zone 1 at chr2:102346035-102346125(+), led by Window #1 at chr2:102346045-102346062(+) (12 bp upstream of ATTAAA PAS at 102346074-102346079, 38 bp from sST2 polyA cleavage site 102346100, Caution on 25bp-SS 2mm=1); nuclear RNase H1 Intron-8 gapmers and Zone 2 Exon-8 5'SS masking at chr2:102343400-102343435(+) are strictly prohibited. An intact-FcRn pH-dependent 324-SKECF-328 sweeping mAb is retained solely as a backup pending Cys327 IP-MS adduct profiling and SLC3A2 counter-screening."),
-            ("Right Patient: Patient Stratification & Combination Design", "Requires paired antemortem CSF Simoa soluble sST2 & free IL-33 comparing oximetry/capnography-verified normoxic (supine/upright FVC >= 80%, non-NIV) sporadic ALS vs. nocturnal-hypoxic/NIV ALS, isolated microvessel sST2/ST2L ddPCR, and human iPSC neurovascular-microglial tri-culture directionality testing alongside BioVendor-bridged CSF pNfH (S07) before lead generation."),
+            {
+                "key": "target",
+                "num": "01",
+                "pillar": "Right Target",
+                "title": "Isoform Bifurcation, AD Precedent & Polarity Hazard",
+                "status": "Partial · Directionality Gate",
+                "tone": "gate",
+                "bluf": "IL1RL1 bifurcates via Intron-8 polyadenylation into protective Treg ST2L versus decoy sST2, but mixed ALS biofluid data and nominal protective fluid cis-pQTL polarity require resolving whether CNS sST2 is pathogenic or BBB-protective.",
+                "metrics": [
+                    ["Isoform Split", "Decoy sST2 (328 aa) vs Treg ST2L (556 aa)"],
+                    ["ALS Interventions", "0 CNS or isoform-selective trials (Dec 2026)"],
+                    ["Fluid cis-pQTL MR", "4/4 tables nominal protective polarity"],
+                    ["Decisive Gate", "Human iPSC neurovascular tri-culture"],
+                ],
+                "bullets": [
+                    ("Alzheimer's CNS sST2 Precedents", "Genetic, CRISPR, and RNA precedents in Alzheimer's disease support CNS sST2 decoy biology (PMID:37117777; US20240376452A1). Trazodone lowered AD plasma sST2 (PMID:42446992) with zero CSF data, but required 10-30 µM in vitro, 23-160x above human unbound plasma levels at MND-SMART EALS-009 dosing (PMID:39307154)."),
+                    ("Mixed ALS Biofluid & Sex-Stratified Preclinical Data", "ALS serum/CSF sST2 reports conflict across cohorts (PMID:22633272 vs PMID:24884937), while Olink proteomics shows elevated plasma IL1RL1 with null survival and CSF links to respiratory decline (PMID:42698373). In SOD1-G93A mice, IL-33 delayed disease in females only (PMID:30705990)."),
+                    ("Opposite-Sign Fluid cis-pQTL Polarity Hazard", "Across four open CSF and plasma pQTL tables, higher genetically predicted fluid IL1RL1 shows nominal protective polarity against ALS risk. Because bulk assays cannot separate decoy sST2 from protective ST2L, EALS-007 must verify isoform identity and directionality before therapeutic knockdown."),
+                ],
+                "audit_notes": [
+                    ("Isoform Ensembl IDs, Patents & Trazodone Exposure Bounds", "IL1RL1 (ENSG00000115602, UniProt Q01638) encodes transmembrane ST2L (ENST00000233954.6) and secreted sST2 (ENST00000311734.6). Prior art spans HKUST US20240376452A1 (sST2 3'-UTR/rs1921622) and selective-sST2 decoy filings US20080003199A1 and WO2024246589A1. Wong et al. 2026 (PMID:42446992) reported plasma sST2 beta=-1.716 (P=0.008, n=29 vs 430) with -35% protein and -15% mRNA in hCMEC/D3 at 10-30 uM vs ~187-430 nM Cu,plasma at 200 mg/d trazodone (EALS-009, PMID:39307154). Pan et al. 2026 (PMID:42698373) showed plasma case-status q=0.00464 (Suppl. Table 5), null survival (Tables 8-9), null corrected plasma progression (Table 10), and CSF respiratory decline (Tables 11, 14). Four pQTL tables (Western 2024 CSF SomaScan, Yang 2021 CSF/plasma, Sun 2023 UKB-PPP Olink) show negative Wald ratios not passing proteome-wide FDR; archived MND-SMART CSF sST2 (<30% vs >=50%) remains untested."),
+                ],
+            },
+            {
+                "key": "tissue",
+                "num": "02",
+                "pillar": "Right Tissue & Exposure",
+                "title": "Neurovascular Enrichment, Cross-Cohort Nulls & Hypoxia Confounding",
+                "status": "Partial · Confounder Guard",
+                "tone": "gate",
+                "bluf": "Endothelial IL1RL1 surges in cervical Visium (+3.76) and Edinburgh cortical nuclei (+3.11) with BA46 Iso-Seq showing sST2 dominance, but four vascular cohorts are null and respiratory strain can spike circulating sST2 3-20x.",
+                "metrics": [
+                    ["Positive Signals", "Zhang Visium +3.76 · Edinburgh endo. +3.11"],
+                    ["BA46 Long-Read Iso-Seq", "sST2 24.03 CPM (6/6) vs ST2L 0.00 CPM"],
+                    ["Cross-Cohort Nulls", "Pineda · Omar capillary · Barretto · Bulk NYGC"],
+                    ["Ventilatory Confounder", "Hypoxia/NIV spikes sST2 3-20x"],
+                ],
+                "bullets": [
+                    ("Focal Neurovascular Induction vs. Cross-Cohort Nulls", "Because endothelium and pericytes (PMID:41857656) represent <2% of cortical nuclei, bulk RNA is flat. Cervical Visium (+3.761; PMID:42135512) and Edinburgh cortical endothelium (+3.107, p=0.00698; PMID:42551425) show sharp induction, whereas Pineda BA4, Omar BA10 capillary/artery, and Barretto lumbar endothelium are null."),
+                    ("Postmortem BA46 Iso-Seq vs. Antemortem CSF Limits", "Postmortem NYGC BA46 Iso-Seq (GSE315972, n=6 vs 2) detects canonical sST2 at 24.03 CPM across 6/6 ALS versus 0.00 CPM for ST2L, unadjusted for terminal hypoxia. Antemortem tryptic CSF MS sits below LOQ, and isoform-blind Olink CSF is null (-0.05 NPX, p=0.856; PMID:42698373)."),
+                    ("Mandatory Nocturnal-Hypoventilation Confounding Guard", "Pulmonary mechanical strain and ventilation elevate sST2 3-20x (PMID:30562096; PMID:40402026), and FVC >= 80% does not rule out nocturnal hypoventilation (PMID:41635251). Validation requires overnight-oximetry-verified normoxic CSF Simoa plus ventilation-matched microvessel ddPCR."),
+                ],
+                "tables": [
+                    {
+                        "caption": "Multi-Cohort Neurovascular, Long-Read & Biofluid Concordance",
+                        "cols": ["Cohort / Study", "Cell Type / Biofluid", "Effect & Significance", "Confounder / Caveat"],
+                        "rows": [
+                            ["Zhang 2026 (PMID:42135512)", "Cervical 55-µm Visium (n=14/18)", "+3.761 log2FC (MAST FDR=1.85e-9)", "Multicellular spots; within-donor pseudoreplicated"],
+                            ["Petrescu 2026 (GSE290359)", "BA39/44/46 Endothelial (n=28)", "+3.107 log2CPM (Welch p=0.00698)", "21 sALS vs 7 Ctrl; XIST/UTY sex-verified"],
+                            ["Omar 2025 (PMID:40087396)", "BA10 Vascular (n=20 vs 20)", "Cap +1.07 (p=0.19) · Vein +1.66 (q=0.30)", "Pan-ND mean log2CPM: FTD 6.98 > AD 6.23 > ALS 5.15"],
+                            ["Pineda & Barretto", "BA4 Vascular / Lumbar Endo", "+0.075 (p=0.918) / -0.999 (p=0.494)", "PMID:38521060; GSE330130 coroner-control confounded"],
+                            ["NYGC BA46 Iso-Seq (GSE315972)", "Bulk frontal long-read (n=6 vs 2)", "sST2 24.03 CPM (6/6) · ST2L 0.00", "Unadjusted for terminal hypoxia; bulk depth-limited"],
+                            ["Pan 2026 Olink (PMID:42698373)", "Antemortem CSF / Plasma", "CSF -0.05 (p=0.86) · Plasma +0.41", "Pre-symptomatic UKB -0.07 (p=0.17); isoform-blind"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Additional Null Vascular, Spatial & CSF Proteomics Audits", "Bulk NYGC cortex (N=67, p=0.651) and Prudencio frontal-cerebellar (N=15/18, p=0.660) are flat. Omar 2025 artery is -0.269 (p=0.841; Capillary q=0.765; controls 2.64-3.15 across n=42 inCITE-seq). Barretto 2026 (DOI:10.64898/2026.07.24.740361, GSE330130, preprint; n=19/20 passing >=25 nuclei: 11 ALS vs 8 Ctrl, q=0.924) has 0/11 vs 7/9 single-site coroner controls (p=4.64e-4) and unexpressed Meninges; companion GSE330224 Visium is null in M1 L5 (+0.984, p=0.195). Zelic 2025 cervical endothelium (8 vs 4) shows 1.85x capillary loss (0.125 to 0.067), 13.9x ACKR1 venular surge (23.9 to 333.2 CPM), and oligo ambient soup. Liao 2026 (PMID:42864685) has 0 IL1RL1 mentions (untested). Complete-covariate NYGC spinal OLS leaves bulk IL1RL1 null (cervical +0.099 p=0.851; lumbar +0.801 p=0.092) amid spinal IL33 surge (p=6.72e-11), and CSF proteomic subtypes collapse to a unimodal BCSFB continuum (Hartigan dip p=0.292-0.859)."),
+                    ("Iso-Seq Short-Class Breakdown & Below-LOQ MS Cohorts", "In GSE315972, the 3-isoform short soluble aggregate reaches 26.82 CPM vs 0.79 CPM in 1/2 controls (adding ENST00000409584.5 and NMD ENST00000427077.1). Humphrey 2023 spinal sQTLs (PMID:36482247) map only to proximal shared Exons 1-8. Untargeted CSF DIA/SWATH-MS cohorts sit below LOQ (Trautwig 2025 N=259 PMC12082929: 0 detected; Dellar 2025 PMID:39548852; Roca-Pereira 2026 n=28 vs 15 PMID:41776751). Pan 2026 plasma elevation (+0.41 NPX, p=4.63e-4, FDR=0.00464) shows null survival (HR=1.15, p=0.221)."),
+                ],
+            },
+            {
+                "key": "modality",
+                "num": "04",
+                "pillar": "Right Modality & Exposure",
+                "title": "Neurovascular-Shuttled RNA vs. Sweeping Biologic Backup",
+                "status": "Partial · Capillary Shuttle Gate",
+                "tone": "gate",
+                "bluf": "Systemic pan-ST2 antibodies block protective Treg ST2L and naked IT ASOs miss brain capillaries; accordingly, EALS-007 prioritizes shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSO while banning nuclear gapmers.",
+                "metrics": [
+                    ["Primary Modality", "IT shuttled cytoplasmic sST2 3'-UTR siRNA"],
+                    ["Alt Primary", "Zone 1 Intron-8 PAS 2'-MOE SSO (Win #1)"],
+                    ["Prohibited Approaches", "Nuclear gapmers & Zone 2 Exon-8 5'SS"],
+                    ["Backup Constraint", "Cys327 unpaired thiol & SLC3A2 (-SKEDF)"],
+                ],
+                "bullets": [
+                    ("Why Pan-ST2 Antibodies & Naked Intrathecal ASOs Fail", "In PDB 4KC3 (PMID:23980170), all IL-33 contacts are shared between sST2 and ST2L, so pan-ST2 antibodies (e.g., astegolimab; PMID:42150581) block Treg ST2L. Meanwhile, unconjugated IT 2'-MOE ASOs miss brain capillaries (PMID:37188501), and IV delivery faces a 140.08 TPM GTEx Lung sink."),
+                    ("Primary Shuttled Cytoplasmic siRNA & Zone 1 PAS SSO", "Contingent on pathogenic sST2 confirmation, EALS-007 prioritizes low-dose IT CD98hc/TfR1-shuttled cytoplasmic sST2 3'-UTR siRNA (PMID:37598178; PMID:39141703) or Zone 1 Intron-8 PAS steric SSO Window #1 (sparing ST2L). Nuclear RNase H1 gapmers and Zone 2 Exon-8 5'SS masking are strictly prohibited."),
+                    ("Backup Sweeping Biologic Requires Cys327 & SLC3A2 Checks", "In PDB 4KC3, Cys327 in sST2's 324-SKECF-328 tail is an unpaired 11th thiol susceptible to adducts or dimers. Endothelial SLC3A2 (-SKEDF) also shares a 4/5 C-terminal match, keeping an intact-FcRn sweeping mAb strictly backup."),
+                ],
+                "tables": [
+                    {
+                        "caption": "IL1RL1 / sST2 Modality Trade-Off Comparison",
+                        "cols": ["Modality", "Target Site / Mechanism", "ST2L Treg Safety", "Key Translational Gate"],
+                        "rows": [
+                            ["IT Shuttled siRNA (Primary)", "Cytoplasmic sST2 3'-UTR (CD98hc / TfR1)", "Spares nuclear/mature ST2L", "Capillary endothelial delivery (PMID:37598178 / 39141703)"],
+                            ["Zone 1 PAS SSO (Alt Primary)", "chr2:102346045-102346062(+) Window #1", "Redirects away from sST2 PAS", "Capillary shuttle needed; Caution: 1 two-mismatch hit <=25 bp from splice site"],
+                            ["Sweeping mAb (Backup)", "Intact-FcRn pH-dependent 324-SKECF-328", "Isoform-unique 5-aa C-tail", "Cys327 +119/+305 Da adducts & SLC3A2 (-SKEDF) check"],
+                            ["Pan-ST2 mAb / Nuclear Gapmer", "Shared D1-D3 / Intron-8 pre-mRNA (Zone 2)", "FAILS: ablates protective ST2L", "Prohibited (astegolimab NCT05037929 / NCT05595642)"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Delivery Precedents, Disulfide Geometry & Genomic Coordinates", "Astegolimab COPD Phase 2b (NCT05037929) and Phase 3 ARNASA (NCT05595642, missed p=0.068; Papi et al. 2026, PMID:42150581) illustrate pan-ST2 blockade. In PDB 4KC3 (resolved aa 21-317), all 10 D1-D3 cysteines form 5 disulfides (2.03-2.05 A), leaving Cys327 vulnerable to S-cysteinylation (+119 Da), S-glutathionylation (+305 Da), and homodimerization; GENCODE v46 scanning across 89,484 transcripts flags SLC3A2 (-SKEDF) as sole 4/5 match. Shuttle and CNS siRNA precedents span CD98hc/SLC3A2 (PMID:37598178; PMID:39979268, scale-bar erratum PMID:41986322), monovalent TfR1 (PMID:39141703), and C16-siRNA (PMID:35654979). Mature sST2 3'-UTR spans chr2:102343416-102346100(+), Zone 1 PAS spans chr2:102346035-102346125(+) (Window #1 sits 12 bp upstream of ATTAAA PAS 102346074-102346079 and 38 bp from polyA cleavage 102346100), and prohibited Zone 2 Exon-8 5'SS spans chr2:102343400-102343435(+)."),
+                ],
+            },
+            {
+                "key": "patient",
+                "num": "05",
+                "pillar": "Right Patient",
+                "title": "Oximetry-Controlled Biomarker Gate & Treg Combination Path",
+                "status": "Pre-Validation · 3-Step Gate",
+                "tone": "gate",
+                "bluf": "Before any lead generation, EALS-007 requires normoxic CSF Simoa stratification (ruling out nocturnal hypoxia), microvessel isoform ddPCR, and human iPSC tri-culture proof of a pathogenic IL-33 sink.",
+                "metrics": [
+                    ["Clinical Biomarker Gate", "n>=80 oximetry-normoxic (FVC>=80%) vs hypoxic"],
+                    ["Tissue Isoform Gate", "n>=25 ALS vs 20 Ctrl microvessel ddPCR"],
+                    ["Functional Direction Gate", "iPSC neurovascular-microglial tri-culture"],
+                    ["Immune Pairing", "Mechanistic companion to low-dose IL-2 (EALS-031)"],
+                ],
+                "bullets": [
+                    ("Oximetry-Verified Normoxic Clinical Stratification", "Measure paired antemortem CSF Simoa soluble sST2 and free IL-33 in overnight-oximetry/capnography-verified normoxic non-NIV sporadic ALS (supine/upright FVC >= 80%) versus nocturnal-hypoxic/NIV ALS to isolate pre-hypoxic CNS sST2 excess."),
+                    ("Microvessel Isoform & Functional Directionality Gates", "Pair clinical CSF stratification with ventilation-matched CNS microvessel/pericyte sST2 versus ST2L ddPCR and ALS-CSF-exposed human iPSC neurovascular-microglial tri-cultures confirming sST2 knockdown relieves a pathogenic IL-33 sink without destabilizing the BBB."),
+                    ("Mechanistic Synergy with Low-Dose Aldesleukin (EALS-031)", "If pathogenic perivascular sST2 decoy excess is confirmed alongside BioVendor-bridged CSF pNfH (EALS-031), clearing CNS sST2 restores endogenous IL-33 availability to ST2L+ meningeal/CNS regulatory T cells."),
+                ],
+                "audit_notes": [
+                    ("Go/No-Go Biomarker Coupling", "No lead generation proceeds if CSF sST2 elevation is confined to nocturnal-hypoxic/NIV ALS, if isolated microvessels show protective ST2L induction rather than sST2, or if sST2 knockdown worsens BBB tight-junction integrity in tri-culture."),
+                ],
+            },
         ],
     },
 }

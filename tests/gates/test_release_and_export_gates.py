@@ -309,6 +309,269 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
 </script>"""
         self.assertEqual(p4g.check_glossary_tooltip_collisions(good_gl, "ok.html"), [])
 
+    def test_monograph_5r_structure_readability_and_accession_floors(self) -> None:
+        import json
+        import re
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        self.assertTrue(html_path.is_file(), f"Explorer HTML missing at {html_path}")
+        html = html_path.read_text(encoding="utf-8")
+
+        m = re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M)
+        self.assertIsNotNone(m, "const DATA_MONOGRAPHS missing from Explorer HTML")
+        dm = json.loads(m.group(1))
+        expected_ids = {"EALS-001", "EALS-002", "EALS-006", "EALS-007", "EALS-030", "EALS-031", "EALS-034", "EALS-037"}
+        self.assertEqual(set(dm.keys()), expected_ids)
+
+        # True 5R renderer, A11y, and print-CSS invariants in JS/CSS
+        for tok in (
+            "data-toggle-5r-all",
+            '<details class="r5-audit',
+            "Right Safety:</span> Target Safety Assessment",
+            "r5-prose",
+            "r5-kpi-val",
+            'tabindex="0" role="region" aria-label=',
+            'aria-labelledby="sec-safety-h"',
+            "details.r5-audit:not([open])::details-content, details.r5-audit::details-content",
+        ):
+            self.assertIn(tok, html, f"Missing 5R UI token {tok!r} in Explorer HTML")
+
+        acc_re = re.compile(
+            r"(?<![A-Za-z0-9])("
+            r"PMID:\d{5,9}|PMC\d{6,9}|10\.\d{4,9}/[^\s,;)\]\u00b7&<>\"']+"
+            r"|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|EUCT(?:R)?(?:[:\-\s]+)?\d{4}-\d{6}-\d{2}(?:-\d{2})?|EudraCT[:\s]+\d{4}-\d{6}-\d{2}|jRCTs?\d{9,10}|ChiCTR\d{10}|UMIN\d{9}|DRKS\d{8}"
+            r"|(?:WO20\d{8}|US\d{7,11}|CA\d{7})(?:[A-Z]\d?)?"
+            r"|PDB[:\s]+[0-9][A-Za-z0-9]{3}"
+            r"|CHEMBL\d+|CID:\d+|ENS[GT]\d{11}(?:\.\d+)?|HGNC:\d+|MGI:\d+|OMIM[:\s]+\d{6}|AF-[A-Z0-9]{6,10}(?:-F\d+)?"
+            r"|GCST\d{6,9}|GSE\d{4,8}|GSM\d{6,8}|PXD\d{5,8}|PRJNA\d{5,9}|syn\d{6,10}|rs\d{3,12}|EALS-\d{3}(?:\.\d+)?"
+            r")(?![A-Za-z0-9])"
+        )
+        raw_enum_re = re.compile(r"\b(?:PASS|CAUTION|FAIL)_[A-Z0-9_]+\b")
+        expected_slots = [
+            ("target", "01", "Right Target"),
+            ("tissue", "02", "Right Tissue & Exposure"),
+            ("modality", "04", "Right Modality & Exposure"),
+            ("patient", "05", "Right Patient"),
+        ]
+        # Locked pre-overhaul accession count floors (all fields / sections) guaranteeing zero lost citations
+        acc_floors = {
+            "EALS-001": (58, 50),
+            "EALS-002": (54, 46),
+            "EALS-006": (56, 38),
+            "EALS-007": (55, 48),
+            "EALS-030": (74, 64),
+            "EALS-031": (58, 51),
+            "EALS-034": (43, 32),
+            "EALS-037": (42, 33),
+        }
+
+        def walk_s(o):
+            if isinstance(o, str):
+                yield o
+            elif isinstance(o, list):
+                for x in o:
+                    yield from walk_s(x)
+            elif isinstance(o, dict):
+                for v in o.values():
+                    yield from walk_s(v)
+
+        def sents(txt: str) -> list[str]:
+            out = []
+            for para in re.split(r"\n+", (txt or "").strip()):
+                clean = re.sub(r"\s+", " ", para.strip())
+                if not clean:
+                    continue
+                prot = re.sub(r"\b(et al|Fig|Figs|Supp|Ref|vs|Dr|No|Eq|incl|approx|cf)\.", r"\1<DOT>", clean)
+                out.extend(p.replace("<DOT>", ".").strip() for p in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])", prot) if p.strip())
+            return out
+
+        def max_paren_depth(txt: str) -> int:
+            d = md = 0
+            for ch in txt:
+                if ch in "([":
+                    d += 1
+                    md = max(md, d)
+                elif ch in ")]" and d > 0:
+                    d -= 1
+            return md
+
+        def count_accs(obj) -> int:
+            blob = "\n".join(walk_s(obj))
+            return len({re.sub(r"\s+", " ", x.strip().rstrip(".,;:")) for x in acc_re.findall(blob)})
+
+        for cid, spec in sorted(dm.items()):
+            secs = spec.get("sections") or []
+            self.assertEqual(len(secs), 4, f"{cid}: expected 4 structured 5R cards")
+            for idx, (sec, (ekey, enum_s, epillar)) in enumerate(zip(secs, expected_slots)):
+                self.assertIsInstance(sec, dict, f"{cid}.sections[{idx}] must be structured 5R dict")
+                self.assertEqual((sec.get("key"), sec.get("num"), sec.get("pillar")), (ekey, enum_s, epillar))
+                self.assertIn(sec.get("tone"), {"strong", "partial", "gate", "risk"})
+                self.assertTrue(sec.get("status") and not raw_enum_re.search(sec["status"]), f"{cid}: raw enum in status")
+                self.assertTrue(sec.get("bluf") and sec.get("metrics") and sec.get("bullets"))
+                vis_texts = [sec["bluf"]] + [b[1] for b in sec["bullets"]]
+                vis_words = sum(len(t.split()) for t in vis_texts)
+                self.assertLessEqual(vis_words, 220, f"{cid}.{ekey}: visible words {vis_words} > 220")
+                for t in vis_texts:
+                    for s in sents(t):
+                        self.assertLessEqual(len(s.split()), 36, f"{cid}.{ekey}: visible sentence > 36w: {s}")
+                for b in sec["bullets"]:
+                    self.assertLessEqual(len(b[1].split()), 65, f"{cid}.{ekey}: bullet > 65w: {b[0]}")
+                for an in sec.get("audit_notes") or []:
+                    for s in sents(an[1]):
+                        self.assertLessEqual(len(s.split()), 50, f"{cid}.{ekey}: audit sentence > 50w: {s}")
+                for s_sec in walk_s(sec):
+                    self.assertNotIn("->", s_sec, f"{cid}.{ekey}: telegraphic arrow in 5R section")
+            for txt in walk_s(spec):
+                self.assertLessEqual(max_paren_depth(txt), 1, f"{cid}: nested parens in {txt[:120]!r}")
+                for s in sents(txt):
+                    self.assertLessEqual(len(s.split()), 55, f"{cid}: sentence > 55w: {s}")
+            n_all, n_sec = count_accs(spec), count_accs(secs)
+            f_all, f_sec = acc_floors[cid]
+            self.assertGreaterEqual(n_all, f_all, f"{cid}: total accessions dropped ({n_all} < {f_all})")
+            self.assertGreaterEqual(n_sec, f_sec, f"{cid}: section accessions dropped ({n_sec} < {f_sec})")
+
+    def test_sitewide_readability_triage_subunits_and_ui_invariants(self) -> None:
+        import json
+        import re
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        self.assertTrue(html_path.is_file(), f"Explorer HTML missing at {html_path}")
+        html = html_path.read_text(encoding="utf-8")
+
+        # Wave 0-4 shared design-system, CSS container query, print expansion, and cross-tab UI tokens
+        for tok in (
+            ".prose-body",
+            ".kpi-val",
+            "details:is(.audit-drawer, .r5-audit)",
+            "details.audit-drawer:not([open])::details-content, details.audit-drawer::details-content { content-visibility: visible; block-size: auto; overflow: visible; }",
+            ".cq-pane",
+            ".cq-2",
+            ".cq-2-wide",
+            ".cq-3",
+            ".cq-4",
+            ".cq-date-3",
+            '<details id="contrasts-drawer"',
+            '<select id="tr-filter" aria-hidden="true" tabindex="-1" class="hidden">',
+            '<select id="rep-filter" aria-hidden="true" tabindex="-1" class="hidden">',
+            "Side-by-Side Subunit Comparison Matrix",
+            "subcard-",
+            'font-size="13.5"',
+        ):
+            self.assertIn(tok, html, f"Missing site-wide UX token {tok!r} in Explorer HTML")
+        self.assertNotIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to collapsed")
+
+        ds = json.loads(re.search(r"^const DATA_SUM = (.*);$", html, re.M).group(1))
+        dm = json.loads(re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M).group(1))
+        sub = json.loads(re.search(r"^const DATA_SUB = (.*);$", html, re.M).group(1))
+        upd = json.loads(re.search(r"^const DATA_UPDATES = (.*);$", html, re.M).group(1))
+
+        def walk_s(o):
+            if isinstance(o, str):
+                yield o
+            elif isinstance(o, list):
+                for x in o:
+                    yield from walk_s(x)
+            elif isinstance(o, dict):
+                for v in o.values():
+                    yield from walk_s(v)
+
+        def sents(txt: str) -> list[str]:
+            out = []
+            for para in re.split(r"\n+", (txt or "").strip()):
+                clean = re.sub(r"\s+", " ", para.strip())
+                if not clean:
+                    continue
+                prot = re.sub(r"\b(et al|Fig|Figs|Supp|Ref|vs|Dr|No|Eq|incl|approx|cf)\.", r"\1<DOT>", clean)
+                out.extend(p.replace("<DOT>", ".").strip() for p in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])", prot) if p.strip())
+            return out
+
+        def max_paren_depth(txt: str) -> int:
+            d = md = 0
+            for ch in txt:
+                if ch in "([":
+                    d += 1
+                    md = max(md, d)
+                elif ch in ")]" and d > 0:
+                    d -= 1
+            return md
+
+        # Wave 1: Monograph top-half & 03 Right Safety structured schema across all 8 monographs
+        for cid, spec in sorted(dm.items()):
+            vb = spec.get("verdict_box") or {}
+            self.assertTrue(vb.get("exec_bluf"), f"{cid}: missing verdict_box.exec_bluf")
+            self.assertLessEqual(max_paren_depth(vb["exec_bluf"]), 1, f"{cid}: nested parens in exec_bluf")
+            for s in sents(vb["exec_bluf"]):
+                self.assertLessEqual(len(s.split()), 36, f"{cid}: exec_bluf sentence > 36w: {s}")
+            self.assertGreaterEqual(len(vb.get("pass_short") or []), 2, f"{cid}: missing pass_short")
+            self.assertGreaterEqual(len(vb.get("kill_short") or []), 2, f"{cid}: missing kill_short")
+            self.assertTrue((spec.get("causal") or {}).get("trap_short"), f"{cid}: missing causal.trap_short")
+            sm = spec.get("safety_meta") or {}
+            self.assertTrue(sm.get("bluf") and sm.get("status") and sm.get("tone"), f"{cid}: incomplete safety_meta")
+            if cid in {"EALS-006", "EALS-007", "EALS-030", "EALS-034", "EALS-037"}:
+                self.assertTrue(sm.get("struct_table"), f"{cid}: missing structured 3D struct_table")
+
+        # Wave 2: Structured Triage Dossier v2 across all 49 non-monograph dossiers
+        dp = {r["id"]: r for r in json.loads(re.search(r"^const DATA_PORT = (.*);$", html, re.M).group(1))}
+        triage_ids = sorted(cid for cid in ds if cid not in dm)
+        self.assertEqual(len(triage_ids), 49, f"Expected 49 non-monograph dossiers, got {len(triage_ids)}")
+        for cid in triage_ids:
+            rec = ds[cid]
+            tv2 = rec.get("triage_v2")
+            self.assertIsInstance(tv2, dict, f"{cid}: missing triage_v2 dict")
+            self.assertIn(tv2.get("tone"), {"strong", "partial", "gate", "risk"}, f"{cid}: invalid triage_v2 tone")
+            self.assertEqual(len(tv2.get("kpis") or []), 4, f"{cid}: expected 4 triage_v2 KPIs")
+            self.assertTrue(tv2.get("bluf") and tv2.get("hyp_short"), f"{cid}: missing core triage_v2 text")
+            if dp[cid].get("dec") != "DROP":
+                self.assertTrue(tv2.get("next_short"), f"{cid}: non-DROP dossier missing next_short")
+            self.assertTrue(tv2.get("proves_bullets") and tv2.get("disproves_bullets"), f"{cid}: missing pro/con bullets")
+            # Verbatim audit strings must be preserved for zero-loss provenance
+            for raw_k in ("hyp", "verdict", "proves", "disproves"):
+                self.assertTrue(rec.get(raw_k), f"{cid}: verbatim audit field {raw_k!r} missing")
+            vis_texts = (
+                [tv2["bluf"], tv2["hyp_short"], tv2["next_short"]]
+                + [b[1] for b in tv2["proves_bullets"]]
+                + [b[1] for b in tv2["disproves_bullets"]]
+            )
+            for t in vis_texts:
+                self.assertNotIn("->", t, f"{cid}: telegraphic arrow in visible triage_v2")
+                self.assertLessEqual(max_paren_depth(t), 1, f"{cid}: nested parens in visible triage_v2: {t[:100]!r}")
+                for s in sents(t):
+                    self.assertLessEqual(len(s.split()), 36, f"{cid}: visible triage_v2 sentence > 36w: {s}")
+
+        # Wave 3: Structured Subunit Dissection across all 18 subunits
+        self.assertEqual(len(sub), 18, f"Expected 18 subunits, got {len(sub)}")
+        for row in sub:
+            sid = row.get("id", "?")
+            for k in ("gnomad_kpi", "depmap_kpi", "pocket_kpi", "ruling_1line", "ruling_bluf", "gnomad", "drug", "vbody"):
+                self.assertTrue(row.get(k), f"{sid}: missing subunit field {k!r}")
+            self.assertLessEqual(max_paren_depth(row["ruling_bluf"]), 1, f"{sid}: nested parens in ruling_bluf")
+            for s in sents(row["ruling_bluf"]):
+                self.assertLessEqual(len(s.split()), 36, f"{sid}: ruling_bluf sentence > 36w: {s}")
+
+        # Site-wide unique accession conservation floors (zero-drop guard across all 4 payloads)
+        acc_re = re.compile(
+            r"(?<![A-Za-z0-9])("
+            r"PMID:\d{5,9}|PMC\d{6,9}|10\.\d{4,9}/[^\s,;)\]\u00b7&<>\"']+"
+            r"|NCT\d{8}|ACTRN\d{14}|ISRCTN\d{8}|CTR\d{8}|EUCT(?:R)?(?:[:\-\s]+)?\d{4}-\d{6}-\d{2}(?:-\d{2})?|EudraCT[:\s]+\d{4}-\d{6}-\d{2}|jRCTs?\d{9,10}|ChiCTR\d{10}|UMIN\d{9}|DRKS\d{8}"
+            r"|(?:WO20\d{8}|US\d{7,11}|CA\d{7})(?:[A-Z]\d?)?"
+            r"|PDB[:\s]+[0-9][A-Za-z0-9]{3}"
+            r"|CHEMBL\d+|CID:\d+|ENS[GT]\d{11}(?:\.\d+)?|HGNC:\d+|MGI:\d+|OMIM[:\s]+\d{6}|AF-[A-Z0-9]{6,10}(?:-F\d+)?"
+            r"|GCST\d{6,9}|GSE\d{4,8}|GSM\d{6,8}|PXD\d{5,8}|PRJNA\d{5,9}|syn\d{6,10}|rs\d{3,12}|EALS-\d{3}(?:\.\d+)?"
+            r")(?![A-Za-z0-9])"
+        )
+        for lbl, obj, floor in (
+            ("DATA_SUM", ds, 693),
+            ("DATA_MONOGRAPHS", dm, 336),
+            ("DATA_SUB", sub, 112),
+            ("DATA_UPDATES", upd, 867),
+        ):
+            n_acc = len({re.sub(r"\s+", " ", x.strip().rstrip(".,;:")) for x in acc_re.findall("\n".join(walk_s(obj)))})
+            self.assertGreaterEqual(n_acc, floor, f"{lbl}: unique accessions dropped ({n_acc} < {floor})")
+
 
 class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
     def test_provenance_gates_comprehensive_negative_coverage(self) -> None:

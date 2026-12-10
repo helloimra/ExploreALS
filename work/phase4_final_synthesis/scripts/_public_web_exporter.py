@@ -11,7 +11,7 @@ CLASS_ATTR_RE = re.compile(r"""class(?:Name)?\s*=\s*['"]([^'"]+)['"]""")
 JS_QUOTED_STR_RE = re.compile(r"""['"]([A-Za-z0-9_:\-\[\]\(\)\./%]+(?:\s+[A-Za-z0-9_:\-\[\]\(\)\./%]+)*)['"]""")
 TAILWIND_LIKE_RE = re.compile(
     r"^(?:(?:sm|md|lg|xl|hover|focus|last):)?(?:"
-    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|sec-toc|auto-hide-bar|sl-trunc|tbl-region|tr-table-cap|tr-detail-cap|mwg-tip|mwg-tip-inner|mwg-hc|mwg-pop|target-current|truncated|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
+    r"kpi-btn|tab-btn|rep-mode-btn|sr-only|sr-skip|sec-toc|auto-hide-bar|sl-trunc|tbl-region|tr-table-cap|tr-detail-cap|mwg-tip|mwg-tip-inner|mwg-hc|mwg-pop|target-current|truncated|r5-prose|r5-audit|r5-sum|r5-tri|r5-card|r5-kpi-val|prose-body|kpi-val|audit-drawer|audit-sum|audit-tri|cq-pane|cq-2|cq-2-wide|cq-3|cq-4|cq-6|cq-date-3|antialiased|block|inline|inline-block|flex|inline-flex|grid|table-cell|hidden|relative|absolute|sticky|fixed|"
     r"top-\d+|bottom-\d+|left-0|right-\d+|inset-0|z-\d+|flex-1|flex-col|flex-wrap|flex-nowrap|shrink-0|"
     r"items-(?:start|center|baseline)|justify-(?:between|center|start)|grid-cols-[^\s]+|col-span-\d+|"
     r"(?:w|h)-(?:full|auto|px|0\.5|1|1\.5|2|2\.5|3|4)|min-[wh]-[^\s]+|max-[wh]-[^\s]+|overflow-[^\s]+|truncate|line-clamp-2|break-words|break-all|whitespace-nowrap|list-disc|"
@@ -513,11 +513,11 @@ def export_public_web_bundle(
     pub_index = pub_index.replace("CARBON_ALS_INTERACTIVE_EXPLORER.html", "index.html")
     index_pop_markup = (
         '<div id="reading-progress" class="hidden" aria-hidden="true"></div>\n'
-        '  <div id="cand-hovercard" popover="hint" role="dialog" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
+        '  <div id="cand-hovercard" popover="hint" role="tooltip" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
     )
     mono_pop_markup = (
         '<div id="reading-progress" aria-hidden="true"></div>\n'
-        '  <div id="cand-hovercard" popover="hint" role="dialog" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
+        '  <div id="cand-hovercard" popover="hint" role="tooltip" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
     )
     pub_index = pub_index.replace("<!-- THEME_TOGGLE_SLOT -->", THEME_BTN_HTML, 1)
     pub_index = pub_index.replace(

@@ -15,6 +15,15 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("Retention-Gate Watch & Off-Target", "Lead Window #2 clears spliced/SS/pLI 1-mm flags vs. ASO 3J; ENCODE eCLIP requires a formal wild-type native-TARDBP bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger) alongside human iPSC-MN autophagic-flux rescue (Xie 2025/2026) & CSF PD scoping"),
         ],
         "verdict_box": {
+            "exec_bluf": "Held in Tier 2 under Retention-Gate Watch: TDP-43 loss truncates autophagy protease ATG4B after Val319, severing 27 LC3B contacts and driving spinal LC3ylation, with ventral-horn and C9-FTLD protein loss. However, 6/8 neuronal cohorts are null, human neuronal ASO flux rescue is unexecuted, and native TARDBP eCLIP overlap on Window #2 mandates a wild-type bystander counter-screen.",
+            "pass_short": [
+                ("Graded Human iPSC-MN Flux & WT Counter-Screen", "Benchmark Window #2 against Window #1 and Torres ASO 3J across 30%, 60%, and 90% TDP-43-KD human iPSC-MNs, proving full-length ATG4B protein and autophagic-flux rescue plus zero wild-type TARDBP bystander shunting."),
+                ("Early Cervical Alpha-MN Penetrance", "Confirm cryptic ATG4B inclusion by duplex BaseScope ISH and FACS RT-ddPCR in early pre-inclusion (partially nuclear-TDP-43-depleted) cervical C3-C8 alpha-MNs (<18-24 mo sALS vs SOD1/FUS controls)."),
+            ],
+            "kill_short": [
+                ("Negligible Alpha-MN Splicing", "Cryptic exon PSI <2% in early pre-inclusion cervical sALS versus SOD1/FUS-ALS alpha-MNs by BaseScope or LCM RT-ddPCR."),
+                ("Toxicity or Paralog Redundancy", "Acute neuron Ca2+-oscillation/DRG toxicity, or zero rescue of human iPSC-MN ATG4B protein and LC3 delipidation beyond ATG4A/C/D buffering."),
+            ],
             "pass_gate": (
                 "- Graded Human iPSC-MN Rescue & Safety Microwalk: Test SSO Window #2 against Window #1 and the Torres 2024 16-nt LNA ASO 3J benchmark across graded 30%/60%/90% TDP-43-CRISPRi human iPSC-MNs, paired with a 1-nt microwalk. Include a focused WT cis-5'SS shunting counter-screen across the overlapping 70-bp Kozareva neuronal TDP-43 CLIP footprint at chr2:241668943-241669012 (6 entries, 10.1101/2025.09.29.679403, preprint) alongside Ca2+/Mg2+-formulated human neuron Ca2+-oscillation, PS-protein-binding, and DRG safety screens (PMID:39305312; PMID:31036929; PMID:35166597; PMID:39460376). Passing requires restoring full-length ATG4B protein, normalizing membrane LC3ylation, and demonstrating completed autophagic flux (SQSTM1/p62, LC3-II +/- BafA1, insoluble pTDP-43 clearance, and MN survival; testing the Xie 2025/2026 protein ATG8ylation negative-feedback rival, PMID:41187061, PMID:41450159), with ATG4A/C/D paralog, CLN6/DOCK3/SNRNP200 off-target splicing, and N-terminal ~39 kDa immunoblot checks.\n"
                 "- Single-Neuron Cervical Alpha-MN Penetrance: Stage-(ii) partially nuclear-TDP-43-depleted / pre-inclusion surviving cervical (C3–C8) lamina IX alpha-MN ChAT + nuclear TDP-43 + duplex BaseScope ISH across <18–24 mo sALS vs SOD1/FUS-ALS negative-TDP controls (co-assaying ATG4B, CELF5, DN-05 PRUNE2, KCNQ2-DeltaE5, and tSTMN2) plus FACS RT-ddPCR confirms single-MN cryptic-exon penetrance."
@@ -34,6 +43,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 ("IT Steric SSO (Window #2 Lead, 0 <=1-mm)", "chr2:241668970-241668987(+) shifts 10 bp upstream of Torres ASO 3J, clearing spliced and 50bp-SS 1-mm flags (proposed IT route vs. IV Pip8b2)"),
             ],
             "trap_title": "MODALITY & BENCHMARK RATIONALE: Why Intrathecal 2'-MOE Window #2 Improves Off-Target Margins Over ASO 3J & Avoids ChEMBL Inhibitor Polarity",
+            "trap_short": "All 995 ChEMBL ATG4B records are inhibitors (0 activators). Torres 16-nt LNA ASO 3J carries 10 spliced 1-mm, 18 splice-site 1-mm, and 5 pLI>=0.96 off-target hits (PMID:39305312), while IV Pip8b2-PMO caused transient renal KIM-1 rise, favoring naked intrathecal 2'-MOE Window #2.",
             "trap_desc": "All 995 ChEMBL ATG4B records (CHEMBL1741221) are inhibitors (0/995 activators). In Torres et al. 2024 (PMID:39305312, PMC11416411 Table 3), unconjugated 16-nt 6-LNA/15-PS ASO 3J at chr2:241668980-241668995(+) (heuristic 6-LNA Tm ~80.1C, 1-mm ~74.1C) carries 10 spliced 1-mm hits (CLN6, DOCK3), 18 50bp-SS 1-mm hits, and 5 pLI>=0.96 CNS sequence hits. Separate IV 25-nt Pip8b2-ATG4B peptide-PMO caused transient Day-2 mouse urinary KIM-1 elevation, prompting empirical safety testing of naked IT 2'-MOE Window #2.",
         },
         "ev_matrix": {
@@ -69,30 +79,145 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("Het-pLoF Constraint & KO Context", "LOW", "gnomAD v4.1 MANE pLI = 2.08e-6, LOEUF = 0.851 (29/46.5 LoF; Open Targets / gnomAD v4.1.1 pLI = 3.35e-4, LOEUF = 0.699; Atg4b-/- mice otoconia defects PMID:20577052 & accelerated SOD1 ALS PMID:39305312)"),
             ("Dividing-Line Paralog Buffering", "LOW", "DepMap median Chronos = -0.031 in dividing lines (ATG4A/C/D buffer mitosis, but do not prevent CNS LC3ylation pathology)"),
             ("Proposed IT 2'-MOE vs IV Pip8b2-PMO", "GATE", "GTEx Cervical = 30.3 / BA9 = 41.8 TPM; naked IT 2'-MOE is proposed to mitigate systemic IV cationic Pip8b2-ATG4B 25-nt peptide-PMO transient Day-2 murine urinary KIM-1 exposure (PMID:39305312), requiring empirical IT safety testing"),
-            ("Head-to-Head vs ASO 3J Sequence Scan", "GATE", "Lead Window #2 Caution (sequence scan: mRNA 1-mm=0, 50bp-SS 1-mm=0, 25bp-SS 2-mm=2, 0 pLI flags vs. 16-nt 6-LNA ASO 3J mRNA 1-mm=10 incl. CLN6/DOCK3, 50bp-SS 0-mm=1, 50bp-SS 1-mm=18, 5 pLI flags). Expression-gated ENCODE eCLIP confirms native TARDBP repressor footprint overlap in K562/HepG2 (adult spinal MN threshold unproven), requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger) alongside empirical PS protein-binding/DRG screens (PMID:31036929; PMID:39460376) and Tian 2021 i3N KD lipid-peroxidation (+2.4435, p=0.00703, PMID:34031600)."),
+            ("Head-to-Head vs ASO 3J & Wild-Type eCLIP Guard", "GATE", "Window #2 clears all 1-mm spliced, 50bp-SS, and pLI>=0.96 off-targets of ASO 3J, but overlaps a native TARDBP eCLIP repressor footprint requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger)."),
             ("In Vivo & ASO 3J Directionality Proof", "LOW", "Torres et al. 2024 (PMID:39305312) proved Atg4b-KO accelerates SOD1 ALS and RNAiMAX-transfected 16-nt 6-LNA ASO 3J rescues canonical mRNA in TARDBP-KD HeLa cells"),
         ],
-        "struct_note": "Paired WT PDB 2CY7 (Sugawara et al. 2005, PMID:16183633) and H280A PDB 2Z0D (Satoo et al. 2009, PMID:19322194, Thr5–Gln354) align with rigid-core RMSD=0.646 Å (N-tail opening up to 48.41 Å; regulatory loop 259–262 up to 6.221 Å). Catalytic Cys74/Asp278/His280 sits 2.9 Å from LC3B Gly120, while Exon-10 Val319 truncation exposes 1,280.88 Å² (2CY7, 70.4% apolar) to 1,316.37 Å² (2Z0D, 72.6% apolar) of hydrophobic catalytic-core surface, deletes 73 intra-chain residue-pair contacts (<=4.0 Å) and 27 heavy-atom contacts (<=4.5 Å, min 2.7 Å) to LC3B Val89–Val91, and severs the disordered C-terminal FEIL LIR (UniProt Q9Y4P1 aa 388–391, PMID:28287329). Narrow dosage bell-curve sensitivity (PMID:15187094; PMID:18768752) favors endogenous steric splice rescue over viral overexpression.",
+        "safety_meta": {
+            "status": "Conditional Watch · eCLIP Counter-Screen",
+            "tone": "gate",
+            "bluf": "Population constraint is low (LOEUF 0.851) and Window #2 eliminates all four sequence off-target classes of Torres ASO 3J while avoiding IV peptide-PMO renal exposure. The central safety gate is a wild-type bystander splicing counter-screen across its overlapping native TARDBP footprint.",
+            "struct_bluf": "Paired wild-type (PDB 2CY7) and LC3B-bound (PDB 2Z0D) crystal structures align with 0.646 Å rigid-core RMSD. Cryptic Val319 truncation exposes 1,281-1,316 Å² of hydrophobic catalytic core, deletes 27 LC3B interface contacts, and severs the C-terminal FEIL LIR, favoring endogenous splice rescue over narrow-bell-curve viral overexpression.",
+            "struct_table": {
+                "caption": "ATG4B Crystal Structure & Val319 Truncation Impact (PDB 2CY7 / 2Z0D)",
+                "cols": ["Structural Feature", "Crystal Coordinate / Metric", "Effect of Exon-10a Truncation"],
+                "rows": [
+                    ["Rigid Catalytic Core", "PDB 2CY7 (WT) vs 2Z0D (H280A): 0.646 Å RMSD", "Catalytic Cys74/Asp278/His280 sits 2.9 Å from LC3B Gly120"],
+                    ["Hydrophobic Core Exposure", "Val319 cutoff (deletes aa 320-393)", "Exposes 1,280.88-1,316.37 Å² (70.4-72.6% apolar); loses 73 core pairs"],
+                    ["LC3B Binding & C-Term LIR", "2Z0D aa 320-354 + UniProt FEIL aa 388-391", "Deletes 27 LC3B Val89-Val91 contacts (<=4.5 Å) + FEIL LIR"],
+                ],
+            },
+            "audit_notes": [
+                ("Full ASO 3J vs. Window #2 Hybridization & Lipid-Peroxidation Metrics", "Lead Window #2 Caution (sequence scan: mRNA 1-mm=0, 50bp-SS 1-mm=0, 25bp-SS 2-mm=2, 0 pLI flags vs. 16-nt 6-LNA ASO 3J mRNA 1-mm=10 incl. CLN6/DOCK3, 50bp-SS 0-mm=1, 50bp-SS 1-mm=18, 5 pLI flags). Expression-gated ENCODE eCLIP confirms native TARDBP repressor footprint overlap in K562/HepG2 (adult spinal MN threshold unproven), requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger) alongside empirical PS protein-binding/DRG screens (PMID:31036929; PMID:39460376) and Tian 2021 i3N KD lipid-peroxidation (+2.4435, p=0.00703, PMID:34031600)."),
+            ],
+        },
+        "struct_note": "Paired WT PDB 2CY7 (Sugawara et al. 2005, PMID:16183633) and H280A PDB 2Z0D (Satoo et al. 2009, PMID:19322194, Thr5–Gln354) align with rigid-core RMSD=0.646 Å (N-tail opening up to 48.41 Å; regulatory loop 259–262 up to 6.221 Å). Catalytic Cys74/Asp278/His280 sits 2.9 Å from LC3B Gly120, while Exon-10 Val319 truncation exposes 1,280.88 Å² (2CY7, 70.4% apolar) to 1,316.37 Å² (2Z0D, 72.6% apolar) of hydrophobic catalytic-core surface. Truncation also deletes 73 intra-chain residue-pair contacts (<=4.0 Å) and 27 heavy-atom contacts (<=4.5 Å, min 2.7 Å) to LC3B Val89–Val91, and severs the disordered C-terminal FEIL LIR (UniProt Q9Y4P1 aa 388–391, PMID:28287329). Narrow dosage bell-curve sensitivity (PMID:15187094; PMID:18768752) favors endogenous steric splice rescue over viral overexpression.",
         "sections": [
-            ("Right Target: Causal Biology & Human Genetics", (
-                "- Cryptic Exon-10a & Translational Loss: ATG4B (ENSG00000168397, Q9Y4P1; gnomAD v4.1 MANE LOEUF = 0.851; Open Targets / gnomAD v4.1.1 LOEUF = 0.699) emerged as a top transcriptome-wide cryptic-splicing lead via cryptic Exon-10a inclusion (+0.243 dPSI, MAJIQ 'FDR'=1.16e-11; Ling et al. 2015 PMID:26250685; Torres et al. 2018 PMID:29912613; Newton et al. 2026 DOI:10.1186/s44477-025-00013-w) and Ribo-seq loss (-1.550 log2FC, adj. p=5.78e-6; Brown et al. 2022, PMID:35197628).\n"
-                "- Human sALS Cord Pathology & In Vivo Proof: Converges with sporadic ALS spinal-cord ATG4B depletion and insoluble membrane protein LC3ylation (Fig. 1c, 1e) plus in vivo proof that Atg4b loss accelerates motor neurodegeneration in mice (Torres et al. 2024, PMID:39305312; otoconia baseline phenotype Mariño et al. 2010 PMID:20577052)."
-            )),
-            ("Right Tissue: Human CNS Pathology & Assay Considerations", (
-                "- i3Neuron & Postmortem Proteomics: WTC11 NGN2 cortical i3Neuron TARDBP-KD proteomics confirmed ATG4B depletion (-1.183 log2FC, p=1.10e-7, adj. p=1.32e-5, Table S1; Kozareva et al. 2025, PMID:41256508, preprint) alongside GABARAP (-0.972, adj. p=1.01e-5) and GABARAPL2 (-0.475, adj. p=2.94e-4). In Table S15 reanalysis of Guise et al. 2024 staged single-LCM spinal MNs (PMID:38183652; 3 ALS / 75 cells, mean age 74.7 yr vs. 2 CTL / 25 cells, mean age 48.0 yr; cell-level), GABARAPL2 showed moderate depletion (-1.571, adj. p=6.14e-6), while C9-FTLD frontal cortex confirmed ATG4B depletion (-1.273 log2FC, p=3.68e-4, FDR=0.00600, Table S15).\n"
-                "- Cortical DIA, Compartment Decay & Spinal Transcriptomics: Spillman et al. 2026 C9-FTD frontal homogenate DIA showed nominal ATG4B reduction (-0.491 log2FC, p=0.0227, BH-FDR=0.148, n=20; PMID:42789089, PXD083082; no statistically significant synaptosomal difference detected), whereas Miedema et al. 2025 FTLD-TDP-C temporal cortex DIA bulk ATG4B was unchanged (log2FC=0.000, p=1.00, q=1.00) and Smeyers et al. 2025 basal cortical TBK1-KO iNeurons showed unchanged global ATG4B (+0.064, p=0.328; Ser316 undetected, PMID:41171761) despite canonical TBK1-substrate drops. Despite flat bulk cortical mRNA (p=0.738), Torres et al. 2024 (PMID:39305312) reported direct sporadic ALS spinal cord ATG4B loss and LC3ylation. Depth-filtered TDP-43-KD i3Neuron compartment RNA-seq (Dargan et al. 2025, GSE299341, PMID:40737092) confirms cytoplasmic and axonal depletion (Soma -0.522, p=8.26e-4; Neurite -0.617, p=7.78e-5) following non-depletion in sorted TDP-43-low homogeneous L2/3 LINC00507+ excitatory neurons (+0.223, paired p=0.149, exact sign-flip p=0.141 across n=8 QC-passing paired donors; Ruf et al. 2026, PMID:41803120). Independently, joint >=20-read gating in the Costa 2026 iPSC-neuron splicing dataset (Mendeley rd8kt4brt5.2) confirms pure iPSC motor-neuron-selective cryptic ATG4B splicing (inverting in astrocyte co-culture), and compartment proteomics (nucleo-cytoplasmic PXD063188 and spinal PXD055796) partition ATG4B into TDP-43/spinal protein depletion without confirmed aggregate capture.\n"
-                "- End-Stage Cord Attrition & Retention-Gate Watch Boundaries: In NYGC cervical cord (GSE153960, n=197), ATG4B drops in ALS-TDP (-0.164, p=0.0010; ALS-Ox p=1.14e-7) and tracks neuronal-mass-adjusted tSTMN2 (p=2.16e-6, 6.2% tail), complemented by Barretto lumbar ventral-horn Visium depletion (donor-level beta=-0.3064, p=0.00173, q=0.00984; neuron-adjusted p=0.00715) and high adult spinal cord expression (GTEx v10 31.932 TPM vs. KALRN 1.036 TPM). However, EALS-034 is held in Tier 2 under explicit Retention-Gate Watch because 6/8 postmortem neuronal cohorts are null and antemortem CSF detection is <50% reproducible (Trautwig DIA 4.6%, TMT 0%, NEALS 0%). Furthermore, human neuronal ASO protein and completed autophagic-flux rescue remain unexecuted (trailing KALRN cortical iNeuron rescue PMID:42234776 alongside DNAJB2), while Xie 2025 (PMID:41187061) and Xie 2026 (PMID:41450159) highlight protein ATG8ylation feedback requiring full-flux verification. Because 69.7% of non-cryptic neuronal genes remain negatively correlated with tSTMN2 in end-stage cord and small-n ALS-SOD1/FUS (n=9, adj p=0.270) is underpowered, single-neuron Stage-(ii) pre-inclusion cervical alpha-MN BaseScope ISH is decisive."
-            )),
-            ("Right Modality & Exposure: CNS PK/PD, Selectivity & Clinical Landscape", (
-                "- Why Small Molecules Fail: Although ATG4B carries IDG Tchem status via oncology screens, all 995 ChEMBL records (CHEMBL1741221) inhibit catalysis rather than rescuing Exon-10 Val319 truncation (PDB 2Z0D, PMID:19322194; Q9Y4P1 FEIL LIR, PMID:28287329; Kozareva et al. 2025, PMID:41256508, preprint).\n"
-                "- Published Rescue Constructs (Torres 2024): Zero specific ATG4B ASO patent families or clinical trials exist as of Dec 2026; Torres et al. 2024 (PMID:39305312, PMC11416411 Fig. 6 & Table 3) tested two preclinical constructs. First, unconjugated 16-nt 6-LNA/15-PS mixmer ASO 3J across the cryptic 5'SS at chr2:241668980-241668995(+) rescued canonical ATG4B mRNA in Lipofectamine RNAiMAX-transfected (5–100 nM) TARDBP-KD HeLa cells (Fig. 6c); second, systemic IV 25-nt peptide-PMO Pip8b2-ATG4B (10 mg/kg, Fig. 6a,b) reached mouse brain while causing transient Day-2 urinary KIM-1 elevation (normalized by Day 7).\n"
-                "- Head-to-Head Window #2 Off-Target & CLIP Profile: GENCODE v46 and GGGenome scanning shows 16-nt ASO 3J matches 10 spliced 1-mm genes (CLN6, DOCK3), 1 exact 0-mm <=50bp splice site, 18 1-mm <=50bp splice sites, 7 1-nt bulges, and 5 pLI>=0.96 constrained CNS genes (DOCK3, SNRNP200, PSMA5, KHDC4, SNU13; heuristic 6-LNA Tm ~80.1°C, 1-mm ~74.1°C) [MODEL_PRIOR]. By contrast, 18-bp intrathecal 2'-MOE Window #2 at chr2:241668970-241668987(+), shifted 10 bp upstream with an 8-bp cryptic 5'SS overlap at chr2:241668980-241668987(+) (UG=4, modeled 2'-MOE Tm ~67.2°C, mean 100-vertebrate phyloP=-0.03), reduces all four off-target hit classes to zero while proposing naked intrathecal CSF dosing for lower renal exposure. Both Kozareva neuronal TDP-43 CLIP parity (70-bp footprint at chr2:241668943-241669012, 6 entries, 10.1101/2025.09.29.679403, preprint) and expression-gated ENCODE eCLIP (K562/HepG2) confirm Window #2 overlaps a native TARDBP repressor footprint, requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger if wild-type bystander cryptic inclusion occurs in TDP-43-intact cells, with the adult spinal motor-neuron threshold unproven). Separately, Tian 2021 post-mitotic human i3Neuron CRISPRi knockdown (PMID:34031600) confirms ATG4B loss elevates neuronal lipid peroxidation (+2.4435, p=0.00703), supporting stoichiometric splice restoration over supraphysiologic overexpression.\n"
-                "- Full-Intron-10 MaxEntScan & WT AlphaGenome Polarity Check: Full-Intron-10 MaxEntScan confirms 0 proximal (<250 bp) downstream 5'SS donors >=5 bits (6 distal full-Intron-10 donors, 2 upstream cryptic-exon donors, 0 IPA PAS hexamers; AlphaGenome UG-ablated max cryptic PSI=0.575%, below the 5% calibration floor; in silico donor knockout yields a maximum downstream splice-donor probability of 0.00044). This screen excludes 4/4 cryptic 3'SS windows on WT splicing perturbation and confirms 5'SS Window #2 as lead. Because WT AlphaGenome v1 scores 1-nt DNA substitutions in TDP-43-intact context rather than 20-nt steric oligos (positive control Exon-10 5'SS knockout chr2:241668686 disrupts canonical splicing across 3/3 alternate alleles), it serves strictly as a WT safety guard: motor neurons, C1 spinal cord, and frontal cortex show 3/3 concordant canonical-enhancing shifts at shared cryptic 5'SS bases (chr2:241668986, 241668987, and 241668990, serving both LeafCutter acceptors at 241668782 and 241668875), while the Window #2 interior (241668979) stays WT-neutral."
-            )),
-            ("Right Patient: Stratification & Combination Positioning", (
-                "- Graded Human iPSC-MN Rescue: Extending Torres et al. 2024's HeLa mRNA rescue, graded (30%/60%/90%) TDP-43-CRISPRi human iPSC-MN microwalk testing (Window #2 vs Window #1 and ASO 3J benchmark, plus WT neuron UG=4 cis-eviction and Ca2+-oscillation/DRG checks, PMID:35166597, PMID:39460376) must confirm full-length ATG4B protein recovery and normalization of endogenous LC3ylation after controlling for ATG4A/C/D paralog buffering.\n"
-                "- Pre-Inclusion Cervical Alpha-MN Gate: ChAT + nuclear TDP-43 + duplex BaseScope splice-junction ISH in Stage-(ii) partially nuclear-TDP-43-depleted / pre-inclusion cervical (C3–C8) lamina IX alpha-MNs across <18–24 mo short-duration sALS vs SOD1/FUS-ALS negative-TDP controls (co-assaying ATG4B, CELF5, DN-05 PRUNE2, KCNQ2-DeltaE5, and tSTMN2 on the same tissue block) gates progression toward single-entity GLP IT tox. Exact Tier-2 IT-ASO stoichiometry confirms an 8.536:1 divalent-cation margin at 9 mg/5 mL, CpG=0 on lead Window #2, and 12/120 modeled Poisson NDEV dPCR assay scenarios clearing LoD>=95% (requiring >=5–10 mL pre-RT NDEV capture or bespoke PRM-MS)."
-            )),
+            {
+                "key": "target",
+                "num": "01",
+                "pillar": "Right Target",
+                "title": "Causal Biology & Human Genetics",
+                "status": "Strong · In Vivo Proof",
+                "tone": "strong",
+                "bluf": "TDP-43 depletion induces cryptic Exon-10a inclusion and deep translational loss of the autophagy protease ATG4B, converging with human sALS cord LC3ylation and accelerated mouse neurodegeneration on Atg4b knockout.",
+                "metrics": [
+                    ["i3Neuron Splicing", "Exon-10a dPSI = +0.243 (MAJIQ 1.16e-11)"],
+                    ["i3Neuron Ribo-seq", "-1.550 log2FC (adj. p=5.78e-6)"],
+                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.851 (gnomAD v4.1.1 0.699)"],
+                    ["In Vivo Directionality", "Atg4b-KO accelerates SOD1 ALS (Torres 2024)"],
+                ],
+                "bullets": [
+                    ("Cryptic Exon-10a & Translational Loss", "Nuclear TDP-43 depletion drives cryptic Exon-10a inclusion (+0.243 dPSI; PMID:26250685; PMID:29912613; DOI:10.1186/s44477-025-00013-w) and sharp Ribo-seq translational loss (-1.550 log2FC; PMID:35197628)."),
+                    ("Human Spinal Pathology & In Vivo Causality", "Sporadic ALS spinal cords show ATG4B depletion and insoluble membrane protein LC3ylation, while Atg4b deletion accelerates motor neurodegeneration in mice (Torres et al. 2024, PMID:39305312)."),
+                ],
+                "audit_notes": [
+                    ("Gene Identifiers & Baseline KO Phenotype", "ATG4B (ENSG00000168397, UniProt Q9Y4P1) has gnomAD v4.1 MANE LOEUF = 0.851 and Open Targets / gnomAD v4.1.1 LOEUF = 0.699. In Torres et al. 2024 (PMID:39305312), sALS spinal-cord ATG4B loss and LC3ylation appear in Fig. 1c and 1e. Baseline Atg4b-/- mice show vestibular otoconia defects (Mariño et al. 2010, PMID:20577052)."),
+                ],
+            },
+            {
+                "key": "tissue",
+                "num": "02",
+                "pillar": "Right Tissue & Exposure",
+                "title": "Human CNS Pathology & Conditional Evidence Watch",
+                "status": "Conditional Watch · 6/8 Cohorts Null",
+                "tone": "gate",
+                "bluf": "Spinal cord, ventral-horn spatial transcriptomics, and C9-FTLD proteomics confirm ATG4B depletion, but 6/8 postmortem neuronal cohorts are null, CSF detection sits below 50%, and human neuronal ASO rescue remains unexecuted.",
+                "metrics": [
+                    ["Ventral Horn Visium", "beta=-0.3064 (neuron-adj. p=0.00715)"],
+                    ["C9-FTLD / C9-FTD DIA", "-1.273 (FDR=0.006) / -0.491 (p=0.023)"],
+                    ["Evidence Watch Gap", "6/8 neuronal cohorts null · CSF <50%"],
+                    ["Spinal Cord Abundance", "GTEx v10 31.93 TPM (abundant spinal mRNA)"],
+                ],
+                "bullets": [
+                    ("Retained Spinal & Cortical Protein Signals", "ATG4B drops in TDP-43-KD i3Neuron proteomics (-1.183, adj. p=1.32e-5; PMID:41256508), C9-FTLD cortex (-1.273), C9-FTD homogenate (-0.491; PMID:42789089), NYGC cervical cord (-0.164 to -0.270), and Barretto lumbar ventral-horn Visium (neuron-adjusted p=0.00715)."),
+                    ("Compartmental Decay & Motor-Neuron Specificity", "Consistent with cytosolic NMD decay, sorted TDP-43-low L2/3 cortical nuclei stay flat (+0.223, p=0.149; PMID:41803120), whereas TDP-43-KD i3Neuron somata and neurites show steep loss (PMID:40737092). Pure iPSC motor neurons selectively express cryptic ATG4B splicing."),
+                    ("Why ATG4B Carries a Conditional Evidence Watch", "EALS-034 carries a Conditional Evidence Watch because 6/8 postmortem neuronal cohorts are null and antemortem CSF detection sits below 50% (Trautwig DIA 4.6%, TMT 0%, NEALS 0%). Human neuronal ASO protein and autophagic-flux rescue also remain unexecuted against the Xie 2025/2026 ATG8ylation rival (PMID:41187061; PMID:41450159)."),
+                ],
+                "tables": [
+                    {
+                        "caption": "Human CNS Proteomics & Transcriptomics Concordance",
+                        "cols": ["Cohort / Study", "Compartment", "Effect & Significance", "Key Boundary / Caveat"],
+                        "rows": [
+                            ["Kozareva 2025 (PMID:41256508)", "i3N / C9-FTLD DIA", "-1.183 (FDR=1.3e-5) / -1.273 (FDR=0.006)", "GABARAP -0.972 & GABARAPL2 -0.475 co-drop"],
+                            ["Spillman 2026 (PMID:42789089)", "C9-FTD Homogenate DIA (n=20)", "-0.491 log2FC (p=0.0227, FDR=0.148)", "PXD083082; synaptosomes not significant"],
+                            ["Miedema & Smeyers", "FTLD-TDP-C / TBK1-KO iN", "0.000 (p=1.00) / +0.064 (p=0.328)", "PMID:41171761 Ser316 undetected; flat bulk"],
+                            ["Dargan 2025 (GSE299341)", "i3Neuron Soma / Neurite", "Soma -0.522 / Neurite -0.617", "p=8.26e-4 / p=7.78e-5; post-export decay"],
+                            ["NYGC & Barretto Visium", "Cervical / Lumbar VH", "ALS-TDP -0.164 · VH -0.3064 (q=0.0098)", "GSE153960 tSTMN2 p=2.16e-6; 69.7% non-CE also drop"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Guise LCM, Costa Co-Culture & End-Stage Cord Confounding", "In Guise et al. 2024 single-LCM spinal MNs (PMID:38183652; Table S15, 3 ALS / 75 cells age 74.7 yr vs 2 CTL / 25 cells age 48.0 yr, cell-level), GABARAPL2 dropped -1.571 (adj. p=6.14e-6). Bulk cortical mRNA is flat (p=0.738) despite direct sALS cord protein loss (PMID:39305312). Ruf et al. 2026 (PMID:41803120, n=8 paired LINC00507+ donors) gave exact sign-flip p=0.141. Costa 2026 (Mendeley rd8kt4brt5.2, >=20-read gating) confirmed pure iPSC-MN cryptic splicing that inverts in astrocyte co-culture. Compartment proteomics (PXD063188, PXD055796) partition ATG4B into TDP-43/spinal loss without aggregate capture. In NYGC cervical cord (n=197), ALS-Ox p=1.14e-7 and neuronal-adjusted tSTMN2 p=2.16e-6 (6.2% tail), while small-n ALS-SOD1/FUS (n=9, adj. p=0.270) is underpowered and KALRN leads cortical iNeuron rescue (PMID:42234776 alongside DNAJB2)."),
+                ],
+            },
+            {
+                "key": "modality",
+                "num": "04",
+                "pillar": "Right Modality & Exposure",
+                "title": "Steric SSO Window #2, ASO 3J Comparison & Wild-Type eCLIP Guard",
+                "status": "Conditional Watch · eCLIP Counter-Screen",
+                "tone": "gate",
+                "bluf": "Small molecules all inhibit ATG4B, while intrathecal 2'-MOE Window #2 clears all four sequence off-target classes of Torres ASO 3J but overlaps a native TARDBP footprint requiring a wild-type bystander counter-screen.",
+                "metrics": [
+                    ["Small Molecules", "0/995 ChEMBL activators (all inhibitors)"],
+                    ["Clinical / Patent ASOs", "0 clinical trials or patents (as of Dec 2026)"],
+                    ["Off-Target vs ASO 3J", "0 vs 10 mRNA, 18 SS, 7 bulge, 5 pLI"],
+                    ["Native TARDBP Guard", "CLIP + ENCODE eCLIP WT counter-screen"],
+                ],
+                "bullets": [
+                    ("Why Small Molecules Fail", "All 995 ChEMBL ATG4B compounds (CHEMBL1741221) inhibit catalysis rather than restoring the excised C-terminal LC3B binding patch (PDB 2Z0D; PMID:19322194) and FEIL LIR motif (PMID:28287329; PMID:41256508). Post-mitotic i3Neuron CRISPRi confirms ATG4B loss elevates lipid peroxidation (+2.4435, p=0.00703; PMID:34031600)."),
+                    ("Superior Sequence Selectivity Over Torres ASO 3J", "Shifting 18-bp intrathecal 2'-MOE Window #2 10 bp upstream of Torres 2024 16-nt LNA ASO 3J (PMID:39305312) eliminates off-target hits across spliced mRNA, 50bp splice sites, bulges, and constrained pLI>=0.96 genes. The intrathecal route also avoids systemic IV Pip8b2-PMO transient renal injury (urinary KIM-1 elevation)."),
+                    ("Native TARDBP Footprint Requires Wild-Type Bystander Testing", "Both Kozareva neuronal TDP-43 CLIP (70-bp footprint) and expression-gated ENCODE eCLIP (K562/HepG2) confirm Window #2 overlaps a native TARDBP repressor site. Advancing requires a formal wild-type bystander splicing and cis-5'SS shunting counter-screen in TDP-43-intact neurons."),
+                ],
+                "tables": [
+                    {
+                        "caption": "ATG4B Oligonucleotide Construct Comparison",
+                        "cols": ["Construct", "Chemistry & Route", "Evidence Level", "Off-Target / Safety Profile"],
+                        "rows": [
+                            ["Lead Window #2", "18-bp IT 2'-MOE (UG=4, Tm ~67.2C)", "In silico lead (0 neuronal rescue yet)", "0 mRNA/SS/bulge/pLI hits; overlaps native TARDBP CLIP/eCLIP"],
+                            ["Torres ASO 3J (PMID:39305312)", "16-nt 6-LNA/15-PS mixmer", "HeLa RNAiMAX mRNA rescue (5-100 nM)", "10 mRNA 1-mm (CLN6, DOCK3), 18 50bp-SS, 7 bulge, 5 pLI>=0.96"],
+                            ["Pip8b2-ATG4B (PMID:39305312)", "25-nt IV peptide-PMO (10 mg/kg)", "Mouse brain delivery (Fig. 6a,b)", "Transient Day-2 urinary KIM-1 elevation (normalized Day 7)"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Coordinates, Off-Target Gene List & CLIP Boundaries", "Torres et al. 2024 (PMC11416411 Fig. 6 & Table 3) targeted chr2:241668980-241668995(+), with heuristic 6-LNA Tm ~80.1C and 1-mm ~74.1C [MODEL_PRIOR], hitting 1 exact 0-mm <=50bp splice site and 5 pLI>=0.96 CNS genes (DOCK3, SNRNP200, PSMA5, KHDC4, SNU13). Lead Window #2 sits at chr2:241668970-241668987(+) with an 8-bp cryptic 5'SS overlap at chr2:241668980-241668987(+) (mean 100-vertebrate phyloP=-0.03), overlapping Kozareva's 70-bp neuronal TDP-43 CLIP footprint at chr2:241668943-241669012 (6 entries, 10.1101/2025.09.29.679403, preprint). Adult spinal MN native-repressor eviction threshold remains unproven and serves as an explicit retention watch."),
+                    ("Full-Intron-10 MaxEntScan & WT AlphaGenome Polarity Guard", "Full-Intron-10 MaxEntScan confirms 0 proximal (<250 bp) downstream 5'SS donors >=5 bits (6 distal donors, 2 upstream cryptic-exon donors, 0 IPA PAS hexamers). AlphaGenome UG-ablated max cryptic PSI is 0.575% (below 5% calibration floor) and donor knockout yields max downstream donor probability 0.00044, excluding 4/4 cryptic 3'SS windows. Used strictly as a TDP-43-intact 1-nt WT safety guard, positive control Exon-10 5'SS chr2:241668686 disrupts canonical splicing across 3/3 alleles. Motor neurons, C1 cord, and frontal cortex show 3/3 canonical-enhancing shifts at cryptic 5'SS bases chr2:241668986, 241668987, and 241668990 (serving LeafCutter acceptors 241668782 and 241668875), while Window #2 interior 241668979 stays WT-neutral."),
+                ],
+            },
+            {
+                "key": "patient",
+                "num": "05",
+                "pillar": "Right Patient",
+                "title": "Preclinical Translation Gate & Cervical Alpha-MN Penetrance",
+                "status": "Preclinical Gate First",
+                "tone": "gate",
+                "bluf": "Two decisive preclinical gates precede clinical patient stratification: full human iPSC-MN protein and autophagic-flux rescue plus Stage-(ii) pre-inclusion cervical alpha-MN BaseScope penetrance.",
+                "metrics": [
+                    ["Gate 1 · Human iPSC-MN", "30%, 60%, and 90% KD protein + LC3 flux"],
+                    ["Gate 2 · Human Cord ISH", "Stage-(ii) cervical lamina IX alpha-MNs"],
+                    ["Lead Window #2 CpG", "CpG = 0 (unmethylated backbone)"],
+                    ["CSF PD Limitation", "Requires pre-RT NDEV or bespoke PRM-MS"],
+                ],
+                "bullets": [
+                    ("Graded Human iPSC-MN Protein & Flux Rescue", "Extending Torres 2024 HeLa mRNA rescue, graded 30%, 60%, and 90% TDP-43-CRISPRi human iPSC-MN microwalks compare Window #2, Window #1, and ASO 3J. Passing requires full-length ATG4B protein recovery, LC3ylation normalization after ATG4A/C/D controls, and WT UG=4 neuron safety (PMID:35166597; PMID:39460376)."),
+                    ("Pre-Inclusion Cervical Alpha-MN Penetrance Gate", "Progression to GLP IT toxicology requires duplex BaseScope splice-junction ISH paired with ChAT and nuclear TDP-43 in Stage-(ii) cervical (C3-C8) lamina IX alpha-MNs. Short-duration (<18-24 mo) sALS blocks versus SOD1/FUS-ALS controls co-assay ATG4B, CELF5, EALS-038 PRUNE2, KCNQ2-DeltaE5, and tSTMN2."),
+                ],
+                "audit_notes": [
+                    ("ATG4B-Specific CpG & Biofluid PD Notes", "Window #2 carries CpG=0 (shared intrathecal stoichiometry and Poisson NDEV limits are detailed in the Shared Platform Priors drawer below). Because untargeted CSF ATG4B sits below 50% detection, Phase 1b PD requires >=5-10 mL pre-RT NDEV capture or bespoke PRM-MS."),
+                ],
+                "platform_priors": "it_moe_multiplex",
+            },
         ],
     },
     "DN-04": {
@@ -108,6 +233,16 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("Off-Target & 18-nt EJC", "Window #1 Caution (0 protein-coding <=1-mm/wobble/25bp-SS hits; 1 lncRNA ENSG00000257060 18-mer 697 bp distant); conditional 108-nt codon-30 premature stop sits 18 nt (<50 nt) from the cryptic-exon–Exon 6 junction"),
         ],
         "verdict_box": {
+            "exec_bluf": "Neuron-restricted RNA-binding factor CELF5 (pLI 1.00) shows NMD-sensitive TDP-43 cryptic splicing (24.8% to 44.6%), predicted RRM2 loss, and patient motor-neuron cluster shifts (Bye 2025 clu_25763_+, exact junction unmapped). Because its conditional stop codon sits 18 nt from Exon 6, endogenous Exon 1-7+ long-read phasing is required before steric splice-rescue testing.",
+            "pass_short": [
+                ("Patient Cluster Mapping & Endogenous Rescue", "Test Window #1 versus Window #2 in Australian ID-MND sALS patient iPSC-MNs to resolve unlocalized cluster clu_25763_+ and achieve >=70% cryptic suppression on endogenous multi-exon transcripts."),
+                ("Exon 1-7+ Long-Read Phasing & Protein", "Verify via Nanopore or Iso-Seq (>=1,000-5,000 reads) that Exon-5 skipping stays <1-2%, 98-bp micro-intron retention returns to <=WT baseline (~2.8%), upstream 3225618-3244124 is resolved, and CELF5 protein recovers."),
+                ("Early Cervical Alpha-MN Penetrance", "Confirm cryptic CELF5 splicing by duplex BaseScope ISH in early pre-inclusion (partially TDP-43-depleted) cervical C3-C8 alpha-MNs (<18-24 mo sALS vs SOD1/FUS controls)."),
+            ],
+            "kill_short": [
+                ("Exon-5 Skip, Micro-Intron, or Upstream Block", "Canonical Exon-5 skipping >5%, post-SSO 98-bp micro-intron rise >5% over WT, or unrescued upstream 3' acceptor blocking >50% protein recovery."),
+                ("No Patient Overlap, Toxicity, or Null ISH", "Absent cryptic junction in sALS patient iPSC-MNs, acute neuron Ca2+/DRG toxicity, or null cervical alpha-MN BaseScope ISH."),
+            ],
             "pass_gate": (
                 "- Patient iPSC-MN Cluster Resolution & Endogenous Rescue: Test SSO Window #1 versus Window #2 (plus a 10-oligo distal CE 5'SS microwalk and Ca2+/Mg2+-formulated Ca2+-oscillation/DRG safety screens) in Australian ID-MND Bye sALS patient iPSC-MNs (PMID:41286450). Determine whether this cryptic junction accounts for unlocalized LeafCutter cluster clu_25763_+ (Bye 2025 Supplementary Table 6 lacks coordinates), testing the conditional 108-bp chr19:3278209-3278316(+) model alongside the Brown et al. 2022 i3Neuron 107-nt donor-exit junction (3278316-3281199, PMID:35197628) and Faura 2025's 267-aa upstream acceptor model. Passing requires >=70% suppression on endogenous multi-exon transcripts: for the specified conditional 108-nt transcript, 3-exon Exon5–CE–Exon6 minigenes score primary splice %PSI choice but evade canonical EJC-NMD because calculated codon-30 premature stop sits 18 nt upstream of the cryptic-exon–Exon 6 junction (<50–55 nt rule, PMID:9671053).\n"
                 "- Long-Read Multi-Exon Phasing & Protein Recovery: Single-molecule Exon 1–7+ Oxford Nanopore or Iso-Seq sequencing (>=1,000–5,000 reads, resolving unphased upstream novel 3'-acceptor junction 3225618-3244124 dPSI=+0.1218 vs. CE dPSI=+0.3471) must show canonical Exon-5 skipping <1–2% LOQ, restoration of 98-bp frameshifting micro-intron retention (~2.8% WT to 18.2% TDP-43 KD) to <=WT baseline, and CELF5 protein recovery.\n"
@@ -128,6 +263,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 ("20-bp Distal CE 5'SS SSO (Window #1 Lead)", "chr19:3278299-3278318(+) (inside WO2023237638 SEQ ID 463); Exon 1–7+ Oxford Nanopore resolves multi-junction local splicing phasing"),
             ],
             "trap_title": "CONDITIONAL 5'-ACCEPTOR PHASING & 18-NT EJC RULE: Multi-Junction Denominators & Minigene Caveat",
+            "trap_short": "Under the conditional 108-nt frame, the codon-30 stop sits 18 nt upstream of Exon 6 (<50-55 nt EJC rule; PMID:9671053), so 3-exon minigenes evade NMD even though endogenous NMD block lifts cryptic PSI from 24.8% to 44.6% (PMID:40672339). Multi-junction phasing requires Exon 1-7+ long-read sequencing.",
             "trap_desc": "Under the conditional 108-nt Exon 5–CE–Exon 6 frame, codon-30 premature stop sits 18 nt upstream of the cryptic-exon–Exon 6 junction (<50–55 nt EJC rule, PMID:9671053), so 3-exon minigenes score splice %PSI but evade EJC-NMD even though endogenous NMD block lifts CE from 24.8% to 44.6% (PMID:40672339). Brown et al. 2022 i3Neuron junctions (107-nt donor-exit 3278316-3281199 +0.3471; upstream novel 3'-acceptor junction 3225618-3244124 +0.1218; cf. Faura 2025 267-aa model) require long-read phasing.",
         },
         "ev_matrix": {
@@ -169,27 +305,128 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("GENCODE v46 Reference Hybridization", "GATE", "20-bp Window #1 Caution (zero protein-coding <=1-mm/wobble/25bp-SS hits, 0 bp from splice boundary; 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant); empirical PS protein-binding & DRG screens required (PMID:31036929; PMID:39460376)"),
             ("Long-Read Phasing & Endogenous EJC Gate", "GATE", "Exon 1-7+ Nanopore (>=1,000-5,000x; 3-exon minigenes score %PSI only, not EJC-NMD) verifies <1-2% Exon-5 skip, <=WT 98-bp retention (~2.8%), & upstream 3225618-3244124 phasing"),
         ],
-        "struct_note": "Structural modeling pairs AF-Q8N6W0-F1-v6 with paralogous CELF1 crystal homolog PDB 3NMR (Teplova et al. 2010, PMID:20947024, CELF1 RRM1–RRM2:UGUU; no experimental CELF5 RRM2 structure exists). RRM1 (aa 46–121, pLDDT=91.8) and RRM2 (aa 134–214, pLDDT=90.9) make 0 inter-domain contacts <=4.5A (cross-PAE 21.3A). Under the conditional 108-nt Exon 5–CE–Exon 6 frame, Exon-5 Pro201 truncation (230 aa, vs. 267-aa prediction under alternative upstream 5' acceptor usage in Faura et al. 2025, DOI:10.1007/s00401-025-02901-7) excises RRM2 beta-4 (aa 202–214) and RRM3, severing 5 anti-parallel beta4–beta1 backbone H-bonds (<=3.5A), 44 core packing pairs, and 6/17 projected UGUU-contacting RRM2 residues mapped onto CELF1 3NMR, pointing to primary LoF plus unfolded RRM2 (aa 134–201)+29aa chaperone burden rather than competitive RNA dominant-negativity.",
+        "safety_meta": {
+            "status": "Partial · Phasing & Exon-5 Gate",
+            "tone": "gate",
+            "bluf": "CELF5 is strictly constrained (pLI 1.00) and 6.18x CNS-enriched (Heart/Liver <0.2 TPM). Window #1 carries zero protein-coding off-targets (1 distant lncRNA 18-mer), making endogenous Exon 1-7+ long-read phasing (<1-2% canonical Exon-5 skip) the decisive safety gate.",
+            "struct_bluf": "AlphaFold AF-Q8N6W0-F1-v6 paired with paralogous CELF1 crystal PDB 3NMR (no experimental CELF5 structure exists) shows RRM1 and RRM2 are structurally uncoupled (cross-PAE 21.3 Å). Conditional Exon-5 Pro201 truncation severs RRM2 beta-4 and 6/17 projected UGUU contacts, indicating primary loss of function rather than competitive dominant-negativity.",
+            "struct_table": {
+                "caption": "CELF5 AlphaFold / Paralog CELF1 (PDB 3NMR) RRM2 Truncation Model",
+                "cols": ["Domain / Model", "Confidence / Homolog", "Effect of Conditional Pro201 Cut"],
+                "rows": [
+                    ["RRM1 (aa 46-121)", "AF-Q8N6W0 pLDDT 91.8", "0 contacts <=4.5 Å with RRM2 (cross-PAE 21.3 Å); remains uncoupled"],
+                    ["RRM2 (aa 134-214)", "AF pLDDT 90.9 · CELF1 3NMR", "Excises beta-4 (aa 202-214): severs 5 beta4-beta1 H-bonds & 44 core pairs"],
+                    ["RNA Recognition & RRM3", "CELF1 3NMR UGUU mapping", "Deletes 6/17 projected UGUU contacts + full RRM3 (primary LoF + chaperone load)"],
+                ],
+            },
+        },
+        "struct_note": "Structural modeling pairs AF-Q8N6W0-F1-v6 with paralogous CELF1 crystal homolog PDB 3NMR (Teplova et al. 2010, PMID:20947024, CELF1 RRM1–RRM2:UGUU; no experimental CELF5 RRM2 structure exists). RRM1 (aa 46–121, pLDDT=91.8) and RRM2 (aa 134–214, pLDDT=90.9) make 0 inter-domain contacts <=4.5A (cross-PAE 21.3A). Under the conditional 108-nt Exon 5–CE–Exon 6 frame, Exon-5 Pro201 truncation (230 aa, vs. 267-aa prediction under alternative upstream 5' acceptor usage in Faura et al. 2025, DOI:10.1007/s00401-025-02901-7) excises RRM2 beta-4 (aa 202–214) and RRM3. This severs 5 anti-parallel beta4–beta1 backbone H-bonds (<=3.5A), 44 core packing pairs, and 6/17 projected UGUU-contacting RRM2 residues mapped onto CELF1 3NMR, pointing to primary LoF plus unfolded RRM2 (aa 134–201)+29aa chaperone burden rather than competitive RNA dominant-negativity.",
         "sections": [
-            ("Right Target: Causal Biology & Human Genetics", (
-                "- Constrained Neuronal Splicing Regulator: CELF5 (ENSG00000161082, HGNC:14058, Q8N6W0; gnomAD v4.1 MANE pLI=1.00, LOEUF=0.248, 6/47.7 LoF; Open Targets / gnomAD v4.1.1 LOEUF=0.216, 6/54.9) was first identified as a murine Tdp-43 cryptic-splicing target by Fratta et al. 2018 (PMID:29764981) and validated in human TDP-43-depleted i3Neurons via cryptic-peptide MS and Western blot by Seddighi et al. 2024 (PMID:38277467).\n"
-                "- Patient iPSC-MN Cluster Signal (Unresolved Coordinates): Differential splicing at CELF5 is detected in unperturbed Australian ID-MND sporadic ALS patient iPSC-MNs (distinct from US Answer ALS) at LeafCutter cluster clu_25763_+ (loglr=12.45, adj. p=0.00904 across N=77: 65 sALS vs. 12 control at Day 49, without bulk nuclear TDP-43 IF depletion P=0.990; Bye et al. 2025, PMID:41286450, DOI:10.1038/s41593-025-02118-7). Bye 2025 Supplementary Table 6 omits genomic coordinates and raw BAMs sit on controlled-access EGA, requiring RT-PCR or Nanopore junction confirmation.\n"
-                "- Human Postmortem & NMD Replication: Postmortem replication spans ALS lumbar cord and motor cortex cryptic junction RT-qPCR (Newton et al. 2026, DOI:10.1186/s44477-025-00013-w) and ALS cortex/cord Western blot (Liu et al. Mar 2026 University of Michigan RNA Symposium, Poster 28). In cell-type-adjusted Mayo FTLD-TDP frontal cortex LeafCutter (Faura et al. 2025, PMID:40478310, DOI:10.1007/s00401-025-02901-7), CELF5 is the sole TDP-43 splicing target (1 of 14) surviving at its exact locus as a cryptic splicing event (Type A |dPSI|=0.0751, adj. p=0.0351 vs. pooled 0.0305; healthy sorted-nuclei FANS Iso-Seq 10.5281/zenodo.20301473 detected in 1 of 4 neuronal and 0 of 4 glial populations). In human i3Neurons, TDP-43 loss reduces CELF5 RNA-seq (-0.887 log2FC, 54.1% residual) and Ribo-seq (-1.375 log2FC, 38.6% residual, adj. p=5.65e-7; Brown et al. 2022, PMID:35197628; Humphrey et al. 2023, PMID:36482247), while NMD inhibition lifts cryptic inclusion from 24.8% to 44.6% (FDR=0.0235; Zeng et al. 2025, PMID:40672339, PMC12265704 Fig. 2b / Table S8, preprint)."
-            )),
-            ("Right Tissue: Human CNS Pathology & Assay Considerations", (
-                "- i3Neuron Compartment Decay vs Bulk Cortical Proteomics: Kozareva et al. 2025 (PMID:41256508, Table S1, preprint) quantified WTC11 NGN2 cortical i3Neuron TARDBP-KD CELF5 protein depletion (-1.716 log2FC, -69.6%, p=7.27e-4, adj. p=0.00874). Depth-filtered TDP-43-KD i3Neuron compartments mirror this drop (Soma -0.979, p=1.53e-7; Neurite -0.588, p=1.85e-4; Dargan et al. 2025, GSE299341, PMID:40737092), whereas sorted homogeneous L2/3 excitatory neurons (LINC00507+ subtype) show nuclear non-depletion (+0.042, paired p=0.723, exact sign-flip p=0.703 across n=8 QC-passing paired donors; Ruf et al. 2026, PMID:41803120). In Spillman et al. 2026 C9-FTD frontal cortex DIA proteomics (PMID:42789089, PXD083082), CELF5 isoforms (Q8N6W0) showed no statistically significant difference (synaptosome log2FC=-0.083, p=0.616, adj. p=0.834; homogenate log2FC=-0.055, p=0.720, adj. p=0.870, n=20), and CELF5 was undetected in Miedema et al. 2025 FTLD-TDP-C temporal cortex DIA. In rapid-autopsy non-FTD sALS RNA-seq (GSE315777, Cropper et al. 2026, PMID:42141072; 10 donors, 0 healthy controls), CELF5 shows only a nominal medulla bulbar contrast (0/46 portfolio genes pass powered genome-wide FDR), while SH-SY5Y E-MTAB-15653 confirms cytosolic NMD clearance.\n"
-                "- Cortical snRNA & Spinal tSTMN2 Coupling: Motor cortex BA4 excitatory neurons show nominal downregulation (-0.768 log2FC, p=0.0133, BH-FDR=0.1357; Pineda et al. 2024, PMID:38521060). Across NYGC ALS-TDP spinal cords (GSE153960), neuronal-mass-residualized CELF5 exhibits the tightest tSTMN2 coupling in the 9-gene cryptic-splicing panel (cervical p=2.02e-8, 1.90% tail; lumbar p=2.54e-11, 0.14% tail), though 70.4% of non-cryptic neuronal genes remain negatively correlated with tSTMN2 in end-stage lumbar cord, making Stage-(ii) cervical alpha-MN BaseScope ISH decisive.\n"
-                "- Structural RRM2 Consequence: Under the conditional 108-nt Exon 5–CE–Exon 6 frame (AF-Q8N6W0-F1 + CELF1 homolog PDB 3NMR, PMID:20947024), truncation after Pro201 (230 aa) severs 5 beta4–beta1 backbone H-bonds and 6/17 projected RRM2 UGUU contacts while leaving RRM1 (0 inter-domain contacts, cross-PAE 21.3 Å) uncoupled, indicating primary loss-of-function rather than competitive RNA dominant-negativity."
-            )),
-            ("Right Modality & Exposure: CNS PK/PD, Selectivity & Clinical Landscape", (
-                "- Patent Coordinates & Synthetic SSO Positioning: CELF5 is an unliganded IDG Tbio RBP with zero clinical compounds and zero published wet-lab splice-switching rescue examples as of Dec 2026. UCL/King's modified U7 snRNA patent (WO2023237638A1 / US20250354145A1) claims the CELF5 cryptic exon (SEQ ID NO: 451) and a 40-nt donor splice-site region (SEQ ID NO: 463 at chr19:3278299-3278338 plus strand, without CELF5 wet-lab data) overlapping 20/20 bases of Window #1 and 18/18 bases of Window #2, while UCSD's dual U7smOPT preprint (PMID:41573891, preprint) tested STMN2+UNC13A only (cf. Roche US20220033818A1). Reversible intrathecal 20-bp 2'-O-MOE steric SSO Window #1 at chr19:3278299-3278318(+) (Caution: zero protein-coding <=1-mm/wobble/25bp-SS hits, 0 bp from splice boundary, 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant) offers a modality-differentiated preclinical candidate without AAV DRG liabilities.\n"
-                "- Multi-LSV Phasing & 18-nt EJC Rule: In Brown et al. 2022 MAJIQ local splicing variations, three events belong to distinct local LSV denominators. The CE donor junction chr19:3278316-3281199 (107-nt exit row, dPSI=+0.3471) shows knockdown PSI=0.367 versus canonical 3278110-3281199 knockdown PSI=0.546 in the donor LSV and 0.633 in the acceptor LSV. Meanwhile, the adjacent 98-bp micro-intron 3278111-3278208 rises from ~2.8% WT to 18.2% KD, and an upstream novel 3'-acceptor junction (chr19:3225618-3244124) increases by dPSI=+0.1218 (knockdown PSI=0.149, MAJIQ 'FDR'=3.67e-7, without annotated intron-retention boundaries; cf. Faura 2025's 267-aa model). Resolving phasing therefore requires endogenous Exon 1–7+ Oxford Nanopore or Iso-Seq sequencing (>=1,000–5,000x depth) plus UPF1/cycloheximide NMD controls. Under the conditional 108-bp transcript, the codon-30 PTC sits 18 nt upstream of CE–Exon 6 (<50–55 nt canonical EJC rule, PMID:9671053), so 3-exon minigenes lacking Exon 7 evade NMD; in endogenous multi-exon CELF5 transcripts, however, the next downstream Exon 6–7 junction lies 165 nt past the PTC (18 + 147 nt > 50–55 nt), triggering canonical EJC-dependent NMD.\n"
-                "- WT AlphaGenome v1 Polarity Check: Used solely as a WT TDP-43-intact 1-nt canonical-safety guard (positive control Exon-5 5'SS knockout chr19:3278111 disrupts canonical splicing across 3/3 alternate alleles), AlphaGenome shows 3/3 concordant canonical-enhancing shifts at cryptic 5'SS bases chr19:3278317, 3278318, and 3278321 (overlapping +1/+2 bases of lead Window #1). It also separates Brown 2022 cryptic 3'SS AG acceptors into WT-neutral chr19:3278211-3278212 versus a single-allele newly created splice-site artifact at chr19:3278229-3278230."
-            )),
-            ("Right Patient: Stratification & Combination Positioning", (
-                "- Why Bulk Frontal & Small-N Cord Are Insufficient: Spillman C9-FTD cortical homogenate and synaptosome DIA (PMID:42789089, CELF5 Q8N6W0 isoforms: adj. p=0.870 & 0.834) showed no statistically significant bulk frontal difference, and small-n spinal ALS-SOD1/FUS (n=9, adj p=0.86) is underpowered to separate pan-motor neuronal attrition from TDP-43 NMD in bulk cord.\n"
-                "- Decisive Validation Gate: ChAT + nuclear TDP-43 + duplex BaseScope splice-junction ISH in Stage-(ii) pre-inclusion cervical (C3–C8) lamina IX alpha-MNs across <18–24 mo sALS vs SOD1/FUS-ALS controls paired with endogenous Exon 1–7+ Nanopore phasing in ID-MND sALS patient iPSC-MNs."
-            )),
+            {
+                "key": "target",
+                "num": "01",
+                "pillar": "Right Target",
+                "title": "Causal Biology, Patient Cluster & NMD Replication",
+                "status": "Partial · Coordinate Gate",
+                "tone": "partial",
+                "bluf": "CELF5 is a strongly constrained neuronal splicing regulator (pLI=1.00) with cryptic splicing replicated in unperturbed sALS patient iPSC-MNs, postmortem ALS cord/cortex, and Mayo FTLD-TDP, pending exact junction coordinate confirmation.",
+                "metrics": [
+                    ["Human Constraint", "gnomAD v4.1 pLI=1.00, LOEUF=0.248"],
+                    ["sALS iPSC-MN Cluster", "Bye clu_25763_+ adj. p=0.00904 (N=77)"],
+                    ["Mayo FTLD-TDP Sole Hit", "1/14 cryptic targets (Type A adj. p=0.035)"],
+                    ["Endogenous NMD Proof", "PSI 24.8% to 44.6% on NMD block"],
+                ],
+                "bullets": [
+                    ("Constrained Neuronal RNA-Binding Target", "CELF5 (ENSG00000161082, HGNC:14058; gnomAD v4.1 LOEUF=0.248) was discovered as a Tdp-43 cryptic target (PMID:29764981) and confirmed in human TDP-43-depleted i3Neurons via cryptic-peptide MS and Western blot (PMID:38277467)."),
+                    ("Unperturbed sALS Patient iPSC-MN Cluster Signal", "Australian ID-MND sporadic ALS patient iPSC-MNs (N=77: 65 sALS vs 12 control) show differential CELF5 splicing at LeafCutter cluster clu_25763_+ (adj. p=0.00904; PMID:41286450). Because Supplementary Table 6 omits coordinates and raw BAMs sit on EGA, junction RT-PCR or Nanopore confirmation is mandatory."),
+                    ("Postmortem Cord/FTLD & Endogenous NMD Replication", "Cryptic CELF5 replicates by ALS cord/BA4 RT-qPCR (DOI:10.1186/s44477-025-00013-w), ALS Western blot (poster; see audit notes), and Mayo FTLD-TDP LeafCutter as the sole surviving locus among 14 TDP-43 targets (PMID:40478310). NMD inhibition lifts cryptic inclusion from 24.8% to 44.6% (PMID:40672339)."),
+                ],
+                "audit_notes": [
+                    ("Exact Patient Cluster, Mayo FTLD & i3Neuron Ribo-seq Statistics", "gnomAD v4.1 MANE reports 6/47.7 LoF (Open Targets / gnomAD v4.1.1 LOEUF=0.216, 6/54.9). Bye et al. 2025 (PMID:41286450, DOI:10.1038/s41593-025-02118-7; distinct from US Answer ALS) measured Day-49 loglr=12.45 without bulk nuclear TDP-43 IF depletion (P=0.990). Postmortem Western blot was reported in Liu et al. (Mar 2026, Univ. of Michigan RNA Symposium, Poster 28). Faura et al. 2025 (PMID:40478310, DOI:10.1007/s00401-025-02901-7) showed Type A |dPSI|=0.0751 (adj. p=0.0351 vs pooled 0.0305), with healthy sorted-nuclei FANS Iso-Seq (10.5281/zenodo.20301473) detecting the junction in 1/4 neuronal and 0/4 glial populations. Brown 2022 (PMID:35197628; Humphrey 2023 PMID:36482247) showed RNA-seq -0.887 (54.1% residual) and Ribo-seq -1.375 (38.6% residual, adj. p=5.65e-7). Zeng 2025 (PMID:40672339, PMC12265704 Fig. 2b / Table S8, preprint) gave FDR=0.0235."),
+                ],
+            },
+            {
+                "key": "tissue",
+                "num": "02",
+                "pillar": "Right Tissue & Exposure",
+                "title": "Compartment Decay, Spinal tSTMN2 Coupling & RRM2 Loss",
+                "status": "Partial · Bulk Cortical Null",
+                "tone": "partial",
+                "bluf": "CELF5 drops sharply in TDP-43-KD i3Neuron proteomics (-69.6%) and leads lumbar tSTMN2 coupling in NYGC cords (0.14% tail), whereas bulk frontal proteomics is null due to frontal sparing and cytosolic NMD.",
+                "metrics": [
+                    ["i3Neuron Proteomics", "-1.716 log2FC (-69.6%, adj. p=0.0087)"],
+                    ["Lumbar tSTMN2 Coupling", "Rank #1 of 9 cryptic targets (p=2.54e-11, 0.14%)"],
+                    ["C9-FTD Frontal DIA", "Null (homogenate adj. p=0.870)"],
+                    ["RRM2 Structure Impact", "Pro201 cut severs 5 beta4-beta1 H-bonds"],
+                ],
+                "bullets": [
+                    ("Post-Export Cytoplasmic Decay vs. Flat Bulk Cortical Proteomics", "TDP-43-KD i3Neurons show steep protein (-1.716; PMID:41256508) and compartment RNA loss (Soma -0.979, Neurite -0.588; PMID:40737092). Sorted TDP-43-low L2/3 nuclei stay flat pre-NMD (PMID:41803120), and bulk C9-FTD frontal DIA is null (PMID:42789089)."),
+                    ("Tightest Spinal tSTMN2 Coupling Amid Cord Attrition", "BA4 excitatory neurons show nominal loss (-0.768, p=0.0133; PMID:38521060), and neuronal-mass-residualized NYGC lumbar cord CELF5 shows the tightest tSTMN2 coupling among 9 screened cryptic-splicing targets (p=2.54e-11). Because 70.4% of non-cryptic neuronal genes still correlate with tSTMN2, Stage-(ii) cervical alpha-MN ISH is decisive."),
+                    ("RRM2 Structural Loss-of-Function Consequence", "Under the conditional 108-nt frame (AF-Q8N6W0-F1 + CELF1 homolog PDB 3NMR; PMID:20947024), truncation after Pro201 severs 5 RRM2 beta4-beta1 H-bonds and 6/17 projected UGUU contacts while leaving RRM1 uncoupled, indicating primary loss-of-function."),
+                ],
+                "tables": [
+                    {
+                        "caption": "Human Tissue & Compartment Replication Matrix",
+                        "cols": ["Cohort / Study", "Compartment", "Effect & Significance", "Key Boundary / Caveat"],
+                        "rows": [
+                            ["Kozareva 2025 (PMID:41256508)", "i3Neuron TARDBP-KD DIA", "-1.716 log2FC (-69.6%, adj. p=0.0087)", "Table S1 preprint; strong cellular protein drop"],
+                            ["Dargan 2025 (GSE299341)", "i3Neuron Soma / Neurite", "Soma -0.979 / Neurite -0.588", "p=1.53e-7 / p=1.85e-4; SH-SY5Y E-MTAB-15653 NMD"],
+                            ["Ruf 2026 (PMID:41803120)", "TDP-43-low L2/3 nuclei (n=8)", "+0.042 (paired p=0.723)", "Pre-NMD nuclear retention (exact p=0.703)"],
+                            ["Pineda & NYGC Cord", "BA4 excitatory / Lumbar tSTMN2", "BA4 -0.768 (p=0.013) · Cord p=2.5e-11", "PMID:38521060 FDR=0.136; GSE153960 0.14% tail"],
+                            ["Spillman & Miedema", "C9-FTD / FTLD-TDP-C DIA", "Homogenate -0.055 (adj. p=0.87) / Undetected", "PMID:42789089 (PXD083082); frontal sparing"],
+                        ],
+                    }
+                ],
+                "audit_notes": [
+                    ("Additional Cohort & Structural Alignment Details", "In Spillman 2026 (n=20), synaptosome CELF5 (Q8N6W0) was -0.083 (p=0.616, adj. p=0.834) and homogenate was -0.055 (p=0.720, adj. p=0.870). Rapid-autopsy non-FTD sALS RNA-seq (Cropper 2026, GSE315777, PMID:42141072; 10 donors, 0 healthy controls) shows only a nominal medulla bulbar contrast (0/46 portfolio genes pass genome-wide FDR). NYGC cervical tSTMN2 coupling gives p=2.02e-8 (1.90% tail). RRM1 makes 0 inter-domain contacts with RRM2 (cross-PAE 21.3 A), confirming non-dominant-negative LoF."),
+                ],
+            },
+            {
+                "key": "modality",
+                "num": "04",
+                "pillar": "Right Modality & Exposure",
+                "title": "SSO Window #1, Multi-LSV Phasing & the 18-nt EJC Rule",
+                "status": "Unvalidated Lead · Phasing Gate",
+                "tone": "gate",
+                "bluf": "As of Dec 2026, CELF5 has zero clinical compounds or wet-lab SSO rescues. 20-bp IT 2'-MOE Window #1 avoids AAV DRG liabilities but needs Exon 1-7+ Nanopore phasing across three splice junctions and the 18-nt EJC rule.",
+                "metrics": [
+                    ["Clinical / Wet-Lab ASOs", "0 clinical drugs or SSO rescues (as of Dec 2026)"],
+                    ["Patent Overlap", "Inside UCL/KCL U7 SEQ ID 463 (0 wet-lab)"],
+                    ["18-nt EJC Minigene Trap", "3-exon minigenes evade EJC-NMD (<50 nt)"],
+                    ["Window #1 Off-Targets", "0 protein-coding hits · 1 lncRNA 18-mer (697 bp)"],
+                ],
+                "bullets": [
+                    ("Modality-Differentiated Synthetic SSO Positioning", "UCL/King's U7 snRNA patent (WO2023237638A1) claims the CELF5 cryptic donor region (SEQ ID NO: 463) without CELF5 wet-lab data, while UCSD's dual-U7 preprint tested STMN2+UNC13A only (PMID:41573891). Reversible 20-bp IT 2'-MOE Window #1 carries zero protein-coding off-targets without AAV DRG toxicity."),
+                    ("Multi-LSV Phasing & Why 3-Exon Minigenes Miss NMD", "Brown 2022 MAJIQ reveals three unphased local events: the CE donor junction (+0.3471), the 98-bp micro-intron (~2.8% to 18.2%), and an upstream novel 3' acceptor (+0.1218). Under the conditional 108-bp transcript, the codon-30 PTC sits 18 nt from Exon 6 (<50-55 nt EJC rule; PMID:9671053). Consequently, 3-exon minigenes evade NMD, whereas endogenous transcripts trigger NMD via Exon 6-7 (165 nt downstream)."),
+                    ("Wild-Type AlphaGenome v1 Canonical Safety Guard", "Used strictly in TDP-43-intact context, AlphaGenome shows 3/3 canonical-enhancing shifts at cryptic 5'SS bases overlapping Window #1 while separating the WT-neutral 3'SS acceptor from a single-allele cryptic artifact."),
+                ],
+                "audit_notes": [
+                    ("Exact Patent, Coordinate & Multi-LSV Phasing Parameters", "UCL/KCL patent WO2023237638A1 / US20250354145A1 covers CELF5 CE (SEQ ID NO: 451) and 40-nt donor SEQ ID NO: 463 at chr19:3278299-3278338(+) (overlapping 20/20 bases of Window #1 and 18/18 of Window #2; compare Roche US20220033818A1). Window #1 sits at chr19:3278299-3278318(+) (Caution: 1 non-constrained lncRNA ENSG00000257060 18-mer 697 bp distant). In Brown 2022 MAJIQ, CE donor chr19:3278316-3281199 (107-nt exit row) gives KD PSI=0.367 vs canonical 3278110-3281199 KD PSI=0.546 (donor LSV) and 0.633 (acceptor LSV); 98-bp micro-intron is 3278111-3278208; upstream novel 3'-acceptor chr19:3225618-3244124 gives KD PSI=0.149 (MAJIQ 'FDR'=3.67e-7; cf. Faura 2025 267-aa model). Endogenous Exon 1-7+ ONT/Iso-Seq (>=1,000-5,000x) plus UPF1/cycloheximide controls resolve phasing."),
+                    ("WT AlphaGenome Base-Level Checks", "Positive control Exon-5 5'SS knockout chr19:3278111 disrupts canonical splicing across 3/3 alternate alleles. Cryptic 5'SS bases chr19:3278317, 3278318, and 3278321 (+1/+2 of Window #1) show 3/3 canonical-enhancing shifts. Cryptic 3'SS acceptors split into WT-neutral chr19:3278211-3278212 vs a single-allele artifact at chr19:3278229-3278230."),
+                ],
+            },
+            {
+                "key": "patient",
+                "num": "05",
+                "pillar": "Right Patient",
+                "title": "Preclinical Translation Gate & Decisive Cervical ISH",
+                "status": "Preclinical Gate First",
+                "tone": "gate",
+                "bluf": "Bulk frontal proteomics and small-N spinal comparisons cannot separate CELF5 TDP-43 NMD from pan-neuronal attrition, so advancement requires Stage-(ii) cervical alpha-MN BaseScope ISH and patient iPSC-MN long-read phasing.",
+                "metrics": [
+                    ["Why Bulk Fails", "Spillman frontal adj. p=0.87 · SOD1 n=9 p=0.86"],
+                    ["Gate 1 · Cord ISH", "Stage-(ii) cervical lamina IX alpha-MNs"],
+                    ["Gate 2 · Patient MNs", "Exon 1-7+ Nanopore in ID-MND sALS MNs"],
+                    ["Target Readout", ">=70% CE drop, <1-2% Exon-5 skip, protein recovery"],
+                ],
+                "bullets": [
+                    ("Why Bulk Frontal & Small-N Cord Are Insufficient", "C9-FTD cortical homogenate and synaptosome DIA show no statistically significant difference (adj. p=0.870 and 0.834; PMID:42789089). Small-N ALS-SOD1/FUS spinal cords (n=9, adj. p=0.86) are also underpowered to separate pan-motor attrition from TDP-43 NMD."),
+                    ("Decisive Preclinical Go/No-Go Validation Gate", "Pair ChAT, nuclear TDP-43, and duplex BaseScope splice-junction ISH in Stage-(ii) cervical (C3-C8) lamina IX alpha-MNs (<18-24 mo sALS vs SOD1/FUS-ALS). Combine with endogenous Exon 1-7+ Nanopore phasing in ID-MND sALS patient iPSC-MNs."),
+                ],
+                "audit_notes": [
+                    ("Multi-Target Co-Assay & Kill-Switch Alignment", "Running CELF5 duplex BaseScope on the exact same short-duration cervical tissue blocks alongside ATG4B, PRUNE2, KCNQ2-DeltaE5, and tSTMN2 controls for inter-donor TDP-43 staging while directly testing single-MN penetrance before any GLP toxicology commitment."),
+                ],
+            },
         ],
     },
 }

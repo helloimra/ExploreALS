@@ -66,7 +66,7 @@ function syncResetCta(barId, btnSelector, active){
   btn.textContent = active ? '\u21BA Reset' : 'Reset';
   btn.setAttribute('data-filter-active', active ? 'true' : 'false');
   btn.className = active
-    ? 'px-2.5 py-1.5 rounded border border-[var(--warning)] bg-[var(--warning)] text-[var(--primary-foreground)] font-semibold text-xs cursor-pointer shadow-sm whitespace-nowrap'
+    ? 'px-2.5 py-1.5 rounded border border-[var(--warning)] bg-[var(--content)] text-[var(--warning)] font-semibold text-xs cursor-pointer shadow-sm whitespace-nowrap'
     : 'px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer whitespace-nowrap';
 }
 
@@ -145,7 +145,7 @@ function buildHistorySnapshot(targetHash){
     repReturnDossier: (typeof repReturnDossier !== 'undefined' ? repReturnDossier : ''),
     repReturnTab: (typeof repReturnTab !== 'undefined' ? repReturnTab : 'dossiers'),
     selectedTrialNct: (typeof selectedTrialNct !== 'undefined' ? selectedTrialNct : ''),
-    trialSort: (typeof trialSort !== 'undefined' ? trialSort : 'nct'),
+    trialSort: (typeof trialSort !== 'undefined' ? trialSort : 'relevance'),
     trSearch: valOf('tr-search'), trFilter: valOf('tr-filter','ALL'), trScope: valOf('tr-scope','ALL'),
     trialReturnDossier: (typeof trialReturnDossier !== 'undefined' ? trialReturnDossier : ''),
     trialReturnTab: (typeof trialReturnTab !== 'undefined' ? trialReturnTab : ''),
@@ -282,9 +282,9 @@ function renderContrastsTable(){
     return `<tr class="align-top hover:bg-[var(--content)]">
       <td class="py-2 px-2"><div class="flex flex-wrap gap-1">${idBtns}</div></td>
       <td class="py-2 px-2 font-semibold whitespace-nowrap">${esc(row.domain)}</td>
-      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed">${escLink(row.naive, ctx)}</td>
-      <td class="py-2 px-2 leading-relaxed">${escLink(row.finding, ctx)}</td>
-      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed">${escLink(row.gate, ctx)}</td>
+      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed prose-body">${escLink(row.naive, ctx)}</td>
+      <td class="py-2 px-2 leading-relaxed prose-body">${escLink(row.finding, ctx)}</td>
+      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed prose-body">${escLink(row.gate, ctx)}</td>
     </tr>`;
   }).join('');
 }
@@ -465,22 +465,38 @@ function renderDetail(selHidden=false){
   const priorTag = r.prior && r.prior !== 'NONE'
     ? '<span class="px-1 rounded border border-[var(--warning)] text-[var(--warning)] font-mono">&#9671; Modeled Estimate</span>'
     : '<span class="px-1 rounded border border-[var(--success)] text-[var(--success)] font-mono">&#9679; Empirical Data</span>';
-  const hurdles = r.hurdles && r.hurdles!=='NONE'
-    ? `<div class="flex flex-wrap gap-1 mt-0.5">${r.hurdles.split(';').map(h=>`<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs leading-snug">${esc(formatHurdle(h))}</span>`).join('')}</div>`
+  const hList = (r.hurdles && r.hurdles !== 'NONE') ? r.hurdles.split(';').filter(Boolean) : [];
+  const compactHurdleLabel = h => {
+    const full = formatHurdle(h);
+    return full.length > 52 ? (full.slice(0, 49).replace(/[,;:\\s]+$/, '') + '...') : full;
+  };
+  const hurdles = hList.length
+    ? `<div class="flex flex-wrap gap-1 mt-1">${hList.slice(0, 2).map(h => `<span title="${esc(formatHurdle(h))}" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs leading-snug">${esc(compactHurdleLabel(h))}</span>`).join('')}${hList.length > 2 ? `<button type="button" data-open-dossier="${esc(r.id)}" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">+${hList.length - 2} more in Report &rarr;</button>` : ''}</div>`
     : '<span class="text-[var(--muted-foreground)] text-xs ml-1">None (Calibration / Biomarker)</span>';
+  const previewGateBox = (hdrHtml, bdrCls, txt) => {
+    const snip = firstGateSummary(txt, 175);
+    if(!snip) return '';
+    return `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] ${bdrCls} space-y-1">
+      <div class="leading-snug">${hdrHtml}</div>
+      <div class="prose-body text-[var(--muted-foreground)] leading-relaxed">${escLink(snip, r.id)}</div>
+    </div>`;
+  };
   let gateSnap = '';
   if(isDrop){
-    gateSnap = renderExpandableGate(r.id, 'drop', `<strong class="font-mono text-[var(--error)]">&#10005; ${esc(humanizeEnum(r.epi))}:</strong>`, 'border-l-4 border-l-[var(--error)]', s ? s.disproves : humanizeEnum(r.epi));
+    gateSnap = previewGateBox(`<strong class="font-mono text-[var(--error)]">&#10005; ${esc(humanizeEnum(r.epi))}</strong>`, 'border-l-4 border-l-[var(--error)]', (s && s.disproves) ? s.disproves : humanizeEnum(r.epi));
   } else if(w){
+    const goSrc = (w.verdict_box && w.verdict_box.pass_short && w.verdict_box.pass_short.length) ? (w.verdict_box.pass_short[0][0] + ': ' + w.verdict_box.pass_short[0][1]) : w.verdict_box.pass_gate;
+    const killSrc = (w.verdict_box && w.verdict_box.kill_short && w.verdict_box.kill_short.length) ? (w.verdict_box.kill_short[0][0] + ': ' + w.verdict_box.kill_short[0][1]) : w.verdict_box.kill_gate;
     gateSnap = `<div class="space-y-2">
       <div><span class="text-[var(--muted-foreground)] font-semibold">Open Validation Steps (${r.hcnt}):</span>${hurdles}</div>
-      ${renderExpandableGate(r.id, 'go', '<strong class="font-mono text-[var(--success)]">&#10003; Go Criteria:</strong>', 'border-l-4 border-l-[var(--success)]', w.verdict_box.pass_gate)}
-      ${renderExpandableGate(r.id, 'kill', '<strong class="font-mono text-[var(--error)]">&#10005; No-Go Criteria:</strong>', 'border-l-4 border-l-[var(--error)]', w.verdict_box.kill_gate)}
+      ${previewGateBox('<strong class="font-mono text-[var(--success)]">&#10003; Lead Go Criterion</strong>', 'border-l-4 border-l-[var(--success)]', goSrc)}
+      ${previewGateBox('<strong class="font-mono text-[var(--error)]">&#10005; Lead No-Go Stop</strong>', 'border-l-4 border-l-[var(--error)]', killSrc)}
     </div>`;
   } else {
+    const nxtSrc = (s && s.triage_v2 && s.triage_v2.next_short) ? s.triage_v2.next_short : r.nxt;
     gateSnap = `<div class="space-y-2">
       <div><span class="text-[var(--muted-foreground)] font-semibold">Open Validation Steps (${r.hcnt}):</span>${hurdles}</div>
-      ${r.nxt && r.nxt !== 'NONE' && !r.nxt.startsWith('NONE_') ? renderExpandableGate(r.id, 'next', '<strong class="font-mono text-[var(--warning)]">&#9651; Next Test:</strong>', 'border-l-4 border-l-[var(--warning)]', r.nxt) : ''}
+      ${nxtSrc && nxtSrc !== 'NONE' && !nxtSrc.startsWith('NONE_') ? previewGateBox('<strong class="font-mono text-[var(--warning)]">&#9651; Decisive Next Test</strong>', 'border-l-4 border-l-[var(--warning)]', nxtSrc) : ''}
     </div>`;
   }
   const secLinks = [];
@@ -524,10 +540,10 @@ function renderDetail(selHidden=false){
       ${hiddenBanner}
       ${crowdChip ? `<div>${crowdChip}</div>` : ''}
       ${typeof renderEdgeRibbon === 'function' ? renderEdgeRibbon(s, r.id, true) : ''}
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-2">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1 xl:col-span-2">
+      <div class="cq-2 gap-2">
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
           <div class="text-[var(--muted-foreground)] font-mono">Therapeutic Modality</div>
-          <div class="font-medium leading-relaxed break-words">${escLink(formatModality(r.mod), r.id)}</div>
+          <div class="kpi-val font-medium break-words" title="${esc(formatModality(r.mod))}">${esc(shortMod(r.mod) || formatModality(r.mod))}</div>
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
           <div class="text-[var(--muted-foreground)] font-mono">Development Stage &amp; Next Step</div>
@@ -538,7 +554,7 @@ function renderDetail(selHidden=false){
           <div class="text-[var(--muted-foreground)] font-mono">Causal Role &amp; Directionality</div>
           <div class="font-medium leading-relaxed">${esc(s ? s.causal : humanizeEnum(r.epi))}</div>
         </div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1 xl:col-span-2">
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
           <div class="text-[var(--muted-foreground)] font-mono">Evidence Basis &amp; Modeling</div>
           <div class="leading-relaxed">${esc(humanizeEnum(r.basis))}</div>
           <div class="pt-0.5">${priorTag}</div>
@@ -1100,7 +1116,7 @@ function restoreHistorySnapshot(snap){
     if(tfEl && !tfEl.options.length) populateTrialFilterOptions();
   }
   if(typeof selectedTrialNct !== 'undefined' && snap.selectedTrialNct) selectedTrialNct = snap.selectedTrialNct;
-  if(typeof trialSort !== 'undefined') trialSort = snap.trialSort || 'nct';
+  if(typeof trialSort !== 'undefined') trialSort = snap.trialSort || 'relevance';
   setValOf('tr-search', snap.trSearch ?? '');
   setValOf('tr-filter', snap.trFilter || 'ALL');
   setValOf('tr-scope', snap.trScope || 'ALL');
@@ -1426,10 +1442,10 @@ document.addEventListener('click', e => {
   const srtTrBtn = tgt.closest('[data-sort-trials]');
   if(srtTrBtn){
     e.preventDefault();
-    trialSort = trialSort === 'nct' ? 'date_desc' : (trialSort === 'date_desc' ? 'date_asc' : 'nct');
+    trialSort = trialSort === 'relevance' ? 'date_desc' : (trialSort === 'date_desc' ? 'date_asc' : 'relevance');
     if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
     commitHistory('replace');
-    const dirTxt = trialSort === 'date_desc' ? 'descending by completion date' : (trialSort === 'date_asc' ? 'ascending by completion date' : 'default registry order');
+    const dirTxt = trialSort === 'date_desc' ? 'descending by completion date' : (trialSort === 'date_asc' ? 'ascending by completion date' : 'active ALS relevance order');
     const trRows = document.querySelectorAll('#tr-tbody tr[data-trial-select]').length;
     announceCopyStatus(`Sorted Clinical Trials ${dirTxt}, ${trRows} rows`);
     const nf = document.querySelector('[data-sort-trials]');

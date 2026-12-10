@@ -348,9 +348,9 @@ function formatSubFindingBullets(content, ctx, hlTerms, allowPivotSplit=true){
     else chunks.push(cleanCh);
   }
   if(chunks.length === 1){
-    return `<p class="text-xs leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
+    return `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
   }
-  return `<ul class="list-disc pl-4 space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
+  return `<ul class="prose-body list-disc pl-4 space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
 }
 function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const cleaned = humanizeUpdateProse(rawText).trim();
@@ -358,9 +358,9 @@ function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const parsedEnum = parseUpdateSubFindings(cleaned, []);
   if(parsedEnum.items.length >= 2){
     const introHtml = parsedEnum.intro
-      ? `<p class="text-xs leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
+      ? `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
       : '';
-    const listHtml = `<ul class="space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
+    const listHtml = `<ul class="prose-body space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
       const itemBody = it.fullText.length >= 300
         ? formatSubFindingBullets(it.fullText, ctx, hlTerms, allowPivotSplit)
         : highlightHtmlTerms(formatBulletBody(it.fullText, ctx), hlTerms);
@@ -436,8 +436,8 @@ function renderHomeReleaseDigest(){
   const cardCue = sc => homeDigestFilter === sc
     ? '<span class="font-mono text-xs text-[var(--primary)] font-semibold shrink-0">Active &times;</span>'
     : '<span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">Filter &#9662;</span>';
-  const topRels = DATA_RELEASE_META.slice(0, 4);
-  const olderRels = DATA_RELEASE_META.slice(4);
+  const topRels = DATA_RELEASE_META.slice(0, 2);
+  const olderRels = DATA_RELEASE_META.slice(2);
   const olderCount = olderRels.length;
   const olderSpan = olderCount >= 2
     ? (olderRels[olderRels.length - 1].tag + '&ndash;' + olderRels[0].tag)
@@ -545,7 +545,7 @@ function renderHomeReleaseDigest(){
         <button type="button" data-switch-tab="updates" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer">Full Log &rarr;</button>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Filter recent updates by category">
+    <div class="cq-3 gap-2" role="group" aria-label="Filter recent updates by category">
       <button type="button" data-home-upd-filter="PORTFOLIO_CHANGE" aria-pressed="${homeDigestFilter === 'PORTFOLIO_CHANGE' ? 'true' : 'false'}" class="${cardCls('PORTFOLIO_CHANGE')}">
         <div class="flex items-center justify-between gap-1"><span class="font-mono text-xs text-[var(--primary)] font-semibold">&#9733; Portfolio Updates</span>${cardCue('PORTFOLIO_CHANGE')}</div>
         <div class="mt-0.5"><span class="text-base font-bold font-mono tabular-nums text-[var(--foreground)]">${nChg}</span> <span class="text-xs text-[var(--muted-foreground)]">entries</span></div>
@@ -639,9 +639,9 @@ function renderUpdateDetail(rows){
         ? `<div class="text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded px-2.5 py-1.5 leading-relaxed break-words"><span class="font-mono font-semibold text-[var(--foreground)] mr-1">Scope:</span>${highlightHtmlTerms(escLink(humHdr, gCtx), hlTerms)}</div>`
         : '';
       const bodySource = hasDistinctHdr ? it.bodyNoHdr : it.fullText;
-      return `<details${isOpen ? ' open' : ''} class="rounded-lg border ${isHit ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] px-3.5 py-2.5">
-        <summary class="cursor-pointer flex items-start justify-between gap-2 select-none">
-          <span class="min-w-0 text-xs font-semibold text-[var(--foreground)] leading-snug break-words"><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(annotateAcronyms(esc(it.title), true), hlTerms)}</span>
+      return `<details${isOpen ? ' open' : ''} class="audit-drawer rounded-lg border ${isHit ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'} bg-[var(--background)] px-3.5 py-2.5">
+        <summary class="audit-sum text-xs select-none justify-between">
+          <span class="min-w-0 flex items-start gap-1.5 text-xs font-semibold text-[var(--foreground)] leading-snug break-words"><span class="audit-tri mt-1" aria-hidden="true"></span><span><span class="font-mono text-[var(--primary)] mr-1.5">(${esc(it.num)})</span>${highlightHtmlTerms(annotateAcronyms(esc(it.title), true), hlTerms)}</span></span>
           ${hitPill}
         </summary>
         <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2.5">${scopeBar}${formatSubFindingBullets(bodySource, gCtx, hlTerms, true)}</div>
@@ -653,15 +653,23 @@ function renderUpdateDetail(rows){
           <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS (${parsed.items.length})${(anySubHit && updSubMode === 'auto') ? ' &middot; <span class="text-[var(--primary)]">Auto-expanded matching sections</span>' : ''}</div>
           <button type="button" data-upd-toggle-all="${nextToggleAction}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${nextToggleLbl}</button>
         </div>
-        ${parsed.intro ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${highlightHtmlTerms(escLink(humanizeUpdateProse(parsed.intro), gCtx), hlTerms)}</p>` : ''}
+        ${parsed.intro ? `<p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">${highlightHtmlTerms(escLink(humanizeUpdateProse(parsed.intro), gCtx), hlTerms)}</p>` : ''}
         <div class="space-y-2.5">${itemsHtml}</div>
       </div>`;
   } else {
-    findingsHtml = `
-      <div class="space-y-2">
-        <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS</div>
-        <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">${formatSubFindingBullets(u.post, gCtx, hlTerms, true)}</div>
-      </div>`;
+    const autoCollapseAudit = (u.sc === 'CONFIRMED_AUDIT' && String(u.post || '').length > 400 && !(hlRx && hlRx.test(humanizeUpdateProse(u.post))));
+    findingsHtml = autoCollapseAudit
+      ? `<div class="space-y-2">
+          <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS</div>
+          <details class="audit-drawer rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5">
+            <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--foreground)]">Detailed Evidence Review Notes</span><span class="font-mono text-[var(--muted-foreground)]">(${u.srcs.length} source${u.srcs.length === 1 ? '' : 's'})</span></summary>
+            <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-2">${formatSubFindingBullets(u.post, gCtx, hlTerms, true)}</div>
+          </details>
+        </div>`
+      : `<div class="space-y-2">
+          <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">DETAILED FINDINGS</div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">${formatSubFindingBullets(u.post, gCtx, hlTerms, true)}</div>
+        </div>`;
   }
 
   const grpSrc = groupUpdateSources(u.srcs);
@@ -712,7 +720,7 @@ function renderUpdateDetail(rows){
     </div>
     <div id="upd-detail-body" class="p-4 pt-3.5 space-y-3.5">
       <div class="space-y-2.5 pb-3 border-b border-[var(--card-border)]">
-        <p class="text-xs text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
+        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
         <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs text-[var(--muted-foreground)]">Affected:</span> ${idPillsHtml}</div>
       </div>
       ${findingsHtml}
@@ -720,8 +728,8 @@ function renderUpdateDetail(rows){
         <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">PORTFOLIO &amp; NEXT-STEP IMPACT</div>
         ${formatUpdateStructured(u.cons, gCtx, hlTerms, true)}
       </div>` : ''}
-      ${u.pre ? `<details class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5">
-        <summary class="cursor-pointer text-xs font-semibold text-[var(--muted-foreground)] select-none">${esc(u.plbl || 'Prior Context / Open Question')}</summary>
+      ${u.pre ? `<details class="audit-drawer rounded-lg bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5">
+        <summary class="audit-sum text-xs font-semibold text-[var(--muted-foreground)] select-none"><span class="audit-tri" aria-hidden="true"></span><span>${esc(u.plbl || 'Prior Context / Open Question')}</span></summary>
         <div class="pt-2.5 mt-2 border-t border-[var(--card-border)]">${formatUpdatePriorContext(u.pre, gCtx, hlTerms)}</div>
       </details>` : ''}
       <div class="pt-3 border-t border-[var(--card-border)] space-y-1.5 font-mono text-xs">

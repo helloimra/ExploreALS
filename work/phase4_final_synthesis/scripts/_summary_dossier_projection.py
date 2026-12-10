@@ -7,7 +7,40 @@ from _candidate_contrasts_b import build_edges_and_lenses
 from _candidate_hypotheses import CANDIDATE_HYPOTHESES
 from _dossier_card_splits_b import structure_dossier_card
 from _public_taxonomy import polish_evergreen_prose, sanitize_public_prose
+from _triage_v2_specs_a import TRIAGE_V2_SPECS_A
+from _triage_v2_specs_b import TRIAGE_V2_SPECS_B
 from carbon_als.accessions import legacy_to_accession, translate_legacy_tokens_in_prose
+
+TRIAGE_V2_SPECS: dict[str, dict] = {**TRIAGE_V2_SPECS_A, **TRIAGE_V2_SPECS_B}
+
+
+def _polish_triage_v2(tv: dict) -> dict:
+    return {
+        "status": str(tv["status"]),
+        "tone": str(tv["tone"]),
+        "hyp_short": polish_evergreen_prose(str(tv["hyp_short"])),
+        "bluf": polish_evergreen_prose(str(tv["bluf"])),
+        "kpis": [[str(k), str(v)] for k, v in tv["kpis"]],
+        "proves_bullets": [[str(h), polish_evergreen_prose(str(b))] for h, b in tv["proves_bullets"]],
+        "disproves_bullets": [[str(h), polish_evergreen_prose(str(b))] for h, b in tv["disproves_bullets"]],
+        "next_short": polish_evergreen_prose(str(tv.get("next_short", ""))),
+    }
+
+
+def _collect_strings(obj) -> list[str]:
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, dict):
+        res: list[str] = []
+        for v in obj.values():
+            res.extend(_collect_strings(v))
+        return res
+    if isinstance(obj, (list, tuple)):
+        res = []
+        for v in obj:
+            res.extend(_collect_strings(v))
+        return res
+    return []
 
 CAUSAL_MAP: dict[str, str] = {
     "AMBIGUOUS_ISOFORM_DEPENDENT": "Opposing Isoform Functions (Secreted Decoy sST2 vs. Membrane ST2L)",
@@ -977,9 +1010,11 @@ def build_summary_dossiers(
             "disproves": polish_evergreen_prose(disproves),
             **{k: (polish_evergreen_prose(v) if k == "edge_text" else v) for k, v in edges_map[acc_id].items()},
         }
+        if acc_id in TRIAGE_V2_SPECS:
+            item["triage_v2"] = _polish_triage_v2(TRIAGE_V2_SPECS[acc_id])
         assert len(hyp) >= 60 and hyp not in {verdict, proves, disproves}, f"{pid}: invalid or duplicated hypothesis summary"
         assert not pid.startswith("L") or len(sub) <= 90, f"{pid}: living-intake dossier h2 subtitle too long ({len(sub)} > 90 chars): {sub}"
-        blob = " ".join(item.values())
+        blob = " ".join(_collect_strings(item))
         assert "/100" not in blob, f"{pid}: /100 score leaked in summary projection: {blob}"
         assert blob.count("(") == blob.count(")"), f"{pid}: unbalanced parentheses in summary projection: {blob}"
         assert item["verdict"] != item["proves"] and item["verdict"] != item["disproves"], f"{pid}: duplicated verdict in summary projection"

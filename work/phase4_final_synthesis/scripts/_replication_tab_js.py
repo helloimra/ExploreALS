@@ -23,27 +23,27 @@ function renderRepDag(){
   const stdCnt = Math.max(0, runsArr.length - flagCnt);
   const evCnt = (typeof DATA_FORMULAS !== 'undefined') ? DATA_FORMULAS.length : 0;
   const nodes = [
-    {x:6,  y:12, w:148, h:46, title:`1. Datasets (${dsCnt})`, sub:`${totMb ? totMb + ' MB' : 'Tier A-C'} · SHA-256`, act:"datasets|ALL"},
-    {x:172,y:12, w:148, h:46, title:'2. Cohort Loaders',           sub:'Verified Parsers',          act:"runs|COHORT"},
-    {x:338,y:12, w:148, h:46, title:'3. Analysis Pipeline',        sub:`${flagCnt} Lead + ${stdCnt} Runs`, act:"runs|ALL"},
-    {x:78, y:96, w:162, h:46, title:`4. ${evCnt} Records`,         sub:'100% SHA-256 + OLS',       act:"evidence|ALL"},
-    {x:260,y:96, w:164, h:46, title:'5. Verification Suite',       sub:'Citations + Off-Tgt',      act:"runs|SYNTH"}
+    {x:4,  y:10, w:148, h:50, title:`1. Datasets (${dsCnt})`, sub:`${totMb ? totMb + ' MB' : 'Tier A-C'} · SHA-256`, act:"datasets|ALL"},
+    {x:166,y:10, w:144, h:50, title:'2. Cohort Loaders',           sub:'Verified Parsers',          act:"runs|COHORT"},
+    {x:324,y:10, w:148, h:50, title:'3. Pipeline',                 sub:`${flagCnt} Lead + ${stdCnt} Runs`, act:"runs|ALL"},
+    {x:58, y:96, w:174, h:50, title:`4. ${evCnt} Records`,         sub:'100% SHA-256 + OLS',       act:"evidence|ALL"},
+    {x:248,y:96, w:174, h:50, title:'5. Verification',             sub:'Citations + Off-Tgt',      act:"runs|SYNTH"}
   ];
   const rects = nodes.map(n => {
     const on = n.act === curKey;
     return `
     <g data-rep-dag="${n.act}" class="cursor-pointer" role="button" tabindex="0" aria-pressed="${on?'true':'false'}" aria-label="${n.title} ${n.sub}: Filter workbench">
       <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${on?'var(--content)':'var(--background)'}" stroke="${on?'var(--primary)':'var(--border)'}" stroke-width="1.4"/>
-      <text x="${n.x+n.w/2}" y="${n.y+20}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--foreground)">${n.title}</text>
-      <text x="${n.x+n.w/2}" y="${n.y+37}" text-anchor="middle" font-size="12.5" font-family="monospace" fill="var(--muted-foreground)">${n.sub}</text>
+      <text x="${n.x+n.w/2}" y="${n.y+21}" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--foreground)">${n.title}</text>
+      <text x="${n.x+n.w/2}" y="${n.y+39}" text-anchor="middle" font-size="13" font-family="monospace" fill="var(--muted-foreground)">${n.sub}</text>
     </g>`;
   }).join('');
-  box.innerHTML = `<div class="overflow-x-auto"><svg viewBox="0 0 492 154" class="w-full h-auto" role="img" aria-label="5-stage computational provenance workflow">
+  box.innerHTML = `<div class="overflow-x-auto"><svg viewBox="0 0 476 156" class="w-full max-w-[560px] mx-auto h-auto" role="img" aria-label="5-stage computational provenance workflow">
     <defs><marker id="dag-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 7 4 L 0 7 z" fill="var(--muted-foreground)"/></marker></defs>
-    <line x1="154" y1="35" x2="169" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
-    <line x1="320" y1="35" x2="335" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
-    <path d="M 412 58 L 412 76 L 159 76 L 159 93" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#dag-arr)"/>
-    <line x1="240" y1="119" x2="257" y2="119" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
+    <line x1="152" y1="35" x2="163" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
+    <line x1="310" y1="35" x2="321" y2="35" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
+    <path d="M 398 60 L 398 78 L 145 78 L 145 93" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#dag-arr)"/>
+    <line x1="232" y1="121" x2="245" y2="121" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#dag-arr)"/>
     ${rects}
   </svg></div>`;
 }

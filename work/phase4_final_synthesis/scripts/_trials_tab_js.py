@@ -4,7 +4,7 @@ from __future__ import annotations
 TRIALS_TAB_JS = r"""
 let selectedTrialNct = '';
 let lastDetailTrialNct = '';
-let trialSort = 'nct';
+let trialSort = 'relevance';
 let trialReturnDossier = '';
 let trialReturnTab = '';
 let trialInitReady = false;
@@ -106,7 +106,7 @@ function populateTrialFilterOptions(){
 function renderTrialSubfilterBar(){
   const bar = document.getElementById('tr-subfilter-bar');
   if(!bar) return;
-  const defs = getTrialFilterDefs();
+  const defs = getTrialFilterDefs().filter(o => !['ACTIVE', 'PORTFOLIO_LINKED', 'INTL'].includes(o.v));
   const fv = ((document.getElementById('tr-filter')||{}).value||'ALL');
   bar.innerHTML = defs.map(o => {
     const on = o.v === fv;
@@ -202,9 +202,24 @@ function renderTrialInspector(isEmpty=false){
   const scopeChip = t.ind ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${esc(fmtTrialScope(t.ind))}</span>` : '';
   const roleTxt = (typeof fmtRepEnum === 'function') ? fmtRepEnum(t.role) : String(t.role || '').replace(/_/g, ' ');
   const bsumLbl = t.bsum_src || 'Brief Summary (ClinicalTrials.gov)';
-  const bsumParas = String(t.bsum || '').trim()
-    ? String(t.bsum).trim().split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="leading-relaxed text-[var(--foreground)]">${esc(p)}</p>`).join('')
+  const rawBsum = String(t.bsum || '').trim();
+  const bsumParas = rawBsum
+    ? rawBsum.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="leading-relaxed text-[var(--foreground)]">${esc(p)}</p>`).join('')
     : '<p class="text-[var(--muted-foreground)] italic">No summary available in snapshot.</p>';
+  const bsumPreview = rawBsum.length > 360 ? (rawBsum.slice(0, 260).replace(/[,;:\s]+\S*$/, '') + '...') : '';
+  const bsumCardHtml = bsumPreview
+    ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+        <div class="text-[var(--muted-foreground)] font-mono">${esc(bsumLbl)}</div>
+        <p class="prose-body leading-relaxed text-[var(--foreground)]">${esc(bsumPreview)}</p>
+        <details class="audit-drawer pt-1 border-t border-[var(--card-border)]">
+          <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono text-[var(--link)]">Read full registry summary</span></summary>
+          <div class="prose-body space-y-1.5 pt-2">${bsumParas}</div>
+        </details>
+      </div>`
+    : `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+        <div class="text-[var(--muted-foreground)] font-mono">${esc(bsumLbl)}</div>
+        <div class="prose-body space-y-1.5">${bsumParas}</div>
+      </div>`;
   const prevTrBody = document.getElementById('tr-detail-body');
   const keepTrScroll = (prevTrBody && lastDetailTrialNct === t.nct) ? prevTrBody.scrollTop : 0;
   lastDetailTrialNct = t.nct;
@@ -232,30 +247,27 @@ function renderTrialInspector(isEmpty=false){
       <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
         <div>
           <div class="text-[var(--muted-foreground)] font-mono mb-0.5">${intl ? `Brief Study Title (${esc(regLbl)})` : 'Brief ClinicalTrials.gov Title'}</div>
-          <p class="font-medium leading-relaxed text-[var(--foreground)]">${esc(t.btl || t.ttl)}</p>
+          <p class="prose-body font-medium leading-relaxed text-[var(--foreground)]">${esc(t.btl || t.ttl)}</p>
         </div>
-        ${(t.ttl && t.btl && t.ttl !== t.btl) ? `<div class="pt-1.5 border-t border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">${intl ? `Official Title (${esc(regLbl)})` : 'Official ClinicalTrials.gov Title'}</div><p class="leading-relaxed text-[var(--muted-foreground)]">${esc(t.ttl)}</p></div>` : ''}
+        ${(t.ttl && t.btl && t.ttl !== t.btl) ? `<details class="audit-drawer pt-1 border-t border-[var(--card-border)]"><summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono text-[var(--muted-foreground)]">${intl ? `Official Title (${esc(regLbl)})` : 'Official ClinicalTrials.gov Title'}</span></summary><p class="prose-body leading-relaxed text-[var(--muted-foreground)] pt-1.5">${esc(t.ttl)}</p></details>` : ''}
       </div>
-      <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
-        <div class="text-[var(--muted-foreground)] font-mono">${esc(bsumLbl)}</div>
-        <div class="space-y-1.5">${bsumParas}</div>
+      <div class="cq-2 gap-2">
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal font-medium text-[var(--foreground)]">${esc(t.sp || 'Not specified')}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="kpi-val mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal">${esc(t.sp || 'Not specified')}</div></div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="font-mono mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
+      <div class="cq-date-3 gap-2 font-mono">
+        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="kpi-val mt-0.5">${esc(t.pcd || 'N/A')}</div></div>
+        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="kpi-val mt-0.5">${esc(t.cd || 'N/A')}</div></div>
+        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${intl ? 'Registry Last Update' : 'CT.gov Last Update'}</div><div class="kpi-val mt-0.5">${esc(t.lup || 'N/A')}</div></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
-        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="mt-0.5">${esc(t.pcd || 'N/A')}</div></div>
-        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="mt-0.5">${esc(t.cd || 'N/A')}</div></div>
-        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${intl ? 'Registry Last Update' : 'CT.gov Last Update'}</div><div class="mt-0.5">${esc(t.lup || 'N/A')}</div></div>
-      </div>
-      <div class="border-t border-[var(--card-border)] pt-2.5 space-y-2">
+      <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
         <div>
           <div class="text-[var(--muted-foreground)] font-mono mb-1">Linked ExploreALS Candidate Reports:</div>
           <div class="flex flex-wrap gap-1">${eChips}</div>
         </div>
-        ${(updBtn || citBtns) ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">${updBtn}${citBtns}</div>` : ''}
+        ${(updBtn || citBtns) ? `<div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--card-border)]">${updBtn}${citBtns}</div>` : ''}
       </div>
+      ${bsumCardHtml}
     </div>`;
   const nextTrBody = document.getElementById('tr-detail-body');
   if(nextTrBody) nextTrBody.scrollTop = keepTrScroll;
@@ -294,7 +306,30 @@ function renderTrialsWorkbench(){
   const dateKey = (t, forDesc=false) => normDt(t.pcd || t.cd || '', forDesc);
   const trCollator = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }) : null;
   const cmpStr = (a, b) => trCollator ? trCollator.compare(a, b) : String(a).localeCompare(String(b));
-  if(trialSort === 'date_desc' || trialSort === 'date_asc'){
+  if(trialSort === 'relevance'){
+    const relRank = t => {
+      const isAct = TRIAL_ACTIVE_STATUSES.has(t.st);
+      const isAls = t.ind === 'ALS_CLINICAL' || t.ind === 'MIXED_NEURODEGENERATION_INCLUDES_ALS';
+      if(t.role === 'ACTIVE_PORTFOLIO_READOUT' && isAct) return 0;
+      if(isAct && isAls && t.eals && t.eals !== 'NONE') return 1;
+      if(isAct && isAls) return 2;
+      if(isAct) return 3;
+      if(isAls && t.eals && t.eals !== 'NONE') return 4;
+      if(isAls) return 5;
+      return 6;
+    };
+    items.sort((a, b) => {
+      const ra = relRank(a), rb = relRank(b);
+      if(ra !== rb) return ra - rb;
+      const ka = dateKey(a, true), kb = dateKey(b, true);
+      if(ka !== kb){
+        if(!ka) return 1;
+        if(!kb) return -1;
+        return cmpStr(kb, ka);
+      }
+      return cmpStr(a.nct, b.nct);
+    });
+  } else if(trialSort === 'date_desc' || trialSort === 'date_asc'){
     const isDesc = trialSort === 'date_desc';
     items.sort((a, b) => {
       if(isDesc){
@@ -351,7 +386,7 @@ function renderTrialsWorkbench(){
       : (t.ind === 'MIXED_NEURODEGENERATION_INCLUDES_ALS'
         ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">Mixed (Incl. ALS)</span></div>'
         : (t.ind === 'HEALTHY_VOLUNTEER_PK_PD'
-          ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">HV PK/PD</span></div>'
+          ? '<div class="mt-0.5"><span class="px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">Healthy-Vol. PK/PD</span></div>'
           : ''));
     const briefTtl = t.btl || t.ttl || '';
     const intl = isIntlTrial(t);
@@ -370,7 +405,7 @@ function renderTrialsWorkbench(){
   renderTrialSubfilterBar();
   syncTrialKpiHighlight();
   if(typeof syncResetCta === 'function'){
-    const trFiltered = Boolean(q || fv !== 'ALL' || sv !== 'ALL' || trialSort !== 'nct');
+    const trFiltered = Boolean(q || fv !== 'ALL' || sv !== 'ALL' || trialSort !== 'relevance');
     syncResetCta('tr-filter-bar', '[data-reset-trials]', trFiltered);
   }
   renderTrialInspector(items.length === 0);
@@ -380,7 +415,7 @@ function renderTrialsWorkbench(){
 function resetTrialFilters(redraw=true){
   trialReturnDossier = '';
   trialReturnTab = '';
-  trialSort = 'nct';
+  trialSort = 'relevance';
   setValOf('tr-search', '');
   setValOf('tr-filter', 'ALL');
   setValOf('tr-scope', 'ALL');

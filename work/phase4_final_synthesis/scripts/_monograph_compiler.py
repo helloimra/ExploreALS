@@ -165,7 +165,7 @@ def write_standalone_monographs(
             '        <div id="d-nav" class="space-y-0.5 flex-1 min-h-0 max-h-[68vh] overflow-y-auto pr-0.5"></div>',
             '        <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs"><span class="text-[var(--muted-foreground)]">[ / ] prev/next</span><button type="button" data-back-to-top="1" aria-label="Back to top of page" title="Scroll back to top of page" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] cursor-pointer">&uarr; Top</button></div>',
             "      </aside>",
-            '      <div id="d-content" class="min-w-0 space-y-3"></div>',
+            '      <div id="d-content" class="cq-pane min-w-0 space-y-3"></div>',
             "    </div>",
             '    <span id="copy-live-status" class="sr-only" role="status" aria-live="polite"></span>',
             "    </main>",

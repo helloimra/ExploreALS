@@ -323,6 +323,19 @@ const GLOSSARY_ABBR = {
   'DRIP-seq': 'DNA-RNA immunoprecipitation sequencing (genome-wide mapping of RNA-DNA hybrid R-loop structures using the S9.6 antibody)',
   'PRM-MS': 'Parallel reaction monitoring mass spectrometry (targeted high-resolution quantitative proteomics assay)',
   'ECLIA': 'Electrochemiluminescence immunoassay (automated clinical-chemistry immunoassay platform such as Roche Elecsys)',
+  'SuSiE': 'Sum of Single Effects statistical fine-mapping method estimating causal-variant credible sets',
+  'MaxEntScan': 'Maximum-entropy splice-site scoring algorithm quantifying 5-prime and 3-prime splice motif strength',
+  'COJO': 'Conditional and joint GWAS analysis separating independent genetic signals within a locus',
+  'eCLIP': 'Enhanced crosslinking and immunoprecipitation sequencing mapping direct RNA-binding protein footprints on transcripts',
+  'phyloP': 'Phylogenetic p-value score measuring nucleotide-level evolutionary conservation across vertebrate genomes',
+  'ddPCR': 'Droplet digital PCR (partitioned absolute nucleic-acid quantification assay)',
+  'TIRF': 'Total internal reflection fluorescence microscopy (high-sensitivity single-molecule/membrane imaging)',
+  'NMJ': 'Neuromuscular junction (synaptic connection between motor-neuron axon terminal and skeletal muscle fiber)',
+  'FTO': 'Freedom to operate (intellectual-property clearance assessment against active patent claims)',
+  'ROR': 'Reporting odds ratio (pharmacovigilance disproportionality metric in spontaneous adverse-event databases)',
+  'SPL': 'Structured Product Labeling (official FDA prescription drug label archive)',
+  'PheWAS': 'Phenome-wide association study testing a genetic locus or variant across hundreds of clinical phenotypes',
+  'FAERS': 'FDA Adverse Event Reporting System (post-marketing spontaneous pharmacovigilance database)',
 };
 const GLOSSARY_PLURAL_OK = new Set([
   'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN','NRTI','EEJ','mEPSC','eEPSC','LRR'
@@ -493,18 +506,25 @@ function renderCausalGrid(c, geneCtx){
         </div>
         <div class="font-semibold text-[var(--foreground)] leading-snug break-words">${esc(nd[0])}</div>
       </div>
-      <div class="text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(nd[1], geneCtx)}</div>
+      <div class="prose-body text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(nd[1], geneCtx)}</div>
     </div>`;
   }).join('');
   const kind = c.callout_kind || 'CAUTION';
   const boxCls = kind === 'HAZARD' ? 'border-dashed border-[var(--error)]' : (kind === 'RATIONALE' ? 'border-[var(--primary)]' : 'border-dashed border-[var(--warning)]');
   const hdrCls = kind === 'HAZARD' ? 'text-[var(--error)]' : (kind === 'RATIONALE' ? 'text-[var(--primary)]' : 'text-[var(--warning)]');
   const icon = kind === 'HAZARD' ? '&#9888;' : (kind === 'RATIONALE' ? '&#9670;' : '&#9651;');
+  const trapBody = c.trap_short
+    ? `<p class="prose-body text-sm text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_short, geneCtx)}</p>
+      <details class="audit-drawer mt-2 rounded border border-[var(--card-border)] bg-[var(--card)] p-2.5">
+        <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--muted-foreground)]">Detailed Assay &amp; Mechanistic Trap Breakdown</span></summary>
+        <div class="pt-2 mt-2 border-t border-[var(--card-border)]"><p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(c.trap_desc, geneCtx)}</p></div>
+      </details>`
+    : `<p class="prose-body text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_desc, geneCtx)}</p>`;
   return `<div class="space-y-2.5">
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${cards}</div>
+    <div class="cq-4 gap-2.5">${cards}</div>
     <div class="p-3.5 rounded-lg bg-[var(--background)] border ${boxCls} space-y-1.5 text-xs">
       <div class="font-mono font-bold leading-snug ${hdrCls}">${icon} ${esc(c.trap_title)}</div>
-      <p class="text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_desc, geneCtx)}</p>
+      ${trapBody}
     </div>
   </div>`;
 }
