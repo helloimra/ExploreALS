@@ -203,11 +203,11 @@ svg { display: block; vertical-align: middle; }
 @container (min-width: 720px) { .cq-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (min-width: 760px) { .cq-2-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 820px) { .cq-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.prose-body, .r5-prose { max-width: 70ch; font-size: 0.8125rem; line-height: 1.55; }
+.prose-body, .r5-prose { max-width: 70ch; }
 .prose-body p, .prose-body li, .r5-prose p, .r5-prose li { text-wrap: pretty; }
-.prose-body a, .r5-prose a, .kpi-val a, .r5-kpi-val a { color: color-mix(in srgb, var(--foreground) 25%, var(--link) 75%); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: max(0.75rem, 0.9em); text-decoration: underline; text-decoration-style: solid; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); text-underline-offset: 2px; }
+.prose-body a, .r5-prose a, .kpi-val a, .r5-kpi-val a { color: color-mix(in srgb, var(--foreground) 25%, var(--link) 75%); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.75rem; text-decoration: underline; text-decoration-style: solid; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); text-underline-offset: 2px; }
 .prose-body a:is(:hover, :focus-visible), .r5-prose a:is(:hover, :focus-visible), .kpi-val a:is(:hover, :focus-visible), .r5-kpi-val a:is(:hover, :focus-visible) { color: var(--link); text-decoration-color: var(--link); }
-.kpi-val, .r5-kpi-val { font-variant-numeric: tabular-nums; font-size: 0.8125rem; line-height: 1.35; }
+.kpi-val, .r5-kpi-val { font-variant-numeric: tabular-nums; line-height: 1.45; }
 details:is(.audit-drawer, .r5-audit) > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; cursor: pointer; }
 details:is(.audit-drawer, .r5-audit) > summary:hover { color: var(--primary); }
 details:is(.audit-drawer, .r5-audit) > summary::-webkit-details-marker { display: none; }
@@ -2306,7 +2306,7 @@ function renderCausalGrid(c, geneCtx){
   const hdrCls = kind === 'HAZARD' ? 'text-[var(--error)]' : (kind === 'RATIONALE' ? 'text-[var(--primary)]' : 'text-[var(--warning)]');
   const icon = kind === 'HAZARD' ? '&#9888;' : (kind === 'RATIONALE' ? '&#9670;' : '&#9651;');
   const trapBody = c.trap_short
-    ? `<p class="prose-body text-sm text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_short, geneCtx)}</p>
+    ? `<p class="prose-body text-xs text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_short, geneCtx)}</p>
       <details class="audit-drawer mt-2 rounded border border-[var(--card-border)] bg-[var(--card)] p-2.5">
         <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--muted-foreground)]">Detailed Assay &amp; Mechanistic Trap Breakdown</span></summary>
         <div class="pt-2 mt-2 border-t border-[var(--card-border)]"><p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(c.trap_desc, geneCtx)}</p></div>
@@ -3492,7 +3492,7 @@ function renderR5Card(sec, idx, rId, secH){
       </div>`).join('')}</div>`
     : '';
   const bulletsHtml = bullets.length
-    ? `<ul class="r5-prose list-disc pl-4 space-y-2 text-sm text-[var(--foreground)] leading-relaxed">${bullets.map(([head, body]) => `<li class="break-words"><strong class="font-semibold text-[var(--foreground)]">${esc(head)}:</strong> ${escLink(body, rId)}</li>`).join('')}</ul>`
+    ? `<ul class="r5-prose list-disc pl-4 space-y-2 text-xs text-[var(--foreground)] leading-relaxed">${bullets.map(([head, body]) => `<li class="break-words"><strong class="font-semibold text-[var(--foreground)]">${esc(head)}:</strong> ${escLink(body, rId)}</li>`).join('')}</ul>`
     : '';
   const tablesHtml = tables.length ? tables.map(t => renderR5MiniTable(t, rId)).join('') : '';
   const auditHtml = audits.length
@@ -3539,7 +3539,7 @@ function renderR5Card(sec, idx, rId, secH){
       ${sec.status ? r5StatusBadge(sec.status, sec.tone) : ''}
     </div>
     ${sec.bluf ? `<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${r5ToneBorder(sec.tone)}">
-      <p class="r5-prose text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(sec.bluf, rId)}</p>
+      <p class="r5-prose text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(sec.bluf, rId)}</p>
     </div>` : ''}
     ${metricsHtml}
     ${bulletsHtml}
@@ -3811,7 +3811,7 @@ function renderSummaryDomainPanels(r){
             <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]"><div class="font-mono text-[var(--muted-foreground)]">Essentiality / KO</div><div class="kpi-val font-semibold text-[var(--foreground)] mt-0.5">${esc(sn.depmap_kpi || '')}</div></div>
             <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]"><div class="font-mono text-[var(--muted-foreground)]">3D &amp; Tractability</div><div class="kpi-val font-semibold text-[var(--foreground)] mt-0.5">${esc(sn.pocket_kpi || '')}</div></div>
           </div>
-          <p class="prose-body text-sm text-[var(--foreground)] leading-relaxed">${escLink(sn.ruling_bluf || sn.vbody, sn.gene)}</p>
+          <p class="prose-body text-xs text-[var(--foreground)] leading-relaxed">${escLink(sn.ruling_bluf || sn.vbody, sn.gene)}</p>
           <details class="audit-drawer rounded bg-[var(--card)] border border-[var(--card-border)] p-2.5">
             <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--foreground)]">Technical Breakdown: Genetics, 3D Pocket &amp; Full Rationale</span>${snRefPill}</summary>
             <div class="pt-2 mt-2 border-t border-[var(--card-border)] space-y-2.5">
@@ -4161,7 +4161,7 @@ function renderDossierMain(){
       : '';
     const tv = (s && s.triage_v2) ? s.triage_v2 : null;
     if(tv){
-      const renderTvBullets = (items, isWarn) => `<ul class="prose-body list-disc pl-4 space-y-2 text-sm text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isWarn ? 'text-[var(--foreground)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
+      const renderTvBullets = (items, isWarn) => `<ul class="prose-body list-disc pl-4 space-y-2 text-xs text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isWarn ? 'text-[var(--foreground)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
       const tvAuditParts = [
         ['Full Biological Hypothesis', s.hyp || ''],
         ['Full Adjudication Rationale', s.verdict || ''],
@@ -4179,7 +4179,7 @@ function renderDossierMain(){
           ? r.hurdles.split(';').filter(Boolean).map(h => `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs leading-normal">${esc(formatHurdle(h))}</span>`).join('')
           : '<span class="text-[var(--muted-foreground)] text-xs">None (Reference / Biomarker)</span>');
       const nextCalloutHtml = (!isDrop && tv.next_short)
-        ? `<div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)]"><div class="font-mono font-bold text-xs text-[var(--foreground)] mb-1">Discriminating Next Test</div><p class="prose-body text-sm text-[var(--foreground)] leading-relaxed">${escLink(tv.next_short, r.id)}</p></div>`
+        ? `<div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)]"><div class="font-mono font-bold text-xs text-[var(--foreground)] mb-1">Discriminating Next Test</div><p class="prose-body text-xs text-[var(--foreground)] leading-relaxed">${escLink(tv.next_short, r.id)}</p></div>`
         : '';
       box.innerHTML = `${secJumpBar}<div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
         <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
@@ -4203,7 +4203,7 @@ function renderDossierMain(){
             <div class="font-mono font-bold text-xs ${vTxt}">${vHdr}</div>
             ${r5StatusBadge(tv.status, tv.tone)}
           </div>
-          <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(tv.bluf, r.id)}</p>
+          <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(tv.bluf, r.id)}</p>
           <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--card-border)]"><strong class="font-semibold text-[var(--foreground)]">Premise:</strong> ${escLink(tv.hyp_short, r.id)}</p>
         </div>
         <div class="cq-4 gap-2">
@@ -4317,14 +4317,14 @@ function renderDossierMain(){
 
   const vb = w.verdict_box || {};
   const hasShortGates = Array.isArray(vb.pass_short) && vb.pass_short.length && Array.isArray(vb.kill_short) && vb.kill_short.length;
-  const renderShortGateBullets = (items, isKill) => `<ul class="prose-body list-disc pl-4 space-y-1.5 text-sm text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isKill ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
+  const renderShortGateBullets = (items, isKill) => `<ul class="prose-body list-disc pl-4 space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isKill ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
   const execSummaryHtml = vb.exec_bluf
     ? `<div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${mCol} space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="font-mono font-bold text-xs ${mTxt}">${mHdr}</div>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">Executive Summary</span>
         </div>
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(vb.exec_bluf, r.id)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(vb.exec_bluf, r.id)}</p>
         <details class="audit-drawer rounded bg-[var(--card)] border border-[var(--card-border)] p-2.5">
           <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--muted-foreground)]">Extended Biological Premise &amp; Full Adjudication Rationale</span></summary>
           <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-3">
@@ -4378,7 +4378,7 @@ function renderDossierMain(){
   const safetyStatusHtml = sm ? r5StatusBadge(sm.status, sm.tone) : `<span class="font-mono text-xs text-[var(--muted-foreground)]">${w.safety.length} risk dimensions</span>`;
   const safetyBlufHtml = (sm && sm.bluf)
     ? `<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${r5ToneBorder(sm.tone)}">
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(sm.bluf, r.id)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(sm.bluf, r.id)}</p>
       </div>`
     : '';
   const structTableHtml = (sm && sm.struct_table) ? renderR5MiniTable(sm.struct_table, r.id) : '';
@@ -4877,9 +4877,9 @@ function formatSubFindingBullets(content, ctx, hlTerms, allowPivotSplit=true){
     else chunks.push(cleanCh);
   }
   if(chunks.length === 1){
-    return `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
+    return `<p class="prose-body text-xs leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
   }
-  return `<ul class="prose-body list-disc pl-4 space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
+  return `<ul class="prose-body list-disc pl-4 space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
 }
 function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const cleaned = humanizeUpdateProse(rawText).trim();
@@ -4887,9 +4887,9 @@ function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const parsedEnum = parseUpdateSubFindings(cleaned, []);
   if(parsedEnum.items.length >= 2){
     const introHtml = parsedEnum.intro
-      ? `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
+      ? `<p class="prose-body text-xs leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
       : '';
-    const listHtml = `<ul class="prose-body space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
+    const listHtml = `<ul class="prose-body space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
       const itemBody = it.fullText.length >= 300
         ? formatSubFindingBullets(it.fullText, ctx, hlTerms, allowPivotSplit)
         : highlightHtmlTerms(formatBulletBody(it.fullText, ctx), hlTerms);
@@ -5249,7 +5249,7 @@ function renderUpdateDetail(rows){
     </div>
     <div id="upd-detail-body" class="p-4 pt-3.5 space-y-3.5">
       <div class="space-y-2.5 pb-3 border-b border-[var(--card-border)]">
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
         <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs text-[var(--muted-foreground)]">Affected:</span> ${idPillsHtml}</div>
       </div>
       ${findingsHtml}

@@ -348,9 +348,9 @@ function formatSubFindingBullets(content, ctx, hlTerms, allowPivotSplit=true){
     else chunks.push(cleanCh);
   }
   if(chunks.length === 1){
-    return `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
+    return `<p class="prose-body text-xs leading-relaxed text-[var(--foreground)] break-words">${highlightHtmlTerms(formatBulletBody(chunks[0], ctx), hlTerms)}</p>`;
   }
-  return `<ul class="prose-body list-disc pl-4 space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
+  return `<ul class="prose-body list-disc pl-4 space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${chunks.map(c => `<li class="break-words">${highlightHtmlTerms(formatBulletBody(c, ctx), hlTerms)}</li>`).join('')}</ul>`;
 }
 function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const cleaned = humanizeUpdateProse(rawText).trim();
@@ -358,9 +358,9 @@ function formatUpdateStructured(rawText, ctx, hlTerms, allowPivotSplit=false){
   const parsedEnum = parseUpdateSubFindings(cleaned, []);
   if(parsedEnum.items.length >= 2){
     const introHtml = parsedEnum.intro
-      ? `<p class="prose-body text-sm leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
+      ? `<p class="prose-body text-xs leading-relaxed text-[var(--foreground)] break-words mb-2">${highlightHtmlTerms(escLink(parsedEnum.intro, ctx), hlTerms)}</p>`
       : '';
-    const listHtml = `<ul class="prose-body space-y-1.5 text-sm leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
+    const listHtml = `<ul class="prose-body space-y-1.5 text-xs leading-relaxed text-[var(--foreground)]">${parsedEnum.items.map(it => {
       const itemBody = it.fullText.length >= 300
         ? formatSubFindingBullets(it.fullText, ctx, hlTerms, allowPivotSplit)
         : highlightHtmlTerms(formatBulletBody(it.fullText, ctx), hlTerms);
@@ -720,7 +720,7 @@ function renderUpdateDetail(rows){
     </div>
     <div id="upd-detail-body" class="p-4 pt-3.5 space-y-3.5">
       <div class="space-y-2.5 pb-3 border-b border-[var(--card-border)]">
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed break-words">${highlightHtmlTerms(escLink(humanizeUpdateProse(u.tk || u.imp), gCtx), hlTerms)}</p>
         <div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs text-[var(--muted-foreground)]">Affected:</span> ${idPillsHtml}</div>
       </div>
       ${findingsHtml}

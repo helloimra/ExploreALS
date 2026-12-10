@@ -514,7 +514,7 @@ function renderCausalGrid(c, geneCtx){
   const hdrCls = kind === 'HAZARD' ? 'text-[var(--error)]' : (kind === 'RATIONALE' ? 'text-[var(--primary)]' : 'text-[var(--warning)]');
   const icon = kind === 'HAZARD' ? '&#9888;' : (kind === 'RATIONALE' ? '&#9670;' : '&#9651;');
   const trapBody = c.trap_short
-    ? `<p class="prose-body text-sm text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_short, geneCtx)}</p>
+    ? `<p class="prose-body text-xs text-[var(--foreground)] leading-relaxed break-words">${escLink(c.trap_short, geneCtx)}</p>
       <details class="audit-drawer mt-2 rounded border border-[var(--card-border)] bg-[var(--card)] p-2.5">
         <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--muted-foreground)]">Detailed Assay &amp; Mechanistic Trap Breakdown</span></summary>
         <div class="pt-2 mt-2 border-t border-[var(--card-border)]"><p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed break-words">${escLink(c.trap_desc, geneCtx)}</p></div>

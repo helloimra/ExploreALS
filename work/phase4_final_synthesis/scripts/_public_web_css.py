@@ -193,11 +193,11 @@ svg { display: block; vertical-align: middle; }
 @container (min-width: 720px) { .cq-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (min-width: 760px) { .cq-2-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 820px) { .cq-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.prose-body, .r5-prose { max-width: 70ch; font-size: 0.8125rem; line-height: 1.55; }
+.prose-body, .r5-prose { max-width: 70ch; }
 .prose-body p, .prose-body li, .r5-prose p, .r5-prose li { text-wrap: pretty; }
-.prose-body a, .r5-prose a, .kpi-val a, .r5-kpi-val a { color: color-mix(in srgb, var(--foreground) 25%, var(--link) 75%); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: max(0.75rem, 0.9em); text-decoration: underline; text-decoration-style: solid; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); text-underline-offset: 2px; }
+.prose-body a, .r5-prose a, .kpi-val a, .r5-kpi-val a { color: color-mix(in srgb, var(--foreground) 25%, var(--link) 75%); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.75rem; text-decoration: underline; text-decoration-style: solid; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); text-underline-offset: 2px; }
 .prose-body a:is(:hover, :focus-visible), .r5-prose a:is(:hover, :focus-visible), .kpi-val a:is(:hover, :focus-visible), .r5-kpi-val a:is(:hover, :focus-visible) { color: var(--link); text-decoration-color: var(--link); }
-.kpi-val, .r5-kpi-val { font-variant-numeric: tabular-nums; font-size: 0.8125rem; line-height: 1.35; }
+.kpi-val, .r5-kpi-val { font-variant-numeric: tabular-nums; line-height: 1.45; }
 details:is(.audit-drawer, .r5-audit) > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; cursor: pointer; }
 details:is(.audit-drawer, .r5-audit) > summary:hover { color: var(--primary); }
 details:is(.audit-drawer, .r5-audit) > summary::-webkit-details-marker { display: none; }

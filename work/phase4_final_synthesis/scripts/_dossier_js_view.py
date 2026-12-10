@@ -715,7 +715,7 @@ function renderR5Card(sec, idx, rId, secH){
       </div>`).join('')}</div>`
     : '';
   const bulletsHtml = bullets.length
-    ? `<ul class="r5-prose list-disc pl-4 space-y-2 text-sm text-[var(--foreground)] leading-relaxed">${bullets.map(([head, body]) => `<li class="break-words"><strong class="font-semibold text-[var(--foreground)]">${esc(head)}:</strong> ${escLink(body, rId)}</li>`).join('')}</ul>`
+    ? `<ul class="r5-prose list-disc pl-4 space-y-2 text-xs text-[var(--foreground)] leading-relaxed">${bullets.map(([head, body]) => `<li class="break-words"><strong class="font-semibold text-[var(--foreground)]">${esc(head)}:</strong> ${escLink(body, rId)}</li>`).join('')}</ul>`
     : '';
   const tablesHtml = tables.length ? tables.map(t => renderR5MiniTable(t, rId)).join('') : '';
   const auditHtml = audits.length
@@ -762,7 +762,7 @@ function renderR5Card(sec, idx, rId, secH){
       ${sec.status ? r5StatusBadge(sec.status, sec.tone) : ''}
     </div>
     ${sec.bluf ? `<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${r5ToneBorder(sec.tone)}">
-      <p class="r5-prose text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(sec.bluf, rId)}</p>
+      <p class="r5-prose text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(sec.bluf, rId)}</p>
     </div>` : ''}
     ${metricsHtml}
     ${bulletsHtml}
@@ -1034,7 +1034,7 @@ function renderSummaryDomainPanels(r){
             <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]"><div class="font-mono text-[var(--muted-foreground)]">Essentiality / KO</div><div class="kpi-val font-semibold text-[var(--foreground)] mt-0.5">${esc(sn.depmap_kpi || '')}</div></div>
             <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]"><div class="font-mono text-[var(--muted-foreground)]">3D &amp; Tractability</div><div class="kpi-val font-semibold text-[var(--foreground)] mt-0.5">${esc(sn.pocket_kpi || '')}</div></div>
           </div>
-          <p class="prose-body text-sm text-[var(--foreground)] leading-relaxed">${escLink(sn.ruling_bluf || sn.vbody, sn.gene)}</p>
+          <p class="prose-body text-xs text-[var(--foreground)] leading-relaxed">${escLink(sn.ruling_bluf || sn.vbody, sn.gene)}</p>
           <details class="audit-drawer rounded bg-[var(--card)] border border-[var(--card-border)] p-2.5">
             <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--foreground)]">Technical Breakdown: Genetics, 3D Pocket &amp; Full Rationale</span>${snRefPill}</summary>
             <div class="pt-2 mt-2 border-t border-[var(--card-border)] space-y-2.5">
@@ -1384,7 +1384,7 @@ function renderDossierMain(){
       : '';
     const tv = (s && s.triage_v2) ? s.triage_v2 : null;
     if(tv){
-      const renderTvBullets = (items, isWarn) => `<ul class="prose-body list-disc pl-4 space-y-2 text-sm text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isWarn ? 'text-[var(--foreground)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
+      const renderTvBullets = (items, isWarn) => `<ul class="prose-body list-disc pl-4 space-y-2 text-xs text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isWarn ? 'text-[var(--foreground)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
       const tvAuditParts = [
         ['Full Biological Hypothesis', s.hyp || ''],
         ['Full Adjudication Rationale', s.verdict || ''],
@@ -1402,7 +1402,7 @@ function renderDossierMain(){
           ? r.hurdles.split(';').filter(Boolean).map(h => `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs leading-normal">${esc(formatHurdle(h))}</span>`).join('')
           : '<span class="text-[var(--muted-foreground)] text-xs">None (Reference / Biomarker)</span>');
       const nextCalloutHtml = (!isDrop && tv.next_short)
-        ? `<div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)]"><div class="font-mono font-bold text-xs text-[var(--foreground)] mb-1">Discriminating Next Test</div><p class="prose-body text-sm text-[var(--foreground)] leading-relaxed">${escLink(tv.next_short, r.id)}</p></div>`
+        ? `<div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)]"><div class="font-mono font-bold text-xs text-[var(--foreground)] mb-1">Discriminating Next Test</div><p class="prose-body text-xs text-[var(--foreground)] leading-relaxed">${escLink(tv.next_short, r.id)}</p></div>`
         : '';
       box.innerHTML = `${secJumpBar}<div id="sec-overview" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
         <div class="flex items-start justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
@@ -1426,7 +1426,7 @@ function renderDossierMain(){
             <div class="font-mono font-bold text-xs ${vTxt}">${vHdr}</div>
             ${r5StatusBadge(tv.status, tv.tone)}
           </div>
-          <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(tv.bluf, r.id)}</p>
+          <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(tv.bluf, r.id)}</p>
           <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--card-border)]"><strong class="font-semibold text-[var(--foreground)]">Premise:</strong> ${escLink(tv.hyp_short, r.id)}</p>
         </div>
         <div class="cq-4 gap-2">
@@ -1540,14 +1540,14 @@ function renderDossierMain(){
 
   const vb = w.verdict_box || {};
   const hasShortGates = Array.isArray(vb.pass_short) && vb.pass_short.length && Array.isArray(vb.kill_short) && vb.kill_short.length;
-  const renderShortGateBullets = (items, isKill) => `<ul class="prose-body list-disc pl-4 space-y-1.5 text-sm text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isKill ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
+  const renderShortGateBullets = (items, isKill) => `<ul class="prose-body list-disc pl-4 space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed">${items.map(([hd, bd]) => `<li class="break-words"><strong class="font-semibold ${isKill ? 'text-[var(--error)]' : 'text-[var(--foreground)]'}">${esc(hd)}:</strong> ${escLink(bd, r.id)}</li>`).join('')}</ul>`;
   const execSummaryHtml = vb.exec_bluf
     ? `<div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${mCol} space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="font-mono font-bold text-xs ${mTxt}">${mHdr}</div>
           <span class="font-mono text-xs text-[var(--muted-foreground)]">Executive Summary</span>
         </div>
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(vb.exec_bluf, r.id)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(vb.exec_bluf, r.id)}</p>
         <details class="audit-drawer rounded bg-[var(--card)] border border-[var(--card-border)] p-2.5">
           <summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--muted-foreground)]">Extended Biological Premise &amp; Full Adjudication Rationale</span></summary>
           <div class="pt-2.5 mt-2 border-t border-[var(--card-border)] space-y-3">
@@ -1601,7 +1601,7 @@ function renderDossierMain(){
   const safetyStatusHtml = sm ? r5StatusBadge(sm.status, sm.tone) : `<span class="font-mono text-xs text-[var(--muted-foreground)]">${w.safety.length} risk dimensions</span>`;
   const safetyBlufHtml = (sm && sm.bluf)
     ? `<div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 ${r5ToneBorder(sm.tone)}">
-        <p class="prose-body text-sm font-medium text-[var(--foreground)] leading-relaxed">${escLink(sm.bluf, r.id)}</p>
+        <p class="prose-body text-xs font-medium text-[var(--foreground)] leading-relaxed">${escLink(sm.bluf, r.id)}</p>
       </div>`
     : '';
   const structTableHtml = (sm && sm.struct_table) ? renderR5MiniTable(sm.struct_table, r.id) : '';
