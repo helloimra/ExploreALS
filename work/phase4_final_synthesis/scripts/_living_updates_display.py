@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (87 rows, 19 releases).
+"""Clean display projection for Living Research Log entries (88 rows, 20 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.8.1",
+        "dt": "2026-12-10",
+        "scope": "REGISTRY_GATE",
+        "badge": "251 Trials · Metformin Review",
+        "summary": "Completed a primary-source forensic analysis of metformin across sporadic/unstratified ALS and C9orf72 ALS/FTD, expanded the Clinical Trials workbench from 226 to 228 ClinicalTrials.gov records (251 studies total including 23 non-US trials) by adding NCT04220021 (posted C9orf72 Phase 2 results) and NCT05966038 (ALS Natural History Study), and expanded verified citations to 869 PMIDs and 730 DOIs (0 unexpected retractions) while keeping metformin off-portfolio across all 57 hypotheses.",
+        "bullets": [
+            "Trials & citations: Added NCT04220021 (open-label C9orf72 Phase 2 with posted 2025-12-02 results) and NCT05966038 (226 to 228 NCTs; 251 studies total) and locked 6 net-new PMIDs (869 PMIDs, 730 DOIs; 0 retractions).",
+            "Sporadic ALS vs C9orf72 split: Unstratified ALS shows no benefit (EXPERTS-ALS blood-NfL futility halt at 1,000 mg/day QD on 4 Aug 2026; null Geller 2026 observational RMST p=0.191-0.458 and Bye 2025 sALS iPSC-MNs #84/107) alongside nominal unadjusted Complex I MR (Wan 2024 OR=1.83, p=0.047) and female SOD1-G93A worsening (Kaneb 2011); open-label NCT04220021 (43.9% dropout, -4.48 ALSFRS-R, n=17/41 CSF poly(GP) -27.93%) leaves C9orf72 PKR/RAN unproven.",
+            "CNS PK & safety firewall: Human 2,000 mg/day (1,000 mg BID) CSF exposure (0.740 uM, Koenig 2017) sits 6,755-fold below Zu 2020's 5 mM PKR/RAN assay (~1,100-3,800x even applying Sharma 2025 mouse Kp,uu,brain 0.18-0.63) alongside an FDA lactic-acidosis Boxed Warning, BMI/lactate shifts, and 39.0% diarrhea / 19.5% decreased appetite in NCT04220021; 0 changes to the 57-hypothesis portfolio.",
+        ],
+    },
     {
         "tag": "v2.8.0",
         "dt": "2026-12-10",
@@ -179,6 +191,17 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-10-09": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Metformin Forensic Analysis: Sporadic Null vs. Unproven C9orf72 PKR Axis",
+        "dlt": ["226→228 NCTs (251 Total)", "0.740 uM CSF vs 5 mM", "Held Off-Portfolio (57)"],
+        "tk": "Added NCT04220021 (posted C9orf72 Phase 2 results) and NCT05966038 to Clinical Trials (228 NCTs, 251 studies total) and locked 6 PMIDs (869 total). Unstratified ALS shows no clinical benefit (EXPERTS-ALS blood-NfL halt at 1,000 mg/day QD; null Geller 2026 RMST), while open-label NCT04220021 (43.9% dropout, n=17/41 CSF poly(GP) -27.93%) and a >1,000-fold human CNS-to-PKR gap keep C9orf72 metformin unproven and off-portfolio.",
+        "plbl": "Prior EXPERTS-ALS Note Only (226 NCTs)",
+        "sv": [
+            "Sporadic/Unstratified ALS vs. Uncontrolled C9orf72 Phase 2 (NCT04220021, NCT05966038)",
+            "Human CNS Exposure Gap (0.740 uM CSF vs 5 mM) and ALS Safety Profile",
+        ],
+    },
     "UPD-2026-12-10-08": {
         "sc": "REGISTRY_GATE",
         "shdr": "Eighteenth Overlap Cluster, Citation Ledger at 863 PMIDs, and Local Licensing Firewall",

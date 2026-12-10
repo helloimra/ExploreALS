@@ -24,6 +24,10 @@ REG_DIR = ROOT / "registries"
 OUT_CSV = REG_DIR / "clinical_trials_ledger.csv"
 
 VERIFIED_AS_OF_DATE = "2026-12-05"
+VERIFIED_DATE_OVERRIDES: dict[str, str] = {
+    "NCT04220021": "2026-12-10",
+    "NCT05966038": "2026-12-10",
+}
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 LEDGER_COLS = [
     "nct_id",
@@ -183,6 +187,8 @@ TRIAL_ROLE_OVERRIDES: dict[str, tuple[str, str]] = {
     "NCT07047209": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
     "NCT07287397": ("EALS-001;EALS-002;EALS-006;EALS-034", "ACTIVE_PORTFOLIO_READOUT"),
     "NCT07855211": ("EALS-002", "ACTIVE_PORTFOLIO_READOUT"),
+    "NCT04220021": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT05966038": ("NONE", "EXTERNAL_WATCHLIST"),
 }
 
 ACTIVE_STATUSES = {
@@ -308,7 +314,7 @@ def build_ledger() -> list[dict[str, str]]:
             "affected_eals_ids": eals_str,
             "trial_role": role,
             "indication_scope": ind_scope,
-            "verified_as_of_date": VERIFIED_AS_OF_DATE,
+            "verified_as_of_date": VERIFIED_DATE_OVERRIDES.get(nct_id, VERIFIED_AS_OF_DATE),
         })
 
     with OUT_CSV.open("w", encoding="utf-8", newline="") as fh:

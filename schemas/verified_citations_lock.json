@@ -1238,6 +1238,14 @@
       "title": "Profiling mitochondrial DNA indices across whole blood, plasma, and CSF in amyotrophic lateral sclerosis.",
       "year": 2026
     },
+    "10.1016/j.jns.2026.126245": {
+      "doi": "10.1016/j.jns.2026.126245",
+      "first_author": "Geller JA",
+      "journal": "J Neurol Sci",
+      "pmid": "43038719",
+      "title": "Evaluating metformin efficacy in ALS using real-world data: A causal inference approach.",
+      "year": "2026"
+    },
     "10.1016/j.mayocpiqo.2026.100755": {
       "journal": "Mayo Clin Proc Innov Qual Outcomes",
       "title": "From Vision to Validation: The Journey of Tofersen in Superoxide Dismutase 1 Gene-Associated Amyotrophic Lateral Sclerosis.",
@@ -1549,6 +1557,14 @@
     "10.1016/s0304-419x(03)00031-3": {
       "title": "Theanine and glutamate transporter inhibitors enhance the antitumor efficacy of chemotherapeutic agents.",
       "type": "journal-article"
+    },
+    "10.1016/s1474-4422(24)00216-3": {
+      "doi": "10.1016/s1474-4422(24)00216-3",
+      "first_author": "van den Berg LH",
+      "journal": "Lancet Neurol",
+      "pmid": "39059407",
+      "title": "Safety, tolerability, and pharmacokinetics of antisense oligonucleotide BIIB078 in adults with C9orf72-associated amyotrophic lateral sclerosis: a phase 1, randomised, double blinded, placebo-controlled, multiple ascending dose study.",
+      "year": "2024"
     },
     "10.1017/s0317167100048204": {
       "doi": "10.1017/s0317167100048204",
@@ -2601,6 +2617,14 @@
       "title": "Human cGAS catalytic domain has an additional DNA-binding interface that enhances enzymatic activity and liquid-phase condensation.",
       "year": "2019"
     },
+    "10.1073/pnas.2005748117": {
+      "doi": "10.1073/pnas.2005748117",
+      "first_author": "Zu T",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pmid": "32690681",
+      "title": "Metformin inhibits RAN translation through PKR pathway and mitigates disease in C9orf72 ALS/FTD mice.",
+      "year": "2020"
+    },
     "10.1073/pnas.2208882119": {
       "first_author": "Oh S",
       "journal": "Proc Natl Acad Sci U S A",
@@ -3079,6 +3103,14 @@
       "title": "A new potential therapeutic approach for ALS: A case report with NGS analysis.",
       "year": 2024
     },
+    "10.1097/wad.0000000000000202": {
+      "doi": "10.1097/wad.0000000000000202",
+      "first_author": "Koenig AM",
+      "journal": "Alzheimer Dis Assoc Disord",
+      "pmid": "28538088",
+      "title": "Effects of the Insulin Sensitizer Metformin in Alzheimer Disease: Pilot Data From a Randomized Placebo-controlled Crossover Study.",
+      "year": "2017"
+    },
     "10.1098/rsob.240128": {
       "first_author": "Stadler A",
       "journal": "Open Biol",
@@ -3298,6 +3330,14 @@
       "pmid": "24835171",
       "title": "Changes in spinal inhibitory networks induced by furosemide in humans.",
       "year": "2014"
+    },
+    "10.1124/jpet.124.002152": {
+      "doi": "10.1124/jpet.124.002152",
+      "first_author": "Sharma S",
+      "journal": "J Pharmacol Exp Ther",
+      "pmid": "39893000",
+      "title": "Evaluation of systemic and brain pharmacokinetic parameters for repurposing metformin using intravenous bolus administration.",
+      "year": "2025"
     },
     "10.1126/sciadv.adf4888": {
       "first_author": "Blesa J",
@@ -3715,6 +3755,14 @@
       "title": "Safety and tolerability of tegoprubart in patients with amyotrophic lateral sclerosis: A Phase 2A clinical trial.",
       "year": 2024
     },
+    "10.1371/journal.pone.0024189": {
+      "doi": "10.1371/journal.pone.0024189",
+      "first_author": "Kaneb HM",
+      "journal": "PLoS One",
+      "pmid": "21909419",
+      "title": "Metformin treatment has no beneficial effect in a dose-response survival study in the SOD1(G93A) mouse model of ALS and is harmful in female mice.",
+      "year": "2011"
+    },
     "10.1371/journal.pone.0061177": {
       "title": "Design and Initial Results of a Multi-Phase Randomized Trial of Ceftriaxone in Amyotrophic Lateral Sclerosis",
       "type": "journal-article"
@@ -3995,6 +4043,14 @@
       "journal": "Biomedicines",
       "title": "Discovery of Biomarkers for Amyotrophic Lateral Sclerosis from Human Cerebrospinal Fluid Using Mass-Spectrometry-Based Proteomics.",
       "year": 2023
+    },
+    "10.3390/biomedicines12122733": {
+      "doi": "10.3390/biomedicines12122733",
+      "first_author": "Wan M",
+      "journal": "Biomedicines",
+      "pmid": "39767639",
+      "title": "Genetic Variation in Targets of Antidiabetic Drugs and Amyotrophic Lateral Sclerosis Risk.",
+      "year": "2024"
     },
     "10.3390/brainsci16111257": {
       "title": "A Three-Flux Cytoplasmic Bias Framework for the Initiating Events of TDP-43 Proteinopathies.",
@@ -5544,6 +5600,22 @@
       "status": "COMPLETED",
       "title": "Open Label Study to Evaluate Ciprofloxacin/Celecoxib Combination in Patients With ALS"
     },
+    "NCT04220021": {
+      "brief_title": "Safety and Therapeutic Potential of the FDA-approved Drug Metformin for C9orf72 ALS/FTD",
+      "completion_date": "2027-08-31",
+      "enrollment": 41,
+      "has_results": true,
+      "last_update_post_date": "2026-08-20",
+      "official_title": "A Single-Center, Open Label Study to Assess the Safety and Tolerability of Metformin in Subjects With C9orf72 Amyotrophic Lateral Sclerosis Over 24 Weeks of Treatment",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2024-08-26",
+      "sponsor": "University of Florida",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "title": "Safety and Therapeutic Potential of the FDA-approved Drug Metformin for C9orf72 ALS/FTD"
+    },
     "NCT04220190": {
       "brief_title": "RAPA-501 Therapy for ALS",
       "completion_date": "2028-07-01",
@@ -6838,6 +6910,20 @@
       "sponsor": "The Florey Institute of Neuroscience and Mental Health",
       "status": "UNKNOWN",
       "title": "A Double-blind Randomised, Placebo-controlled Clinical Trial to Test Ambroxol Treatment in ALS"
+    },
+    "NCT05966038": {
+      "brief_title": "ALS/MND Natural History Study Data Repository",
+      "completion_date": "2030-12-31",
+      "enrollment": 5000,
+      "has_results": false,
+      "last_update_post_date": "2026-05-20",
+      "official_title": "ALS/MND Natural History Study Data Repository",
+      "overall_status": "RECRUITING",
+      "phases": [],
+      "primary_completion_date": "2030-12-31",
+      "sponsor": "Massachusetts General Hospital",
+      "status": "RECRUITING",
+      "title": "ALS/MND Natural History Study Data Repository"
     },
     "NCT05981040": {
       "brief_title": "Efficacy, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ZYIL1 in Patients With Amyotrophic Lateral Sclerosis",
@@ -8538,6 +8624,13 @@
       "pubdate": "2011 Sep 7",
       "title": "The FBXL5-IRP2 axis is integral to control of iron metabolism in vivo."
     },
+    "21909419": {
+      "doi": "10.1371/journal.pone.0024189",
+      "journal": "PLoS One",
+      "source": "pubmed_efetch_v281",
+      "title": "Metformin treatment has no beneficial effect in a dose-response survival study in the SOD1(G93A) mouse model of ALS and is harmful in female mice.",
+      "year": "2011"
+    },
     "22003390": {
       "first_author": "Jeong SY",
       "journal": "PLoS One",
@@ -9125,6 +9218,13 @@
       "pmcid": "PMC5465906",
       "pubdate": "2017 May 30",
       "title": "Ubiquitin- and ATP-dependent unfoldase activity of P97/VCP•NPLOC4•UFD1L is enhanced by a mutation that causes multisystem proteinopathy."
+    },
+    "28538088": {
+      "doi": "10.1097/wad.0000000000000202",
+      "journal": "Alzheimer Dis Assoc Disord",
+      "source": "pubmed_efetch_v281",
+      "title": "Effects of the Insulin Sensitizer Metformin in Alzheimer Disease: Pilot Data From a Randomized Placebo-controlled Crossover Study.",
+      "year": "2017"
     },
     "28633005": {
       "doi": "10.1080/15548627.2017.1320467",
@@ -9842,6 +9942,13 @@
       "journal": "EBioMedicine",
       "pubdate": "2020 Sep",
       "title": "Repeated 5-day cycles of low dose aldesleukin in amyotrophic lateral sclerosis (IMODALS): A phase 2a randomised, double-blind, placebo-controlled trial."
+    },
+    "32690681": {
+      "doi": "10.1073/pnas.2005748117",
+      "journal": "Proc Natl Acad Sci U S A",
+      "source": "pubmed_efetch_v281",
+      "title": "Metformin inhibits RAN translation through PKR pathway and mitigates disease in C9orf72 ALS/FTD mice.",
+      "year": "2020"
     },
     "32737286": {
       "first_author": "Muzio L",
@@ -11529,6 +11636,13 @@
       "pubdate": "2025 Apr",
       "title": "Loss of TDP-43 Splicing Repression Occurs in Myonuclei of Inclusion Body Myositis Patients."
     },
+    "39767639": {
+      "doi": "10.3390/biomedicines12122733",
+      "journal": "Biomedicines",
+      "source": "pubmed_efetch_v281",
+      "title": "Genetic Variation in Targets of Antidiabetic Drugs and Amyotrophic Lateral Sclerosis Risk.",
+      "year": "2024"
+    },
     "39791335": {
       "first_author": "Dogan EO",
       "journal": "Ann Neurol",
@@ -11555,6 +11669,13 @@
       "journal": "CNS Drugs",
       "pubdate": "2025 Mar",
       "title": "Targeting Kv7 Potassium Channels for Epilepsy."
+    },
+    "39893000": {
+      "doi": "10.1124/jpet.124.002152",
+      "journal": "J Pharmacol Exp Ther",
+      "source": "pubmed_efetch_v281",
+      "title": "Evaluation of systemic and brain pharmacokinetic parameters for repurposing metformin using intravenous bolus administration.",
+      "year": "2025"
     },
     "39960672": {
       "doi": "10.1001/jamanetworkopen.2024.59058",
@@ -13623,6 +13744,13 @@
       "pubdate": "2026 Dec 08",
       "title": "Expanding Amyotrophic Lateral Sclerosis Genetic Spectrum via Systematic Screening of Adult-Onset Neurologic Disease Genes."
     },
+    "43038719": {
+      "doi": "10.1016/j.jns.2026.126245",
+      "journal": "J Neurol Sci",
+      "source": "pubmed_efetch_v281",
+      "title": "Evaluating metformin efficacy in ALS using real-world data: A causal inference approach.",
+      "year": "2026"
+    },
     "43041875": {
       "first_author": "Rong J",
       "journal": "ACS Med Chem Lett",
@@ -13929,5 +14057,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.8.0"
+  "schema_version": "2.8.1"
 }

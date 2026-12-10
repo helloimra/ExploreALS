@@ -1012,7 +1012,7 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.8.0", "exploreals_v2_8_provenance_bundle.json"
+        cff_ver, exp_json_bundle = "2.8.1", "exploreals_v2_8_provenance_bundle.json"
         if cff_fp.is_file():
             m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
             if m_cv:
@@ -1107,7 +1107,7 @@ def verify_phase4_gates(
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.8.0)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.8.1)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -1124,7 +1124,7 @@ def verify_phase4_gates(
                 "UPD-2026-12-07-05", "UPD-2026-12-07-06", "UPD-2026-12-07-07", "UPD-2026-12-07-08",
                 "UPD-2026-12-07-09", "UPD-2026-12-07-10", "UPD-2026-12-07-11", "UPD-2026-12-07-12", "UPD-2026-12-07-13",
                 "UPD-2026-12-10-01", "UPD-2026-12-10-02", "UPD-2026-12-10-03", "UPD-2026-12-10-04",
-                "UPD-2026-12-10-05", "UPD-2026-12-10-06", "UPD-2026-12-10-07", "UPD-2026-12-10-08",
+                "UPD-2026-12-10-05", "UPD-2026-12-10-06", "UPD-2026-12-10-07", "UPD-2026-12-10-08", "UPD-2026-12-10-09",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (7)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -1137,7 +1137,7 @@ def verify_phase4_gates(
                 "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =", "const DATA_INTL_TRIALS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
                 "1. Triage Table (57)", "2. Candidate Reports (57)",
-                "3. Splice Windows (35)", "4. Clinical Trials (249)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "3. Splice Windows (35)", "4. Clinical Trials (251)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
                 "Subunit &amp; Selectivity", "212 / 212 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
@@ -1150,7 +1150,7 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "6. Research Log (87)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "6. Research Log (88)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:
@@ -1352,8 +1352,20 @@ def verify_phase4_gates(
                 {"label": "UPD280_01_24vk_open", "kind": "signed_float", "regex": r"24VK\s+CLM142\+PIP2\s+([0-9.]+)\s+(?:A|\\u00c5|\u00c5)", "expected": 8.399, "tol": 0.002},
                 {"label": "UPD280_01_cgas_mpo", "kind": "signed_float", "regex": r"Wager\s+(?:CNS\s+MPO\s+)?v1=([0-9.]+)\s+vs\s+active-site", "expected": 2.287, "tol": 0.002},
             ]
-            v280_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")).startswith("UPD-2026-12-10-")])
+            v280_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")) in {f"UPD-2026-12-10-{i:02d}" for i in range(1, 9)}])
             errors.extend(check_signed_stat_and_denom_concordance(v280_blob, v280_live_anchors))
+            v281_live_anchors = [
+                {"label": "UPD281_09_ncts_228", "kind": "exact_int", "regex": r"226\s+to\s+(\d+)\s+NCTs", "expected": 228},
+                {"label": "UPD281_09_pmids_869", "kind": "exact_int", "regex": r"citation\s+lock\s+to\s+(\d+)\s+PMIDs", "expected": 869},
+                {"label": "UPD281_09_poly_gp", "kind": "signed_float", "regex": r"CSF\s+poly\(GP\)\s+median\s+([+-]?[0-9.]+)%", "expected": -27.93, "tol": 0.02},
+                {"label": "UPD281_09_dropout_439", "kind": "signed_float", "regex": r"had\s+([0-9.]+)%\s+dropout", "expected": 43.9, "tol": 0.1},
+                {"label": "UPD281_09_csf_0740", "kind": "signed_float", "regex": r"CSF\s+was\s+95\.6\s+ng/mL\s+\(([0-9.]+)\s+uM", "expected": 0.740, "tol": 0.002},
+                {"label": "UPD281_09_gap_6755", "kind": "exact_int", "regex": r"([0-9,]+)-fold\s+below\s+Zu\s+2020", "expected": 6755},
+                {"label": "UPD281_09_bye_84_107", "kind": "fraction", "regex": r"metformin\s+#(\d+)/(\d+)", "expected_num": 84, "expected_den": 107},
+                {"label": "UPD281_09_mci_or", "kind": "signed_float", "regex": r"Complex\s+I\s+risk\s+\(OR=([0-9.]+)", "expected": 1.83, "tol": 0.01},
+            ]
+            v281_blob = json.dumps([u for u in dupd_live if str(u.get("id", "")) == "UPD-2026-12-10-09"])
+            errors.extend(check_signed_stat_and_denom_concordance(v281_blob, v281_live_anchors))
 
         exp_pilot_files = {
             f"{r['accession_id']}.html"
@@ -1402,7 +1414,7 @@ def verify_phase4_gates(
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
         if gh_readme.is_file():
-            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.8.0"
+            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.8.1"
             trials_fp = reg_dir / "clinical_trials_ledger.csv"
             n_trials_cur = len(load_csv_fn("clinical_trials_ledger.csv")) if trials_fp.is_file() else 0
             ovl_fp = reg_dir / "cohort_overlap_map.csv"

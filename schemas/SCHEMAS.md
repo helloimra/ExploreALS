@@ -1,6 +1,6 @@
-# ExploreALS v2.8.0 Registry & Provenance Lock Schemas
+# ExploreALS v2.8.1 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.8.0` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.8.1` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `62` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-016`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `70`-pipeline Replication Workbench).
+Logs all `63` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-017`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `71`-pipeline Replication Workbench).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -109,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `18` empirica
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`87` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`88` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`
@@ -133,7 +133,7 @@ Atomic, single-contrast primary quantitative and structural/safety evidence rows
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 21. `registries/clinical_trials_ledger.csv`
-Deterministic 1-to-1 ClinicalTrials.gov v2 registry ledger (`226` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, separating `brief_title` and `official_title` verbatim from ClinicalTrials.gov v2, cross-linked to shipped `EALS-NNN` candidate accessions (`NONE` when not tied to a portfolio target), tagged by `trial_role` (`ACTIVE_PORTFOLIO_READOUT`, `PORTFOLIO_BENCHMARK_OR_HISTORY`, `SAFETY_OR_FUTILITY_BENCHMARK`, `EXTERNAL_WATCHLIST`, `HISTORICAL_OR_COMPARATOR_REFERENCE`), classified by `indication_scope` (`ALS_CLINICAL`, `HEALTHY_VOLUNTEER_PK_PD`, `MIXED_NEURODEGENERATION_INCLUDES_ALS`, `NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR`), and anchored by `verified_as_of_date`.
+Deterministic 1-to-1 ClinicalTrials.gov v2 registry ledger (`228` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, separating `brief_title` and `official_title` verbatim from ClinicalTrials.gov v2, cross-linked to shipped `EALS-NNN` candidate accessions (`NONE` when not tied to a portfolio target), tagged by `trial_role` (`ACTIVE_PORTFOLIO_READOUT`, `PORTFOLIO_BENCHMARK_OR_HISTORY`, `SAFETY_OR_FUTILITY_BENCHMARK`, `EXTERNAL_WATCHLIST`, `HISTORICAL_OR_COMPARATOR_REFERENCE`), classified by `indication_scope` (`ALS_CLINICAL`, `HEALTHY_VOLUNTEER_PK_PD`, `MIXED_NEURODEGENERATION_INCLUDES_ALS`, `NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR`), and anchored by `verified_as_of_date`.
 
 **Columns:**
 `nct_id,brief_title,official_title,overall_status,phases,enrollment,has_results,primary_completion_date,completion_date,last_update_post_date,sponsor,affected_eals_ids,trial_role,indication_scope,verified_as_of_date`
