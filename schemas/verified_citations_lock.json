@@ -496,6 +496,15 @@
       "title": "Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports.",
       "year": 2001
     },
+    "10.1002/pmic.201600384": {
+      "doi": "10.1002/pmic.201600384",
+      "first_author": "Hansson KT",
+      "journal": "Proteomics",
+      "pmid": "28044435",
+      "source": "pubmed_efetch_v282",
+      "title": "Expanding the cerebrospinal fluid endopeptidome.",
+      "year": "2017"
+    },
     "10.1002/trc2.12296": {
       "doi": "10.1002/trc2.12296",
       "first_author": "Pagan FL",
@@ -1245,6 +1254,14 @@
       "pmid": "43038719",
       "title": "Evaluating metformin efficacy in ALS using real-world data: A causal inference approach.",
       "year": "2026"
+    },
+    "10.1016/j.landig.2025.100963": {
+      "doi": "10.1016/j.landig.2025.100963",
+      "first_author": "Reimer R",
+      "journal": "The Lancet Digital Health",
+      "title": "Identification of drug repurposing candidates for amyotrophic lateral sclerosis using electronic health records: a retrospective cohort study",
+      "year": "2026",
+      "pmid": "41813498"
     },
     "10.1016/j.mayocpiqo.2026.100755": {
       "journal": "Mayo Clin Proc Innov Qual Outcomes",
@@ -1996,6 +2013,14 @@
       "pmid": "42669708",
       "title": "A massively parallel CRISPR-based screening platform for modifiers of neuronal depolarization.",
       "year": 2026
+    },
+    "10.1038/s41467-026-77016-y": {
+      "doi": "10.1038/s41467-026-77016-y",
+      "first_author": "Ren K",
+      "journal": "Nature Communications",
+      "title": "YTHDC1 functions as a molecular chaperone to suppress ALS-linked hnRNPA1 mutants from aggregation",
+      "year": "2026",
+      "pmid": "42680774"
     },
     "10.1038/s41467-026-78390-3": {
       "first_author": "Abu-Rumeileh S",
@@ -2897,6 +2922,15 @@
       "title": "An Atg4B mutant hampers the lipidation of LC3 paralogues and causes defects in autophagosome closure.",
       "year": "2008"
     },
+    "10.1091/mbc.e26-06-0256": {
+      "doi": "10.1091/mbc.e26-06-0256",
+      "first_author": "Poch D",
+      "journal": "Molecular biology of the cell",
+      "pmid": "42418712",
+      "source": "pubmed_efetch_v282",
+      "title": "Integrative chemical genetics platform identifies condensate modulators linked to neurological disorders.",
+      "year": "2026"
+    },
     "10.1093/annalsats/aaoag219": {
       "first_author": "Palm A",
       "journal": "Ann Am Thorac Soc",
@@ -3151,11 +3185,26 @@
       "title": "Molecular subtyping based on hippocampal cryptic exon burden reveals proteome-wide changes associated with TDP-43 pathology across the spectrum of LATE and Alzheimer's Disease.",
       "year": 2025
     },
+    "10.1101/2025.06.07.658469": {
+      "doi": "10.1101/2025.06.07.658469",
+      "first_author": "Poch D",
+      "journal": "bioRxiv",
+      "title": "Integrative Chemical Genetics Platform Identifies Condensate Modulators Linked to Neurological Disorders",
+      "year": "2025"
+    },
     "10.1101/2025.06.22.660773": {
       "first_author": "Chizari S",
       "journal": "bioRxiv",
       "title": "TDP-43 pathology induces CD8(+) T cell activation through cryptic epitope recognition.",
       "year": "2025"
+    },
+    "10.1101/2025.06.28.661837": {
+      "doi": "10.1101/2025.06.28.661837",
+      "first_author": "Sinha I",
+      "journal": "bioRxiv",
+      "title": "Inhibition of nonsense-mediated decay in TDP-43 deficient neurons reveals novel cryptic exons",
+      "year": "2025",
+      "pmid": "40667039"
     },
     "10.1101/2025.07.09.664014": {
       "title": "Nonsense-mediated decay masks cryptic splicing events caused by TDP-43 loss.",
@@ -9151,6 +9200,18 @@
       "pubdate": "2017 Feb 8",
       "title": "Targeting Extracellular Cyclophilin A Reduces Neuroinflammation and Extends Survival in a Mouse Model of Amyotrophic Lateral Sclerosis."
     },
+    "28044435": {
+      "doi": "10.1002/pmic.201600384",
+      "first_author": "Hansson KT",
+      "journal": "Proteomics",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "source": "pubmed_efetch_v282",
+      "title": "Expanding the cerebrospinal fluid endopeptidome.",
+      "year": "2017"
+    },
     "28128456": {
       "first_author": "Lee JD",
       "journal": "Br J Pharmacol",
@@ -12005,6 +12066,13 @@
       "title": "Glutathione oxidation in cerebrospinal fluid as a biomarker of oxidative stress in amyotrophic lateral sclerosis.",
       "year": "2025"
     },
+    "40667039": {
+      "doi": "10.1101/2025.06.28.661837",
+      "journal": "bioRxiv : the preprint server for biology",
+      "source": "pubmed_efetch_v282",
+      "title": "Inhibition of nonsense-mediated decay in TDP-43 deficient neurons reveals novel cryptic exons.",
+      "year": "2025"
+    },
     "40667053": {
       "first_author": "Chizari S",
       "journal": "bioRxiv",
@@ -12702,6 +12770,13 @@
       "pubdate": "2026 Oct 05",
       "title": "PAICS mediates DNA damage and cerebellar neuronal loss in C9orf72 amyotrophic lateral sclerosis."
     },
+    "41813498": {
+      "doi": "10.1016/j.landig.2025.100963",
+      "journal": "The Lancet. Digital health",
+      "source": "pubmed_efetch_v282",
+      "title": "Identification of drug repurposing candidates for amyotrophic lateral sclerosis using electronic health records: a retrospective cohort study.",
+      "year": "2026"
+    },
     "41832177": {
       "doi": "10.1038/s41467-026-70243-3",
       "first_author": "König LE",
@@ -13096,6 +13171,17 @@
       "pubdate": "2026 Oct",
       "title": "A changed landscape: five-year retrospective on the paradigm shift in genetic testing practices for ALS in Canada."
     },
+    "42418712": {
+      "doi": "10.1091/mbc.e26-06-0256",
+      "first_author": "Poch D",
+      "journal": "Molecular biology of the cell",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "source": "pubmed_efetch_v282",
+      "title": "Integrative chemical genetics platform identifies condensate modulators linked to neurological disorders.",
+      "year": "2026"
+    },
     "42446992": {
       "first_author": "Wong DYK",
       "journal": "Proc Natl Acad Sci U S A",
@@ -13249,6 +13335,13 @@
       "journal": "Nat Commun",
       "pubdate": "2026 Aug 01",
       "title": "A massively parallel CRISPR-based screening platform for modifiers of neuronal depolarization."
+    },
+    "42680774": {
+      "doi": "10.1038/s41467-026-77016-y",
+      "journal": "Nature communications",
+      "source": "pubmed_efetch_v282",
+      "title": "YTHDC1 functions as a molecular chaperone to suppress ALS-linked hnRNPA1 mutants from aggregation.",
+      "year": "2026"
     },
     "42694111": {
       "doi": "10.1038/s44400-026-00125-4",
@@ -14057,5 +14150,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.8.1"
+  "schema_version": "2.8.2"
 }

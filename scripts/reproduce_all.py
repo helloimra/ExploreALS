@@ -1,4 +1,4 @@
-"""Orchestrator for ExploreALS v2.8 computational replication (Level 1 Cached, 8 Flagship, or Full 62-Run DAG)."""
+"""Orchestrator for ExploreALS v2.8 computational replication (Level 1 Cached, 8 Flagship, or Full 64-Run DAG)."""
 from __future__ import annotations
 
 import argparse
@@ -37,7 +37,7 @@ def _ordered_canonical_runs(runs: list[dict[str, str]]) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Reproduce ExploreALS v2.8 gates, 8 flagship claims, or all 62 runs.")
+    ap = argparse.ArgumentParser(description="Reproduce ExploreALS v2.8 gates, 8 flagship claims, or all 64 runs.")
     ap.add_argument("--cached-gates", action="store_true", help="Level 1 (<10s): verify 21 CSVs, SHA-256s, & loaders.")
     ap.add_argument("--flagship-only", action="store_true", help="Run all 8 Flagship Monograph Reproducers (6 Tier 2 + 2 Tier 3 Deep-Dive).")
     ap.add_argument("--all-canonical", action="store_true", help="Execute all 55 non-bootstrap canonical runs (requires staged data/).")
@@ -84,6 +84,8 @@ def main() -> None:
                     "work/phase4_final_synthesis/scripts/15_register_living_intake_v271.py",
                     "work/phase4_final_synthesis/scripts/16_register_living_intake_v272.py",
                     "work/phase4_final_synthesis/scripts/17_register_living_intake_v280.py",
+                    "work/phase4_final_synthesis/scripts/18_register_living_intake_v281.py",
+                    "work/phase4_final_synthesis/scripts/19_register_living_intake_v282.py",
                 ):
                     if (ROOT / patch_s).is_file():
                         _run_py(patch_s)

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (88 rows, 20 releases).
+"""Clean display projection for Living Research Log entries (92 rows, 21 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.8.2",
+        "dt": "2026-12-10",
+        "scope": "REGISTRY_GATE",
+        "badge": "ANQUR Fix · 92 Log Entries",
+        "summary": "Completed primary-source verification across 10 open-access ALS clinical, proteomics, splicing, CRISPR, and single-nucleus resources (4 new Living Research Log entries, 92 total), fixing QRL-201 ANQUR Day-253 vs March 2026 Day-169 top-NfL-tertile attribution across active surfaces, inspecting raw PXD062419/PXD004863 STMN2 CSF peptidome MS2 spectra, verifying Sinha 2025 (preprint) NMD unmasking of PTPRT and 13 portfolio genes plus G2E3 terminal-ALE boundaries and 3-cohort vascular IL1RL1 nulls, reinforcing EALS-011 exclusion via Reimer 2026 VHA null survival and 5 PRO-ACT R code defects, integrating Poch 2026 (MBoC, PMID:42418712) CHMP7 vs SUN1 KO cytotoxicity, and holding YTHDC1 off-portfolio after inspecting Ren 2026 Fig. 4u source data against GSE234991 and Pineda BA4 CNS (874 PMIDs, 736 DOIs, 228 NCTs; 0 tier or rank changes across 57 hypotheses).",
+        "bullets": [
+            "ANQUR attribution fix & STMN2/UNC13A boundaries: Verified across 3 primary QurAlis corporate decks that top-baseline-NfL tertile exclusion applied only to March 2026 Day-169 (n=12 vs 4), while Day-253 sporadic DRF 10 mg slowing (mITT N=36) rested on 6/10 placebo observed (40-50% discontinuation; 3 mg 36% to 29%; OLE plasma NfL n=5-6). Streaming 666.6 MB of PXD062419 DiscoveryCohort.mzid confirmed 11 direct STMN2 MS2 PSMs (9/48 runs; 75% MBR LFQ, p=0.937) and 0 in PXD004863; Keuss 2026 (>90% splicing; 30-50% protein) dosed UNC13A ASOs prophylactically/co-administered.",
+            "Splicing NMD masking, G2E3 ALE & 3-cohort vascular IL1RL1: Sinha 2025 (preprint) UPF1/SMG6 knockdown unmasks PTPRT CE298 (17.4% to 86.6%, sharing D2 pseudophosphatase codon-1,248 TAA truncation with Newton's 737-bp extension) alongside 13 portfolio genes, while terminal-ALE G2E3 CE152 escapes NMD (isoform-blind RNA +0.282, adjusted p=0.0193; low-depth Ribo-seq baseMean=9.67). Sub-lineage recomputes confirm endothelial and pericyte IL1RL1 nulls across Barretto LSC, Pineda BA4, and Takeuchi 2026 M1.",
+            "Furosemide VHA null, PRO-ACT code review, CHMP7 & ROPALS: Reimer 2026 VHA ALS records show null matched furosemide survival (n=370 HR=0.93; underpowered riluzole n=66 HR=0.73), while inspecting Saez-Atienzar 2026 R code exposed 5 baseline/exposure/mixed-model defects; Poch 2026 (MBoC, PMID:42418712) shows CHMP7 KO relative cell count -47.3% (3.75th pct) vs SUN1 (+21.8%), and ROPALS Fig. 5F lacked a placebo arm.",
+            "Off-portfolio YTHDC1 review & citations: Ren 2026 Fig. 4u plotted raw FUS-only fibroblast read counts (n=13 H vs n=12 FUS; 0/11 sALS lines) while human ALS motor-cortex snRNA-seq (Pineda BA4) is completely null across all 6 lineages. Expanded verified citations to 874 PMIDs and 736 DOIs (0 retractions; 0 portfolio or frozen-ledger diffs).",
+        ],
+    },
     {
         "tag": "v2.8.1",
         "dt": "2026-12-10",
@@ -191,6 +204,50 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-10-13": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Off-Portfolio Watch: YTHDC1 Fig. 4u Source-Data Analysis vs. Null ALS CNS",
+        "dlt": ["Fig. 4u: Raw FUS Counts", "Pineda BA4 Null (6/6)", "Held Off-Portfolio (57)"],
+        "tk": "Matching Ren 2026 MOESM4 verbatim against GSE234991 proves Fig. 4u plotted log2 raw integer counts of n=13 Healthy vs n=12 FUS-ALS fibroblasts (0/11 sALS lines; 1-sample legend offset) rather than log2 TPM. Recomputed Pineda BA4 human sporadic ALS snRNA-seq is completely null across all 6 cortical lineages, holding essential nuclear m6A reader YTHDC1 off-portfolio (874 PMIDs, 736 DOIs locked).",
+        "plbl": "Prior Fibroblast-Only YTHDC1 Claim",
+        "sv": [
+            "Primary Source-Data Analysis of Ren 2026 Fig. 4u vs. GSE234991 Raw Counts & Normalized CPM",
+            "Null Human ALS Motor-Cortex CNS Replication Across All 6 Pineda BA4 Lineages",
+        ],
+    },
+    "UPD-2026-12-10-12": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Null VHA Furosemide, PRO-ACT Code Review, CHMP7 Cytotoxicity, and ROPALS Comparator",
+        "dlt": ["VHA n=370 HR=0.93", "5 PRO-ACT Code Bugs", "CHMP7 KO -47.3% (MBoC)"],
+        "tk": "Independent US VHA ALS records (Reimer 2026, N=11,003) show null 1:1 matched furosemide survival (n=370 HR=0.93; imprecise riluzole n=66 HR=0.73), while inspecting the public Saez-Atienzar 2026 R script exposes 5 baseline/exposure/mixed-model defects. Poch 2026 (MBoC, PMID:42418712) shows CHMP7 KO cytotoxicity vs SUN1 (+21.8% above baseline), and verbatim ROPALS text confirms Fig. 5F lacked a placebo arm.",
+        "plbl": "Prior PK-Only Furosemide & Screen Context",
+        "sv": [
+            "Reimer 2026 VHA Null Survival & Verbatim 5-Defect Review of Saez-Atienzar PRO-ACT R Script",
+            "Poch 2026 (MBoC) CHMP7 vs. SUN1 Cytotoxicity & ROPALS Fig. 5F Active-Arm-Only Comparator",
+        ],
+    },
+    "UPD-2026-12-10-11": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "PTPRT NMD Masking, G2E3 ALE Boundaries, and Three-Cohort Vascular IL1RL1 Analysis",
+        "dlt": ["PTPRT 17.4%→86.6% NMD", "G2E3 ALE Unproven", "3-Cohort IL1RL1 Null"],
+        "tk": "Sinha 2025 (preprint) UPF1/SMG6 knockdown lifts PTPRT CE298 from 17.4% to 86.6% (+69.2 pp), sharing an identical D2 pseudophosphatase codon-1,248 TAA stop (1,247 aa) with Newton's 737-bp extension, while terminal-ALE G2E3 CE152 escapes NMD (isoform-blind RNA +0.282; low-depth Ribo-seq baseMean=9.67). Sub-lineage vascular recomputes confirm endothelial and pericyte IL1RL1 nulls across Barretto LSC, Pineda BA4, and Takeuchi 2026 M1.",
+        "plbl": "Prior Bulk Splicing & Pooled Vascular Views",
+        "sv": [
+            "Sinha 2025 (Preprint) Genetic NMD Unmasking of PTPRT (1,247 aa) & 13 Portfolio Genes + G2E3 ALE",
+            "Three-Cohort Neurovascular IL1RL1 Endothelial & Pericyte Dissection (Barretto, Pineda, Takeuchi)",
+        ],
+    },
+    "UPD-2026-12-10-10": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ANQUR Attribution Fix, STMN2 CSF Peptidomics, and UNC13A Timing Boundary",
+        "dlt": ["Day-253 vs Day-169 Fix", "11 STMN2 MS2 PSMs", "Keuss Pre/Co-Dosing"],
+        "tk": "Visual inspection of all three primary QurAlis ANQUR decks separates March 2026 Day-169 top-NfL-tertile exclusion (n=12 vs 4) from Day-253 sporadic DRF placebo attrition (13/14 vs 6/10 observed; 40-50% discontinuation; OLE n=5-6). Streaming 666.6 MB of PXD062419 confirms 11 direct STMN2 MS2 PSMs (75% MBR LFQ, p=0.937; 0 in PXD004863), and Keuss 2026 Methods confirm prophylactic/co-administered UNC13A ASO dosing.",
+        "plbl": "Prior ANQUR Tertile & Untargeted CSF Assumptions",
+        "sv": [
+            "Primary QurAlis ANQUR Decks: Day-169 Tertile vs. Day-253 Placebo Attrition, OLE n=5-6 & Safety",
+            "Raw PXD062419/PXD004863 STMN2 MS2 Check, Keuss 2026 UNC13A Timing & Seddighi C9orf72 Scope",
+        ],
+    },
     "UPD-2026-12-10-09": {
         "sc": "REGISTRY_GATE",
         "shdr": "Metformin Forensic Analysis: Sporadic Null vs. Unproven C9orf72 PKR Axis",
@@ -1165,7 +1222,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "tk": "ANQUR Phase 1 dose-dissociation (3 mg vs. 10 mg CSF pNfH) and FDA clearance of the pivotal CONQUR IND calibrate multiplex intrathecal ASO dosing to 6-9 mg (<=3 mg/strand) instead of unvalidated 24-48 mg loads. KCNQ2 (EALS-006) moves to Tier 2 Validation Gate behind a dense Intron-5 microwalk.",
         "plbl": "Prior Multiplex Dosing Assumptions",
         "sv": [
-            "QRL-201 ANQUR (NCT05633459): Separates 3 mg vs. 10 mg pNfH Dissociation & Post-Hoc NfL Tertile",
+            "QRL-201 ANQUR (NCT05633459): Separates 3 mg vs. 10 mg pNfH, Day-169 NfL Tertile & Day-253 Attrition",
             "CONQUR IND & KCNQ2 Gate: Sets 6-9 mg Total ASO Margin & Moves KCNQ2 to Tier 2",
         ],
     },

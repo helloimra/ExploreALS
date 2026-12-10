@@ -310,7 +310,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Insurmountable >1,000-Fold Unbound CNS PK Deficit", "At oral 40 mg, unbound plasma (30-150 nM) and OAT3/MRP4-effluxed CNS (<1-5 nM) sit 1,000-5,800x below human hNKCC1A/B IC50 (5.15-5.82 uM; PMID:29959396), bounded by dehydration/hypokalemia Boxed Warnings."),
-            ("Counterproductive KCC2 Block & Human Spinal Impairment", "Furosemide blocks already-depleted neuronal chloride extruder KCC2 (cervical cord p=0.034) and carbonic anhydrases (Ki 65-200 nM), reducing human soleus Ia and sural inhibition (PMID:24835171)."),
+            ("Null VHA Survival, PRO-ACT Code Defects & KCC2 Block", "In N=11,003 US VHA ALS records, matched furosemide showed null survival (Reimer 2026 PMID:41813498, n=370 HR=0.93, 95% CI 0.78-1.10; imprecise riluzole n=66 HR=0.73, 0.49-1.07). Public PRO-ACT code also omits random slopes, drops monotherapy, and leaks post-enrollment duration, while furosemide blocks depleted neuronal KCC2 and impairs human spinal inhibition (PMID:24835171)."),
         ],
         "next_short": "",
     },
@@ -431,7 +431,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Conditional 14.6-556x CSF Gap & Absent Spinal DRD3", "Week-24 ALS total CSF (18-68.7 nM at 16 mg/d ER; 76.9% GI AEs) sits far below 1-10 uM assay precedents. Human spinal cord also lacks DRD3 (0% >=1 CPM) while lumbar DRD2 is flat (p=0.432)."),
-            ("Sporadic iPSC-MN Harm, Null ROPALS & EXPERTS-ALS Stop", "Bye 2025 showed significant sALS motor-neuron harm (-0.688d, q=0.021), randomized ROPALS missed ALSFRS-R (p=0.533; DB-only p=0.915), and UK Phase 2a EXPERTS-ALS halted 16 mg/d ropinirole on blood-NfL futility (Oct 2026)."),
+            ("Sporadic iPSC-MN Harm, Null ROPALS & EXPERTS-ALS Stop", "Bye 2025 showed sALS motor-neuron harm (-0.688d, q=0.021), and UK Phase 2a EXPERTS-ALS halted 16 mg/d ropinirole on blood-NfL futility (Oct 2026). Randomized ROPALS missed ALSFRS-R (p=0.533; DB p=0.915), and Fig. 5F compared 13 active RR patients without placebo, confounding response with baseline prognosis."),
         ],
         "next_short": "",
     },

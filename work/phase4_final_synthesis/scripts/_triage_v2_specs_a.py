@@ -19,7 +19,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Pan-Essentiality & Three-Way Locus Impasse", "SCFD1 is pan-essential in DepMap (Chronos=-1.26) and post-mitotic i3Neurons (-10.26), while Wingo pQTLs, Bryois G2E3 (PP.H4=0.91), and Hop ARHGAP5 (p=0.0011) keep the causal gene unresolved."),
-            ("G2E3 Alu Off-Targets & Proteomics Ceiling", "G2E3 cryptic windows map inside an Alu/SINE repeat (375 spliced 0-mm hits), bulk NYGC cryptic detection is 0.54%, and G2E3 protein is undetected across 6 shotgun proteomes."),
+            ("G2E3 Alu Off-Targets, ALE Boundaries & Proteomics Ceiling", "G2E3 cryptic windows map inside an Alu/SINE repeat (375 spliced 0-mm hits), bulk NYGC detection is 0.54%, and protein is undetected across 6 shotgun proteomes. Terminal-ALE CE152 escapes NMD (Sinha 2025 preprint 38.3% to 30.6%), so isoform-blind aggregate RNA (+0.282, adjusted p=0.0193) and low-depth Ribo-seq (baseMean=9.67, adjusted p=0.818) leave full-length loss unproven."),
         ],
         "next_short": "Run bidirectional CRISPRi/CRISPRa and allele-specific prime-editing dissection of SCFD1 versus G2E3 across paired EUR/AFR-phased human iPSC-MNs and iMGLs before any chemistry or non-Alu SSO work.",
     },
@@ -60,7 +60,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("CHMP2B Secondary Subunit Support", "Partial CHMP2B knockdown mitigates nuclear CHMP7 accumulation and POM121 loss in sALS iPSC-MNs (PMID:39709457), alongside elevated C9-FTD pellet partitioning (adj. p=0.0205) and Smeyers AP-MS hits."),
         ],
         "disproves_bullets": [
-            ("Essentiality & Membrane-Repair Liability", "CHMP7 is strongly constrained (DepMap Chronos -0.66; post-mitotic neuron CRISPRi -3.56 to -4.29) and required for cortical SATB2-LEMD2 transcription (PMID:41744617) and telomere maintenance."),
+            ("Essentiality & Membrane-Repair Liability", "CHMP7 is strongly constrained (DepMap Chronos -0.66; human neuron CRISPRi -3.56 to -4.29) and required for cortical SATB2-LEMD2 transcription (PMID:41744617) and telomere maintenance. Poch 2026 (MBoC, PMID:42418712) HeLa KO shows -47.3% relative cell count (3.75th pct; marginal Plate Z'=0.39) vs SUN1 (+21.8% above baseline)."),
             ("CHMP2B Autophagy & Bulk Null Boundaries", "Wild-type CHMP2B is essential for autophagosome maturation and ANXA11-dependent membrane repair (PMID:42349418), while flat bulk/DIA abundance reflects subcellular mislocalization rather than total levels."),
         ],
         "next_short": "Run a chronic (>=8-week) head-to-head test in mature sALS/C9 iPSC-MNs comparing selective SUN1-CHMP7 import blockade against <=35-50% 3'-UTR partial knockdown on NUP rescue, autophagy, and SATB2-LEMD2.",
@@ -141,7 +141,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Lead SSO Window #1", "Pass (>=2 mm) · max AVI 15.82"),
         ],
         "proves_bullets": [
-            ("Deep Translation Loss & Validated 737-bp Extension", "TDP-43 depletion drops PTPRT translation by -2.78 log2FC (PMID:35197628), linked to Newton 2026's 737-base Intron-26 5'-extended exon (codon-10 stop) detected in 9/15 ALS motor cortices."),
+            ("Deep Translation Loss, NMD Masking & 1,247-aa Truncation", "TDP-43 depletion drops PTPRT translation by -2.78 log2FC (PMID:35197628), and UPF1/SMG6 NMD knockdown unmasks 161-bp CE298 from 17.4% to 86.6% (Sinha 2025 preprint PMID:40667039). Both CE298 and Newton 2026's 737-base extension (9/15 ALS motor cortices) hit the same D2 pseudophosphatase codon-1,248 TAA stop (1,247 aa)."),
             ("Cortical Protein Loss & Clean Lead Window #1", "C9-FTLD cortex (-0.690, FDR=0.0264) and C9-FTD homogenate (-0.366, p=0.0062) confirm cortical depletion, while proximal Window #1 clears NOTCH2 and MACF1 off-targets."),
         ],
         "disproves_bullets": [
