@@ -461,6 +461,17 @@ function renderHomeReleaseDigest(){
       const badgeCls = rm.scope === 'PORTFOLIO_CHANGE'
         ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold'
         : (rm.scope === 'REGISTRY_GATE' ? 'border-[var(--muted-foreground)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]');
+      const formatRelBullet = txt => {
+        const s = String(txt || '');
+        const cIdx = s.indexOf(': ');
+        if(cIdx > 0 && cIdx <= 44){
+          return `<strong class="font-medium text-[var(--foreground)]">${annotateAcronyms(esc(s.slice(0, cIdx + 1)))}</strong>${annotateAcronyms(esc(s.slice(cIdx + 1)))}`;
+        }
+        return annotateAcronyms(esc(s));
+      };
+      const summaryHtml = (rm.bullets && rm.bullets.length)
+        ? `<ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">${rm.bullets.map(b => `<li>${formatRelBullet(b)}</li>`).join('')}</ul>`
+        : `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${annotateAcronyms(esc(rm.summary))}</p>`;
       return `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -470,7 +481,7 @@ function renderHomeReleaseDigest(){
           </div>
           <button type="button" data-open-upd-rel="${esc(rm.tag)}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${relRows.length} ${relRows.length === 1 ? 'entry' : 'entries'} &rarr;</button>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${annotateAcronyms(esc(rm.summary))}</p>
+        ${summaryHtml}
         <div class="space-y-1">${hiLinks}</div>
       </div>`;
     }).join('');

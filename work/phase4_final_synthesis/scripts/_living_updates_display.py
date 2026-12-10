@@ -14,6 +14,15 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "PORTFOLIO_CHANGE",
         "badge": "18 Overlaps · 5 Refinements",
         "summary": "Reviewed 2025-2026 3D cryo-EM/X-ray structures, spinal and motor-cortex multiomes, 12 human iPSC-CNS CRISPR screens, expression-gated ENCODE eCLIP footprints, 11 ALS clinical trials, reconciled EU CTIS/ISRCTN registries, calibrated OpenFDA FAERS/monotherapy SPL/Wager CNS MPO v1, and bidirectional Open Targets v4 PheWAS across all 57 hypotheses with zero tier, verdict, evidence-basis, or Tier-2 rank changes (0/17 off-portfolio additions). Added the 18th participant-overlap group (Barretto spinal/M1 multiome and Visium), expanded verified citations to 863 PMIDs and 723 DOIs (0 unexpected retractions), excluded deep/pan SCFD1 knockdown in subunit dissection (EALS-015) to decouple non-lethal G2E3, prioritized SUN1-CHMP7 blockade over pan-CHMP7 knockdown (EALS-014), re-scoped the brain-penetrant EALS-019 track to TYK2-selective vs dual TYK2/JAK1 with a reactive-astrocyte counter-screen hurdle, added native-TARDBP wild-type bystander counter-screen hurdles to ATG4B (EALS-034) and PFKP (EALS-039), and queued 6 priority canonical ALS genes for structured next-cycle dossier review.",
+        "bullets": [
+            "Verdict stability: Reviewed all 57 hypotheses across 8 new evidence modalities with 0 tier, verdict, evidence-basis, or Tier-2 rank changes (0/17 off-portfolio additions).",
+            "Structures, omics & screens: Evaluated 2025-2026 3D cryo-EM/X-ray structures, spinal/M1 multiomes, 12 human iPSC-CNS CRISPR screens, and expression-gated ENCODE eCLIP footprints.",
+            "Clinical trials & safety: Audited 11 ALS trials, EU CTIS/ISRCTN registries, calibrated OpenFDA FAERS/monotherapy SPL/Wager CNS MPO v1, and Open Targets v4 PheWAS; launched the Clinical Trials workbench (249 studies).",
+            "Subunit & selectivity refinements: Excluded deep/pan SCFD1 knockdown to decouple non-lethal G2E3 (EALS-015), prioritized SUN1-CHMP7 blockade over pan-CHMP7 knockdown (EALS-014), and re-scoped EALS-019 to TYK2-selective vs dual TYK2/JAK1 with an astrocyte counter-screen hurdle.",
+            "Splice bystander hurdles: Added native-TARDBP wild-type bystander counter-screen hurdles to ATG4B (EALS-034, 4 hurdles) and PFKP (EALS-039, 5 hurdles) from eCLIP footprints.",
+            "Overlaps & citations: Added the 18th participant-overlap group (Barretto spinal/M1 multiome and Visium) and expanded verified citations to 863 PMIDs and 723 DOIs (0 unexpected retractions).",
+            "Next-cycle queue: Queued 6 priority canonical ALS genes (SQSTM1, TBK1, TUBA4A, VCP, ANXA11, OPTN) for structured dossier review.",
+        ],
     },
     {
         "tag": "v2.7.2",
@@ -21,6 +30,12 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "REGISTRY_GATE",
         "badge": "17 Overlaps · 0 Tier Changes",
         "summary": "Evaluated seven long-read isoform, FTLD-TDP splicing, and CSF proteomics cohorts across all 57 hypotheses with zero tier, rank, verdict, or evidence-basis changes (holding all 10 external watches off-portfolio). Added the 17th participant-overlap group (UK AMBRoSIA/Oxford CSF network), expanded verified citations to 836 PMIDs and 692 DOIs, added an astrocyte bystander counter-screen hurdle to TRAPPC12 (EALS-040), recorded VALOR tofersen GPNMB/PTPRT trajectories, added a soluble STMN2/SCG10 lysis caveat (EALS-002) and conditional stop-rule watch on DPP10 (EALS-044), and corrected Sheffield CSF redox cysteine polarity and outlier leverage.",
+        "bullets": [
+            "Scope & verdicts: Evaluated seven long-read isoform, FTLD-TDP splicing, and CSF proteomics cohorts across all 57 hypotheses with 0 tier, rank, verdict, or evidence-basis changes (0/10 external watches added).",
+            "Overlaps & citations: Added the 17th participant-overlap group (UK AMBRoSIA/Oxford CSF network) and expanded verified citations to 836 PMIDs and 692 DOIs.",
+            "Target hurdles & caveats: Added an astrocyte bystander counter-screen hurdle to TRAPPC12 (EALS-040), a soluble STMN2/SCG10 lysis caveat (EALS-002), and a conditional stop-rule watch on DPP10 (EALS-044).",
+            "CSF proteomics audits: Recorded VALOR tofersen GPNMB/PTPRT trajectories and corrected Sheffield CSF redox cysteine polarity and outlier leverage.",
+        ],
     },
     {
         "tag": "v2.7.1",
@@ -28,6 +43,11 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "PORTFOLIO_CHANGE",
         "badge": "13 Bases · 2 Tier 4 · 74 Log",
         "summary": "Calibrated all 57 evidence-basis labels (4 added, 1 retired; 10-step monotonic ordering), quarantined raw-only Spiteri PXD062542, parked NADSYN1 (EALS-054) and FBXL5/IRP2 (EALS-016) in Tier 4 Watchlist (19 Tier 3, 8 Tier 4; 0 new Drops), reclassified Lamotrigine (EALS-048) to Deprioritized Tested Regimen, set ATG4B Tier 2 Retention-Gate Watch, and logged 8 synthesis updates including 14 December 2026 human-first literature watches.",
+        "bullets": [
+            "Evidence-basis calibration: Calibrated all 57 evidence-basis labels (4 added, 1 retired; 10-step monotonic ordering) and quarantined raw-only Spiteri PXD062542.",
+            "Tier & verdict updates: Parked NADSYN1 (EALS-054) and FBXL5/IRP2 (EALS-016) in Tier 4 Watchlist (19 Tier 3, 8 Tier 4; 0 new Drops) and reclassified Lamotrigine (EALS-048) to Deprioritized Tested Regimen.",
+            "Retention watch & log: Set ATG4B (EALS-034) Tier 2 Retention-Gate Watch and logged 8 synthesis updates including 14 December 2026 human-first literature watches.",
+        ],
     },
     {
         "tag": "v2.7.0",
@@ -35,6 +55,11 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "REGISTRY_GATE",
         "badge": "226 Trials · 55 Datasets",
         "summary": "Expanded the clinical trials ledger (208\u2192226 ClinicalTrials.gov records plus 4 regional trials), added the NEALS CSF participant-overlap group (16th cluster) and 8 open datasets (47\u219255), checked 744 cited publications for retractions and errata, and logged 10 multi-omic reviews.",
+        "bullets": [
+            "Trials ledger: Expanded ClinicalTrials.gov coverage (208\u2192226 records) plus 4 regional trials.",
+            "Overlaps & datasets: Added the 16th participant-overlap group (NEALS CSF) and 8 open datasets (47\u219255).",
+            "Integrity checks: Audited 744 cited publications for retractions and errata and logged 10 multi-omic reviews.",
+        ],
     },
     {
         "tag": "v2.6.0",
@@ -42,6 +67,11 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "REGISTRY_GATE",
         "badge": "208 Trials · 0 Tier Changes",
         "summary": "Expanded trials ledger (192\u2192208 NCTs + 13 international non-CT.gov trials), added 15th overlap cluster & KCNQ2 22SA/22SB cryo-EM bundle, and logged 9 multi-omic reviews.",
+        "bullets": [
+            "Trials ledger: Expanded coverage (192\u2192208 NCTs plus 13 international non-CT.gov trials).",
+            "Structures & overlaps: Added the 15th participant-overlap cluster and the KCNQ2 22SA/22SB cryo-EM bundle.",
+            "Multi-omic reviews: Logged 9 targeted evidence reviews with 0 tier changes.",
+        ],
     },
     {
         "tag": "v2.5.0",
@@ -49,6 +79,11 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "PORTFOLIO_CHANGE",
         "badge": "+1 Target (CFAP410) · 21 CSVs",
         "summary": "Added CFAP410 (EALS-057, #27/57), published a 192-trial clinical ledger, expanded donor-overlap tracking (8\u219214 clusters), and logged 12 focused evidence reviews.",
+        "bullets": [
+            "Portfolio addition: Added CFAP410 (EALS-057, #27/57).",
+            "Registries & overlaps: Published a 192-trial clinical ledger and expanded donor-overlap tracking (8\u219214 clusters).",
+            "Evidence reviews: Logged 12 focused reviews across the portfolio.",
+        ],
     },
     {
         "tag": "v2.4.0",

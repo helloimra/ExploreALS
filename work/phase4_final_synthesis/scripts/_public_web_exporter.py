@@ -29,7 +29,7 @@ def _build_theme_head_init(n_port: int = 57, n_cis: int = 35, description: str |
         description
         if description
         else (
-            f"ExploreALS v2.8: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
+            f"ExploreALS: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
             f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, 249 Verified Clinical Trials, and Open Computational Replication Package."
         ),
         quote=True,

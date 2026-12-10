@@ -945,13 +945,13 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   }
   activeTab = tab;
   const TAB_TITLES = {
-    home: 'ExploreALS v2.8: ALS Target Triage, Clinical Trials & Evidence Explorer',
-    portfolio: 'Triage Table | ExploreALS v2.8',
-    dossiers: 'Candidate Reports | ExploreALS v2.8',
-    intervals: 'Splice Windows | ExploreALS v2.8',
-    trials: 'Clinical Trials | ExploreALS v2.8',
-    replication: 'Replication Workbench | ExploreALS v2.8',
-    updates: 'Research Log | ExploreALS v2.8'
+    home: 'ExploreALS',
+    portfolio: 'Triage Table | ExploreALS',
+    dossiers: 'Candidate Reports | ExploreALS',
+    intervals: 'Splice Windows | ExploreALS',
+    trials: 'Clinical Trials | ExploreALS',
+    replication: 'Replication Workbench | ExploreALS',
+    updates: 'Research Log | ExploreALS'
   };
   if(typeof document !== 'undefined' && TAB_TITLES[tab]) document.title = TAB_TITLES[tab];
   const rpEl = document.getElementById('reading-progress');
