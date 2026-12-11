@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
+    expandedUpdReleases['v2.9.0'] = true;
     expandedUpdReleases['v2.8.2'] = true;
-    expandedUpdReleases['v2.8.1'] = true;
   }
 }
 initDefaultExpandedReleases();
@@ -449,29 +449,49 @@ function renderHomeReleaseDigest(){
     const relCards = topRels.map((rm, rIdx) => {
       const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
       const hiLimit = rIdx < 2 ? 2 : 1;
-      const picks = relRows.slice().sort((a, b) => {
+      const sortedRows = relRows.slice().sort((a, b) => {
         const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
         return rankSc(a.sc) - rankSc(b.sc);
-      }).slice(0, hiLimit);
-      const hiLinks = picks.map(u => `
+      });
+      const picks = sortedRows.slice(0, hiLimit);
+      const restPicks = sortedRows.slice(hiLimit);
+      const mkHiBtn = u => `
         <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-start justify-between gap-2 text-xs cursor-pointer">
           <span class="min-w-0 line-clamp-2 leading-snug text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr)), true)}</span>
           <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
-        </button>`).join('');
+        </button>`;
+      const hiLinks = picks.map(mkHiBtn).join('');
+      const moreLinksHtml = restPicks.length
+        ? `<details class="pt-0.5"><summary class="cursor-pointer select-none font-mono text-xs text-[var(--link)] hover:underline">+${restPicks.length} more ${esc(rm.tag)} Research Log ${restPicks.length === 1 ? 'entry' : 'entries'}</summary><div class="space-y-1 mt-1.5">${restPicks.map(mkHiBtn).join('')}</div></details>`
+        : '';
       const badgeCls = rm.scope === 'PORTFOLIO_CHANGE'
         ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold'
         : (rm.scope === 'REGISTRY_GATE' ? 'border-[var(--muted-foreground)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]');
+      const linkifyRelText = raw => {
+        const linked = escLink(raw, '');
+        const parts = String(linked).split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/g);
+        for(let i = 0; i < parts.length; i++){
+          if(!parts[i] || parts[i][0] === '<') continue;
+          parts[i] = parts[i].replace(/\b(EALS-\d{3}(?:\.\d+)?)\b/g, (_m, eid) => {
+            const baseId = eid.replace(/\.[0-9]+$/, '');
+            const cp = (typeof DATA_PORT !== 'undefined') ? DATA_PORT.find(x => x.id === baseId) : null;
+            const tip = cp ? ('Open Report: #' + cp.rk + ' ' + cp.name + ' (' + eid + ')') : ('Open Report: ' + eid);
+            return `<button type="button" data-open-dossier="${esc(eid)}" title="${esc(tip)}" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono cursor-pointer">${esc(eid)}</button>`;
+          });
+        }
+        return parts.join('');
+      };
       const formatRelBullet = txt => {
         const s = String(txt || '');
         const cIdx = s.indexOf(': ');
-        if(cIdx > 0 && cIdx <= 44){
-          return `<strong class="font-medium text-[var(--foreground)]">${annotateAcronyms(esc(s.slice(0, cIdx + 1)))}</strong>${annotateAcronyms(esc(s.slice(cIdx + 1)))}`;
+        if(cIdx > 0 && cIdx <= 64){
+          return `<strong class="font-medium text-[var(--foreground)]">${linkifyRelText(s.slice(0, cIdx + 1))}</strong>${linkifyRelText(s.slice(cIdx + 1))}`;
         }
-        return annotateAcronyms(esc(s));
+        return linkifyRelText(s);
       };
       const summaryHtml = (rm.bullets && rm.bullets.length)
         ? `<ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">${rm.bullets.map(b => `<li>${formatRelBullet(b)}</li>`).join('')}</ul>`
-        : `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${annotateAcronyms(esc(rm.summary))}</p>`;
+        : `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${linkifyRelText(rm.summary)}</p>`;
       return `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -482,7 +502,7 @@ function renderHomeReleaseDigest(){
           <button type="button" data-open-upd-rel="${esc(rm.tag)}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${relRows.length} ${relRows.length === 1 ? 'entry' : 'entries'} &rarr;</button>
         </div>
         ${summaryHtml}
-        <div class="space-y-1">${hiLinks}</div>
+        <div class="space-y-1">${hiLinks}${moreLinksHtml}</div>
       </div>`;
     }).join('');
     bodyContent = `<div class="space-y-2">${relCards}</div>`;
@@ -843,7 +863,7 @@ function selectUpdate(id, userClick=false){
   if(typeof scrollRowInPane === 'function') scrollRowInPane('upd-list', '[data-select-upd="' + id + '"]');
   if(userClick){
     commitHistory('replace');
-    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('upd-detail', true);
+    scrollViewportTo('upd-detail', true);
   }
 }
 
@@ -884,14 +904,13 @@ function jumpToUpdates(query, updateHash=true, fromDossier='', fromTab=''){
     }
   }
   const targetH = rawQ ? ('#updates/' + encodeURIComponent(rawQ)) : '#updates';
-  const isMob = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
   if(activeTab === 'updates'){
     renderUpdatesWorkbench();
-    scrollViewportTo(isMob && exactUpd ? 'upd-detail' : 'upd-filter-bar', true);
+    scrollViewportTo(exactUpd ? 'upd-detail' : 'upd-filter-bar', true);
     if(updateHash) commitHistory('push', targetH);
     return;
   }
-  pendingScrollId = (isMob && exactUpd) ? 'upd-detail' : 'upd-filter-bar';
+  pendingScrollId = exactUpd ? 'upd-detail' : 'upd-filter-bar';
   switchTab('updates', updateHash ? 'push' : 'none', targetH);
 }
 """

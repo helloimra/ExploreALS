@@ -2588,5 +2588,28 @@
         "sha256": "64d7663d0b40f9f581b587e963d287537aaf2f26ae8c84564b020b9ae20636e4"
       }
     ]
+  },
+  "DS_PDB_TBK1": {
+    "local_relpath": "data/pharmacology_structures/phase16_tbk1",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "0f8ec77866e71bfbc07ce5022c10ccd17c10c3181d175784791a866a036f395b",
+    "files": [
+      {
+        "rel": "5EOA.cif",
+        "size_bytes": 403289,
+        "sha256": "a47298c8984289dda4dbc37951e908f6f8004ac0b26e3ea2eb00402fba55aec8"
+      },
+      {
+        "rel": "6NT9.cif",
+        "size_bytes": 1167220,
+        "sha256": "ed190883759b7a8266f5d9562c373850848f31079fd033d04eabf96f337fb386"
+      },
+      {
+        "rel": "6RSU.cif",
+        "size_bytes": 1175892,
+        "sha256": "78695053d8bfdc6feeb880a96219c6430351baf251acca46cfe2f1e268a16332"
+      }
+    ]
   }
 }

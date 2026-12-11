@@ -256,6 +256,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "overflow-hidden": (28, "overflow:hidden"), "overflow-x-auto": (28, "overflow-x:auto"), "overflow-y-auto": (28, "overflow-y:auto"),
         "truncate": (28, "overflow:hidden;text-overflow:ellipsis;white-space:nowrap"),
         "line-clamp-2": (28, "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"),
+        "line-clamp-3": (28, "display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden"),
         "break-words": (28, "overflow-wrap:break-word"), "break-all": (28, "word-break:break-all"), "whitespace-nowrap": (28, "white-space:nowrap"),
         "list-disc": (29, "list-style-type:disc"),
         "rounded-sm": (40, "border-radius:0.125rem"), "rounded": (40, "border-radius:0.25rem"),

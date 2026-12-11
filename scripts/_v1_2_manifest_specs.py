@@ -125,6 +125,12 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "PRIDE Open (Direct HTTPS Fetch)",
         "Vu & Bowser 2023 (PMID:37646115, PXD035026, OVL_NEALS_CSF) Agilent Hu-6 immunodepleted NEALS longitudinal Fast-versus-Slow ALS CSF MaxQuant proteomics (1,096 clean protein groups; 14 patients, 54 visits, 0 healthy controls)",
     ),
+    "DS_PDB_TBK1": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/5EOA.cif ; https://files.rcsb.org/download/6NT9.cif ; https://files.rcsb.org/download/6RSU.cif",
+        "CC0 1.0 Public Domain",
+        "Experimental human TBK1 structural trio: OPTN E50K + TBK1 CCD2 heterotetramer X-ray (PDB 5EOA, 2.50 A, 25 polar H-bonds, 11 salt bridges, PMID:27620379), human TBK1 D135N + Gallus gallus STING cryo-EM (PDB 6NT9, 3.30 A, 12 polar H-bonds, PMID:30842653), and human TBK1 + compound 35 KJB inhibitor X-ray (PDB 6RSU, 2.75 A, 5 polar residues / 6 pairs, distinct from authentic BAY-985 CID 145925685, PMID:31859507)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
@@ -139,9 +145,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_MIT_PINEDA_CORTEX",
         "cluster_name": "MIT / Pineda Primary Motor (BA4) & Prefrontal (BA9) snRNA-seq Cohort",
-        "datasets_involved": "DS003_PB;DS003_SUPP",
+        "datasets_involved": "DS003_PB;DS003_SUPP;EXT:Liao2026_PMC13660197_PinedaCortex",
         "overlap_mechanism": "SHARED_DONORS_ACROSS_BA4_BA9_REGIONS_AND_REANALYZED_SUPPLEMENTS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Single nuclei are collapsed to donor-by-lineage pseudobulk prior to regression (never cell-level pseudoreplication); BA4 and BA9 libraries share MIT donors and are analyzed separately per region, while Pineda mmc2 represents a published summary view of the same cohort.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Single nuclei are collapsed to donor-by-lineage pseudobulk prior to regression (never cell-level pseudoreplication); BA4 and BA9 libraries share MIT donors and are analyzed separately per region, while Pineda mmc2 and Liao 2026 (PMID:42864685, PMC13660197) cortical endothelial reanalysis of syn51105515 draw on the same MIT/Pineda cortex donors and are never double-counted against Pineda 2024.",
         "canonical_model_formula": "Donor-pseudobulk OLS per lineage/region: log2(CPM+1) ~ diagnosis + sex + pmi + donor_gc_tilt_z (Holm / BH-FDR protein-coding)",
     },
     {
@@ -171,17 +177,17 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_IN_VITRO_TDP43_KD",
         "cluster_name": "Human Neuronal In Vitro TDP-43 Depletion Series (i3Neurons & SH-SY5Y/iPSC-MN)",
-        "datasets_involved": "DS_CRYPTIC;DS_ZENG_APA;DS_BRYCE_APA",
-        "overlap_mechanism": "SHARED_UPSTREAM_RAW_RNASEQ_LIBRARIES_ACROSS_SPLICING_AND_APA_CALLERS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Zeng 2025 (3'UTR dPAS) and Bryce-Smith 2025 (PAPA ALE/3'Ext + i3Neuron Ribo-seq) re-analyze overlapping upstream TDP-43-KD RNA-seq series (including Brown 2022 WTC11 i3Neuron clonal replicates, Klim 2019, and Melamed 2019); concordant calls confirm isoform/APA mechanism across algorithms on shared in vitro perturbations rather than independent human cohorts.",
+        "datasets_involved": "DS_CRYPTIC;DS_ZENG_APA;DS_BRYCE_APA;EXT:GSE307054_Sinha2025_NMD;EXT:PMC12265704_Zeng2025_NMD;EXT:GSE276985_Rhine2025_eCLIP",
+        "overlap_mechanism": "SHARED_UPSTREAM_RAW_RNASEQ_LIBRARIES_AND_WTC11_IN_VITRO_BACKGROUND",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Zeng 2025 (3'UTR dPAS, DS_ZENG_APA) and Bryce-Smith 2025 (PAPA ALE/3'Ext + i3Neuron Ribo-seq) re-analyze overlapping upstream TDP-43-KD RNA-seq series (including Brown 2022 WTC11 i3Neuron clonal replicates, Klim 2019, and Melamed 2019); Sinha 2025 (GSE307054, PMID:40667039), Zeng 2025 NMD-splicing preprint (PMID:40672339, PMC12265704; distinct from Zeng 2025 3'UTR APA DS_ZENG_APA), and Rhine 2025 WTC-11 NGN2 TDP-43 eCLIP (GSE276985, PMID:40456907) share the same WTC-11 human iNeuron perturbation background and are treated as mechanistic cross-checks rather than independent human donor cohorts.",
         "canonical_model_formula": "LeafCutter/MAJIQ dPSI + DEXSeq/PAPA dPAU + DESeq2 Ribo-seq log2FC with transcriptome-wide BH-FDR",
     },
     {
         "overlap_group_id": "OVL_ANSWERALS_IPSC",
         "cluster_name": "Patient iPSC-MN Screen & Multi-Omic Biobanks (ID-MND Bye 2025 & Answer ALS)",
-        "datasets_involved": "DS005_BYE;DS_CONS2026:Tsitkov_AALS594",
-        "overlap_mechanism": "SHARED_IDMND_DONOR_IPSC_LINES_ACROSS_107_DRUGS_AND_SEPARATE_ANSWERALS_BIOBANK",
-        "donor_accounting_and_anti_pseudoreplication_rule": "In the Australian ID-MND study (Bye 2025, DS005_BYE), all 107 compounds are screened at 2.5 uM across the same 15-16 sALS patient iPSC-MN lines (paired within-donor Drug minus DMSO difference + exact Wilcoxon + leave-one-donor-out sensitivity + 107-drug BH-FDR), whereas Bye Table 6 LeafCutter splicing compares 65 sALS vs 12 Control unpaired Day-49 ID-MND lines (N=77, sex-adjusted LRT); the US Answer ALS multi-omic repository profiled in Tsitkov 2026 (N=594) is tracked separately without pooling.",
+        "datasets_involved": "DS005_BYE;DS_CONS2026:Tsitkov_AALS594;EXT:GSE255606_Lall2025_OrganChip",
+        "overlap_mechanism": "SHARED_IDMND_DONOR_IPSC_LINES_AND_ANSWERALS_SUPER_SERIES_SUBCOHORTS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "In the Australian ID-MND study (Bye 2025, DS005_BYE), all 107 compounds are screened at 2.5 uM across the same 15-16 sALS patient iPSC-MN lines (paired within-donor Drug minus DMSO difference + exact Wilcoxon + leave-one-donor-out sensitivity + 107-drug BH-FDR), whereas Bye Table 6 LeafCutter splicing compares 65 sALS vs 12 Control unpaired Day-49 ID-MND lines (N=77, sex-adjusted LRT); the US Answer ALS multi-omic repository profiled in Tsitkov 2026 (N=594) and the GSE255606 SuperSeries (Lall 2025 PMID:40562033: GSE255602 bulk + GSE255605 snRNA across 16 unique Answer ALS / Cedars-Sinai Male iPSC lines) are linked so bulk and snRNA organ-chip subseries are never double-counted as independent donor cohorts.",
         "canonical_model_formula": "Paired 1-sample t & exact Wilcoxon on within-donor (Drug - DMSO) survival days (n=15-16 ID-MND lines, BH-FDR m=107)",
     },
     {
@@ -235,9 +241,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_HEALEY_SHARED_PLACEBO",
         "cluster_name": "HEALEY ALS Platform Trial Shared-Placebo Master Pool",
-        "datasets_involved": "EXT:HEALEY_NCT05740813_RegF;EXT:HEALEY_NCT05842941_RegG;EXT:HEALEY_NCT04436497_RegA",
+        "datasets_involved": "EXT:HEALEY_NCT05740813_RegF;EXT:HEALEY_NCT05842941_RegG;EXT:HEALEY_NCT04436497_RegA;EXT:HEALEY_NCT04615923_RegD;EXT:HEALEY_NCT05136885_RegE",
         "overlap_mechanism": "SHARED_CONCURRENT_PLACEBO_CONTROLS_ACROSS_PLATFORM_REGIMENS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt effective test count M_eff=2.534); cross-regimen comparisons must report independent regimen-only placebo contrasts alongside shared-placebo estimates.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "HEALEY ALS Platform Trial regimens share overlapping placebo controls across concurrent master-protocol arms (Regimen F Fosigotifator NCT05740813 and Regimen G DNL343 NCT05842941 share 126/139 [90.65%] placebo controls, yielding analytic shared-placebo correlation rho=0.5349 at 120 mg and rho=0.4471 at 240 mg, Nyholt effective test count M_eff=2.534; Regimen D pridopidine NCT04615923 and Regimen E SLS-005 trehalose NCT05136885 PMID:40409314 share the same master-protocol placebo pool); cross-regimen comparisons must report independent regimen-only placebo contrasts alongside shared-placebo estimates.",
         "canonical_model_formula": "Independent regimen-only placebo contrasts + analytic shared-placebo correlation rho and unbiased (N-1) Nyholt effective test count (M_eff)",
     },
     {
@@ -271,5 +277,13 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "SHARED_POSTMORTEM_DONORS_ACROSS_LSC_MTC_MULTIOME_AND_SPATIAL_VISIUM",
         "donor_accounting_and_anti_pseudoreplication_rule": "Barretto human lumbar spinal cord snRNA/snATAC and motor cortex snATAC multiomes (GSE330130) share 22 unique donors with Barretto lumbar ventral horn spatial Visium (GSE330224) and count as one donor cohort cluster rather than independent replications; motor cortex snATAC regressions must adjust for brain-bank (NEU vs NY7) ATAC-to-RNA signal-to-noise ratio and postmortem interval (separating 11 open-lineage MTC snATAC survivors from 8 closed-chromatin background artifacts).",
         "canonical_model_formula": "Donor-pseudobulk HC3 OLS (use_t=True) within compartment with brain-bank/PMI + ATAC/RNA SNR sensitivity and cross-lineage ambient-soup gating (>=25 CPM primary floor)",
+    },
+    {
+        "overlap_group_id": "OVL_NIH_CERVICAL_SNRNA",
+        "cluster_name": "NIH Cervical Spinal Cord snRNA-seq Cohort (GSE287257 Zelic 2025 & Liao 2026 Reanalysis)",
+        "datasets_involved": "EXT:GSE287257_Zelic2025_CervicalSC;EXT:Liao2026_PMC13660197_SpinalReanalysis",
+        "overlap_mechanism": "SHARED_POSTMORTEM_CERVICAL_SPINAL_DONORS_REANALYZED_ACROSS_PUBLICATIONS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Zelic et al. 2025 cervical spinal cord snRNA-seq (GSE287257, PMID:40132594, n=8 ALS vs 4 Ctrl NIH donors; exact permutation floor p_min=0.00202, MDE80=2.0593 SD) and the spinal endothelial reanalysis in Liao et al. 2026 (PMID:42864685, PMC13660197) analyze the exact same 12 NIH donors and must never be counted as two independent spinal cohorts.",
+        "canonical_model_formula": "Donor-pseudobulk Welch t, exact permutation, and sex-adjusted HC3 OLS (n=8 ALS vs 4 Ctrl unique NIH donors; never cell-level FindMarkers pseudoreplication)",
     },
 ]

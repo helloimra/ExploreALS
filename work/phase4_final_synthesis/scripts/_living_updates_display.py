@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (92 rows, 21 releases).
+"""Clean display projection for Living Research Log entries (99 rows, 22 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.9.0",
+        "dt": "2026-12-11",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "+1 Target (TBK1) · 99 Log",
+        "summary": "Added TBK1 (EALS-058, Tier 3 Discovery Pre-Safety-Clearance Restoration Hypothesis; 57 to 58 hypotheses with existing verdicts unchanged across EALS-001 through EALS-057) following an 8-gene canonical Mendelian ALS parity sweep, logged 7 atomic Living Research Log entries (UPD-2026-12-11-01 through UPD-2026-12-11-07; 99 total), staged three human TBK1 3D structures (PDB 5EOA, 6NT9, 6RSU; 56 core datasets), added the 19th participant-overlap group (NIH cervical spinal snRNA) and 4 cluster extensions, expanded ClinicalTrials.gov coverage to 231 trials (254 studies total), and synchronized verified citations to 907 PMIDs, 772 DOIs, and 231 NCTs (0 unexpected retractions).",
+        "bullets": [
+            "TBK1 added (EALS-058) & 7 Mendelian holds: Across 8 evaluated Mendelian ALS genes, only TBK1 clears both Tier-1 exome LoF (Hop 2026 P=1e-16, OR=38.84) and dual sporadic DLPFC brain pQTL causality (Wingo 2025 SMR p=0.000930, PMR-Egger FDR=2.81e-8), entering Tier 3 behind 4 safety, IFNAR, protein, and 2,187-bp ssAAV hurdles; OPTN, KIF5A, SQSTM1, VCP, NEK1, TUBA4A, and ANXA11 stay on Living Watch.",
+            "NMD splicing & neuronal TDP-43 eCLIP: Audited Sinha 2025 and Zeng 2025 bioRxiv preprints (flagging TARDBP KD-depth confounding and a G2E3 triple-KD paradox on EALS-015), resolved 15/19 cancer-line TDP-43 eCLIP blindspots with human neuronal eCLIP, and quarantined GSE254209 CHMP7 public Control IPs on rDNA and sex/lineage mismatch.",
+            "Spinal snRNA, CSF peptidomics & plasma Olink: Kept EALS-007 IL1RL1 unproven on donor-collapsed GSE287257 cervical snRNA (80% in one capillary donor; null cervical RIPK1), completed a 101-gene PXD062419 CSF peptidome sweep (C3f +2.754; DPP6/DPP10/CFL1 null), audited Chia 2025 Olink muscle/MR/base-rate limits, and quarantined control-free GSE204704 microglia.",
+            "Structures, trials, overlaps & citations: Staged three human TBK1 structures (PDB 5EOA, 6NT9, 6RSU; 56 locked datasets), expanded clinical trials to 231 CT.gov records (254 total, linking HIMALAYA NCT05237284 to EALS-058), added the 19th donor-overlap cluster, and verified 907 PMIDs, 772 DOIs, and 231 NCTs (0 unexpected retractions).",
+        ],
+    },
     {
         "tag": "v2.8.2",
         "dt": "2026-12-10",
@@ -204,6 +217,83 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-11-07": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "TBK1 (EALS-058) Added as Pre-Safety-Clearance Restoration Hypothesis",
+        "dlt": ["+1 Target (58 Total)", "SMR + PMR-Egger Pass", "4 Pre-Safety Hurdles"],
+        "tk": "Across 8 evaluated canonical Mendelian ALS genes, only TBK1 clears both Tier-1 exome LoF (Hop 2026 P=1e-16, singleton OR=38.84) and dual sporadic DLPFC brain pQTL causality (Wingo 2025 SMR p=0.000930, PMR-Egger FDR=2.81e-8), while HIMALAYA RIPK1 inhibition failed (p=0.529). Added to Tier 3 Discovery behind 4 mandatory safety, IFNAR-independence, unproven sALS protein, and 2,187-bp ssAAV stoichiometry hurdles (existing 57 verdicts unchanged).",
+        "plbl": "Prior Cross-Referenced Mendelian Benchmark",
+        "sv": [
+            "Dual Tier-1 Mendelian LoF & Sporadic Brain pQTL Proof Plus PDB 5EOA/6NT9/6RSU Boundaries",
+            "HIMALAYA RIPK1i Futility, Glial IFN-I Hazard, Sakai 2026 IFNAR Loss & Four Mandatory Hurdles",
+        ],
+    },
+    "UPD-2026-12-11-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Symmetric Living Watch Holds for OPTN Restoration and KIF5A Delta-Exon27",
+        "dlt": ["OPTN S11 SMR p=0.476", "KIF5A pLI=1.0 Hold", "0 New Accessions"],
+        "tk": "Under strict sporadic-SMR and pre-safety parity, OPTN (passing Wingo PMR-Egger FDR=0.00844 but failing Table S11 single-SNP SMR p=0.4761 amid GoF foci hazard) and carrier-only KIF5A Delta-Exon27 gapmer (zero sporadic anchor, pLI=1.0 selectivity ceiling) stay on Living Watch with explicit reopen triggers.",
+        "plbl": "Prior Ununified Mendelian Parity Queue",
+        "sv": [
+            "OPTN Watch Hold: 1,731-bp scAAV Fit vs. Single-SNP SMR Failure & GoF Foci Risk",
+            "KIF5A Carrier-Only Watch Hold: Closed 108-Variant Exon-27 Partition vs. pLI=1.0 Selectivity Gate",
+        ],
+    },
+    "UPD-2026-12-11-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Mendelian Parity Watch: SQSTM1, VCP, NEK1, TUBA4A, ANXA11 & Scope Bounds",
+        "dlt": ["5 Mendelian Holds", "NEK1 -> EALS-057 Proxy", "+3 Trials (254 Total)"],
+        "tk": "Audited SQSTM1 (Tier-2 genetic burden, autophagy trial futility), VCP (DepMap -2.672 pan-essentiality), NEK1 (3,858-bp packaging proxy onto EALS-057 CFAP410), TUBA4A (Tier-2 genetic burden, Guise depletion opposing KD), and ANXA11 (FTLD-TDP-C fibril firewall) alongside explicit deferred Mendelian loci (SIGMAR1, SPTLC1, CYLD, FIG4, CHCHD10, MATR3).",
+        "plbl": "Prior Unconsolidated Mendelian Target Watchlist",
+        "sv": [
+            "Autophagy (SQSTM1), Pan-Essential VCP & NEK1 Packaging Proxy onto EALS-057 (CFAP410)",
+            "TUBA4A, ANXA11 FTLD-TDP-C Firewall & Explicit Deferred Canonical Mendelian Queue",
+        ],
+    },
+    "UPD-2026-12-11-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "CSF Peptidome 101-Gene Sweep, Chia 2025 Olink Audit & GSE204704 Microglia",
+        "dlt": ["C3 +2.754 (48/48 MS2)", "UKB RF Prec 0.0126", "GSE204704: 0 Ctrls"],
+        "tk": "Across 101 targets in Ulm native CSF peptidomics (PXD062419, 48/48 run bijection), C3f (EALS-024) surges (+2.7544, p=7.08e-7) while SLC12A5 misses target-only FDR (0.2036) and DPP6/DPP10/CFL1 are null. In Chia 2025 Olink plasma, 19/33 differentially abundant proteins are skeletal-muscle enriched with 0/13 MR hits and 0.0126 UK Biobank RF precision, while GSE204704 microglia lacks healthy controls.",
+        "plbl": "Prior STMN2-Only Peptidome & Unaudited Plasma/Microglia",
+        "sv": [
+            "101-Gene Ulm Native CSF Peptidome Partition (PXD062419: C3f Surge vs. Native Fragment Ceiling)",
+            "Chia 2025 Olink Muscle/MR/Base-Rate Limits & Control-Free GSE204704 Microglia Firewall",
+        ],
+    },
+    "UPD-2026-12-11-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Cervical Spinal snRNA IL1RL1 Concentration, Null RIPK1 & Organ-Chip Limits",
+        "dlt": ["Strict Sex-Adj p=0.114", "Donor 5724: 80% Cap", "+1 Overlap (19 Total)"],
+        "tk": "Donor-collapsed GSE287257 cervical spinal snRNA (8 ALS vs 4 Ctrl) shows suggestive EALS-007 IL1RL1 elevation that fails strict sex-adjusted OLS (p=0.1139) and rests 80.0% (8/10) on one capillary donor (5724) without sST2/ST2L isoform resolution or hypoxia covariates; cervical RIPK1 mRNA is null, and GSE255606 organ-chips lack basal cryptic splicing.",
+        "plbl": "Prior Cell-Level Spinal vs. Cortical IL1RL1 Contrast",
+        "sv": [
+            "GSE287257 Cervical Spinal Endothelial IL1RL1 Donor Concentration & Null RIPK1 mRNA",
+            "GSE255606 Organ-Chip Baseline Splicing Ceiling & NIH Cervical Spinal Overlap Link",
+        ],
+    },
+    "UPD-2026-12-11-02": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Human Neuronal TDP-43 eCLIP Map & GSE254209 CHMP7 Control IP Quarantine",
+        "dlt": ["15/19 Blindspots Closed", "6/12 Leads at 0 bp", "CHMP7 Ctrl IP Quarantined"],
+        "tk": "Human neuronal TDP-43 eCLIP (GSE276985 + GSE122648) resolves 15/19 cancer-line unexpressed SSO windows (6/12 promoted leads overlap at 0 bp; EALS-006 KCNQ2 lead peak-free). Forensic QC quarantined GSE254209 CHMP7 public GEO Control IPs (83.8-87.0% 45S rDNA, epithelial/sex mismatch vs male XY input), keeping EALS-014 RNA-binding safety unproven.",
+        "plbl": "Prior K562/HepG2 Cancer-Line eCLIP Blindspots",
+        "sv": [
+            "Human Neuronal TDP-43 eCLIP Partition Across 35 Cis-Regulatory SSO Target Windows",
+            "Forensic Quarantine of GSE254209 CHMP7 Public Control IPs (45S rDNA & Lineage/Sex Mismatch)",
+        ],
+    },
+    "UPD-2026-12-11-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "NMD Splicing Preprints, TARDBP Depth Confounding & G2E3 Coding-Loss Audit",
+        "dlt": ["TARDBP KD 2.02x Deeper", "G2E3 Triple-KD 3.2%", "0 NMD-Only Additions"],
+        "tk": "Comprehensive-GTF NMD-excluded DESeq2 reanalysis of Sinha 2025 (GSE307054) and Zeng 2025 bioRxiv preprints triggers a TARDBP knockdown-depth parity alert in both studies (2.02x deeper KD; ISR stress). On EALS-015 G2E3, zero full-length coding transcripts bypass Intron-1 CE, yet inclusion drops to 3.2% under TDP-43+XRN1+UPF1 triple KD; DNMT3A stays held on somatic clonal-hematopoiesis confounding.",
+        "plbl": "Prior Unrecomputed NMD-Inhibited Preprint Tables",
+        "sv": [
+            "Comprehensive-GTF NMD-Excluded Reanalysis & TARDBP Knockdown-Depth Parity Alert",
+            "EALS-015 G2E3 Coding-Loss vs. Triple-KD Paradox & DNMT3A Somatic CHIP Watch",
+        ],
+    },
     "UPD-2026-12-10-13": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Off-Portfolio Watch: YTHDC1 Fig. 4u Source-Data Analysis vs. Null ALS CNS",

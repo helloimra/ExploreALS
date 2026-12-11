@@ -559,6 +559,235 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
                                 f"compares bare constants ({_cmp_s!r}) instead of invoking a production helper on synthetic fixtures"
                             )
 
+            # Phase 16+ Wave-1 & Wave-2 Retrospective AST/Source Gates:
+            #   (a) BASIC_GTF_USED_FOR_NMD_EXCLUSION: catches using gencode.*.basic.annotation.gtf when filtering nonsense_mediated_decay
+            #   (b) HARDCODED_ZERO_BIOSECURITY_METRIC: catches literal '0' on *biosecurity*hits / *15nt*hits without programmatic scan
+            is_p16_script = bool(re.match(r"^phase(?:1[6-9]|[2-9]\d)_", phase_name))
+            if is_p16_script and "nonsense_mediated_decay" in src_text_p14:
+                _has_basic_gtf = bool(re.search(r"gencode\.[^\s\"']*\.basic\.annotation\.gtf", src_text_p14))
+                _has_comp_gtf = bool(re.search(r"gencode\.v\d+\.annotation\.gtf", src_text_p14))
+                if _has_basic_gtf and not _has_comp_gtf:
+                    errors.append(
+                        f"BASIC_GTF_USED_FOR_NMD_EXCLUSION: {rel_s} filters 'nonsense_mediated_decay' using a .basic GENCODE GTF "
+                        f"(which strips NMD isoforms from protein-coding genes like SRSF2/SRSF3/BAG1; use comprehensive gencode.v46.annotation.gtf.gz)"
+                    )
+            if is_p16_script:
+                _bio_key_re = re.compile(r"(?:biosecurity.*hits|15nt.*hits)", re.I)
+                _dyn_bio_keys: set[str] = set()
+                for _an in ast.walk(tree):
+                    if isinstance(_an, ast.Assign):
+                        for _tgt in _an.targets:
+                            if (
+                                isinstance(_tgt, ast.Subscript)
+                                and isinstance(_tgt.slice, ast.Constant)
+                                and isinstance(_tgt.slice.value, str)
+                                and _bio_key_re.search(_tgt.slice.value)
+                                and not (isinstance(_an.value, ast.Constant) and _an.value.value == 0)
+                            ):
+                                _dyn_bio_keys.add(_tgt.slice.value)
+                for _dn in ast.walk(tree):
+                    if isinstance(_dn, ast.Dict):
+                        for _dk, _dv in zip(_dn.keys, _dn.values):
+                            if (
+                                isinstance(_dk, ast.Constant)
+                                and isinstance(_dk.value, str)
+                                and _bio_key_re.search(_dk.value)
+                                and isinstance(_dv, ast.Constant)
+                                and _dv.value == 0
+                                and not isinstance(_dv.value, bool)
+                                and _dk.value not in _dyn_bio_keys
+                            ):
+                                errors.append(
+                                    f"HARDCODED_ZERO_BIOSECURITY_METRIC: {rel_s}:L{_dv.lineno} hardcodes {_dk.value!r}: 0 "
+                                    f"without computing it via a programmatic >=15-nt regex scan on the serialized payload"
+                                )
+
+                # Phase 16+ Wave-3 Retrospective AST Gates:
+                #   (c) CTGOV_OUTCOME_HEAD_SLICE_OMITS_PRIMARY: catches raw outcomeMeasures[:N] head slicing that drops PRIMARY outcomes
+                #   (d) UNSCOPED_SPLICE_DINUC_SUBSTRING_MATCH: catches bare '+1'/'-1'/'-2' substring tests that collide with -10/-12 & chr:start-end
+                #   (e) PUBMED_EXTRACT_IDS_WRONG_PMC_KEY: catches .get('pmc') / ['pmc'] on extract_pubmed_article_ids() (which returns 'pmcid')
+                _raw_om_vars: set[str] = set()
+                _aid_vars: set[str] = set()
+                _splice_dinucs = frozenset({"+1", "+2", "-1", "-2"})
+
+                def _is_extract_aids_call(n_call: ast.AST) -> bool:
+                    if not isinstance(n_call, ast.Call):
+                        return False
+                    if isinstance(n_call.func, ast.Name) and n_call.func.id == "extract_pubmed_article_ids":
+                        return True
+                    if isinstance(n_call.func, ast.Attribute) and n_call.func.attr == "extract_pubmed_article_ids":
+                        return True
+                    return False
+
+                for _ts16 in tree.body:
+                    if isinstance(_ts16, ast.FunctionDef) and any(
+                        tok in _ts16.name.lower() for tok in ("self_test", "synthetic", "test_")
+                    ):
+                        continue
+                    for _n16 in ast.walk(_ts16):
+                        if isinstance(_n16, ast.Assign):
+                            _rhs_s = ast.unparse(_n16.value) if hasattr(ast, "unparse") else ""
+                            if "outcomeMeasures" in _rhs_s and "PRIMARY" not in _rhs_s:
+                                for _tg in _n16.targets:
+                                    if isinstance(_tg, ast.Name):
+                                        _raw_om_vars.add(_tg.id)
+                            if _is_extract_aids_call(_n16.value):
+                                for _tg in _n16.targets:
+                                    if isinstance(_tg, ast.Name):
+                                        _aid_vars.add(_tg.id)
+                    for _n16 in ast.walk(_ts16):
+                        # (c) Raw CT.gov outcomeMeasures[:N] head slice without PRIMARY filtering
+                        if (
+                            isinstance(_n16, ast.Subscript)
+                            and isinstance(_n16.slice, ast.Slice)
+                            and _n16.slice.lower is None
+                            and isinstance(_n16.slice.upper, ast.Constant)
+                            and isinstance(_n16.slice.upper.value, int)
+                            and not isinstance(_n16.slice.upper.value, bool)
+                            and _n16.slice.upper.value > 0
+                        ):
+                            _vs = ast.unparse(_n16.value) if hasattr(ast, "unparse") else ""
+                            _is_raw_om = (
+                                (isinstance(_n16.value, ast.Name) and _n16.value.id in _raw_om_vars)
+                                or ("outcomeMeasures" in _vs and "PRIMARY" not in _vs)
+                            )
+                            if _is_raw_om:
+                                errors.append(
+                                    f"CTGOV_OUTCOME_HEAD_SLICE_OMITS_PRIMARY: {rel_s}:L{_n16.lineno} slices raw CT.gov "
+                                    f"outcomeMeasures ({_vs}[:{_n16.slice.upper.value}]) without filtering PRIMARY outcomes first"
+                                )
+                        # (d) Unscoped bare '+1'/'-1' splice dinucleotide substring membership
+                        if (
+                            isinstance(_n16, ast.Compare)
+                            and len(_n16.ops) == 1
+                            and isinstance(_n16.ops[0], (ast.In, ast.NotIn))
+                            and isinstance(_n16.left, ast.Constant)
+                            and isinstance(_n16.left.value, str)
+                            and _n16.left.value in _splice_dinucs
+                            and not isinstance(_n16.comparators[0], (ast.Tuple, ast.List, ast.Set))
+                        ):
+                            errors.append(
+                                f"UNSCOPED_SPLICE_DINUC_SUBSTRING_MATCH: {rel_s}:L{_n16.lineno} uses bare substring test "
+                                f"on {_n16.left.value!r} (collides with -10/-12 introns and chr:start-end spans; use boundary regex [+-][12](?!\\d))"
+                            )
+                        elif isinstance(_n16, (ast.GeneratorExp, ast.ListComp, ast.SetComp)):
+                            for _gen in _n16.generators:
+                                if isinstance(_gen.iter, (ast.Tuple, ast.List, ast.Set)) and isinstance(_gen.target, ast.Name):
+                                    _din_hits = [
+                                        e.value for e in _gen.iter.elts
+                                        if isinstance(e, ast.Constant) and isinstance(e.value, str) and e.value in _splice_dinucs
+                                    ]
+                                    if len(_din_hits) >= 2:
+                                        _has_in_cmp = any(
+                                            isinstance(cm, ast.Compare)
+                                            and any(isinstance(op, ast.In) for op in cm.ops)
+                                            and isinstance(cm.left, ast.Name)
+                                            and cm.left.id == _gen.target.id
+                                            for cm in ast.walk(_n16.elt)
+                                        )
+                                        if _has_in_cmp:
+                                            errors.append(
+                                                f"UNSCOPED_SPLICE_DINUC_SUBSTRING_MATCH: {rel_s}:L{_n16.lineno} iterates bare "
+                                                f"splice dinucleotides {_din_hits} with substring `in` (use boundary regex c\\.\\d+[+-][12](?!\\d))"
+                                            )
+                        # (e) extract_pubmed_article_ids() read via wrong key 'pmc' instead of 'pmcid'
+                        if (
+                            isinstance(_n16, ast.Call)
+                            and isinstance(_n16.func, ast.Attribute)
+                            and _n16.func.attr == "get"
+                            and _n16.args
+                            and isinstance(_n16.args[0], ast.Constant)
+                            and _n16.args[0].value == "pmc"
+                            and (
+                                (isinstance(_n16.func.value, ast.Name) and _n16.func.value.id in _aid_vars)
+                                or _is_extract_aids_call(_n16.func.value)
+                            )
+                        ):
+                            errors.append(
+                                f"PUBMED_EXTRACT_IDS_WRONG_PMC_KEY: {rel_s}:L{_n16.lineno} reads .get('pmc') on "
+                                f"extract_pubmed_article_ids() output (returns key 'pmcid', not 'pmc')"
+                            )
+                        elif (
+                            isinstance(_n16, ast.Subscript)
+                            and isinstance(_n16.slice, ast.Constant)
+                            and _n16.slice.value == "pmc"
+                            and (
+                                (isinstance(_n16.value, ast.Name) and _n16.value.id in _aid_vars)
+                                or _is_extract_aids_call(_n16.value)
+                            )
+                        ):
+                            errors.append(
+                                f"PUBMED_EXTRACT_IDS_WRONG_PMC_KEY: {rel_s}:L{_n16.lineno} reads ['pmc'] on "
+                                f"extract_pubmed_article_ids() output (returns key 'pmcid', not 'pmc')"
+                            )
+
+                # Phase 16+ Wave-4 Retrospective AST Gates:
+                #   (f) REVERSE_CHRON_LIVING_UPDATES_TAIL_INDEX: living_evidence_updates.csv is reverse-chronological; [-1] returns oldest row.
+                #   (g) BOOL_CAST_ON_YESNO_STRING_FIELD: bool("No") == True silently inverts string-coded Yes/No fields (is_dap_*, causal_per_*).
+                #   (h) UNBOUNDED_ENUM_SUBSTRING_MATCH: bare "0BP" in verdict collides with "50BP"; "OPTION2" in status misses "OPTION_2".
+                _upd_rows_vars: set[str] = set()
+                _yesno_str_keys = ("is_dap", "causal_per_")
+                _bad_enum_substrings = frozenset({"0BP", "OPTION2"})
+                for _tsw4 in tree.body:
+                    if isinstance(_tsw4, ast.FunctionDef) and any(
+                        tok in _tsw4.name.lower() for tok in ("self_test", "synthetic", "test_")
+                    ):
+                        continue
+                    for _nw4 in ast.walk(_tsw4):
+                        if isinstance(_nw4, ast.Assign):
+                            _rhs_w4 = ast.unparse(_nw4.value) if hasattr(ast, "unparse") else ""
+                            if "UPDATES_FP" in _rhs_w4 or "living_evidence_updates" in _rhs_w4:
+                                for _tg in _nw4.targets:
+                                    if isinstance(_tg, ast.Name):
+                                        _upd_rows_vars.add(_tg.id)
+                    for _nw4 in ast.walk(_tsw4):
+                        # (f) Reverse-chronological living_evidence_updates[-1] tail index
+                        if (
+                            isinstance(_nw4, ast.Subscript)
+                            and isinstance(_nw4.value, ast.Name)
+                            and _nw4.value.id in _upd_rows_vars
+                            and isinstance(_nw4.slice, ast.UnaryOp)
+                            and isinstance(_nw4.slice.op, ast.USub)
+                            and isinstance(_nw4.slice.operand, ast.Constant)
+                            and _nw4.slice.operand.value == 1
+                        ):
+                            errors.append(
+                                f"REVERSE_CHRON_LIVING_UPDATES_TAIL_INDEX: {rel_s}:L{_nw4.lineno} indexes {_nw4.value.id}[-1] on "
+                                f"reverse-chronological living_evidence_updates.csv (use max(r['update_id'] for r in {_nw4.value.id}))"
+                            )
+                        # (g) bool(...) cast on string-coded Yes/No field (e.g. bool(mi["is_dap_q_lt_0_01"]) -> True on "No")
+                        if (
+                            isinstance(_nw4, ast.Call)
+                            and isinstance(_nw4.func, ast.Name)
+                            and _nw4.func.id == "bool"
+                            and len(_nw4.args) == 1
+                        ):
+                            _arg_s = ast.unparse(_nw4.args[0]) if hasattr(ast, "unparse") else ""
+                            if (
+                                isinstance(_nw4.args[0], (ast.Subscript, ast.Call))
+                                and any(yk in _arg_s.lower() for yk in _yesno_str_keys)
+                                and "==" not in _arg_s
+                                and " in " not in _arg_s
+                            ):
+                                errors.append(
+                                    f"BOOL_CAST_ON_YESNO_STRING_FIELD: {rel_s}:L{_nw4.lineno} calls bool({_arg_s}) on a "
+                                    f"string-coded Yes/No field (Python bool('No') is True; compare explicitly or emit verbatim str)"
+                                )
+                        # (h) Unbounded short-token substring membership on schema enums ("0BP" matches "50BP"; "OPTION2" misses "OPTION_2")
+                        if (
+                            isinstance(_nw4, ast.Compare)
+                            and len(_nw4.ops) == 1
+                            and isinstance(_nw4.ops[0], (ast.In, ast.NotIn))
+                            and isinstance(_nw4.left, ast.Constant)
+                            and isinstance(_nw4.left.value, str)
+                            and _nw4.left.value.upper() in _bad_enum_substrings
+                            and not isinstance(_nw4.comparators[0], (ast.Tuple, ast.List, ast.Set))
+                        ):
+                            errors.append(
+                                f"UNBOUNDED_ENUM_SUBSTRING_MATCH: {rel_s}:L{_nw4.lineno} uses bare substring test {_nw4.left.value!r} "
+                                f"(collides with '50BP' or misses underscored 'OPTION_2'; use exact enum set or boundary regex)"
+                            )
+
             # Phase 15+ Wave-5 Retrospective Synthesis AST Gates:
             #   (a) TAUTOLOGICAL_SELF_DENOMINATOR_IN_SYNTHESIS: catches f"{expr}/{expr}" identical numerator/denominator bugs.
             #   (b) SILENT_TABLE_SLICE_IN_SYNTHESIS: catches un-ellipsized [:N] list slicing inside Markdown table-row loops.
@@ -973,6 +1202,46 @@ def _audit_phase6_output_contracts(
                     f"NBSP_UNICODE_LEAK: {rel}@{spath}={val[:80]!r} "
                     f"(normalize U+00A0 non-breaking spaces to regular ASCII spaces before persisting)"
                 )
+            is_p16_str = bool(re.match(r"^phase(?:1[6-9]|[2-9]\d)_", phase_name))
+            if is_p16_str and not any(tok in spath.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate")):
+                if re.search(r"(?:\bNone\s*(?:->|\u2192|%)|(?:->|\u2192)\s*None\b|\(\s*None\s*\))", val):
+                    errors.append(
+                        f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
+                        f"(never interpolate None into arrow/percent/parenthetical prose; verify dict keys & fail loud)"
+                    )
+                _m_rep0 = re.search(
+                    r"\b(?i:reproduc\w*|replicat\w*|confirm\w*)\b"
+                    r"(?:[^.;]|(?:\b(?i:Fig|Figs|Suppl|Ext|Eq|No|al|vs|Ref)\.)|\.(?!\s+[A-Z])){0,110}"
+                    r"\(\s*0\s*/\s*[1-9]\d*\b",
+                    val,
+                )
+                if _m_rep0:
+                    _pre_rep0 = val[max(0, _m_rep0.start() - 25):_m_rep0.start()].lower()
+                    if not re.search(r"\b(?:not|no|never|fail\w*\s+to|cannot|unable\s+to)\s*$", _pre_rep0):
+                        errors.append(
+                            f"REPRODUCES_ZERO_FRACTION_CONTRADICTION: {rel}@{spath}={val[_m_rep0.start():_m_rep0.end()+20]!r} "
+                            f"(prose claims reproduction/replication alongside a 0/N fraction)"
+                        )
+                if not any(tok in spath.lower() for tok in ("citations_verified", "primary_source_anchor", "title")):
+                    _m_tinv = re.search(
+                        r"\b(?:spans?|ranges?\s+from|from)\s+(\d{1,2}):(\d{2})\s+(?:to|-|\u2013)\s+(\d{1,2}):(\d{2})\b(?!\s*(?:am|pm)\b)",
+                        val,
+                        re.I,
+                    )
+                    if _m_tinv:
+                        _m1 = int(_m_tinv.group(1)) * 60 + int(_m_tinv.group(2))
+                        _m2 = int(_m_tinv.group(3)) * 60 + int(_m_tinv.group(4))
+                        if _m1 > _m2:
+                            errors.append(
+                                f"LEXICOGRAPHIC_TIME_RANGE_INVERSION: {rel}@{spath} reports inverted duration range "
+                                f"{_m_tinv.group(0)!r} (sort HH:MM durations numerically by total minutes, never lexicographically)"
+                            )
+                    _m_afold = re.search(r"~\s*\d+(?:\.\d+)?(?:\s*(?:-|\u2013|to)\s*\d+(?:\.\d+)?)?\s*x\b", val, re.I)
+                    if _m_afold:
+                        errors.append(
+                            f"APPROXIMATE_FOLD_RANGE_IN_PROSE: {rel}@{spath} hardcodes approximate fold multiplier "
+                            f"{_m_afold.group(0)!r} (compute exact ratio dynamically from leaf tables)"
+                        )
             if is_p9 and prose_none_stat_re.search(val):
                 errors.append(
                     f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
@@ -2569,6 +2838,189 @@ def _audit_phase6_output_contracts(
                                 continue
                             if isinstance(_sib_data, dict):
                                 _check_sib_non_cc_by(_sib_data, _sib_fp.name)
+
+                # Phase 16+ Wave-1 Retrospective Structural Gates:
+                #   (a) QUARANTINED_CONTROL_MATCHED_KEY_CONFLICT: quarantined/mismatched control section must not emit matched_delta_* keys.
+                #   (b) OUTLIER_LOF_CLAIMED_CONSTRAINED: gnomAD outlier_lof (LOEUF >= 1.0) record must not claim "strongly LoF-constrained".
+                is_p16_plus = bool(re.match(r"^phase(?:1[6-9]|[2-9]\d)_", phase_name))
+                if is_p16_plus:
+                    def _has_ctrl_quarantine(node: Any) -> bool:
+                        if isinstance(node, dict):
+                            if node.get("control_ip_vs_in_mismatched") is True:
+                                return True
+                            ve = str(node.get("verdict_enum") or "")
+                            if ve.endswith("_MISMATCH_CONFOUNDED") or ve.endswith("_QUARANTINED"):
+                                return True
+                            return any(_has_ctrl_quarantine(v) for v in node.values())
+                        if isinstance(node, list):
+                            return any(_has_ctrl_quarantine(v) for v in node)
+                        return False
+
+                    def _find_matched_delta_keys(node: Any, pth: str) -> None:
+                        if isinstance(node, dict):
+                            for kk, vv in node.items():
+                                subp = f"{pth}.{kk}" if pth else str(kk)
+                                if isinstance(kk, str) and kk.startswith("matched_delta_"):
+                                    errors.append(
+                                        f"QUARANTINED_CONTROL_MATCHED_KEY_CONFLICT: {rel}@{subp} uses 'matched_delta_*' inside a "
+                                        f"control-mismatch quarantined section (rename to 'quarantined_delta_*')"
+                                    )
+                                _find_matched_delta_keys(vv, subp)
+                        elif isinstance(node, list):
+                            for ii, vv in enumerate(node):
+                                _find_matched_delta_keys(vv, f"{pth}[{ii}]")
+
+                    _part_scopes = [(pk, pv) for pk, pv in data.items() if isinstance(pv, dict) and pk.startswith("part")]
+                    if not _part_scopes:
+                        _part_scopes = [("", data)]
+                    for _pk, _pv in _part_scopes:
+                        if _has_ctrl_quarantine(_pv):
+                            _find_matched_delta_keys(_pv, _pk)
+
+                    _con_claim_re = re.compile(r"\b(?:strongly\s+LoF[- ]constrained|LoF[- ]intolerant\s+in\s+gnomAD)\b", re.I)
+
+                    def _is_outlier_lof_high(node: Any) -> bool:
+                        if not isinstance(node, dict):
+                            return False
+                        _fl = node.get("constraint_flags")
+                        _is_ol = (node.get("is_outlier_lof_flagged") is True) or (isinstance(_fl, list) and "outlier_lof" in _fl)
+                        _loeuf = node.get("lof_oe_ci_upper_loeuf")
+                        if _loeuf is None:
+                            _loeuf = node.get("loeuf")
+                        return bool(_is_ol and isinstance(_loeuf, (int, float)) and not isinstance(_loeuf, bool) and float(_loeuf) >= 1.0)
+
+                    def _walk_outlier_lof(node: Any, pth: str = "") -> None:
+                        if any(tok in pth.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate")):
+                            return
+                        if isinstance(node, dict):
+                            has_ol_here = _is_outlier_lof_high(node) or any(
+                                _is_outlier_lof_high(v)
+                                or (isinstance(v, dict) and any(_is_outlier_lof_high(vv) for vv in v.values()))
+                                for v in node.values()
+                            )
+                            if has_ol_here:
+                                for kk, vv in node.items():
+                                    if isinstance(vv, str):
+                                        m_cl = _con_claim_re.search(vv)
+                                        if m_cl:
+                                            pre_cl = vv[max(0, m_cl.start() - 20):m_cl.start()].lower()
+                                            if not re.search(r"\b(?:not|no|never)\s+$", pre_cl):
+                                                errors.append(
+                                                    f"OUTLIER_LOF_CLAIMED_CONSTRAINED: {rel}@{pth}.{kk} claims "
+                                                    f"{m_cl.group(0)!r} despite gnomAD outlier_lof flag with LOEUF >= 1.0"
+                                                )
+                            for kk, vv in node.items():
+                                if isinstance(vv, (dict, list)):
+                                    _walk_outlier_lof(vv, f"{pth}.{kk}" if pth else str(kk))
+                        elif isinstance(node, list):
+                            for ii, vv in enumerate(node):
+                                if isinstance(vv, (dict, list)):
+                                    _walk_outlier_lof(vv, f"{pth}[{ii}]")
+
+                    _walk_outlier_lof(data)
+
+                    # Phase 16+ Wave-2 Retrospective Structural Gates:
+                    #   (c) EXACT_ZERO_PVAL_OR_FDR_LEAK: catches round(p, 6) collapsing tiny finite p/FDR to exact 0.0
+                    #   (d) LEXICOGRAPHIC_TIME_RANGE_INVERSION (list form): catches unsorted HH:MM lists under *pmi*/*range* keys
+                    _hhmm_re = re.compile(r"^(\d{1,2}):(\d{2})$")
+
+                    def _walk_p16_w2_gates(node_w2: Any, pth_w2: str = "") -> None:
+                        if any(tok in pth_w2.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate")):
+                            return
+                        if isinstance(node_w2, dict):
+                            # Phase 16+ Wave-3 Retrospective Gate: every 3D interface_audit must partition 100% of polymer chains
+                            _ch_list = node_w2.get("chains")
+                            _ia_blk = node_w2.get("interface_audit")
+                            if (
+                                isinstance(_ch_list, list)
+                                and _ch_list
+                                and all(isinstance(c, str) for c in _ch_list)
+                                and isinstance(_ia_blk, dict)
+                                and isinstance(_ia_blk.get("chain_groups_compared"), dict)
+                            ):
+                                _cgc = _ia_blk["chain_groups_compared"]
+                                _g1 = _cgc.get("group1")
+                                _g2 = _cgc.get("group2")
+                                if isinstance(_g1, list) and isinstance(_g2, list):
+                                    _all_ch = {str(c) for c in _ch_list}
+                                    _s1 = {str(c) for c in _g1 if isinstance(c, str)}
+                                    _s2 = {str(c) for c in _g2 if isinstance(c, str)}
+                                    _excl = {str(c) for c in (_ia_blk.get("excluded_non_interface_chains") or []) if isinstance(c, str)}
+                                    _miss = sorted(_all_ch - (_s1 | _s2 | _excl))
+                                    _ovl = sorted(_s1 & _s2)
+                                    if _miss or _ovl:
+                                        errors.append(
+                                            f"INCOMPLETE_CHAIN_PARTITION_IN_IFACE_AUDIT: {rel}@{pth_w2} chains={sorted(_all_ch)} "
+                                            f"not cleanly partitioned by interface_audit.chain_groups_compared "
+                                            f"(missing={_miss}, overlap={_ovl}; partition all polymer chains by entity signature)"
+                                        )
+                            for kk, vv in node_w2.items():
+                                subp = f"{pth_w2}.{kk}" if pth_w2 else str(kk)
+                                kl = str(kk).lower()
+                                if isinstance(vv, (int, float)) and not isinstance(vv, bool) and vv == 0.0:
+                                    if (
+                                        (kl.endswith(("_p", "_pval", "_pvalue", "_fdr", "_padj", "_qval", "_q_bh"))
+                                         or kl in ("p", "p_val", "p_value", "p_val_adj", "padj", "fdr", "bh_fdr", "q_value", "q_bh"))
+                                        and not kl.startswith(("n_", "count_", "delta_", "diff_", "min_"))
+                                        and "floor" not in kl
+                                    ):
+                                        errors.append(
+                                            f"EXACT_ZERO_PVAL_OR_FDR_LEAK: {rel}@{subp}=0.0 "
+                                            f"(preserve finite small p/FDR in scientific notation or clamp to explicit floor; never round to 0.0)"
+                                        )
+                                elif isinstance(vv, list) and len(vv) >= 2 and ("pmi" in kl or "range" in kl):
+                                    if all(isinstance(x, str) and _hhmm_re.match(x.strip()) for x in vv):
+                                        mins = [
+                                            int(_hhmm_re.match(x.strip()).group(1)) * 60 + int(_hhmm_re.match(x.strip()).group(2))  # type: ignore[union-attr]
+                                            for x in vv
+                                        ]
+                                        if any(mins[i] > mins[i + 1] for i in range(len(mins) - 1)):
+                                            errors.append(
+                                                f"LEXICOGRAPHIC_TIME_RANGE_INVERSION: {rel}@{subp}={vv!r} "
+                                                f"is not sorted chronologically (sort HH:MM strings by total minutes)"
+                                            )
+                                if isinstance(vv, (dict, list)):
+                                    _walk_p16_w2_gates(vv, subp)
+                        elif isinstance(node_w2, list):
+                            for ii, vv in enumerate(node_w2):
+                                if isinstance(vv, (dict, list)):
+                                    _walk_p16_w2_gates(vv, f"{pth_w2}[{ii}]")
+
+                    _walk_p16_w2_gates(data)
+
+                    # Phase 16+ Wave-4 Retrospective JSON & Ballot-MD Gates:
+                    #   (a) MIXED_YEAR_TYPE_IN_CITATIONS_VERIFIED: catches mixed str vs int typing on citations_verified[*].year
+                    #   (b) BALLOT_MD_MISSING_VERIFIED_PMID: ensures every citations_verified PMID is cited in companion ballot_markdown
+                    _cits_w4 = data.get("citations_verified")
+                    if isinstance(_cits_w4, dict) and _cits_w4:
+                        _yr_types = {
+                            type(v.get("year")).__name__
+                            for v in _cits_w4.values()
+                            if isinstance(v, dict) and v.get("year") is not None
+                        }
+                        if len(_yr_types) > 1:
+                            errors.append(
+                                f"MIXED_YEAR_TYPE_IN_CITATIONS_VERIFIED: {rel}@citations_verified mixes year types "
+                                f"{sorted(_yr_types)} (normalize all non-null citation years to uniform int)"
+                            )
+                        _meta_w4 = data.get("_meta")
+                        _bmd_rel = _meta_w4.get("ballot_markdown") if isinstance(_meta_w4, dict) else None
+                        if isinstance(_bmd_rel, str) and _bmd_rel.strip():
+                            _bmd_fp = fp.parents[3] / _bmd_rel
+                            if _bmd_fp.is_file():
+                                _bmd_txt = _bmd_fp.read_text(encoding="utf-8")
+                                _md_pmids = set(re.findall(r"PMID:(\d+)", _bmd_txt))
+                                _cv_pmids = {
+                                    str(v["pmid"]).strip()
+                                    for v in _cits_w4.values()
+                                    if isinstance(v, dict) and str(v.get("pmid") or "").strip().isdigit()
+                                }
+                                _miss_md = sorted(_cv_pmids - _md_pmids)
+                                if _miss_md:
+                                    errors.append(
+                                        f"BALLOT_MD_MISSING_VERIFIED_PMID: {_bmd_rel} omits {len(_miss_md)} citations_verified "
+                                        f"PMID(s) ({_miss_md[:8]}) cited in {rel} (render primary_citations inline for full parity)"
+                                    )
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -2608,6 +3060,17 @@ def audit_work_outputs(
     }
     lock_fp = root / "schemas" / "verified_citations_lock.json"
     citations_lock = json.loads(lock_fp.read_text(encoding="utf-8")) if lock_fp.is_file() else None
+    if isinstance(citations_lock, dict) and isinstance(citations_lock.get("ncts"), dict):
+        for _nct_id, _nct_rec in sorted(citations_lock["ncts"].items()):
+            if not isinstance(_nct_rec, dict):
+                continue
+            _t_val = str(_nct_rec.get("title") or "").strip()
+            _bt_empty = ("brief_title" in _nct_rec) and (not str(_nct_rec.get("brief_title") or "").strip())
+            if not _t_val or _bt_empty:
+                errors.append(
+                    f"VERIFIED_CITATIONS_LOCK_EMPTY_NCT_TITLE: schemas/verified_citations_lock.json@ncts.{_nct_id} "
+                    f"has empty/null title or brief_title (resolve from CT.gov protocolSection.identificationModule.briefTitle)"
+                )
     contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors, scope=scope)
 
     # Zero-blind-spot check: reject nested work/phase11+_*/<subdir>/outputs/*.json that would otherwise evade work/*/outputs/*.json

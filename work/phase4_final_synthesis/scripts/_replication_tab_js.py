@@ -161,7 +161,7 @@ function formatRepMult(f){
 
 function hasPositiveRep3D(f){
   const arel = String(f.arel || '');
-  if(/\.(?:cif|pdb)(?:\.gz)?$/i.test(arel) || /(?:^|\/)(?:pdb|afdb|phase\d+[a-z]?_pdb|phase\d+[a-z]?_cfap410)(?:\/|$)/i.test(arel)) return true;
+  if(/\.(?:cif|pdb)(?:\.gz)?$/i.test(arel) || /(?:^|\/)(?:pdb|afdb|phase\d+[a-z]?_pdb|phase\d+[a-z]?_cfap410|phase\d+[a-z]?_tbk1)(?:\/|$)/i.test(arel)) return true;
   const meta = String(f.con || '') + ' ' + String(f.mod || '') + ' ' + String(f.est || '');
   return /\bPDB[:\s_]+[0-9][A-Za-z0-9]{3}\b/.test(meta) || /\bAF-[A-Z0-9]{6,10}-F\d+\b/.test(meta) || /\b(?:cryo-em|x-ray\s+crystal|alphafold)\b/i.test(meta);
 }

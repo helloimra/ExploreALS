@@ -462,7 +462,7 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
             'font-size="13.5"',
         ):
             self.assertIn(tok, html, f"Missing site-wide UX token {tok!r} in Explorer HTML")
-        self.assertNotIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to collapsed")
+        self.assertIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to open")
 
         ds = json.loads(re.search(r"^const DATA_SUM = (.*);$", html, re.M).group(1))
         dm = json.loads(re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M).group(1))
@@ -514,10 +514,13 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
             if cid in {"EALS-006", "EALS-007", "EALS-030", "EALS-034", "EALS-037"}:
                 self.assertTrue(sm.get("struct_table"), f"{cid}: missing structured 3D struct_table")
 
-        # Wave 2: Structured Triage Dossier v2 across all 49 non-monograph dossiers
+        # Wave 2: Structured Triage Dossier v2 across all non-monograph dossiers (derived dynamically)
         dp = {r["id"]: r for r in json.loads(re.search(r"^const DATA_PORT = (.*);$", html, re.M).group(1))}
+        self.assertEqual(len(ds), len(dp), f"DATA_SUM ({len(ds)}) != DATA_PORT ({len(dp)})")
         triage_ids = sorted(cid for cid in ds if cid not in dm)
-        self.assertEqual(len(triage_ids), 49, f"Expected 49 non-monograph dossiers, got {len(triage_ids)}")
+        expected_triage = len(dp) - len(dm)
+        self.assertGreaterEqual(expected_triage, 50, f"Expected >=50 non-monograph dossiers, got {expected_triage}")
+        self.assertEqual(len(triage_ids), expected_triage, f"Expected {expected_triage} non-monograph dossiers, got {len(triage_ids)}")
         for cid in triage_ids:
             rec = ds[cid]
             tv2 = rec.get("triage_v2")

@@ -56,6 +56,7 @@ from _living_v272_post_v271_specs import RUN_P4_015_ROW  # noqa: E402
 from _living_v272_updates_specs import V272_LIVING_UPDATES  # noqa: E402
 from _living_v280_post_v272_specs import RUN_P4_016_ROW, apply_v280_subnode_updates  # noqa: E402
 from _living_v280_updates_specs import V280_LIVING_UPDATES  # noqa: E402
+from _living_v290_post_v282_specs import LIVING_V290_STAT_SPECS  # noqa: E402
 from _public_taxonomy import deaudit_prose, sanitize_active_csv_prose  # noqa: E402
 from _retrospective_tbk1_specs import UPD_2026_11_26_01  # noqa: E402
 from _retrospective_v1_3_specs import UPD_2026_11_23_01  # noqa: E402
@@ -65,7 +66,7 @@ from verify_carbon_als import sha256_anchor  # noqa: E402
 ALL_NEW_EVIDENCE_ROWS = [*NEW_EVIDENCE_ROWS, *WAVE_B_NEW_EVIDENCE_ROWS, *WAVE_C_NEW_EVIDENCE_ROWS]
 ALL_NEW_STAT_SPECS = [
     *NEW_STAT_SPECS, *WAVE_B_NEW_STAT_SPECS, *WAVE_C_NEW_STAT_SPECS,
-    *LIVING_STAT_SPECS, *LIVING_V15_STAT_SPECS, *LIVING_V23_STAT_SPECS, *LIVING_V25_STAT_SPECS,
+    *LIVING_STAT_SPECS, *LIVING_V15_STAT_SPECS, *LIVING_V23_STAT_SPECS, *LIVING_V25_STAT_SPECS, *LIVING_V290_STAT_SPECS,
 ]
 
 TS = "2026-11-19T03:56:00Z"
@@ -113,14 +114,16 @@ def main() -> None:
         if r["analysis_run_id"] == "RUN-P4-002":
             r["summary"] = (
                 r["summary"]
-                .replace("188/188", "212/212")
-                .replace("194/194", "212/212")
-                .replace("197/197", "212/212")
-                .replace("199/199", "212/212")
-                .replace("202/202", "212/212")
-                .replace("204/204", "212/212")
-                .replace("208/208", "212/212")
-                .replace("210/210", "212/212")
+                .replace("188/188", "214/214")
+                .replace("194/194", "214/214")
+                .replace("197/197", "214/214")
+                .replace("199/199", "214/214")
+                .replace("202/202", "214/214")
+                .replace("204/204", "214/214")
+                .replace("208/208", "214/214")
+                .replace("210/208", "214/214")
+                .replace("210/210", "214/214")
+                .replace("212/212", "214/214")
             )
         elif r["analysis_run_id"] == "RUN-P2-T3-002":
             r["run_timestamp_utc"] = "2026-11-20T00:05:00Z"

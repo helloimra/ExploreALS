@@ -71,4 +71,9 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
         ("pdb_7cr0.cif", "https://files.rcsb.org/download/7CR0.cif"),
         ("pdb_7cr2.cif", "https://files.rcsb.org/download/7CR2.cif"),
     ],
+    "DS_PDB_TBK1": [
+        ("5EOA.cif", "https://files.rcsb.org/download/5EOA.cif"),
+        ("6NT9.cif", "https://files.rcsb.org/download/6NT9.cif"),
+        ("6RSU.cif", "https://files.rcsb.org/download/6RSU.cif"),
+    ],
 }

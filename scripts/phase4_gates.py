@@ -54,7 +54,7 @@ EXP_CIS_COLS = [
 SITE_WORK_PATH_RE = re.compile(r"work/[A-Za-z0-9_/-]+\.(?:py|json|csv)")
 SITE_EMDASH_RE = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
 SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
-STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56)\b")
+STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
     r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L0[1-9])(?![A-Za-z0-9])|"
@@ -1089,7 +1089,9 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.4.0)", "ExploreALS v2.4 ", "210 / 210", "1. Triage Table (56)", "2. Candidate Reports (56)",
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
-                "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ", "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
+                "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "212 / 212", "1. Triage Table (57)", "2. Candidate Reports (57)",
+                "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
                 "199 / 199", "199 Evidence", "Phase 3 RAS-ALS",
@@ -1101,13 +1103,13 @@ def verify_phase4_gates(
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
             for req_str in (
-                "ExploreALS v2.8", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
+                "ExploreALS v2.9", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.8.2)", "212 / 212", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
+                "Updated Dec 2026 (v2.9.0)", "214 / 214", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
                 "UPD-2026-11-27-01", "UPD-2026-11-27-02",
                 "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
                 "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
@@ -1126,8 +1128,10 @@ def verify_phase4_gates(
                 "UPD-2026-12-10-01", "UPD-2026-12-10-02", "UPD-2026-12-10-03", "UPD-2026-12-10-04",
                 "UPD-2026-12-10-05", "UPD-2026-12-10-06", "UPD-2026-12-10-07", "UPD-2026-12-10-08", "UPD-2026-12-10-09",
                 "UPD-2026-12-10-10", "UPD-2026-12-10-11", "UPD-2026-12-10-12", "UPD-2026-12-10-13",
+                "UPD-2026-12-11-01", "UPD-2026-12-11-02", "UPD-2026-12-11-03", "UPD-2026-12-11-04",
+                "UPD-2026-12-11-05", "UPD-2026-12-11-06", "UPD-2026-12-11-07",
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
-                "Human ALS Genetics: Mendelian &amp; GWAS (7)",
+                "Human ALS Genetics: Mendelian &amp; GWAS (8)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
                 "Patient iPSC-MN Phenotypic Screen (11)",
@@ -1137,21 +1141,21 @@ def verify_phase4_gates(
                 "const DATA_NYGC_META =", "const DATA_FUNNEL =", "const DATA_DROPS =", "const DATA_SUM =",
                 "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =", "const DATA_INTL_TRIALS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
-                "1. Triage Table (57)", "2. Candidate Reports (57)",
-                "3. Splice Windows (35)", "4. Clinical Trials (251)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
-                "Subunit &amp; Selectivity", "212 / 212 (100%) 64-char SHA-256",
+                "1. Triage Table (58)", "2. Candidate Reports (58)",
+                "3. Splice Windows (35)", "4. Clinical Trials (254)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "Subunit &amp; Selectivity", "214 / 214 (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
                 "PMID:40354799", "PMID:37267913", "'EALS-016':'ENSG00000118564'", "'EALS-053':'ENSG00000164430'",
-                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "FLAGSHIP-EALS-030",
+                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "'EALS-058':'ENSG00000183735'", "FLAGSHIP-EALS-030",
                 "resolveCandidateId", "matchCandidateQuery",
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "6. Research Log (92)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                "6. Research Log (99)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
             ):
                 if req_str not in htxt:

@@ -77,12 +77,13 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
     </div>
 
     <div id="view-home" role="tabpanel" aria-labelledby="tab-btn-home" class="space-y-3">
+      <section id="home-contrasts-strip" aria-label="Highest-Value Cross-Portfolio Findings" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg p-3.5 space-y-2.5"></section>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-5 space-y-2.5">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.8.2)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.9.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -125,8 +126,8 @@ __HOME_MONO_PILLS__
                   <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Replication &amp; Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">__N_PIPELINES__ pipelines &amp; 3 PK-PD models</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
-                <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">Evidence Checks</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">9 assumptions &amp; validation rules</div></div>
+                <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--primary)]">Highest-Value Findings</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">9 assumptions vs. verified evidence</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
               </div>
@@ -175,21 +176,21 @@ __HOME_MONO_PILLS__
           <div class="text-[var(--muted-foreground)] pt-0.5"><strong class="text-[var(--foreground)]">Data &amp; Provenance Standards:</strong> <span class="font-mono text-[var(--foreground)]">__N_DATASETS__</span> SHA-256-locked published datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse) &middot; Open Targets / NIH IDG target classes &middot; GENCODE v46 Off-Target Alignment Screen (1-based GRCh38 target windows) &middot; linked scripts, SHA-256 checksums &amp; study-type evidence categories.</div>
         </div>
       </details>
-      <details id="contrasts-drawer" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
+      <details id="contrasts-drawer" open class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
-          <span>Cross-Portfolio Evidence Checks: Assumptions, Findings &amp; Validation Rules</span>
-          <span class="font-mono font-normal text-[var(--muted-foreground)]">9 checks &middot; Expand to inspect</span>
+          <span class="flex flex-wrap items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">HIGHEST-VALUE</span><span>Highest-Value Cross-Portfolio Findings: Field Assumptions vs. Verified Evidence &amp; Validation Rules</span></span>
+          <span class="font-mono font-normal text-[var(--muted-foreground)]">9 core contrasts &middot; Click to toggle</span>
         </summary>
-        <div tabindex="0" role="region" aria-label="Cross-Portfolio Evidence Checks table" class="tbl-region mt-2 pt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
+        <div tabindex="0" role="region" aria-label="Highest-Value Cross-Portfolio Findings table" class="tbl-region mt-2 border-t border-[var(--card-border)] max-h-[290px] overflow-y-auto overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
-            <caption class="sr-only">Cross-Portfolio Evidence Checks: Assumptions, Findings, and Validation Rules</caption>
-            <thead class="sticky top-0 z-10 bg-[var(--card)]">
+            <caption class="sr-only">Highest-Value Cross-Portfolio Findings: Field Assumptions vs. Verified Evidence and Validation Rules</caption>
+            <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th scope="col" class="py-1.5 px-2 font-medium">Candidate(s)</th>
-                <th scope="col" class="py-1.5 px-2 font-medium">Domain</th>
-                <th scope="col" class="py-1.5 px-2 font-medium">Standard Field Assumption</th>
-                <th scope="col" class="py-1.5 px-2 font-medium">Verified Re-Analysis Finding</th>
-                <th scope="col" class="py-1.5 px-2 font-medium">Prospective Validation Rule</th>
+                <th scope="col" class="py-2 px-2 font-medium">Candidate(s)</th>
+                <th scope="col" class="py-2 px-2 font-medium">Domain</th>
+                <th scope="col" class="py-2 px-2 font-medium">Standard Field Assumption</th>
+                <th scope="col" class="py-2 px-2 font-medium">Verified Re-Analysis Finding</th>
+                <th scope="col" class="py-2 px-2 font-medium">Prospective Validation Rule</th>
               </tr>
             </thead>
             <tbody id="contrasts-tbody" class="divide-y divide-[var(--card-border)]"></tbody>

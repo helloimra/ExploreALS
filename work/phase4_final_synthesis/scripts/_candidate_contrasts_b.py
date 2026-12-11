@@ -46,7 +46,7 @@ def build_edges_and_lenses(port_rows: list[dict[str, str]]) -> tuple[dict[str, d
     assert set(CANDIDATE_EDGES_ACTIVE).isdisjoint(CANDIDATE_EDGES_DROPS) and set(all_edges) == port_ids, f"Edge IDs != {len(port_rows)} portfolio IDs"
     assert set(CANDIDATE_EDGES_DROPS) == set(drop_ids) and len(drop_ids) == 16, f"Drop edge partition != 16 DROP rows: {len(drop_ids)}"
     role_counts = {k: sum(1 for rk, _ in all_edges.values() if rk == k) for k in EDGE_ROLE_LABELS}
-    assert role_counts == {"MECHANISTIC_EDGE": 9, "CROWDED_MULTIPLEX": 2, "HIGH_HURDLE_WATCHLIST": 15, "TIER4_PARKED_WATCHLIST": 8, "BENCHMARK_CALIBRATOR": 7, "FALSIFIED_TRAP": 16}, role_counts
+    assert role_counts == {"MECHANISTIC_EDGE": 9, "CROWDED_MULTIPLEX": 2, "HIGH_HURDLE_WATCHLIST": 16, "TIER4_PARKED_WATCHLIST": 8, "BENCHMARK_CALIBRATOR": 7, "FALSIFIED_TRAP": 16}, role_counts
 
     lens_map = {**CANDIDATE_LENSES, "FALSIFIED_TRAPS": drop_ids}
     union_non_all = set().union(*lens_map.values())

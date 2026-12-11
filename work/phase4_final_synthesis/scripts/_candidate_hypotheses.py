@@ -1,4 +1,4 @@
-"""Evergreen 1-2 sentence biological hypothesis summaries for all 57 ExploreALS portfolio entries."""
+"""Evergreen 1-2 sentence biological hypothesis summaries for all 58 ExploreALS portfolio entries."""
 from __future__ import annotations
 
 CANDIDATE_HYPOTHESES: dict[str, str] = {
@@ -229,5 +229,9 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     "L05": (
         "CFAP410 (C21ORF2, ENSG00000160226, UniProt O43822) encodes a compact 256-amino-acid ciliary basal-body and DNA-damage-response adaptor that partners with NEK1 to maintain primary cilia and genome stability. "
         "Backed by replicated GWAS and ultra-rare loss-of-function ALS genetics, this exploratory hypothesis tests whether titrated intrathecal CpG-free single-stranded AAV delivery of the 768-bp CFAP410 coding sequence rescues motor-neuron ciliary and DNA-repair defects within recessive ciliopathy and p.V58L protein-stabilization dosage limits."
+    ),
+    "L06": (
+        "TBK1 (ENSG00000183735, UniProt Q9UHD2) encodes a 729-amino-acid serine/threonine kinase governing OPTN/p62 mitophagy, RIPK1 T189 necroptosis restraint, and innate interferon signaling, where heterozygous loss-of-function variants cause ALS/FTD and lower brain TBK1 protein causally increases sporadic ALS risk. "
+        "Because kinase inhibition is genetically contraindicated and unstratified RIPK1 inhibition failed in Phase 2 HIMALAYA, this exploratory pre-safety-clearance hypothesis tests whether strictly neuron-restricted physiological single-stranded AAV delivery of the 2,187-bp TBK1 coding sequence rescues motor-neuron pathology independently of neuronal IFNAR loss without provoking glial interferon toxicity."
     ),
 }

@@ -44,6 +44,28 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "next_short": "Run a graded ssAAV-CFAP410 titration (0.5x to 5x) across p.V58L, pLoF, and sporadic human iPSC-MNs measuring cilia, gamma-H2AX repair, NEK1 levels, and single-MN spinal protein.",
     },
+    "EALS-058": {
+        "status": "Partial · Pre-Safety Restoration Gate",
+        "tone": "gate",
+        "mod_short": "Neuron-Restricted Physiological ssAAV-TBK1 Restoration (2,187-bp CDS; Pre-Safety-Clearance)",
+        "hyp_short": "TBK1 encodes a 729-aa autophagy and RIPK1-restraining kinase where Mendelian haploinsufficiency and lower sporadic brain protein causally drive ALS risk, motivating strictly neuron-restricted ssAAV restoration.",
+        "bluf": "Across 8 evaluated canonical Mendelian ALS genes, only TBK1 clears both Tier-1 loss-of-function burden (Hop 2026 P=1e-16, singleton OR=38.84) and dual sporadic brain pQTL causality (Wingo 2025 SMR p=0.000930, PMR-Egger FDR=2.81e-8). Meanwhile, unstratified Phase 2 HIMALAYA RIPK1 inhibition failed (p=0.529). Advancement requires clearing neuron-restricted IFN-I toxicity ceilings, IFNAR-independent TDP-43 rescue (PMID:42834122), unproven sporadic motor-neuron protein loss, and 2,187-bp ssAAV stoichiometry.",
+        "kpis": [
+            ("Mendelian Exome LoF", "Hop ACAT P=1e-16 · singleton OR=38.84"),
+            ("Sporadic DLPFC pQTL", "SMR p=0.00093 · PMR-Egger FDR=2.81e-8"),
+            ("HIMALAYA RIPK1i RCT", "SAR443820 Wk24 p=0.529 (liver 5/202 vs 0/102)"),
+            ("AAV Payload & Safety", "2,187-bp ssAAV · Pre-Safety (4 hurdles)"),
+        ],
+        "proves_bullets": [
+            ("Tier-1 Mendelian LoF & Dual Sporadic DLPFC Brain pQTL", "Hop 2026 exomes (17,919 ALS vs 200,703 controls; PMID:41917433: URV pLoF OR=18.47, singleton PTV OR=38.84; 104 ClinVar P/LP) align with van Rheenen rs61931525 (P=1.12e-8). In Wingo 2025 human DLPFC brain proteomics (PMID:40921788), TBK1 passes both Table S11 PWAS+SMR+HEIDI (SMR beta=-0.225, p=0.000930, HEIDI p=0.745) and Table S14 PMR-Egger (-0.141, FDR=2.81e-8)."),
+            ("OPTN-TBK1 Structural Interface & Restoration Polarity", "Crystal structure PDB 5EOA (2.50 Å human OPTN E50K-TBK1 CCD2; PMID:27620379) and RIPK1-pT189 phosphorylation (PMID:30146158) anchor autophagy and necroptosis restraint. Tight constraint (gnomAD v4.1.1 pLI=0.978, LOEUF=0.487), MGI complete-penetrance embryonic/postnatal lethality, and biallelic TNF autoinflammation (PMID:34363755) confirm restoration polarity over kinase inhibition (BAY-985 / PDB 6RSU compound 35 analog KJB)."),
+        ],
+        "disproves_bullets": [
+            ("Glial IFN-I Hazard, IFNAR Loss & HIMALAYA RIPK1i Futility", "Uncontrolled TBK1 risks lethal cGAS-STING/IRF3/IFN-I inflammation amid glial induction (NYGC bulk +0.20 to +0.43 log2FC; GSE287257 8 ALS vs 4 Ctrl astrocytes beta=+0.351, p=0.00156). ALS spinal MNs also downregulate IFNAR (Sakai 2026 PMID:42834122; PDB 6NT9 human TBK1 D135N + chicken STING), colliding with EALS-019 and EALS-053. Downstream oral RIPK1 inhibition (SAR443820) failed unstratified Phase 2 HIMALAYA (NCT05237284, PMID:42716044, N=305, p=0.529) with serious liver toxicity (5/202 vs 0/102 placebo)."),
+            ("Unproven Sporadic Motor-Neuron Protein & ssAAV Sizing", "Direct sporadic non-C9 ALS motor-neuron TBK1 protein is unmeasured or undetected across Guise single-MN nanoPOTS, Trautwig CSF DIA/TMT, and PXD062419 native CSF peptidomics. Non-sALS FTD proteomics are also weak (Spillman C9-FTD synaptosomes padj=0.212; Miedema FTLD-TDP-C not differentially abundant), and the 2,187-bp coding sequence exceeds scAAV limits."),
+        ],
+        "next_short": "Run graded neuron-restricted ssAAV-TBK1 titration (0.5x to 2x, excluding glia) in TBK1-LoF and sporadic TDP-43-stressed human iPSC-MNs with and without IFNAR blockade, and directly measure sporadic ALS spinal motor-neuron TBK1 protein.",
+    },
     "EALS-014": {
         "status": "Partial · Import-Blockade Gate",
         "tone": "gate",

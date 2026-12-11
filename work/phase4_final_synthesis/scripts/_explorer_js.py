@@ -269,6 +269,64 @@ function shortMod(s){
   return fm;
 }
 
+let homeContrastPage = 0;
+function renderHomeContrastsPreview(){
+  const box = document.getElementById('home-contrasts-strip');
+  if(!box || typeof DATA_CONTRASTS === 'undefined' || !DATA_CONTRASTS.length) return;
+  const total = DATA_CONTRASTS.length;
+  const showAll = (homeContrastPage === 'ALL');
+  const page = showAll ? 0 : Math.max(0, Math.min(Math.ceil(total / 3) - 1, Number(homeContrastPage) || 0));
+  const slice = showAll ? DATA_CONTRASTS : DATA_CONTRASTS.slice(page * 3, page * 3 + 3);
+  const startIdx = showAll ? 0 : (page * 3);
+  const pageBtns = [
+    ['0', '1–3'],
+    ['1', '4–6'],
+    ['2', '7–9'],
+    ['ALL', 'All ' + total],
+  ].map(([val, lbl]) => {
+    const on = showAll ? (val === 'ALL') : (String(page) === val);
+    const cls = on
+      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+      : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--foreground)]';
+    return `<button type="button" data-home-contrast-page="${val}" aria-pressed="${on ? 'true' : 'false'}" class="px-2 py-0.5 rounded border font-mono text-xs cursor-pointer transition whitespace-nowrap">${lbl}</button>`.replace('class="', 'class="' + cls + ' ');
+  }).join('');
+  const cardsHtml = slice.map((row, i) => {
+    const num = startIdx + i + 1;
+    const ctx = row.ids[0] || 'EALS-030';
+    const pills = row.ids.map(cid => {
+      const cp = DATA_PORT.find(x => x.id === cid);
+      const sLbl = cp ? (cp.sym || cp.name).split(/[\\s(/]/)[0] : '';
+      return `<button type="button" data-open-dossier="${esc(cid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cid + ')') : esc(cid)}" class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-[var(--link)] text-xs cursor-pointer whitespace-nowrap">${sLbl ? esc(sLbl) + ' &middot; ' : ''}${esc(cid)} &rarr;</button>`;
+    }).join(' ');
+    const naiveCls = showAll ? 'leading-relaxed' : 'leading-snug line-clamp-2';
+    const findCls = showAll ? 'leading-relaxed' : 'leading-snug line-clamp-3';
+    const gateHtml = showAll
+      ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1.5 border-t border-[var(--card-border)]"><strong class="font-mono text-[var(--success)]">Validation Rule:</strong> ${escLink(row.gate, ctx)}</p>`
+      : '';
+    return `<article class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex flex-col gap-1.5 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <h3 class="font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] mr-1">#${num}</span>${esc(row.domain)}</h3>
+        <div class="flex flex-wrap gap-1">${pills}</div>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] ${naiveCls}"><strong class="font-mono text-[var(--muted-foreground)]">Assumed:</strong> ${esc(row.naive)}</p>
+      <p class="text-xs text-[var(--foreground)] ${findCls}"><strong class="font-mono text-[var(--primary)]">Verified:</strong> ${escLink(row.finding, ctx)}</p>
+      ${gateHtml}
+    </article>`;
+  }).join('');
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs shrink-0">HIGHEST-VALUE FINDINGS</span>
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">Field Assumptions vs. Verified Cross-Portfolio Evidence</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1" role="group" aria-label="Browse highest-value findings">${pageBtns}</div>
+        <button type="button" data-home-contrasts="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Full Matrix &rarr;</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cardsHtml}</div>`;
+}
+
 function renderContrastsTable(){
   const tb = document.getElementById('contrasts-tbody');
   if(!tb || typeof DATA_CONTRASTS === 'undefined') return;
@@ -579,8 +637,10 @@ function selectCand(id, userClick=false){
   dossierId = id;
   renderPortfolio();
   if(userClick){
+    const nextBody = document.getElementById('p-detail-body');
+    if(nextBody) nextBody.scrollTop = 0;
     commitHistory('replace');
-    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('p-detail', true);
+    scrollViewportTo('p-detail', true);
   }
 }
 function quickFilter(mode){
@@ -886,8 +946,10 @@ function selectInterval(ord, userClick=false){
   selectedIvOrd = n;
   renderIntervals();
   if(userClick){
+    const nextIvBody = document.getElementById('iv-detail-body');
+    if(nextIvBody) nextIvBody.scrollTop = 0;
     commitHistory('replace');
-    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('iv-detail', true);
+    scrollViewportTo('iv-detail', true);
   }
 }
 
@@ -1002,7 +1064,10 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
       : (tab === 'home' ? 'hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2.5' : 'hidden');
   }
   if(!fromBeforeMatch){
-    if(tab==='home' && typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
+    if(tab==='home'){
+      renderHomeContrastsPreview();
+      if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
+    }
     if(tab==='portfolio'){
       if(!contrastsReady){ contrastsReady = true; renderContrastsTable(); }
       renderPortfolio();
@@ -1357,6 +1422,14 @@ document.addEventListener('click', e => {
   if(ruBtn){ e.preventDefault(); resetUpdatesFilters(true); commitHistory('replace', '#updates'); return; }
   const juBtn = tgt.closest('[data-jump-updates]');
   if(juBtn){ e.preventDefault(); e.stopPropagation(); const fromD = activeTab === 'dossiers' ? dossierId : (activeTab === 'portfolio' ? selectedId : (activeTab === 'trials' ? selectedTrialNct : '')); jumpToUpdates(juBtn.getAttribute('data-jump-updates'), true, fromD, activeTab); return; }
+  const hcpBtn = tgt.closest('[data-home-contrast-page]');
+  if(hcpBtn){
+    e.preventDefault();
+    const rawP = hcpBtn.getAttribute('data-home-contrast-page') || '0';
+    homeContrastPage = (rawP === 'ALL') ? 'ALL' : (parseInt(rawP, 10) || 0);
+    renderHomeContrastsPreview();
+    return;
+  }
   const hcBtn = tgt.closest('[data-home-contrasts]');
   if(hcBtn){ e.preventDefault(); pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; return; }
   const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : (activeTab==='updates' ? 'Updates' : '')));
@@ -1453,13 +1526,27 @@ document.addEventListener('click', e => {
     return;
   }
   const tsRow = tgt.closest('[data-trial-select]');
-  if(tsRow){ selectedTrialNct = tsRow.getAttribute('data-trial-select'); if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench(); if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('tr-detail', true); commitHistory('replace'); return; }
+  if(tsRow){
+    selectedTrialNct = tsRow.getAttribute('data-trial-select');
+    if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
+    const trBody = document.getElementById('tr-detail-body');
+    if(trBody) trBody.scrollTop = 0;
+    scrollViewportTo('tr-detail', true);
+    commitHistory('replace');
+    return;
+  }
   const rtrBtn = tgt.closest('[data-reset-trials]');
   if(rtrBtn){ e.preventDefault(); if(typeof resetTrialFilters === 'function') resetTrialFilters(true); commitHistory('replace', '#trials'); return; }
   const mcBtn = tgt.closest('[data-run-mc-power]');
   if(mcBtn){ e.preventDefault(); if(typeof runMirocalsMonteCarlo === 'function') runMirocalsMonteCarlo(); return; }
   const rsRow = tgt.closest('[data-rep-select]');
-  if(rsRow){ selectedRepKey = rsRow.getAttribute('data-rep-select'); renderReplicationWorkbench(); if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('rep-detail', true); commitHistory('replace'); return; }
+  if(rsRow){
+    selectedRepKey = rsRow.getAttribute('data-rep-select');
+    renderReplicationWorkbench();
+    scrollViewportTo('rep-detail', true);
+    commitHistory('replace');
+    return;
+  }
   const dgBtn = tgt.closest('[data-rep-dag]');
   if(dgBtn){
     e.preventDefault();
@@ -1608,10 +1695,12 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     selectedTrialNct = tsRowK.getAttribute('data-trial-select');
     if(typeof renderTrialsWorkbench === 'function') renderTrialsWorkbench();
+    const trBody = document.getElementById('tr-detail-body');
+    if(trBody) trBody.scrollTop = 0;
     commitHistory('replace');
     const tf = document.querySelector('#tr-tbody tr[data-trial-select="' + selectedTrialNct + '"]');
     if(tf && tf.focus) tf.focus({preventScroll:true});
-    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('tr-detail', true);
+    scrollViewportTo('tr-detail', true);
     return;
   }
   const rsRow = raw && raw.closest ? raw.closest('tr[data-rep-select]') : null;
@@ -1622,7 +1711,7 @@ document.addEventListener('keydown', e => {
     commitHistory('replace');
     const rf = document.querySelector('#rep-tbody tr[data-rep-select="' + selectedRepKey + '"]');
     if(rf && rf.focus) rf.focus({preventScroll:true});
-    if(typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024) scrollViewportTo('rep-detail', true);
+    scrollViewportTo('rep-detail', true);
     return;
   }
   const cRow = raw && raw.closest ? raw.closest('tr[data-select-cand]') : null;

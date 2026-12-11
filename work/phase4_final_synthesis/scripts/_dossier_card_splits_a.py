@@ -277,6 +277,13 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-057", "disproves"): [
         ("Three mandatory biological hurdles bar premature advancement:", "- Three Open Biological & Stoichiometry Hurdles: Preclinical advancement is gated on three hurdles:"),
     ],
+    ("EALS-058", "proves"): [
+        ("Across 8 evaluated canonical Mendelian ALS genes", "- Dual Mendelian LoF & Sporadic Brain pQTL Proof: Across 8 evaluated canonical Mendelian ALS genes"),
+        ("Human constraint (gnomAD", "\n- OPTN-TBK1 Structural Interface & Restoration Polarity: Human constraint (gnomAD"),
+    ],
+    ("EALS-058", "disproves"): [
+        ("Four unresolved hurdles make TBK1 strictly a Pre-Safety-Clearance Restoration Hypothesis", "- HIMALAYA RIPK1i Futility & Four Pre-Safety-Clearance Hurdles: TBK1 remains strictly a pre-safety-clearance restoration hypothesis"),
+    ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
         ("p=0.06), and high-dose oral NAC human CSF", "p=0.06).\n- High-Dose Oral Human CSF Penetration: High-dose oral NAC human CSF"),

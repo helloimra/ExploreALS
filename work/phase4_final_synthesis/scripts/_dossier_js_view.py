@@ -157,7 +157,8 @@ const HURDLE_TOK = {
   JDOMAIN:'J-domain', HSP70:'Hsp70', ATPASE:'ATPase', AAV:'AAV', '1485BP':'1,485-bp', CDS:'CDS',
   V58L:'p.V58L', E425K:'p.E425K', FBXO3:'FBXO3', NEK1:'NEK1', NYGC:'NYGC',
   CFAP410:'CFAP410', C21ORF2:'C21orf2', DNAJC7:'DNAJC7', TPR:'TPR', LRR:'LRR',
-  TARDBP:'TARDBP', KD:'KD', VCAM1:'VCAM1+',
+  TARDBP:'TARDBP', KD:'KD', VCAM1:'VCAM1+', TBK1:'TBK1', IRF3:'IRF3', IFNI:'IFN-I', IFNAR:'IFNAR',
+  SSAAV:'ssAAV', '2187BP':'2,187-bp', EALS019:'EALS-019', EALS053:'EALS-053',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -212,15 +213,18 @@ function formatHurdle(code){
     .replace(/Q48_TO_Q72H/g, 'q48h-q72h')
     .replace(/NAMPT_NMNAT2/g, 'NAMPT->NMNAT2')
     .replace(/NMN_NAD/g, 'NMN/NAD+')
-    .replace(/NMD_BLOCKED/g, 'NMD-blocked');
+    .replace(/NMD_BLOCKED/g, 'NMD-blocked')
+    .replace(/NEURON_RESTRICTED/g, 'Neuron-restricted')
+    .replace(/IFNAR_INDEPENDENT/g, 'IFNAR-independent')
+    .replace(/EALS019_EALS053/g, 'EALS-019 / EALS-053');
   const words = pre.split('_').filter(Boolean).map(w => {
     if(HURDLE_TOK[w]) return HURDLE_TOK[w];
-    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
+    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Neuron-|IFNAR-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
     if(/^RS[0-9]+$/.test(w)) return w.toLowerCase();
     return w.toLowerCase();
   });
   const out = words.join(' ');
-  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
+  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
 }
 function formatPrior(code){
   if(!code || code === 'NONE') return 'Empirical data (no quantitative PK-PD or biophysical model)';
@@ -283,9 +287,15 @@ function formatModality(s){
     .replace(/LINE1_RT/g, 'LINE-1 RT').replace(/TPN101/g, 'TPN-101').replace(/JAK2_Sparing/g, 'JAK2-Sparing')
     .replace(/ldIL2/g, 'ld-IL-2').replace(/CTLA4Ig/g, 'CTLA4-Ig').replace(/IL2/g, 'IL-2').replace(/ALSFRSR/g, 'ALSFRS-R').replace(/N137/g, 'N=137').replace(/24wk/g, '24-wk')
     .replace(/Brain_Penetrant/g, 'Brain-Penetrant').replace(/Low_Dose/g, 'Low-Dose')
+    .replace(/Neuron_Restricted/g, 'Neuron-Restricted').replace(/Pre_Safety_Clearance/g, '(Pre-Safety-Clearance)')
+    .replace(/ssAAV_TBK1/g, 'ssAAV-TBK1')
     .replace(/NON_CARRIER/g, 'non-carrier')
     .replace(/_/g, ' '))
     .replace(/\\b1485bp\\b/g, '1,485-bp')
+    .replace(/\\b2187bp\\b/g, '2,187-bp')
+    .replace(/\\bNeuron Restricted\\b/g, 'Neuron-Restricted')
+    .replace(/\\bssAAV TBK1\\b/g, 'ssAAV-TBK1')
+    .replace(/\\bPre Safety Clearance\\b/g, '(Pre-Safety-Clearance)')
     .replace(/\\b768bp\\b/g, '768-bp')
     .replace(/\\bIntron15\\b/g, 'Intron-15')
     .replace(/\\bPreissHandler\\b/g, 'Preiss-Handler');
@@ -1377,7 +1387,7 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
-    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`

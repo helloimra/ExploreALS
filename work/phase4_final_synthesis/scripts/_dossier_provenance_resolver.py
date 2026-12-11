@@ -43,6 +43,7 @@ DS_LABELS: dict[str, tuple[str, list[str]]] = {
     "DS_PDB_NADSYN1_CYFIP2": ("RCSB PDB / AlphaFold 3D Structures", []),
     "DS_AF_Q99615": ("AlphaFold DB v6 DNAJC7 (Q99615)", ["PMID:41917433", "PMID:41531269"]),
     "DS_PDB_CFAP410": ("RCSB PDB 8AXR / AlphaFold CFAP410 (O43822)", ["PMID:39255848", "PMID:34873335", "PMID:41917433"]),
+    "DS_PDB_TBK1": ("RCSB PDB TBK1 Structures (PDB 5EOA, PDB 6NT9, PDB 6RSU)", ["PMID:27620379", "PMID:30842653", "PMID:31859507"]),
     "DS_ZENODO_17467446": ("Zenodo 17467446 Brain 3D Hi-C Loops", ["DOI:10.5281/zenodo.17467446"]),
     "DS_ZENODO_22701437": ("Zenodo 22701437 C9orf72 R-Loop DRIP-seq", ["DOI:10.5281/zenodo.22701437"]),
     "DS_PXD043641_KONIG": ("Konig et al. 2026 CRISPRi / Proteomics", ["PMID:41832177", "PXD043641"]),
@@ -79,7 +80,7 @@ MODEL_EIDS = {
     "EV-P3A-001", "EV-P3A-002", "EV-P3A-004", "EV-P3B-002", "EV-P3B-004",
     "EV-P4-001", "EV-P4-006",
 }
-LEVEL1_GENETICS_EIDS = {"EV-B2-001", "EV-B2-004", "EV-B2-006", "EV-B3-008", "EV-B6-012", "EV-B6-043", "EV-P4-005", "EV-P4-007", "EV-LIV-007", "EV-LIV-009"}
+LEVEL1_GENETICS_EIDS = {"EV-B2-001", "EV-B2-004", "EV-B2-006", "EV-B3-008", "EV-B6-012", "EV-B6-043", "EV-P4-005", "EV-P4-007", "EV-LIV-007", "EV-LIV-009", "EV-LIV-011"}
 LEVEL1_SOC_EIDS = {"EV-P4-009", "EV-B6-050", "EV-B5-006", "EV-B5-014", "EV-B5-015", "EV-B5-024", "EV-B3-020", "EV-P3B-022", "EV-P3B-030", "EV-P3B-031", "EV-P3B-032"}
 MAJIQ_NONFREQ_PF: dict[str, str] = {
     "EV-B1-001": "MAJIQ 'FDR' (p_d_psi_0.05)=2.310e-19",
@@ -373,8 +374,16 @@ def resolve_evidence_row(
                 n_sub = _clean_v0_text(pv.group(1))
 
     eid = row["evidence_id"]
+    if eid == "EV-LIV-011" and not n_sub:
+        n_sub = "Hop 2026 exomes: 17,919 ALS vs 200,703 ctrl"
+    elif eid == "EV-LIV-012" and not n_sub:
+        n_sub = "HIMALAYA Ph2 RCT (256 Part A ALSFRS-R)"
     srec = (stat_map or {}).get(eid, {})
-    if eid.startswith("EV-LIV-") and srec.get("unadjusted_or_primary_nominal_p") and srec.get("covariate_adjusted_nominal_p"):
+    if eid == "EV-LIV-011":
+        pf = "Hop ACAT p=1e-16 (table floor)"
+    elif eid == "EV-LIV-012":
+        pf = "HIMALAYA Wk24 p=0.5289"
+    elif eid.startswith("EV-LIV-") and srec.get("unadjusted_or_primary_nominal_p") and srec.get("covariate_adjusted_nominal_p"):
         pf = f"p={srec['unadjusted_or_primary_nominal_p']} · cov_adj_p={srec['covariate_adjusted_nominal_p']}"
     else:
         p_str = f"p={row['p_value']}" if row.get("p_value") else ""
@@ -389,9 +398,10 @@ def resolve_evidence_row(
         primary_ds = rel_to_ds.get(srec.get("anchor_relpath", ""), "") if srec.get("anchor_type") == "STAGED_DATASET" else ""
     anchor_kind = srec.get("anchor_type", "STAGED_DATASET" if primary_ds else "CACHED_API_SNAPSHOT")
     prov_tag = f"SHA-256:{sha12}" if sha12 else _classify_nonfile_prov(row)
+    acc_cap = 9 if eid == "EV-LIV-011" else 6
 
     return {
-        "src": src_title, "accs": " · ".join(accs[:6]), "basis": basis, "cert": cert, "role": role,
+        "src": src_title, "accs": " · ".join(accs[:acc_cap]), "basis": basis, "cert": cert, "role": role,
         "coh": coh, "con": con, "est": est, "pf": pf, "n": n_val, "nsub": n_sub,
         "gene": gene_sym, "eid": eid, "run": row["analysis_run_id"],
         "ds": primary_ds, "anchor": anchor_kind, "sha": sha12, "sha64": sha64, "prov": prov_tag,

@@ -584,6 +584,227 @@ class TestPhase9to15DurableGates(unittest.TestCase):
             )
             self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
 
+    def test_phase16_wave1_retrospective_gates(self) -> None:
+        """Verify all 5 Phase 16 Wave 1 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase16_demo",
+                output_name="wave1_demo.json",
+                script_name="01a_demo.py",
+                script_src=(
+                    "GTF = 'gencode.v46.annotation.gtf.gz'\n"
+                    "BIOTYPE = 'nonsense_mediated_decay'\n"
+                ),
+            )
+            # Clean baseline with quarantined_delta_* and negated reproduces (0/11) MUST PASS
+            clean = copy.deepcopy(payload)
+            clean["part2_demo"] = {
+                "qc": {"verdict_enum": "GEO_CONTROL_IP_LINEAGE_AND_SEX_MISMATCH_CONFOUNDED", "control_ip_vs_in_mismatched": True},
+                "summary": {"RNU6": {"quarantined_delta_fals_minus_ctrl": 1.1}},
+                "note": "Does not reproduce Fig. 6 shift (0/11 genes) due to mismatch.",
+            }
+            clean["part3_dnmt3a"] = {
+                "gnomad_v41": {"lof_oe_ci_upper_loeuf": 1.998, "constraint_flags": ["outlier_lof"], "is_outlier_lof_flagged": True},
+                "note": "DNMT3A is not strongly LoF-constrained in gnomAD due to somatic CHIP confounding.",
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+
+            # Mutate script + JSON to trigger all 5 Phase 16 Wave 1 gates
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "GTF = 'gencode.v46.basic.annotation.gtf.gz'\n"
+                "BIOTYPE = 'nonsense_mediated_decay'\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["part1_bad"] = {"note": "Event triggered equally in WT SCR_11j (None -> None)."}
+            bad["part2_demo"]["summary"]["RNU6"]["matched_delta_fals_minus_ctrl"] = 1.1
+            bad["part2_demo"]["note"] = "Normalization reproduces Al-Azzam Fig. 6 relocalization (0/11 genes)."
+            bad["part3_dnmt3a"]["note"] = "DNMT3A is strongly LoF-constrained in gnomAD v4.1."
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "BASIC_GTF_USED_FOR_NMD_EXCLUSION",
+                "PROSE_NONE_INTERPOLATION_LEAK",
+                "REPRODUCES_ZERO_FRACTION_CONTRADICTION",
+                "QUARANTINED_CONTROL_MATCHED_KEY_CONFLICT",
+                "OUTLIER_LOF_CLAIMED_CONSTRAINED",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase16_wave2_retrospective_gates(self) -> None:
+        """Verify all 4 Phase 16 Wave 2 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase16_w2_demo",
+                output_name="wave2_demo.json",
+                script_name="02a_demo.py",
+                script_src=(
+                    "import json, re\n"
+                    "def main():\n"
+                    "    out = {'sanity_checks': {'emitted_json_15nt_biosecurity_hits': 0}}\n"
+                    "    out['sanity_checks']['emitted_json_15nt_biosecurity_hits'] = len(re.findall(r'[ACGTU]{15,}', json.dumps(out)))\n"
+                    "    return out\n"
+                ),
+            )
+            clean = copy.deepcopy(payload)
+            clean["pmi_range_confirmed_als"] = ["8:24", "14:19", "36:08"]
+            clean["study_design_context"]["preanalytical_and_demographic_asymmetries"] = (
+                "PMI spans 8:24 to 36:08; exact format-vs-disease ratio is 0.67x."
+            )
+            clean["gene_row"] = {"welch_p": 1.4e-7, "bh_fdr_welch": 2.8e-6}
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def main():\n"
+                "    return {'sanity_checks': {'emitted_json_15nt_biosecurity_hits': 0}}\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["pmi_range_confirmed_als"] = ["14:19", "36:08", "8:24"]
+            bad["study_design_context"]["preanalytical_and_demographic_asymmetries"] = (
+                "PMI spans 14:19 to 8:24; culture shifts exceed disease by ~5-10x."
+            )
+            bad["gene_row"] = {"welch_p": 0.0, "bh_fdr_welch": 0.0}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "HARDCODED_ZERO_BIOSECURITY_METRIC",
+                "LEXICOGRAPHIC_TIME_RANGE_INVERSION",
+                "APPROXIMATE_FOLD_RANGE_IN_PROSE",
+                "EXACT_ZERO_PVAL_OR_FDR_LEAK",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase16_wave3_retrospective_gates(self) -> None:
+        """Verify all 5 Phase 16 Wave 3 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase16_w3_demo",
+                output_name="wave3_demo.json",
+                script_name="03a_demo.py",
+                lock_ncts={"NCT05237284": {"title": "HIMALAYA Study", "brief_title": "HIMALAYA Study"}},
+                script_src=(
+                    "import re\n"
+                    "def parse(res_mod, art, title):\n"
+                    "    om_res = res_mod.get('outcomeMeasures') or []\n"
+                    "    prim = [m for m in om_res if m.get('type') == 'PRIMARY']\n"
+                    "    sec = [m for m in om_res if m.get('type') != 'PRIMARY']\n"
+                    "    kept = prim + sec[:4]\n"
+                    "    is_spl = bool(re.search(r'c\\.\\d+[+-][12](?!\\d)', title))\n"
+                    "    aids = extract_pubmed_article_ids(art)\n"
+                    "    return kept, is_spl, aids.get('pmcid')\n"
+                ),
+            )
+            clean = copy.deepcopy(payload)
+            clean["struct_9fof"] = {
+                "chains": ["A", "B", "C", "D", "q", "r"],
+                "interface_audit": {
+                    "chain_groups_compared": {"group1": ["A", "C", "q"], "group2": ["B", "D", "r"]},
+                },
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+
+            # Mutate script, lock, and JSON to trigger all 5 Wave 3 Layer-1 gates
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def parse(res_mod, art, title):\n"
+                "    om_res = res_mod.get('outcomeMeasures') or []\n"
+                "    kept = om_res[:4]\n"
+                "    is_spl = any(x in title for x in ('+1', '+2', '-1', '-2'))\n"
+                "    aids = extract_pubmed_article_ids(art)\n"
+                "    return kept, is_spl, aids.get('pmc')\n",
+                encoding="utf-8",
+            )
+            lock_fp = root / "schemas" / "verified_citations_lock.json"
+            lock_obj = json.loads(lock_fp.read_text(encoding="utf-8"))
+            lock_obj["ncts"]["NCT07813858"] = {"title": "", "brief_title": ""}
+            lock_fp.write_text(json.dumps(lock_obj), encoding="utf-8")
+            bad = copy.deepcopy(clean)
+            bad["struct_9fof"]["interface_audit"]["chain_groups_compared"] = {
+                "group1": ["A", "C"],
+                "group2": ["B", "D"],
+            }
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "CTGOV_OUTCOME_HEAD_SLICE_OMITS_PRIMARY",
+                "UNSCOPED_SPLICE_DINUC_SUBSTRING_MATCH",
+                "PUBMED_EXTRACT_IDS_WRONG_PMC_KEY",
+                "VERIFIED_CITATIONS_LOCK_EMPTY_NCT_TITLE",
+                "INCOMPLETE_CHAIN_PARTITION_IN_IFACE_AUDIT",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase16_wave4_retrospective_gates(self) -> None:
+        """Verify all 5 Phase 16 Wave 4 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase16_w4_demo",
+                output_name="wave4_demo.json",
+                script_name="04a_demo.py",
+                lock_pmids={
+                    "34873335": {"title": "van Rheenen", "doi": "10.1038/s41588-021-00973-1", "first_author": "van Rheenen W", "journal": "Nat Genet", "pubdate": "2021 Dec", "year": "2021"},
+                    "40921788": {"title": "Wingo", "doi": "10.1038/s41593-025-00001-1", "first_author": "Wingo AP", "journal": "Nat Neurosci", "pubdate": "2025 Sep", "year": "2025"},
+                },
+                script_src=(
+                    "import re\n"
+                    "def build(UPDATES_FP, mi_t, w, r):\n"
+                    "    upd_rows = _read_csv_rows(UPDATES_FP)\n"
+                    "    last_id = max(x['update_id'] for x in upd_rows)\n"
+                    "    dap_str = str(mi_t['is_dap_q_lt_0_01'])\n"
+                    "    is_0bp = w.get('verdict') in {'DIRECT_NGN2_UNSTRESSED_0BP'}\n"
+                    "    is_opt2 = bool(re.search(r'OPTION_?2', str(r.get('watch_status') or '')))\n"
+                    "    return last_id, dap_str, is_0bp, is_opt2\n"
+                ),
+            )
+            bmd_rel = "work/phase16_w4_demo/outputs/DEMO_BALLOT.md"
+            bmd_fp = root / bmd_rel
+            bmd_fp.write_text("# Ballot\nRef PMID:34873335 and PMID:40921788.\n", encoding="utf-8")
+            clean = copy.deepcopy(payload)
+            clean["_meta"]["ballot_markdown"] = bmd_rel
+            clean["body_refs"] = ["PMID:34873335", "PMID:40921788"]
+            clean["citations_verified"] = {
+                "pmid_34873335": {"pmid": "34873335", "doi": "10.1038/s41588-021-00973-1", "title": "van Rheenen", "first_author": "van Rheenen W", "journal": "Nat Genet", "pubdate": "2021 Dec", "year": 2021},
+                "pmid_40921788": {"pmid": "40921788", "doi": "10.1038/s41593-025-00001-1", "title": "Wingo", "first_author": "Wingo AP", "journal": "Nat Neurosci", "pubdate": "2025 Sep", "year": 2025},
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            self.assertTrue(cwo.audit_work_outputs(root, scope="active")["passed"])
+
+            # Mutate script, JSON, and ballot MD to trigger all 5 Wave 4 Layer-1 gates
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def build(UPDATES_FP, mi_t, w, r):\n"
+                "    upd_rows = _read_csv_rows(UPDATES_FP)\n"
+                "    last_id = upd_rows[-1]['update_id']\n"
+                "    dap_b = bool(mi_t['is_dap_q_lt_0_01'])\n"
+                "    is_0bp = '0BP' in str(w.get('verdict') or '')\n"
+                "    is_opt2 = 'OPTION2' in str(r.get('watch_status') or '')\n"
+                "    return last_id, dap_b, is_0bp, is_opt2\n",
+                encoding="utf-8",
+            )
+            bmd_fp.write_text("# Ballot\nRef PMID:34873335 only.\n", encoding="utf-8")
+            bad = copy.deepcopy(clean)
+            bad["citations_verified"]["pmid_40921788"]["year"] = "2025"
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "REVERSE_CHRON_LIVING_UPDATES_TAIL_INDEX",
+                "BOOL_CAST_ON_YESNO_STRING_FIELD",
+                "UNBOUNDED_ENUM_SUBSTRING_MATCH",
+                "MIXED_YEAR_TYPE_IN_CITATIONS_VERIFIED",
+                "BALLOT_MD_MISSING_VERIFIED_PMID",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

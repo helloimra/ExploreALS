@@ -202,7 +202,7 @@ function renderTrialInspector(isEmpty=false){
   const scopeChip = t.ind ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs">${esc(fmtTrialScope(t.ind))}</span>` : '';
   const roleTxt = (typeof fmtRepEnum === 'function') ? fmtRepEnum(t.role) : String(t.role || '').replace(/_/g, ' ');
   const bsumLbl = t.bsum_src || 'Brief Summary (ClinicalTrials.gov)';
-  const rawBsum = String(t.bsum || '').trim();
+  const rawBsum = String(t.bsum || '').trim().replace(/\\([\[\]])/g, (_, ch) => ch);
   const bsumParas = rawBsum
     ? rawBsum.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="leading-relaxed text-[var(--foreground)]">${esc(p)}</p>`).join('')
     : '<p class="text-[var(--muted-foreground)] italic">No summary available in snapshot.</p>';
