@@ -353,9 +353,9 @@ def main() -> None:
     _up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016", "RUN-P4-017", "RUN-P4-018", "RUN-P4-019", "RUN-P4-001"}
+        if r.get("analysis_run_id") in {"RUN-P3A-003", "RUN-P3B-003", "RUN-P4-007", "RUN-P4-008", "RUN-P4-009", "RUN-P4-010", "RUN-P4-011", "RUN-P4-012", "RUN-P4-013", "RUN-P4-014", "RUN-P4-015", "RUN-P4-016", "RUN-P4-017", "RUN-P4-018", "RUN-P4-019", "RUN-P4-020", "RUN-P4-021", "RUN-P4-001"}
     ]
-    p4_1_ts = max([*_up_ts, "2026-12-11T12:30:05Z"])
+    p4_1_ts = max([*_up_ts, "2026-12-12T01:30:05Z"])
     p4_run = {
         "analysis_run_id": "RUN-P4-001", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/00_cache_celf5_profile.py;work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py",

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (99 rows, 22 releases).
+"""Clean display projection for Living Research Log entries (103 rows, 24 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,31 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.9.2",
+        "dt": "2026-12-12",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "EFR3B/PI4KA Review · 103 Log",
+        "summary": "Completed a 100% open-access multi-omic, 3-cohort TDP-43 eCLIP, and 5-cohort adult CNS snRNA-seq review of EFR3B and the PI4KIIIalpha complex (1 atomic Living Research Log entry, UPD-2026-12-12-01 linked to EALS-006 KCNQ2; 103 total) across 18 locked primary PMIDs and 1 bioRxiv preprint DOI (925 PMIDs, 792 DOIs, 231 NCTs; 0 retractions), holding EFR3B outside the 58-hypothesis portfolio as an unproven watch with zero tier, rank, verdict, or hurdle shifts.",
+        "bullets": [
+            "Paralog flip across 5 adult CNS snRNA cohorts: Immature i3Neurons express 10.4x-10.5x molar more EFR3B than EFR3A (Brown -0.315 log2FC, 0 cryptic exons), whereas adult cortical Excitatory neurons flip to 2.9x-3.4x EFR3A dominance (Pineda BA4 null across 8 lineages; Petrescu/Edinburgh Exc -0.370 p=0.0396) and adult lumbar spinal motor neurons remain EFR3A-dominant (1.27x-1.73x A/B; lumbar MN EFR3B null p=0.26-0.93 across Takeuchi and Barretto preprint GSE330130; cervical Zelic/NIH GSE287257 Neuron null p=0.147).",
+            "Oligodendrocyte baseline & symmetric Humphrey/NYGC spinal OLS: Spinal Oligodendrocytes are EFR3B-enriched (1.37x-1.86x B/A across all 2 lumbar + 1 cervical spinal snRNA cohorts) and cervical GSE287257 loss localizes to glia (OPC p=0.0034, Astro p=0.0083, Oligo p=0.022). In Humphrey/NYGC spinal bulk RNA, neuronal+glial HC3-t OLS gives Cervical -0.545 log2TPM (p=2.67e-7) and Lumbar -0.417 (p=4.84e-8), attenuating under +MBP (VIF 2.03-2.19) to Cervical -0.125 (p=0.100) and Lumbar -0.208 (p=0.0091), while Lumbar EFR3A (+0.198) collapses under glial adjustment (+0.054 p=0.514).",
+            "3-cohort TDP-43 eCLIP, proteomics & hold gate: SH-SY5Y TDP-43 eCLIP calls 5 EFR3B peaks (2 distal 3'UTR), but NGN2 eCLIP fails to replicate (0/4 replicates in 3'UTR/introns vs PI4KA 4/4), EFR3B is unexpressed in ENCODE K562/HepG2, and Krispin preprint cytoplasmic TDP-43 (delta-NLS) SLAM-seq is null (+0.082 new-to-total RNA, p=0.0784). Dargan PXD054548 shows neurite enrichment (+1.444 log2), Spillman C9-FTD synaptosomes dip nominally (adjusted p=0.225), Scialo SH-SY5Y proteomics (PXD058981; STMN2 -2.771) is null in KD (+0.269, p=0.441) and neoaggregates (-0.242, p=0.461), McEachin C9-ALS spinal TMT PXD055796 hits a ceiling (controls null), and gnomAD v4.1 MANE heterozygous LoF tolerance (pLI=0.0, LOEUF=0.753 despite missense Z=4.27) plus 0 genetic/SSO anchors hold EFR3B off-portfolio (67 core runs, RUN-P4-021).",
+        ],
+    },
+    {
+        "tag": "v2.9.1",
+        "dt": "2026-12-11",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "FUSION Ph3 · SARM1 · 102 Log",
+        "summary": "Completed three focused translational and clinical evidence reviews (3 atomic Living Research Log entries, UPD-2026-12-11-08 through UPD-2026-12-11-10; 102 total), refreshed NCT04768972 and NCT07862959 in Clinical Trials, and expanded verified citations to 923 PMIDs, 789 DOIs, and 231 NCTs (+16 net-new PMIDs including 2 errata, 0 retractions) with zero tier, rank, verdict, or hurdle changes across all 58 hypotheses.",
+        "bullets": [
+            "FUSION Phase 3 ulefnersen readout & FUS boundary: Audited Dec 9, 2026 37th ALS/MND Symposium Part 1 ITT results (NCT04768972, N=73/89; joint-rank LS diff 28.7 p=0.0005, composite HR=0.28 p=0.0022, Day-505 serum NfL -50% p<0.0001), upgrading Regime (ii) FUS-ASO PD benchmarking while holding monogenic FUS (gnomAD v4.1.1 pLI=1.0, LOEUF=0.127 / v4.1 0.104; Wingo 2025 brain cis-pQTL/PWAS/SMR untested) outside the 58-hypothesis sporadic portfolio.",
+            "EALS-030 SARM1 57-structure partition & Ro 2026 cooperativity: Audited all 57 deposited human Q6SZW1 structures (0 atomic non-covalent ARM-inhibitor co-crystals; 33GI/34BH E642Q-only vs 9L2G S379C/Q423C; state-switching Arg216-Glu689 and Asp325-Arg403 locks), verified Genentech Compound 1 positive NAD+ co-binding (96.3 to 9.0 uM, 10.7x tighter; Wager v1=3.792), and framed reversible adult CNS safety symmetrically as unproven across knockout and gnomAD data.",
+            "EALS-050 human ALS prodrug hydrolase atlas: Mapped 12 human hydrolases across 4 CNS snRNA studies (5 tissue datasets), Oligodendrocyte-adjusted NYGC bulk OLS (raw ALS spinal FAAH -0.506 collapses to CSC +0.045 p=0.569, LSC +0.180 q=0.100), proteomics, splicing, and FAAH rs324420 (gnomAD v4.1.1 exomes global AF 21.52%, AFR 36.40%), defining wet-lab human S9, FAAH2-silence, P129T, ABPP, and glia-to-MN transfer gates.",
+            "Citations & registry integrity: Refreshed NCT04768972 (2026-12-11) and NCT07862959, expanded verified_citations_lock.json to 923 PMIDs, 789 DOIs, and 231 NCTs (0 retractions) with 66 core analysis runs (RUN-P4-020; 74 pipelines) and 0 frozen-ledger or portfolio diffs across all 58 hypotheses.",
+        ],
+    },
     {
         "tag": "v2.9.0",
         "dt": "2026-12-11",
@@ -217,6 +242,50 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-12-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "EFR3B-PI4KA TDP-43 eCLIP, Adult EFR3A Paralog Flip & Spinal snRNA Review",
+        "dlt": ["Adult MN EFR3A 1.7x", "Lumbar +MBP -0.208", "NGN2 3'UTR 0/4"],
+        "tk": "EFR3B drops in Humphrey/NYGC spinal bulk RNA (neuronal+glial HC3-t OLS p<=2.67e-7; +MBP Lumbar -0.208 p=0.0091, Cervical -0.125 p=0.100), but adult cortical and lumbar spinal MNs are EFR3A-dominant with null MN/Neuron EFR3B across 2 lumbar and 1 cervical spinal snRNA cohorts, NGN2 TDP-43 eCLIP fails to replicate, and Scialo SH-SY5Y proteomics is null in KD and neoaggregates.",
+        "plbl": "Prior i3Neuron Knockdown & Kv7.2 PI4P/PI(4,5)P2 Context",
+        "sv": [
+            "Developmental Paralog Flip, 3-Cohort Adult Spinal snRNA & Symmetric NYGC Composition Splits",
+            "3-Cohort TDP-43 eCLIP, Null SH-SY5Y Proteomics (KD & Neoaggregates) & Off-Portfolio Hold",
+        ],
+    },
+    "UPD-2026-12-11-10": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Ulefnersen Phase 3 FUSION Readout, Intrathecal ASO PD & Monogenic FUS Scope",
+        "dlt": ["Joint Rank +28.7 (p=0.0005)", "HR 0.28 (-72%)", "Serum NfL -50%"],
+        "tk": "Dec 9, 2026 Phase 3 FUSION Part 1 results (N=73/89, NCT04768972) showed joint-rank LS diff 28.7 (p=0.0005), composite HR=0.28 (p=0.0022), and -50% serum NfL (p<0.0001), though per-arm events and manuscript tables remain unposted. FUS stays an external monogenic ASO benchmark (pLI=1.0, Wingo 2025 brain pQTLs untested).",
+        "plbl": "Prior 2025 EAP Case Series & Unquantified Topline",
+        "sv": [
+            "Dec 9, 2026 FUSION Phase 3 Congress Readout & Unposted ClinicalTrials.gov Data Boundaries",
+            "Intrathecal ASO PD Calibration Across EALS-002/001/006 & Monogenic FUS Constraint Scope",
+        ],
+    },
+    "UPD-2026-12-11-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Human ALS Prodrug Hydrolase Atlas: Oligodendrocyte FAAH, FAAH2 & rs324420",
+        "dlt": ["Oligo-Adj CSC +0.045", "FAAH2 Rodent-Absent", "rs324420 AF 21.52%"],
+        "tk": "Across 4 human CNS snRNA studies (5 datasets), spinal FAAH (66.86 TPM) is oligodendrocyte-dominated; adding MOG/PLP1/MBP collapses raw NYGC ALS depletion (-0.506 to CSC +0.045, p=0.569). FAAH2 is absent in rodents, ER-luminal ABHD12 and extracellular ACHE constrain cytosolic release, and FAAH rs324420 (exomes AF 21.52%) modulates PK.",
+        "plbl": "Prior Bulk-Only Prodrug Hydrolase Assumptions",
+        "sv": [
+            "Oligodendrocyte-Dominated Spinal FAAH, Barretto Myelin Soup & Rodent-Absent FAAH2 Trap",
+            "ER-Luminal ABHD12 / Extracellular ACHE Topology, FAAH rs324420 PK & Wet-Lab Gates",
+        ],
+    },
+    "UPD-2026-12-11-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SARM1 57-Structure Partition, Ro 2026 NAD+ Cooperativity & Tonic CNS Safety",
+        "dlt": ["0/57 ARM Co-Crystals", "NAD+ KD 10.7x Tighter", "Tonic Safety Unproven"],
+        "tk": "Across all 57 human SARM1 structures, 0 are atomic non-covalent ARM-inhibitor co-crystals; 33GI/34BH carry E642Q only while Arg216-Glu689 and Asp325-Arg403 gate T-state locking. Ro 2026 proves Genentech Compound 1 co-binds positively with NAD+ (96.3 to 9.0 uM), while reversible adult CNS safety stays unproven symmetrically.",
+        "plbl": "Prior 10-Structure Cryo-EM & Unaudited Tonic Safety",
+        "sv": [
+            "Closed 57/57 RCSB Q6SZW1 Ligand Partition, 33GI/34BH vs. 9L2G & T-State Inter-Protomer Locks",
+            "Ro 2026 Cooperative NAD+ Co-Binding, Symmetric Tonic CNS Safety & Pipeline Bifurcation",
+        ],
+    },
     "UPD-2026-12-11-07": {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "TBK1 (EALS-058) Added as Pre-Safety-Clearance Restoration Hypothesis",

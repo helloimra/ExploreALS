@@ -760,11 +760,25 @@ def resolve_live_citations(
             if is_pp
             else str(((cr.get("container-title") or [""])[0]) or cr.get("publisher") or "Crossref")
         )
+        first_author = str(canon.get("first_author") or "").strip()
+        author_source = canon.get("author_source")
+        if not first_author and not is_pp and not (cr.get("author") or []):
+            editors = cr.get("editor") or []
+            if isinstance(editors, list) and editors:
+                ed0 = editors[0] if isinstance(editors[0], dict) else {}
+                ed_fam = str(ed0.get("family") or ed0.get("name") or "").strip()
+                ed_giv = str(ed0.get("given") or "").strip()
+                if ed_fam:
+                    first_author = f"{ed_fam} {ed_giv[0]}".strip() if ed_giv else ed_fam
+                    author_source = "crossref_editor"
+            if not first_author and str(title).strip() and journal_val.strip() and journal_val.strip() != "Crossref":
+                first_author = f"{journal_val.strip()} (Supplement)"
+                author_source = "crossref_container_no_author"
         return {
             "doi": doi,
             "title": require_hit(str(title).strip(), f"doi_title_{doi}"),
-            "first_author": require_hit(canon.get("first_author") or "", f"doi_author_{doi}"),
-            "author_source": canon.get("author_source"),
+            "first_author": require_hit(first_author, f"doi_author_{doi}"),
+            "author_source": author_source,
             "journal": journal_val,
             "year": require_hit(year, f"doi_year_{doi}"),
             "pubdate": require_hit(pubdate, f"doi_pubdate_{doi}"),
@@ -823,3 +837,121 @@ def resolve_live_citations(
     if dirty and cache_fp is not None:
         write_safe_cache_json(cache_fp, cache)
     return out
+
+
+def upsert_verified_citations_lock(
+    lock_path: str | Path,
+    keys: list[str],
+    *,
+    verified_via: str = "ncbi_efetch_live",
+    schema_version: str | None = None,
+    cache_path: str | Path | None = None,
+    allow_retracted: bool = False,
+    timeout: int = 25,
+    _http_get_text: Any | None = None,
+) -> dict[str, Any]:
+    """Resolve citations live via `resolve_live_citations` and upsert them into `verified_citations_lock.json`
+    with uniform `pubdate`/`journal`/`year`/`doi`/`retracted` fields, lexicographically sorted `pmids` and `dois`,
+    and LF-only UTF-8 serialization."""
+    import re as _re
+
+    lock_fp = Path(lock_path)
+    lock_obj = json.loads(lock_fp.read_text(encoding="utf-8"))
+    pmids_map: dict[str, dict[str, Any]] = dict(lock_obj.get("pmids") or {})
+    dois_map: dict[str, dict[str, Any]] = dict(lock_obj.get("dois") or {})
+    existing_doi_lower = {k.lower() for k in dois_map}
+
+    resolved = resolve_live_citations(
+        keys,
+        cache_path=cache_path,
+        timeout=timeout,
+        _http_get_text=_http_get_text,
+    )
+
+    added_pmids: list[str] = []
+    updated_pmids: list[str] = []
+    added_dois: list[str] = []
+    erratum_detected: list[str] = []
+
+    for key, rec in resolved.items():
+        if key.startswith("PMID:"):
+            pid = str(rec.get("pmid") or key.split(":", 1)[1]).strip()
+            is_retr = bool(rec.get("has_retraction_notice", False))
+            if is_retr and not allow_retracted:
+                raise ValueError(
+                    f"RETRACTED_CITATION_BLOCKED: PMID:{pid} carries RetractionIn={rec.get('retraction_in_pmids')}"
+                )
+            pubdate = str(rec.get("pubdate") or "").strip()
+            m_yr = _re.search(r"\b(19|20)\d{2}\b", pubdate)
+            yr_int = int(m_yr.group(0)) if m_yr else None
+            doi_val = str(rec.get("doi") or "").strip() or None
+            pmcid_val = str(rec.get("pmcid") or "").strip() or None
+            entry = {
+                "pmid": pid,
+                "title": str(rec.get("title") or "").strip(),
+                "first_author": str(rec.get("first_author") or "").strip(),
+                "year": yr_int,
+                "pubdate": pubdate,
+                "journal": str(rec.get("journal") or "").strip(),
+                "doi": doi_val,
+                "pmcid": pmcid_val,
+                "retracted": is_retr,
+                "verified_via": verified_via,
+            }
+            if pid in pmids_map:
+                updated_pmids.append(pid)
+            else:
+                added_pmids.append(pid)
+            pmids_map[pid] = entry
+            for ep in rec.get("erratum_in_pmids") or []:
+                ep_s = str(ep).strip()
+                if ep_s and ep_s not in pmids_map and ep_s not in erratum_detected:
+                    erratum_detected.append(ep_s)
+            if doi_val and doi_val.lower() not in existing_doi_lower:
+                dois_map[doi_val] = {
+                    "doi": doi_val,
+                    "pmid": pid,
+                    "title": entry["title"],
+                    "first_author": entry["first_author"],
+                    "year": yr_int,
+                    "verified_via": verified_via,
+                }
+                existing_doi_lower.add(doi_val.lower())
+                added_dois.append(doi_val)
+        elif key.startswith("DOI:"):
+            doi_val = str(rec.get("doi") or key.split(":", 1)[1]).strip()
+            pubdate = str(rec.get("pubdate") or "").strip()
+            m_yr = _re.search(r"\b(19|20)\d{2}\b", pubdate or str(rec.get("year") or ""))
+            yr_int = int(m_yr.group(0)) if m_yr else None
+            if doi_val.lower() not in existing_doi_lower:
+                added_dois.append(doi_val)
+                existing_doi_lower.add(doi_val.lower())
+            dois_map[doi_val] = {
+                "doi": doi_val,
+                "title": str(rec.get("title") or "").strip(),
+                "first_author": str(rec.get("first_author") or "").strip(),
+                "journal": str(rec.get("journal") or "").strip(),
+                "year": yr_int,
+                "pubdate": pubdate,
+                "verified_via": verified_via,
+            }
+
+    lock_obj["pmids"] = dict(sorted(pmids_map.items()))
+    lock_obj["dois"] = dict(sorted(dois_map.items()))
+    if schema_version is not None:
+        lock_obj["schema_version"] = str(schema_version)
+
+    lock_fp.write_text(
+        json.dumps(lock_obj, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return {
+        "schema_version": lock_obj.get("schema_version"),
+        "added_pmids": added_pmids,
+        "updated_pmids": updated_pmids,
+        "added_dois": added_dois,
+        "total_pmids": len(lock_obj["pmids"]),
+        "total_dois": len(lock_obj["dois"]),
+        "erratum_pmids_detected": erratum_detected,
+    }

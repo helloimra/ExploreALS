@@ -732,6 +732,53 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             tampered.write_bytes(tampered.read_bytes() + b" ")
             self.assertFalse(_dir_matches_per_file_lock("DS_ELIG_BED", lf_copy, exp_sha))
 
+    def test_v291_citation_lock_hygiene_and_update_primary_sources_parity(self) -> None:
+        from scripts.verify_carbon_als import validate_citations_lock_hygiene, verify_option_c_atomic_update
+
+        # 1. Citation lock key-sorting & verified_via metadata guard
+        good_lock = {
+            "pmids": {
+                "10000001": {"title": "A", "first_author": "Alpha", "pubdate": "2024 Jan", "journal": "Nat", "verified_via": "v291"},
+                "20000002": {"title": "B", "first_author": "Beta", "pubdate": "2025 Feb", "journal": "Sci", "verified_via": "v291"},
+            },
+            "dois": {"10.1000/a": {"title": "A"}, "10.1000/b": {"title": "B"}},
+        }
+        self.assertEqual(validate_citations_lock_hygiene(good_lock), [])
+        unsorted_lock = {
+            "pmids": {
+                "20000002": {"title": "B", "first_author": "Beta", "pubdate": "", "journal": "Sci", "verified_via": "v291"},
+                "10000001": {"title": "A"},
+            },
+            "dois": {"10.1000/b": {"title": "B"}, "10.1000/a": {"title": "A"}},
+        }
+        u_errs = validate_citations_lock_hygiene(unsorted_lock)
+        self.assertTrue(any("CITATIONS_LOCK_UNSORTED_PMIDS" in e for e in u_errs), u_errs)
+        self.assertTrue(any("CITATIONS_LOCK_UNSORTED_DOIS" in e for e in u_errs), u_errs)
+        self.assertTrue(any("CITATIONS_LOCK_MISSING_PUBDATE" in e for e in u_errs), u_errs)
+
+        # 2. >= v2.9.1 UPD-* inline PMID/NCT vs primary_sources 1-to-1 parity guard
+        base_upd = {
+            "update_id": "UPD-2026-12-11-99",
+            "date_iso": "2026-12-11",
+            "release_tag": "v2.9.1",
+            "headline": "Test Atomic Update Title",
+            "decision_impact": "Retains candidate with zero tier shifts.",
+            "prior_state_or_assumption": "Prior baseline state.",
+            "new_evidence_or_revision": "(1) Verified PMID:43106601 and NCT07369076.",
+            "portfolio_and_gate_consequence": "No rank shifts.",
+            "primary_sources": "PMID:43106601;NCT07369076",
+        }
+        self.assertEqual(verify_option_c_atomic_update(base_upd), [])
+        bad_orphan = {**base_upd, "primary_sources": "PMID:43106601;NCT07369076;NCT05492201"}
+        o_errs = verify_option_c_atomic_update(bad_orphan)
+        self.assertTrue(any("absent from inline prose" in e for e in o_errs), o_errs)
+        bad_missing = {**base_upd, "primary_sources": "PMID:43106601"}
+        m_errs = verify_option_c_atomic_update(bad_missing)
+        self.assertTrue(any("absent from primary_sources" in e for e in m_errs), m_errs)
+        # Pre-v2.9.1 historical updates stay exempt
+        legacy_exempt = {**bad_orphan, "release_tag": "v2.9.0"}
+        self.assertEqual(verify_option_c_atomic_update(legacy_exempt), [])
+
 
 if __name__ == "__main__":
     unittest.main()

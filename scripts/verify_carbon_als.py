@@ -131,6 +131,27 @@ def verify_option_c_atomic_update(ur: dict[str, str]) -> list[str]:
     m_bad = OPTION_C_BANNED_JARGON_RE.search(joined)
     if m_bad:
         errs.append(f"{uid}: V25-C1 Option C leaked internal sibling/plan token '{m_bad.group(0)}'")
+    if _semver_tuple(ur.get("release_tag", "")) >= (2, 9, 1):
+        prose_cols = (
+            "headline",
+            "decision_impact",
+            "prior_state_or_assumption",
+            "new_evidence_or_revision",
+            "portfolio_and_gate_consequence",
+        )
+        prose_txt = " ".join(ur.get(c, "") for c in prose_cols)
+        inline_ids = set(re.findall(r"(?:PMID:\d+|NCT\d{8})", prose_txt))
+        src_ids = {
+            tok.strip()
+            for tok in ur.get("primary_sources", "").split(";")
+            if re.fullmatch(r"(?:PMID:\d+|NCT\d{8})", tok.strip())
+        }
+        missing_in_src = sorted(inline_ids - src_ids)
+        orphan_in_src = sorted(src_ids - inline_ids)
+        if missing_in_src:
+            errs.append(f"{uid}: V291_PRIMARY_SOURCES_PARITY inline IDs absent from primary_sources: {missing_in_src}")
+        if orphan_in_src:
+            errs.append(f"{uid}: V291_PRIMARY_SOURCES_PARITY primary_sources IDs absent from inline prose: {orphan_in_src}")
     return errs
 
 
@@ -294,6 +315,28 @@ def verify_citations_blob(txt: str, label: str, cite_lock: dict) -> list[str]:
     return errs
 
 
+def validate_citations_lock_hygiene(cite_lock: dict) -> list[str]:
+    """Enforce lexicographical key ordering on pmids/dois and complete metadata on verified_via lock entries."""
+    errs: list[str] = []
+    pmids = cite_lock.get("pmids") or {}
+    dois = cite_lock.get("dois") or {}
+    p_keys = list(pmids.keys())
+    d_keys = list(dois.keys())
+    if p_keys != sorted(p_keys):
+        errs.append("CITATIONS_LOCK_UNSORTED_PMIDS: schemas/verified_citations_lock.json['pmids'] must be sorted lexicographically")
+    if d_keys != sorted(d_keys):
+        errs.append("CITATIONS_LOCK_UNSORTED_DOIS: schemas/verified_citations_lock.json['dois'] must be sorted lexicographically")
+    for pid, rec in pmids.items():
+        if not isinstance(rec, dict) or not str(rec.get("title") or "").strip():
+            errs.append(f"CITATIONS_LOCK_MISSING_TITLE: PMID:{pid} has empty title")
+            continue
+        if rec.get("verified_via"):
+            for req_f in ("pubdate", "journal", "first_author"):
+                if not str(rec.get(req_f) or "").strip():
+                    errs.append(f"CITATIONS_LOCK_MISSING_{req_f.upper()}: verified_via entry PMID:{pid} missing {req_f}")
+    return errs
+
+
 def verify_citations_lock(mode: str) -> list[str]:
     cite_fp = CARBON_ROOT / "schemas" / "verified_citations_lock.json"
     if not cite_fp.is_file():
@@ -302,7 +345,7 @@ def verify_citations_lock(mode: str) -> list[str]:
         cite_lock = json.loads(cite_fp.read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001
         return [f"Invalid schemas/verified_citations_lock.json: {exc}"]
-    errs: list[str] = []
+    errs: list[str] = validate_citations_lock_hygiene(cite_lock)
     targets: list[Path] = sorted(REG_DIR.glob("*.csv"))
     if mode == "full":
         targets.extend([

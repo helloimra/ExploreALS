@@ -339,6 +339,82 @@ class TestPublicAPIsHelpers(unittest.TestCase):
             )
             self.assertEqual(cached["PMID:34873335"]["title"], "Synthetic GWAS Title.")
 
+            from carbon_als.public_apis import upsert_verified_citations_lock
+
+            lock_fp = Path(td) / "lock.json"
+            lock_fp.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "2.9.0",
+                        "pmids": {"90000000": {"title": "Z", "first_author": "Z", "pubdate": "2020", "journal": "J"}},
+                        "dois": {"10.9999/z": {"title": "Z"}},
+                        "ncts": {},
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            # Retracted PMID blocked by default
+            with self.assertRaises(ValueError) as ctx_ret:
+                upsert_verified_citations_lock(
+                    lock_fp, ["PMID:34873335"], verified_via="test_v291", _http_get_text=_mock_http
+                )
+            self.assertIn("RETRACTED_CITATION_BLOCKED", str(ctx_ret.exception))
+
+            # Clean non-retracted PMID + DOI upsert sorts keys lexicographically, writes LF-only, detects erratum
+            clean_xml = fake_xml.replace("<CommentsCorrections RefType='RetractionIn'><PMID>99999999</PMID></CommentsCorrections>", "")
+            def _mock_clean(url: str) -> str:
+                return clean_xml if "efetch.fcgi" in url else _mock_http(url)
+
+            rcpt = upsert_verified_citations_lock(
+                lock_fp,
+                ["PMID:34873335", "DOI:10.5281/zenodo.20596444"],
+                verified_via="ncbi_efetch_v291",
+                schema_version="2.9.1",
+                _http_get_text=_mock_clean,
+            )
+            self.assertEqual(rcpt["schema_version"], "2.9.1")
+            self.assertEqual(rcpt["added_pmids"], ["34873335"])
+            self.assertEqual(rcpt["erratum_pmids_detected"], ["35102318"])
+            raw_b = lock_fp.read_bytes()
+            self.assertNotIn(b"\r\n", raw_b)
+            saved = json.loads(raw_b.decode("utf-8"))
+            self.assertEqual(list(saved["pmids"].keys()), ["34873335", "90000000"])
+            self.assertEqual(list(saved["dois"].keys()), sorted(saved["dois"].keys()))
+            self.assertEqual(saved["pmids"]["34873335"]["pubdate"], "2021 Dec")
+            self.assertEqual(saved["pmids"]["34873335"]["year"], 2021)
+
+            # Authorless journal supplement DOI (Crossref author=null with container-title)
+            fake_supp_cr = json.dumps({
+                "message": {
+                    "DOI": "10.1080/21678421.2026.2732361",
+                    "type": "journal-article",
+                    "title": ["Platform Communications"],
+                    "container-title": ["Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration"],
+                    "published": {"date-parts": [[2026, 9, 7]]},
+                    "author": None,
+                }
+            })
+
+            def _mock_supp(url: str) -> str:
+                if "10.1080%2F21678421.2026.2732361" in url or "21678421.2026.2732361" in url:
+                    return fake_supp_cr
+                return _mock_clean(url)
+
+            supp_res = resolve_live_citations(["DOI:10.1080/21678421.2026.2732361"], _http_get_text=_mock_supp)
+            supp_rec = supp_res["DOI:10.1080/21678421.2026.2732361"]
+            self.assertEqual(supp_rec["first_author"], "Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration (Supplement)")
+            self.assertEqual(supp_rec["author_source"], "crossref_container_no_author")
+            self.assertFalse(supp_rec["is_preprint"])
+            rcpt_supp = upsert_verified_citations_lock(
+                lock_fp,
+                ["DOI:10.1080/21678421.2026.2732361"],
+                verified_via="crossref_supp_test",
+                _http_get_text=_mock_supp,
+            )
+            self.assertEqual(rcpt_supp["added_dois"], ["10.1080/21678421.2026.2732361"])
+
 
 if __name__ == "__main__":
     unittest.main()
