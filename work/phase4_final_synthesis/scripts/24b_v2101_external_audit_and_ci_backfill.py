@@ -1,4 +1,4 @@
-"""ExploreALS v2.10.1 (RUN-P4-023): Independent verification of ExploreALS-audit-2026-12-11
+"""ExploreALS v2.10.1 (RUN-P4-023): Independent verification of the December 2026 external scientific review
 claims, donor-level extensions (Spillman 2026 PXD083082 8-protein presynaptic normalization;
 Trautwig 2025 CSF ALB BCSFB dilution with finite-df HC3 use_t=True), exact primary-data
 se_or_ci95 uncertainty backfill (AUD-B4), and public export of the frozen v1.4 53-candidate

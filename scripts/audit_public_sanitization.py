@@ -34,6 +34,7 @@ OLIGO_KEY_RE = re.compile(
 MODIFIED_ASO_RE = re.compile(r"(?:\+[ACGTU]|\b(?:mA|mC|mG|mU|moeA|moeC|moeG|moeT)\*){8,}")
 RAW_OLIGO_SEQ_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", re.IGNORECASE)
 GAPPED_OLIGO_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[ACGTU][\s\-_:|,;/\\]+){14,}[ACGTU](?![A-Za-z0-9_])", re.IGNORECASE)
+PRIVATE_REVIEW_FOLDER_RE = re.compile(r"\bExploreALS-(?:audit|whitespace|review)-\d{4}-\d{2}-\d{2}\b", re.IGNORECASE)
 
 TEXT_EXTS = {".py", ".md", ".csv", ".tsv", ".json", ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", ""}
 PROSE_OR_DOC_PREFIXES = ("docs/", "registries/", "pipelines/flagship/", "README.md", "CITATION.cff", "LICENSE")
@@ -54,6 +55,9 @@ def _scan_text_blob(label: str, text: str, errors: list[str]) -> None:
     m_host = HOST_PATH_RE.search(text)
     if m_host:
         errors.append(f"[HOST_PATH_LEAK] {label}: matched {m_host.group(0)!r}")
+    m_prv = PRIVATE_REVIEW_FOLDER_RE.search(text)
+    if m_prv:
+        errors.append(f"[PRIVATE_FOLDER_SLUG_LEAK] {label}: matched {m_prv.group(0)!r}")
     m_sec = SECRET_TOKEN_RE.search(text)
     if m_sec:
         errors.append(f"[SECRET_LEAK] {label}: matched secret token pattern")
@@ -121,7 +125,8 @@ def _run_selftest() -> None:
     fake_win = "C" + ":" + "\\\\" + "Users" + "\\\\" + "dev_box"
     _scan_text_blob("selftest_host", f"path = '{fake_win}'", errs)
     _scan_text_blob("selftest_oligo", '{"aso_sequence": "' + ("ACGT" * 5) + '"}', errs)
-    assert len(errs) == 2, f"Sanitization self-test failed: {errs}"
+    _scan_text_blob("selftest_priv_slug", "reproducing ExploreALS-" + "whitespace-2026-12-12", errs)
+    assert len(errs) == 3, f"Sanitization self-test failed: {errs}"
     clean: list[str] = []
     _scan_text_blob("selftest_protein_ok", "Hepatic:\\n\\n* MAGAGAGAGAGAGAGAGAGA protein", clean)
     assert not clean, f"False positive on benign protein/Hepatic newline: {clean}"

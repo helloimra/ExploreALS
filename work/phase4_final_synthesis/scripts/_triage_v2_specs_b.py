@@ -142,13 +142,13 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "proves_bullets": [
             ("Motor-Cortex Bulk RNA & Intron-15 Retention", "NYGC motor cortex loses NADSYN1 mRNA (-0.255, adj. p=3.81e-4), while Brown TDP-43 KD triggers Intron-15 retention (+0.426 dPSI) immediately preceding Exon 16's 6 catalytic NaAD+/AMP contacts (PDB 6OFB)."),
-            ("Neurite RNA, CRISPRi Sensitivity & Open IP", "Dargan TDP-43-KD neurite RNA declines (-0.384, p=0.0042), Tian i3Neuron CRISPRi shows survival sensitivity (-2.92), and zero SSO patents claim NADSYN1."),
+            ("Compartment Shift, CRISPRi Sensitivity & Open IP", "Matched-control Dargan TDP-43 knockdown elevates Soma RNA (+0.497, p=0.0010) with non-significant Neurite change (-0.236, p=0.079; interaction -0.785, p=2.23e-4), alongside Tian CRISPRi survival sensitivity (-2.92) and open SSO IP."),
         ],
         "disproves_bullets": [
             ("Zero Protein Replications & Null Acute Translation", "Raw-only Spiteri PXD062542 is quarantined, Spillman C9-FTD DIA (p=0.30-0.50), lumbar Visium (p=0.437), and Trautwig CSF (0% detected) are null, and Brown i3Neuron total RNA (+0.48) and Ribo-seq (+0.33) do not drop."),
             ("NAMPT-NMNAT2 Salvage Redundancy & Cord Collapse", "Neurons primarily synthesize NAD+ via NAMPT-NMNAT2 salvage (governing SARM1 NMN/NAD+ gating), NYGC spinal ALS-Glia collapses after cell-type adjustment (p=0.33-0.63), and intron-retention SSO tractability is unproven."),
         ],
-        "next_short": "Measure Intron-15 retention and Exon 15-16 protein by RT-ddPCR/ONT and targeted PRM in sporadic ALS cord, and test low-nicotinamide metabolic flux against NAMPT-NMNAT2 salvage and SARM1 blockade.",
+        "next_short": "Measure mature versus intron-15-retained RNA and absolute NADSYN1 protein across soma and distal processes in sporadic ALS cord, and test low-nicotinamide metabolic flux against NAMPT-NMNAT2 salvage and SARM1 blockade.",
     },
     "EALS-026": {
         "status": "Parked · Unreported Ph2/3 & 47x PK Gap",

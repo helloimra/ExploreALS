@@ -902,6 +902,122 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertNotIn("Fig. 4c-e p=0.052", html)
         self.assertNotIn("Brown MOESM6", html)
 
+    def test_v2102_dargan_offportfolio_invariants(self) -> None:
+        import csv
+        import hashlib
+        import json
+        import re
+
+        # 1. RUN-P4-024 JSON controls, benchmark, NEALS 14-patient ICC, and 9 verified DOIs
+        r24_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_024_v2102_dargan_compartment_and_offportfolio_eval.json"
+        self.assertTrue(r24_fp.is_file(), f"Missing RUN-P4-024 JSON at {r24_fp}")
+        r24 = json.loads(r24_fp.read_text(encoding="utf-8"))
+        self.assertTrue(r24["controls_passed"])
+        self.assertTrue(r24["published_benchmark_passed"])
+        self.assertEqual(r24["dargan_gse299341_compartment_audit"]["n_libraries_retained"], 19)
+        self.assertEqual(r24["dargan_gse299341_compartment_audit"]["dropped_low_depth_libs"], {"TDP43.20": 541})
+        self.assertAlmostEqual(
+            r24["dargan_gse299341_compartment_audit"]["derived_ratio_interactions"]["NADSYN1_minus_CYFIP2"]["interaction_delta"],
+            -0.8614,
+            places=3,
+        )
+        neals = r24["offportfolio_negative_checks"]["neals_pxd035026_longitudinal_icc"]
+        self.assertEqual(neals["LDHA_minus_LDHB"]["n_patients"], 14)
+        self.assertEqual(neals["LDHA_minus_LDHB"]["n_visits"], 54)
+        self.assertLess(neals["LDHA_minus_LDHB"]["icc"], 0.05)
+        self.assertGreater(neals["CHI3L1"]["icc"], 0.85)
+        self.assertEqual(len(r24["citations_verified"]), 9)
+        self.assertTrue(all(str(c.get("doi", "")).strip() and not c.get("retracted") for c in r24["citations_verified"]))
+
+        # 2. Refreshed RUN-P4-006 LF-only + hardened 5v5/4v5 Dargan + EV-LIV-004/005/006 SHA-256 parity
+        r06_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_006_living_nadsyn1_cyfip2_eval.json"
+        r06_bytes = r06_fp.read_bytes()
+        self.assertNotIn(b"\r\n", r06_bytes)
+        r06_sha = hashlib.sha256(r06_bytes).hexdigest()
+        r06 = json.loads(r06_bytes.decode("utf-8"))
+        pc = r06["pack_c_multi_cohort_replication_and_crosslinks"]
+        self.assertEqual(pc["dargan_keuss2025_neurite"]["NADSYN1"]["n_ctrl"], 5)
+        self.assertEqual(pc["dargan_keuss2025_soma"]["NADSYN1"]["n_case"], 4)
+        self.assertAlmostEqual(pc["dargan_keuss2025_soma"]["NADSYN1"]["diff"], 0.4974, places=3)
+        self.assertAlmostEqual(pc["dargan_keuss2025_neurite"]["NADSYN1"]["diff"], -0.2364, places=3)
+        self.assertAlmostEqual(pc["dargan_keuss2025_soma"]["CYFIP2"]["diff"], -0.7872, places=3)
+        self.assertAlmostEqual(pc["dargan_keuss2025_neurite"]["CYFIP2"]["diff"], -0.6846, places=3)
+
+        smc = list(csv.DictReader((ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig")))
+        by_eid = {r["evidence_id"]: r for r in smc}
+        for eid in ("EV-LIV-004", "EV-LIV-005", "EV-LIV-006"):
+            self.assertEqual(by_eid[eid]["sha64"], r06_sha, f"{eid} sha64 out of sync with refreshed RUN-P4-006")
+
+        # 3. RUN-P4-024 and UPD-2026-12-12-09 registered cleanly with global monotonic chronology & tk word cap
+        import _living_updates_display as lud
+        import _public_taxonomy as pt
+
+        self.assertEqual(
+            pt.deaudit_prose("Audited 3 negative leads; audited SQSTM1."),
+            "Evaluated 3 negative leads; evaluated SQSTM1.",
+        )
+        for uid, rec in lud.UPDATES_DISPLAY.items():
+            wc = len(str(rec.get("tk", "")).split())
+            self.assertLessEqual(wc, 65, f"UPDATES_DISPLAY[{uid}]['tk'] exceeds 65w historical ceiling ({wc}w)")
+            if uid >= "UPD-2026-12-12-09":
+                self.assertLessEqual(wc, 50, f"UPDATES_DISPLAY[{uid}]['tk'] exceeds 50w net-new ceiling ({wc}w)")
+
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        for doi_k, exp_pmid in (
+            ("10.1038/s41586-022-04436-3", "35197628"),
+            ("10.1002/acn3.51890", "37646115"),
+            ("10.1093/nar/gkaf709", "40737092"),
+        ):
+            self.assertEqual(lk["dois"][doi_k].get("pmid"), exp_pmid, f"lock['dois'][{doi_k!r}] missing backfilled pmid")
+
+        spill_r24 = r24["offportfolio_negative_checks"]["spillman_2026_c9ftd_moesm1"]
+        self.assertEqual(spill_r24["LDHA"]["accession"], "P00338")
+        self.assertEqual(
+            r24["offportfolio_negative_checks"]["gnomad_v41_missing_genes"].get("ELK1"),
+            "chrX_absent_in_autosomal_staged_gnomad_v41_table",
+        )
+
+        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        ar_by_id = {r["analysis_run_id"]: r for r in ar}
+        self.assertIn("RUN-P4-024", ar_by_id)
+        max_upstream_ts = max(
+            r["run_timestamp_utc"] for r in ar if r["analysis_run_id"] not in ("RUN-P4-001", "RUN-P4-002")
+        )
+        self.assertLess(max_upstream_ts, ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
+        self.assertLessEqual(ar_by_id["RUN-P4-023"]["run_timestamp_utc"], ar_by_id["RUN-P4-024"]["run_timestamp_utc"])
+        self.assertNotIn("verified 3 negative", ar_by_id["RUN-P4-024"]["summary"].lower())
+        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
+        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-12-09")
+        self.assertEqual(lu[0]["release_tag"], "v2.10.2")
+
+        # 4. Active compiled HTML surfaces, monographs, + Chat KB carry zero stale Dargan strings & zero deaudit inversion
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        self.assertNotIn("verified three external off-portfolio", html.lower())
+        self.assertNotIn("verified 3 negative off-portfolio", html.lower())
+        self.assertNotIn("0.000981", html)
+        self.assertNotIn("-1.330 to -0.393", html)
+        self.assertNotIn("[-1.330, -0.393]", html)
+        for var_name in ("DATA_PORT", "DATA_SUM", "DATA_EV", "DATA_MONOGRAPHS", "DATA_CONTRASTS"):
+            m = re.search(rf"^const {var_name} = (.*);$", html, re.M)
+            self.assertIsNotNone(m, f"Missing {var_name} in Explorer HTML")
+            blob = m.group(1)
+            for stale in ("-0.3841", "-0.384, p=0.004", "-0.7840, Welch", "Dargan neurite loss (-0.784", "Dargan neurite RNA"):
+                self.assertNotIn(stale, blob, f"Stale pre-hardening Dargan string {stale!r} lingered in {var_name}")
+        mono_dir = html_path.parent / "monographs"
+        if mono_dir.is_dir():
+            for mp in sorted(mono_dir.glob("*.html")):
+                self.assertNotIn("Dargan neurite RNA", mp.read_text(encoding="utf-8"), f"Stale Dargan phrase in {mp.name}")
+        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
+        if kb_fp.is_file():
+            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
+            cand_blob = json.dumps(kb.get("candidates", {}))
+            for stale in ("-0.3841", "-0.384, p=0.004", "-0.7840, Welch", "Dargan neurite RNA"):
+                self.assertNotIn(stale, cand_blob, f"Stale pre-hardening Dargan string {stale!r} lingered in Chat KB candidates")
+
 
 if __name__ == "__main__":
     unittest.main()

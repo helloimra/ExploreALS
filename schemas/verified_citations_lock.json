@@ -201,7 +201,9 @@
       "first_author": "Vu L",
       "journal": "Ann Clin Transl Neurol",
       "title": "Proteomics and mathematical modeling of longitudinal CSF differentiates fast versus slow ALS progression.",
-      "year": 2023
+      "year": 2023,
+      "pmid": "37646115",
+      "doi": "10.1002/acn3.51890"
     },
     "10.1002/acn3.52013": {
       "doi": "10.1002/acn3.52013",
@@ -2548,7 +2550,11 @@
     },
     "10.1038/s41586-022-04436-3": {
       "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "35197628",
+      "doi": "10.1038/s41586-022-04436-3",
+      "first_author": "Brown AL",
+      "year": 2022
     },
     "10.1038/s41586-022-04844-5": {
       "first_author": "Campisi L",
@@ -3077,6 +3083,14 @@
       "first_author": "Watanabe Y",
       "year": 2025,
       "verified_via": "ncbi_efetch_v2101"
+    },
+    "10.1038/s44318-025-00653-4": {
+      "doi": "10.1038/s44318-025-00653-4",
+      "pmid": "41398473",
+      "title": "TDP-43 directly inhibits mRNA accumulation in neurites through modulation of mRNA stability.",
+      "first_author": "Moffatt C",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "10.1038/s44319-026-00953-8": {
       "title": "TBK1 eliminates aggregation-prone monomeric TDP-43 through an IFNβ-immunoproteasome pathway in ALS models.",
@@ -3749,7 +3763,11 @@
     },
     "10.1093/nar/gkaf709": {
       "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown.",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "40737092",
+      "doi": "10.1093/nar/gkaf709",
+      "first_author": "Dargan R",
+      "year": 2025
     },
     "10.1093/nar/gkag057": {
       "first_author": "Bravo-Hernandez M",
@@ -4643,6 +4661,14 @@
       "title": "Metformin treatment has no beneficial effect in a dose-response survival study in the SOD1(G93A) mouse model of ALS and is harmful in female mice.",
       "year": "2011"
     },
+    "10.1371/journal.pone.0043120": {
+      "doi": "10.1371/journal.pone.0043120",
+      "pmid": "22900096",
+      "title": "Alteration of POLDIP3 splicing associated with loss of function of TDP-43 in tissues affected with ALS.",
+      "first_author": "Shiga A",
+      "year": 2012,
+      "verified_via": "ncbi_efetch_v2102"
+    },
     "10.1371/journal.pone.0061177": {
       "title": "Design and Initial Results of a Multi-Phase Randomized Trial of Ceftriaxone in Amyotrophic Lateral Sclerosis",
       "type": "journal-article"
@@ -4668,6 +4694,14 @@
       "journal": "PLoS One",
       "title": "Small peptide CSF fingerprint of amyotrophic lateral sclerosis.",
       "year": 2024
+    },
+    "10.1371/journal.pone.0347135": {
+      "doi": "10.1371/journal.pone.0347135",
+      "pmid": "41996350",
+      "title": "Dysregulated lactate metabolism synergizes with ALS genetic risk factors to accelerate motor decline.",
+      "first_author": "Tendulkar S",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "10.14252/foodsafetyfscj.D-20-00001": {
       "journal": "Food Saf (Tokyo)",
@@ -9891,6 +9925,18 @@
       "pubdate": "2012",
       "title": "The potential of GPNMB as novel neuroprotective factor in amyotrophic lateral sclerosis."
     },
+    "22900096": {
+      "pmid": "22900096",
+      "title": "Alteration of POLDIP3 splicing associated with loss of function of TDP-43 in tissues affected with ALS.",
+      "first_author": "Shiga A",
+      "year": 2012,
+      "pubdate": "2012",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0043120",
+      "pmcid": "PMC3416794",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
+    },
     "22922411": {
       "doi": "10.1038/nm.2901",
       "first_author": "Van Hoecke A",
@@ -12103,10 +12149,16 @@
       "title": "TDP-43 represses cryptic exon inclusion in the FTD-ALS gene UNC13A."
     },
     "35197628": {
+      "pmid": "35197628",
+      "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A.",
       "first_author": "Brown AL",
-      "journal": "Nature",
+      "year": 2022,
       "pubdate": "2022 Mar",
-      "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A."
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-04436-3",
+      "pmcid": "PMC8891020",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "35294901": {
       "first_author": "Guerra San Juan I",
@@ -12875,10 +12927,16 @@
       "year": "2023"
     },
     "37646115": {
+      "pmid": "37646115",
+      "title": "Proteomics and mathematical modeling of longitudinal CSF differentiates fast versus slow ALS progression.",
       "first_author": "Vu L",
-      "journal": "Ann Clin Transl Neurol",
+      "year": 2023,
       "pubdate": "2023 Nov",
-      "title": "Proteomics and mathematical modeling of longitudinal CSF differentiates fast versus slow ALS progression."
+      "journal": "Ann Clin Transl Neurol",
+      "doi": "10.1002/acn3.51890",
+      "pmcid": "PMC10647001",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "37695623": {
       "doi": "10.1001/jamaneurol.2023.2851",
@@ -14197,10 +14255,16 @@
       "year": "2025"
     },
     "40737092": {
+      "pmid": "40737092",
+      "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown.",
       "first_author": "Dargan R",
-      "journal": "Nucleic Acids Res",
+      "year": 2025,
       "pubdate": "2025 Jul 19",
-      "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown."
+      "journal": "Nucleic Acids Res",
+      "doi": "10.1093/nar/gkaf709",
+      "pmcid": "PMC12309387",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "40753166": {
       "pmid": "40753166",
@@ -14628,6 +14692,18 @@
       "pubdate": "2025 Nov 30",
       "title": "U7 small nuclear RNA splice-switching therapeutics for STMN2 and UNC13A in Amyotrophic Lateral Sclerosis."
     },
+    "41398473": {
+      "pmid": "41398473",
+      "title": "TDP-43 directly inhibits mRNA accumulation in neurites through modulation of mRNA stability.",
+      "first_author": "Moffatt C",
+      "year": 2026,
+      "pubdate": "2026 Feb",
+      "journal": "EMBO J",
+      "doi": "10.1038/s44318-025-00653-4",
+      "pmcid": "PMC12864922",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
+    },
     "41405855": {
       "first_author": "Devanand DP",
       "journal": "JAMA",
@@ -15033,6 +15109,18 @@
       "journal": "Front Aging Neurosci",
       "pubdate": "2026",
       "title": "Autologous SVF therapy modulates neuroinflammation in ALS: phase I trial demonstrating safety and CSF biomarker dynamics."
+    },
+    "41996350": {
+      "pmid": "41996350",
+      "title": "Dysregulated lactate metabolism synergizes with ALS genetic risk factors to accelerate motor decline.",
+      "first_author": "Tendulkar S",
+      "year": 2026,
+      "pubdate": "2026",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0347135",
+      "pmcid": "PMC13089715",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2102"
     },
     "42026265": {
       "first_author": "Finkel RS",
@@ -16408,5 +16496,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.10.1"
+  "schema_version": "2.10.2"
 }

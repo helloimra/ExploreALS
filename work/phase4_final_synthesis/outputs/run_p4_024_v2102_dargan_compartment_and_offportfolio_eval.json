@@ -1,0 +1,1163 @@
+{
+  "analysis_run_id": "RUN-P4-024",
+  "release_tag": "v2.10.2",
+  "title": "Matched-Control Dargan GSE299341 Soma-vs-Neurite Compartment Reanalysis (EALS-054/055) & Off-Portfolio Negative Evaluations",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "dargan_gse299341_compartment_audit": {
+    "source_counts_relpath": "data/expansion_2026_11/longread_splicing/keuss2025_soma_neurite_gse299341/GSE299341_feature_counts.csv.gz",
+    "source_counts_sha256": "17b1558c3845fa8012d7076aae142cde8c3f73ba64064ba31672897c88477dc4",
+    "n_libraries_retained": 19,
+    "dropped_low_depth_libs": {
+      "TDP43.20": 541
+    },
+    "joint_normalization_used": "deseq2_mor_no_mt_ribo_malat1_neat1_joint19",
+    "ratio_sf_invariance_max_err": 1.7763568394002505e-15,
+    "hardened_separate_fraction_deseq2_mor": {
+      "neurite_n_case": 5,
+      "neurite_n_ctrl": 5,
+      "soma_n_case": 4,
+      "soma_n_ctrl": 5,
+      "normalization_used": "deseq2_mor_no_mt_ribo",
+      "NADSYN1": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 5.8327,
+          "mean_ctrl": 5.3353,
+          "diff": 0.4974,
+          "t_welch": 7.1621,
+          "p_welch": 0.0009804952916326508,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 3.9017,
+          "mean_ctrl": 4.1381,
+          "diff": -0.2364,
+          "t_welch": -2.1214,
+          "p_welch": 0.07920275129155041,
+          "p_mwu": 0.05555555555555555
+        }
+      },
+      "CYFIP2": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 8.0611,
+          "mean_ctrl": 8.8483,
+          "diff": -0.7872,
+          "t_welch": -26.707,
+          "p_welch": 7.086596770525001e-07,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 7.5753,
+          "mean_ctrl": 8.26,
+          "diff": -0.6846,
+          "t_welch": -9.6867,
+          "p_welch": 0.0004992604538634327,
+          "p_mwu": 0.007936507936507936
+        }
+      },
+      "HP1BP3": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 7.8426,
+          "mean_ctrl": 7.6377,
+          "diff": 0.2049,
+          "t_welch": 5.695,
+          "p_welch": 0.0008559263336889142,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 7.3477,
+          "mean_ctrl": 7.4828,
+          "diff": -0.1351,
+          "t_welch": -3.1157,
+          "p_welch": 0.016819672338333348,
+          "p_mwu": 0.031746031746031744
+        }
+      },
+      "ELK1": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 5.8322,
+          "mean_ctrl": 4.9257,
+          "diff": 0.9065,
+          "t_welch": 15.8867,
+          "p_welch": 1.1316261345442179e-06,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 5.9867,
+          "mean_ctrl": 4.2478,
+          "diff": 1.7389,
+          "t_welch": 22.841,
+          "p_welch": 2.1580432958065516e-07,
+          "p_mwu": 0.007936507936507936
+        }
+      },
+      "TRAPPC12": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 6.1759,
+          "mean_ctrl": 6.4056,
+          "diff": -0.2297,
+          "t_welch": -2.8359,
+          "p_welch": 0.036635162707552606,
+          "p_mwu": 0.031746031746031744
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 4.7846,
+          "mean_ctrl": 5.3732,
+          "diff": -0.5885,
+          "t_welch": -7.1395,
+          "p_welch": 0.00014449287620212637,
+          "p_mwu": 0.007936507936507936
+        }
+      },
+      "STMN2": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 7.2219,
+          "mean_ctrl": 9.2668,
+          "diff": -2.0449,
+          "t_welch": -34.0705,
+          "p_welch": 8.647203181243184e-08,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 7.4816,
+          "mean_ctrl": 8.8826,
+          "diff": -1.401,
+          "t_welch": -14.8355,
+          "p_welch": 1.2834615137018133e-06,
+          "p_mwu": 0.007936507936507936
+        }
+      },
+      "TARDBP": {
+        "soma": {
+          "n_case": 4,
+          "n_ctrl": 5,
+          "mean_case": 4.6226,
+          "mean_ctrl": 7.0901,
+          "diff": -2.4675,
+          "t_welch": -54.7936,
+          "p_welch": 6.246800419264148e-10,
+          "p_mwu": 0.015873015873015872
+        },
+        "neurite": {
+          "n_case": 5,
+          "n_ctrl": 5,
+          "mean_case": 5.1022,
+          "mean_ctrl": 6.5463,
+          "diff": -1.4441,
+          "t_welch": -17.7179,
+          "p_welch": 4.797500205536344e-07,
+          "p_mwu": 0.007936507936507936
+        }
+      }
+    },
+    "joint_19lib_hc3_interactions": {
+      "ATG4B": {
+        "n": 19,
+        "soma_change": -0.5175,
+        "neurite_change": -0.6493,
+        "interaction_delta": -0.1318,
+        "se_hc3": 0.0896,
+        "ci95_lo": -0.3228,
+        "ci95_hi": 0.0593,
+        "p_hc3_t": 0.16218134415310675
+      },
+      "CELF5": {
+        "n": 19,
+        "soma_change": -0.9721,
+        "neurite_change": -0.6074,
+        "interaction_delta": 0.3646,
+        "se_hc3": 0.0989,
+        "ci95_lo": 0.1539,
+        "ci95_hi": 0.5754,
+        "p_hc3_t": 0.0021891629173443794
+      },
+      "CYFIP2": {
+        "n": 19,
+        "soma_change": -0.7764,
+        "neurite_change": -0.7,
+        "interaction_delta": 0.0763,
+        "se_hc3": 0.0802,
+        "ci95_lo": -0.0946,
+        "ci95_hi": 0.2473,
+        "p_hc3_t": 0.3563334513440443
+      },
+      "DLGAP1": {
+        "n": 19,
+        "soma_change": -0.4276,
+        "neurite_change": -0.4843,
+        "interaction_delta": -0.0567,
+        "se_hc3": 0.1609,
+        "ci95_lo": -0.3998,
+        "ci95_hi": 0.2863,
+        "p_hc3_t": 0.7294199642017188
+      },
+      "ELK1": {
+        "n": 19,
+        "soma_change": 0.9424,
+        "neurite_change": 1.7818,
+        "interaction_delta": 0.8394,
+        "se_hc3": 0.1066,
+        "ci95_lo": 0.6122,
+        "ci95_hi": 1.0666,
+        "p_hc3_t": 1.0462146057079596e-06
+      },
+      "HP1BP3": {
+        "n": 19,
+        "soma_change": 0.219,
+        "neurite_change": -0.1484,
+        "interaction_delta": -0.3674,
+        "se_hc3": 0.0672,
+        "ci95_lo": -0.5107,
+        "ci95_hi": -0.2241,
+        "p_hc3_t": 6.520857631442269e-05
+      },
+      "KALRN": {
+        "n": 19,
+        "soma_change": -0.163,
+        "neurite_change": -0.2413,
+        "interaction_delta": -0.0783,
+        "se_hc3": 0.1006,
+        "ci95_lo": -0.2928,
+        "ci95_hi": 0.1361,
+        "p_hc3_t": 0.44844138056739047
+      },
+      "KCNQ2": {
+        "n": 19,
+        "soma_change": 0.1638,
+        "neurite_change": 0.7308,
+        "interaction_delta": 0.567,
+        "se_hc3": 0.1159,
+        "ci95_lo": 0.3199,
+        "ci95_hi": 0.814,
+        "p_hc3_t": 0.0001953106514054877
+      },
+      "MALAT1": {
+        "n": 19,
+        "soma_change": 0.3054,
+        "neurite_change": -0.0802,
+        "interaction_delta": -0.3856,
+        "se_hc3": 0.1337,
+        "ci95_lo": -0.6705,
+        "ci95_hi": -0.1007,
+        "p_hc3_t": 0.011337955876176196
+      },
+      "NADSYN1": {
+        "n": 19,
+        "soma_change": 0.5211,
+        "neurite_change": -0.2639,
+        "interaction_delta": -0.785,
+        "se_hc3": 0.1627,
+        "ci95_lo": -1.1319,
+        "ci95_hi": -0.4382,
+        "p_hc3_t": 0.0002232074128937898
+      },
+      "NEAT1": {
+        "n": 19,
+        "soma_change": 0.4051,
+        "neurite_change": -0.0561,
+        "interaction_delta": -0.4611,
+        "se_hc3": 0.111,
+        "ci95_lo": -0.6977,
+        "ci95_hi": -0.2246,
+        "p_hc3_t": 0.0008452959656182148
+      },
+      "PFKP": {
+        "n": 19,
+        "soma_change": -1.1997,
+        "neurite_change": -0.88,
+        "interaction_delta": 0.3196,
+        "se_hc3": 0.2004,
+        "ci95_lo": -0.1076,
+        "ci95_hi": 0.7468,
+        "p_hc3_t": 0.13160857966402684
+      },
+      "PRUNE2": {
+        "n": 19,
+        "soma_change": -0.5157,
+        "neurite_change": -0.5791,
+        "interaction_delta": -0.0634,
+        "se_hc3": 0.1525,
+        "ci95_lo": -0.3884,
+        "ci95_hi": 0.2617,
+        "p_hc3_t": 0.6836872184464676
+      },
+      "PTPRT": {
+        "n": 19,
+        "soma_change": -2.1952,
+        "neurite_change": -1.5593,
+        "interaction_delta": 0.6359,
+        "se_hc3": 0.0968,
+        "ci95_lo": 0.4296,
+        "ci95_hi": 0.8422,
+        "p_hc3_t": 8.880833315323532e-06
+      },
+      "STMN2": {
+        "n": 19,
+        "soma_change": -2.0392,
+        "neurite_change": -1.4186,
+        "interaction_delta": 0.6205,
+        "se_hc3": 0.1261,
+        "ci95_lo": 0.3518,
+        "ci95_hi": 0.8893,
+        "p_hc3_t": 0.00018438065595782085
+      },
+      "TARDBP": {
+        "n": 19,
+        "soma_change": -2.5036,
+        "neurite_change": -1.4839,
+        "interaction_delta": 1.0197,
+        "se_hc3": 0.0999,
+        "ci95_lo": 0.8068,
+        "ci95_hi": 1.2326,
+        "p_hc3_t": 3.8095323597190705e-08
+      },
+      "TRAPPC12": {
+        "n": 19,
+        "soma_change": -0.2196,
+        "neurite_change": -0.6193,
+        "interaction_delta": -0.3997,
+        "se_hc3": 0.1366,
+        "ci95_lo": -0.6909,
+        "ci95_hi": -0.1085,
+        "p_hc3_t": 0.010430812737815121
+      }
+    },
+    "derived_ratio_interactions": {
+      "NADSYN1_minus_CYFIP2": {
+        "n": 19,
+        "soma_change": 1.2975,
+        "neurite_change": 0.4361,
+        "interaction_delta": -0.8614,
+        "se_hc3": 0.2196,
+        "ci95_lo": -1.3295,
+        "ci95_hi": -0.3933,
+        "p_hc3_t": 0.0013579135539935057
+      },
+      "NADSYN1_minus_MALAT1_NEAT1": {
+        "n": 19,
+        "soma_change": 0.1659,
+        "neurite_change": -0.1958,
+        "interaction_delta": -0.3617,
+        "se_hc3": 0.1681,
+        "ci95_lo": -0.72,
+        "ci95_hi": -0.0033,
+        "p_hc3_t": 0.048175662550919054
+      },
+      "HP1BP3_minus_MALAT1_NEAT1": {
+        "n": 19,
+        "soma_change": -0.1362,
+        "neurite_change": -0.0803,
+        "interaction_delta": 0.0559,
+        "se_hc3": 0.0956,
+        "ci95_lo": -0.1479,
+        "ci95_hi": 0.2598,
+        "p_hc3_t": 0.5672038660029807
+      },
+      "CYFIP2_minus_MALAT1_NEAT1": {
+        "n": 19,
+        "soma_change": -1.1316,
+        "neurite_change": -0.6319,
+        "interaction_delta": 0.4997,
+        "se_hc3": 0.1188,
+        "ci95_lo": 0.2464,
+        "ci95_hi": 0.753,
+        "p_hc3_t": 0.0007652803234275085
+      }
+    },
+    "paired_chamber_4v5_sensitivity": {
+      "n_complete_chambers": 9,
+      "n_kd_chambers": 4,
+      "n_ctrl_chambers": 5,
+      "genes": {
+        "NADSYN1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.8049,
+          "welch_ci95": [
+            -1.1114,
+            -0.4984
+          ],
+          "p_welch": 0.0013686010524467439,
+          "hc3_ci95": [
+            -1.1116,
+            -0.4982
+          ],
+          "p_hc3_t": 0.00044276610316837915,
+          "p_mwu": 0.015873015873015872
+        },
+        "CYFIP2": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": 0.0716,
+          "welch_ci95": [
+            -0.0591,
+            0.2022
+          ],
+          "p_welch": 0.210059071741921,
+          "hc3_ci95": [
+            -0.0578,
+            0.2009
+          ],
+          "p_hc3_t": 0.23200360065878636,
+          "p_mwu": 0.4126984126984127
+        },
+        "ELK1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": 0.8343,
+          "welch_ci95": [
+            0.6067,
+            1.0618
+          ],
+          "p_welch": 0.00012854509311796273,
+          "hc3_ci95": [
+            0.5858,
+            1.0828
+          ],
+          "p_hc3_t": 9.57947445126037e-05,
+          "p_mwu": 0.015873015873015872
+        },
+        "TRAPPC12": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.3959,
+          "welch_ci95": [
+            -0.5362,
+            -0.2555
+          ],
+          "p_welch": 0.0003113989953453315,
+          "hc3_ci95": [
+            -0.5537,
+            -0.238
+          ],
+          "p_hc3_t": 0.0005811117828252628,
+          "p_mwu": 0.015873015873015872
+        },
+        "HP1BP3": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.3791,
+          "welch_ci95": [
+            -0.5143,
+            -0.2439
+          ],
+          "p_welch": 0.00030307069466870104,
+          "hc3_ci95": [
+            -0.5324,
+            -0.2258
+          ],
+          "p_hc3_t": 0.0006317532149286936,
+          "p_mwu": 0.015873015873015872
+        },
+        "MALAT1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.3538,
+          "welch_ci95": [
+            -0.5798,
+            -0.1279
+          ],
+          "p_welch": 0.0076378236627798034,
+          "hc3_ci95": [
+            -0.6102,
+            -0.0975
+          ],
+          "p_hc3_t": 0.013783575026105537,
+          "p_mwu": 0.015873015873015872
+        },
+        "NEAT1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.5005,
+          "welch_ci95": [
+            -0.6918,
+            -0.3091
+          ],
+          "p_welch": 0.0006019310982183848,
+          "hc3_ci95": [
+            -0.7137,
+            -0.2873
+          ],
+          "p_hc3_t": 0.0008589155170282771,
+          "p_mwu": 0.015873015873015872
+        }
+      },
+      "derived_ratios": {
+        "NADSYN1_minus_CYFIP2": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.8765,
+          "welch_ci95": [
+            -1.2888,
+            -0.4642
+          ],
+          "p_welch": 0.003299915268221631,
+          "hc3_ci95": [
+            -1.2888,
+            -0.4641
+          ],
+          "p_hc3_t": 0.0015198764358372325,
+          "p_mwu": 0.015873015873015872
+        },
+        "NADSYN1_minus_MALAT1_NEAT1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": -0.3777,
+          "welch_ci95": [
+            -0.8077,
+            0.0522
+          ],
+          "p_welch": 0.07410708324701253,
+          "hc3_ci95": [
+            -0.8307,
+            0.0753
+          ],
+          "p_hc3_t": 0.0892604159601384,
+          "p_mwu": 0.031746031746031744
+        },
+        "HP1BP3_minus_MALAT1_NEAT1": {
+          "n_kd_chambers": 4,
+          "n_ctrl_chambers": 5,
+          "df_ols": 7,
+          "diff": 0.0481,
+          "welch_ci95": [
+            -0.171,
+            0.2671
+          ],
+          "p_welch": 0.6188997606608564,
+          "hc3_ci95": [
+            -0.1989,
+            0.295
+          ],
+          "p_hc3_t": 0.6593006798105387,
+          "p_mwu": 0.5555555555555556
+        }
+      }
+    }
+  },
+  "offportfolio_negative_checks": {
+    "trautwig_2025_csf_dia_hc3_t": {
+      "LDHA": {
+        "n": 122,
+        "beta": 0.4831,
+        "se_hc3": 0.0733,
+        "ci95": [
+          0.338,
+          0.6282
+        ],
+        "p_hc3_t": 1.3227028978380395e-09
+      },
+      "LDHB": {
+        "n": 122,
+        "beta": 0.2554,
+        "se_hc3": 0.0457,
+        "ci95": [
+          0.165,
+          0.3459
+        ],
+        "p_hc3_t": 1.5044263256360954e-07
+      },
+      "LDHA_minus_LDHB": {
+        "n": 122,
+        "beta": 0.2277,
+        "se_hc3": 0.0608,
+        "ci95": [
+          0.1073,
+          0.3481
+        ],
+        "p_hc3_t": 0.00028263121428773966
+      },
+      "CTSS": {
+        "n": 122,
+        "beta": 0.0284,
+        "se_hc3": 0.0644,
+        "ci95": [
+          -0.0991,
+          0.1559
+        ],
+        "p_hc3_t": 0.6601744087514391
+      },
+      "CTSZ": {
+        "n": 122,
+        "beta": -0.0423,
+        "se_hc3": 0.0561,
+        "ci95": [
+          -0.1534,
+          0.0687
+        ],
+        "p_hc3_t": 0.45147061823255785
+      },
+      "CST3": {
+        "n": 122,
+        "beta": -0.0639,
+        "se_hc3": 0.0419,
+        "ci95": [
+          -0.1469,
+          0.0191
+        ],
+        "p_hc3_t": 0.1300954972611371
+      },
+      "CTSS_minus_CST3": {
+        "n": 122,
+        "beta": 0.0923,
+        "se_hc3": 0.0729,
+        "ci95": [
+          -0.0522,
+          0.2367
+        ],
+        "p_hc3_t": 0.20843624921767578
+      },
+      "CTSS_minus_CTSZ": {
+        "n": 122,
+        "beta": 0.0707,
+        "se_hc3": 0.0743,
+        "ci95": [
+          -0.0764,
+          0.2178
+        ],
+        "p_hc3_t": 0.34296809938786094
+      },
+      "CHI3L1": {
+        "n": 122,
+        "beta": 0.6473,
+        "se_hc3": 0.1497,
+        "ci95": [
+          0.3508,
+          0.9438
+        ],
+        "p_hc3_t": 3.252093369588713e-05
+      },
+      "LDHA_minus_LDHB_hemolysis_alb_sensitivity": {
+        "plus_HBA1": {
+          "n": 122,
+          "pearson_r_with_ratio": 0.2165,
+          "pearson_p": 0.016619362987381165,
+          "als_beta_adj": 0.2295,
+          "als_p_hc3_t": 0.00021716730006587023,
+          "ref_beta": 0.0133,
+          "ref_p_hc3_t": 0.22954657616643848
+        },
+        "plus_HBB": {
+          "n": 121,
+          "pearson_r_with_ratio": 0.1932,
+          "pearson_p": 0.03371249235465489,
+          "als_beta_adj": 0.2317,
+          "als_p_hc3_t": 0.00023472811570021768,
+          "ref_beta": 0.0076,
+          "ref_p_hc3_t": 0.36150836726192404
+        },
+        "plus_ALB": {
+          "n": 122,
+          "pearson_r_with_ratio": -0.3214,
+          "pearson_p": 0.00030718794066748406,
+          "als_beta_adj": 0.2253,
+          "als_p_hc3_t": 0.00029551029440527346,
+          "ref_beta": -0.108,
+          "ref_p_hc3_t": 0.05683794339963922
+        },
+        "plus_CA1": {
+          "n": 119,
+          "pearson_r_with_ratio": 0.1982,
+          "pearson_p": 0.030730390507803233,
+          "als_beta_adj": 0.223,
+          "als_p_hc3_t": 0.0003267346430749043,
+          "ref_beta": 0.0165,
+          "ref_p_hc3_t": 0.2170306273573643
+        }
+      }
+    },
+    "neals_pxd035026_longitudinal_icc": {
+      "LDHA": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.0554,
+        "icc_raw": 0.0554
+      },
+      "LDHB": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.7006,
+        "icc_raw": 0.7006
+      },
+      "CTSS": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.774,
+        "icc_raw": 0.774
+      },
+      "CST3": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.5036,
+        "icc_raw": 0.5036
+      },
+      "CTSZ": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.8542,
+        "icc_raw": 0.8542
+      },
+      "CHI3L1": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.9027,
+        "icc_raw": 0.9027
+      },
+      "LDHA_minus_LDHB": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.0081,
+        "icc_raw": 0.0081
+      },
+      "CTSS_minus_CST3": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.6953,
+        "icc_raw": 0.6953
+      },
+      "CTSS_minus_CTSZ": {
+        "n_patients": 14,
+        "n_visits": 54,
+        "icc": 0.7986,
+        "icc_raw": 0.7986
+      },
+      "LDHA_minus_LDHB_hemolysis_and_visit_slope": {
+        "hemolysis_corr": {
+          "HBA1": {
+            "n_visits": 42,
+            "pearson_r": -0.0155,
+            "p": 0.9223843417068168
+          },
+          "HBB": {
+            "n_visits": 44,
+            "pearson_r": 0.0244,
+            "p": 0.8752491331997378
+          },
+          "CA1": {
+            "n_visits": 28,
+            "pearson_r": 0.2151,
+            "p": 0.2716592097120359
+          }
+        },
+        "within_patient_visit_order_corr": {
+          "n_visits": 54,
+          "pearson_r": -0.0796,
+          "p": 0.5673945448061635
+        }
+      }
+    },
+    "spillman_2026_c9ftd_moesm1": {
+      "HP1BP3": {
+        "accession": "Q5SSJ5",
+        "n_matching_rows": 1,
+        "syn_diff": -0.1466,
+        "syn_p_welch": 0.5838201267399044,
+        "hom_diff": 0.4031,
+        "hom_p_welch": 0.0314471949983296,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      },
+      "CTSS": {
+        "accession": "P25774;P25774-2",
+        "n_matching_rows": 1,
+        "syn_diff": 0.2453,
+        "syn_p_welch": 0.2793335912629324,
+        "hom_diff": 0.3896,
+        "hom_p_welch": 0.17852183803669275,
+        "n_syn": [
+          8,
+          7
+        ],
+        "n_hom": [
+          10,
+          7
+        ]
+      },
+      "CTSZ": {
+        "accession": "Q9UBR2",
+        "n_matching_rows": 1,
+        "syn_diff": -0.3174,
+        "syn_p_welch": 0.25204695906719154,
+        "hom_diff": 0.2912,
+        "hom_p_welch": 0.18186895128646646,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      },
+      "CST3": {
+        "accession": "P01034",
+        "n_matching_rows": 1,
+        "syn_diff": -0.0013,
+        "syn_p_welch": 0.9940746927490979,
+        "hom_diff": 0.1311,
+        "hom_p_welch": 0.7085508350659613,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      },
+      "LDHA": {
+        "accession": "P00338",
+        "n_matching_rows": 2,
+        "syn_diff": -0.1118,
+        "syn_p_welch": 0.4371668319859342,
+        "hom_diff": -0.0278,
+        "hom_p_welch": 0.8447900244054456,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      },
+      "LDHB": {
+        "accession": "P07195",
+        "n_matching_rows": 1,
+        "syn_diff": 0.1258,
+        "syn_p_welch": 0.23585066298287838,
+        "hom_diff": 0.0055,
+        "hom_p_welch": 0.9728060476559235,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      }
+    },
+    "nygc_3region_bulk_deseq2": {
+      "HP1BP3": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.1034,
+          "p_welch": 0.05430054157798691
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": -0.0032,
+          "p_welch": 0.9294600188696901
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.0361,
+          "p_welch": 0.2647089190640382
+        }
+      },
+      "CTSS": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.4034,
+          "p_welch": 0.027942384599813144
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 1.5789,
+          "p_welch": 1.1216249471454343e-17
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 1.37,
+          "p_welch": 1.612380506940267e-15
+        }
+      },
+      "CTSZ": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.0853,
+          "p_welch": 0.35688422921061963
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.8727,
+          "p_welch": 1.0217094935085925e-12
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.6161,
+          "p_welch": 1.1080480888272772e-10
+        }
+      },
+      "CST3": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.2596,
+          "p_welch": 0.12143590674108938
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.2568,
+          "p_welch": 0.0045265587677860005
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.0386,
+          "p_welch": 0.6462940689910442
+        }
+      },
+      "LDHA": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.5345,
+          "p_welch": 0.002148933127133081
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.6268,
+          "p_welch": 4.959232527069518e-06
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.6136,
+          "p_welch": 2.6026275946420236e-05
+        }
+      },
+      "LDHB": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.3477,
+          "p_welch": 0.003128169250129276
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.4583,
+          "p_welch": 3.343208603027137e-06
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.4448,
+          "p_welch": 1.8485585082962444e-07
+        }
+      }
+    },
+    "hop_2026_exome_omnibus_p": {
+      "CTSS": 0.04944447607320392,
+      "HP1BP3": 0.2247421053276197,
+      "TRAPPC12": 0.326765353734317,
+      "CST3": 0.345810447151278,
+      "LDHB": 0.3507194476555001,
+      "CTSZ": 0.4986419800214287,
+      "ELK1": 0.5522140862573687,
+      "NADSYN1": 0.6054711718873411,
+      "CYFIP2": 0.8163841036209892,
+      "LDHA": 0.9913605550011406
+    },
+    "gnomad_v41_mane_constraint": {
+      "CST3": {
+        "transcript": "ENST00000376925",
+        "pLI": 0.00010608,
+        "loeuf": 1.912,
+        "mis_z": -1.065
+      },
+      "CTSS": {
+        "transcript": "ENST00000368985",
+        "pLI": 0.19484,
+        "loeuf": 0.664,
+        "mis_z": 2.69
+      },
+      "CTSZ": {
+        "transcript": "ENST00000217131",
+        "pLI": 6.2092e-20,
+        "loeuf": 1.628,
+        "mis_z": 0.116
+      },
+      "CYFIP2": {
+        "transcript": "ENST00000620254",
+        "pLI": 1.0,
+        "loeuf": 0.274,
+        "mis_z": 6.939
+      },
+      "HP1BP3": {
+        "transcript": "ENST00000438032",
+        "pLI": 0.99997,
+        "loeuf": 0.32,
+        "mis_z": 1.744
+      },
+      "LDHA": {
+        "transcript": "ENST00000422447",
+        "pLI": 0.77417,
+        "loeuf": 0.613,
+        "mis_z": 2.23
+      },
+      "LDHB": {
+        "transcript": "ENST00000350669",
+        "pLI": 0.0038705,
+        "loeuf": 0.927,
+        "mis_z": 0.987
+      },
+      "NADSYN1": {
+        "transcript": "ENST00000319023",
+        "pLI": 4.6254e-23,
+        "loeuf": 1.01,
+        "mis_z": 1.179
+      },
+      "TRAPPC12": {
+        "transcript": "ENST00000324266",
+        "pLI": 6.4066e-17,
+        "loeuf": 1.192,
+        "mis_z": -1.135
+      }
+    },
+    "gnomad_v41_missing_genes": {
+      "ELK1": "chrX_absent_in_autosomal_staged_gnomad_v41_table"
+    }
+  },
+  "contradictions_and_exclusions": {
+    "run_p4_006_v15_pre_hardening_remediation": "Prior v1.5 RUN-P4-006 reported Dargan GSE299341 TDP-43 KD contrasts using n=5 cases vs 11 pooled controls (combining hnRNPA1 nontargeting-sgRNA controls) and retaining failed 541-read Soma library TDP43.20, which inverted NADSYN1 Soma from +0.497 (p=0.000980) to -0.625 and inflated Neurite depletion from -0.236 (p=0.0792, NS) to -0.384 (p=0.00417) while distorting CYFIP2 Soma to -2.394. Re-running matched-control load_keuss2025_soma_neurite (5 vs 5 Neurite, 4 vs 5 Soma; DESeq2 median-of-ratios excluding MT-*, RPL*, RPS*, MALAT1, NEAT1), aligned joint 19-library HC3 interaction, and exact paired Boyden-chamber (4 KD vs 5 Control complete chambers, df=7) sensitivity resolves NADSYN1 as somatic RNA accumulation (separate +0.497 p=0.000980; joint +0.521; matching Brown 2022 bulk +0.481) with non-significant absolute neurite change (-0.236, p=0.0792; joint interaction -0.785 p=2.23e-4; paired 4 vs 5 -0.805, Welch p=0.00137), separating it from CYFIP2 uniform whole-cell RNA depletion (separate Soma -0.787 p=7.09e-7, Neurite -0.685 p=0.000499; joint interaction +0.076 p=0.356; paired +0.072 p=0.210; size-factor-invariant NADSYN1 minus CYFIP2 interaction -0.861 [-1.329, -0.393] p=0.00136, paired 4 vs 5 -0.876 Welch p=0.0033). Referencing NADSYN1 against TDP-43-responsive nuclear lncRNA comparators (MALAT1 Soma +0.305, NEAT1 +0.405; direct TDP-43 targets, not neutral loading controls) attenuates the interaction to -0.362 ([-0.720, -0.003], p=0.0482; paired 4 vs 5 -0.378, Welch p=0.07411, HC3 p=0.08926), reinforcing that mature vs intron-15-retained RNA and absolute protein measurements in soma and distal processes remain required.",
+    "moffatt_2026_gse288185_metadata_conflict": "External multi-species TDP-43 neurite localization study (Moffatt et al. 2026, EMBO J, PMID:41398473, GSE288185, 86 total GSMs) spans 74 mouse CAD/N2A libraries plus a 12-sample (n=3/arm) Human iPS motor neuron sub-series (GSM8760928-GSM8760939) whose live NCBI GEO '!Sample_organism_ch1' field is mis-tagged 'Mus musculus' (taxid 10090); kept strictly as a cited literature comparator outside datasets_manifest.csv.",
+    "non_promoted_offportfolio_candidates": "Three external off-portfolio hypotheses were evaluated on CarbonALS SHA-256-locked datasets and held off-portfolio (0 additions): (1) HP1BP3 (Shiga 2012 PMID:22900096 validated TDP-43-KD splicing in HeLa/SH-SY5Y cells while human tissue tested POLDIP3; gnomAD v4.1 pLI=1.000, LOEUF=0.320 reflects strong LoF constraint rather than negative evidence; held on null Hop 2026 exome P=0.225, splice-blind NYGC 3-region bulk null MTC +0.103 p=0.0543 / CSC -0.003 p=0.929 / LSC +0.036 p=0.265, Spillman C9-FTD Syn -0.147 p=0.584 and opposite Hom +0.403 p=0.0314, and absence of human ALS CNS protein or splicing confirmation); (2) CSF CTSS-CST3 / CTSS-CTSZ (total-peptide tryptic Trautwig DIA HC3 null +0.092 p=0.208 and +0.071 p=0.343 vs CHI3L1 +0.647 p=3.25e-5; NEALS longitudinal PXD035026 CTSS-CST3 ICC=0.6953 vs CHI3L1 ICC=0.9027; Hop 2026 CTSS P=0.0494, CST3 P=0.346, CTSZ P=0.499; Spillman syn/hom null p=0.179-0.994; protease activity unmeasured); (3) CSF LDHA-LDHB (Trautwig DIA +0.228 [+0.107, +0.348] p=0.000283 with LDHA +0.483 and LDHB +0.255 surviving HBA1/HBB/CA1/ALB adjustment [ALS +0.223 to +0.232, p<=0.00033], Nakamura 2024 PMID:39624674 context, and distinct from Tendulkar 2026 PMID:41996350 genetic/tissue LDHB loss-of-function biology; shows poor within-patient longitudinal repeatability in NEALS DDA PXD035026 with intraclass correlation ICC=0.0081 [LDHA ICC=0.0554 vs LDHB ICC=0.7006] across 14 patients/54 visits, unlinked to HBA1/HBB hemolysis [r=-0.016/+0.024] or linear visit-order slope [r=-0.080 p=0.567], plus Hop 2026 null LDHA P=0.991, LDHB P=0.351).",
+    "frozen_v15_update_superseded": "Historical v1.5.0 Living Research Log entry UPD-2026-11-27-02 and frozen pre-living ledgers remain unchanged; earlier Dargan 5-vs-11 neurite values (-0.384 / -0.784) are superseded prospectively by UPD-2026-12-12-09 and refreshed active EALS-054/055 records."
+  },
+  "citations_verified": [
+    {
+      "pmid": "22900096",
+      "first_author": "Shiga A",
+      "year": 2012,
+      "journal": "PLoS One",
+      "title": "Alteration of POLDIP3 splicing associated with loss of function of TDP-43 in tissues affected with ALS.",
+      "doi": "10.1371/journal.pone.0043120",
+      "retracted": false
+    },
+    {
+      "pmid": "35197628",
+      "first_author": "Brown AL",
+      "year": 2022,
+      "journal": "Nature",
+      "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A.",
+      "doi": "10.1038/s41586-022-04436-3",
+      "retracted": false
+    },
+    {
+      "pmid": "37646115",
+      "first_author": "Vu L",
+      "year": 2023,
+      "journal": "Ann Clin Transl Neurol",
+      "title": "Proteomics and mathematical modeling of longitudinal CSF differentiates fast versus slow ALS progression.",
+      "doi": "10.1002/acn3.51890",
+      "retracted": false
+    },
+    {
+      "pmid": "39624674",
+      "first_author": "Nakamura K",
+      "year": 2024,
+      "journal": "Front Neurol",
+      "title": "Neuroinflammation and glycosylation-related cerebrospinal fluid proteins for predicting functional decline in amyotrophic lateral sclerosis: a proteomic study.",
+      "doi": "10.3389/fneur.2024.1418320",
+      "retracted": false
+    },
+    {
+      "pmid": "40375307",
+      "first_author": "Trautwig AN",
+      "year": 2025,
+      "journal": "Mol Neurodegener",
+      "title": "Network analysis of the cerebrospinal fluid proteome reveals shared and unique differences between sporadic and familial forms of amyotrophic lateral sclerosis.",
+      "doi": "10.1186/s13024-025-00838-9",
+      "retracted": false
+    },
+    {
+      "pmid": "40737092",
+      "first_author": "Dargan R",
+      "year": 2025,
+      "journal": "Nucleic Acids Res",
+      "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown.",
+      "doi": "10.1093/nar/gkaf709",
+      "retracted": false
+    },
+    {
+      "pmid": "41398473",
+      "first_author": "Moffatt C",
+      "year": 2026,
+      "journal": "EMBO J",
+      "title": "TDP-43 directly inhibits mRNA accumulation in neurites through modulation of mRNA stability.",
+      "doi": "10.1038/s44318-025-00653-4",
+      "retracted": false
+    },
+    {
+      "pmid": "41917433",
+      "first_author": "Hop PJ",
+      "year": 2026,
+      "journal": "Nat Genet",
+      "title": "Large-scale exome analyses reveal new rare variant contributions in amyotrophic lateral sclerosis.",
+      "doi": "10.1038/s41588-026-02535-9",
+      "retracted": false
+    },
+    {
+      "pmid": "41996350",
+      "first_author": "Tendulkar S",
+      "year": 2026,
+      "journal": "PLoS One",
+      "title": "Dysregulated lactate metabolism synergizes with ALS genetic risk factors to accelerate motor decline.",
+      "doi": "10.1371/journal.pone.0347135",
+      "retracted": false
+    }
+  ]
+}

@@ -859,7 +859,7 @@ def upsert_verified_citations_lock(
     lock_obj = json.loads(lock_fp.read_text(encoding="utf-8"))
     pmids_map: dict[str, dict[str, Any]] = dict(lock_obj.get("pmids") or {})
     dois_map: dict[str, dict[str, Any]] = dict(lock_obj.get("dois") or {})
-    existing_doi_lower = {k.lower() for k in dois_map}
+    existing_doi_lower = {k.lower(): k for k in dois_map}
 
     resolved = resolve_live_citations(
         keys,
@@ -907,17 +907,33 @@ def upsert_verified_citations_lock(
                 ep_s = str(ep).strip()
                 if ep_s and ep_s not in pmids_map and ep_s not in erratum_detected:
                     erratum_detected.append(ep_s)
-            if doi_val and doi_val.lower() not in existing_doi_lower:
-                dois_map[doi_val] = {
-                    "doi": doi_val,
-                    "pmid": pid,
-                    "title": entry["title"],
-                    "first_author": entry["first_author"],
-                    "year": yr_int,
-                    "verified_via": verified_via,
-                }
-                existing_doi_lower.add(doi_val.lower())
-                added_dois.append(doi_val)
+            if doi_val:
+                doi_low = doi_val.lower()
+                if doi_low not in existing_doi_lower:
+                    dois_map[doi_val] = {
+                        "doi": doi_val,
+                        "pmid": pid,
+                        "title": entry["title"],
+                        "first_author": entry["first_author"],
+                        "year": yr_int,
+                        "verified_via": verified_via,
+                    }
+                    existing_doi_lower[doi_low] = doi_val
+                    added_dois.append(doi_val)
+                else:
+                    ex_key = existing_doi_lower[doi_low]
+                    ex_rec = dict(dois_map.get(ex_key) or {})
+                    if not ex_rec.get("pmid"):
+                        ex_rec["pmid"] = pid
+                    if not ex_rec.get("doi"):
+                        ex_rec["doi"] = ex_key
+                    if not ex_rec.get("title") and entry["title"]:
+                        ex_rec["title"] = entry["title"]
+                    if not ex_rec.get("first_author") and entry["first_author"]:
+                        ex_rec["first_author"] = entry["first_author"]
+                    if not ex_rec.get("year") and yr_int is not None:
+                        ex_rec["year"] = yr_int
+                    dois_map[ex_key] = ex_rec
         elif key.startswith("DOI:"):
             doi_val = str(rec.get("doi") or key.split(":", 1)[1]).strip()
             pubdate = str(rec.get("pubdate") or "").strip()
@@ -925,7 +941,7 @@ def upsert_verified_citations_lock(
             yr_int = int(m_yr.group(0)) if m_yr else None
             if doi_val.lower() not in existing_doi_lower:
                 added_dois.append(doi_val)
-                existing_doi_lower.add(doi_val.lower())
+                existing_doi_lower[doi_val.lower()] = doi_val
             dois_map[doi_val] = {
                 "doi": doi_val,
                 "title": str(rec.get("title") or "").strip(),

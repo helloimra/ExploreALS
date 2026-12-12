@@ -160,7 +160,7 @@ def main() -> None:
     txt = json.dumps(out, indent=2, allow_nan=False)
     assert not SEQ_GUARD_RE.search(txt), "Biosecurity sequence guard failed on RUN-P4-006 JSON!"
     OUT_FP.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FP.write_text(txt, encoding="utf-8")
+    OUT_FP.write_text(txt + "\n", encoding="utf-8", newline="\n")
     print(f"RUN-P4-006 OK -> {OUT_FP.relative_to(ROOT).as_posix()} ({len(txt):,} bytes)")
 
 

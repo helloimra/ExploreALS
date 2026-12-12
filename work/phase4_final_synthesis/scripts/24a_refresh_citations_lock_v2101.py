@@ -1,7 +1,7 @@
 """Idempotently refresh schemas/verified_citations_lock.json to v2.10.1.
 
 Locks the 17 net-new live-verified PubMed records surfaced by the independent
-ExploreALS-audit-2026-12-11 verification (16 primary articles + 1 published
+December 2026 scientific review verification (16 primary articles + 1 published
 publisher correction PMID:37698628 for Aly et al. 2023; 0 retractions).
 """
 from __future__ import annotations

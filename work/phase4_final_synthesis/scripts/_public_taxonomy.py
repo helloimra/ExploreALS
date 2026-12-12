@@ -169,8 +169,8 @@ def deaudit_prose(txt: str) -> str:
     s = re.sub(r"(^|[.;:]\s+)Audit\s+(?=[A-Z0-9])", r"\1Evaluate ", s)
     s = re.sub(r"\band\s+audit\s+(?=[A-Za-z0-9])", "and evaluate ", s)
     s = re.sub(r";\s+audit\s+(?=[A-Za-z0-9])", "; evaluate ", s)
-    s = re.sub(r"\bAudited\b", "Verified", s)
-    s = re.sub(r"\baudited\b", "verified", s)
+    s = re.sub(r"\bAudited\b", "Evaluated", s)
+    s = re.sub(r"\baudited\b", "evaluated", s)
     s = re.sub(r"\bAuditing\b", "Inspecting", s)
     s = re.sub(r"\bauditing\b", "inspecting", s)
     s = re.sub(r"\bAudits\b", "Reviews", s)
@@ -544,6 +544,12 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
          "the >30% Munc13-1 protein recovery threshold cited in Keuss et al."),
         ("18/21-nt 2'-O-MOE ASOs [~35.8% splicing / ~62.2% protein, Fig. 4c-e p=0.052]",
          "18- and 21-nt 2'-O-MOE ASOs (>90% splicing / 30-50% protein in Fig. 3; Fig. 4d VGlut1 autaptic spinal motor-neuron evoked currents 44-110% of control; Fig. 4e cortical optical release probability p=0.052; active synapse number and dendritic synapse density unrescued)"),
+        ("Dargan 2025 neurite -0.3841 (Welch p=0.00417, PMID:40737092)",
+         "Dargan 2025 TDP-43 knockdown compartment RNA shift (matched 5 vs. 5 Neurite and 4 vs. 5 Soma DESeq2 normalization excluding failed 541-read TDP43.20: Soma +0.497, p=0.000980 vs. Neurite -0.236, p=0.0792; joint 19-library compartment interaction -0.785, p=2.23e-4; paired 4 vs. 5 chambers -0.805, Welch p=0.00137, attenuating to -0.362 [paired p=0.0741] against TDP-43-responsive nuclear MALAT1/NEAT1 comparators; PMID:40737092)"),
+        ("Dargan 2025 neurite (-0.7840, Welch p=0.000111, PMID:40737092)",
+         "Dargan 2025 TDP-43 knockdown uniform whole-cell RNA depletion (matched 5 vs. 5 Neurite and 4 vs. 5 Soma DESeq2 normalization excluding failed 541-read TDP43.20: Soma -0.787, p=7.09e-7; Neurite -0.685, p=0.000499; compartment interaction +0.076, p=0.356; PMID:40737092)"),
+        ("+ Dargan neurite (Spiteri PXD062542",
+         "+ Dargan soma/neurite (Spiteri PXD062542"),
     )
     for old, new in swaps:
         s = s.replace(old, new)

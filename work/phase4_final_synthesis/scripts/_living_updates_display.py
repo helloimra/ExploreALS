@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (110 rows, 26 releases).
+"""Clean display projection for Living Research Log entries (111 rows, 27 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.10.2",
+        "dt": "2026-12-12",
+        "scope": "REGISTRY_GATE",
+        "badge": "NADSYN1/CYFIP2 Fix · 111 Log",
+        "summary": "Re-analyzed matched TDP-43 knockdown compartment libraries in Dargan et al. 2025 (GSE299341; 5 vs. 5 Neurite, 4 vs. 5 Soma excluding 541-read TDP43.20; DESeq2 median-of-ratios excluding mitochondrial, ribosomal, MALAT1, and NEAT1 genes) plus paired Boyden-chamber (4 vs. 5) sensitivity. Updated active EALS-054 (NADSYN1) and EALS-055 (CYFIP2) summaries plus three contrast checksums while keeping all historical ledgers unchanged. Locked 3 net-new verified PMIDs plus 3 legacy PMID-record DOI backfills (989 PMIDs, 861 DOIs, 233 NCTs; 0 retractions), keeping Moffatt 2026 (PMID:41398473, GSE288185: 74 mouse CAD/N2A plus 12 human iPS MN GSM8760928-GSM8760939 mis-tagged Mus musculus) as a cited comparator. Evaluated three external off-portfolio leads (HP1BP3, CSF CTSS-CST3/CTSZ, and CSF LDHA-LDHB) and held all three off-portfolio with zero shifts across all 58 hypotheses (UPD-2026-12-12-09).",
+        "bullets": [
+            "Matched-control Dargan GSE299341 compartment reanalysis (EALS-054/055/040/041): Removing pooled hnRNPA1 controls and 541-read Soma library TDP43.20 resolves NADSYN1 (EALS-054) as somatic RNA accumulation (+0.497, p=0.000980; matching Brown 2022 bulk +0.481) with non-significant Neurite change (-0.236, p=0.0792). Its aligned joint 19-library robust-SE (HC3) compartment interaction is -0.785 (p=2.23e-4; paired 4 vs. 5 Boyden chambers -0.805, Welch p=0.00137), attenuating to -0.362 (paired p=0.0741) against TDP-43-responsive nuclear MALAT1/NEAT1 comparators, alongside neurite-over-soma interactions on ELK1 (+0.839, p=1.05e-6) and TRAPPC12 (-0.400, p=0.0104). By contrast, CYFIP2 (EALS-055) shows uniform whole-cell RNA depletion (Soma -0.787, p=7.09e-7; Neurite -0.685, p=0.000499; interaction +0.076, p=0.356; NADSYN1 minus CYFIP2 -0.861, 95% CI -1.329 to -0.393, p=0.00136, paired -0.876, p=0.00330).",
+            "Off-portfolio negative evaluations (0 additions): HP1BP3 (Shiga 2012 cell-line splicing; constrained gnomAD v4.1 pLI=1.000, LOEUF=0.320) was held on null Hop 2026 (P=0.225), splice-blind NYGC bulk (p=0.054-0.929), and Spillman synaptosomes (p=0.584; homogenate +0.403, p=0.0314). Total-peptide CSF CTSS-CST3/CTSZ was null in Trautwig DIA (+0.092, p=0.208; +0.071, p=0.343 vs. CHI3L1 +0.647, p=3.25e-5; Hop P=0.049-0.499; protease activity unmeasured). CSF LDHA-LDHB rose in Trautwig (+0.228, p=0.000283, surviving hemolysis and albumin adjustment; Hop P=0.351-0.991; distinct from Tendulkar 2026 genetic LDHB loss-of-function) but showed poor within-patient longitudinal repeatability in NEALS PXD035026 (intraclass correlation ICC=0.0081 across 14 patients, 54 visits vs. LDHB 0.7006, CHI3L1 0.9027; unlinked to hemolysis or visit slope).",
+            "Provenance & citation lock: Recomputed the NADSYN1/CYFIP2 replication dataset, refreshed three contrast checksums, and locked 3 net-new PMIDs (22900096, 41398473, 41996350) plus 3 legacy PMID-record DOI backfills (already indexed in top-level DOIs) to 989 PMIDs, 861 DOIs, and 233 NCTs (0 retractions). All 58 candidate verdicts, tiers, ranks, hurdles, and historical ledgers remain unchanged.",
+        ],
+    },
     {
         "tag": "v2.10.1",
         "dt": "2026-12-12",
@@ -267,6 +279,17 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-12-09": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Matched-Control Dargan Compartment Reanalysis (NADSYN1/CYFIP2) & Off-Portfolio Negative Evaluations",
+        "dlt": ["NADSYN1 Soma +0.50", "CYFIP2 -0.79/-0.68", "989 PMIDs · 0 Shifts"],
+        "tk": "Matched Dargan GSE299341 TDP-43 knockdown libraries resolve NADSYN1 (EALS-054) as somatic RNA accumulation (+0.497; Neurite -0.236, non-significant; interaction -0.785), diverging from uniform CYFIP2 (EALS-055) depletion (Soma -0.787, Neurite -0.685; NADSYN1 minus CYFIP2 -0.861). Refreshes three contrast checksums, locks 3 new PMIDs (989 total), and holds HP1BP3, CTSS-CST3/CTSZ, and LDHA-LDHB off-portfolio.",
+        "plbl": "Prior Pooled-Control Dargan Contrasts & Off-Portfolio Candidate Leads",
+        "sv": [
+            "Matched-Control Dargan GSE299341 Compartment Reanalysis (NADSYN1, CYFIP2, ELK1 & TRAPPC12)",
+            "Off-Portfolio Negative Evaluations (HP1BP3, CSF CTSS-CST3/CTSZ & LDHA-LDHB)",
+        ],
+    },
     "UPD-2026-12-12-08": {
         "sc": "REGISTRY_GATE",
         "shdr": "Independent Review Fixes: UNC13A Monograph, MIROCALS Overlap, 78 New CIs & Synaptosome Checks",

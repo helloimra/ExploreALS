@@ -1,0 +1,118 @@
+{
+  "PMID:22900096": {
+    "pmid": "22900096",
+    "doi": "10.1371/journal.pone.0043120",
+    "pmcid": "PMC3416794",
+    "title": "Alteration of POLDIP3 splicing associated with loss of function of TDP-43 in tissues affected with ALS.",
+    "first_author": "Shiga A",
+    "senior_author": "Onodera O",
+    "journal": "PLoS One",
+    "pubdate": "2012",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41398473": {
+    "pmid": "41398473",
+    "doi": "10.1038/s44318-025-00653-4",
+    "pmcid": "PMC12864922",
+    "title": "TDP-43 directly inhibits mRNA accumulation in neurites through modulation of mRNA stability.",
+    "first_author": "Moffatt C",
+    "senior_author": "Taliaferro JM",
+    "journal": "EMBO J",
+    "pubdate": "2026 Feb",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41996350": {
+    "pmid": "41996350",
+    "doi": "10.1371/journal.pone.0347135",
+    "pmcid": "PMC13089715",
+    "title": "Dysregulated lactate metabolism synergizes with ALS genetic risk factors to accelerate motor decline.",
+    "first_author": "Tendulkar S",
+    "senior_author": "DiAntonio A",
+    "journal": "PLoS One",
+    "pubdate": "2026",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35197628": {
+    "pmid": "35197628",
+    "doi": "10.1038/s41586-022-04436-3",
+    "pmcid": "PMC8891020",
+    "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A.",
+    "first_author": "Brown AL",
+    "senior_author": "Fratta P",
+    "journal": "Nature",
+    "pubdate": "2022 Mar",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "38890465"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40737092": {
+    "pmid": "40737092",
+    "doi": "10.1093/nar/gkaf709",
+    "pmcid": "PMC12309387",
+    "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown.",
+    "first_author": "Dargan R",
+    "senior_author": "Ryan VH",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2025 Jul 19",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Intramural",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37646115": {
+    "pmid": "37646115",
+    "doi": "10.1002/acn3.51890",
+    "pmcid": "PMC10647001",
+    "title": "Proteomics and mathematical modeling of longitudinal CSF differentiates fast versus slow ALS progression.",
+    "first_author": "Vu L",
+    "senior_author": "Bowser R",
+    "journal": "Ann Clin Transl Neurol",
+    "pubdate": "2023 Nov",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

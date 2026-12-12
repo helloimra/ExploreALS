@@ -333,7 +333,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Reciprocal CYFIP1", "+0.929 iN · +0.264 FTLD cortex"),
         ],
         "proves_bullets": [
-            ("Multi-Cohort Translational & Protein Depletion", "Severe Brown Ribo-seq loss (-1.374; PMID:35197628) replicates at the protein level in Kozareva iNeurons (-0.468, adj. p=0.020) and Miedema FTLD-TDP-C cortex (-0.360, q=3.02e-8), plus Dargan neurite RNA (-0.784)."),
+            ("Multi-Cohort Translational & Protein Depletion", "Severe Brown Ribo-seq loss (-1.374; PMID:35197628) replicates in Kozareva iNeurons (-0.468, adj. p=0.020) and Miedema FTLD-TDP-C cortex (-0.360, q=3.02e-8), alongside uniform Dargan whole-cell RNA depletion (Soma -0.787, Neurite -0.685)."),
             ("Spinal Ventral-Horn Spatial & Bulk Cord Loss", "NYGC lumbar ventral-horn Visium (-0.719, q=0.0083; neuron-adjusted -0.345, p=0.018) and bulk spinal OLS (-0.128, adj. p=0.0022) confirm human cord depletion, with zero chemical-SSO patents."),
         ],
         "disproves_bullets": [
