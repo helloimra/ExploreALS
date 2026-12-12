@@ -1,6 +1,8 @@
 """Build sanitized JSON payloads (DATA_RUNS [8 Flagship + 57 Runs], DATA_DATASETS [46], DATA_FORMULAS [212], DATA_OVERLAP [14]) for Tab 4."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import re
 
 from _public_taxonomy import polish_evergreen_prose, sanitize_public_prose
@@ -159,6 +161,12 @@ def build_replication_payloads(
         }
         for d in ds_rows
     ]
+    _bf_fp = Path(__file__).resolve().parents[1] / "outputs" / "v2101_verified_se_ci_backfill.json"
+    _uir_map = (
+        json.loads(_bf_fp.read_text(encoding="utf-8")).get("uncertainty_reason_when_blank", {})
+        if _bf_fp.is_file()
+        else {}
+    )
     js_formulas = [
         {
             "eid": s["evidence_id"],
@@ -177,7 +185,9 @@ def build_replication_payloads(
                 else clean_rep_text(s["model_formula_or_test"])
             ),
             "est": ("17/17 execution-readiness programs verified" if s["evidence_id"] == "EV-P3A-004" else clean_rep_text(s["effect_estimate"])),
-            "ci": clean_rep_text(s["se_or_ci95"]), "up": s["unadjusted_or_primary_nominal_p"],
+            "ci": clean_rep_text(s["se_or_ci95"]),
+            "uir": ("" if s["se_or_ci95"].strip() else clean_rep_text(_uir_map.get(s["evidence_id"], ""))),
+            "up": s["unadjusted_or_primary_nominal_p"],
             "cp": s["covariate_adjusted_nominal_p"], "mp": s["multiplicity_adjusted_p"],
             "mfam": s["multiple_testing_family"], "excl": clean_rep_text(s["missingness_or_exclusion_rule"]),
             "ovl": s["overlap_group_id"], "anc": s["anchor_type"], "arel": s["anchor_relpath"], "sha": s["sha64"],

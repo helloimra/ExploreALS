@@ -188,7 +188,8 @@ def collect_pack_c_summary(root: Path) -> dict[str, Any]:
         r = el.load_expansion_pseudobulk(cohort, ct, genes=["NADSYN1", "CYFIP2", "AKR1B1", "CGAS"])
         pb_checks[key] = {"n_als": r.get("n_als"), "n_ctrl": r.get("n_ctrl"), "stats": r.get("stats", {})}
 
-    cal_df = pd.read_csv(p5_out / "phase3" / "phase3_calibration_53_benchmark.csv")
+    cal_pub = root / "work" / "phase4_final_synthesis" / "outputs" / "phase3_calibration_53_benchmark.csv"
+    cal_df = pd.read_csv(cal_pub if cal_pub.is_file() else (p5_out / "phase3" / "phase3_calibration_53_benchmark.csv"))
     n_drop_total = int((cal_df["v14_decision"] == "DROP").sum())
     n_drop_pass = int(((cal_df["v14_decision"] == "DROP") & (cal_df["qualifies_gate"] == True)).sum())  # noqa: E712
     t24 = pd.read_csv(p5_out / "phase2_track24_biofluid_proteomics.csv")

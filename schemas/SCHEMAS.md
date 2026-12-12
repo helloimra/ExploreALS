@@ -1,6 +1,6 @@
-# ExploreALS v2.10.0 Registry & Provenance Lock Schemas
+# ExploreALS v2.10.1 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.10.0` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.10.1` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:

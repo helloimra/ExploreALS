@@ -1,0 +1,19 @@
+{
+  "benchmark_file": "work/phase4_final_synthesis/outputs/phase3_calibration_53_benchmark.csv",
+  "benchmark_sha256": "9a300780a5940684c0c3128374d0ea27bad948b17e03f5143f6efb22bec0f296",
+  "rule_version": "phase3_v2_calibration_lock (frozen against ExploreALS v1.4 53-candidate portfolio; 12_phase3_calibrate_and_rank_shortlist.py)",
+  "per_gene_rule_definition": "Each individual gene qualifies_novel_gate if (~compensatory_survival_flag AND ~is_debris) AND (((n_orthogonal_funnels >= 2 AND has_primary_anchor [F1/F2/F3_strict]) OR (n_non_pbmc_funnels >= 2 AND f3_eff AND pass_F5_crispr) OR (n_orthogonal_funnels >= 3)) OR one of 4 strict single-funnel high-prior bypasses: (1) bypass_F1_exome_bonf [Hop 2026 exome Bonferroni p < 2.89e-6], (2) bypass_F1_indep_smr [non-LD SMR p < 1e-6], (3) bypass_F2_cryptic_prot [>=3 TDP-43 cryptic events + postmortem + human iNeuron protein log2FC <= -0.75, padj < 0.05], or (4) bypass_F3_presympt_cns [pre-symptomatic CNS-expressed Olink protein]). Broad funnel presence in funnels_hit (e.g., F2 in-frame KCNQ2 without -0.75 whole-protein drop, or F4 single-cohort survival) does not trigger a single-funnel bypass.",
+  "candidate_multigene_aggregation": "Candidate rows with multiple semicolon-delimited primary_genes aggregate per-gene booleans as: n_funnels = max(per-gene n_orthogonal_funnels), funnels_hit = union(per-gene funnels), compensatory_flag = any(per-gene compensatory_survival_flag), qualifies_gate = any(per-gene qualifies_novel_gate). This explains three multi-gene rows: EALS-017 (CHIT1;GPNMB;CHI3L1;CHI3L2) has CHIT1 and CHI3L1 blocked as compensatory (qualifies_novel_gate=False) while GPNMB passes F3+F4 unflagged (yielding candidate-level any(compensatory_flag)=True AND any(qualifies_gate)=True); EALS-015 (SCFD1;G2E3) has max per-gene n_funnels=3 vs union F1+F2+F3+F5; and EALS-029 (FNTA;FNTB, DROP) has FNTA=F5 and FNTB=F4 (each 1 funnel -> max n_funnels=1, union F4+F5, qualifies_gate=False).",
+  "n_candidates_evaluated": 53,
+  "n_drop_evaluated": 16,
+  "n_drop_qualifying_novel_gate": 0,
+  "n_core_evaluated": 4,
+  "n_core_passing_novel_gate": 2,
+  "core_passing": [
+    "UNC13A Cryptic-Exon Steric SSO",
+    "STMN2 Cryptic-Exon-2a Steric SSO"
+  ],
+  "paired_sensitivity_note": "2/4 (50%) KEEP_CORE leads (UNC13A, STMN2) pass the strict novel gate (and 3/3 cryptic-splice core controls UNC13A, STMN2, KCNQ2 pass F2); EALS-006 (KCNQ2) is an in-frame exon skip without -0.75 whole-protein depletion and EALS-030 (SARM1) acts via rare gain-of-function activation outside exome-LoF/SMR.",
+  "illustrative_one_sided_95_upper_bound_if_iid": 0.17075,
+  "statistical_interpretation_boundary": "Historical sanity check on 16 prior excluded regimens (0/16 qualifying) paired with 2/4 (50%) KEEP_CORE sensitivity. Even under an illustrative i.i.d. binomial assumption, 0/16 permits a one-sided 95% upper bound of 17.1%, and the selected historical exclusions do not constitute a prospectively calibrated false-positive rate."
+}

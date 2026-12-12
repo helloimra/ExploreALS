@@ -454,6 +454,14 @@
       "title": "Recommendations for reproducibility of cerebrospinal fluid extracellular vesicle studies.",
       "year": 2024
     },
+    "10.1002/jev2.12459": {
+      "doi": "10.1002/jev2.12459",
+      "pmid": "38868956",
+      "title": "Single-extracellular vesicle (EV) analyses validate the use of L1 Cell Adhesion Molecule (L1CAM) as a reliable biomarker of neuron-derived EVs.",
+      "first_author": "Nogueras-Ortiz CJ",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1002/jimd.12274": {
       "title": "AICA-ribosiduria due to ATIC deficiency: Delineation of the phenotype with three novel cases, and long-term update on the first case.",
       "type": "journal-article"
@@ -535,6 +543,14 @@
       "source": "pubmed_efetch_cp4_v2",
       "title": "Survival Benefit and Treatment Patterns of Edaravone-Treated People With Amyotrophic Lateral Sclerosis in the ALS/MND Natural History Consortium.",
       "year": "2026"
+    },
+    "10.1002/mus.880161109": {
+      "doi": "10.1002/mus.880161109",
+      "pmid": "8105377",
+      "title": "Neuromuscular transmission in amyotrophic lateral sclerosis.",
+      "first_author": "Maselli RA",
+      "year": 1993,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1002/path.5846": {
       "doi": "10.1002/path.5846",
@@ -619,6 +635,22 @@
       "journal": "Acta Neuropathol",
       "title": "Transcriptome-pathology correlation identifies interplay between TDP-43 and the expression of its kinase CK1E in sporadic ALS.",
       "year": 2018
+    },
+    "10.1007/s00401-023-02611-y": {
+      "doi": "10.1007/s00401-023-02611-y",
+      "pmid": "37488208",
+      "title": "Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+      "first_author": "Aly A",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2101"
+    },
+    "10.1007/s00401-023-02630-9": {
+      "doi": "10.1007/s00401-023-02630-9",
+      "pmid": "37698628",
+      "title": "Correction to: Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+      "first_author": "Aly A",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1007/s00401-024-02688-z": {
       "title": "Neuronal STING activation in amyotrophic lateral sclerosis and frontotemporal dementia.",
@@ -740,6 +772,14 @@
       "journal": "Mol Neurobiol",
       "title": "Chronically Low NMNAT2 Expression Causes Sub-lethal SARM1 Activation and Altered Response to Nicotinamide Riboside in Axons.",
       "year": 2025
+    },
+    "10.1007/s12035-025-04909-2": {
+      "doi": "10.1007/s12035-025-04909-2",
+      "pmid": "40210837",
+      "title": "Most L1CAM Is not Associated with Extracellular Vesicles in Human Biofluids and iPSC-Derived Neurons.",
+      "first_author": "Kadam V",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1007/s12035-025-05393-4": {
       "journal": "Mol Neurobiol",
@@ -2375,6 +2415,14 @@
       "title": "De novo design of protein condensation inhibitors by targeting an allosteric site of cGAS.",
       "year": 2025
     },
+    "10.1038/s41467-025-62482-7": {
+      "doi": "10.1038/s41467-025-62482-7",
+      "pmid": "40753166",
+      "title": "Sporadic ALS induced pluripotent stem cell derived neurons reveal hallmarks of TDP-43 loss of function.",
+      "first_author": "Rothstein JD",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1038/s41467-025-63031-y": {
       "journal": "Nat Commun",
       "title": "Investigational eIF2B activator DNL343 modulates the integrated stress response in preclinical models of TDP-43 pathology and individuals with ALS in a randomized clinical trial.",
@@ -2538,6 +2586,14 @@
       "journal": "Nature",
       "title": "Plasma proteomic associations with genetics and health in the UK Biobank.",
       "year": "2023"
+    },
+    "10.1038/s41586-024-07042-7": {
+      "doi": "10.1038/s41586-024-07042-7",
+      "pmid": "38355792",
+      "title": "A model of human neural networks reveals NPTX2 pathology in ALS and FTLD.",
+      "first_author": "Hruska-Plochan M",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1038/s41586-024-07577-9": {
       "doi": "10.1038/s41586-024-07577-9",
@@ -2722,6 +2778,14 @@
       "title": "Persistent and compartmentalized T cell immunity in ALS.",
       "year": 2026
     },
+    "10.1038/s41592-021-01174-8": {
+      "doi": "10.1038/s41592-021-01174-8",
+      "pmid": "34092791",
+      "title": "L1CAM is not associated with extracellular vesicles in human cerebrospinal fluid or plasma.",
+      "first_author": "Norman M",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1038/s41593-018-0293-z": {
       "title": "Premature polyadenylation-mediated loss of stathmin-2 is a hallmark of TDP-43-dependent neurodegeneration",
       "type": "journal-article"
@@ -2799,6 +2863,14 @@
     "10.1038/s41593-025-02050-w": {
       "title": "TDP-43 loss induces cryptic polyadenylation in ALS/FTD",
       "type": "journal-article"
+    },
+    "10.1038/s41593-025-02062-6": {
+      "doi": "10.1038/s41593-025-02062-6",
+      "pmid": "41044342",
+      "title": "Muscle-derived miR-126 regulates TDP-43 axonal local synthesis and NMJ integrity in ALS models.",
+      "first_author": "Ionescu A",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1038/s41593-025-02096-w": {
       "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD",
@@ -2956,6 +3028,14 @@
       "title": "Long-read RNA sequencing unveils a novel cryptic exon in MNAT1 along with its full-length transcript structure in TDP-43 proteinopathy.",
       "year": "2025"
     },
+    "10.1038/s42003-026-09787-5": {
+      "doi": "10.1038/s42003-026-09787-5",
+      "pmid": "41807755",
+      "title": "Fructose-2,6-bisphosphate restores TDP-43 pathology-driven genome repair deficiency in motor neuron diseases.",
+      "first_author": "Chakraborty A",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1038/s42003-026-10832-6": {
       "first_author": "Chan TK",
       "journal": "Communications Biology",
@@ -2989,6 +3069,14 @@
       "journal": "Commun Med (Lond)",
       "title": "Optimising patient centred drug development to realise impact.",
       "year": 2026
+    },
+    "10.1038/s44318-025-00506-0": {
+      "doi": "10.1038/s44318-025-00506-0",
+      "pmid": "40707625",
+      "title": "ALS-associated RNA-binding proteins promote UNC13A transcription through REST downregulation.",
+      "first_author": "Watanabe Y",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1038/s44319-026-00953-8": {
       "title": "TBK1 eliminates aggregation-prone monomeric TDP-43 through an IFNβ-immunoproteasome pathway in ALS models.",
@@ -3516,6 +3604,14 @@
       "title": "Clinical and biochemical characterization of amyotrophic lateral sclerosis in a CHCHD10 R15L family.",
       "year": 2026
     },
+    "10.1093/brain/awag222": {
+      "doi": "10.1093/brain/awag222",
+      "pmid": "42343570",
+      "title": "STMN2 protein depletion via translation deficits and stress granules in amyotrophic lateral sclerosis.",
+      "first_author": "Ellis BCS",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1093/brain/awag378": {
       "first_author": "Zhang J",
       "journal": "Brain",
@@ -3569,6 +3665,14 @@
       "journal": "Brain communications",
       "title": "Colchicine treatment in amyotrophic lateral sclerosis: safety, biological and clinical effects in a randomized clinical trial.",
       "year": "2024"
+    },
+    "10.1093/braincomms/fcag247": {
+      "doi": "10.1093/braincomms/fcag247",
+      "pmid": "42404435",
+      "title": "Value of synaptic proteins as biomarkers in amyotrophic lateral sclerosis.",
+      "first_author": "Hobin F",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.1093/cercor/bhv218": {
       "doi": "10.1093/cercor/bhv218",
@@ -4122,6 +4226,14 @@
       "title": "Nuclear accumulation of CHMP7 initiates nuclear pore complex injury and subsequent TDP-43 dysfunction in sporadic and familial ALS.",
       "year": "2021"
     },
+    "10.1126/scitranslmed.adf0141": {
+      "doi": "10.1126/scitranslmed.adf0141",
+      "pmid": "36989373",
+      "title": "The neuronal pentraxin Nptx2 regulates complement activity and restrains microglia-mediated synapse loss in neurodegeneration.",
+      "first_author": "Zhou J",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1126/scitranslmed.adg7162": {
       "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD",
       "type": "journal-article"
@@ -4581,6 +4693,14 @@
       "title": "Disentangling the Roles of RIM and Munc13 in Synaptic Vesicle Localization and Neurotransmission.",
       "year": 2020
     },
+    "10.1523/JNEUROSCI.1981-10.2010": {
+      "doi": "10.1523/JNEUROSCI.1981-10.2010",
+      "pmid": "20926649",
+      "title": "Transcriptional control of KCNQ channel genes and the regulation of neuronal excitability.",
+      "first_author": "Mucha M",
+      "year": 2010,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "10.1523/eneuro.0061-22.2022": {
       "title": "Pathogenic Mutation of TDP-43 Impairs RNA Processing in a Cell Type-Specific Manner.",
       "type": "journal-article"
@@ -4761,6 +4881,14 @@
       "journal": "Front Genet",
       "title": "Loss-of-function variant in the LRR domain of SLITRK2 implicated in a neurodevelopmental disorder.",
       "year": "2023"
+    },
+    "10.3389/fimmu.2020.599771": {
+      "doi": "10.3389/fimmu.2020.599771",
+      "pmid": "33628204",
+      "title": "Identification of Neuronal Pentraxins as Synaptic Binding Partners of C1q and the Involvement of NP1 in Synaptic Pruning in Adult Mice.",
+      "first_author": "Kovács RÁ",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.3389/fimmu.2024.1508974": {
       "first_author": "Zucchi E",
@@ -5312,6 +5440,14 @@
     "10.7554/eLife.62021": {
       "title": "Structural basis for SARM1 inhibition and activation under energetic stress.",
       "type": "journal-article"
+    },
+    "10.7554/eLife.67261": {
+      "doi": "10.7554/eLife.67261",
+      "pmid": "34543184",
+      "title": "Synaptotagmin 7 is targeted to the axonal plasma membrane through γ-secretase processing to promote synaptic vesicle docking in mouse hippocampal neurons.",
+      "first_author": "Vevea JD",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "10.7554/eLife.67381": {
       "title": "Permeant fluorescent probes visualize the activation of SARM1 and uncover an anti-neurodegenerative drug candidate.",
@@ -9552,6 +9688,18 @@
       "pubdate": "2010 Dec",
       "title": "A pilot trial of memantine and riluzole in ALS: correlation to CSF biomarkers."
     },
+    "20926649": {
+      "pmid": "20926649",
+      "title": "Transcriptional control of KCNQ channel genes and the regulation of neuronal excitability.",
+      "first_author": "Mucha M",
+      "year": 2010,
+      "pubdate": "2010 Oct 06",
+      "journal": "J Neurosci",
+      "doi": "10.1523/JNEUROSCI.1981-10.2010",
+      "pmcid": "PMC3044881",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "20947024": {
       "first_author": "Teplova M",
       "journal": "Structure",
@@ -11622,6 +11770,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "33628204": {
+      "pmid": "33628204",
+      "title": "Identification of Neuronal Pentraxins as Synaptic Binding Partners of C1q and the Involvement of NP1 in Synaptic Pruning in Adult Mice.",
+      "first_author": "Kovács RÁ",
+      "year": 2020,
+      "pubdate": "2020",
+      "journal": "Front Immunol",
+      "doi": "10.3389/fimmu.2020.599771",
+      "pmcid": "PMC7897678",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "33653604": {
       "doi": "10.1016/j.jns.2021.117358",
       "journal": "Journal of the neurological sciences",
@@ -11709,6 +11869,18 @@
       "pmcid": "PMC9309980",
       "pubdate": "2021 Jul",
       "title": "Childhood amyotrophic lateral sclerosis caused by excess sphingolipid synthesis."
+    },
+    "34092791": {
+      "pmid": "34092791",
+      "title": "L1CAM is not associated with extracellular vesicles in human cerebrospinal fluid or plasma.",
+      "first_author": "Norman M",
+      "year": 2021,
+      "pubdate": "2021 Jun",
+      "journal": "Nat Methods",
+      "doi": "10.1038/s41592-021-01174-8",
+      "pmcid": "PMC9075416",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "34099558": {
       "first_author": "Hong Z",
@@ -11807,6 +11979,18 @@
       "pmcid": "PMC8484413",
       "pubdate": "2021 Oct",
       "title": "Selectivity Profile of the Tyrosine Kinase 2 Inhibitor Deucravacitinib Compared with Janus Kinase 1/2/3 Inhibitors."
+    },
+    "34543184": {
+      "pmid": "34543184",
+      "title": "Synaptotagmin 7 is targeted to the axonal plasma membrane through γ-secretase processing to promote synaptic vesicle docking in mouse hippocampal neurons.",
+      "first_author": "Vevea JD",
+      "year": 2021,
+      "pubdate": "2021 Sep 20",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.67261",
+      "pmcid": "PMC8452306",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "34587156": {
       "first_author": "Wallace C",
@@ -12456,6 +12640,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "36989373": {
+      "pmid": "36989373",
+      "title": "The neuronal pentraxin Nptx2 regulates complement activity and restrains microglia-mediated synapse loss in neurodegeneration.",
+      "first_author": "Zhou J",
+      "year": 2023,
+      "pubdate": "2023 Mar 29",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adf0141",
+      "pmcid": "PMC10467038",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "37034095": {
       "doi": "10.3389/fneur.2023.1158366",
       "first_author": "Zhang Q",
@@ -12590,6 +12786,18 @@
       "title": "Nucleocytoplasmic mRNA redistribution accompanies RNA binding protein mislocalization in ALS motor neurons and is restored by VCP ATPase inhibition.",
       "year": "2023"
     },
+    "37488208": {
+      "pmid": "37488208",
+      "title": "Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+      "first_author": "Aly A",
+      "year": 2023,
+      "pubdate": "2023 Sep",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-023-02611-y",
+      "pmcid": "PMC10412488",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "37495038": {
       "first_author": "Yuan Z",
       "journal": "Eur J Pharmacol",
@@ -12678,6 +12886,18 @@
       "journal": "JAMA Neurol",
       "pubdate": "2023 Nov 1",
       "title": "Efficacy and Safety of Ravulizumab, a Complement C5 Inhibitor, in Adults With Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial."
+    },
+    "37698628": {
+      "pmid": "37698628",
+      "title": "Correction to: Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+      "first_author": "Aly A",
+      "year": 2023,
+      "pubdate": "2023 Nov",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-023-02630-9",
+      "pmcid": "PMC10564658",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "37740686": {
       "doi": "10.1080/13543784.2023.2263368",
@@ -12881,6 +13101,18 @@
       "pubdate": "2024 Feb 8",
       "title": "Nicotinamide Phosphoribosyltransferase Positive Allosteric Modulators Attenuate Neuronal Oxidative Stress."
     },
+    "38355792": {
+      "pmid": "38355792",
+      "title": "A model of human neural networks reveals NPTX2 pathology in ALS and FTLD.",
+      "first_author": "Hruska-Plochan M",
+      "year": 2024,
+      "pubdate": "2024 Feb",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-024-07042-7",
+      "pmcid": "PMC10901740",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "38357931": {
       "first_author": "Szot JO",
       "journal": "J Clin Invest",
@@ -13043,6 +13275,18 @@
       "journal": "Nat Commun",
       "pubdate": "2024 Jun 7",
       "title": "Multiomic ALS signatures highlight subclusters and sex differences suggesting the MAPK pathway as therapeutic target."
+    },
+    "38868956": {
+      "pmid": "38868956",
+      "title": "Single-extracellular vesicle (EV) analyses validate the use of L1 Cell Adhesion Molecule (L1CAM) as a reliable biomarker of neuron-derived EVs.",
+      "first_author": "Nogueras-Ortiz CJ",
+      "year": 2024,
+      "pubdate": "2024 Jun",
+      "journal": "J Extracell Vesicles",
+      "doi": "10.1002/jev2.12459",
+      "pmcid": "PMC11170079",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "38890465": {
       "doi": "10.1038/s41586-024-07577-9",
@@ -13667,6 +13911,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "40210837": {
+      "pmid": "40210837",
+      "title": "Most L1CAM Is not Associated with Extracellular Vesicles in Human Biofluids and iPSC-Derived Neurons.",
+      "first_author": "Kadam V",
+      "year": 2025,
+      "pubdate": "2025 Aug",
+      "journal": "Mol Neurobiol",
+      "doi": "10.1007/s12035-025-04909-2",
+      "pmcid": "PMC12289729",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "40219994": {
       "first_author": "Malik AU",
       "journal": "Biochem J",
@@ -13910,6 +14166,18 @@
       "pubdate": "2025",
       "title": "Sirt2 ablation exacerbates Sod1 knockout-induced progeroid phenotype in mice."
     },
+    "40707625": {
+      "pmid": "40707625",
+      "title": "ALS-associated RNA-binding proteins promote UNC13A transcription through REST downregulation.",
+      "first_author": "Watanabe Y",
+      "year": 2025,
+      "pubdate": "2025 Sep",
+      "journal": "EMBO J",
+      "doi": "10.1038/s44318-025-00506-0",
+      "pmcid": "PMC12402202",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "40713859": {
       "first_author": "Miedema SSM",
       "journal": "Acta Neuropathol Commun",
@@ -13933,6 +14201,18 @@
       "journal": "Nucleic Acids Res",
       "pubdate": "2025 Jul 19",
       "title": "Altered mRNA transport and local translation in i3Neurons with RNA-binding protein knockdown."
+    },
+    "40753166": {
+      "pmid": "40753166",
+      "title": "Sporadic ALS induced pluripotent stem cell derived neurons reveal hallmarks of TDP-43 loss of function.",
+      "first_author": "Rothstein JD",
+      "year": 2025,
+      "pubdate": "2025 Aug 02",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-025-62482-7",
+      "pmcid": "PMC12318032",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "40770829": {
       "doi": "10.1111/gtc.70043",
@@ -14142,6 +14422,18 @@
       "journal": "Nature",
       "pubdate": "2025 Nov",
       "title": "Autoimmune response to C9orf72 protein in amyotrophic lateral sclerosis."
+    },
+    "41044342": {
+      "pmid": "41044342",
+      "title": "Muscle-derived miR-126 regulates TDP-43 axonal local synthesis and NMJ integrity in ALS models.",
+      "first_author": "Ionescu A",
+      "year": 2025,
+      "pubdate": "2025 Nov",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-025-02062-6",
+      "pmcid": "PMC12586178",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "41094691": {
       "first_author": "Caggiano C",
@@ -14582,6 +14874,18 @@
       "pubdate": "2026 Nov 4",
       "title": "Cofilin hyperphosphorylation triggers TDP-43 pathology in sporadic amyotrophic lateral sclerosis."
     },
+    "41807755": {
+      "pmid": "41807755",
+      "title": "Fructose-2,6-bisphosphate restores TDP-43 pathology-driven genome repair deficiency in motor neuron diseases.",
+      "first_author": "Chakraborty A",
+      "year": 2026,
+      "pubdate": "2026 Mar 10",
+      "journal": "Commun Biol",
+      "doi": "10.1038/s42003-026-09787-5",
+      "pmcid": "PMC13102985",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "41809005": {
       "first_author": "Liu Y",
       "journal": "bioRxiv",
@@ -14961,6 +15265,18 @@
       "pubdate": "2026 Jul 1",
       "title": "Cryo-EM-guided subtractive optimization of a novel VCP/p97 inhibitor."
     },
+    "42343570": {
+      "pmid": "42343570",
+      "title": "STMN2 protein depletion via translation deficits and stress granules in amyotrophic lateral sclerosis.",
+      "first_author": "Ellis BCS",
+      "year": 2026,
+      "pubdate": "2026 Jun 25",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awag222",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "42349418": {
       "first_author": "Heffner CM",
       "journal": "Dev Cell",
@@ -15015,6 +15331,18 @@
       "pmcid": "PMC13473598",
       "pubdate": "2026 Jul 4",
       "title": "Specificity and exon target space of splicing modifying compounds."
+    },
+    "42404435": {
+      "pmid": "42404435",
+      "title": "Value of synaptic proteins as biomarkers in amyotrophic lateral sclerosis.",
+      "first_author": "Hobin F",
+      "year": 2026,
+      "pubdate": "2026",
+      "journal": "Brain Commun",
+      "doi": "10.1093/braincomms/fcag247",
+      "pmcid": "PMC13332409",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
     },
     "42406382": {
       "doi": "10.1001/jamaneurol.2026.2195",
@@ -16008,6 +16336,18 @@
       "pubdate": "1993 Nov",
       "title": "Anti-glutamate therapy in amyotrophic lateral sclerosis: a trial using lamotrigine."
     },
+    "8105377": {
+      "pmid": "8105377",
+      "title": "Neuromuscular transmission in amyotrophic lateral sclerosis.",
+      "first_author": "Maselli RA",
+      "year": 1993,
+      "pubdate": "1993 Nov",
+      "journal": "Muscle Nerve",
+      "doi": "10.1002/mus.880161109",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2101"
+    },
     "8195821": {
       "doi": "10.1007/BF00863772",
       "first_author": "Mazzini L",
@@ -16068,5 +16408,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.10.0"
+  "schema_version": "2.10.1"
 }

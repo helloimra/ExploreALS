@@ -1,0 +1,323 @@
+{
+  "PMID:20926649": {
+    "pmid": "20926649",
+    "doi": "10.1523/JNEUROSCI.1981-10.2010",
+    "pmcid": "PMC3044881",
+    "title": "Transcriptional control of KCNQ channel genes and the regulation of neuronal excitability.",
+    "first_author": "Mucha M",
+    "senior_author": "Wood IC",
+    "journal": "J Neurosci",
+    "pubdate": "2010 Oct 06",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33628204": {
+    "pmid": "33628204",
+    "doi": "10.3389/fimmu.2020.599771",
+    "pmcid": "PMC7897678",
+    "title": "Identification of Neuronal Pentraxins as Synaptic Binding Partners of C1q and the Involvement of NP1 in Synaptic Pruning in Adult Mice.",
+    "first_author": "Kov\u00e1cs R\u00c1",
+    "senior_author": "Kardos J",
+    "journal": "Front Immunol",
+    "pubdate": "2020",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34092791": {
+    "pmid": "34092791",
+    "doi": "10.1038/s41592-021-01174-8",
+    "pmcid": "PMC9075416",
+    "title": "L1CAM is not associated with extracellular vesicles in human cerebrospinal fluid or plasma.",
+    "first_author": "Norman M",
+    "senior_author": "Walt DR",
+    "journal": "Nat Methods",
+    "pubdate": "2021 Jun",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34543184": {
+    "pmid": "34543184",
+    "doi": "10.7554/eLife.67261",
+    "pmcid": "PMC8452306",
+    "title": "Synaptotagmin 7 is targeted to the axonal plasma membrane through \u03b3-secretase processing to promote synaptic vesicle docking in mouse hippocampal neurons.",
+    "first_author": "Vevea JD",
+    "senior_author": "Chapman ER",
+    "journal": "Elife",
+    "pubdate": "2021 Sep 20",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36989373": {
+    "pmid": "36989373",
+    "doi": "10.1126/scitranslmed.adf0141",
+    "pmcid": "PMC10467038",
+    "title": "The neuronal pentraxin Nptx2 regulates complement activity and restrains microglia-mediated synapse loss in neurodegeneration.",
+    "first_author": "Zhou J",
+    "senior_author": "Dejanovic B",
+    "journal": "Sci Transl Med",
+    "pubdate": "2023 Mar 29",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37488208": {
+    "pmid": "37488208",
+    "doi": "10.1007/s00401-023-02611-y",
+    "pmcid": "PMC10412488",
+    "title": "Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+    "first_author": "Aly A",
+    "senior_author": "Catanese A",
+    "journal": "Acta Neuropathol",
+    "pubdate": "2023 Sep",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "37698628"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37698628": {
+    "pmid": "37698628",
+    "doi": "10.1007/s00401-023-02630-9",
+    "pmcid": "PMC10564658",
+    "title": "Correction to: Integrative proteomics highlight presynaptic alterations and c-Jun misactivation as convergent pathomechanisms in ALS.",
+    "first_author": "Aly A",
+    "senior_author": "Catanese A",
+    "journal": "Acta Neuropathol",
+    "pubdate": "2023 Nov",
+    "publication_types": [
+      "Published Erratum"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38355792": {
+    "pmid": "38355792",
+    "doi": "10.1038/s41586-024-07042-7",
+    "pmcid": "PMC10901740",
+    "title": "A model of human neural networks reveals NPTX2 pathology in ALS and FTLD.",
+    "first_author": "Hruska-Plochan M",
+    "senior_author": "Polymenidou M",
+    "journal": "Nature",
+    "pubdate": "2024 Feb",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38868956": {
+    "pmid": "38868956",
+    "doi": "10.1002/jev2.12459",
+    "pmcid": "PMC11170079",
+    "title": "Single-extracellular vesicle (EV) analyses validate the use of L1 Cell Adhesion Molecule (L1CAM) as a reliable biomarker of neuron-derived EVs.",
+    "first_author": "Nogueras-Ortiz CJ",
+    "senior_author": "Kapogiannis D",
+    "journal": "J Extracell Vesicles",
+    "pubdate": "2024 Jun",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Intramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40210837": {
+    "pmid": "40210837",
+    "doi": "10.1007/s12035-025-04909-2",
+    "pmcid": "PMC12289729",
+    "title": "Most L1CAM Is not Associated with Extracellular Vesicles in Human Biofluids and iPSC-Derived Neurons.",
+    "first_author": "Kadam V",
+    "senior_author": "Mengel D",
+    "journal": "Mol Neurobiol",
+    "pubdate": "2025 Aug",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40707625": {
+    "pmid": "40707625",
+    "doi": "10.1038/s44318-025-00506-0",
+    "pmcid": "PMC12402202",
+    "title": "ALS-associated RNA-binding proteins promote UNC13A transcription through REST downregulation.",
+    "first_author": "Watanabe Y",
+    "senior_author": "Nakayama K",
+    "journal": "EMBO J",
+    "pubdate": "2025 Sep",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40753166": {
+    "pmid": "40753166",
+    "doi": "10.1038/s41467-025-62482-7",
+    "pmcid": "PMC12318032",
+    "title": "Sporadic ALS induced pluripotent stem cell derived neurons reveal hallmarks of TDP-43 loss of function.",
+    "first_author": "Rothstein JD",
+    "senior_author": "Coyne AN",
+    "journal": "Nat Commun",
+    "pubdate": "2025 Aug 02",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41044342": {
+    "pmid": "41044342",
+    "doi": "10.1038/s41593-025-02062-6",
+    "pmcid": "PMC12586178",
+    "title": "Muscle-derived miR-126 regulates TDP-43 axonal local synthesis and NMJ integrity in ALS models.",
+    "first_author": "Ionescu A",
+    "senior_author": "Perlson E",
+    "journal": "Nat Neurosci",
+    "pubdate": "2025 Nov",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41807755": {
+    "pmid": "41807755",
+    "doi": "10.1038/s42003-026-09787-5",
+    "pmcid": "PMC13102985",
+    "title": "Fructose-2,6-bisphosphate restores TDP-43 pathology-driven genome repair deficiency in motor neuron diseases.",
+    "first_author": "Chakraborty A",
+    "senior_author": "Hazra T",
+    "journal": "Commun Biol",
+    "pubdate": "2026 Mar 10",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42343570": {
+    "pmid": "42343570",
+    "doi": "10.1093/brain/awag222",
+    "pmcid": "",
+    "title": "STMN2 protein depletion via translation deficits and stress granules in amyotrophic lateral sclerosis.",
+    "first_author": "Ellis BCS",
+    "senior_author": "Shelkovnikova TA",
+    "journal": "Brain",
+    "pubdate": "2026 Jun 25",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42404435": {
+    "pmid": "42404435",
+    "doi": "10.1093/braincomms/fcag247",
+    "pmcid": "PMC13332409",
+    "title": "Value of synaptic proteins as biomarkers in amyotrophic lateral sclerosis.",
+    "first_author": "Hobin F",
+    "senior_author": "Van Damme P",
+    "journal": "Brain Commun",
+    "pubdate": "2026",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:8105377": {
+    "pmid": "8105377",
+    "doi": "10.1002/mus.880161109",
+    "pmcid": "",
+    "title": "Neuromuscular transmission in amyotrophic lateral sclerosis.",
+    "first_author": "Maselli RA",
+    "senior_author": "Roos RP",
+    "journal": "Muscle Nerve",
+    "pubdate": "1993 Nov",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

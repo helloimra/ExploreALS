@@ -55,7 +55,7 @@ def main() -> None:
     ]
     print_audit_report(
         "EALS-001", "UNC13A Cryptic-Exon Steric SSO", checks,
-        "Human rs12973192/rs12608932 genetics, TDP-43 CE pathology, and human cortical iNeuron (~30% M21-4 & >50% M18-17) plus spinal MN (M21-6) synaptic rescue (Keuss 2026 Nature 10.1038/s41586-026-11256-2) are [MEASURED] (Bio #1; ~43% NFE A/A modulates magnitude without conferring exemption). By contrast, the <30% protein deficit threshold cited by Keuss originates from prior primary mouse-culture studies (Zarebidaki 2020; Asadollahi 2025; no human spinal-MN titration curve was performed), while the 58.3-61.6% Intron-31 ceiling (two local-LSV ratio definitions assuming LSV independence), SantaLucia Tm, and Stage 2 6-9 mg multiplex dosing are [MODEL_PRIOR].",
+        "Human rs12973192/rs12608932 genetics, TDP-43 CE pathology, and human cortical iNeuron (~30% M21-4 & >50% M18-17) plus spinal MN (M21-6) synaptic rescue (Keuss 2026 Nature 10.1038/s41586-026-11256-2) are [MEASURED] (Bio #1; ~43% NFE A/A modulates magnitude without conferring exemption). By contrast, the >30% Munc13-1 protein recovery threshold cited by Keuss originates from prior primary mouse-culture studies (Zarebidaki 2020; Asadollahi 2025; no human spinal-MN titration curve was performed), while the 58.3-61.6% Intron-31 ceiling (two local-LSV ratio definitions assuming LSV independence), SantaLucia Tm, and Stage 2 6-9 mg multiplex dosing are [MODEL_PRIOR].",
     )
 
 

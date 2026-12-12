@@ -127,7 +127,7 @@ function renderRepInspector(isEmpty=false){
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Exact Cohort &amp; Adjusted Contrast</div><div class="leading-relaxed">${esc(f.con)}</div></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Statistical Unit &amp; True Donor N</div><div class="font-mono mt-0.5">${esc(f.unit)} (units=${esc(f.nu||'N/A')} &middot; donors=${esc(f.ndon||'N/A')})</div></div>
-          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Effect &amp; Precision</div><div class="font-mono mt-0.5 break-words leading-normal">${esc(f.est)}${f.ci?` (${esc(f.ci)})`:''}</div></div>
+          <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Effect &amp; Precision</div><div class="font-mono mt-0.5 break-words leading-normal">${esc(f.est)}${f.ci?` (${esc(f.ci)})`:''}</div>${(!f.ci && f.uir)?`<div class="text-[var(--muted-foreground)] mt-1 leading-snug">Interval note: ${esc(f.uir)}</div>`:''}</div>
         </div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Model Equation / Statistical Test &amp; Exclusion Rule</div><div class="font-mono text-[var(--foreground)] break-words leading-relaxed">${esc(f.mod)}</div><div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">Rule: ${esc(f.excl)} &middot; Overlap: <span>${esc(humanizeOvlIds(f.ovl))}</span></div></div>
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono leading-relaxed"><span class="text-[var(--muted-foreground)]">Covariate vs. Multiplicity Split:</span> unadjusted p=${esc(f.up||'N/A')} &middot; covariate-adjusted p=${esc(f.cp||'N/A')} &middot; multiplicity-adjusted p=${esc(f.mp||'N/A')} (${esc(f.mfam)})</div>
@@ -216,7 +216,7 @@ function exportRegistryBlob(which){
     formulas: ['exploreals_statistical_contrasts.csv', () => DATA_FORMULAS.map(f => ({
       evidence_id:f.eid, accession_id:f.cid || 'PORTFOLIO_WIDE', analysis_run_id:f.run, inference_class:fmtRepEnum(f.cls),
       statistical_unit:f.unit, n_statistical_units:f.nu, n_unique_donors_or_participants:f.ndon,
-      exact_contrast:f.con, model_formula_or_test:f.mod, effect_estimate:f.est, se_or_ci95:f.ci,
+      exact_contrast:f.con, model_formula_or_test:f.mod, effect_estimate:f.est, se_or_ci95:f.ci, uncertainty_note:f.uir || '',
       unadjusted_or_primary_nominal_p:f.up, covariate_adjusted_nominal_p:f.cp,
       multiplicity_adjusted_p:f.mp, multiple_testing_family:f.mfam,
       missingness_or_exclusion_rule:f.excl, overlap_group_id:f.ovl,
@@ -246,7 +246,7 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.10.0'};
+    const outObj = {version:'2.10.1'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
     downloadBlob('exploreals_v2_10_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;

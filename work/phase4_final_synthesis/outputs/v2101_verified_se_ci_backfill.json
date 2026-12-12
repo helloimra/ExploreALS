@@ -1,0 +1,524 @@
+{
+  "n_backfilled": 78,
+  "n_existing_populated": 22,
+  "n_existing_normalized": 1,
+  "n_total_populated_after_backfill": 100,
+  "n_primary_frequentist_populated_before": 5,
+  "n_primary_frequentist_populated_after": 83,
+  "n_primary_frequentist_blank_after": 30,
+  "normalized_existing_se_or_ci95": {
+    "EV-B3-020": {
+      "prior_se_or_ci95": "SE 4.71",
+      "se_or_ci95": "SE=4.71 (active) / 6.89 (placebo); 95% CI [-19.5, +13.5] (MERIDIAN CAFS ANCOVA)",
+      "method": "MERIDIAN_CAFS_ANCOVA_format_normalization"
+    }
+  },
+  "backfill_by_evidence_id": {
+    "EV-B1-002": {
+      "se_or_ci95": "95% CI [1.73, 9.22] (exact OR; detection ratio 3.00x)",
+      "method": "Brown2022_MOESM6_exact_conditional_OR",
+      "verified_point_estimate": 3.8937
+    },
+    "EV-B1-004": {
+      "se_or_ci95": "95% CI [1.77, Inf] (exact conditional OR, 6/10 vs 0/10)",
+      "method": "Spillman2026_MOESM5_UNC13A_CE_exact_OR",
+      "verified_point_estimate": null
+    },
+    "EV-B1-006": {
+      "se_or_ci95": "SE=0.1029; 95% CI [-3.126, -2.722] (DESeq2 Wald)",
+      "method": "Brown2022_MOESM13_RiboSeq_DESeq2 (STMN2)",
+      "verified_point_estimate": -2.9241
+    },
+    "EV-B1-008": {
+      "se_or_ci95": "SE=0.1180; 95% CI [+0.256, +0.739] (GC-adj OLS, df=29, n=16+16)",
+      "method": "Pineda2024_BA4_Deep_L5_Excitatory_GC_OLS (STMN2)",
+      "verified_point_estimate": 0.4972
+    },
+    "EV-B1-009": {
+      "se_or_ci95": "SE=0.1692; 95% CI [-0.849, -0.116] (Homogenate Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Homogenate_Welch (STMN2)",
+      "verified_point_estimate": -0.4825
+    },
+    "EV-B1-013": {
+      "se_or_ci95": "SE=0.1371; 95% CI [-0.583, -0.022] (GC-adj OLS, df=29, n=16+16)",
+      "method": "Pineda2024_BA4_All_Excitatory_GC_OLS (KCNQ2)",
+      "verified_point_estimate": -0.3021
+    },
+    "EV-B1-014": {
+      "se_or_ci95": "SE=0.3791; 95% CI [-0.572, +1.065] (Synaptosome P2 Welch, n=10+9)",
+      "method": "Spillman2026_MOESM1_Synaptosome_P2_Welch (KCNQ2)",
+      "verified_point_estimate": 0.2465
+    },
+    "EV-B1-017": {
+      "se_or_ci95": "SE=0.0990; 95% CI [-0.325, +0.080] (GC-adj OLS, df=29, n=16+16)",
+      "method": "Pineda2024_BA4_All_Excitatory_GC_OLS (CHMP7)",
+      "verified_point_estimate": -0.1224
+    },
+    "EV-B1-018": {
+      "se_or_ci95": "SE=0.1343; 95% CI [+0.052, +0.622] (Homogenate Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Homogenate_Welch (CHMP2B)",
+      "verified_point_estimate": 0.3371
+    },
+    "EV-B2-005": {
+      "se_or_ci95": "SE=0.2948; 95% CI [-0.704, +0.452] (DESeq2 Wald)",
+      "method": "BryceSmith2025_ST6_DESeq2 (G2E3)",
+      "verified_point_estimate": -0.1261
+    },
+    "EV-B2-009": {
+      "se_or_ci95": "SE=0.1705; 95% CI [-0.266, +0.470] (Homogenate Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Homogenate_Welch (SEC22B)",
+      "verified_point_estimate": 0.1018
+    },
+    "EV-B2-018": {
+      "se_or_ci95": "SE=0.0424; 95% CI [+0.093, +0.259] (HC3 OLS, n=175+30)",
+      "method": "NYGC_MotorCortex_HC3_OLS (FBXL5)",
+      "verified_point_estimate": 0.1758
+    },
+    "EV-B2-020": {
+      "se_or_ci95": "SE=0.2658; 95% CI [-0.324, +0.810] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (deferiprone)",
+      "verified_point_estimate": 0.243
+    },
+    "EV-B2-022": {
+      "se_or_ci95": "SE=0.2635; 95% CI [-1.784, -0.630] (Synaptosome P2 Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Synaptosome_P2_Welch (TFRC)",
+      "verified_point_estimate": -1.2067
+    },
+    "EV-B3-001": {
+      "se_or_ci95": "SE=0.7304; 95% CI [-1.753, +1.110] (DESeq2 interaction Wald, n=8+7 paired)",
+      "method": "Prudencio2015_GSE67196_DESeq2_interaction (IL1RL1)",
+      "verified_point_estimate": -0.3218
+    },
+    "EV-B3-002": {
+      "se_or_ci95": "SE=0.4762; 95% CI [-0.735, +1.168] (RIN+GC OLS, df=63, n=21+46)",
+      "method": "NYGC_ONeillCortex_ALSGlia_OLS (IL1RL1)",
+      "verified_point_estimate": 0.2164
+    },
+    "EV-B3-003": {
+      "se_or_ci95": "SE=1.2888; 95% CI [+0.513, +5.801] (Age+Sex+GC OLS, df=27, n=25+7)",
+      "method": "Edinburgh_GSE290359_Endothelial_AgeSexGC_OLS (IL1RL1)",
+      "verified_point_estimate": 3.1571
+    },
+    "EV-B3-010": {
+      "se_or_ci95": "SE=0.2255; 95% CI [+1.756, +2.646] (M3 cellcomp OLS, df=187, n=159+39)",
+      "method": "NYGC_Cervical_M3_cellcomp_OLS (GPNMB)",
+      "verified_point_estimate": 2.2014
+    },
+    "EV-B3-019": {
+      "se_or_ci95": "SE=0.1049; 95% CI [-0.102, +0.312] (M3 cellcomp OLS, df=187, n=159+39)",
+      "method": "NYGC_Cervical_M3_cellcomp_OLS (C1QB)",
+      "verified_point_estimate": 0.1048
+    },
+    "EV-B4-001": {
+      "se_or_ci95": "SE=0.4694; 95% CI [+0.839, +2.853] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (trazodone)",
+      "verified_point_estimate": 1.8458
+    },
+    "EV-B4-005": {
+      "se_or_ci95": "SE=0.1856; 95% CI [+3.564, +4.355] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (riluzole)",
+      "verified_point_estimate": 3.9591
+    },
+    "EV-B4-008": {
+      "se_or_ci95": "SE=0.4282; 95% CI [+2.861, +4.687] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (baricitinib)",
+      "verified_point_estimate": 3.7742
+    },
+    "EV-B4-010": {
+      "se_or_ci95": "SE=0.1604; 95% CI [+0.142, +0.780] SD (Welch, n=38+46)",
+      "method": "ONeill2025_Cortex_JAK_STAT_7gene_Welch",
+      "verified_point_estimate": 0.4612
+    },
+    "EV-B4-012": {
+      "se_or_ci95": "SE=0.4953; 95% CI [+0.781, +2.893] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (apilimod)",
+      "verified_point_estimate": 1.8367
+    },
+    "EV-B4-017": {
+      "se_or_ci95": "SE=0.4339; 95% CI [+0.693, +2.543] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (icerguastat)",
+      "verified_point_estimate": 1.618
+    },
+    "EV-B5-001": {
+      "se_or_ci95": "SE=0.3809; 95% CI [-0.038, +1.596] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (retigabine)",
+      "verified_point_estimate": 0.7792
+    },
+    "EV-B5-005": {
+      "se_or_ci95": "SE=0.2326; 95% CI [-0.222, +0.770] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (ceftriaxone)",
+      "verified_point_estimate": 0.2742
+    },
+    "EV-B5-008": {
+      "se_or_ci95": "SE=0.2306; 95% CI [-0.445, +0.499] (BA4 Astro Welch, n=15+16)",
+      "method": "Pineda2024_BA4_Astro_Welch (SLC1A2)",
+      "verified_point_estimate": 0.0267
+    },
+    "EV-B5-009": {
+      "se_or_ci95": "SE=0.1856; 95% CI [+3.564, +4.355] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (riluzole)",
+      "verified_point_estimate": 3.9591
+    },
+    "EV-B5-010": {
+      "se_or_ci95": "SE=0.1060; 95% CI [-0.664, -0.222] (BA4 L5 Welch, n=13+12)",
+      "method": "Pineda2024_BA4_L5_Welch (KCNQ2)",
+      "verified_point_estimate": -0.443
+    },
+    "EV-B5-013": {
+      "se_or_ci95": "SE=0.4288; 95% CI [+2.326, +4.165] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (memantine)",
+      "verified_point_estimate": 3.2458
+    },
+    "EV-B5-017": {
+      "se_or_ci95": "SE=0.1911; 95% CI [-1.097, -0.278] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (ropinirole)",
+      "verified_point_estimate": -0.6875
+    },
+    "EV-B5-019": {
+      "se_or_ci95": "SE=0.0826; 95% CI [-0.228, +0.098] (RIN+GC OLS, df=219, n=180+43)",
+      "method": "NYGC_Spinal_Cord_Lumbar_RIN_GC_OLS (DRD2)",
+      "verified_point_estimate": -0.0651
+    },
+    "EV-B5-022": {
+      "se_or_ci95": "SE=0.2791; 95% CI [-1.144, -0.045] (RIN+GC OLS, df=234, n=197+41)",
+      "method": "NYGC_Spinal_Cord_Cervical_RIN_GC_OLS (SLC12A5)",
+      "verified_point_estimate": -0.5946
+    },
+    "EV-B5-023": {
+      "se_or_ci95": "SE=0.3628; 95% CI [-0.666, +0.891] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (perampanel)",
+      "verified_point_estimate": 0.1125
+    },
+    "EV-B6-010": {
+      "se_or_ci95": "SE=0.1100; 95% CI [-0.971, -0.519] (GC-adj OLS, df=26, n=14+15)",
+      "method": "Pineda2024_BA9_Oligo_DNAJB2_GC_OLS",
+      "verified_point_estimate": -0.7451
+    },
+    "EV-B6-011": {
+      "se_or_ci95": "SE=0.1282; 95% CI [-0.651, -0.112] (Synaptosome P2 Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Synaptosome_P2_Welch (DNAJB2)",
+      "verified_point_estimate": -0.3818
+    },
+    "EV-B6-031": {
+      "se_or_ci95": "SE=0.4305; 95% CI [+0.482, +2.317] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (dexmedetomidine)",
+      "verified_point_estimate": 1.3992
+    },
+    "EV-B6-034": {
+      "se_or_ci95": "SE=0.4298; 95% CI [+0.457, +2.301] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (cuatsm)",
+      "verified_point_estimate": 1.3792
+    },
+    "EV-B6-037": {
+      "se_or_ci95": "SE=0.3559; 95% CI [+0.516, +2.042] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (mycophenolate mofetil)",
+      "verified_point_estimate": 1.2792
+    },
+    "EV-B6-040": {
+      "se_or_ci95": "SE=0.3631; 95% CI [+0.500, +2.048] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (tamoxifen)",
+      "verified_point_estimate": 1.2742
+    },
+    "EV-B6-044": {
+      "se_or_ci95": "SE=0.1466; 95% CI [+0.161, +1.189] (iPSC Homogenate Welch, n=3+3)",
+      "method": "Spillman2026_MOESM3_iPSC_HO_Welch (SARM1)",
+      "verified_point_estimate": 0.6749
+    },
+    "EV-B6-048": {
+      "se_or_ci95": "SE=0.3164; 95% CI [-1.560, -0.230] (Synaptosome FRCTX Welch, n=10+10)",
+      "method": "Spillman2026_FRCTX_Synaptosome_Welch (NEFH)",
+      "verified_point_estimate": -0.8949
+    },
+    "EV-B6-051": {
+      "se_or_ci95": "SE=0.7315; 95% CI [-5.160, -2.042] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (methylcobalamin)",
+      "verified_point_estimate": -3.6008
+    },
+    "EV-B6-053": {
+      "se_or_ci95": "95% CI [9.8%, 17.7%] (Clopper-Pearson exact binomial, 41/306)",
+      "method": "ONeill2025_Cortical_ALSTE_ClopperPearson",
+      "verified_point_estimate": 0.134
+    },
+    "EV-LIV-001": {
+      "se_or_ci95": "SE=0.0962; 95% CI [+0.288, +0.668] (GC+cellcomp+RIN OLS, df=162, n=125+43)",
+      "method": "NYGC_SpinalCord_ALSGlia_CGAS_OLS",
+      "verified_point_estimate": 0.4779
+    },
+    "EV-LIV-008": {
+      "se_or_ci95": "SE=0.0780; 95% CI [-0.340, +0.015] (DESeq2 non-MT Welch, n=33+8)",
+      "method": "Barretto2026_GSE330224_MTC_L5_Welch (DNAJC7)",
+      "verified_point_estimate": -0.1625
+    },
+    "EV-LIV-010": {
+      "se_or_ci95": "SE=0.0967; 95% CI [-0.652, -0.266] (DESeq2 non-MT Welch, n=180+43)",
+      "method": "NYGC_LSC_DESeq2_Welch (CFAP410)",
+      "verified_point_estimate": -0.4592
+    },
+    "EV-P2-T2-003": {
+      "se_or_ci95": "95% CI [+0.857, +0.965] (Fisher-z Pearson r, n=32)",
+      "method": "Pineda2024_BA4_Excitatory_FisherZ",
+      "verified_point_estimate": 0.9284
+    },
+    "EV-P2-T2-005": {
+      "se_or_ci95": "SE=0.1182; 95% CI [-0.706, -0.223] (BA9 Excitatory Welch, n=17+16)",
+      "method": "Pineda2024_BA9_Excitatory_Welch (YKT6)",
+      "verified_point_estimate": -0.4644
+    },
+    "EV-P2-T2-006": {
+      "se_or_ci95": "SE=0.2064; 95% CI [+0.128, +1.024] (Synaptosome P2 Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Synaptosome_P2_Welch (PTAR1)",
+      "verified_point_estimate": 0.576
+    },
+    "EV-P2-T3-004": {
+      "se_or_ci95": "95% CI [+0.057, +0.472] (Fisher-z Pearson r, n=77)",
+      "method": "Trautwig2025_DIA_NEFH_NEFL_FisherZ",
+      "verified_point_estimate": 0.2779
+    },
+    "EV-P2-T4-001": {
+      "se_or_ci95": "SE=1.0058; 95% CI [+0.976, +5.237] (Endothelial non-C9 Welch, n=21+7)",
+      "method": "Edinburgh_GSE290359_Endothelial_nonC9_Welch (IL1RL1)",
+      "verified_point_estimate": 3.1067
+    },
+    "EV-P2-T4-003": {
+      "se_or_ci95": "SE=0.0733; 95% CI [+0.655, +1.118] (iPSC Px vs HO C9-FTD Welch, n=3+3)",
+      "method": "Spillman2026_MOESM3_iPSC_Px_vs_HO_Welch (CHMP2B)",
+      "verified_point_estimate": 0.8865
+    },
+    "EV-P2-T4-004": {
+      "se_or_ci95": "SE=0.1435; 95% CI [+0.166, +0.753] (Microglia Welch, n=26+7)",
+      "method": "Edinburgh_GSE290359_Microglia_Welch (FBXL5)",
+      "verified_point_estimate": 0.4591
+    },
+    "EV-P2-T4-005": {
+      "se_or_ci95": "SE=0.1002; 95% CI [-0.658, -0.236] (Homogenate Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Homogenate_Welch (DNAJB2)",
+      "verified_point_estimate": -0.447
+    },
+    "EV-P3B-001": {
+      "se_or_ci95": "SE=0.2738; 95% CI [-2.087, -1.013] (DESeq2 Wald)",
+      "method": "Brown2022_MOESM13_RiboSeq_DESeq2 (ATG4B)",
+      "verified_point_estimate": -1.5501
+    },
+    "EV-P3B-003": {
+      "se_or_ci95": "95% CI [2.58, Inf] (exact conditional OR, 7/10 vs 0/10)",
+      "method": "Spillman2026_MOESM5_KALRN_CE_exact_OR",
+      "verified_point_estimate": null
+    },
+    "EV-P3B-005": {
+      "se_or_ci95": "SE=0.4332; 95% CI [-3.632, -1.934] (DESeq2 Wald)",
+      "method": "Brown2022_MOESM13_RiboSeq_DESeq2 (PTPRT)",
+      "verified_point_estimate": -2.7829
+    },
+    "EV-P3B-008": {
+      "se_or_ci95": "SE=0.1359; 95% CI [-0.808, -0.207] (Synaptosome P2 Welch, n=10+10)",
+      "method": "Spillman2026_MOESM1_Synaptosome_P2_Welch (PFKP)",
+      "verified_point_estimate": -0.5075
+    },
+    "EV-P3B-009": {
+      "se_or_ci95": "SE=0.1630; 95% CI [-1.807, -1.168] (DESeq2 Wald)",
+      "method": "BryceSmith2025_ST6_DESeq2 (TRAPPC12)",
+      "verified_point_estimate": -1.4873
+    },
+    "EV-P3B-010": {
+      "se_or_ci95": "SE=0.2120; 95% CI [+0.233, +1.129] (Excitatory non-C9 Welch, n=25+7)",
+      "method": "Edinburgh_GSE290359_Excitatory_nonC9_Welch (ELK1)",
+      "verified_point_estimate": 0.6807
+    },
+    "EV-P3B-011": {
+      "se_or_ci95": "SE=0.2780; 95% CI [-1.489, -0.238] (Homogenate Welch, n=7+5)",
+      "method": "Spillman2026_MOESM1_Homogenate_Welch (DLGAP1)",
+      "verified_point_estimate": -0.8637
+    },
+    "EV-P3B-012": {
+      "se_or_ci95": "SE=0.0641; 95% CI [-0.629, -0.375] (Emory Welch, n=42+54)",
+      "method": "Trautwig2025_DIA_Emory_Welch (DPP6)",
+      "verified_point_estimate": -0.502
+    },
+    "EV-P3B-013": {
+      "se_or_ci95": "SE=0.0811; 95% CI [-0.477, -0.155] (Emory Welch, n=42+53)",
+      "method": "Trautwig2025_DIA_Emory_Welch (DPP10)",
+      "verified_point_estimate": -0.3161
+    },
+    "EV-P3B-014": {
+      "se_or_ci95": "SE=0.0810; 95% CI [+0.197, +0.519] (Emory Welch, n=42+53)",
+      "method": "Trautwig2025_DIA_Emory_Welch (CFL1)",
+      "verified_point_estimate": 0.3582
+    },
+    "EV-P3B-016": {
+      "se_or_ci95": "SE=0.4701; 95% CI [+0.304, +2.307] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (pmx 205)",
+      "verified_point_estimate": 1.3055
+    },
+    "EV-P3B-017": {
+      "se_or_ci95": "SE=0.3246; 95% CI [+0.207, +1.591] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (lamotrigine)",
+      "verified_point_estimate": 0.8992
+    },
+    "EV-P3B-018": {
+      "se_or_ci95": "SE=0.3353; 95% CI [+0.027, +1.465] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (dolutegravir)",
+      "verified_point_estimate": 0.7458
+    },
+    "EV-P3B-019": {
+      "se_or_ci95": "SE=0.3608; 95% CI [+0.172, +1.720] days (paired n=15)",
+      "method": "Bye2025_Table12_paired_t (acetylcysteine)",
+      "verified_point_estimate": 0.9458
+    },
+    "EV-P3B-020": {
+      "se_or_ci95": "SE=0.3477; 95% CI [+0.002, +1.484] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (coenzyme q10)",
+      "verified_point_estimate": 0.743
+    },
+    "EV-P3B-021": {
+      "se_or_ci95": "SE=0.3200; 95% CI [+0.030, +1.394] days (paired n=16)",
+      "method": "Bye2025_Table12_paired_t (l-serine)",
+      "verified_point_estimate": 0.7117
+    },
+    "EV-P3B-023": {
+      "se_or_ci95": "SE=0.1508; 95% CI [-0.843, -0.248] (within-TDP MN-adj OLS, df=157, n=162)",
+      "method": "NYGC_Cervical_KALRN_tSTMN2_OLS",
+      "verified_point_estimate": -0.5456
+    },
+    "EV-P3B-024": {
+      "se_or_ci95": "SE=0.0492; 95% CI [-0.261, -0.067] (RIN+GC OLS, df=193, n=162+35)",
+      "method": "NYGC_Spinal_Cord_Cervical_RIN_GC_OLS (ATG4B)",
+      "verified_point_estimate": -0.1642
+    },
+    "EV-P3B-025": {
+      "se_or_ci95": "SE=0.0991; 95% CI [-0.572, -0.180] (RIN+GC OLS, df=169, n=141+32)",
+      "method": "NYGC_Spinal_Cord_Lumbar_RIN_GC_OLS (PRUNE2)",
+      "verified_point_estimate": -0.376
+    },
+    "EV-P3B-026": {
+      "se_or_ci95": "SE=0.2476; 95% CI [-0.896, +0.080] (RIN+GC OLS, df=193, n=162+35)",
+      "method": "NYGC_Spinal_Cord_Cervical_RIN_GC_OLS (PTPRT)",
+      "verified_point_estimate": -0.4079
+    },
+    "EV-P3B-029": {
+      "se_or_ci95": "SE=0.0920; 95% CI [+0.156, +0.522] (HC3 OLS, n=91)",
+      "method": "Trautwig2025_Emory_CFL1_deconfounded_HC3_OLS",
+      "verified_point_estimate": 0.3392
+    },
+    "EV-P4-003": {
+      "se_or_ci95": "SE=0.0600; 95% CI [-0.025, +0.210] (DESeq2 Wald)",
+      "method": "Brown2022_MOESM12_RNA_DESeq2 (DNAJB2)",
+      "verified_point_estimate": 0.0922
+    }
+  },
+  "uncertainty_reason_when_blank": {
+    "EV-B1-001": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B1-005": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B1-010": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B1-011": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B1-015": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B1-019": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B1-020": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B1-021": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B2-002": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B2-003": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B2-006": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B2-007": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B2-008": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B2-010": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B2-011": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B2-012": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B2-013": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B2-014": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B2-015": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-B2-016": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B2-017": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B2-019": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B2-021": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B3-004": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B3-005": "Non-interval detection, classification, or multi-endpoint summary count",
+    "EV-B3-006": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B3-007": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-008": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B3-009": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-011": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B3-012": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-013": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-014": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-015": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-016": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-017": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-018": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B3-021": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B3-022": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B4-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-B4-003": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B4-006": "Non-interval detection, classification, or multi-endpoint summary count",
+    "EV-B4-007": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B4-009": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B4-011": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B4-013": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B4-015": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B4-016": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B4-018": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B4-019": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B4-020": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-B5-003": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B5-004": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B5-007": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B5-011": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
+    "EV-B5-012": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B5-014": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B5-015": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B5-016": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B5-018": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B5-021": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B5-025": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-012": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B6-032": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B6-033": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-B6-035": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-036": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-038": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-B6-039": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-041": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-B6-042": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-043": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
+    "EV-B6-045": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-050": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-052": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-B6-054": "Non-interval detection, classification, or multi-endpoint summary count",
+    "EV-LIV-002": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-LIV-003": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-LIV-004": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-LIV-006": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T1-001": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T1-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P2-T1-003": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T2-001": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T2-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P2-T2-004": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T3-001": "Composite discrimination metric / multi-feature summary (p-value and out-of-fold AUC reported in the linked analysis file)",
+    "EV-P2-T3-002": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
+    "EV-P2-T3-003": "Non-interval detection, classification, or multi-endpoint summary count",
+    "EV-P2-T3-005": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P2-T3-006": "Composite discrimination metric / multi-feature summary (p-value and out-of-fold AUC reported in the linked analysis file)",
+    "EV-P2-T4-002": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-P3A-001": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P3A-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P3A-003": "Composite discrimination metric / multi-feature summary (p-value and out-of-fold AUC reported in the linked analysis file)",
+    "EV-P3A-004": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P3B-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P3B-004": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P3B-006": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P3B-007": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-P3B-015": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
+    "EV-P3B-022": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P3B-027": "Gene-set regulon summary difference (371 ELK1-unique vs 437 ELK4-unique targets; Welch and Mann-Whitney p reported in linked analysis)",
+    "EV-P3B-028": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P3B-030": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P3B-031": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P3B-032": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P4-001": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P4-002": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-P4-004": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P4-005": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P4-006": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
+    "EV-P4-007": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
+    "EV-P4-008": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)"
+  }
+}

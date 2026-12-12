@@ -83,7 +83,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.10.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.10.1)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -158,7 +158,7 @@ __HOME_MONO_PILLS__
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 text-[var(--muted-foreground)]">
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--foreground)]">Priority #Rk (Default Sort)</div>
-              <p>Rule-based order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) fewest validation steps, (4) primary evidence basis, and (5) EALS ID (<span class="font-mono">SCHEMAS.md</span>). Within Tier 3, Tier 4, Benchmark, and Drop bands, row numbers reflect deterministic band listing rather than comparative success odds.</p>
+              <p>Rule-based work-queue order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) fewest validation steps, (4) primary evidence basis, and (5) EALS ID. Across all tiers (including Tier 2), row order reflects validation-gate readiness rather than estimating probability of clinical success; switch to <span class="font-mono">Genetic &amp; Pathology Evidence</span> to sort by evidence basis first.</p>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #)</div>
@@ -232,7 +232,7 @@ __HOME_MONO_PILLS__
           <option value="BIO_AND_CAL">Biomarkers &amp; Benchmarks (__N_BIOCAL__: __N_BENCH_ONLY__ Biomarker/SOC + __N_PROTO_ONLY__ PD Protocol)</option>
           <option value="DROPPED_FALSIFIED_EXCLUDED">Drop &middot; Excluded Regimens (__N_DROP__)</option>
         </select>
-        <select id="p-sort" aria-label="Sort portfolio candidates" title="Pure deterministic structural ordering (zero editorial within-tier ID overrides): (1) Priority Tier, (2) Keep·Core before Exploratory, (3) Open Validation Steps, (4) Primary Evidence Basis, (5) Accession ID. Within Tier 3, Tier 4, Benchmark/Biomarker, and Drop bands, row numbers reflect deterministic structural listing rather than probability ranking. Genetic &amp; Pathology Evidence sorts deterministically by primary evidence basis first. SantaLucia Tm/ΔG37 and AlphaGenome AVI never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+        <select id="p-sort" aria-label="Sort portfolio candidates" title="Rule-based order (zero manual within-tier overrides): (1) Priority Tier, (2) Keep·Core first, (3) fewest validation steps, (4) primary evidence basis, (5) EALS ID. Across all tiers (including Tier 2), row order reflects validation-gate readiness rather than clinical success probability. Select Genetic &amp; Pathology Evidence to sort by evidence basis first. Biophysical priors (Tm/ΔG37, AlphaGenome AVI) never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="rank">Sort: Translational Priority Rank</option>
           <option value="bio">Sort: Genetic &amp; Pathology Evidence</option>
           <option value="trl">Sort: Development Stage</option>

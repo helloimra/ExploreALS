@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (109 rows, 25 releases).
+"""Clean display projection for Living Research Log entries (110 rows, 26 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.10.1",
+        "dt": "2026-12-12",
+        "scope": "REGISTRY_GATE",
+        "badge": "Review Fixes · 100 CIs · 110 Log",
+        "summary": "Verified an independent December 2026 scientific review across 11 SHA-256-locked external sources and 26 core citations (locking 17 net-new PMIDs to 986 PMIDs, 858 DOIs, and 233 NCTs; 0 retractions). Corrected three EALS-001 (UNC13A) monograph attributions (prospectively superseding archived EV-B1-001 notes), anchored EV-B1-002 to Brown 2022 Suppl. Data 6, and added balanced L1CAM neuron-derived EV (NDEV) caveats across EALS-001, EALS-002, and EALS-006. Linked both MIROCALS contrasts to the N=220 overlap group, exported the frozen 53-row historical calibration benchmark (0/16 excluded regimens, 2/4 Core passing; illustrative 17.1% one-sided 95% upper bound if independent), backfilled 78 primary SE and 95% CI records plus normalized the MERIDIAN CAFS SE record (100/214 total; 83/113 primary frequentist contrasts, covering 100% of computable donor-level frequentist contrasts) with explicit interval notes on all 30 remaining author-summary-without-SE and non-interval rows, and added donor-level Spillman synaptosome and Trautwig CSF albumin interaction checks (RUN-P4-023, UPD-2026-12-12-08; zero portfolio shifts, historical ledgers unchanged).",
+        "bullets": [
+            "EALS-001 monograph & L1CAM NDEV fixes: Aligned EALS-001 to ALS-TDP motor-cortex 125-bp HiSeq vs. 100-bp NovaSeq detection (29/94 vs. 11/107, OR=3.89, 95% CI 1.73-9.22, 3.00x ratio, p=3.38e-4; cervical OR=4.64, lumbar OR=0.38; library-level), separated Keuss 2026 Fig. 4e optical release probability (p=0.052) from Fig. 4d VGlut1-transduced autaptic spinal motor-neuron evoked currents (44-110% of control; not cholinergic NMJ transmission) while recording unrescued active synapse number (Extended Data Fig. 11a) and dendritic synapse density (Extended Data Figs. 7c,d and 11b), and added balanced 3-paper L1CAM neuron-derived EV (NDEV) caveats across EALS-001, EALS-002, and EALS-006.",
+            "MIROCALS overlap, 53-row calibration export & queryable uncertainty: Linked both MIROCALS contrast rows (EV-B6-046 and EV-B6-047) to the MIROCALS N=220 overlap group, published the frozen 53-row historical calibration benchmark CSV (0/16 excluded regimens, 2/4 Core passing; illustrative 17.1% one-sided 95% upper bound if independent), backfilled 78 primary-verified SE and 95% CI records plus normalized the MERIDIAN CAFS SE record (22 to 100 of 214 total; 5 to 83 of 113 primary frequentist contrasts, 100% of computable donor contrasts) with explicit interval notes on all 30 remaining author-summary-without-SE (including 13 Trautwig 8-DIA ANOVA rows) and non-interval contrasts, and clarified that Tab 1 tier order reflects validation-gate readiness rather than clinical success probability.",
+            "Donor-level synaptosome & CSF albumin checks: In Spillman 2026 C9-FTD frontal synaptosomes (n=20), normalizing to 8 presynaptic marker proteins attenuates UNC13A (-0.077 log2FC, p=0.649; raw-pivot -0.205, SYP-only -0.347) while NPTX2 (detected in 5 vs. 10 donors, probable DIA-MS left-censoring) stays depleted (-1.002 log2FC, p=0.0272; homogenate p=0.197). In Trautwig 2025 CSF (72 controls, 50 sALS, 43 C9orf72), control albumin tracks C1q (r=+0.409) and anti-correlates with NPTX2 (r=-0.731, p=3.09e-13; BCSFB permeability and DIA-MS closure); neither sALS (+ALB interaction p=0.941, within-group p=0.251) nor C9orf72 (+ALB interaction p=0.373, within-group p=0.0246) differs from controls in slope. Logged Rothstein 2025 Fig. 7a nuclear-pore/splicing QC, Ellis 2026 STMN2 translation loss, Watanabe 2025 REST repression, and PFKFB3 as distinct from EALS-039 PFKP.",
+        ],
+    },
     {
         "tag": "v2.10.0",
         "dt": "2026-12-12",
@@ -255,6 +267,17 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-12-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Independent Review Fixes: UNC13A Monograph, MIROCALS Overlap, 78 New CIs & Synaptosome Checks",
+        "dlt": ["100/214 CIs (+78)", "MIROCALS Overlap", "986 PMIDs · 0 Shifts"],
+        "tk": "Verifies a December 2026 scientific review across 11 public sources and 26 core citations (17 new PMIDs), fixing three UNC13A (EALS-001) monograph attributions, linking both MIROCALS contrasts to N=220 overlap, and exporting the 53-row benchmark (0/16 excluded, 2/4 Core). Backfills 78 primary SE/95% CI records (100% of computable donor contrasts), adds balanced L1CAM NDEV caveats, and logs synaptosome and CSF albumin checks.",
+        "plbl": "Prior EALS-001 Monograph Attributions, MIROCALS Overlap & Uncertainty Gaps",
+        "sv": [
+            "EALS-001 Monograph Corrections, MIROCALS Overlap Linkage, Calibration Export & 78 Primary CIs",
+            "Donor-Level Spillman Synaptosome Normalization, Trautwig CSF Albumin Confounding & Literature Bounds",
+        ],
+    },
     "UPD-2026-12-12-07": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Spinal MN Atlas, Bank-Stratified Multiome Regulons & Cryptic-TE Null",
@@ -1376,12 +1399,12 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-11-27-01": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "33-Cohort External Benchmark Confirms 0/16 Excluded-Regimen False Positives",
-        "dlt": ["33 External Cohorts", "0/16 False Positives", "53/53 Held"],
-        "tk": "A five-modality validation screen across 33 external 2025-2026 ALS/FTD cohorts preserves 100% of verdicts across all 53 prior hypotheses with 0/16 excluded-regimen false positives. Biofluid, endothelial, PBMC, and rare-variant checks further refine prospective assay gates for EALS-007, EALS-031, EALS-053, and EALS-015.",
+        "shdr": "33-Cohort Historical Sanity Check: 0/16 Excluded Regimens Re-Emerge (Small-N Bound)",
+        "dlt": ["33 External Cohorts", "0/16 Sanity Check", "53/53 Held"],
+        "tk": "A five-modality validation screen across 33 external 2025-2026 ALS/FTD cohorts preserves all 53 prior verdicts with 0/16 historically excluded regimens qualifying (2/4 Core passing; illustrative 17.1% one-sided 95% upper bound if independent, not a prospective false-positive rate; full 53-row benchmark exported in the public repository). Biofluid, endothelial, PBMC, and rare-variant checks refine EALS-007, EALS-031, EALS-053, and EALS-015 gates.",
         "plbl": "Prior Core Dataset Scope",
         "sv": [
-            "33-Cohort Specificity Benchmark: 0/16 Excluded Regimens Re-Emerge Across 5 Modalities",
+            "33-Cohort Historical Sanity Check: 0/16 Excluded Regimens Qualify (17.1% One-Sided 95% Upper Bound)",
             "EALS-007 (IL1RL1/sST2): Pan 2026 Symptomatic Plasma +0.41 vs. Null CSF, UKB & Endothelial OLS",
             "EALS-031 (IL-2) & EALS-053 (CGAS): Cross-Checks Plasma IL2RA & Microglial DNA-Sensing",
             "EALS-015 (SCFD1/G2E3): Logs Nominal Hop 2026 Rare-Variant Exome Burden",

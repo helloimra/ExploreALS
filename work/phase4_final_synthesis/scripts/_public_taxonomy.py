@@ -540,6 +540,10 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
         ("HV plasma cADPR", "healthy-volunteer plasma cADPR"),
         ("Per the Untested != Falsified triage rule, flat postmortem bulk/snRNA-seq mRNA and cell-free CSF non-detection cannot measure nuclear-pore retention and do not falsify EALS-014.",
          "Flat postmortem bulk/snRNA-seq mRNA and undetectable cell-free CSF protein cannot assay nuclear-pore retention and therefore leave EALS-014 unresolved rather than falsified."),
+        ("the >30% protein deficit threshold cited in Keuss et al.",
+         "the >30% Munc13-1 protein recovery threshold cited in Keuss et al."),
+        ("18/21-nt 2'-O-MOE ASOs [~35.8% splicing / ~62.2% protein, Fig. 4c-e p=0.052]",
+         "18- and 21-nt 2'-O-MOE ASOs (>90% splicing / 30-50% protein in Fig. 3; Fig. 4d VGlut1 autaptic spinal motor-neuron evoked currents 44-110% of control; Fig. 4e cortical optical release probability p=0.052; active synapse number and dendritic synapse density unrescued)"),
     )
     for old, new in swaps:
         s = s.replace(old, new)

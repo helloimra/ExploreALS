@@ -813,6 +813,95 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 2)
             self.assertIn("reports/github_pages/scripts/verify_explore_als.py --mode cached", err_buf.getvalue())
 
+    def test_v2101_external_audit_invariants(self) -> None:
+        import csv
+        import json
+        import re
+
+        # 1. MIROCALS contrasts must link cleanly to OVL_MIROCALS_N220 and >=100 total / >=83 primary SE/CI rows populated + EV-B3-020 normalized
+        smc = list(csv.DictReader((ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig")))
+        by_eid = {r["evidence_id"]: r for r in smc}
+        for eid in ("EV-B6-046", "EV-B6-047"):
+            self.assertEqual(by_eid[eid]["overlap_group_id"], "OVL_MIROCALS_N220", f"{eid} must link to OVL_MIROCALS_N220")
+        self.assertIn("1.73", by_eid["EV-B1-002"]["se_or_ci95"])
+        self.assertTrue(
+            by_eid["EV-B1-002"]["anchor_relpath"].endswith("Brown2022_41586_2022_4436_MOESM6_ESM.xls"),
+            f"EV-B1-002 must anchor to Brown MOESM6, got {by_eid['EV-B1-002']['anchor_relpath']}",
+        )
+        self.assertTrue(
+            by_eid["EV-B3-020"]["se_or_ci95"].startswith("SE=4.71 (active) / 6.89 (placebo); 95% CI [-19.5, +13.5]"),
+            f"EV-B3-020 se_or_ci95 must be normalized, got {by_eid['EV-B3-020']['se_or_ci95']}",
+        )
+        self.assertGreaterEqual(sum(bool(r["se_or_ci95"].strip()) for r in smc), 100)
+        self.assertGreaterEqual(
+            sum(r["inference_class"] == "PRIMARY_FREQUENTIST_RECOMPUTE" and bool(r["se_or_ci95"].strip()) for r in smc),
+            83,
+        )
+
+        # 2. Public 53-row calibration benchmark & metadata exported with multi-gene aggregation + 2/4 Core note
+        cal_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "phase3_calibration_53_benchmark.csv"
+        cal_meta_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "phase3_calibration_53_benchmark_metadata.json"
+        self.assertTrue(cal_fp.is_file(), f"Missing public calibration benchmark at {cal_fp}")
+        self.assertTrue(cal_meta_fp.is_file(), f"Missing calibration metadata at {cal_meta_fp}")
+        cal_rows = list(csv.DictReader(cal_fp.open(encoding="utf-8-sig")))
+        cal_meta = json.loads(cal_meta_fp.read_text(encoding="utf-8"))
+        self.assertEqual(len(cal_rows), 53)
+        self.assertEqual(sum(r["v14_decision"] == "DROP" for r in cal_rows), 16)
+        self.assertEqual(sum(r["v14_decision"] == "DROP" and r["qualifies_gate"] == "True" for r in cal_rows), 0)
+        self.assertEqual(cal_meta["n_core_passing_novel_gate"], 2)
+        self.assertIn("candidate_multigene_aggregation", cal_meta)
+        self.assertIn("EALS-017", cal_meta["candidate_multigene_aggregation"])
+
+        # 3. Stage C provenance & epistemic guardrails in RUN-P4-023 + backfill JSON
+        r23 = json.loads((ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_023_v2101_external_audit_verification.json").read_text(encoding="utf-8"))
+        self.assertIn("C9orf72_vs_HC_interaction_plus_ALB", r23["trautwig_2025_nptx2_c1q_alb_specificity"]["hc3_finite_df_models"])
+        self.assertTrue(all(str(c.get("doi", "")).strip() for c in r23["citations_verified"]), "All RUN-P4-023 citations must carry non-empty DOI")
+        bf = json.loads((ROOT / "work" / "phase4_final_synthesis" / "outputs" / "v2101_verified_se_ci_backfill.json").read_text(encoding="utf-8"))
+        self.assertEqual(bf["n_backfilled"], 78)
+        self.assertEqual(bf["n_total_populated_after_backfill"], 100)
+        self.assertEqual(bf["n_primary_frequentist_populated_after"], 83)
+        self.assertFalse(any("legacy batch summary" in v or "not recorded in this summary table" in v for v in bf["uncertainty_reason_when_blank"].values()))
+        self.assertEqual(sum("8-DIA ANOVA" in v for v in bf["uncertainty_reason_when_blank"].values()), 13)
+        for eid, rec in bf["backfill_by_evidence_id"].items():
+            est = rec.get("verified_point_estimate")
+            m_ci = re.search(r"95%\s*CI\s*\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]", rec["se_or_ci95"])
+            if est is not None and m_ci:
+                lo_v, hi_v = float(m_ci.group(1)), float(m_ci.group(2))
+                self.assertLessEqual(lo_v, float(est) + 0.002, f"{eid} point estimate below CI lower bound")
+                self.assertLessEqual(float(est), hi_v + 0.002, f"{eid} point estimate above CI upper bound")
+
+        # 4. EALS-001/002/006 monograph factual fixes & balanced L1CAM caveat verified in compiled HTML
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        dm = json.loads(re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M).group(1))
+        m1 = json.dumps(dm["EALS-001"])
+        m2 = json.dumps(dm["EALS-002"])
+        m6 = json.dumps(dm["EALS-006"])
+        self.assertNotIn("in NYGC cords", m1)
+        self.assertNotIn("glutamatergic neuromuscular", m1)
+        self.assertNotIn("0.052 on one pooled MN electrophysiology", m1)
+        self.assertNotIn("protein deficit threshold", m1)
+        self.assertNotIn("active-site count", m1)
+        self.assertNotIn("most soluble L1CAM", m1)
+        self.assertIn("VGlut1", m1)
+        self.assertIn("40707625", m1)
+        self.assertIn("0.373", m1)
+        for blob in (m1, m2, m6):
+            self.assertIn("34092791", blob)
+            self.assertIn("38868956", blob)
+            self.assertIn("40210837", blob)
+            self.assertIn("in blood", blob)
+            self.assertNotIn("absent target engagement", blob)
+        self.assertNotIn("-1.003", html)
+        self.assertIn("-1.002", html)
+        # Whole-HTML blast-radius assertions (covers DATA_SUM + DATA_PORT + DATA_MONOGRAPHS + DATA_RUNS)
+        self.assertNotIn("protein deficit threshold", html)
+        self.assertNotIn("~35.8% splicing", html)
+        self.assertNotIn("Fig. 4c-e p=0.052", html)
+        self.assertNotIn("Brown MOESM6", html)
+
 
 if __name__ == "__main__":
     unittest.main()
