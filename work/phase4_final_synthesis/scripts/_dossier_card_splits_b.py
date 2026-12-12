@@ -55,7 +55,7 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-004", "disproves"): [
         ("Phase 3 Stage 3 RCT NCT00349622", "- Phase 3 Futility & Hepatobiliary Toxicity: Phase 3 Stage 3 RCT NCT00349622"),
-        ("vs 0/173 (0%); CHEMBL161 HTS records", "vs 0/173 (0%).\n- Weak Human EAAT2 Potency & Absent Astrocyte Deficit: CHEMBL161 HTS records"),
+        ("vs 0/173 (0%); ceftriaxone (CHEMBL161) shows", "vs 0/173 (0%).\n- Weak Human EAAT2 Potency & Heterogeneous Regional Deficit: Ceftriaxone (CHEMBL161) shows"),
     ],
     ("EALS-008", "verdict"): [
         ("Consistent human clinical futility across three", "- Three Negative Placebo-Controlled ALS RCTs: Consistent human clinical futility across three"),
@@ -137,7 +137,7 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
     ],
     ("EALS-004", "verdict"): [
         ("Falsified in a definitive 513-patient", "- Phase 3 ALSFRS-R & Survival Futility: Falsified in a definitive 513-patient"),
-        ("PMID:24771634), corroborated by CHEMBL161", "PMID:24771634).\n- Weak Human EAAT2 Potency & Absent Astrocyte Deficit: Corroborated by CHEMBL161"),
+        ("DOI:10.1002/jcph.412), corroborated by weak ceftriaxone", "DOI:10.1002/jcph.412).\n- Weak Human EAAT2 Potency & Heterogeneous Regional SLC1A2 Deficit: Corroborated by weak ceftriaxone"),
     ],
     ("EALS-004", "proves"): [
         ("Stage 1/2 human ALS PK", "- Stage 1/2 Human ALS CSF Pharmacokinetics: Stage 1/2 human ALS PK"),

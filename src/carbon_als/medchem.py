@@ -73,23 +73,33 @@ def henderson_hasselbalch_logd(
 
 
 def has_basic_nitrogen_center(smiles: str) -> bool:
-    """Return True iff the molecule contains a plausibly basic nitrogen (aliphatic amine, imine/amidine/guanidine, or unprotonated aromatic sp2 ring N).
+    """Return True iff the molecule contains a plausibly basic nitrogen center (pKa >= ~5).
 
-    Returns False for molecules whose sole nitrogens are strictly neutral amides, carbamates (e.g. Mavoglurant),
-    ureas, sulfonamides, nitriles, or nitro groups, preventing false basic-pKa inflation in CNS MPO scoring.
+    Matches aliphatic amines (excluding aryl-conjugated anilines, amides, carbamates, ureas,
+    sulfonamides), imines/amidines/guanidines, and basic aromatic sp2 heterocycles (pyridine/quinoline,
+    imidazole/benzimidazole, and 2-/4-aminopyrimidine/aminoquinazoline amidine-like motifs).
+    Returns False for neutral/weakly basic groups (anilines, carbamates like Mavoglurant, amides,
+    sulfonamides, nitriles, and weakly basic diazines/azoles such as pyrimidine, pyrazine, oxazole,
+    thiazole, pyrazole, or 2-aminobenzothiazole/riluzole).
     """
     from rdkit import Chem
 
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise ValueError(f"INVALID_SMILES: {smiles!r}")
-    pat_aliph = Chem.MolFromSmarts("[NX3;H2,H1,H0;!$(NC=[O,S,N]);!$(NS(=O)=O);!$(N[N,O]);!$(N=*);!a]")
+    pat_aliph = Chem.MolFromSmarts("[NX3;H2,H1,H0;!$(NC=[O,S,N]);!$(NS(=O)=O);!$(N[N,O]);!$(N=*);!$(Nc);!a]")
     pat_imine = Chem.MolFromSmarts("[NX2;H1,H0;!$(N=O);!$(N=N);!$(N#*);!a]")
-    pat_arom_sp2 = Chem.MolFromSmarts("[nX2;H0;+0]")
+    pat_pyridine = Chem.MolFromSmarts("[nX2;H0;+0]1:c:c:c:c:c:1")
+    pat_imidazole = Chem.MolFromSmarts("[nX2;H0;+0]1:c:[nX3]:c:c:1")
+    pat_4aminopyrim = Chem.MolFromSmarts("[nX2;H0;+0]1:c([NX3;H2,H1,H0;!$(NC=O)]):c:c:n:c:1")
+    pat_2aminopyrim = Chem.MolFromSmarts("[nX2;H0;+0]1:c([NX3;H2,H1,H0;!$(NC=O)]):n:c:c:c:1")
     return bool(
         mol.HasSubstructMatch(pat_aliph)
         or mol.HasSubstructMatch(pat_imine)
-        or mol.HasSubstructMatch(pat_arom_sp2)
+        or mol.HasSubstructMatch(pat_pyridine)
+        or mol.HasSubstructMatch(pat_imidazole)
+        or mol.HasSubstructMatch(pat_4aminopyrim)
+        or mol.HasSubstructMatch(pat_2aminopyrim)
     )
 
 
@@ -321,6 +331,7 @@ def sweep_cns_mpo_pka(
 
 __all__ = [
     "compute_cns_mpo_profile",
+    "has_basic_nitrogen_center",
     "henderson_hasselbalch_logd",
     "linear_desirability",
     "sweep_cns_mpo_pka",

@@ -1,6 +1,6 @@
-# ExploreALS v2.9.2 Registry & Provenance Lock Schemas
+# ExploreALS v2.10.0 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.9.2` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.10.0` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -29,7 +29,7 @@ Canonical curated-stage adjudication table (`33` rows: `4 KEEP_CORE`, `13 KEEP_E
 - **Hard Invariant & Regimen Scoping:** If `decision == "DROP"`, `epistemic_state` MUST be one of `{FALSIFIED_CLINICAL, FALSIFIED_PK_SAFETY, DEPRIORITIZED_TESTED_REGIMEN, ARTIFACT_CONFOUNDED}` and `factual_justification` + `supporting_evidence_ids` MUST be non-empty. `epistemic_state == "UNPROVEN_UNTESTED"` is strictly forbidden from mapping to `DROP` (insufficiently tested hypotheses are held in `TIER_4_PARKED_INSUFFICIENT_EVIDENCE` under `KEEP_EXPLORATORY_UNPROVEN`). If `decision == "RECLASSIFY_BENCHMARK_OR_BIOMARKER"`, `epistemic_state` MUST be either `ESTABLISHED_BENCHMARK` (approved clinical standard-of-care or clinical PD reference: `EALS-013`, `EALS-032`, `EALS-003`) or `CANDIDATE_BIOMARKER` (pre-validation CSF candidate markers/panels: `EALS-017`, `EALS-043`–`EALS-045`). Every `DROP` disposition is strictly scoped to the tested population, regimen, exposure, and clinical/assay endpoint rather than universal falsification of an underlying biological target or pathway; `DEPRIORITIZED_TESTED_REGIMEN` (`EALS-010` ropinirole, `EALS-048` lamotrigine, `EALS-049` dolutegravir, `EALS-051` CoQ10) explicitly separates tested-regimen deprioritization on biomarker, combination, or sensitivity outcomes and exposure margins from definitive single-agent clinical-endpoint falsification.
 
 ## 4. `registries/datasets_manifest.csv`
-Tracks all `56` SHA-256-locked biomedical datasets, 3D structures, and genome reference maps (`54` external accessions + `2` bundled reference maps) with 64-character SHA-256 digests, partitioned across **`37` `TIER_A_OPEN_REDISTRIBUTABLE` (open/redistributable), `17` `TIER_B_PUBLISHER_HTTPS_FETCH` (direct publisher/Europe PMC HTTPS downloads), and `2` `TIER_C_DUA_OR_BASELINE`** (registered-access Synapse entries `DS003_PB` `syn51105515` and `DS026_FUJITA` `syn52335732`), storing canonical fetch URLs and access instructions in `canonical_fetch_url_or_instructions` (paired with per-file relative paths, redistribution tiers, byte sizes, and SHA-256 hashes in `schemas/dataset_files_lock.json`).
+Tracks all `65` SHA-256-locked biomedical datasets, 3D structures, and genome reference maps (`63` external accessions + `2` bundled reference maps) with 64-character SHA-256 digests, partitioned across **`44` `TIER_A_OPEN_REDISTRIBUTABLE` (open/redistributable), `19` `TIER_B_PUBLISHER_HTTPS_FETCH` (direct publisher/Europe PMC/GEO/PRIDE HTTPS downloads), and `2` `TIER_C_DUA_OR_BASELINE`** (registered-access Synapse entries `DS003_PB` `syn51105515` and `DS026_FUJITA` `syn52335732`), storing canonical fetch URLs and access instructions in `canonical_fetch_url_or_instructions` (paired with per-file relative paths, redistribution tiers, byte sizes, and SHA-256 hashes in `schemas/dataset_files_lock.json`).
 
 **Columns:**
 `dataset_id,domain,local_relpath,upstream_explore_relpath,accession_or_doi,license_or_access,size_bytes,sha256,relevant_candidates,description,redistribution_tier,canonical_fetch_url_or_instructions`
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `67` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-021`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `75`-pipeline Replication Workbench).
+Logs all `68` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-022`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `76`-pipeline Replication Workbench).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -109,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `19` empirica
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`103` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`109` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`
@@ -133,11 +133,11 @@ Atomic, single-contrast primary quantitative and structural/safety evidence rows
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 21. `registries/clinical_trials_ledger.csv`
-Deterministic 1-to-1 ClinicalTrials.gov v2 registry ledger (`231` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, separating `brief_title` and `official_title` verbatim from ClinicalTrials.gov v2, cross-linked to shipped `EALS-NNN` candidate accessions (`NONE` when not tied to a portfolio target), tagged by `trial_role` (`ACTIVE_PORTFOLIO_READOUT`, `PORTFOLIO_BENCHMARK_OR_HISTORY`, `SAFETY_OR_FUTILITY_BENCHMARK`, `EXTERNAL_WATCHLIST`, `HISTORICAL_OR_COMPARATOR_REFERENCE`), classified by `indication_scope` (`ALS_CLINICAL`, `HEALTHY_VOLUNTEER_PK_PD`, `MIXED_NEURODEGENERATION_INCLUDES_ALS`, `NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR`), and anchored by `verified_as_of_date`.
+Deterministic 1-to-1 ClinicalTrials.gov v2 registry ledger (`233` rows) compiled directly from `schemas/verified_citations_lock.json["ncts"]` via `scripts/build_clinical_trials_ledger.py`, separating `brief_title` and `official_title` verbatim from ClinicalTrials.gov v2, cross-linked to shipped `EALS-NNN` candidate accessions (`NONE` when not tied to a portfolio target), tagged by `trial_role` (`ACTIVE_PORTFOLIO_READOUT`, `PORTFOLIO_BENCHMARK_OR_HISTORY`, `SAFETY_OR_FUTILITY_BENCHMARK`, `EXTERNAL_WATCHLIST`, `HISTORICAL_OR_COMPARATOR_REFERENCE`), classified by `indication_scope` (`ALS_CLINICAL`, `HEALTHY_VOLUNTEER_PK_PD`, `MIXED_NEURODEGENERATION_INCLUDES_ALS`, `NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR`), and anchored by `verified_as_of_date`.
 
 **Columns:**
 `nct_id,brief_title,official_title,overall_status,phases,enrollment,has_results,primary_completion_date,completion_date,last_update_post_date,sponsor,affected_eals_ids,trial_role,indication_scope,verified_as_of_date`
 
 ## 22. JSON Lock Manifests (`schemas/*.json`)
-- **`schemas/dataset_files_lock.json`**: Per-file byte sizes and 64-character SHA-256 checksums across all `56` `datasets_manifest.csv` entries (supporting cross-platform `LF`/`CRLF` text normalization on directory-level reference bundles).
+- **`schemas/dataset_files_lock.json`**: Per-file byte sizes and 64-character SHA-256 checksums across all `65` `datasets_manifest.csv` entries (supporting cross-platform `LF`/`CRLF` text normalization on directory-level reference bundles).
 - **`schemas/verified_citations_lock.json`**: Live-verified metadata lock across `PMID`, `NCT`, and `DOI` identifiers (international trial registry IDs such as `CTR`, `ACTRN`, and `ISRCTN` are verified inline against primary registries), preventing unverified bibliographic or clinical-registry citations across registries and rendered HTML/Markdown reports.

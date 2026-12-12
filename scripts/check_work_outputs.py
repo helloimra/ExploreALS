@@ -9,12 +9,13 @@ Eliminates manual filename whitelists by automatically discovering work/*/output
      imported concrete src/carbon_als/ modules; fails exit code under --strict-mtime).
 
 Usage:
-  .\\.venv\\Scripts\\python.exe scripts/check_work_outputs.py [--scope active|all] [--strict-mtime]
+  .\\.venv\\Scripts\\python.exe scripts/check_work_outputs.py [--scope active|all] [--strict-mtime] [--phase 19] [--since-phase 19] [--exclude-phase 19]
 """
 from __future__ import annotations
 
 import argparse
 import ast
+import csv
 import json
 import math
 from pathlib import Path
@@ -34,6 +35,65 @@ ARCHIVED_RAW_HEADER_PROBES = {
     "phase1d_remaining_cohorts_audit.json",
 }
 PACK_C_OFFTARGET_PREFIXES = ("v15_followup_", "ws3_")
+PHASE_DIR_NUM_RE = re.compile(r"^phase(\d+)(?:[a-z]?)(?:_|$)")
+FROZEN_LEGACY_RULE_PHASES = frozenset({
+    "phase3a_execution_safety",
+    "phase3b_denovo_discovery",
+    "phase4_final_synthesis",
+})
+FROZEN_MTIME_PHASES = FROZEN_LEGACY_RULE_PHASES | frozenset({
+    "phase5_pack_c_expansion",
+    "phase6_post_v20",
+    "phase7_post_v21",
+    "phase8_post_v22",
+    "phase9_post_v23",
+    "phase10_v25",
+    "phase11_v26_discovery",
+    "phase11_v26_ingestion",
+    "phase12_v27_execution",
+    "phase13_pre_dec15",
+    "phase14_longread_csf",
+    "phase15_unmined_modalities",
+    "phase16_sals_bk_verify",
+    "phase16_unmined_nmd_peptidome_mendelian",
+    "phase17_forgeals_bridge",
+    "phase18_efr3b_public_check",
+})
+
+
+def _extract_phase_num(dir_name: str) -> int | None:
+    m = PHASE_DIR_NUM_RE.match(dir_name)
+    return int(m.group(1)) if m else None
+
+
+def _phase_dir_matches_filter(
+    dir_name: str,
+    phases: set[int] | None = None,
+    since_phase: int | None = None,
+    exclude_phases: set[int] | None = None,
+) -> bool:
+    pnum = _extract_phase_num(dir_name)
+    if phases is not None:
+        if pnum not in phases:
+            return False
+    if since_phase is not None:
+        if pnum is None or pnum < since_phase:
+            return False
+    if exclude_phases is not None and pnum in exclude_phases:
+        return False
+    return True
+
+
+def _parse_phase_arg(raw_vals: list[str] | None) -> set[int] | None:
+    if not raw_vals:
+        return None
+    out: set[int] = set()
+    for item in raw_vals:
+        for tok in str(item).split(","):
+            tok = tok.strip()
+            if tok:
+                out.add(int(tok))
+    return out or None
 
 
 def _scan_recursive_invariants(obj: Any, rel: str, errors: list[str], path: str = "") -> None:
@@ -124,47 +184,91 @@ def _resolve_carbon_als_imports(script_fp: Path, src_root: Path) -> list[Path]:
     return sorted(deps)
 
 
-def _index_script_producers(work_root: Path, src_root: Path) -> dict[str, tuple[Path, list[Path]]]:
-    """Map output JSON filename -> (producing_script_path, resolved_src_deps) by matching write targets only."""
-    producers: dict[str, tuple[Path, list[Path]]] = {}
+def _index_script_producers(work_root: Path, src_root: Path) -> dict[tuple[str, str], tuple[Path, list[Path]]]:
+    """Map (phase_dir, output_json_name) -> (producing_script_path, resolved_src_deps) from phase*/scripts/*.py only."""
+    producers: dict[tuple[str, str], tuple[Path, list[Path]]] = {}
     assign_re = re.compile(
         r"^\s*(?:OUT_FP|OUT_JSON|OUT_PATH|SUMMARY_FP|out_fp|out_json|out_path)\s*(?::[^=]+)?=\s*.*?([A-Za-z0-9_.-]+\.json)",
         re.MULTILINE,
     )
     write_re = re.compile(r"([A-Za-z0-9_.-]+\.json)[^\n]*(?:write_text|json\.dump)")
-    for script_fp in sorted(work_root.glob("*/scripts/*.py")):
+    for script_fp in sorted(work_root.glob("phase*/scripts/*.py")):
         txt = script_fp.read_text(encoding="utf-8", errors="ignore")
         targets = assign_re.findall(txt) + write_re.findall(txt)
         if not targets:
             continue
         deps = _resolve_carbon_als_imports(script_fp, src_root)
+        pdir_name = script_fp.parent.parent.name
         for name in targets:
-            producers.setdefault(name, (script_fp, deps))
+            producers.setdefault((pdir_name, name), (script_fp, deps))
+            producers.setdefault(("*", name), (script_fp, deps))
     return producers
 
 
-def _collect_scoped_outputs(work_root: Path, scope: str) -> list[Path]:
+def _collect_scoped_outputs(
+    work_root: Path,
+    scope: str,
+    *,
+    phases: set[int] | None = None,
+    since_phase: int | None = None,
+    exclude_phases: set[int] | None = None,
+) -> list[Path]:
     all_jsons = sorted(work_root.glob("*/outputs/*.json"))
-    if scope == "all":
-        return all_jsons
-    return [
-        fp for fp in all_jsons
-        if fp.parent.parent.name not in ARCHIVED_WORK_DIRS
-        and not (fp.parent.parent.name == "phase5_pack_c_expansion" and fp.name.startswith(ARCHIVED_PREFIXES))
-    ]
+    out: list[Path] = []
+    for fp in all_jsons:
+        pdir_name = fp.parent.parent.name
+        if scope != "all":
+            if pdir_name in ARCHIVED_WORK_DIRS:
+                continue
+            if pdir_name == "phase5_pack_c_expansion" and fp.name.startswith(ARCHIVED_PREFIXES):
+                continue
+        if not _phase_dir_matches_filter(pdir_name, phases, since_phase, exclude_phases):
+            continue
+        out.append(fp)
+    return out
 
 
-def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, scope: str = "active") -> int:
+def _audit_phase6_scripts(
+    work_root: Path,
+    root: Path,
+    errors: list[str],
+    *,
+    scope: str = "active",
+    phases: set[int] | None = None,
+    since_phase: int | None = None,
+    exclude_phases: set[int] | None = None,
+) -> int:
     """Rule 10 AST lint on work/phase6_post_v20/scripts/*.py and work/phase7_post_v21/scripts/*.py:
     1. Reject positional integer usecols=[0, 1, ...] across ALL phase6/phase7 scripts (header-resolved only).
     2. Reject hardcoded bare literal True values inside `controls` / `controls_summary` dicts in Wave 2+ & all phase7 scripts.
     3. Reject positional DataFrame column indexing (.iloc[rows, <int/slice/list>]) & silent `except ...: pass` in Wave 4+ & all phase7 scripts.
     """
-    p6_scripts = sorted((work_root / "phase6_post_v20" / "scripts").glob("*.py"))
-    p7_scripts = sorted((work_root / "phase7_post_v21" / "scripts").glob("*.py"))
+    p6_scripts = (
+        sorted((work_root / "phase6_post_v20" / "scripts").glob("*.py"))
+        if _phase_dir_matches_filter("phase6_post_v20", phases, since_phase, exclude_phases)
+        else []
+    )
+    p7_scripts = (
+        sorted((work_root / "phase7_post_v21" / "scripts").glob("*.py"))
+        if _phase_dir_matches_filter("phase7_post_v21", phases, since_phase, exclude_phases)
+        else []
+    )
     p8_plus_scripts: list[Path] = []
+    _reg_csv_headers: dict[str, set[str]] = {}
+    for _reg_fname in ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv"):
+        _reg_fp = root / "registries" / _reg_fname
+        if _reg_fp.is_file():
+            try:
+                with open(_reg_fp, "rt", encoding="utf-8", newline="") as _rfh:
+                    _rhdr = next(csv.reader(_rfh), [])
+                if _rhdr:
+                    _reg_csv_headers[_reg_fname] = {h.strip() for h in _rhdr if h.strip()}
+            except OSError:
+                pass
     for pdir in sorted(work_root.glob("phase*")):
         if scope != "all" and pdir.name in ARCHIVED_WORK_DIRS:
+            continue
+        if not _phase_dir_matches_filter(pdir.name, phases, since_phase, exclude_phases):
             continue
         if pdir.is_dir() and re.match(r"^phase(?:[89]|[1-9]\d)_", pdir.name):
             p8_plus_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
@@ -194,6 +298,11 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
         is_p13_script = bool(re.match(r"^phase(?:1[3-9]|[2-9]\d)_", phase_name))
         is_p14_script = bool(re.match(r"^phase(?:1[4-9]|[2-9]\d)_", phase_name))
         is_p15_script = bool(re.match(r"^phase(?:1[5-9]|[2-9]\d)_", phase_name))
+        is_p19_script = bool(re.match(r"^phase(?:19|[2-9]\d)_", phase_name))
+        is_p20_script = bool(re.match(r"^phase[2-9]\d_", phase_name))
+        is_p19_w3_script = is_p20_script or (
+            is_p19_script and bool(re.match(r"^(?:0[3-9]|[1-9]\d|wave[3-9]|cp[3-9]|release)", sfp.name.lower()))
+        )
         src_text_p14 = sfp.read_text(encoding="utf-8") if is_p14_script else ""
         src_lines_p14 = src_text_p14.splitlines() if is_p14_script else []
         is_p12_w4_script = is_p13_script or (
@@ -203,6 +312,10 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
             is_p12_w4_script
             and not sfp.name.startswith("_pass2_")
             and any(tok in sfp.name.lower() for tok in ("ballot", "synthesis", "release", "04b_"))
+        ) or (
+            is_p19_script
+            and not sfp.name.startswith("_pass2_")
+            and any(tok in sfp.name.lower() for tok in ("renderer", "ballot", "synthesis", "release"))
         )
         ballot_cand_vars = frozenset({"g", "gene", "sym", "symbol", "cand", "candidate", "target", "drug", "agent", "gene_symbol"})
         ballot_gene_lit_re = re.compile(r"^[A-Z][A-Z0-9-]{2,11}$")
@@ -788,6 +901,241 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
                                 f"(collides with '50BP' or misses underscored 'OPTION_2'; use exact enum set or boundary regex)"
                             )
 
+                # Phase 19+ Wave-1 Retrospective AST Gates (scoped to phase19 Wave 1+ and all phase20+ scripts):
+                #   (a) REGISTRY_CSV_NONEXISTENT_COL_REF: catches non-existent column string literals on portfolio/subnode/trials CSVs.
+                #   (b) EXCEL_READ_ONLY_ON_SUPPLEMENT: catches openpyxl.load_workbook(..., read_only=True) on MOESM/Supplementary .xlsx files.
+                is_p19_w1_plus_script = (
+                    bool(re.match(r"^phase[2-9]\d_", phase_name))
+                    or (
+                        bool(re.match(r"^phase19_", phase_name))
+                        and bool(re.match(r"^(?:0[1-9]|[1-9]\d|wave[1-9]|cp[1-9]|release)", sfp.name.lower()))
+                    )
+                )
+                if is_p19_w1_plus_script and not sfp.name.startswith("_pass2_"):
+                    _reg_fnames = ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv")
+                    _supp_xlsx_re = re.compile(
+                        r"(?:moesm|supplement|supp[_-]?tab|tables?[_-]?s\d|_esm\.xlsx|mmc\d+\.xlsx|source[_-]?data)",
+                        re.I,
+                    )
+                    _reg_path_vars: dict[str, str] = {}
+                    _path_rhs_map: dict[str, str] = {}
+
+                    def _match_single_reg_csv(text_s: str) -> str | None:
+                        hits_r = [fn for fn in _reg_fnames if fn in text_s]
+                        return hits_r[0] if len(hits_r) == 1 else None
+
+                    def _resolve_reg_csv_node(expr_n: ast.AST) -> str | None:
+                        if isinstance(expr_n, ast.Name) and expr_n.id in _reg_path_vars:
+                            return _reg_path_vars[expr_n.id]
+                        if hasattr(ast, "unparse"):
+                            return _match_single_reg_csv(ast.unparse(expr_n))
+                        return None
+
+                    for _an19 in ast.walk(tree):
+                        if isinstance(_an19, ast.Assign) and hasattr(ast, "unparse"):
+                            _rhs19 = ast.unparse(_an19.value)
+                            for _tg19 in _an19.targets:
+                                if isinstance(_tg19, ast.Name):
+                                    _path_rhs_map[_tg19.id] = _rhs19
+                                    if not any(tok in _rhs19 for tok in ("read_csv", "DictReader", "_read_csv_rows", "open(")):
+                                        _mreg = _match_single_reg_csv(_rhs19)
+                                        if _mreg:
+                                            _reg_path_vars[_tg19.id] = _mreg
+
+                    def _check_col_lit(rfn: str, col_s: str, lineno: int, ctx_s: str, allowed_extra: set[str] | None = None) -> None:
+                        _hdrs = _reg_csv_headers.get(rfn)
+                        if not _hdrs:
+                            return
+                        if col_s not in _hdrs and (not allowed_extra or col_s not in allowed_extra):
+                            errors.append(
+                                f"REGISTRY_CSV_NONEXISTENT_COL_REF: {rel_s}:L{lineno} references non-existent column {col_s!r} "
+                                f"on registries/{rfn} in {ctx_s} (verify exact CSV headers on disk)"
+                            )
+
+                    def _check_row_col_reads(scope_nodes: list[ast.stmt], row_vars: set[str], rfn: str, ctx_s: str) -> None:
+                        _written_k: set[str] = set()
+                        for _st in scope_nodes:
+                            for _sub in ast.walk(_st):
+                                if (
+                                    isinstance(_sub, ast.Subscript)
+                                    and isinstance(_sub.ctx, ast.Store)
+                                    and isinstance(_sub.value, ast.Name)
+                                    and _sub.value.id in row_vars
+                                    and isinstance(_sub.slice, ast.Constant)
+                                    and isinstance(_sub.slice.value, str)
+                                ):
+                                    _written_k.add(_sub.slice.value)
+                        for _st in scope_nodes:
+                            for _sub in ast.walk(_st):
+                                if (
+                                    isinstance(_sub, ast.Call)
+                                    and isinstance(_sub.func, ast.Attribute)
+                                    and _sub.func.attr == "get"
+                                    and isinstance(_sub.func.value, ast.Name)
+                                    and _sub.func.value.id in row_vars
+                                    and _sub.args
+                                    and isinstance(_sub.args[0], ast.Constant)
+                                    and isinstance(_sub.args[0].value, str)
+                                ):
+                                    _check_col_lit(rfn, _sub.args[0].value, _sub.lineno, ctx_s, _written_k)
+                                elif (
+                                    isinstance(_sub, ast.Subscript)
+                                    and isinstance(_sub.ctx, ast.Load)
+                                    and isinstance(_sub.value, ast.Name)
+                                    and _sub.value.id in row_vars
+                                    and isinstance(_sub.slice, ast.Constant)
+                                    and isinstance(_sub.slice.value, str)
+                                ):
+                                    _check_col_lit(rfn, _sub.slice.value, _sub.lineno, ctx_s, _written_k)
+
+                    for _ts19 in tree.body:
+                        if isinstance(_ts19, ast.FunctionDef) and any(
+                            tok in _ts19.name.lower() for tok in ("self_test", "synthetic", "test_")
+                        ):
+                            continue
+                        _df_vars19: dict[str, str] = {}
+                        _rowlist_vars19: dict[str, str] = {}
+                        _df_written_cols19: dict[str, set[str]] = {}
+                        for _n19 in ast.walk(_ts19):
+                            if isinstance(_n19, ast.Assign) and isinstance(_n19.value, ast.Call):
+                                _fn_nm = (
+                                    _n19.value.func.attr
+                                    if isinstance(_n19.value.func, ast.Attribute)
+                                    else (_n19.value.func.id if isinstance(_n19.value.func, ast.Name) else "")
+                                )
+                                if _fn_nm == "read_csv" and _n19.value.args:
+                                    _rfn_df = _resolve_reg_csv_node(_n19.value.args[0])
+                                    if _rfn_df:
+                                        for _tg19 in _n19.targets:
+                                            if isinstance(_tg19, ast.Name):
+                                                _df_vars19[_tg19.id] = _rfn_df
+                                elif _fn_nm in ("_read_csv_rows", "read_csv_rows") and _n19.value.args:
+                                    _rfn_rl = _resolve_reg_csv_node(_n19.value.args[0])
+                                    if _rfn_rl:
+                                        for _tg19 in _n19.targets:
+                                            if isinstance(_tg19, ast.Name):
+                                                _rowlist_vars19[_tg19.id] = _rfn_rl
+                            if (
+                                isinstance(_n19, ast.Subscript)
+                                and isinstance(_n19.ctx, ast.Store)
+                                and isinstance(_n19.value, ast.Name)
+                                and _n19.value.id in _df_vars19
+                                and isinstance(_n19.slice, ast.Constant)
+                                and isinstance(_n19.slice.value, str)
+                            ):
+                                _df_written_cols19.setdefault(_n19.value.id, set()).add(_n19.slice.value)
+
+                        for _n19 in ast.walk(_ts19):
+                            # (a1) Tuple/list column-spec loops pairing a registry CSV with column lists
+                            if isinstance(_n19, ast.For) and isinstance(_n19.iter, (ast.Tuple, ast.List)):
+                                _body_s = ast.unparse(_n19) if hasattr(ast, "unparse") else ""
+                                if any(tok in _body_s for tok in ("DictReader", "read_csv", "_read_csv_rows")):
+                                    for _elt19 in _n19.iter.elts:
+                                        if isinstance(_elt19, (ast.Tuple, ast.List)) and len(_elt19.elts) >= 2:
+                                            _rfn_t = _resolve_reg_csv_node(_elt19.elts[0])
+                                            if _rfn_t and _rfn_t in _reg_csv_headers:
+                                                for _cspec in _elt19.elts[1:]:
+                                                    if isinstance(_cspec, (ast.List, ast.Tuple, ast.Set)):
+                                                        for _ce in _cspec.elts:
+                                                            if isinstance(_ce, ast.Constant) and isinstance(_ce.value, str):
+                                                                _check_col_lit(_rfn_t, _ce.value, _ce.lineno, "column-spec loop")
+                            # (a2) `with open(<reg_csv>) as fh:` blocks reading csv.DictReader
+                            if isinstance(_n19, ast.With):
+                                _rfn_w: str | None = None
+                                for _wi in _n19.items:
+                                    if isinstance(_wi.context_expr, ast.Call):
+                                        _cfunc = _wi.context_expr.func
+                                        if (isinstance(_cfunc, ast.Name) and _cfunc.id == "open") and _wi.context_expr.args:
+                                            _rfn_w = _resolve_reg_csv_node(_wi.context_expr.args[0])
+                                        elif isinstance(_cfunc, ast.Attribute) and _cfunc.attr == "open":
+                                            _rfn_w = _resolve_reg_csv_node(_cfunc.value)
+                                    if _rfn_w:
+                                        break
+                                if _rfn_w and _rfn_w in _reg_csv_headers:
+                                    _dr_vars: set[str] = set()
+                                    _row_vars_w: set[str] = set()
+                                    for _wb in _n19.body:
+                                        for _wn in ast.walk(_wb):
+                                            if isinstance(_wn, ast.Assign) and isinstance(_wn.value, ast.Call):
+                                                _wf = _wn.value.func
+                                                if (isinstance(_wf, ast.Attribute) and _wf.attr == "DictReader") or (isinstance(_wf, ast.Name) and _wf.id == "DictReader"):
+                                                    for _wt in _wn.targets:
+                                                        if isinstance(_wt, ast.Name):
+                                                            _dr_vars.add(_wt.id)
+                                            elif isinstance(_wn, ast.For) and isinstance(_wn.target, ast.Name):
+                                                _is_dr_iter = False
+                                                if isinstance(_wn.iter, ast.Name) and _wn.iter.id in _dr_vars:
+                                                    _is_dr_iter = True
+                                                elif isinstance(_wn.iter, ast.Call):
+                                                    _if = _wn.iter.func
+                                                    if (isinstance(_if, ast.Attribute) and _if.attr == "DictReader") or (isinstance(_if, ast.Name) and _if.id == "DictReader"):
+                                                        _is_dr_iter = True
+                                                if _is_dr_iter:
+                                                    _row_vars_w.add(_wn.target.id)
+                                    if _row_vars_w:
+                                        _check_row_col_reads(_n19.body, _row_vars_w, _rfn_w, "csv.DictReader block")
+                            # (a3) `for r in rows:` on _read_csv_rows(<reg_csv>)
+                            if (
+                                isinstance(_n19, ast.For)
+                                and isinstance(_n19.target, ast.Name)
+                                and isinstance(_n19.iter, ast.Name)
+                                and _n19.iter.id in _rowlist_vars19
+                            ):
+                                _check_row_col_reads(_n19.body, {_n19.target.id}, _rowlist_vars19[_n19.iter.id], f"for {_n19.target.id} in {_n19.iter.id}")
+                            # (a4) pd.read_csv(<reg_csv>, usecols=[...]) and df['col'] / df.get('col')
+                            if isinstance(_n19, ast.Call):
+                                _fn_nm = (
+                                    _n19.func.attr
+                                    if isinstance(_n19.func, ast.Attribute)
+                                    else (_n19.func.id if isinstance(_n19.func, ast.Name) else "")
+                                )
+                                if _fn_nm == "read_csv" and _n19.args:
+                                    _rfn_rc = _resolve_reg_csv_node(_n19.args[0])
+                                    if _rfn_rc:
+                                        for _kw19 in _n19.keywords:
+                                            if _kw19.arg == "usecols" and isinstance(_kw19.value, (ast.List, ast.Tuple)):
+                                                for _ue in _kw19.value.elts:
+                                                    if isinstance(_ue, ast.Constant) and isinstance(_ue.value, str):
+                                                        _check_col_lit(_rfn_rc, _ue.value, _ue.lineno, "read_csv(usecols=...)")
+                                elif (
+                                    _fn_nm == "get"
+                                    and isinstance(_n19.func, ast.Attribute)
+                                    and isinstance(_n19.func.value, ast.Name)
+                                    and _n19.func.value.id in _df_vars19
+                                    and _n19.args
+                                    and isinstance(_n19.args[0], ast.Constant)
+                                    and isinstance(_n19.args[0].value, str)
+                                ):
+                                    _dvn = _n19.func.value.id
+                                    _check_col_lit(_df_vars19[_dvn], _n19.args[0].value, _n19.lineno, f"{_dvn}.get(...)", _df_written_cols19.get(_dvn))
+                                # (b) openpyxl.load_workbook(..., read_only=True) on supplementary .xlsx files
+                                elif _fn_nm == "load_workbook":
+                                    _ro_kw = next((kw for kw in _n19.keywords if kw.arg == "read_only"), None)
+                                    if _ro_kw is not None and isinstance(_ro_kw.value, ast.Constant) and _ro_kw.value.value is True:
+                                        _wb_arg = _n19.args[0] if _n19.args else next((kw.value for kw in _n19.keywords if kw.arg == "filename"), None)
+                                        if _wb_arg is not None and hasattr(ast, "unparse"):
+                                            _wb_s = ast.unparse(_wb_arg)
+                                            _wb_res = _path_rhs_map.get(_wb_arg.id, "") if isinstance(_wb_arg, ast.Name) else ""
+                                            if _supp_xlsx_re.search(_wb_s) or _supp_xlsx_re.search(_wb_res):
+                                                errors.append(
+                                                    f"EXCEL_READ_ONLY_ON_SUPPLEMENT: {rel_s}:L{_n19.lineno} calls load_workbook({_wb_s}, read_only=True) "
+                                                    f"on supplementary workbook (read_only=True disables merged_cells.ranges and emits None on merged rows; "
+                                                    f"use read_only=False and unmerge merged_cells.ranges)"
+                                                )
+                            elif (
+                                isinstance(_n19, ast.Subscript)
+                                and isinstance(_n19.ctx, ast.Load)
+                                and isinstance(_n19.value, ast.Name)
+                                and _n19.value.id in _df_vars19
+                            ):
+                                _dvn = _n19.value.id
+                                if isinstance(_n19.slice, ast.Constant) and isinstance(_n19.slice.value, str):
+                                    _check_col_lit(_df_vars19[_dvn], _n19.slice.value, _n19.lineno, f"{_dvn}[...]", _df_written_cols19.get(_dvn))
+                                elif isinstance(_n19.slice, ast.List):
+                                    for _se in _n19.slice.elts:
+                                        if isinstance(_se, ast.Constant) and isinstance(_se.value, str):
+                                            _check_col_lit(_df_vars19[_dvn], _se.value, _se.lineno, f"{_dvn}[[...]]", _df_written_cols19.get(_dvn))
+
             # Phase 15+ Wave-5 Retrospective Synthesis AST Gates:
             #   (a) TAUTOLOGICAL_SELF_DENOMINATOR_IN_SYNTHESIS: catches f"{expr}/{expr}" identical numerator/denominator bugs.
             #   (b) SILENT_TABLE_SLICE_IN_SYNTHESIS: catches un-ellipsized [:N] list slicing inside Markdown table-row loops.
@@ -865,7 +1213,8 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
                                 errors.append(f"HARDCODED_TRUE_CONTROL: {rel_s}:L{v_node.lineno} controls_summary[{k_lbl!r}]=True (compute boolean programmatically)")
             if is_wave2_plus and isinstance(node, ast.Assign):
                 t_names = [t.id for t in node.targets if isinstance(t, ast.Name)]
-                if any(t in ("controls", "controls_summary") for t in t_names) and isinstance(node.value, ast.Dict):
+                _ctrl_var_names = ("controls", "controls_summary", "controls_detail", "sanity_checks") if (is_p19_w3_script and not sfp.name.startswith("_pass2_")) else ("controls", "controls_summary")
+                if any(t in _ctrl_var_names for t in t_names) and isinstance(node.value, ast.Dict):
                     for k_node, v_node in zip(node.value.keys, node.value.values):
                         if isinstance(v_node, ast.Constant) and v_node.value is True:
                             k_lbl = k_node.value if isinstance(k_node, ast.Constant) else "?"
@@ -922,6 +1271,11 @@ def _audit_phase6_scripts(work_root: Path, root: Path, errors: list[str], *, sco
                                 )
             if is_p11_script and not sfp.name.startswith("_pass2_") and isinstance(node, ast.Dict):
                 for pk_n, pv_n in zip(node.keys, node.values):
+                    if is_p19_w3_script and isinstance(pk_n, ast.Constant) and pk_n.value in ("controls_detail", "sanity_checks") and isinstance(pv_n, ast.Dict):
+                        for ck_c, cv_c in zip(pv_n.keys, pv_n.values):
+                            if isinstance(cv_c, ast.Constant) and cv_c.value is True:
+                                c_lbl = ck_c.value if isinstance(ck_c, ast.Constant) else "?"
+                                errors.append(f"HARDCODED_TRUE_CONTROL: {rel_s}:L{cv_c.lineno} {pk_n.value}[{c_lbl!r}]=True (compute boolean programmatically)")
                     if isinstance(pk_n, ast.Constant) and pk_n.value == "citations_verified" and isinstance(pv_n, ast.Dict):
                         for ck_n, cv_n in zip(pv_n.keys, pv_n.values):
                             if isinstance(cv_n, ast.Dict):
@@ -2558,7 +2912,32 @@ def _audit_phase6_output_contracts(
 
                         _acc_mention_re = re.compile(r"\b([A-Z][A-Z0-9]{1,11})\s*\((EALS-\d{3})(?!\s*=)[^)]*\)")
                         _acc_assign_re = re.compile(r"\b(EALS-\d{3})\s*=\s*([A-Z][A-Z0-9]{1,11})\b")
+                        _is_p19_acc = bool(re.match(r"^phase(?:19|[2-9]\d)_", phase_name))
+                        _acc_drug_mention_re = re.compile(r"\b([A-Z][a-z]{3,22}(?:-[A-Za-z0-9]+)?)\s*\((EALS-\d{3})(?!\s*=)[^)]*\)")
+                        _acc_drug_pair_re = re.compile(r"\b([A-Z][a-z]{3,22}(?:-[A-Za-z0-9]+)?)\s+(EALS-\d{3})\b")
                         _acc_non_genes = frozenset({"ALS", "FTD", "CSF", "CNS", "RNA", "DNA", "ASO", "SSO", "TIER", "TRACK", "GATE", "DRUG", "GENE", "PASS", "FAIL", "WARN"})
+                        _acc_non_drugs = frozenset({
+                            "See", "Note", "From", "With", "Both", "Only", "Also", "Over", "Into", "Than", "When", "After",
+                            "Under", "Phase", "Tier", "Track", "Drop", "Keep", "Core", "Hold", "Watch", "Drug", "Gene",
+                            "Target", "Trial", "Study", "Cohort", "Control", "Active", "Dropped", "Failed", "External",
+                            "Standalone", "Systemic", "Oral", "Context", "Benchmark", "Biomarker", "Candidate", "Portfolio",
+                            "Regimen", "Comparator", "Monotherapy", "Combination", "Mechanism", "Pathway", "Legacy", "Updated",
+                            "Retained", "Excluded", "Parked", "Discovery", "Clinical", "Human", "Spinal", "Cortical", "Motor",
+                            "Neuron", "Astrocyte", "Inhibitor", "Activator", "Antagonist", "Agonist", "Modulator", "Prodrug",
+                            "Baseline", "Reference", "Direct", "Indirect", "Selective", "Nonselective", "Approved", "Repurposing",
+                            "Original", "Prior", "Current", "Proposed", "Versus", "Unlike", "Beside", "Beyond", "Against",
+                            "Between", "Across", "Within", "Without", "During", "Before", "Since", "While", "Where", "Which",
+                            "Single", "Double", "Triple", "Multi", "Dual", "Paired", "Matched", "Pooled", "Stratified",
+                            "Nominal", "Verified", "Locked", "Audited", "Remediated", "Decoupled", "Distinct", "Separate",
+                            "Related", "Linked", "Mapped", "Scored", "Ranked", "Rated", "Tested", "Cleared", "Blocked",
+                            "Passed", "Null", "Zero", "None", "True", "False", "High", "Low", "Mild", "Severe", "Early", "Late",
+                            "Adult", "Fetal", "Mouse", "Rodent", "Primate", "Status", "Entry", "Item", "Record", "Row", "Card",
+                            "Monograph", "Dossier", "Summary", "Report", "Table", "Figure", "Check", "Audit", "Review", "Patch",
+                            "Word", "Wording", "Precision", "Rationale", "Decision", "Verdict", "Hurdle", "Safety", "Efficacy",
+                            "Primary", "Secondary", "Exploratory", "Canonical", "Intrathecal", "Intravenous", "Subcutaneous",
+                            "Biallelic", "Heterozygous", "Homozygous", "Sporadic", "Familial", "Bulbar", "Limb", "Cervical",
+                            "Thoracic", "Lumbar", "Prefrontal", "Frontal", "Cortex", "Brain", "Cord", "Blood", "Plasma", "Serum",
+                        })
 
                         def _walk_acc_parity(node_a: Any, apath: str = "") -> None:
                             if any(tok in apath for tok in ("self_test", "synthetic", "self_check")):
@@ -2584,6 +2963,22 @@ def _audit_phase6_output_contracts(
                                             f"ACCESSION_GENE_MISMATCH_IN_WORK_JSON: {rel}@{apath} assigns "
                                             f"{acc_b}={sym_b} (portfolio registry maps {acc_b} -> {_acc_lbl_p14[acc_b]!r})"
                                         )
+                                if _is_p19_acc:
+                                    for _dre in (_acc_drug_mention_re, _acc_drug_pair_re):
+                                        for m_d in _dre.finditer(node_a):
+                                            drug_d, acc_d = m_d.group(1), m_d.group(2)
+                                            if drug_d in _acc_non_drugs or acc_d not in _acc_lbl_p14:
+                                                continue
+                                            pre_ctx = node_a[max(0, m_d.start() - 24):m_d.start()].lower()
+                                            if any(neg in pre_ctx for neg in ("not ", "distinct from ", "decoupled from ", "rather than ", "instead of ")):
+                                                continue
+                                            lbl_u = _acc_lbl_p14[acc_d].upper()
+                                            drug_u = drug_d.upper()
+                                            if drug_u not in lbl_u and drug_u not in _acc_extras_p14.get(acc_d, set()):
+                                                errors.append(
+                                                    f"ACCESSION_GENE_MISMATCH_IN_WORK_JSON: {rel}@{apath} pairs drug "
+                                                    f"{drug_d!r} with {acc_d} (portfolio registry maps {acc_d} -> {_acc_lbl_p14[acc_d]!r})"
+                                                )
                             elif isinstance(node_a, dict):
                                 for k_a, v_a in node_a.items():
                                     _walk_acc_parity(v_a, f"{apath}.{k_a}" if apath else str(k_a))
@@ -2799,6 +3194,37 @@ def _audit_phase6_output_contracts(
                                     f"vs {_disk_n15} actual non-manifest files on disk under {_stage_dirs15[0].relative_to(_root15).as_posix()} "
                                     f"(walk full staging dir on disk, not Wave 0 manifest alone)"
                                 )
+                            # Phase 19+ Wave-4 Retrospective Gate: PROPOSED_PDB_MISSING_ON_DISK
+                            # Cross-checks every RCSB_PDB ID in ballot_summary.proposed_new_datasets against staged
+                            # *.cif*/*.pdb* files on disk and rejects (+N) ellipsis shorthand on PDB lists.
+                            if _m_pnum15 and int(_m_pnum15.group(1)) >= 19:
+                                _bsum19 = data.get("ballot_summary")
+                                _pds19 = _bsum19.get("proposed_new_datasets") if isinstance(_bsum19, dict) else None
+                                if isinstance(_pds19, list):
+                                    _disk_pdbs19 = {
+                                        _dp.name.split(".")[0].upper()
+                                        for _dp in _stage_dirs15[0].rglob("*")
+                                        if _dp.is_file() and (".cif" in _dp.name.lower() or ".pdb" in _dp.name.lower())
+                                    }
+                                    for _ds_i, _ds_row in enumerate(_pds19):
+                                        if not isinstance(_ds_row, dict):
+                                            continue
+                                        _acc_s = str(_ds_row.get("accession") or _ds_row.get("accession_or_doi") or "")
+                                        if "RCSB_PDB:" not in _acc_s.upper() and "PDB:" not in _acc_s.upper():
+                                            continue
+                                        if re.search(r"\(\+\d+\)", _acc_s):
+                                            errors.append(
+                                                f"PROPOSED_PDB_MISSING_ON_DISK: {rel}@ballot_summary.proposed_new_datasets[{_ds_i}] "
+                                                f"uses truncated ellipsis shorthand in {_acc_s!r} (enumerate all staged PDB IDs dynamically from disk)"
+                                            )
+                                        _listed_pdbs = sorted(set(re.findall(r"\b([0-9][A-Z0-9]{3})\b", _acc_s.upper())))
+                                        _missing_pdbs = [p for p in _listed_pdbs if p not in _disk_pdbs19]
+                                        if _missing_pdbs:
+                                            errors.append(
+                                                f"PROPOSED_PDB_MISSING_ON_DISK: {rel}@ballot_summary.proposed_new_datasets[{_ds_i}] "
+                                                f"lists PDB ID(s) {_missing_pdbs} absent from {_stage_dirs15[0].relative_to(_root15).as_posix()} "
+                                                f"(derive proposed PDB manifests dynamically from staged *.cif* files on disk)"
+                                            )
                         _q_blob15 = json.dumps(_q_list15 if _q_list15 is not None else [], ensure_ascii=False).lower()
 
                         def _check_sib_non_cc_by(obj_s: Any, sib_name: str, path_s: str = "", p_key: str = "", gp_key: str = "") -> None:
@@ -3021,6 +3447,96 @@ def _audit_phase6_output_contracts(
                                         f"BALLOT_MD_MISSING_VERIFIED_PMID: {_bmd_rel} omits {len(_miss_md)} citations_verified "
                                         f"PMID(s) ({_miss_md[:8]}) cited in {rel} (render primary_citations inline for full parity)"
                                     )
+
+                    # Phase 19+ Wave-1 Retrospective JSON Gate:
+                    #   FAILING_GATE_NONNULL_KINETICS: failing expression-gate records must null out ALL raw & centered kinetic half-life fields.
+                    is_p19_plus = bool(re.match(r"^phase(?:19|[2-9]\d)_", phase_name))
+                    if is_p19_plus:
+                        def _walk_p19_kinetics(node_19: Any, pth_19: str = "") -> None:
+                            if any(tok in pth_19.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate")):
+                                return
+                            if isinstance(node_19, dict):
+                                _fail_gates = [
+                                    k for k, v in node_19.items()
+                                    if isinstance(k, str) and k.startswith("passes_expr_gate") and v is False
+                                ]
+                                if _fail_gates:
+                                    _bad_kin: list[str] = []
+                                    for kk, vv in node_19.items():
+                                        if not isinstance(kk, str):
+                                            continue
+                                        if kk.startswith(("ctrl_hl_", "tdpkd_hl_", "delta_log2_hl_")) and vv is not None:
+                                            _bad_kin.append(f"{kk}={vv!r}")
+                                        elif kk in ("ctrl_rep_hls_h", "tdpkd_rep_hls_h") and isinstance(vv, list) and len(vv) > 0:
+                                            _bad_kin.append(f"{kk}={vv!r}")
+                                    if _bad_kin:
+                                        errors.append(
+                                            f"FAILING_GATE_NONNULL_KINETICS: {rel}@{pth_19 or '<root>'} has {_fail_gates[0]}=False "
+                                            f"yet retains non-null kinetic field(s) {_bad_kin[:5]} "
+                                            f"(null out all raw and centered half-life/delta_log2_hl fields when expression gating fails)"
+                                        )
+                                for kk, vv in node_19.items():
+                                    if isinstance(vv, (dict, list)):
+                                        _walk_p19_kinetics(vv, f"{pth_19}.{kk}" if pth_19 else str(kk))
+                            elif isinstance(node_19, list):
+                                for ii, vv in enumerate(node_19):
+                                    if isinstance(vv, (dict, list)):
+                                        _walk_p19_kinetics(vv, f"{pth_19}[{ii}]")
+
+                        _walk_p19_kinetics(data)
+
+                        # Phase 19+ Wave-3 Retrospective JSON Gates:
+                        #   (a) EMPTY_NESTED_DICT_IN_WORK_JSON: catches silent {} lookups on single-target upstream/API dicts.
+                        #   (b) INLINE_PMID_MISSING_IN_CITATIONS_VERIFIED: enforces reverse citation closure (body PMIDs -> citations_verified).
+                        def _walk_p19_empty_dicts(node_ed: Any, pth_ed: str = "") -> None:
+                            if any(tok in pth_ed.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate", "_meta")):
+                                return
+                            if isinstance(node_ed, dict):
+                                for kk, vv in node_ed.items():
+                                    subp = f"{pth_ed}.{kk}" if pth_ed else str(kk)
+                                    kl = str(kk).lower()
+                                    if isinstance(vv, dict):
+                                        if len(vv) == 0:
+                                            if not kl.endswith(("_expected_empty", "_optional_empty")):
+                                                errors.append(
+                                                    f"EMPTY_NESTED_DICT_IN_WORK_JSON: {rel}@{subp} is an empty dict {{}} "
+                                                    f"(verify upstream/API key name or suffix *_expected_empty if intentionally empty)"
+                                                )
+                                        else:
+                                            _walk_p19_empty_dicts(vv, subp)
+                                    elif isinstance(vv, list):
+                                        _walk_p19_empty_dicts(vv, subp)
+                            elif isinstance(node_ed, list):
+                                for ii, vv in enumerate(node_ed):
+                                    if isinstance(vv, (dict, list)):
+                                        _walk_p19_empty_dicts(vv, f"{pth_ed}[{ii}]")
+
+                        _walk_p19_empty_dicts(data)
+
+                        if isinstance(_cits_w4, dict) and _cits_w4:
+                            _cv_pmids_19: set[str] = set()
+                            for _ck19, _cv19 in _cits_w4.items():
+                                _km19 = re.search(r"PMID[:_ ]?(\d{6,9})", str(_ck19), flags=re.IGNORECASE)
+                                if _km19:
+                                    _cv_pmids_19.add(_km19.group(1))
+                                if isinstance(_cv19, dict):
+                                    for _pfk in ("pmid", "pmid_live_verified", "pubmed_id_pending_cp4a_lock"):
+                                        _pv19 = str(_cv19.get(_pfk) or "").strip()
+                                        if _pv19.isdigit():
+                                            _cv_pmids_19.add(_pv19)
+                            _body_19 = {
+                                _bk: _bv
+                                for _bk, _bv in data.items()
+                                if _bk not in ("citations_verified", "calibration_gate", "_meta")
+                            }
+                            _inline_pmids_19 = set(re.findall(r"\bPMID:(\d{6,9})\b", json.dumps(_body_19)))
+                            _missing_inline_19 = sorted(_inline_pmids_19 - _cv_pmids_19)
+                            if _missing_inline_19:
+                                errors.append(
+                                    f"INLINE_PMID_MISSING_IN_CITATIONS_VERIFIED: {rel} cites inline PMID(s) "
+                                    f"{_missing_inline_19[:8]} absent from citations_verified "
+                                    f"(resolve and include every inline PMID in citations_verified for bidirectional parity)"
+                                )
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -3039,11 +3555,15 @@ def audit_work_outputs(
     scope: str = "active",
     strict_mtime: bool = False,
     mtime_tolerance_s: float = 1.0,
+    phases: set[int] | None = None,
+    since_phase: int | None = None,
+    exclude_phases: set[int] | None = None,
+    include_frozen_mtime: bool = False,
 ) -> dict[str, Any]:
-    """Audit all scoped work/*/outputs/*.json, phase6 scripts AST lint, and cache JSONs; returns structured report dict."""
+    """Audit all scoped work/*/outputs/*.json, phase6+ scripts AST lint, and cache JSONs; returns structured report dict."""
     work_root = root / "work"
     src_root = root / "src"
-    scoped = _collect_scoped_outputs(work_root, scope)
+    scoped = _collect_scoped_outputs(work_root, scope, phases=phases, since_phase=since_phase, exclude_phases=exclude_phases)
     producers = _index_script_producers(work_root, src_root)
 
     errors: list[str] = []
@@ -3071,11 +3591,21 @@ def audit_work_outputs(
                     f"VERIFIED_CITATIONS_LOCK_EMPTY_NCT_TITLE: schemas/verified_citations_lock.json@ncts.{_nct_id} "
                     f"has empty/null title or brief_title (resolve from CT.gov protocolSection.identificationModule.briefTitle)"
                 )
-    contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(work_root, root, errors, scope=scope)
+    contracts_checked["phase6_scripts_linted"] = _audit_phase6_scripts(
+        work_root,
+        root,
+        errors,
+        scope=scope,
+        phases=phases,
+        since_phase=since_phase,
+        exclude_phases=exclude_phases,
+    )
 
     # Zero-blind-spot check: reject nested work/phase11+_*/<subdir>/outputs/*.json that would otherwise evade work/*/outputs/*.json
     for pdir in sorted(work_root.glob("phase*")):
         if scope != "all" and pdir.name in ARCHIVED_WORK_DIRS:
+            continue
+        if not _phase_dir_matches_filter(pdir.name, phases, since_phase, exclude_phases):
             continue
         if pdir.is_dir() and re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
             for njson in sorted(pdir.rglob("*.json")):
@@ -3087,7 +3617,9 @@ def audit_work_outputs(
 
     for fp in scoped:
         rel = fp.relative_to(root).as_posix()
-        is_frozen_phase = fp.parent.parent.name in ("phase3a_execution_safety", "phase3b_denovo_discovery", "phase4_final_synthesis")
+        pdir_name = fp.parent.parent.name
+        is_frozen_phase = pdir_name in FROZEN_LEGACY_RULE_PHASES
+        is_frozen_mtime = (not include_frozen_mtime) and (pdir_name in FROZEN_MTIME_PHASES)
         txt = fp.read_text(encoding="utf-8")
 
         # 1. Biosecurity check
@@ -3137,8 +3669,8 @@ def audit_work_outputs(
                         errors.append(f"OFFTARGET_SELF0_MISSING: {rel} interval={r.get('interval_id')}")
 
         # 4. AST-resolved mtime staleness check (for active non-frozen outputs)
-        prod = producers.get(fp.name)
-        if prod is not None and not is_frozen_phase:
+        prod = producers.get((pdir_name, fp.name)) or producers.get(("*", fp.name))
+        if prod is not None and not is_frozen_mtime:
             script_fp, dep_fps = prod
             out_mt = fp.stat().st_mtime
             for dep in [script_fp, *dep_fps]:
@@ -3150,8 +3682,10 @@ def audit_work_outputs(
                         "delta_seconds": round(delta, 1),
                     })
 
-    # 5. Biosecurity check across all work/*/cache/*.json
+    # 5. Biosecurity check across all scoped work/*/cache/*.json
     for cfp in sorted(work_root.glob("*/cache/*.json")):
+        if not _phase_dir_matches_filter(cfp.parent.parent.name, phases, since_phase, exclude_phases):
+            continue
         contracts_checked["cache_files"] += 1
         if SEQ_GUARD_RE.search(cfp.read_text(encoding="utf-8", errors="ignore")):
             errors.append(f"BIOSECURITY_HIT_CACHE: {cfp.relative_to(root).as_posix()}")
@@ -3163,6 +3697,9 @@ def audit_work_outputs(
     return {
         "scope": scope,
         "strict_mtime": strict_mtime,
+        "phases": sorted(phases) if phases is not None else None,
+        "since_phase": since_phase,
+        "exclude_phases": sorted(exclude_phases) if exclude_phases is not None else None,
         "n_outputs_checked": len(scoped),
         "contracts_checked": contracts_checked,
         "stale": stale,
@@ -3175,12 +3712,24 @@ def audit_work_outputs(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify work/*/outputs/*.json RFC-8259, biosecurity, contracts, and staleness.")
     parser.add_argument("--scope", choices=("active", "all"), default="active")
-    parser.add_argument("--strict-mtime", action="store_true", help="Fail if any output JSON is older than its script or imported src/carbon_als module.")
+    parser.add_argument("--strict-mtime", action="store_true", help="Fail if any active output JSON is older than its script or imported src/carbon_als module.")
+    parser.add_argument("--phase", action="append", default=None, help="Restrict audit to specific phase number(s), e.g. --phase 19 or --phase 16,19 (repeatable).")
+    parser.add_argument("--since-phase", type=int, default=None, help="Restrict audit to phases >= N (e.g. --since-phase 19).")
+    parser.add_argument("--exclude-phase", action="append", default=None, help="Exclude specific phase number(s), e.g. --exclude-phase 19 while a sibling session runs (repeatable).")
+    parser.add_argument("--include-frozen-mtime", action="store_true", help="Also report historical mtime staleness on closed shipped phases (phase3a..phase18).")
     parser.add_argument("--print-digest", action="append", default=None, help="Print exact status_digest key-value tables for work/phase6_post_v20/outputs/<prefix>*.json (repeatable).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args(argv)
 
-    rep = audit_work_outputs(args.root, scope=args.scope, strict_mtime=args.strict_mtime)
+    rep = audit_work_outputs(
+        args.root,
+        scope=args.scope,
+        strict_mtime=args.strict_mtime,
+        phases=_parse_phase_arg(args.phase),
+        since_phase=args.since_phase,
+        exclude_phases=_parse_phase_arg(args.exclude_phase),
+        include_frozen_mtime=args.include_frozen_mtime,
+    )
     if rep["legacy_notes"]:
         print(f"NOTE: {len(rep['legacy_notes'])} frozen historical release rule note(s) (queued for next release):")
         for n in rep["legacy_notes"]:

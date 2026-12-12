@@ -266,11 +266,27 @@
       "title": "De novo hotspot variants in CYFIP2 cause early-onset epileptic encephalopathy.",
       "year": "2018"
     },
+    "10.1002/ana.25477": {
+      "doi": "10.1002/ana.25477",
+      "pmid": "30937933",
+      "title": "Recurrent SLC1A2 variants cause epilepsy via a dominant negative mechanism.",
+      "first_author": "Stergachis AB",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1002/ana.26933": {
       "first_author": "Grassano M",
       "journal": "Ann Neurol",
       "title": "Sex Differences in Amyotrophic Lateral Sclerosis Survival and Progression: A Multidimensional Analysis.",
       "year": 2024
+    },
+    "10.1002/ana.27124": {
+      "doi": "10.1002/ana.27124",
+      "pmid": "39512205",
+      "title": "Enhancement of Glutamate Uptake as Novel Antiseizure Approach: Preclinical Proof of Concept.",
+      "first_author": "Kamiński K",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1002/ana.27133": {
       "title": "Elevated Cerebrospinal Fluid Ubiquitin Carboxyl-Terminal Hydrolase Isozyme L1 in Asymptomatic C9orf72 Hexanucleotide Repeat Expansion Carriers.",
@@ -392,6 +408,14 @@
       "title": "Cerebrospinal fluid NPTX2/p-tau ratio as a biomarker for cognitive decline in neurodegenerative diseases.",
       "year": 2026
     },
+    "10.1002/embr.201438749": {
+      "doi": "10.1002/embr.201438749",
+      "pmid": "24668262",
+      "title": "A variant of KCC2 from patients with febrile seizures impairs neuronal Cl- extrusion and dendritic spine formation.",
+      "first_author": "Puskarjov M",
+      "year": 2014,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1002/glia.23728": {
       "doi": "10.1002/glia.23728",
       "first_author": "Deora V",
@@ -406,6 +430,15 @@
       "pmid": "24771634",
       "title": "Systemic pharmacokinetics and cerebrospinal fluid uptake of intravenous ceftriaxone in patients with amyotrophic lateral sclerosis.",
       "year": "2014"
+    },
+    "10.1002/jcph.412": {
+      "doi": "10.1002/jcph.412",
+      "title": "Erratum",
+      "first_author": "The Journal of Clinical Pharmacology (Supplement)",
+      "journal": "The Journal of Clinical Pharmacology",
+      "year": 2014,
+      "pubdate": "2014-10-18",
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1002/jcsm.70433": {
       "doi": "10.1002/jcsm.70433",
@@ -424,6 +457,14 @@
     "10.1002/jimd.12274": {
       "title": "AICA-ribosiduria due to ATIC deficiency: Delineation of the phenotype with three novel cases, and long-term update on the first case.",
       "type": "journal-article"
+    },
+    "10.1002/jlcr.70044": {
+      "doi": "10.1002/jlcr.70044",
+      "pmid": "42952031",
+      "title": "Copper-Mediated Radiofluorination of the Excitatory Amino Acid Transporter 2 (EAAT2)-Targeted PET Tracer [18F]RP-115: Alternate Synthetic Method.",
+      "first_author": "Lee SH",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1002/mds.29734": {
       "doi": "10.1002/mds.29734",
@@ -865,12 +906,28 @@
       "title": "Preparation and evaluation of soluble epoxide hydrolase inhibitors with improved physical properties and potencies for treating diabetic neuropathic pain.",
       "year": 2020
     },
+    "10.1016/j.bmcl.2012.05.126": {
+      "doi": "10.1016/j.bmcl.2012.05.126",
+      "pmid": "22727639",
+      "title": "Further optimization of the K-Cl cotransporter KCC2 antagonist ML077: development of a highly selective and more potent in vitro probe.",
+      "first_author": "Delpire E",
+      "year": 2012,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1016/j.bone.2025.117471": {
       "doi": "10.1016/j.bone.2025.117471",
       "journal": "Bone",
       "pmid": "40147672",
       "title": "A novel NEK1 variant disturbs the interaction between the C-terminal fragment of NEK1 and the VDAC1 channel, causing lethal short-rib polydactyly syndrome.",
       "year": 2025
+    },
+    "10.1016/j.brainres.2017.08.034": {
+      "doi": "10.1016/j.brainres.2017.08.034",
+      "pmid": "28888841",
+      "title": "Implications of the N-terminal heterogeneity for the neuronal K-Cl cotransporter KCC2 function.",
+      "first_author": "Markkanen M",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1016/j.brainres.2019.146551": {
       "journal": "Brain Res",
@@ -886,6 +943,14 @@
       "journal": "Brain Res",
       "title": "Repurposing immunomodulatory drugs targeting microglia for amyotrophic lateral sclerosis.",
       "year": 2026
+    },
+    "10.1016/j.brainres.2026.150560": {
+      "doi": "10.1016/j.brainres.2026.150560",
+      "pmid": "42767393",
+      "title": "Neuroprotective effects of novel EAAT2 allosteric modulators in excitotoxic and ischemic injury models.",
+      "first_author": "Reeb KL",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1016/j.brs.2020.11.002": {
       "first_author": "Tankisi H",
@@ -1172,6 +1237,14 @@
       "title": "Prognostic clinical and biological markers for amyotrophic lateral sclerosis disease progression: validation and implications for clinical trial design and analysis.",
       "year": 2024
     },
+    "10.1016/j.ebiom.2025.105648": {
+      "doi": "10.1016/j.ebiom.2025.105648",
+      "pmid": "40174554",
+      "title": "The severity of SLC1A2-associated neurodevelopmental disorders correlates with transporter dysfunction.",
+      "first_author": "Kovermann P",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1016/j.ebiom.2025.106071": {
       "first_author": "Gu Y",
       "journal": "EBioMedicine",
@@ -1237,6 +1310,14 @@
       "journal": "Eur J Pharmacol",
       "title": "Usnoflast: A cutting-edge NLRP3 inhibitor attenuates colonic inflammation across diverse immunopathology.",
       "year": 2025
+    },
+    "10.1016/j.ejphar.2026.179563": {
+      "doi": "10.1016/j.ejphar.2026.179563",
+      "pmid": "43044748",
+      "title": "A selective GLT-1 positive allosteric modulator produces antinociception in a mouse model of neuropathic pain.",
+      "first_author": "Temmermand R",
+      "year": 2027,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1016/j.expneurol.2026.116047": {
       "title": "Combined pharmacological targeting of NAD(+) metabolism preserves central and peripheral axons in an ex vivo model of Wallerian degeneration.",
@@ -1397,6 +1478,14 @@
       "title": "S-acylation of TDP43 regulates its condensation in amyotrophic lateral sclerosis.",
       "year": 2026
     },
+    "10.1016/j.molpha.2026.100122": {
+      "doi": "10.1016/j.molpha.2026.100122",
+      "pmid": "42284891",
+      "title": "Structural and molecular determinants of glutamate transporter allosteric modulators.",
+      "first_author": "Reeb KL",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1016/j.nbd.2025.106861": {
       "doi": "10.1016/j.nbd.2025.106861",
       "journal": "Neurobiol Dis",
@@ -1495,6 +1584,14 @@
       "title": "Uncompetitive, adduct-forming SARM1 inhibitors are neuroprotective in preclinical models of nerve injury and disease.",
       "year": "2022"
     },
+    "10.1016/j.neuron.2023.01.007": {
+      "doi": "10.1016/j.neuron.2023.01.007",
+      "pmid": "36731429",
+      "title": "A cellular taxonomy of the adult human spinal cord.",
+      "first_author": "Yadav A",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1016/j.neuron.2023.06.019": {
       "doi": "10.1016/j.neuron.2023.06.019",
       "first_author": "Ziff OJ",
@@ -1572,6 +1669,14 @@
       "journal": "Neurotherapeutics",
       "title": "Corrigendum to 'Nicotinamide riboside, pterostilbene and ibudilast protect motor neurons and extend survival in ALS mice'.",
       "year": 2026
+    },
+    "10.1016/j.nucmedbio.2025.108992": {
+      "doi": "10.1016/j.nucmedbio.2025.108992",
+      "pmid": "39913962",
+      "title": "First-in-human healthy volunteer dosimetry studies of the excitatory amino acid transporter 2 (EAAT2) PET imaging tracer methyl N4-(7-[18F]fluoro-9H-fluoren-2-yl)asparaginate, [18F]RP-115.",
+      "first_author": "Chao CK",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1016/j.omta.2026.201731": {
       "first_author": "Vono M",
@@ -1655,6 +1760,14 @@
       "title": "Multisystem Proteinopathy Mutations in VCP/p97 Increase NPLOC4·UFD1L Binding and Substrate Processing.",
       "year": 2019
     },
+    "10.1016/j.xcrm.2023.100957": {
+      "doi": "10.1016/j.xcrm.2023.100957",
+      "pmid": "36889319",
+      "title": "Direct activation of KCC2 arrests benzodiazepine refractory status epilepticus and limits the subsequent neuronal injury in mice.",
+      "first_author": "Jarvis R",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1016/j.xcrm.2026.102648": {
       "doi": "10.1016/j.xcrm.2026.102648",
       "first_author": "Guise AJ",
@@ -1737,6 +1850,22 @@
       "title": "In Silico Screening-Based Discovery of Novel Inhibitors of Human Cyclic GMP-AMP Synthase: A Cross-Validation Study of Molecular Docking and Experimental Testing.",
       "year": "2020"
     },
+    "10.1021/acs.jmedchem.2c00534": {
+      "doi": "10.1021/acs.jmedchem.2c00534",
+      "pmid": "35984707",
+      "title": "Discovery of (R)-N-Benzyl-2-(2,5-dioxopyrrolidin-1-yl)propanamide [(R)-AS-1], a Novel Orally Bioavailable EAAT2 Modulator with Drug-like Properties and Potent Antiseizure Activity In Vivo.",
+      "first_author": "Abram M",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1021/acs.jmedchem.3c01909": {
+      "doi": "10.1021/acs.jmedchem.3c01909",
+      "pmid": "38626917",
+      "title": "Synthesis and Structure-Activity Relationships for Glutamate Transporter Allosteric Modulators.",
+      "first_author": "Fontana ACK",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1021/acs.jmedchem.3c02422": {
       "journal": "J Med Chem",
       "title": "Discovery of DNL343: A Potent, Selective, and Brain-Penetrant eIF2B Activator Designed for the Treatment of Neurodegenerative Diseases.",
@@ -1776,6 +1905,22 @@
       "journal": "ACS Chem Biol",
       "title": "Molecular Mechanism for Isoform-Selective Inhibition of Acyl Protein Thioesterases 1 and 2 (APT1 and APT2).",
       "year": 2016
+    },
+    "10.1021/acschemneuro.0c00007": {
+      "doi": "10.1021/acschemneuro.0c00007",
+      "pmid": "32343555",
+      "title": "Elucidation of the Structure and Synthesis of Neuroprotective Low Molecular Mass Components of the Parawixia bistriata Spider Venom.",
+      "first_author": "Forster YM",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1021/acschemneuro.3c00731": {
+      "doi": "10.1021/acschemneuro.3c00731",
+      "pmid": "38478848",
+      "title": "Still in Search for an EAAT Activator: GT949 Does Not Activate EAAT2, nor EAAT3 in Impedance and Radioligand Uptake Assays.",
+      "first_author": "van Veggel L",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1021/acschemneuro.6b00029": {
       "doi": "10.1021/acschemneuro.6b00029",
@@ -1936,6 +2081,14 @@
       "title": "Structural and mechanistic insights into regulation of the retromer coat by TBC1d5.",
       "type": "journal-article"
     },
+    "10.1038/ncomms9038": {
+      "doi": "10.1038/ncomms9038",
+      "pmid": "26333769",
+      "title": "Mutations in SLC12A5 in epilepsy of infancy with migrating focal seizures.",
+      "first_author": "Stödberg T",
+      "year": 2015,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/ncomms9116": {
       "doi": "10.1038/ncomms9116",
       "first_author": "Kim RY",
@@ -1974,12 +2127,44 @@
       "title": "NEK1 variants confer susceptibility to amyotrophic lateral sclerosis.",
       "year": 2016
     },
+    "10.1038/nm.2107": {
+      "doi": "10.1038/nm.2107",
+      "pmid": "20190766",
+      "title": "Down-regulation of the potassium-chloride cotransporter KCC2 contributes to spasticity after spinal cord injury.",
+      "first_author": "Boulenguez P",
+      "year": 2010,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/nm.2901": {
       "doi": "10.1038/nm.2901",
       "journal": "Nat Med",
       "pmid": "22922411",
       "title": "EPHA4 is a disease modifier of amyotrophic lateral sclerosis in animal models and in humans.",
       "year": 2012
+    },
+    "10.1038/nm.3356": {
+      "doi": "10.1038/nm.3356",
+      "pmid": "24097188",
+      "title": "Chloride extrusion enhancers as novel therapeutics for neurological diseases.",
+      "first_author": "Gagnon M",
+      "year": 2013,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1038/nm.4442": {
+      "doi": "10.1038/nm.4442",
+      "pmid": "29216042",
+      "title": "The small molecule CLP257 does not modify activity of the K+-Cl- co-transporter KCC2 but does potentiate GABAA receptor activity.",
+      "first_author": "Cardarelli RA",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1038/nm.4449": {
+      "doi": "10.1038/nm.4449",
+      "pmid": "29216044",
+      "title": "Reply to The small molecule CLP257 does not modify activity of the K+-Cl- co-transporter KCC2 but does potentiate GABAA receptor activity.",
+      "first_author": "Gagnon M",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1038/nmeth.2557": {
       "title": "The CRAPome: a contaminant repository for affinity purification-mass spectrometry data.",
@@ -2045,6 +2230,22 @@
       "title": "Molecular basis for ligand activation of the human KCNQ2 channel.",
       "year": 2021
     },
+    "10.1038/s41422-020-00437-x": {
+      "doi": "10.1038/s41422-020-00437-x",
+      "pmid": "33199848",
+      "title": "Cryo-EM structures of the full-length human KCC2 and KCC3 cation-chloride cotransporters.",
+      "first_author": "Chi X",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1038/s41422-021-00536-3": {
+      "doi": "10.1038/s41422-021-00536-3",
+      "pmid": "34267353",
+      "title": "Author Correction: Cryo-EM structures of the full-length human KCC2 and KCC3 cation-chloride cotransporters.",
+      "first_author": "Chi X",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/s41431-026-02171-1": {
       "journal": "Eur J Hum Genet",
       "title": "A changed landscape: five-year retrospective on the paradigm shift in genetic testing practices for ALS in Canada.",
@@ -2074,6 +2275,14 @@
       "title": "Different ways to transport ammonia in human and Mycobacterium tuberculosis NAD+ synthetases.",
       "type": "journal-article"
     },
+    "10.1038/s41467-019-13851-6": {
+      "doi": "10.1038/s41467-019-13851-6",
+      "pmid": "31911626",
+      "title": "Modulation of brain cation-Cl- cotransport via the SPAK kinase inhibitor ZT-1a.",
+      "first_author": "Zhang J",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/s41467-020-14343-8": {
       "doi": "10.1038/s41467-020-14343-8",
       "first_author": "Jakobi AJ",
@@ -2085,12 +2294,28 @@
       "title": "Retromer stabilization results in neuroprotection in a model of Amyotrophic Lateral Sclerosis.",
       "type": "journal-article"
     },
+    "10.1038/s41467-022-31031-x": {
+      "doi": "10.1038/s41467-022-31031-x",
+      "pmid": "35680945",
+      "title": "Structural basis of ligand binding modes of human EAAT2.",
+      "first_author": "Zhang Z",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/s41467-022-31566-z": {
       "doi": "10.1038/s41467-022-31566-z",
       "first_author": "El Chehadeh S",
       "journal": "Nat Commun",
       "title": "SLITRK2 variants associated with neurodevelopmental disorders impair excitatory synaptic function and cognition in mice.",
       "year": "2022"
+    },
+    "10.1038/s41467-022-32442-6": {
+      "doi": "10.1038/s41467-022-32442-6",
+      "pmid": "35953475",
+      "title": "Structural insights into inhibitory mechanism of human excitatory amino acid transporter EAAT2.",
+      "first_author": "Kato T",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1038/s41467-022-34331-4": {
       "doi": "10.1038/s41467-022-34331-4",
@@ -2111,6 +2336,14 @@
       "pmid": "36670122",
       "title": "Integrative genetic analysis illuminates ALS heritability and identifies risk genes.",
       "year": 2023
+    },
+    "10.1038/s41467-023-38120-5": {
+      "doi": "10.1038/s41467-023-38120-5",
+      "pmid": "37142617",
+      "title": "Symport and antiport mechanisms of human glutamate transporters.",
+      "first_author": "Qiu B",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1038/s41467-023-40734-8": {
       "doi": "10.1038/s41467-023-40734-8",
@@ -2410,6 +2643,14 @@
       "title": "Large-scale exome analyses reveal new rare variant contributions in amyotrophic lateral sclerosis.",
       "year": 2026
     },
+    "10.1038/s41588-026-02570-6": {
+      "doi": "10.1038/s41588-026-02570-6",
+      "pmid": "41986690",
+      "title": "Somatic mosaicism in ALS and FTD identifies focal mutations associated with widespread degeneration.",
+      "first_author": "Zhou Z",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1038/s41588-026-02843-0": {
       "title": "Integrated QTL mapping and CRISPR screening in pooled iPSC-derived microglia reveals genetic drivers of neurodegenerative risk",
       "type": "journal-article"
@@ -2679,6 +2920,14 @@
     "10.1038/s41746-026-03225-w": {
       "title": "Data-driven identification of repurposable drugs for ALS",
       "type": "journal-article"
+    },
+    "10.1038/s42003-021-01750-w": {
+      "doi": "10.1038/s42003-021-01750-w",
+      "pmid": "33597714",
+      "title": "The structural basis of function and regulation of neuronal cotransporters NKCC1 and KCC2.",
+      "first_author": "Zhang S",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1038/s42003-024-06810-5": {
       "doi": "10.1038/s42003-024-06810-5",
@@ -2953,6 +3202,14 @@
       "title": "A second fatty acid amide hydrolase with variable distribution among placental mammals.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2006
+    },
+    "10.1074/jbc.M707697200": {
+      "doi": "10.1074/jbc.M707697200",
+      "pmid": "18326497",
+      "title": "Mechanism of ceftriaxone induction of excitatory amino acid transporter-2 expression and glutamate uptake in primary human astrocytes.",
+      "first_author": "Lee SG",
+      "year": 2008,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1074/jbc.RA118.005640": {
       "doi": "10.1074/jbc.RA118.005640",
@@ -3313,6 +3570,14 @@
       "title": "Colchicine treatment in amyotrophic lateral sclerosis: safety, biological and clinical effects in a randomized clinical trial.",
       "year": "2024"
     },
+    "10.1093/cercor/bhv218": {
+      "doi": "10.1093/cercor/bhv218",
+      "pmid": "26428952",
+      "title": "Developmental Expression Patterns of KCC2 and Functionally Associated Molecules in the Human Brain.",
+      "first_author": "Sedmak G",
+      "year": 2016,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1093/cid/ciu477": {
       "doi": "10.1093/cid/ciu477",
       "first_author": "Letendre SL",
@@ -3448,6 +3713,15 @@
       "pmid": "42947405",
       "title": "NEK1 autophosphorylation is disrupted by amyotrophic lateral sclerosis-associated missense variants: activity biomarkers and structural insights.",
       "year": 2026
+    },
+    "10.1101/2023.08.24.554410": {
+      "doi": "10.1101/2023.08.24.554410",
+      "title": "KCC2 as a novel biomarker and therapeutic target for motoneuron degenerative disease",
+      "first_author": "Sahara Khademullah C",
+      "journal": "bioRxiv (preprint)",
+      "year": 2023,
+      "pubdate": "2023-08-25",
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1101/2024.01.31.572110": {
       "first_author": "Krispin S",
@@ -3629,6 +3903,14 @@
       "title": "Multivariate Survival Analysis of a Comprehensive Clinical Trial of Rapamycin in Amyotrophic Lateral Sclerosis Explores Prognostic Factors and Survival Patterns in C9orf72 Carriers.",
       "year": 2026
     },
+    "10.1111/epi.17154": {
+      "doi": "10.1111/epi.17154",
+      "pmid": "34961934",
+      "title": "Mutations associated with epileptic encephalopathy modify EAAT2 anion channel function.",
+      "first_author": "Kovermann P",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1111/febs.70395": {
       "doi": "10.1111/febs.70395",
       "journal": "FEBS J",
@@ -3719,12 +4001,28 @@
       "title": "Evaluation of systemic and brain pharmacokinetic parameters for repurposing metformin using intravenous bolus administration.",
       "year": "2025"
     },
+    "10.1124/mol.107.037127": {
+      "doi": "10.1124/mol.107.037127",
+      "pmid": "17646426",
+      "title": "Enhancing glutamate transport: mechanism of action of Parawixin1, a neuroprotective compound from Parawixia bistriata spider venom.",
+      "first_author": "Fontana AC",
+      "year": 2007,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1124/mol.118.114256": {
       "doi": "10.1124/mol.118.114256",
       "first_author": "Tang WK",
       "journal": "Molecular pharmacology",
       "title": "Structural Basis of p97 Inhibition by the Site-Selective Anticancer Compound CB-5083.",
       "year": "2019"
+    },
+    "10.1126/sciadv.abc5883": {
+      "doi": "10.1126/sciadv.abc5883",
+      "pmid": "33310850",
+      "title": "Structures and an activation mechanism of human potassium-chloride cotransporters.",
+      "first_author": "Xie Y",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1126/sciadv.adf4888": {
       "first_author": "Blesa J",
@@ -3759,6 +4057,14 @@
       "title": "L-cysteine, a bicarbonate-sensitive endogenous excitotoxin.",
       "verified_via": "ncbi_efetch_v291",
       "year": 1990
+    },
+    "10.1126/science.276.5319.1699": {
+      "doi": "10.1126/science.276.5319.1699",
+      "pmid": "9180080",
+      "title": "Epilepsy and exacerbation of brain injury in mice lacking the glutamate transporter GLT-1.",
+      "first_author": "Tanaka K",
+      "year": 1997,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1126/science.aaa3650": {
       "doi": "10.1126/science.aaa3650",
@@ -3800,6 +4106,14 @@
       "title": "Mutations in the vesicular trafficking protein annexin A11 are associated with amyotrophic lateral sclerosis.",
       "year": "2017"
     },
+    "10.1126/scitranslmed.aau0164": {
+      "doi": "10.1126/scitranslmed.aau0164",
+      "pmid": "31366578",
+      "title": "Pharmacological enhancement of KCC2 gene expression exerts therapeutic effects on human Rett syndrome neurons and Mecp2 mutant mice.",
+      "first_author": "Tang X",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1126/scitranslmed.abe1923": {
       "doi": "10.1126/scitranslmed.abe1923",
       "first_author": "Coyne AN",
@@ -3811,6 +4125,14 @@
     "10.1126/scitranslmed.adg7162": {
       "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD",
       "type": "journal-article"
+    },
+    "10.1126/scitranslmed.adx3674": {
+      "doi": "10.1126/scitranslmed.adx3674",
+      "pmid": "43159451",
+      "title": "Targeting potassium chloride cotransporter KCC2 to restore motor neuron function in models of amyotrophic lateral sclerosis.",
+      "first_author": "Khademullah CS",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1126/scitranslmed.adz2016": {
       "first_author": "Western D",
@@ -3884,6 +4206,14 @@
       "journal": "J Clin Invest",
       "title": "Multimodal analysis of cell-free DNA identifies epigenetic biomarkers for amyotrophic lateral sclerosis diagnosis and progression.",
       "year": 2026
+    },
+    "10.1172/JCI66163": {
+      "doi": "10.1172/JCI66163",
+      "pmid": "24569372",
+      "title": "Small-molecule activator of glutamate transporter EAAT2 translation provides neuroprotection.",
+      "first_author": "Kong Q",
+      "year": 2014,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1172/jci.insight.177530": {
       "title": "Molecular and cellular context influences SCN8A variant function.",
@@ -3995,6 +4325,14 @@
     "10.1186/s13075-019-1964-1": {
       "title": "Comparison of baricitinib, upadacitinib, and tofacitinib mediated regulation of cytokine signaling in human leukocyte subpopulations.",
       "type": "journal-article"
+    },
+    "10.1186/s13195-019-0530-z": {
+      "doi": "10.1186/s13195-019-0530-z",
+      "pmid": "31439023",
+      "title": "Enhancement of tripartite synapses as a potential therapeutic strategy for Alzheimer's disease: a preclinical study in rTg4510 mice.",
+      "first_author": "Foster JB",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.1186/s13578-026-01574-3": {
       "doi": "10.1186/s13578-026-01574-3",
@@ -4230,6 +4568,14 @@
       "title": "A new biometrical procedure for testing the equality of measurements from two different analytical methods. Application of linear regression procedures for method comparison studies in clinical chemistry, Part I.",
       "year": 1983
     },
+    "10.1523/ENEURO.0264-18.2018": {
+      "doi": "10.1523/ENEURO.0264-18.2018",
+      "pmid": "30406192",
+      "title": "Role of the K+-Cl- Cotransporter KCC2a Isoform in Mammalian Respiration at Birth.",
+      "first_author": "Dubois CJ",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.1523/JNEUROSCI.1922-20.2020": {
       "journal": "J Neurosci",
       "title": "Disentangling the Roles of RIM and Munc13 in Synaptic Vesicle Localization and Neurotransmission.",
@@ -4249,6 +4595,22 @@
     "10.15252/embj.201798684": {
       "title": "Mice with endogenous TDP-43 mutations exhibit gain of splicing function and characteristics of amyotrophic lateral sclerosis",
       "type": "journal-article"
+    },
+    "10.15252/embr.201438840": {
+      "doi": "10.15252/embr.201438840",
+      "pmid": "24928908",
+      "title": "Genetically encoded impairment of neuronal KCC2 cotransporter function in human idiopathic generalized epilepsy.",
+      "first_author": "Kahle KT",
+      "year": 2014,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.15252/embr.201948880": {
+      "doi": "10.15252/embr.201948880",
+      "pmid": "32064760",
+      "title": "Loss of non-canonical KCC2 functions promotes developmental apoptosis of cortical projection neurons.",
+      "first_author": "Mavrovic M",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.15252/embr.202154234": {
       "doi": "10.15252/embr.202154234",
@@ -4385,6 +4747,14 @@
       "title": "Identification of Kinases and Phosphatases That Regulate ATG4B Activity by siRNA and Small Molecule Screening in Cells.",
       "year": "2018"
     },
+    "10.3389/fcell.2022.912812": {
+      "doi": "10.3389/fcell.2022.912812",
+      "pmid": "35813195",
+      "title": "Discovery of Small Molecule KCC2 Potentiators Which Attenuate In Vitro Seizure-Like Activity in Cultured Neurons.",
+      "first_author": "Prael Iii FJ",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.3389/fgene.2023.1308116": {
       "doi": "10.3389/fgene.2023.1308116",
       "first_author": "Afsar T",
@@ -4480,6 +4850,14 @@
       "source": "pubmed_efetch_cp4",
       "title": "Selected traditional Chinese medicines for treating amyotrophic lateral sclerosis: a Bayesian network meta-analysis based on randomised controlled trials.",
       "year": "2026"
+    },
+    "10.3389/fphys.2023.1147216": {
+      "doi": "10.3389/fphys.2023.1147216",
+      "pmid": "37538371",
+      "title": "Apo state pore opening as functional basis of increased EAAT anion channel activity in episodic ataxia 6.",
+      "first_author": "Suslova M",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.3390/biology15040308": {
       "doi": "10.3390/biology15040308",
@@ -4919,6 +5297,14 @@
       "title": "PPP1R15A-mediated dephosphorylation of eIF2α is unaffected by Sephin1 or Guanabenz.",
       "year": "2017"
     },
+    "10.7554/eLife.37754": {
+      "doi": "10.7554/eLife.37754",
+      "pmid": "30003873",
+      "title": "Unexpected similarities between C9ORF72 and sporadic forms of ALS/FTD suggest a common disease mechanism.",
+      "first_author": "Conlon EG",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "10.7554/eLife.50416": {
       "title": "PPM1H phosphatase counteracts LRRK2 signaling by selectively dephosphorylating Rab proteins.",
       "type": "journal-article"
@@ -4941,6 +5327,14 @@
       "journal": "Elife",
       "title": "Differential ion dehydration energetics explains selectivity in the non-canonical lysosomal K+ channel TMEM175.",
       "year": 2022
+    },
+    "10.7554/eLife.79452": {
+      "doi": "10.7554/eLife.79452",
+      "pmid": "36951542",
+      "title": "UBQLN2 restrains the domesticated retrotransposon PEG10 to maintain neuronal health in ALS.",
+      "first_author": "Black HH",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "10.7554/eLife.96790": {
       "doi": "10.7554/eLife.96790",
@@ -7088,6 +7482,23 @@
       "status": "COMPLETED",
       "title": "A Phase IIb, Multi-Center, Multinational, Double-Blind, Placebo-Controlled Study, With an Open Label Extension, to Evaluate Safety, Tolerability and Efficacy of PrimeC in Subjects With ALS"
     },
+    "NCT05374278": {
+      "brief_title": "First-in-Human Evaluation of an Astrocytic Glutamate Transporter (EAAT2) PET Tracer in Dementia",
+      "official_title": "First-in-Human Evaluation of an Astrocytic Glutamate Transporter (EAAT2) PET Tracer in the Brains of Healthy Controls and Patients With Dementia.",
+      "title": "First-in-Human Evaluation of an Astrocytic Glutamate Transporter (EAAT2) PET Tracer in Dementia",
+      "sponsor": "David Wilson",
+      "status": "RECRUITING",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "enrollment": 102,
+      "has_results": false,
+      "primary_completion_date": "2027-04-03",
+      "completion_date": "2027-05-31",
+      "last_update_post_date": "2025-04-17"
+    },
     "NCT05377424": {
       "brief_title": "Adenosine 2A Receptor Antagonism and AIH in ALS",
       "completion_date": "2026-07-31",
@@ -8037,6 +8448,22 @@
       "status": "RECRUITING",
       "title": "[18F]ACI-19626 PET in TDP-43 Proteinopathies"
     },
+    "NCT06899230": {
+      "brief_title": "Safety, Tolerability, and Pharmacokinetics (PK) of Single and Multiple Ascending Oral Doses of iQ-007",
+      "official_title": "A Phase 1, Randomized, Double-blind, Placebo-controlled, Single and Multiple Ascending Dose Study to Assess the Safety, Tolerability and Pharmacokinetics of Oral iQ-007 in Healthy Male and Female Adult Participants",
+      "title": "Safety, Tolerability, and Pharmacokinetics (PK) of Single and Multiple Ascending Oral Doses of iQ-007",
+      "sponsor": "iQure Australia Pty Ltd",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "enrollment": 72,
+      "has_results": false,
+      "primary_completion_date": "2026-01-29",
+      "completion_date": "2026-01-29",
+      "last_update_post_date": "2025-12-29"
+    },
     "NCT06903286": {
       "brief_title": "Extension Study of Participants From SPG302-ALS-001",
       "completion_date": "2025-08-31",
@@ -8926,6 +9353,18 @@
       "pubdate": "2007 Mar 6",
       "title": "Identification of STAT3 as a substrate of receptor protein tyrosine phosphatase T."
     },
+    "17646426": {
+      "pmid": "17646426",
+      "title": "Enhancing glutamate transport: mechanism of action of Parawixin1, a neuroprotective compound from Parawixia bistriata spider venom.",
+      "first_author": "Fontana AC",
+      "year": 2007,
+      "pubdate": "2007 Nov",
+      "journal": "Mol Pharmacol",
+      "doi": "10.1124/mol.107.037127",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "17694575": {
       "first_author": "Baron U",
       "journal": "Eur J Immunol",
@@ -8945,10 +9384,16 @@
       "title": "Genetic variation in DPP6 is associated with susceptibility to amyotrophic lateral sclerosis."
     },
     "18326497": {
+      "pmid": "18326497",
+      "title": "Mechanism of ceftriaxone induction of excitatory amino acid transporter-2 expression and glutamate uptake in primary human astrocytes.",
       "first_author": "Lee SG",
+      "year": 2008,
+      "pubdate": "2008 May 09",
       "journal": "J Biol Chem",
-      "pubdate": "2008 May 9",
-      "title": "Mechanism of ceftriaxone induction of excitatory amino acid transporter-2 expression and glutamate uptake in primary human astrocytes."
+      "doi": "10.1074/jbc.M707697200",
+      "pmcid": "PMC2442320",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "18445682": {
       "first_author": "Soh UJ",
@@ -9054,6 +9499,18 @@
       "journal": "Mol Cell",
       "pubdate": "2010 Feb 12",
       "title": "Lipid-Induced conformational switch controls fusion activity of longin domain SNARE Ykt6."
+    },
+    "20190766": {
+      "pmid": "20190766",
+      "title": "Down-regulation of the potassium-chloride cotransporter KCC2 contributes to spasticity after spinal cord injury.",
+      "first_author": "Boulenguez P",
+      "year": 2010,
+      "pubdate": "2010 Mar",
+      "journal": "Nat Med",
+      "doi": "10.1038/nm.2107",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "2021551": {
       "doi": "10.1038/bjc.1991.147",
@@ -9245,6 +9702,18 @@
       "pubdate": "2012 Aug 15",
       "title": "Reduced levels of interleukin 33 and increased levels of soluble ST2 in subjects with amyotrophic lateral sclerosis."
     },
+    "22727639": {
+      "pmid": "22727639",
+      "title": "Further optimization of the K-Cl cotransporter KCC2 antagonist ML077: development of a highly selective and more potent in vitro probe.",
+      "first_author": "Delpire E",
+      "year": 2012,
+      "pubdate": "2012 Jul 15",
+      "journal": "Bioorg Med Chem Lett",
+      "doi": "10.1016/j.bmcl.2012.05.126",
+      "pmcid": "PMC3389279",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "22750291": {
       "first_author": "Zhao Y",
       "journal": "Cell Signal",
@@ -9362,12 +9831,36 @@
       "pubdate": "2013",
       "title": "Molecular chaperone mediated late-stage neuroprotection in the SOD1(G93A) mouse model of amyotrophic lateral sclerosis."
     },
+    "24097188": {
+      "pmid": "24097188",
+      "title": "Chloride extrusion enhancers as novel therapeutics for neurological diseases.",
+      "first_author": "Gagnon M",
+      "year": 2013,
+      "pubdate": "2013 Nov",
+      "journal": "Nat Med",
+      "doi": "10.1038/nm.3356",
+      "pmcid": "PMC4005788",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "24170856": {
       "doi": "10.1073/pnas.1318309110",
       "first_author": "Lobsiger CS",
       "journal": "Proc Natl Acad Sci U S A",
       "pubdate": "2013 Nov 12",
       "title": "C1q induction and global complement pathway activation do not contribute to ALS toxicity in mutant SOD1 mice."
+    },
+    "24569372": {
+      "pmid": "24569372",
+      "title": "Small-molecule activator of glutamate transporter EAAT2 translation provides neuroprotection.",
+      "first_author": "Kong Q",
+      "year": 2014,
+      "pubdate": "2014 Mar",
+      "journal": "J Clin Invest",
+      "doi": "10.1172/JCI66163",
+      "pmcid": "PMC3938250",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "24658499": {
       "doi": "10.3390/md12031623",
@@ -9376,6 +9869,18 @@
       "pmcid": "PMC3967229",
       "pubdate": "2014 Mar 20",
       "title": "Largazole pharmacokinetics in rats by LC-MS/MS."
+    },
+    "24668262": {
+      "pmid": "24668262",
+      "title": "A variant of KCC2 from patients with febrile seizures impairs neuronal Cl- extrusion and dendritic spine formation.",
+      "first_author": "Puskarjov M",
+      "year": 2014,
+      "pubdate": "2014 Jun",
+      "journal": "EMBO Rep",
+      "doi": "10.1002/embr.201438749",
+      "pmcid": "PMC4197883",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "24727309": {
       "first_author": "Gladman M",
@@ -9432,6 +9937,18 @@
       "journal": "J Neuroinflammation",
       "pubdate": "2014 May 23",
       "title": "Evaluating the levels of interleukin-1 family cytokines in sporadic amyotrophic lateral sclerosis."
+    },
+    "24928908": {
+      "pmid": "24928908",
+      "title": "Genetically encoded impairment of neuronal KCC2 cotransporter function in human idiopathic generalized epilepsy.",
+      "first_author": "Kahle KT",
+      "year": 2014,
+      "pubdate": "2014 Jul",
+      "journal": "EMBO Rep",
+      "doi": "10.15252/embr.201438840",
+      "pmcid": "PMC4196980",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "24938805": {
       "doi": "10.1186/1750-1326-9-24",
@@ -9584,12 +10101,36 @@
       "pubdate": "2015 Sep",
       "title": "Atomic basis for therapeutic activation of neuronal potassium channels."
     },
+    "26333769": {
+      "pmid": "26333769",
+      "title": "Mutations in SLC12A5 in epilepsy of infancy with migrating focal seizures.",
+      "first_author": "Stödberg T",
+      "year": 2015,
+      "pubdate": "2015 Sep 03",
+      "journal": "Nat Commun",
+      "doi": "10.1038/ncomms9038",
+      "pmcid": "PMC4569694",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "26378241": {
       "doi": "10.1074/jbc.M115.658088",
       "first_author": "Yang Z",
       "journal": "J Biol Chem",
       "pubdate": "2015",
       "title": "ATG4B (Autophagin-1) phosphorylation modulates autophagy."
+    },
+    "26428952": {
+      "pmid": "26428952",
+      "title": "Developmental Expression Patterns of KCC2 and Functionally Associated Molecules in the Human Brain.",
+      "first_author": "Sedmak G",
+      "year": 2016,
+      "pubdate": "2016 Dec",
+      "journal": "Cereb Cortex",
+      "doi": "10.1093/cercor/bhv218",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "26571211": {
       "doi": "10.1038/ncb3271",
@@ -9933,16 +10474,16 @@
       "title": "A reversible phospho-switch mediated by ULK1 regulates the activity of autophagy protease ATG4B."
     },
     "28888841": {
-      "doi": "10.1016/j.brainres.2017.08.034",
-      "first_author": "Markkanen M",
-      "journal": "Brain Res",
-      "pmcid": "",
-      "pubdate": "2017 Nov 15",
-      "publication_types": [
-        "Journal Article"
-      ],
+      "pmid": "28888841",
       "title": "Implications of the N-terminal heterogeneity for the neuronal K-Cl cotransporter KCC2 function.",
-      "year": "2017"
+      "first_author": "Markkanen M",
+      "year": 2017,
+      "pubdate": "2017 Nov 15",
+      "journal": "Brain Res",
+      "doi": "10.1016/j.brainres.2017.08.034",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "28934246": {
       "doi": "10.1371/journal.pone.0184843",
@@ -9976,6 +10517,30 @@
       "journal": "Autophagy",
       "pubdate": "2018",
       "title": "AKT-mediated phosphorylation of ATG4B impairs mitochondrial activity and enhances the Warburg effect in hepatocellular carcinoma cells."
+    },
+    "29216042": {
+      "pmid": "29216042",
+      "title": "The small molecule CLP257 does not modify activity of the K+-Cl- co-transporter KCC2 but does potentiate GABAA receptor activity.",
+      "first_author": "Cardarelli RA",
+      "year": 2017,
+      "pubdate": "2017 Dec 07",
+      "journal": "Nat Med",
+      "doi": "10.1038/nm.4442",
+      "pmcid": "PMC7371006",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "29216044": {
+      "pmid": "29216044",
+      "title": "Reply to The small molecule CLP257 does not modify activity of the K+-Cl- co-transporter KCC2 but does potentiate GABAA receptor activity.",
+      "first_author": "Gagnon M",
+      "year": 2017,
+      "pubdate": "2017 Dec 07",
+      "journal": "Nat Med",
+      "doi": "10.1038/nm.4449",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "29232556": {
       "doi": "10.1016/j.ccell.2017.11.005",
@@ -10125,6 +10690,18 @@
       "pubdate": "2018 Jul",
       "title": "Targeting STING with covalent small-molecule inhibitors."
     },
+    "30003873": {
+      "pmid": "30003873",
+      "title": "Unexpected similarities between C9ORF72 and sporadic forms of ALS/FTD suggest a common disease mechanism.",
+      "first_author": "Conlon EG",
+      "year": 2018,
+      "pubdate": "2018 Jul 13",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.37754",
+      "pmcid": "PMC6103746",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "30007416": {
       "first_author": "Zhou W",
       "journal": "Cell",
@@ -10203,17 +10780,16 @@
       "title": "Structural basis for σ1 receptor ligand recognition."
     },
     "30406192": {
-      "doi": "10.1523/ENEURO.0264-18.2018",
-      "first_author": "Dubois CJ",
-      "journal": "eNeuro",
-      "pmcid": "PMC6220586",
-      "pubdate": "2018 Sep-Oct",
-      "publication_types": [
-        "Journal Article",
-        "Research Support, Non-U.S. Gov't"
-      ],
+      "pmid": "30406192",
       "title": "Role of the K+-Cl- Cotransporter KCC2a Isoform in Mammalian Respiration at Birth.",
-      "year": "2018"
+      "first_author": "Dubois CJ",
+      "year": 2018,
+      "pubdate": "2018",
+      "journal": "eNeuro",
+      "doi": "10.1523/ENEURO.0264-18.2018",
+      "pmcid": "PMC6220586",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "30443548": {
       "doi": "10.3389/fcell.2018.00148",
@@ -10360,6 +10936,18 @@
       "pubdate": "2019 Mar 27",
       "title": "A farnesyltransferase inhibitor activates lysosomes and reduces tau pathology in mice with tauopathy."
     },
+    "30937933": {
+      "pmid": "30937933",
+      "title": "Recurrent SLC1A2 variants cause epilepsy via a dominant negative mechanism.",
+      "first_author": "Stergachis AB",
+      "year": 2019,
+      "pubdate": "2019 Jun",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.25477",
+      "pmcid": "PMC6800210",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "31036929": {
       "first_author": "Shen W",
       "journal": "Nat Biotechnol",
@@ -10448,6 +11036,18 @@
       "pubdate": "2019 Jul 24",
       "title": "Autoimmune pathways in mice and humans are blocked by pharmacological stabilization of the TYK2 pseudokinase domain."
     },
+    "31366578": {
+      "pmid": "31366578",
+      "title": "Pharmacological enhancement of KCC2 gene expression exerts therapeutic effects on human Rett syndrome neurons and Mecp2 mutant mice.",
+      "first_author": "Tang X",
+      "year": 2019,
+      "pubdate": "2019 Jul 31",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.aau0164",
+      "pmcid": "PMC8140401",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "31375130": {
       "first_author": "McInnes IB",
       "journal": "Arthritis Res Ther",
@@ -10460,6 +11060,18 @@
       "journal": "Neuron",
       "pubdate": "2019 Oct 23",
       "title": "CRISPR Interference-Based Platform for Multimodal Genetic Screens in Human iPSC-Derived Neurons."
+    },
+    "31439023": {
+      "pmid": "31439023",
+      "title": "Enhancement of tripartite synapses as a potential therapeutic strategy for Alzheimer's disease: a preclinical study in rTg4510 mice.",
+      "first_author": "Foster JB",
+      "year": 2019,
+      "pubdate": "2019 Aug 23",
+      "journal": "Alzheimers Res Ther",
+      "doi": "10.1186/s13195-019-0530-z",
+      "pmcid": "PMC6706914",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "31539493": {
       "doi": "10.1016/j.cell.2019.08.050",
@@ -10598,6 +11210,18 @@
       "pubdate": "2020 Jan 7",
       "title": "Different ways to transport ammonia in human and Mycobacterium tuberculosis NAD+ synthetases."
     },
+    "31911626": {
+      "pmid": "31911626",
+      "title": "Modulation of brain cation-Cl- cotransport via the SPAK kinase inhibitor ZT-1a.",
+      "first_author": "Zhang J",
+      "year": 2020,
+      "pubdate": "2020 Jan 07",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-019-13851-6",
+      "pmcid": "PMC6946680",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "31924448": {
       "first_author": "Lee JS",
       "journal": "Mol Cell",
@@ -10612,6 +11236,18 @@
       "pubdate": "2020 Jan 23",
       "title": "Structural basis of p62/SQSTM1 helical filaments and their role in cellular cargo uptake.",
       "year": "2020"
+    },
+    "32064760": {
+      "pmid": "32064760",
+      "title": "Loss of non-canonical KCC2 functions promotes developmental apoptosis of cortical projection neurons.",
+      "first_author": "Mavrovic M",
+      "year": 2020,
+      "pubdate": "2020 Apr 03",
+      "journal": "EMBO Rep",
+      "doi": "10.15252/embr.201948880",
+      "pmcid": "PMC7132201",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "32065260": {
       "first_author": "Nizzardo M",
@@ -10687,6 +11323,18 @@
       "title": "Passenger Mutations Confound Phenotypes of SARM1-Deficient Mice.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2020
+    },
+    "32343555": {
+      "pmid": "32343555",
+      "title": "Elucidation of the Structure and Synthesis of Neuroprotective Low Molecular Mass Components of the Parawixia bistriata Spider Venom.",
+      "first_author": "Forster YM",
+      "year": 2020,
+      "pubdate": "2020 Jun 03",
+      "journal": "ACS Chem Neurosci",
+      "doi": "10.1021/acschemneuro.0c00007",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "32385188": {
       "first_author": "Benatar M",
@@ -10874,6 +11522,18 @@
       "pubdate": "2020 Nov 13",
       "title": "Structural basis for SARM1 inhibition and activation under energetic stress."
     },
+    "33199848": {
+      "pmid": "33199848",
+      "title": "Cryo-EM structures of the full-length human KCC2 and KCC3 cation-chloride cotransporters.",
+      "first_author": "Chi X",
+      "year": 2021,
+      "pubdate": "2021 Apr",
+      "journal": "Cell Res",
+      "doi": "10.1038/s41422-020-00437-x",
+      "pmcid": "PMC8182806",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "33226425": {
       "doi": "10.1001/jamaneurol.2020.4300",
       "first_author": "Wainger BJ",
@@ -10886,6 +11546,18 @@
       "journal": "eLife",
       "pubdate": "2020 Dec 9",
       "title": "Calcium depletion challenges endoplasmic reticulum proteostasis by destabilising BiP-substrate complexes."
+    },
+    "33310850": {
+      "pmid": "33310850",
+      "title": "Structures and an activation mechanism of human potassium-chloride cotransporters.",
+      "first_author": "Xie Y",
+      "year": 2020,
+      "pubdate": "2020 Dec",
+      "journal": "Sci Adv",
+      "doi": "10.1126/sciadv.abc5883",
+      "pmcid": "PMC7732191",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "33316216": {
       "doi": "10.1016/j.cca.2020.12.002",
@@ -10937,6 +11609,18 @@
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "pubdate": "2021 May",
       "title": "Chitotriosidase as biomarker for early stage amyotrophic lateral sclerosis: a multicenter study."
+    },
+    "33597714": {
+      "pmid": "33597714",
+      "title": "The structural basis of function and regulation of neuronal cotransporters NKCC1 and KCC2.",
+      "first_author": "Zhang S",
+      "year": 2021,
+      "pubdate": "2021 Feb 17",
+      "journal": "Commun Biol",
+      "doi": "10.1038/s42003-021-01750-w",
+      "pmcid": "PMC7889885",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "33653604": {
       "doi": "10.1016/j.jns.2021.117358",
@@ -11052,6 +11736,18 @@
       "pmid": "34239129",
       "pubdate": "2021 Sep",
       "title": "Genomic atlas of the proteome from brain, CSF and plasma prioritizes proteins implicated in neurological disorders."
+    },
+    "34267353": {
+      "pmid": "34267353",
+      "title": "Author Correction: Cryo-EM structures of the full-length human KCC2 and KCC3 cation-chloride cotransporters.",
+      "first_author": "Chi X",
+      "year": 2021,
+      "pubdate": "2021 Aug",
+      "journal": "Cell Res",
+      "doi": "10.1038/s41422-021-00536-3",
+      "pmcid": "PMC8324789",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "34283921": {
       "doi": "10.1089/hum.2020.167.correx",
@@ -11173,6 +11869,18 @@
       "pubdate": "2022",
       "title": "NLRP3 inflammasome as a key molecular target underlying cognitive resilience in amyotrophic lateral sclerosis."
     },
+    "34961934": {
+      "pmid": "34961934",
+      "title": "Mutations associated with epileptic encephalopathy modify EAAT2 anion channel function.",
+      "first_author": "Kovermann P",
+      "year": 2022,
+      "pubdate": "2022 Feb",
+      "journal": "Epilepsia",
+      "doi": "10.1111/epi.17154",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "34972208": {
       "first_author": "Pasetto L",
       "journal": "Brain",
@@ -11290,6 +11998,18 @@
       "pubdate": "2022",
       "title": "Safety, target engagement, and biomarker effects of bosutinib in dementia with Lewy bodies."
     },
+    "35680945": {
+      "pmid": "35680945",
+      "title": "Structural basis of ligand binding modes of human EAAT2.",
+      "first_author": "Zhang Z",
+      "year": 2022,
+      "pubdate": "2022 Jun 09",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-022-31031-x",
+      "pmcid": "PMC9184463",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "35732742": {
       "doi": "10.1038/s41586-022-04844-5",
       "first_author": "Campisi L",
@@ -11318,6 +12038,18 @@
       "journal": "Cell Rep",
       "pubdate": "2022 Jun 28",
       "title": "Loss of Stathmin-2, a hallmark of TDP-43-associated ALS, causes motor neuropathy."
+    },
+    "35813195": {
+      "pmid": "35813195",
+      "title": "Discovery of Small Molecule KCC2 Potentiators Which Attenuate In Vitro Seizure-Like Activity in Cultured Neurons.",
+      "first_author": "Prael Iii FJ",
+      "year": 2022,
+      "pubdate": "2022",
+      "journal": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2022.912812",
+      "pmcid": "PMC9263442",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "35840571": {
       "doi": "10.1038/s41467-022-31566-z",
@@ -11371,6 +12103,18 @@
       "pubdate": "2022 Aug",
       "title": "Author Correction: Clonally expanded CD8 T cells characterize amyotrophic lateral sclerosis-4."
     },
+    "35953475": {
+      "pmid": "35953475",
+      "title": "Structural insights into inhibitory mechanism of human excitatory amino acid transporter EAAT2.",
+      "first_author": "Kato T",
+      "year": 2022,
+      "pubdate": "2022 Aug 11",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-022-32442-6",
+      "pmcid": "PMC9372063",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "35953545": {
       "doi": "10.1038/s41593-022-01131-4",
       "first_author": "Dräger NM",
@@ -11396,6 +12140,18 @@
       "journal": "Science",
       "pubdate": "2022 Aug 19",
       "title": "GPNMB confers risk for Parkinson's disease through interaction with α-synuclein."
+    },
+    "35984707": {
+      "pmid": "35984707",
+      "title": "Discovery of (R)-N-Benzyl-2-(2,5-dioxopyrrolidin-1-yl)propanamide [(R)-AS-1], a Novel Orally Bioavailable EAAT2 Modulator with Drug-like Properties and Potent Antiseizure Activity In Vivo.",
+      "first_author": "Abram M",
+      "year": 2022,
+      "pubdate": "2022 Sep 08",
+      "journal": "J Med Chem",
+      "doi": "10.1021/acs.jmedchem.2c00534",
+      "pmcid": "PMC9469208",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "35993441": {
       "doi": "10.1002/alz.12760",
@@ -11593,6 +12349,18 @@
       "pubdate": "2023 Jan",
       "title": "An Exploratory Trial of EPI-589 in Amyotrophic Lateral Sclerosis (EPIC-ALS): Protocol for a Multicenter, Open-Labeled, 24-Week, Single-Group Study."
     },
+    "36731429": {
+      "pmid": "36731429",
+      "title": "A cellular taxonomy of the adult human spinal cord.",
+      "first_author": "Yadav A",
+      "year": 2023,
+      "pubdate": "2023 Feb 01",
+      "journal": "Neuron",
+      "doi": "10.1016/j.neuron.2023.01.007",
+      "pmcid": "PMC10044516",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "36736291": {
       "doi": "10.1016/j.stem.2023.01.005",
       "first_author": "Linares GR",
@@ -11643,6 +12411,18 @@
       "pubdate": "2023 May",
       "title": "Randomized trial of inosine for urate elevation in amyotrophic lateral sclerosis."
     },
+    "36889319": {
+      "pmid": "36889319",
+      "title": "Direct activation of KCC2 arrests benzodiazepine refractory status epilepticus and limits the subsequent neuronal injury in mice.",
+      "first_author": "Jarvis R",
+      "year": 2023,
+      "pubdate": "2023 Mar 21",
+      "journal": "Cell Rep Med",
+      "doi": "10.1016/j.xcrm.2023.100957",
+      "pmcid": "PMC10040380",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "36920087": {
       "first_author": "Russell WE",
       "journal": "Diabetes Care",
@@ -11663,6 +12443,18 @@
       "pmid": "36929060",
       "pubdate": "2023",
       "title": "Effect of Serum Perampanel Concentration on Sporadic Amyotrophic Lateral Sclerosis Progression."
+    },
+    "36951542": {
+      "pmid": "36951542",
+      "title": "UBQLN2 restrains the domesticated retrotransposon PEG10 to maintain neuronal health in ALS.",
+      "first_author": "Black HH",
+      "year": 2023,
+      "pubdate": "2023 Mar 23",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.79452",
+      "pmcid": "PMC10076021",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "37034095": {
       "doi": "10.3389/fneur.2023.1158366",
@@ -11704,6 +12496,18 @@
       "journal": "Ophthalmol Sci",
       "pubdate": "2023 Jun",
       "title": "Safety and Target Engagement of Complement C1q Inhibitor ANX007 in Neurodegenerative Eye Disease: Results from Phase I Studies in Glaucoma."
+    },
+    "37142617": {
+      "pmid": "37142617",
+      "title": "Symport and antiport mechanisms of human glutamate transporters.",
+      "first_author": "Qiu B",
+      "year": 2023,
+      "pubdate": "2023 May 04",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-023-38120-5",
+      "pmcid": "PMC10160106",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "37153676": {
       "first_author": "Reggiardo G",
@@ -11791,6 +12595,18 @@
       "journal": "Eur J Pharmacol",
       "pubdate": "2023 Oct 15",
       "title": "Research progress of NLRP3 inflammasome and its inhibitors with aging diseases."
+    },
+    "37538371": {
+      "pmid": "37538371",
+      "title": "Apo state pore opening as functional basis of increased EAAT anion channel activity in episodic ataxia 6.",
+      "first_author": "Suslova M",
+      "year": 2023,
+      "pubdate": "2023",
+      "journal": "Front Physiol",
+      "doi": "10.3389/fphys.2023.1147216",
+      "pmcid": "PMC10394623",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "37566177": {
       "first_author": "Meyer M",
@@ -12109,6 +12925,18 @@
       "pubdate": "2024 Mar 13",
       "title": "Neuronal STING activation in amyotrophic lateral sclerosis and frontotemporal dementia."
     },
+    "38478848": {
+      "pmid": "38478848",
+      "title": "Still in Search for an EAAT Activator: GT949 Does Not Activate EAAT2, nor EAAT3 in Impedance and Radioligand Uptake Assays.",
+      "first_author": "van Veggel L",
+      "year": 2024,
+      "pubdate": "2024 Apr 03",
+      "journal": "ACS Chem Neurosci",
+      "doi": "10.1021/acschemneuro.3c00731",
+      "pmcid": "PMC10995951",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "38487369": {
       "first_author": "Fagnani E",
       "journal": "Comput Struct Biotechnol J",
@@ -12165,6 +12993,18 @@
       "journal": "Brain",
       "pubdate": "2024 Sep 3",
       "title": "Apilimod dimesylate in C9orf72 amyotrophic lateral sclerosis: a randomized phase 2a clinical trial."
+    },
+    "38626917": {
+      "pmid": "38626917",
+      "title": "Synthesis and Structure-Activity Relationships for Glutamate Transporter Allosteric Modulators.",
+      "first_author": "Fontana ACK",
+      "year": 2024,
+      "pubdate": "2024 Apr 25",
+      "journal": "J Med Chem",
+      "doi": "10.1021/acs.jmedchem.3c01909",
+      "pmcid": "PMC11056993",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "38683209": {
       "first_author": "Wohnrade C",
@@ -12471,6 +13311,18 @@
       "pubdate": "2025 Jan",
       "title": "A 40-week phase 2B randomized, multicenter, double-blind, placebo-controlled study evaluating the safety and efficacy of memantine in amyotrophic lateral sclerosis."
     },
+    "39512205": {
+      "pmid": "39512205",
+      "title": "Enhancement of Glutamate Uptake as Novel Antiseizure Approach: Preclinical Proof of Concept.",
+      "first_author": "Kamiński K",
+      "year": 2025,
+      "pubdate": "2025 Feb",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.27124",
+      "pmcid": "PMC11740271",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "39516462": {
       "doi": "10.1038/s41525-024-00439-3",
       "first_author": "Sangermano R",
@@ -12629,6 +13481,18 @@
       "source": "pubmed_efetch_v281",
       "title": "Evaluation of systemic and brain pharmacokinetic parameters for repurposing metformin using intravenous bolus administration.",
       "year": "2025"
+    },
+    "39913962": {
+      "pmid": "39913962",
+      "title": "First-in-human healthy volunteer dosimetry studies of the excitatory amino acid transporter 2 (EAAT2) PET imaging tracer methyl N4-(7-[18F]fluoro-9H-fluoren-2-yl)asparaginate, [18F]RP-115.",
+      "first_author": "Chao CK",
+      "year": 2025,
+      "pubdate": "2025",
+      "journal": "Nucl Med Biol",
+      "doi": "10.1016/j.nucmedbio.2025.108992",
+      "pmcid": "PMC13170702",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "39960672": {
       "doi": "10.1001/jamanetworkopen.2024.59058",
@@ -12790,6 +13654,18 @@
       "pmcid": "PMC11955550",
       "pubdate": "2025 Mar 30",
       "title": "Stepwise recruitment of chaperone Hsc70 by DNAJB1 produces ordered arrays primed for bursts of amyloid fibril disassembly."
+    },
+    "40174554": {
+      "pmid": "40174554",
+      "title": "The severity of SLC1A2-associated neurodevelopmental disorders correlates with transporter dysfunction.",
+      "first_author": "Kovermann P",
+      "year": 2025,
+      "pubdate": "2025 Apr",
+      "journal": "EBioMedicine",
+      "doi": "10.1016/j.ebiom.2025.105648",
+      "pmcid": "PMC11999296",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "40219994": {
       "first_author": "Malik AU",
@@ -13836,6 +14712,18 @@
       "pubdate": "2026 Apr 15",
       "title": "Author Correction: Fc-engineered large molecules targeting blood-brain barrier transferrin receptor and CD98hc have distinct central nervous system and peripheral biodistribution."
     },
+    "41986690": {
+      "pmid": "41986690",
+      "title": "Somatic mosaicism in ALS and FTD identifies focal mutations associated with widespread degeneration.",
+      "first_author": "Zhou Z",
+      "year": 2026,
+      "pubdate": "2026 May",
+      "journal": "Nat Genet",
+      "doi": "10.1038/s41588-026-02570-6",
+      "pmcid": "PMC13175891",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "41987881": {
       "first_author": "Li R",
       "journal": "Front Aging Neurosci",
@@ -14020,6 +14908,18 @@
       "pmcid": "PMC13402812",
       "pubdate": "2026 Jun 5",
       "title": "Identification of a mechanism-based binding mode for a histone deacetylase 6 inhibitor."
+    },
+    "42284891": {
+      "pmid": "42284891",
+      "title": "Structural and molecular determinants of glutamate transporter allosteric modulators.",
+      "first_author": "Reeb KL",
+      "year": 2026,
+      "pubdate": "2026",
+      "journal": "Mol Pharmacol",
+      "doi": "10.1016/j.molpha.2026.100122",
+      "pmcid": "PMC13339737",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "42296226": {
       "first_author": "Naumann M",
@@ -14376,6 +15276,18 @@
       "pubdate": "2026",
       "title": "Multivariate Survival Analysis of a Comprehensive Clinical Trial of Rapamycin in Amyotrophic Lateral Sclerosis Explores Prognostic Factors and Survival Patterns in C9orf72 Carriers."
     },
+    "42767393": {
+      "pmid": "42767393",
+      "title": "Neuroprotective effects of novel EAAT2 allosteric modulators in excitotoxic and ischemic injury models.",
+      "first_author": "Reeb KL",
+      "year": 2026,
+      "pubdate": "2026 Dec 15",
+      "journal": "Brain Res",
+      "doi": "10.1016/j.brainres.2026.150560",
+      "pmcid": "PMC13775866",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "42771346": {
       "doi": "10.1001/jamanetworkopen.2026.34809",
       "first_author": "Paganoni S",
@@ -14655,6 +15567,18 @@
       "pubdate": "2026",
       "title": "Metastasis Pattern-Specific Biomarkers and Therapeutic Targets in Gastric Cancer: From Surgical Specimens to Clinical Translation."
     },
+    "42952031": {
+      "pmid": "42952031",
+      "title": "Copper-Mediated Radiofluorination of the Excitatory Amino Acid Transporter 2 (EAAT2)-Targeted PET Tracer [18F]RP-115: Alternate Synthetic Method.",
+      "first_author": "Lee SH",
+      "year": 2026,
+      "pubdate": "2026 Nov",
+      "journal": "J Labelled Comp Radiopharm",
+      "doi": "10.1002/jlcr.70044",
+      "pmcid": "PMC13716918",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "42953977": {
       "first_author": "Zhang J",
       "journal": "Brain",
@@ -14815,6 +15739,18 @@
       "pmcid": null,
       "pubdate": "2026 Nov 24",
       "title": "Dual augmentation of STMN2 and GRN delays disease progression through coordinated axonal and neuroimmune support in ALS models."
+    },
+    "43044748": {
+      "pmid": "43044748",
+      "title": "A selective GLT-1 positive allosteric modulator produces antinociception in a mouse model of neuropathic pain.",
+      "first_author": "Temmermand R",
+      "year": 2027,
+      "pubdate": "2027 Jan 10",
+      "journal": "Eur J Pharmacol",
+      "doi": "10.1016/j.ejphar.2026.179563",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
     },
     "43045849": {
       "doi": "10.1038/s41588-026-02843-0",
@@ -15016,6 +15952,18 @@
       "pubdate": "2026",
       "title": "Intrathecal humoral response and blood-CSF barrier integrity in amyotrophic lateral sclerosis."
     },
+    "43159451": {
+      "pmid": "43159451",
+      "title": "Targeting potassium chloride cotransporter KCC2 to restore motor neuron function in models of amyotrophic lateral sclerosis.",
+      "first_author": "Khademullah CS",
+      "year": 2026,
+      "pubdate": "2026 Dec 09",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adx3674",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "6354290": {
       "first_author": "Schoenfeld DA",
       "journal": "Biometrics",
@@ -15081,6 +16029,18 @@
       "pubdate": "1996 May 25",
       "title": "Dose-ranging study of riluzole in amyotrophic lateral sclerosis. Amyotrophic Lateral Sclerosis/Riluzole Study Group II."
     },
+    "9180080": {
+      "pmid": "9180080",
+      "title": "Epilepsy and exacerbation of brain injury in mice lacking the glutamate transporter GLT-1.",
+      "first_author": "Tanaka K",
+      "year": 1997,
+      "pubdate": "1997 Jun 13",
+      "journal": "Science",
+      "doi": "10.1126/science.276.5319.1699",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
     "9249114": {
       "first_author": "Talke P",
       "journal": "Anesth Analg",
@@ -15108,5 +16068,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.9.2"
+  "schema_version": "2.10.0"
 }

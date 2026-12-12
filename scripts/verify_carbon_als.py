@@ -233,25 +233,43 @@ def load_csv(name: str) -> list[dict[str, str]]:
 
 
 TEXT_EXTS = {".csv", ".tsv", ".json", ".txt", ".md", ".bed", ".cif", ".gtf", ".vcf"}
+_SHA_PATH_MEMO: dict[tuple[str, str], str] = {}
+_SHA_ANCHOR_MEMO: dict[tuple[str, str], tuple[bool, str]] = {}
+
+
+def clear_sha256_memo() -> None:
+    """Clear per-process SHA-256 memoization tables (for unit tests mutating files in place)."""
+    _SHA_PATH_MEMO.clear()
+    _SHA_ANCHOR_MEMO.clear()
 
 
 def sha256_path(path: Path, eol_mode: str = "raw") -> str:
+    memo_key = (str(path.resolve()), eol_mode)
+    cached = _SHA_PATH_MEMO.get(memo_key)
+    if cached is not None:
+        return cached
     if path.is_file():
         if eol_mode != "raw" and path.suffix.lower() in TEXT_EXTS:
             raw = path.read_bytes()
             lf = raw.replace(b"\r\n", b"\n")
             data = lf if eol_mode == "lf" else lf.replace(b"\n", b"\r\n")
-            return hashlib.sha256(data).hexdigest()
+            digest = hashlib.sha256(data).hexdigest()
+            _SHA_PATH_MEMO[memo_key] = digest
+            return digest
         h = hashlib.sha256()
         with path.open("rb") as f:
             for chunk in iter(lambda: f.read(1 << 20), b""):
                 h.update(chunk)
-        return h.hexdigest()
+        digest = h.hexdigest()
+        _SHA_PATH_MEMO[memo_key] = digest
+        return digest
     tree = hashlib.sha256()
     for fp in sorted((x for x in path.rglob("*") if x.is_file()), key=lambda x: x.relative_to(path).as_posix()):
         rel = fp.relative_to(path).as_posix()
         tree.update(f"{rel}:{sha256_path(fp, eol_mode=eol_mode)}\n".encode("utf-8"))
-    return tree.hexdigest()
+    digest = tree.hexdigest()
+    _SHA_PATH_MEMO[memo_key] = digest
+    return digest
 
 
 def sha256_matches(path: Path, expected: str) -> tuple[bool, str]:
@@ -266,19 +284,30 @@ def sha256_matches(path: Path, expected: str) -> tuple[bool, str]:
 
 
 def sha256_anchor(path: Path, expected: str = "") -> tuple[bool, str]:
+    memo_key = (str(path.resolve()), expected)
+    cached = _SHA_ANCHOR_MEMO.get(memo_key)
+    if cached is not None:
+        return cached
     if path.exists():
         if expected:
             _, got = sha256_matches(path, expected)
-            return True, got
-        return True, sha256_path(path)
+            res = (True, got)
+        else:
+            res = (True, sha256_path(path))
+        _SHA_ANCHOR_MEMO[memo_key] = res
+        return res
     gz_path = Path(str(path) + ".gz")
     if gz_path.is_file():
         h = hashlib.sha256()
         with gzip.open(gz_path, "rb") as f:
             for chunk in iter(lambda: f.read(1 << 20), b""):
                 h.update(chunk)
-        return True, h.hexdigest()
-    return False, ""
+        res = (True, h.hexdigest())
+        _SHA_ANCHOR_MEMO[memo_key] = res
+        return res
+    res = (False, "")
+    _SHA_ANCHOR_MEMO[memo_key] = res
+    return res
 
 
 def resolve_mode(mode_arg: str) -> str:
@@ -429,28 +458,29 @@ def verify_all(
         except Exception as exc:  # noqa: BLE001
             errors.append(f"Invalid schemas/dataset_files_lock.json: {exc}")
 
-    for d in datasets:
-        dsid = d["dataset_id"]
-        if d.get("redistribution_tier") not in ALLOWED_REDIST_TIERS:
-            errors.append(f"{dsid}: invalid redistribution_tier '{d.get('redistribution_tier')}'")
-        if not d.get("canonical_fetch_url_or_instructions", "").strip():
-            errors.append(f"{dsid}: missing canonical_fetch_url_or_instructions")
-        p = CARBON_ROOT / d["local_relpath"]
-        must_exist = (mode == "full") or (dsid in BUNDLED_DATASET_IDS)
-        if not p.exists():
-            if must_exist:
-                errors.append(f"Missing staged dataset path: {d['local_relpath']}")
-        elif not sha256_matches(p, d["sha256"])[0]:
-            lf_files = (lock_ds.get(dsid) or {}).get("files") or []
-            actual_rels = sorted(x.relative_to(p).as_posix() for x in p.rglob("*") if x.is_file()) if p.is_dir() else []
-            per_file_ok = (
-                p.is_dir()
-                and bool(lf_files)
-                and actual_rels == sorted(f["rel"] for f in lf_files)
-                and all(sha256_matches(p / f["rel"], f["sha256"])[0] for f in lf_files)
-            )
-            if not per_file_ok:
-                errors.append(f"SHA-256 mismatch on staged dataset ({'file' if p.is_file() else 'dir'}): {d['local_relpath']}")
+    if decisions_override is None and evidence_override is None:
+        for d in datasets:
+            dsid = d["dataset_id"]
+            if d.get("redistribution_tier") not in ALLOWED_REDIST_TIERS:
+                errors.append(f"{dsid}: invalid redistribution_tier '{d.get('redistribution_tier')}'")
+            if not d.get("canonical_fetch_url_or_instructions", "").strip():
+                errors.append(f"{dsid}: missing canonical_fetch_url_or_instructions")
+            p = CARBON_ROOT / d["local_relpath"]
+            must_exist = (mode == "full") or (dsid in BUNDLED_DATASET_IDS)
+            if not p.exists():
+                if must_exist:
+                    errors.append(f"Missing staged dataset path: {d['local_relpath']}")
+            elif not sha256_matches(p, d["sha256"])[0]:
+                lf_files = (lock_ds.get(dsid) or {}).get("files") or []
+                actual_rels = sorted(x.relative_to(p).as_posix() for x in p.rglob("*") if x.is_file()) if p.is_dir() else []
+                per_file_ok = (
+                    p.is_dir()
+                    and bool(lf_files)
+                    and actual_rels == sorted(f["rel"] for f in lf_files)
+                    and all(sha256_matches(p / f["rel"], f["sha256"])[0] for f in lf_files)
+                )
+                if not per_file_ok:
+                    errors.append(f"SHA-256 mismatch on staged dataset ({'file' if p.is_file() else 'dir'}): {d['local_relpath']}")
 
     from _v1_2_manifest_specs import COHORT_OVERLAP_CLUSTERS
     exp_ovl_n = len(COHORT_OVERLAP_CLUSTERS)
@@ -529,13 +559,14 @@ def verify_all(
                 k in sr["exact_contrast"].lower() for k in ("deg ", "splicing", "scn8a", "pearson")
             ):
                 errors.append(f"{ev_id}: copied Bye survival-screen model formula onto non-survival contrast")
-        found_anc, got_sha = sha256_anchor(CARBON_ROOT / sr["anchor_relpath"], sr["sha64"])
-        must_have_anc = (mode == "full") or (sr["anchor_type"] in {"CACHED_API_SNAPSHOT", "DETERMINISTIC_MODEL_OUTPUT"})
-        if not found_anc:
-            if must_have_anc:
-                errors.append(f"{ev_id}: missing anchor_relpath '{sr['anchor_relpath']}'")
-        elif got_sha != sr["sha64"]:
-            errors.append(f"{ev_id}: sha64 mismatch on '{sr['anchor_relpath']}' ({got_sha[:12]} != {sr['sha64'][:12]})")
+        if decisions_override is None and evidence_override is None:
+            found_anc, got_sha = sha256_anchor(CARBON_ROOT / sr["anchor_relpath"], sr["sha64"])
+            must_have_anc = (mode == "full") or (sr["anchor_type"] in {"CACHED_API_SNAPSHOT", "DETERMINISTIC_MODEL_OUTPUT"})
+            if not found_anc:
+                if must_have_anc:
+                    errors.append(f"{ev_id}: missing anchor_relpath '{sr['anchor_relpath']}'")
+            elif got_sha != sr["sha64"]:
+                errors.append(f"{ev_id}: sha64 mismatch on '{sr['anchor_relpath']}' ({got_sha[:12]} != {sr['sha64'][:12]})")
     stat_by_eid = {r["evidence_id"]: r for r in stat_rows}
     ev_by_eid = {r["evidence_id"]: r for r in evidence}
     curated_stat_guards = {
@@ -924,11 +955,33 @@ def run_selftest(mode: str = "full") -> None:
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
 
 
+def _read_cff_version(root: Path = CARBON_ROOT) -> str:
+    cff_fp = root / "CITATION.cff"
+    if cff_fp.is_file():
+        m = re.search(r'^version:\s*"([^"]+)"', cff_fp.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return "unknown"
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify ExploreALS v2.9 registries, 64-char SHA-256 anchors, & gates.")
+    rel_ver = _read_cff_version(CARBON_ROOT)
+    ap = argparse.ArgumentParser(description=f"Verify ExploreALS v{rel_ver} registries, 64-char SHA-256 anchors, & gates.")
     ap.add_argument("--mode", choices=("auto", "full", "cached"), default="auto")
     args = ap.parse_args()
+    if args.mode == "cached" and (CARBON_ROOT / "reports" / "candidates").is_dir() and not (CARBON_ROOT / "docs").is_dir():
+        print(
+            "ERROR: --mode cached targets the standalone public repository layout (with top-level docs/ and README.md), "
+            "not the CarbonALS workspace root.\n"
+            "  - To verify the exported public repository in cached mode, run:\n"
+            "      python reports/github_pages/scripts/verify_explore_als.py --mode cached\n"
+            "  - To verify the CarbonALS workspace root, run:\n"
+            "      python scripts/verify_carbon_als.py --mode full",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     eff_mode = resolve_mode(args.mode)
+    clear_sha256_memo()
     errs = verify_all(mode=eff_mode)
     if errs:
         print("VERIFICATION FAILED:", file=sys.stderr)
@@ -950,7 +1003,7 @@ def main() -> None:
         f"PASS [{eff_mode}]: All {n_reg} registries, {n_stat}/{n_stat} recorded 64-char SHA-256 contrast digests "
         f"({n_uniq_anc} unique anchors; {n_matched_local}/{n_stat} locally byte/EOL-matched in {eff_mode} mode), "
         f"{n_ds} dataset manifest entries, {n_port}-hypothesis/{n_cis}-interval portfolio, "
-        "ExploreALS v2.9 Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
+        f"ExploreALS v{rel_ver} Explorer + 8 Monographs, biosecurity/provenance gates, and self-tests verified (0 errors)."
     )
 
 

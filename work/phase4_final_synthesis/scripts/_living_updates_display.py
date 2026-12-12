@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (103 rows, 24 releases).
+"""Clean display projection for Living Research Log entries (109 rows, 25 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.10.0",
+        "dt": "2026-12-12",
+        "scope": "REGISTRY_GATE",
+        "badge": "+9 Datasets · 109 Log Entries",
+        "summary": "Registered 9 open-access genetic, kinetic, long-read, spatial, proteomic, single-nucleus, and 16-structure cryo-EM datasets (56 to 65 locked datasets: 44 Tier A, 19 Tier B, 2 Tier C), extended 3 participant-overlap clusters (19 groups preserved), and added 2 ClinicalTrials.gov records (NCT05374278, NCT06899230; 231 to 233) plus 2 international KCC2 watch trials (ACTRN12626000480381, EUCT:2025-524019-35-00; 258 studies total). Logged 6 Living Research Log entries (UPD-2026-12-12-02 through UPD-2026-12-12-07; 109 total), refined EALS-004 (IV ceftriaxone) wording while keeping historical rows EV-B5-007/008 unchanged, and expanded verified citations to 969 PMIDs, 841 DOIs, and 233 NCTs (0 retractions) with zero tier, rank, verdict, or hurdle shifts across all 58 hypotheses.",
+        "bullets": [
+            "EALS-004 wording update & standalone EAAT2/KCC2 watches: Kept IV ceftriaxone (EALS-004) and furosemide (EALS-011) permanently excluded while updating EALS-004 summaries to reflect regional cervical SLC1A2 loss (-1.75 inside reactive astrogliosis, VIF 37.31 vs. null cortex, lumbar snRNA, and astrocyte-free Bye 2025). Held standalone catalytic SLC1A2 (0/6 admission criteria; GT949-bound PDB 9JVX, Phase 1 healthy-volunteer iQ-007 NCT06899230, PET [18F]RP-115 NCT05374278) and decoupled SLC12A5/KCC2 (1/6 criteria, 0/6 same-compound replicated; inhibitor+ATP-bound PDB 9RNJ, 47.4% fixed-Bmax ceiling, Phase 1 healthy-volunteer OV4071 ACTRN12626000480381 and AXN-027 EUCT:2025-524019-35-00) off-portfolio.",
+            "NYGC 9-region colocalization, SLAM-seq, Iso-Seq, Conlon & somatic mosaicism: Screened 76 autosomal genes across 9 NYGC regions (0/40 residual portfolio; 2 sub-genome-wide ABF-only KCTD2/DEGS1 with leukodystrophy HLD18 contraindication plus 5 paired-credible-set CS=1/1 loci at p12=1e-5 [4/5 also >=0.50 at p12=1e-6; RANBP10 0.420], including shared 17q12 MRM1/GGNBP2). Observed independent Day-7 i3Neuron SLAM-seq stabilization of ELK1 (EALS-041, +1.322 log2 half-life), confirmed 0/50 motor-ALS vs. 23/50 FTD cerebellar splicing hits in unpooled Conlon GSE116622, and reconciled Zhou 2026 Table 7 to 5/294 (1.70%) unique germline-free somatic cases.",
+            "Spatial BA44/BA46, spinal TMT detectability, multiome regulons & cryptic-TE null: Deduplicated Petrescu GSE313918 across Edinburgh and NYGC (45 donors: 13 shared, 13 Edinburgh-only, 6 NYGC-only, 13 net-new; 4 BA44 FDR hits, 0/4 canonical neuronal markers separated, IL1RL1 endothelial collider and isoform ambiguity) and quarantined Black PXD031964 lumbar TMT to detectability (62/87 targets with >=2 razor peptides, 0 >=2 sequence-disjoint ERV ORFs). Excluded GSE308462 after a 3,082-fold CSF depth collapse, mapped Yadav GSE190442 healthy spinal MNs, confirmed 0 FDR Barretto GSE330130 bank-stratified regulons (Microglia nominal p=0.0152, TBK1), and verified 0/4 5-aza-control-clean cryptic-TE Iso-Seq overlaps.",
+            "Datasets, trials & citations: Expanded SHA-256-locked datasets from 56 to 65 (RUN-P4-022; 68 analysis runs across 76 pipelines), Clinical Trials from 254 to 258 studies, and verified citations to 969 PMIDs, 841 DOIs, and 233 NCTs (0 retractions; historical evidence rows and all 58 portfolio verdicts unchanged).",
+        ],
+    },
     {
         "tag": "v2.9.2",
         "dt": "2026-12-12",
@@ -242,6 +255,72 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-12-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Spinal MN Atlas, Bank-Stratified Multiome Regulons & Cryptic-TE Null",
+        "dlt": ["0 FDR Regulons", "Microglia p=0.015", "0/4 Clean TE Exons"],
+        "tk": "Yadav GSE190442 maps 1,331 healthy adult spinal motor neurons, while exact within-bank Barretto GSE330130 multiome permutations yield 0 FDR regulons (Microglia nominal p=0.0152 including TBK1; bank confounding p=0.0045). Across long-read datasets, all 4/4 cross-cohort cryptic-TE Iso-Seq overlaps already carry baseline reads in the 5-aza control arm.",
+        "plbl": "Prior Unstratified Multiome & Cryptic-TE Discovery Assumptions",
+        "sv": [
+            "Yadav Healthy Spinal MN Baseline & Bank-Stratified Barretto Multiome Regulons",
+            "Symmetric 5-Aza Control Filtering Across Cross-Cohort Cryptic-TE Iso-Seq Overlaps",
+        ],
+    },
+    "UPD-2026-12-12-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "BA44/BA46 Spatial Overlap, Lumbar TMT Detectability & GSE308462 Reconciliation",
+        "dlt": ["13 Net-New Donors", "62/87 Spinal TMT", "0/87 CSF RNA"],
+        "tk": "Petrescu GSE313918 spans 45 donors (13 shared Edinburgh+NYGC, 13 Edinburgh-only, 6 NYGC-only, 13 net-new) with 4 BA44 FDR hits, but fails to separate 0/4 canonical neuronal markers and carries IL1RL1 endothelial collider and isoform ambiguity. Black PXD031964 confirms 62/87 spinal targets (0 ERV ORFs), and GSE308462 is excluded after a 3,082-fold CSF sequencing-depth collapse.",
+        "plbl": "Prior Unreconciled Spatial, Lumbar Proteomics & CSF RNA Cohorts",
+        "sv": [
+            "Petrescu BA44/BA46 Biobank Deduplication, Neuronal Ceiling & IL1RL1 Collider Ambiguity",
+            "Black Lumbar TMT Detectability Census (0 ERV ORFs) & GSE308462 Reconciliation Exclusion",
+        ],
+    },
+    "UPD-2026-12-12-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "ELK1 Day-7 SLAM-seq Stabilization, BA46 Iso-Seq, Conlon Cerebellum & Somatic Mosaicism",
+        "dlt": ["ELK1 +1.32 log2 HL", "Conlon 0/50 ALS", "Zhou 5/294 (1.7%)"],
+        "tk": "Bryce-Smith Day-7 i3Neuron SLAM-seq shows marked ELK1 (EALS-041) mRNA stabilization (+1.322 log2 half-life; 2.59 to 6.06 h), while unpooled Conlon cerebellum splits 0/50 motor-ALS versus 23/50 FTD splicing hits. Deduplicating Zhou 2026 somatic sequencing (Table 7) reconciles predicted deleterious somatic variants to 5/294 (1.70%) unique germline-free cases.",
+        "plbl": "Prior Unintegrated Kinetics, Long-Read, Cerebellar & Somatic Datasets",
+        "sv": [
+            "Progressive 4sU SLAM-seq ELK1 Stabilization & NYGC BA46 PacBio Iso-Seq Phasing",
+            "Unpooled Conlon Cerebellum FTD-vs-ALS Split & Reconciled Zhou 2026 Somatic Rates",
+        ],
+    },
+    "UPD-2026-12-12-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "NYGC 9-Region Nominal eQTL/sQTL Colocalization Across 76 Autosomal Genes",
+        "dlt": ["0/40 Portfolio Coloc", "2 ABF-Only", "5 CS=1/1 (4/5 at 1e-6)"],
+        "tk": "Calibrated 9-region NYGC colocalization (0.0% cross-chromosome false-positive rate at p12=1e-6) confirms 0/40 residual portfolio genes colocalize (max p12=1e-5 KALRN PP.H4=0.307). Across 34 nominal priority pairs, 0 pass strict SuSiE p12=1e-6>=0.80, leaving 2 sub-genome-wide ABF-only loci (KCTD2, DEGS1 with HLD18 contraindication) and 5 paired-CS loci at 1e-5 (4/5 >=0.50 at 1e-6; shared 17q12 MRM1/GGNBP2).",
+        "plbl": "Prior Genome-Wide-Significant-Only Colocalization Coverage",
+        "sv": [
+            "Residual 40-Gene Portfolio Colocalization Null & Cross-Chromosome Calibration",
+            "Closed 34-Pair Priority Partition, DEGS1 Leukodystrophy Contraindication & 17q12 LD Sharing",
+        ],
+    },
+    "UPD-2026-12-12-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Standalone SLC12A5 (KCC2) Excitability Watch Decoupled from EALS-011",
+        "dlt": ["1/6 Criteria (0 Repl.)", "0 Activator PDBs", "47.4% Bmax Cap"],
+        "tk": "EALS-011 (furosemide) stays permanently excluded while standalone KCC2 activators are evaluated separately. Zero ALS genetics (gnomAD v4.1.1 pLI=1.00 DEE34, 109.4 nTPM retina), zero activator-bound human structures (inhibitor+ATP-bound PDB 9RNJ, 0/18 KCC-paralog pocket swaps), opposite-direction 30 kDa peptidomics, and 47.4% fixed-Bmax/spasticity/CTD limits hold SLC12A5 off-portfolio.",
+        "plbl": "Prior EALS-011 Furosemide Exclusion & Paywalled KCC2 Biomarker Claims",
+        "sv": [
+            "Opposite-Sign Bulk Subtypes, Post-Hoc 30 kDa CSF Peptidomics & Genetic Constraint",
+            "3D Paralog Selectivity, Disputed Tools, Fixed-Bmax Ceiling & Phase 1 Healthy-Volunteer KCC2 Watch",
+        ],
+    },
+    "UPD-2026-12-12-02": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "EALS-004 Regional SLC1A2 Precision Update & Standalone EAAT2 Target Review",
+        "dlt": ["EALS-004 Excluded", "Cervical Astro -1.75", "EAAT2 0/6 Criteria"],
+        "tk": "EALS-004 (IV ceftriaxone) stays permanently excluded on Phase 3 futility, with updated summary wording reflecting reactive-astrogliosis-collinear cervical SLC1A2 loss (VIF 37.31) versus null cortex and lumbar snRNA (historical rows EV-B5-007/008 unchanged). Standalone catalytic EAAT2 modulators (iQ-007, GT949-bound PDB 9JVX, [18F]RP-115) pass 0/6 admission criteria and stay off-portfolio.",
+        "plbl": "Prior EALS-004 Uniform-Null Wording & Unreviewed Catalytic EAAT2 Enhancers",
+        "sv": [
+            "Active EALS-004 Wording Update & Anatomically Heterogeneous Human ALS SLC1A2 Loss",
+            "Standalone EAAT2 3D Selectivity, Genetics, Independent Replication Gate & Clinical Watch",
+        ],
+    },
     "UPD-2026-12-12-01": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "EFR3B-PI4KA TDP-43 eCLIP, Adult EFR3A Paralog Flip & Spinal snRNA Review",

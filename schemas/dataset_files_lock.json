@@ -2611,5 +2611,332 @@
         "sha256": "78695053d8bfdc6feeb880a96219c6430351baf251acca46cfe2f1e268a16332"
       }
     ]
+  },
+  "DS_NYGC_9REG_QTL": {
+    "local_relpath": "data/expansion_2026_12_p19/nygc_qtl_nominal",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "ceef1dc10c91fb64701d6f93001d3301328b258fff3d47fbfc8915d4294f772f",
+    "files": [
+      {
+        "rel": "NYGC_cerebellum_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 8073228,
+        "sha256": "434b89e862b8efde02b646ba15b347f10a21121d5ae344366332d735fac6f17a"
+      },
+      {
+        "rel": "NYGC_cerebellum_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 29489607,
+        "sha256": "c1e04be5bf9a91f46f83c38aae98fb84596b3a332597e367d81e95493cb2dd3d"
+      },
+      {
+        "rel": "NYGC_cervical_spinal_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 8903668,
+        "sha256": "2404fde396df49b0fed1c1866fb679a538efcf3c95e058830242487f667b1fbb"
+      },
+      {
+        "rel": "NYGC_cervical_spinal_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 30796751,
+        "sha256": "8190423a5442bbff5be2e6f262d5c032bdd03632d18e4849db8c0b8892fa116c"
+      },
+      {
+        "rel": "NYGC_frontal_cortex_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 8306972,
+        "sha256": "75b71791db06a215e10d6f89208c7eab00b8f9c0c4f2bc569c24727fdf766878"
+      },
+      {
+        "rel": "NYGC_frontal_cortex_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 36143481,
+        "sha256": "5309bf20267a85675f5d57478416b12fe1ac1e113480e7dddf3a49783e2ad689"
+      },
+      {
+        "rel": "NYGC_hippocampus_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 6854698,
+        "sha256": "cb1043341481e985b94d07b31dffb3dec2ce959d9d037299a7a6c7c86237292b"
+      },
+      {
+        "rel": "NYGC_hippocampus_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 30486182,
+        "sha256": "f72cb521f115331de34055c81c4257a8c3c80d65ddaa22b0593879306579e3ed"
+      },
+      {
+        "rel": "NYGC_lumbar_spinal_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 8762832,
+        "sha256": "598e33d0e6b097d9486b7da9304fbfb680eb82b6b46582ee9a8c894fbf363273"
+      },
+      {
+        "rel": "NYGC_lumbar_spinal_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 30838326,
+        "sha256": "9ee86b53486fd62c6116899e869d4699ffd44c3b772b0d7d2c0f62f26fa50d56"
+      },
+      {
+        "rel": "NYGC_motor_BA4_unspec_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 7499023,
+        "sha256": "8a6924ccbaa7c534a75a8c2e9f571adc99d4becb187ea49d15ab2ff44e4c0be9"
+      },
+      {
+        "rel": "NYGC_motor_BA4_unspec_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 32258401,
+        "sha256": "3ee0d16a92a43d3f3173d5acdf9d588e7aa0621b1673b9432d591dda2487bb3d"
+      },
+      {
+        "rel": "NYGC_motor_lateral_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 7564342,
+        "sha256": "6e118b893f0d37fa580ef14e7e48605c1273b2f806c18c8c4e4aa4120e6531b9"
+      },
+      {
+        "rel": "NYGC_motor_lateral_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 32580111,
+        "sha256": "d305b4534592fa9965f7369c781aabc22c2237f3c4c41851f1f06671e220282b"
+      },
+      {
+        "rel": "NYGC_motor_medial_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 7498830,
+        "sha256": "f9cd1fe15eb5f97913996c4680e43dcd72df70479959bcad2aeddcdfe2717a0b"
+      },
+      {
+        "rel": "NYGC_motor_medial_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 32405864,
+        "sha256": "5bd2881ab50fe347f46b48af87a716d53c19a35e7a83bb0d0d9e155f2d21932e"
+      },
+      {
+        "rel": "NYGC_occipital_cortex_eQTL_p19_nominal.tsv.gz",
+        "size_bytes": 6997306,
+        "sha256": "dbd7c8e059e49e0fb2ac8f32b4316c9235cbc2d456b697a8ab53d200c95fb43a"
+      },
+      {
+        "rel": "NYGC_occipital_cortex_sQTL_p19_nominal.tsv.gz",
+        "size_bytes": 30439586,
+        "sha256": "911246f1cef309291deeefb822d6fcc32819266051774fb335797b32fa45e100"
+      },
+      {
+        "rel": "p19_nominal_slices_manifest.json",
+        "size_bytes": 44150,
+        "sha256": "c0f72760602ceeaf6701bc898b582159c8213246e1c78d2a3989f4c8e3c8563c"
+      }
+    ]
+  },
+  "DS_GSE296716_SLAMSEQ": {
+    "local_relpath": "data/expansion_2026_12_p19/gse296716_slamseq/GSE296716_grandslam_exp1_grandR.geo_sample_names.tsv.gz",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 15791892,
+        "sha256": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173"
+      }
+    ]
+  },
+  "DS_GSE315972_ISOSEQ": {
+    "local_relpath": "data/expansion_2026_12_p19/gse315972_isoseq",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "a00956bf2930bbbf20c308d61a5f904c2889c7c912c54c670600aabc41df6920",
+    "files": [
+      {
+        "rel": "GSE315972_NYGC_isoseq_extended_annotations.gtf.gz",
+        "size_bytes": 19689732,
+        "sha256": "53bbd59fd8e3bbf558a9c5a60e6af0e3c658455d6b7db8e2b86c2420051e0976"
+      },
+      {
+        "rel": "GSE315972_NYGC_isoseq_fullLengthCounts_transcript.txt.gz",
+        "size_bytes": 2838315,
+        "sha256": "c06cf3d9690972b0cf3976e1bdf120a64ad861ad7d98677bf95bbb6dd9ee8ee3"
+      },
+      {
+        "rel": "GSE315972_NYGC_isoseq_uniqueCounts_transcript.txt.gz",
+        "size_bytes": 2862110,
+        "sha256": "9f87f6ee77597a0aa0284f1379ddb0cd212d7dc212d22d745d350e23e22670a1"
+      },
+      {
+        "rel": "GSE315972_series_matrix.txt.gz",
+        "size_bytes": 3535,
+        "sha256": "42578df50bbdbb3a08211fb1bb6b785fc0c1e2d4992424e671e9820b5a40976d"
+      }
+    ]
+  },
+  "DS_GSE116622_CONLON": {
+    "local_relpath": "data/expansion_2026_12_p19/gse116622_conlon",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "c98c3ba315d7869e4c9a57ceba842017390e4ed81d2c61cb7d067871130c2e36",
+    "files": [
+      {
+        "rel": "GSE116622_DS_leafcutter.ratios_Conlon_et_al_2018.txt.gz",
+        "size_bytes": 26615629,
+        "sha256": "ebec091b5007f3d09ad17e6a21df8ed6101182493333ecdd547ce0789fc6894c"
+      },
+      {
+        "rel": "GSE116622_series_matrix.txt.gz",
+        "size_bytes": 8025,
+        "sha256": "2ad7a1c549a93a5532f5ad44197072bb6ed7b801dce2a41c474a9cb0dab43d11"
+      },
+      {
+        "rel": "GSE116622_sig.junctions.padj01.sorted_by_max_deltapsi_Conlon_et_al_2018.txt.gz",
+        "size_bytes": 1150849,
+        "sha256": "756c6e5eaed8db2caa24f8e80d2dd7531fdd16fdbd77a7712841b6373ab17bb6"
+      }
+    ]
+  },
+  "DS_PMID41986690_ZHOU_SOMATIC": {
+    "local_relpath": "data/expansion_2026_12_p19/pmid41986690_somatic/41588_2026_2570_MOESM4_ESM.xlsx",
+    "is_dir": false,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "4965e88322a60ad4c9e1118e2ff64ad221c54b5d28166396aee3376babac61d8",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 204330,
+        "sha256": "4965e88322a60ad4c9e1118e2ff64ad221c54b5d28166396aee3376babac61d8"
+      }
+    ]
+  },
+  "DS_GSE313918_PETRESCU": {
+    "local_relpath": "data/expansion_2026_12_p19/gse313918_visium/GSE313918_ALS_FTD_SPATIAL_SPACERANGER_OUTPUT.h5ad",
+    "is_dir": false,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "358ee40bc0c587fcd10901b53d0fc71e33f025d5abd1c962289ac6ed5c7ab3e9",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 7055709686,
+        "sha256": "358ee40bc0c587fcd10901b53d0fc71e33f025d5abd1c962289ac6ed5c7ab3e9"
+      }
+    ]
+  },
+  "DS_PXD031964_BLACK": {
+    "local_relpath": "data/expansion_2026_12_p19/pxd031964_spinal_tmt",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "b2ca3c44375dab497fbf49316db3bbb63d6b3ff6704d229eddcc6f2524e0e660",
+    "files": [
+      {
+        "rel": "Correction_Factors.txt",
+        "size_bytes": 688,
+        "sha256": "de6abfa5ce3bb387c903e28d89af79e1ed5a87ae36f65e3d6b33fa515e2cb686"
+      },
+      {
+        "rel": "elife-79452-fig8-data1-v2.xlsx",
+        "size_bytes": 15488338,
+        "sha256": "537b67fbf79aa3a2166ea378837eeb2f0f8448052dd63356303a5ba787d45619"
+      },
+      {
+        "rel": "mqpar.xml",
+        "size_bytes": 32604,
+        "sha256": "9d408799221373c99033ce2f432735f1d0191120f9b2c64b51dc822c3244e61b"
+      },
+      {
+        "rel": "txt.zip",
+        "size_bytes": 585503698,
+        "sha256": "f0cda3d0dc5481be0892b7465add3d8f15a51b21adf83234033ed95133054f70"
+      }
+    ]
+  },
+  "DS_GSE190442_YADAV": {
+    "local_relpath": "data/expansion_2026_12_p19/gse190442_yadav_spinal",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "files": [
+      {
+        "rel": "GSE190442_aggregated_counts_postqc.csv.gz",
+        "size_bytes": 128686403,
+        "sha256": "b07965c72c97f8388ae0356bd059db89d37a0382bac854bd820ce0ceabe20ed3"
+      },
+      {
+        "rel": "GSE190442_aggregated_metadata_postqc.csv.gz",
+        "size_bytes": 1254656,
+        "sha256": "82ecd6fef6ab3067eec2586a9c343cf60955b8f0f3a1fde36119f7b52969c3b2"
+      }
+    ]
+  },
+  "DS_PDB_EAAT2_KCC2": {
+    "local_relpath": "data/expansion_2026_12_p19/structures_mmcif",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "d0e5b9fca5e344a68b92ecb3b51738388d61868c852ad699a9afe11a433034b4",
+    "files": [
+      {
+        "rel": "6M22.cif.gz",
+        "size_bytes": 338893,
+        "sha256": "982c64436ed944eed2c5ee86207726e2d1ae4361a0717f537415996681909804"
+      },
+      {
+        "rel": "6M23.cif.gz",
+        "size_bytes": 356209,
+        "sha256": "78d9732b18e2984f22a32614aed89222440ac7528578b0c831f68b85a918c156"
+      },
+      {
+        "rel": "7D14.cif.gz",
+        "size_bytes": 292175,
+        "sha256": "647456611d91ab568f41b36e91188fb7a31978bea93cfea8d6e57a8b195f3982"
+      },
+      {
+        "rel": "7D8Z.cif.gz",
+        "size_bytes": 335898,
+        "sha256": "ff1ae19f9c5b1c960b5774f5c1213815e193983d051002e94218c19976faedd9"
+      },
+      {
+        "rel": "7D90.cif.gz",
+        "size_bytes": 329068,
+        "sha256": "0589d37ee576bf8c6683af6d5f92fe44b1c89a9858604277288b812d6c9d1333"
+      },
+      {
+        "rel": "7S1X.cif.gz",
+        "size_bytes": 320899,
+        "sha256": "d36929acc7bea63770ec2b3a88a56de8454bdbd6a4bcd7221aa20d6963fb472c"
+      },
+      {
+        "rel": "7VR8.cif.gz",
+        "size_bytes": 103107,
+        "sha256": "8ff968bc2aab7a40eadcdc8d8ea754eecf2f997e5a11d86b23609d4b2d5918ac"
+      },
+      {
+        "rel": "7XR4.cif.gz",
+        "size_bytes": 243022,
+        "sha256": "820386cd89a4d10c3180e88eb0faea2fc1d15096fa25ffbff454d3de9d7dfde1"
+      },
+      {
+        "rel": "7XR6.cif.gz",
+        "size_bytes": 251467,
+        "sha256": "d19748d1a8329dfa70f99c69609e143cbc03f6cac7856a0ea6465bcbd30c4a36"
+      },
+      {
+        "rel": "8CTC.cif.gz",
+        "size_bytes": 243087,
+        "sha256": "80f000b2e095cb183368f91049cf75aa09d24b5dea8801f1475126488209cbf0"
+      },
+      {
+        "rel": "8CV2.cif.gz",
+        "size_bytes": 255668,
+        "sha256": "cda1bde3f97b1d05e652c44f5680a4e203641248bd00dfd168a9ad187a4d1401"
+      },
+      {
+        "rel": "8CV3.cif.gz",
+        "size_bytes": 94571,
+        "sha256": "033b40ee2701586de31c62050de02c239941cd169abe4a98bb152e672bbba2df"
+      },
+      {
+        "rel": "9JVV.cif.gz",
+        "size_bytes": 223361,
+        "sha256": "9947e4ec692a1369d01d3119754f249386c67cf9b1a382a82401555a0ebf98dc"
+      },
+      {
+        "rel": "9JVW.cif.gz",
+        "size_bytes": 227580,
+        "sha256": "dd9309cd2989c2f4cd57303cb826ea59e62f6749da47d8dc698d64559e6d315d"
+      },
+      {
+        "rel": "9JVX.cif.gz",
+        "size_bytes": 232791,
+        "sha256": "486e85215cfd72ed1b098a9a0df9474e2831af3a5735e6e10451674e916d1605"
+      },
+      {
+        "rel": "9RNJ.cif.gz",
+        "size_bytes": 344517,
+        "sha256": "124c4b2c2dfd02cf94c589532c2f86ac4454db19c64ae643b92f406bcec9933d"
+      }
+    ]
   }
 }

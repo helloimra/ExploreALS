@@ -1,7 +1,7 @@
 {
   "source": "ExploreALS verified non-ClinicalTrials.gov international trial ledger (EMA EU CTIS API, ISRCTN XML API, NCBI PubMed efetch, ANZCTR/NMPA/jRCT Research Log records)",
-  "fetched_at_utc": "2026-12-10T07:44:13Z",
-  "n_trials": 23,
+  "fetched_at_utc": "2026-12-12T15:40:00Z",
+  "n_trials": 25,
   "trials": [
     {
       "nct": "ACTRN12621000514808",
@@ -75,6 +75,31 @@
       "asof": "2026-12-05"
     },
     {
+      "nct": "ACTRN12626000480381",
+      "reg": "ANZCTR",
+      "cross": "",
+      "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12626000480381",
+      "btl": "Phase 1 Study of Single and Multiple Ascending Oral Doses of OV4071 (KCC2 Activator) in Healthy Participants",
+      "ttl": "Phase 1 Randomised, Double-Blind, Placebo-Controlled Study Assessing the Safety, Tolerability and Pharmacokinetics of Single and Multiple Ascending Oral Doses of OV4071 in Healthy Participants",
+      "bsum": "Australian Phase 1 randomised, double-blind, placebo-controlled SAD/MAD study evaluating oral OV4071, a direct KCC2 (SLC12A5) positive allosteric modulator developed by Ovid Therapeutics, in healthy adult participants (registered 17 Apr 2026; non-ALS pipeline targeting Parkinson's disease psychosis, Lewy body dementia, and acute schizophrenia; prior IV tool OV350 Dec 2025 qEEG press release excluded from peer-reviewed PK/PD credit).\n\nTracked on the standalone SLC12A5 (KCC2) Living Watch (UPD-2026-12-12-03), decoupled from permanently excluded EALS-011 furosemide.",
+      "bsum_src": "Registry & Research Log Summary (ANZCTR)",
+      "st": "NOT_YET_RECRUITING",
+      "ph": "PHASE1",
+      "enr": "N/A",
+      "res": "false",
+      "pcd": "",
+      "cd": "",
+      "lup": "2026-04-17",
+      "sp": "Ovid Therapeutics",
+      "eals": "NONE",
+      "role": "EXTERNAL_WATCHLIST",
+      "ind": "HEALTHY_VOLUNTEER_PK_PD",
+      "cits": [
+        "PMID:36889319"
+      ],
+      "asof": "2026-12-12"
+    },
+    {
       "nct": "ACTRN12626000650392",
       "reg": "ANZCTR",
       "cross": "",
@@ -120,6 +145,29 @@
       "cits": [
         "PMID:39621188"
       ],
+      "asof": "2026-12-05"
+    },
+    {
+      "nct": "CTR20253552",
+      "reg": "NMPA CTR",
+      "cross": "",
+      "url": "https://trialsearch.who.int/Trial2.aspx?TrialID=CTR20253552",
+      "btl": "Phase 1 Study of SIR4156 (NAMPT Activator) in China",
+      "ttl": "Phase 1 clinical study of Sironax SIR4156 (oral NAMPT activator) registered on China Drug Trials (NMPA CTR)",
+      "bsum": "Phase 1 study in China evaluating Sironax's small-molecule NAMPT activator SIR4156 (NAD+ salvage pathway).\n\nLogged as a registry erratum check for ExploreALS candidate EALS-030 / EALS-054: CTR20253552 tests NAMPT activator SIR4156 and is distinct from Sironax's allosteric SARM1 inhibitor SIR2501 (ACTRN12626000441314).",
+      "bsum_src": "Registry & Research Log Summary (NMPA CTR)",
+      "st": "RECRUITING",
+      "ph": "PHASE1",
+      "enr": "N/A",
+      "res": "false",
+      "pcd": "",
+      "cd": "",
+      "lup": "2026-11-30",
+      "sp": "Sironax",
+      "eals": "EALS-030;EALS-054",
+      "role": "PORTFOLIO_BENCHMARK_OR_HISTORY",
+      "ind": "HEALTHY_VOLUNTEER_PK_PD",
+      "cits": [],
       "asof": "2026-12-05"
     },
     {
@@ -229,7 +277,7 @@
       "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2022-501624-14-00",
       "btl": "WALKALS : A pilot phase II study to evaluate the effect of salbutamol on walking capacity in ambulatory ALS patients.",
       "ttl": "WALKALS : A pilot phase II study to evaluate the effect of salbutamol on walking capacity in ambulatory ALS patients.",
-      "bsum": "To test the efficacy of salbutamol on walking capacity in ALS patients.\n\nKey secondary objectives: The secondary objective of this study is to measure the target engagement of salbutamol on the neuromuscular junction (NMJ) at EMG (decrement of repetitive nerve stimulation in three nerves/muscle couples), as well as safety and tolerability.\n\nConditions listed in EU CTIS: Amyotrophic Lateral Sclerosis (ALS) (EU CTIS member state: France).\n\nEU CTIS status: Authorization expired 2025-05-21; a companion ClinicalTrials.gov listing exists with status Unknown outside the 226-NCT ClinicalTrials.gov ledger.",
+      "bsum": "To test the efficacy of salbutamol on walking capacity in ALS patients.\n\nKey secondary objectives: The secondary objective of this study is to measure the target engagement of salbutamol on the neuromuscular junction (NMJ) at EMG (decrement of repetitive nerve stimulation in three nerves/muscle couples), as well as safety and tolerability.\n\nConditions listed in EU CTIS: Amyotrophic Lateral Sclerosis (ALS) (EU CTIS member state: France).\n\nEU CTIS status: Authorization expired 2025-05-21; a companion ClinicalTrials.gov listing exists with status Unknown outside the ClinicalTrials.gov ledger.",
       "bsum_src": "Primary Objective & Scope (EU CTIS)",
       "st": "UNKNOWN",
       "ph": "PHASE2",
@@ -386,6 +434,29 @@
       "asof": "2026-12-05"
     },
     {
+      "nct": "EUCT:2025-524019-35-00",
+      "reg": "EU CTIS",
+      "cross": "AXN-027-1101",
+      "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2025-524019-35-00",
+      "btl": "Three-Part PK and PD Study of Oral KCC2 Potentiator AXN-027 in Healthy Volunteers (AXN-027-1101)",
+      "ttl": "Three-part PK and PD study of AXN-027",
+      "bsum": "EU CTIS Phase 1 three-part healthy-volunteer pharmacokinetic and pharmacodynamic study (protocol AXN-027-1101, Netherlands; estimated recruitment start 29 Jun 2026) evaluating oral KCC2 positive allosteric modulator AXN-027 from Axonis Therapeutics Inc. (listed conditions: chronic pain, refractory epilepsy, and neurological excitation/inhibition imbalance disorders; zero ALS trials or peer-reviewed human CNS PK/PD results posted as of Dec 2026).\n\nTracked on the standalone SLC12A5 (KCC2) Living Watch (UPD-2026-12-12-03), decoupled from permanently excluded EALS-011 furosemide.",
+      "bsum_src": "Primary Objective & Scope (EU CTIS)",
+      "st": "RECRUITING",
+      "ph": "PHASE1",
+      "enr": "N/A",
+      "res": "false",
+      "pcd": "",
+      "cd": "",
+      "lup": "2026-06-29",
+      "sp": "Axonis Therapeutics Inc.",
+      "eals": "NONE",
+      "role": "EXTERNAL_WATCHLIST",
+      "ind": "HEALTHY_VOLUNTEER_PK_PD",
+      "cits": [],
+      "asof": "2026-12-12"
+    },
+    {
       "nct": "EUCT:2025-524480-21-00",
       "reg": "EU CTIS",
       "cross": "",
@@ -474,29 +545,6 @@
       "eals": "NONE",
       "role": "HISTORICAL_OR_COMPARATOR_REFERENCE",
       "ind": "ALS_CLINICAL",
-      "cits": [],
-      "asof": "2026-12-05"
-    },
-    {
-      "nct": "CTR20253552",
-      "reg": "NMPA CTR",
-      "cross": "",
-      "url": "https://trialsearch.who.int/Trial2.aspx?TrialID=CTR20253552",
-      "btl": "Phase 1 Study of SIR4156 (NAMPT Activator) in China",
-      "ttl": "Phase 1 clinical study of Sironax SIR4156 (oral NAMPT activator) registered on China Drug Trials (NMPA CTR)",
-      "bsum": "Phase 1 study in China evaluating Sironax's small-molecule NAMPT activator SIR4156 (NAD+ salvage pathway).\n\nLogged as a registry erratum check for ExploreALS candidate EALS-030 / EALS-054: CTR20253552 tests NAMPT activator SIR4156 and is distinct from Sironax's allosteric SARM1 inhibitor SIR2501 (ACTRN12626000441314).",
-      "bsum_src": "Registry & Research Log Summary (NMPA CTR)",
-      "st": "RECRUITING",
-      "ph": "PHASE1",
-      "enr": "N/A",
-      "res": "false",
-      "pcd": "",
-      "cd": "",
-      "lup": "2026-11-30",
-      "sp": "Sironax",
-      "eals": "EALS-030;EALS-054",
-      "role": "PORTFOLIO_BENCHMARK_OR_HISTORY",
-      "ind": "HEALTHY_VOLUNTEER_PK_PD",
       "cits": [],
       "asof": "2026-12-05"
     },

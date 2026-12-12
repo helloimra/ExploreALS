@@ -1,14 +1,24 @@
-"""Orchestrator for ExploreALS v2.8 computational replication (Level 1 Cached, 8 Flagship, or Full 64-Run DAG)."""
+"""Orchestrator for ExploreALS computational replication (Level 1 Cached, 8 Flagship, or Full Canonical DAG)."""
 from __future__ import annotations
 
 import argparse
 import csv
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _read_cff_version(root: Path = ROOT) -> str:
+    cff_fp = root / "CITATION.cff"
+    if cff_fp.is_file():
+        m = re.search(r'^version:\s*"([^"]+)"', cff_fp.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return "unknown"
 
 
 def _run_py(script_rel: str, extra_args: list[str] | None = None) -> None:
@@ -37,10 +47,11 @@ def _ordered_canonical_runs(runs: list[dict[str, str]]) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Reproduce ExploreALS v2.8 gates, 8 flagship claims, or all 64 runs.")
+    rel_ver = _read_cff_version(ROOT)
+    ap = argparse.ArgumentParser(description=f"Reproduce ExploreALS v{rel_ver} gates, 8 flagship claims, or all canonical runs.")
     ap.add_argument("--cached-gates", action="store_true", help="Level 1 (<10s): verify 21 CSVs, SHA-256s, & loaders.")
     ap.add_argument("--flagship-only", action="store_true", help="Run all 8 Flagship Monograph Reproducers (6 Tier 2 + 2 Tier 3 Deep-Dive).")
-    ap.add_argument("--all-canonical", action="store_true", help="Execute all 55 non-bootstrap canonical runs (requires staged data/).")
+    ap.add_argument("--all-canonical", action="store_true", help="Execute all non-bootstrap canonical runs (requires staged data/).")
     args = ap.parse_args()
 
     if not (args.cached_gates or args.flagship_only or args.all_canonical):
@@ -71,22 +82,17 @@ def main() -> None:
                 print("--> [CAR-RUN-000] Bootstrap intake verified via datasets_manifest.csv SHA-256s (skipping upstream copy).")
                 continue
             if rid == "RUN-P4-001":
-                for patch_s in (
+                p4_dir = ROOT / "work" / "phase4_final_synthesis" / "scripts"
+                pre_patches = [
                     "work/phase4_final_synthesis/scripts/00b_apply_v1_1_registry_corrections.py",
                     "work/phase4_final_synthesis/scripts/00c_apply_v1_1_decisions.py",
-                    "work/phase4_final_synthesis/scripts/06_register_living_intake_eals053.py",
-                    "work/phase4_final_synthesis/scripts/08_register_living_intake_v15.py",
-                    "work/phase4_final_synthesis/scripts/10_register_living_intake_v23.py",
-                    "work/phase4_final_synthesis/scripts/12_register_living_intake_v25.py",
-                    "work/phase4_final_synthesis/scripts/13_register_living_intake_v26.py",
-                    "work/phase4_final_synthesis/scripts/14_register_living_intake_v27.py",
-                    "work/phase4_final_synthesis/scripts/03b_apply_nov2026_retrospective_registries.py",
-                    "work/phase4_final_synthesis/scripts/15_register_living_intake_v271.py",
-                    "work/phase4_final_synthesis/scripts/16_register_living_intake_v272.py",
-                    "work/phase4_final_synthesis/scripts/17_register_living_intake_v280.py",
-                    "work/phase4_final_synthesis/scripts/18_register_living_intake_v281.py",
-                    "work/phase4_final_synthesis/scripts/19_register_living_intake_v282.py",
-                ):
+                ]
+                liv_regs = sorted(
+                    p.relative_to(ROOT).as_posix()
+                    for p in p4_dir.glob("[0-9][0-9]_register_living_intake_*.py")
+                ) if p4_dir.is_dir() else []
+                retro = "work/phase4_final_synthesis/scripts/03b_apply_nov2026_retrospective_registries.py"
+                for patch_s in [*pre_patches, *liv_regs, retro]:
                     if (ROOT / patch_s).is_file():
                         _run_py(patch_s)
             for s in r["script_relpath"].split(";"):
@@ -101,7 +107,7 @@ def main() -> None:
         if not is_public_export:
             _run_py("scripts/test_shared_loaders.py", ["--suite", "all", "--require-all"])
 
-    print("PASS: ExploreALS v2.8 replication sequence completed with 0 errors.")
+    print(f"PASS: ExploreALS v{rel_ver} replication sequence completed with 0 errors.")
 
 
 if __name__ == "__main__":

@@ -131,15 +131,69 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 Public Domain",
         "Experimental human TBK1 structural trio: OPTN E50K + TBK1 CCD2 heterotetramer X-ray (PDB 5EOA, 2.50 A, 25 polar H-bonds, 11 salt bridges, PMID:27620379), human TBK1 D135N + Gallus gallus STING cryo-EM (PDB 6NT9, 3.30 A, 12 polar H-bonds, PMID:30842653), and human TBK1 + compound 35 KJB inhibitor X-ray (PDB 6RSU, 2.75 A, 5 polar residues / 6 pairs, distinct from authentic BAY-985 CID 145925685, PMID:31859507)",
     ),
+    "DS_NYGC_9REG_QTL": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://doi.org/10.5281/zenodo.19636656 ; https://doi.org/10.5281/zenodo.20596585 ; https://doi.org/10.5281/zenodo.20596444",
+        "CC BY 4.0 (Zenodo Open)",
+        "NYGC ALS Consortium 9-region nominal cis-eQTL and cis-sQTL target slices across 76 autosomal portfolio and watch genes (18 gzipped TSV slices plus 1 JSON manifest extracted from Zenodo 19636656, 20596585, and 20596444)",
+    ),
+    "DS_GSE296716_SLAMSEQ": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296716",
+        "Public NCBI GEO Open",
+        "Bryce-Smith et al. 2025 (GSE296716, PMID:41120751) Day-7 clonal human i3Neuron TDP-43 knockdown progressive 4sU SLAM-seq GRAND-SLAM kinetic table (10,692 expressed genes)",
+    ),
+    "DS_GSE315972_ISOSEQ": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315972",
+        "Public NCBI GEO Open",
+        "NYGC postmortem BA46 prefrontal cortex long-read PacBio Iso-Seq extended transcript annotations and full-length/unique count matrices across 8 donors (GSE315972; 5 overlap GSE313918)",
+    ),
+    "DS_GSE116622_CONLON": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116622",
+        "Public NCBI GEO Open",
+        "Conlon et al. 2018 (GSE116622, PMID:30003873) NYGC postmortem cerebellum LeafCutter splicing ratios and series matrix across 77 libraries (unpooled pure Control n=6 vs sporadic/C9 ALS and FTD)",
+    ),
+    "DS_PMID41986690_ZHOU_SOMATIC": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-026-02570-6/MediaObjects/41588_2026_2570_MOESM4_ESM.xlsx",
+        "CC BY 4.0 (Nature Genetics Supplement)",
+        "Zhou et al. 2026 Nature Genetics (PMID:41986690, PMC13175891) supplementary workbook covering 13-biobank deep MIP somatic mosaicism across 399 sporadic ALS/FTD cases and 144 controls (294 germline-free; 6 Table 7 SNVs across 5 unique cases)",
+    ),
+    "DS_GSE313918_PETRESCU": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313918",
+        "Public NCBI GEO Open (Direct HTTPS Fetch)",
+        "Petrescu et al. 2026 (GSE313918, PMID:42551425) human BA44 and BA46 10x Visium spatial transcriptomics matrix across 45 unique donors (26 Edinburgh / 19 NYGC; 13 shared in both, 13 net-new)",
+    ),
+    "DS_PXD031964_BLACK": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://www.ebi.ac.uk/pride/archive/projects/PXD031964 ; https://doi.org/10.7554/eLife.79452",
+        "PRIDE Open / CC BY 4.0 (Direct HTTPS Fetch)",
+        "Black & Whiteley 2023 eLife (PXD031964, PMID:36951542) human lumbar spinal cord TMT-10 MaxQuant proteomics and gEVE ERV/ORF search output (quarantined to detectability-only due to N=2 control gray-white split and Ch10 HA-PEG10 carrier bleed)",
+    ),
+    "DS_GSE190442_YADAV": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190442",
+        "Public NCBI GEO Open",
+        "Yadav et al. 2023 Neuron (GSE190442, PMID:36731429) non-diseased adult human spinal cord single-nucleus RNA-seq reference atlas (1,331 motor neurons and glial/vascular lineages)",
+    ),
+    "DS_PDB_EAAT2_KCC2": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/{6M22,6M23,7D14,7D8Z,7D90,7S1X,7VR8,7XR4,7XR6,8CTC,8CV2,8CV3,9JVV,9JVW,9JVX,9RNJ}.cif.gz",
+        "CC0 1.0 Public Domain",
+        "Experimental 16-structure cryo-EM reference panel for human EAAT2/SLC1A2 (7VR8, 7XR4, 7XR6, 9JVV, 9JVW, 9JVX) and paralog EAAT3/SLC1A1 (8CTC, 8CV2, 8CV3), paired with human KCC2/SLC12A5 (6M22, 6M23, 7D14, 7D8Z, 7D90, 9RNJ) and comparator NKCC1/SLC12A2 (7S1X)",
+    ),
 }
 
 COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_NYGC_POSTMORTEM",
         "cluster_name": "NYGC ALS Consortium Postmortem Brain & Spinal Cord Pool",
-        "datasets_involved": "DS001_COUNTS;DS001_META;DS001_FLAGSHIP;DS001_ONEILL;DS001_TAM;DS_CRYPTIC:Ma2022;DS_BRYCE_APA",
+        "datasets_involved": "DS001_COUNTS;DS001_META;DS001_FLAGSHIP;DS001_ONEILL;DS001_TAM;DS_CRYPTIC:Ma2022;DS_BRYCE_APA;DS_NYGC_9REG_QTL;DS_GSE315972_ISOSEQ;DS_GSE116622_CONLON;DS_PMID41986690_ZHOU_SOMATIC;DS_GSE313918_PETRESCU;EXT:GSE308462_NYGC_CSF_CNS",
         "overlap_mechanism": "SHARED_POSTMORTEM_DONOR_BIOBANK_AND_MULTI_REGION_SAMPLING",
-        "donor_accounting_and_anti_pseudoreplication_rule": "1,659 RNA-seq libraries in GSE153960 span 5 CNS regions (Motor, Frontal, Cervical, Lumbar, Thoracic) from shared NYGC donors: all regressions fit strictly WITHIN each CNS region with 1 row per unique ExternalSubjectId (assert_unique_donors) and exclude_pure_ftd=True for motor-ALS subtype rates. Tam 2019 (GSE124439), Humphrey 2023, O'Neill 2025 subtypes, Ma 2022 cryptic validation, and Bryce-Smith 2025 NYGC ALE counts draw from this same NYGC biobank and are treated as multi-modal annotations of one donor pool, never independent participant replications.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "1,659 RNA-seq libraries in GSE153960 span 5 CNS regions (Motor, Frontal, Cervical, Lumbar, Thoracic) from shared NYGC donors: all regressions fit strictly WITHIN each CNS region with 1 row per unique ExternalSubjectId (assert_unique_donors) and exclude_pure_ftd=True for motor-ALS subtype rates. Tam 2019 (GSE124439), Humphrey 2023, O'Neill 2025 subtypes, Ma 2022 cryptic validation, Bryce-Smith 2025 NYGC ALE counts, NYGC 9-Region QTL slices (Zenodo 2026), BA46 Iso-Seq (GSE315972, 8 NYGC donors, 5 overlapping GSE313918), Conlon 2018 cerebellum splicing (GSE116622, 77 NYGC libraries, unpooled pure Control n=6), Zhou 2026 Table 9/10 RNA (PMID:41986690, paired with 13-biobank MIP somatic cohort), Petrescu 2026 spatial Visium (GSE313918, 19 NYGC donors including 13 also in Edinburgh), and GSE308462 (182/232 duplicate NYGC CNS libraries plus 28 CSF libraries closed on 3,082x depth ceiling) draw from this same NYGC biobank and are treated as multi-modal annotations of one donor pool, never independent participant replications.",
         "canonical_model_formula": "HC3 OLS per region: log2(CPM+1) ~ group + RIN + platform + sex + age + gc_z + prop_neuron + prop_glia",
     },
     {
@@ -152,10 +206,10 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     },
     {
         "overlap_group_id": "OVL_EDINBURGH_SNRNA",
-        "cluster_name": "Edinburgh Cortical snRNA-seq Multi-Brodmann Cohort (GSE290359 & Multi-Center M1 Multiome)",
-        "datasets_involved": "DS_EDIN_PB;EXT:Zenodo18370646_MultiCenter_M1_Multiome",
+        "cluster_name": "Edinburgh Cortical snRNA-seq & Spatial Visium Multi-Brodmann Cohort (GSE290359, GSE313918 & Multi-Center M1 Multiome)",
+        "datasets_involved": "DS_EDIN_PB;DS_GSE313918_PETRESCU;EXT:Zenodo18370646_MultiCenter_M1_Multiome",
         "overlap_mechanism": "MULTIPLE_BRODMANN_LIBRARIES_PER_DONOR_AND_MULTICENTER_AUTOPSY_OVERLAP",
-        "donor_accounting_and_anti_pseudoreplication_rule": "48 cortical snRNA-seq libraries (BA4/BA6/BA9/BA44/BA46) derive from 34 unique donors; expression is aggregated to 1 observation per unique donor within each cellular lineage prior to Welch/OLS testing (noting small n=7 control donor count in rare endothelial lineage). Multi-center M1 multiome Zenodo 18370646 (DOI:10.5281/zenodo.18370646, 79 donors) overlaps Edinburgh and Ulm/DZNE autopsy sites and is held outside independent replication credit due to missing per-donor cohort/age covariates and Netherlands Brain Bank control age confounding (82-96 yr vs ALS 33-78 yr).",
+        "donor_accounting_and_anti_pseudoreplication_rule": "48 cortical snRNA-seq libraries (BA4/BA6/BA9/BA44/BA46) derive from 34 unique donors; expression is aggregated to 1 observation per unique donor within each cellular lineage prior to Welch/OLS testing (noting small n=7 control donor count in rare endothelial lineage). Petrescu 2026 BA44/BA46 Visium spatial transcriptomics (GSE313918, PMID:42551425, 45 unique donors) spans 26 Edinburgh donors (13 shared with both Edinburgh and NYGC, 13 Edinburgh-only, 6 NYGC-only, and 13 net-new) and is deduplicated across both biobanks rather than double-counted. Multi-center M1 multiome Zenodo 18370646 (DOI:10.5281/zenodo.18370646, 79 donors) overlaps Edinburgh and Ulm/DZNE autopsy sites and is held outside independent replication credit due to missing per-donor cohort/age covariates and Netherlands Brain Bank control age confounding (82-96 yr vs ALS 33-78 yr).",
         "canonical_model_formula": "Donor-collapsed lineage OLS / Welch t: donor_mean_log2CPM ~ diagnosis + gc_shift_z (N<=34 unique donors)",
     },
     {
@@ -177,9 +231,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_IN_VITRO_TDP43_KD",
         "cluster_name": "Human Neuronal In Vitro TDP-43 Depletion Series (i3Neurons & SH-SY5Y/iPSC-MN)",
-        "datasets_involved": "DS_CRYPTIC;DS_ZENG_APA;DS_BRYCE_APA;EXT:GSE307054_Sinha2025_NMD;EXT:PMC12265704_Zeng2025_NMD;EXT:GSE276985_Rhine2025_eCLIP",
+        "datasets_involved": "DS_CRYPTIC;DS_ZENG_APA;DS_BRYCE_APA;DS_GSE296716_SLAMSEQ;EXT:GSE307054_Sinha2025_NMD;EXT:PMC12265704_Zeng2025_NMD;EXT:GSE276985_Rhine2025_eCLIP;EXT:GSE310723_CrypticTE_5Aza",
         "overlap_mechanism": "SHARED_UPSTREAM_RAW_RNASEQ_LIBRARIES_AND_WTC11_IN_VITRO_BACKGROUND",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Zeng 2025 (3'UTR dPAS, DS_ZENG_APA) and Bryce-Smith 2025 (PAPA ALE/3'Ext + i3Neuron Ribo-seq) re-analyze overlapping upstream TDP-43-KD RNA-seq series (including Brown 2022 WTC11 i3Neuron clonal replicates, Klim 2019, and Melamed 2019); Sinha 2025 (GSE307054, PMID:40667039), Zeng 2025 NMD-splicing preprint (PMID:40672339, PMC12265704; distinct from Zeng 2025 3'UTR APA DS_ZENG_APA), and Rhine 2025 WTC-11 NGN2 TDP-43 eCLIP (GSE276985, PMID:40456907) share the same WTC-11 human iNeuron perturbation background and are treated as mechanistic cross-checks rather than independent human donor cohorts.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Zeng 2025 (3'UTR dPAS, DS_ZENG_APA) and Bryce-Smith 2025 (PAPA ALE/3'Ext + i3Neuron Ribo-seq + Day-7 progressive 4sU SLAM-seq DS_GSE296716_SLAMSEQ, PMID:41120751) re-analyze or extend overlapping upstream TDP-43-KD RNA-seq series (including Brown 2022 WTC11 i3Neuron clonal replicates, Klim 2019, and Melamed 2019); Sinha 2025 (GSE307054, PMID:40667039), Zeng 2025 NMD-splicing preprint (PMID:40672339, PMC12265704; distinct from Zeng 2025 3'UTR APA DS_ZENG_APA), Rhine 2025 WTC-11 NGN2 TDP-43 eCLIP (GSE276985, PMID:40456907), and GSE310723 i3Neuron 5-aza cryptic-TE assays share the same WTC-11 human iNeuron perturbation background and are treated as mechanistic cross-checks rather than independent human donor cohorts.",
         "canonical_model_formula": "LeafCutter/MAJIQ dPSI + DEXSeq/PAPA dPAU + DESeq2 Ribo-seq log2FC with transcriptome-wide BH-FDR",
     },
     {

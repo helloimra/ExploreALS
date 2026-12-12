@@ -248,11 +248,20 @@ def score_pocket_steric_complementarity(
     target_cavity_a3: float,
     min_offtarget_ic50_nm: float | None = None,
 ) -> dict[str, float | bool]:
-    """Score 3D cavity volume occupancy (~1.22 A3/Da) + spherical pocket clearance + off-target selectivity."""
-    span = np.ptp(pocket_coords, axis=0)
+    """Score 3D cavity volume occupancy (~0.92 A3/Da small-molecule vdW) + rotation-invariant PCA pocket clearance + off-target selectivity."""
+    coords = np.asarray(pocket_coords, dtype=np.float64)
+    if coords.ndim != 2 or coords.shape[1] != 3 or len(coords) < 3 or not np.all(np.isfinite(coords)):
+        raise ValueError(f"INVALID_POCKET_COORDS: expected finite (N>=3, 3) array, got shape={coords.shape}")
+    if not np.isfinite(mol_mw_da) or float(mol_mw_da) <= 0.0:
+        raise ValueError(f"INVALID_MOL_MW_DA: expected positive molecular weight, got {mol_mw_da!r}")
+    if not np.isfinite(target_cavity_a3) or float(target_cavity_a3) <= 0.0:
+        raise ValueError(f"INVALID_TARGET_CAVITY_A3: expected positive cavity volume (A^3), got {target_cavity_a3!r}")
+    centered = coords - coords.mean(axis=0)
+    _, _, vt = np.linalg.svd(centered, full_matrices=False)
+    span = np.ptp(centered @ vt.T, axis=0)
     eff_radius_a = float(np.min(span) * 0.5)
-    est_mol_vol_a3 = mol_mw_da * 0.92
-    fill_ratio = est_mol_vol_a3 / max(abs(target_cavity_a3), 1.0)
+    est_mol_vol_a3 = float(mol_mw_da) * 0.92
+    fill_ratio = est_mol_vol_a3 / max(float(target_cavity_a3), 1.0)
     steric_clash = est_mol_vol_a3 > (4.0 / 3.0) * np.pi * (max(eff_radius_a, 1.5) ** 3)
     offtarget_clean = True if min_offtarget_ic50_nm is None else (min_offtarget_ic50_nm >= 1000.0)
     score = max(0.0, 100.0 - 25.0 * abs(np.log2(max(fill_ratio, 0.1)))) * (0.0 if steric_clash else 1.0)

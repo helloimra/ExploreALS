@@ -779,6 +779,40 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         legacy_exempt = {**bad_orphan, "release_tag": "v2.9.0"}
         self.assertEqual(verify_option_c_atomic_update(legacy_exempt), [])
 
+    def test_verify_carbon_als_sha256_memo_and_root_cached_fail_fast(self) -> None:
+        import io
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        import scripts.verify_carbon_als as vca
+
+        with tempfile.TemporaryDirectory() as td:
+            tr = Path(td)
+            fp = tr / "sample.txt"
+            fp.write_bytes(b"hello world\n")
+            vca.clear_sha256_memo()
+            h1 = vca.sha256_path(fp, "raw")
+            found1, a1 = vca.sha256_anchor(fp, h1)
+            self.assertTrue(found1)
+            self.assertEqual(a1, h1)
+
+            # Mutating file in-place hits memo until clear_sha256_memo() is called
+            fp.write_bytes(b"mutated payload\n")
+            self.assertEqual(vca.sha256_path(fp, "raw"), h1)
+            vca.clear_sha256_memo()
+            h2 = vca.sha256_path(fp, "raw")
+            self.assertNotEqual(h2, h1)
+            vca.clear_sha256_memo()
+
+            # --mode cached invoked in a workspace root (reports/candidates present, top-level docs absent) fails fast
+            (tr / "reports" / "candidates").mkdir(parents=True)
+            err_buf = io.StringIO()
+            with mock.patch.object(vca, "CARBON_ROOT", tr), mock.patch("sys.argv", ["verify_carbon_als.py", "--mode", "cached"]), redirect_stderr(err_buf):
+                with self.assertRaises(SystemExit) as ctx:
+                    vca.main()
+            self.assertEqual(ctx.exception.code, 2)
+            self.assertIn("reports/github_pages/scripts/verify_explore_als.py --mode cached", err_buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

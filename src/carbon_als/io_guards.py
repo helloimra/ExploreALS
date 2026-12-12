@@ -1411,10 +1411,10 @@ def ols_hc3_and_homoscedastic(
             "beta": None,
             "se_homoscedastic": None,
             "t_homoscedastic": None,
-            "p_homoscedastic": 1.0,
+            "p_homoscedastic": None,
             "se_hc3": None,
             "t_hc3": None,
-            "p_hc3": 1.0,
+            "p_hc3": None,
             "mde80_homoscedastic": None,
             "mde80_hc3": None,
         }
@@ -1436,9 +1436,8 @@ def ols_hc3_and_homoscedastic(
     t_hc3 = (beta / se_hc3) if se_hc3 > 0.0 else 0.0
     p_hc3 = max(float(p_floor), float(2.0 * _stats.t.sf(abs(t_hc3), df=df))) if se_hc3 > 0.0 else 1.0
 
-    t_mult = float(_stats.t.ppf(0.975, df) + _stats.t.ppf(0.80, df))
-    mde_hom = (t_mult * se_hom) if se_hom > 0.0 else None
-    mde_hc3 = (t_mult * se_hc3) if se_hc3 > 0.0 else None
+    mde_hom = compute_mde_80(se_hom, df=df) if se_hom > 0.0 else None
+    mde_hc3 = compute_mde_80(se_hc3, df=df) if se_hc3 > 0.0 else None
     return {
         "status": "OK",
         "n": n,

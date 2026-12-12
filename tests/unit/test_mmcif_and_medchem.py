@@ -84,14 +84,27 @@ class TestMMCIFParserAndGeometry(unittest.TestCase):
         reflected[:, 2] *= -1.0
         self.assertGreater(ca_rmsd_kabsch(pts, reflected), 1.0)
 
-        clean_sc = score_pocket_steric_complementarity(pts, 230.0, -85.1, min_offtarget_ic50_nm=5000.0)
-        promisc_sc = score_pocket_steric_complementarity(pts, 230.0, -85.1, min_offtarget_ic50_nm=15.0)
-        clash_sc = score_pocket_steric_complementarity(tiny_pts, 230.0, -85.1, min_offtarget_ic50_nm=5000.0)
+        # Pocket cloud with clear ~10 A minor axis so PCA clearance fits a 230 Da ligand (est_vol=211.6 A^3)
+        pocket_box = np.array([
+            [0.0, 0.0, 0.0], [11.0, 0.0, 0.0], [0.0, 11.0, 0.0], [11.0, 11.0, 0.0],
+            [0.0, 0.0, 10.0], [11.0, 0.0, 10.0], [0.0, 11.0, 10.0], [11.0, 11.0, 10.0],
+        ])
+        rot_box = pocket_box @ rot.T + np.array([7.0, -3.0, 4.0])
+        clean_sc = score_pocket_steric_complementarity(pocket_box, 230.0, 260.0, min_offtarget_ic50_nm=5000.0)
+        rot_sc = score_pocket_steric_complementarity(rot_box, 230.0, 260.0, min_offtarget_ic50_nm=5000.0)
+        promisc_sc = score_pocket_steric_complementarity(pocket_box, 230.0, 260.0, min_offtarget_ic50_nm=15.0)
+        clash_sc = score_pocket_steric_complementarity(tiny_pts, 230.0, 260.0, min_offtarget_ic50_nm=5000.0)
+        self.assertEqual(clean_sc, rot_sc)
         self.assertTrue(clean_sc["offtarget_clean_ge_1uM"])
+        self.assertFalse(clean_sc["steric_clash_flag"])
         self.assertGreater(clean_sc["pocket_selectivity_score"], promisc_sc["pocket_selectivity_score"])
         self.assertGreater(promisc_sc["pocket_selectivity_score"], 0.0)
         self.assertTrue(clash_sc["steric_clash_flag"])
         self.assertEqual(clash_sc["pocket_selectivity_score"], 0.0)
+        with self.assertRaises(ValueError):
+            score_pocket_steric_complementarity(pocket_box, 230.0, -85.1)
+        with self.assertRaises(ValueError):
+            score_pocket_steric_complementarity(pocket_box, 230.0, 0.0)
 
     def test_alt_conformer_cocrystal_occupancy_and_clash_gate(self) -> None:
         from carbon_als.mmcif_parser import load_mmcif_structure, parse_mmcif_entities, verify_mmcif_cocrystal_gate
@@ -449,6 +462,20 @@ class TestMedchemAndCNSMPO(unittest.TestCase):
         prid_smi = "CCCN1CCC(c2cccc(S(C)(=O)=O)c2)CC1"
         self.assertFalse(has_basic_nitrogen_center(mavo_smi))
         self.assertTrue(has_basic_nitrogen_center(prid_smi))
+        # Basic aromatic sp2 centers (pyridine, imidazole, aminoquinazoline) vs non-basic anilines & weak diazines/azoles
+        for basic_smi in ("c1ccncc1", "c1c[nH]cn1", "c1ccc2[nH]cnc2c1", "NCc1ccccc1"):
+            self.assertTrue(has_basic_nitrogen_center(basic_smi), basic_smi)
+        for nonbasic_smi in (
+            "Nc1ccccc1",
+            "CCOC(=O)Nc1ccc(NCc2ccc(F)cc2)cc1N",
+            "NC1=NC2=C(S1)C=C(C=C2)OC(F)(F)F",
+            "c1cncnc1",
+            "c1cnccn1",
+            "c1cocn1",
+            "c1cscn1",
+            "c1cc[nH]n1",
+        ):
+            self.assertFalse(has_basic_nitrogen_center(nonbasic_smi), nonbasic_smi)
         self.assertIsNotNone(compute_cns_mpo_profile("Mavo_bad", mavo_smi, pka_base=8.5)["non_basic_pka_warning"])
         with self.assertRaises(ValueError) as ctx_nb:
             compute_cns_mpo_profile("Mavo_strict", mavo_smi, pka_base=8.5, strict_ionization=True)

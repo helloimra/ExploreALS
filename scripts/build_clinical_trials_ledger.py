@@ -33,6 +33,8 @@ VERIFIED_DATE_OVERRIDES: dict[str, str] = {
     "NCT04768972": "2026-12-11",
     "NCT05237284": "2026-12-11",
     "NCT07862959": "2026-12-11",
+    "NCT05374278": "2026-12-12",
+    "NCT06899230": "2026-12-12",
 }
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 LEDGER_COLS = [
@@ -70,7 +72,8 @@ ALS_EXPLICIT_NCTS = {
     "NCT03755167", "NCT04245709", "NCT04322149", "NCT04326283", "NCT04632225",
     "NCT04840823", "NCT05006352", "NCT05053035", "NCT05176093", "NCT06351592",
 }
-NON_ALS_EXPLICIT_NCTS = {"NCT04747431", "NCT05262023", "NCT04834778"}
+NON_ALS_EXPLICIT_NCTS = {"NCT04747431", "NCT05262023", "NCT04834778", "NCT05374278"}
+HV_EXPLICIT_NCTS = {"NCT06899230"}
 MIXED_NEURO_ALS_EXPLICIT_NCTS = {"NCT03174938"}
 
 # Authoritative atomic role & accession overrides (never polluted by multi-topic update joins)
@@ -199,6 +202,8 @@ TRIAL_ROLE_OVERRIDES: dict[str, tuple[str, str]] = {
     "NCT03693781": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
     "NCT03713892": ("NONE", "HISTORICAL_OR_COMPARATOR_REFERENCE"),
     "NCT07862959": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT05374278": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT06899230": ("NONE", "EXTERNAL_WATCHLIST"),
 }
 
 ACTIVE_STATUSES = {
@@ -257,6 +262,8 @@ def _index_ncts_from_registries() -> dict[str, set[str]]:
 
 
 def _classify_indication_scope(nct_id: str, title: str) -> str:
+    if nct_id in HV_EXPLICIT_NCTS:
+        return "HEALTHY_VOLUNTEER_PK_PD"
     if nct_id in MIXED_NEURO_ALS_EXPLICIT_NCTS:
         return "MIXED_NEURODEGENERATION_INCLUDES_ALS"
     if nct_id in ALS_EXPLICIT_NCTS:

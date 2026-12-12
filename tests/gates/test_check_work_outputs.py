@@ -168,10 +168,25 @@ class TestCoreAndPhase5to8Gates(unittest.TestCase):
             ok_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True)
             self.assertTrue(ok_rep["passed"], ok_rep)
 
-            # Stale dependency under strict_mtime
+            # Closed historical phase (phase5) suppresses noisy historical mtime staleness by default,
+            # while --include-frozen-mtime still reports it and active phases (phase19+) always enforce strict_mtime.
             os.utime(dep_py, (3000, 3000))
+            frozen_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True)
+            self.assertTrue(frozen_rep["passed"], frozen_rep)
+            self.assertEqual(frozen_rep["stale"], [])
+            inc_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True, include_frozen_mtime=True)
+            self.assertTrue(any("STALE_OUTPUT" in e for e in inc_rep["errors"]), inc_rep["errors"])
+
+            (tr / "work" / "phase19_active_demo" / "scripts").mkdir(parents=True)
+            (tr / "work" / "phase19_active_demo" / "outputs").mkdir(parents=True)
+            p19_scr = tr / "work" / "phase19_active_demo" / "scripts" / "01_active.py"
+            p19_scr.write_text("from carbon_als.dummy_mod import X\nOUT_FP = 'p19_active.json'\n", encoding="utf-8")
+            p19_out = tr / "work" / "phase19_active_demo" / "outputs" / "p19_active.json"
+            p19_out.write_text(json.dumps({"ok": True}), encoding="utf-8")
+            os.utime(p19_scr, (1000, 1000))
+            os.utime(p19_out, (2000, 2000))
             st_rep = cwo.audit_work_outputs(tr, scope="active", strict_mtime=True)
-            self.assertTrue(any("STALE_OUTPUT" in e for e in st_rep["errors"]), st_rep["errors"])
+            self.assertTrue(any("STALE_OUTPUT" in e and "p19_active.json" in e for e in st_rep["errors"]), st_rep["errors"])
             os.utime(dep_py, (1000, 1000))
 
             # Non-RFC8259 NaN
@@ -804,6 +819,283 @@ class TestPhase9to15DurableGates(unittest.TestCase):
                 "BALLOT_MD_MISSING_VERIFIED_PMID",
             ):
                 self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase19_wave1_retrospective_gates(self) -> None:
+        """Verify all 3 Phase 19 Wave 1 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase19_w1_demo",
+                output_name="wave1_demo.json",
+                script_name="01b_demo.py",
+                include_portfolio_csv=True,
+                script_src=(
+                    "import csv, openpyxl\n"
+                    "from pathlib import Path\n"
+                    "PORTFOLIO_CSV = Path('registries/phase4_unified_portfolio.csv')\n"
+                    "SUBNODE_CSV = Path('registries/subnode_dissection.csv')\n"
+                    "TRIALS_CSV = Path('registries/clinical_trials_ledger.csv')\n"
+                    "def load_all(root_dir):\n"
+                    "    out = []\n"
+                    "    for fp, cols in ((PORTFOLIO_CSV, ['gene_or_drug']), (SUBNODE_CSV, ['gene_symbol'])):\n"
+                    "        with open(fp, 'rt', encoding='utf-8') as fh:\n"
+                    "            for row in csv.DictReader(fh):\n"
+                    "                for c in cols:\n"
+                    "                    out.append(row[c])\n"
+                    "    with open(TRIALS_CSV, 'rt', encoding='utf-8') as tf:\n"
+                    "        for r in csv.DictReader(tf):\n"
+                    "            out.append(r.get('nct_id', ''))\n"
+                    "    xlsx_fp = root_dir / '41588_2026_2570_MOESM4_ESM.xlsx'\n"
+                    "    wb = openpyxl.load_workbook(xlsx_fp, read_only=False, data_only=True)\n"
+                    "    return out, wb\n"
+                ),
+            )
+            (root / "registries" / "subnode_dissection.csv").write_text(
+                "subnode_id,parent_carbon_id,gene_symbol\nC015-N1,C015,SCFD1\n",
+                encoding="utf-8",
+            )
+            (root / "registries" / "clinical_trials_ledger.csv").write_text(
+                "nct_id,brief_title,overall_status\nNCT05633459,ANQUR,COMPLETED\n",
+                encoding="utf-8",
+            )
+            clean = copy.deepcopy(payload)
+            clean["arm_1c_slamseq"] = {
+                "portfolio_genes": {
+                    "ELK1": {
+                        "passes_expr_gate_ge100rc_and_ge5tpm": True,
+                        "ctrl_hl_raw_h": 1.4,
+                        "tdpkd_hl_raw_h": 3.2,
+                        "delta_log2_hl_corr": 1.18,
+                        "delta_log2_hl_centered": 1.10,
+                        "ctrl_rep_hls_h": [1.3, 1.5],
+                        "tdpkd_rep_hls_h": [3.1, 3.3],
+                    },
+                    "C3": {
+                        "passes_expr_gate_ge100rc_and_ge5tpm": False,
+                        "ctrl_hl_raw_h": None,
+                        "tdpkd_hl_raw_h": None,
+                        "delta_log2_hl_raw": None,
+                        "ctrl_hl_corr_h": None,
+                        "tdpkd_hl_corr_h": None,
+                        "delta_log2_hl_corr": None,
+                        "delta_log2_hl_centered": None,
+                        "ctrl_rep_hls_h": [],
+                        "tdpkd_rep_hls_h": [],
+                    },
+                }
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Phase 19 fixture failed: {res_clean['errors']}")
+
+            # Mutate script + JSON to trigger all 3 Phase 19 Wave 1 Layer-1 gates
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "import csv, openpyxl, pandas as pd\n"
+                "from pathlib import Path\n"
+                "PORTFOLIO_CSV = Path('registries/phase4_unified_portfolio.csv')\n"
+                "SUBNODE_CSV = Path('registries/subnode_dissection.csv')\n"
+                "TRIALS_CSV = Path('registries/clinical_trials_ledger.csv')\n"
+                "def load_all(root_dir):\n"
+                "    out = []\n"
+                "    for fp, cols in ((PORTFOLIO_CSV, ['target_gene']), (SUBNODE_CSV, ['subnode_gene'])):\n"
+                "        with open(fp, 'rt', encoding='utf-8') as fh:\n"
+                "            for row in csv.DictReader(fh):\n"
+                "                for c in cols:\n"
+                "                    out.append(row.get(c, ''))\n"
+                "    with open(TRIALS_CSV, 'rt', encoding='utf-8') as tf:\n"
+                "        for r in csv.DictReader(tf):\n"
+                "            out.append(r.get('nonexistent_trial_col', ''))\n"
+                "    df = pd.read_csv(PORTFOLIO_CSV)\n"
+                "    _ = df['bad_df_col']\n"
+                "    xlsx_fp = root_dir / '41588_2026_2570_MOESM4_ESM.xlsx'\n"
+                "    wb = openpyxl.load_workbook(xlsx_fp, read_only=True, data_only=True)\n"
+                "    return out, wb\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["arm_1c_slamseq"]["portfolio_genes"]["C3"]["delta_log2_hl_corr"] = 2.657
+            bad["arm_1c_slamseq"]["portfolio_genes"]["C3"]["ctrl_rep_hls_h"] = [0.8, 1.9]
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "REGISTRY_CSV_NONEXISTENT_COL_REF",
+                "EXCEL_READ_ONLY_ON_SUPPLEMENT",
+                "FAILING_GATE_NONNULL_KINETICS",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+            # Verify all 4 nonexistent column refs were caught (tuple loop x2 + DictReader .get + DataFrame subscript)
+            col_errs = [e for e in errs if "REGISTRY_CSV_NONEXISTENT_COL_REF" in e]
+            for bad_col in ("target_gene", "subnode_gene", "nonexistent_trial_col", "bad_df_col"):
+                self.assertTrue(any(bad_col in e for e in col_errs), f"Missing {bad_col} in {col_errs}")
+
+    def test_phase19_wave3_retrospective_gates(self) -> None:
+        """Verify all 4 Phase 19 Wave 3 Layer-1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase19_w3_demo",
+                output_name="wave3_demo.json",
+                script_name="03a_demo.py",
+                include_portfolio_csv=True,
+                lock_pmids={
+                    "25297012": {
+                        "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis.",
+                        "first_author": "Cudkowicz ME",
+                        "journal": "Lancet Neurol",
+                        "pubdate": "2014 Nov",
+                        "year": 2014,
+                        "doi": "10.1016/S1474-4422(14)70222-4",
+                    }
+                },
+                script_src=(
+                    "def build_payload(n_hits):\n"
+                    "    controls_detail = {'zero_leaks': bool(n_hits == 0)}\n"
+                    "    return {'controls_detail': controls_detail, 'sanity_checks': {'ok': bool(n_hits == 0)}}\n"
+                ),
+            )
+            # Extend synthetic portfolio CSV with drug accessions (EALS-004 Ceftriaxone, EALS-008 Memantine, EALS-048 Lamotrigine)
+            (root / "registries" / "phase4_unified_portfolio.csv").write_text(
+                "accession_id,portfolio_id,gene_or_drug\n"
+                "EALS-004,C004,Ceftriaxone\n"
+                "EALS-008,C008,Memantine\n"
+                "EALS-011,C011,Furosemide\n"
+                "EALS-012,C012,Perampanel\n"
+                "EALS-048,C048,Lamotrigine\n",
+                encoding="utf-8",
+            )
+            clean = copy.deepcopy(payload)
+            clean["drug_notes"] = (
+                "Verified Ceftriaxone (EALS-004) and Furosemide EALS-011 alongside Perampanel (EALS-012) "
+                "and distinct from Talampanel EALS-008; see van Rheenen PMID:34873335."
+            )
+            clean["optional_audit_expected_empty"] = {}
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Phase 19 Wave 3 fixture failed: {res_clean['errors']}")
+
+            # Mutate script + JSON to trigger all 4 Phase 19 Wave 3 Layer-1 gates
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def build_payload():\n"
+                "    controls_detail = {'zero_leaks': True}\n"
+                "    return {'controls_detail': controls_detail, 'sanity_checks': {'ok_inline': True}}\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["drug_notes"] = "Linked Troriluzole (EALS-048) and Talampanel EALS-008; orphan Cudkowicz PMID:25297012."
+            bad["upstream_lookup_receipt"] = {}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "HARDCODED_TRUE_CONTROL",
+                "ACCESSION_GENE_MISMATCH_IN_WORK_JSON",
+                "EMPTY_NESTED_DICT_IN_WORK_JSON",
+                "INLINE_PMID_MISSING_IN_CITATIONS_VERIFIED",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+            # Confirm BOTH controls_detail and inline sanity_checks hardcoded True were caught
+            ht_errs = [e for e in errs if "HARDCODED_TRUE_CONTROL" in e]
+            self.assertTrue(any("zero_leaks" in e for e in ht_errs) and any("ok_inline" in e for e in ht_errs), ht_errs)
+            # Confirm BOTH Troriluzole (EALS-048) and Talampanel EALS-008 drug mismatches were caught
+            acc_errs = [e for e in errs if "ACCESSION_GENE_MISMATCH_IN_WORK_JSON" in e]
+            self.assertTrue(any("Troriluzole" in e for e in acc_errs) and any("Talampanel" in e for e in acc_errs), acc_errs)
+
+    def test_phase19_wave4_retrospective_gates(self) -> None:
+        """Verify Phase 19 Wave 4 gates: sibling renderer HARDCODED_STAT and PROPOSED_PDB_MISSING_ON_DISK."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase19_w4_demo",
+                output_name="wave4_synthesis.json",
+                script_name="04a_synthesis_demo.py",
+                script_src="def main():\n    return 0\n",
+            )
+            stage_pdb = root / "data" / "expansion_2026_12_p19" / "structures_mmcif"
+            stage_pdb.mkdir(parents=True, exist_ok=True)
+            (stage_pdb / "9JVX.cif.gz").write_bytes(b"\x1f\x8b")
+            (stage_pdb / "7D8Z.cif.gz").write_bytes(b"\x1f\x8b")
+
+            rend_fp = root / "work" / "phase19_w4_demo" / "scripts" / "_p19_md_renderer.py"
+            rend_fp.write_text("def render(d):\n    return f\"p={d['p']}\"\n", encoding="utf-8")
+
+            clean = copy.deepcopy(payload)
+            clean["license_firewall"] = {
+                "staging_dir_rel": "data/expansion_2026_12_p19",
+                "n_staged_files_on_disk_total": 2,
+                "n_non_cc_by_local_only_quarantines": 0,
+                "non_cc_by_local_only_quarantines": [],
+            }
+            clean["ballot_summary"] = {
+                "proposed_new_datasets": [
+                    {"dataset_id": "DS_PDB_DEMO", "accession": "RCSB_PDB:7D8Z;9JVX"},
+                ]
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Phase 19 Wave 4 fixture failed: {res_clean['errors']}")
+
+            # Mutate sibling renderer + JSON PDB manifest to trigger both Layer-1 Wave 4 gates
+            rend_fp.write_text("def render(d):\n    return 'IL1RL1 attenuates to p=0.283 on adjustment'\n", encoding="utf-8")
+            bad = copy.deepcopy(clean)
+            bad["ballot_summary"]["proposed_new_datasets"][0]["accession"] = "RCSB_PDB:9JVX;7D99(+5)"
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            self.assertTrue(any("HARDCODED_STAT_IN_SYNTHESIS_SCRIPT" in e and "_p19_md_renderer.py" in e for e in errs), errs)
+            pdb_errs = [e for e in errs if "PROPOSED_PDB_MISSING_ON_DISK" in e]
+            self.assertTrue(any("7D99" in e for e in pdb_errs) and any("ellipsis" in e for e in pdb_errs), pdb_errs)
+
+    def test_phase_filtering_and_producer_isolation(self) -> None:
+        """Verify --phase/--since-phase/--exclude-phase filtering and phase*-only producer indexing (no worktree shadowing)."""
+        with tempfile.TemporaryDirectory() as td:
+            tr = Path(td)
+            (tr / "src" / "carbon_als").mkdir(parents=True)
+            dep_py = tr / "src" / "carbon_als" / "mod_a.py"
+            dep_py.write_text("A = 1\n", encoding="utf-8")
+            # Non-phase lab directory sorting alphabetically BEFORE phase* must NOT shadow producers
+            (tr / "work" / "a11y_prototype" / "scripts").mkdir(parents=True)
+            lab_scr = tr / "work" / "a11y_prototype" / "scripts" / "01_shadow.py"
+            lab_scr.write_text("OUT_FP = 'wave1_shared_name.json'\n", encoding="utf-8")
+
+            scr_body = "from carbon_als.mod_a import A\nOUT_FP = 'wave1_shared_name.json'\n"
+            _, o19, s19, _ = make_clean_work_repo(tr, phase="phase19_demo", output_name="wave1_shared_name.json", script_name="01_run.py", script_src=scr_body)
+            _, o20, s20, _ = make_clean_work_repo(
+                tr,
+                phase="phase20_demo",
+                output_name="wave1_shared_name.json",
+                script_name="01_run.py",
+                script_src=scr_body,
+                payload_overrides={"leak": "ACGT" * 4},
+            )
+            assert s19 is not None and s20 is not None
+            for s, o in ((s19, o19), (s20, o20)):
+                os.utime(s, (1000, 1000))
+                os.utime(o, (2000, 2000))
+            os.utime(dep_py, (3000, 3000))
+            os.utime(lab_scr, (500, 500))
+
+            # Producer lookup must ignore a11y_prototype and bind each phase to its own script + mod_a dep
+            prods = cwo._index_script_producers(tr / "work", tr / "src")
+            self.assertIn(("phase19_demo", "wave1_shared_name.json"), prods)
+            self.assertIn(("phase20_demo", "wave1_shared_name.json"), prods)
+            self.assertEqual(prods[("phase19_demo", "wave1_shared_name.json")][0].parent.parent.name, "phase19_demo")
+            self.assertEqual(prods[("phase20_demo", "wave1_shared_name.json")][0].parent.parent.name, "phase20_demo")
+
+            # --phase 19 isolates phase19 (clean of phase20's biosecurity hit, still catches phase19 stale dep)
+            r19 = cwo.audit_work_outputs(tr, scope="active", phases={19}, strict_mtime=True)
+            self.assertEqual(r19["n_outputs_checked"], 1)
+            self.assertTrue(any("STALE_OUTPUT" in e and "phase19_demo" in e for e in r19["errors"]), r19["errors"])
+            self.assertFalse(any("BIOSECURITY_HIT" in e for e in r19["errors"]), r19["errors"])
+
+            # --exclude-phase 20 drops phase20 biosecurity failure cleanly
+            r_ex20 = cwo.audit_work_outputs(tr, scope="active", exclude_phases={20})
+            self.assertEqual(r_ex20["n_outputs_checked"], 1)
+            self.assertTrue(r_ex20["passed"], r_ex20)
+
+            # --since-phase 20 includes only phase20 and flags its biosecurity hit
+            r_s20 = cwo.audit_work_outputs(tr, scope="active", since_phase=20)
+            self.assertEqual(r_s20["n_outputs_checked"], 1)
+            self.assertTrue(any("BIOSECURITY_HIT" in e and "phase20_demo" in e for e in r_s20["errors"]), r_s20["errors"])
 
 
 if __name__ == "__main__":

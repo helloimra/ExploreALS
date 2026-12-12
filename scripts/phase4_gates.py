@@ -1012,12 +1012,29 @@ def verify_phase4_gates(
                 errors.append(f"CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md verified only {hl_checked} §2.1 highlight headers (expected >=4)")
 
         cff_fp = carbon_root / "CITATION.cff"
-        cff_ver, exp_json_bundle = "2.8.2", "exploreals_v2_8_provenance_bundle.json"
+        _month_abbr = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        cff_ver, cff_mm, cff_month_year, exp_json_bundle = "", "", "", ""
         if cff_fp.is_file():
-            m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_fp.read_text(encoding="utf-8"), re.M)
+            cff_txt = cff_fp.read_text(encoding="utf-8")
+            m_cv = re.search(r'^version:\s*"(\d+)\.(\d+)\.(\d+)"', cff_txt, re.M)
             if m_cv:
                 cff_ver = f"{m_cv.group(1)}.{m_cv.group(2)}.{m_cv.group(3)}"
+                cff_mm = f"{m_cv.group(1)}.{m_cv.group(2)}"
                 exp_json_bundle = f"exploreals_v{m_cv.group(1)}_{m_cv.group(2)}_provenance_bundle.json"
+            m_cd = re.search(r'^date-released:\s*"(\d{4})-(\d{2})-\d{2}"', cff_txt, re.M)
+            if m_cd and 1 <= int(m_cd.group(2)) <= 12:
+                cff_month_year = f"{_month_abbr[int(m_cd.group(2)) - 1]} {m_cd.group(1)}"
+        if not cff_ver:
+            errors.append("Missing or unparseable version in CITATION.cff")
+        upd_rows_cur = load_csv_fn("living_evidence_updates.csv")
+        stat_rows_cur = load_csv_fn("statistical_models_and_contrasts.csv")
+        n_stat_cur = len(stat_rows_cur)
+        latest_upd_tag = str(upd_rows_cur[0]["release_tag"]).strip().lstrip("v") if upd_rows_cur else ""
+        if cff_ver and latest_upd_tag and cff_ver != latest_upd_tag:
+            errors.append(
+                f"VERSION_DRIFT_CITATION_CFF_VS_LIVING_LOG: CITATION.cff version={cff_ver!r} "
+                f"!= living_evidence_updates.csv top release_tag={latest_upd_tag!r}"
+            )
         liv_acc_ids = {r["accession_id"] for r in port_rows if r["origin_phase"] == "LIVING_EVIDENCE_INTAKE"}
 
         def _audit_explorer_html(html_fp: Path, is_public_export: bool) -> None:
@@ -1090,7 +1107,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
                 "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
-                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "212 / 212", "1. Triage Table (57)", "2. Candidate Reports (57)",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "212 / 212", "1. Triage Table (57)", "2. Candidate Reports (57)",
                 "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
@@ -1102,35 +1119,16 @@ def verify_phase4_gates(
             ):
                 if banned in htxt:
                     errors.append(f"Dossier Schema 3.0 regression in {lbl}: found banned string '{banned}'")
-            for req_str in (
-                "ExploreALS v2.9", "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
+            req_anchors: list[str] = [
+                f"ExploreALS v{cff_mm}" if cff_mm else "ExploreALS",
+                "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
                 "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
-                "Updated Dec 2026 (v2.9.2)", "214 / 214", "UPD-2026-11-23-01", "UPD-2026-11-26-02",
-                "UPD-2026-11-27-01", "UPD-2026-11-27-02",
-                "UPD-2026-11-28-01", "UPD-2026-11-28-02", "UPD-2026-11-28-03", "UPD-2026-11-28-04",
-                "UPD-2026-11-29-01", "UPD-2026-11-29-02", "UPD-2026-11-29-03", "UPD-2026-11-29-04",
-                "UPD-2026-11-30-01", "UPD-2026-11-30-02", "UPD-2026-11-30-03", "UPD-2026-11-30-04", "UPD-2026-11-30-05",
-                "UPD-2026-11-30-06", "UPD-2026-11-30-07", "UPD-2026-11-30-08", "UPD-2026-11-30-09",
-                "UPD-2026-12-01-01", "UPD-2026-12-01-02", "UPD-2026-12-01-03", "UPD-2026-12-01-04", "UPD-2026-12-01-05", "UPD-2026-12-01-06",
-                "UPD-2026-12-03-01", "UPD-2026-12-03-02", "UPD-2026-12-03-03", "UPD-2026-12-03-04", "UPD-2026-12-03-05", "UPD-2026-12-03-06",
-                "UPD-2026-12-03-07", "UPD-2026-12-03-08", "UPD-2026-12-03-09", "UPD-2026-12-03-10", "UPD-2026-12-03-11", "UPD-2026-12-03-12",
-                "UPD-2026-12-04-01", "UPD-2026-12-04-02", "UPD-2026-12-04-03", "UPD-2026-12-04-04", "UPD-2026-12-04-05", "UPD-2026-12-04-06",
-                "UPD-2026-12-04-07", "UPD-2026-12-04-08", "UPD-2026-12-04-09",
-                "UPD-2026-12-05-01", "UPD-2026-12-05-02", "UPD-2026-12-05-03", "UPD-2026-12-05-04", "UPD-2026-12-05-05",
-                "UPD-2026-12-05-06", "UPD-2026-12-05-07", "UPD-2026-12-05-08", "UPD-2026-12-05-09", "UPD-2026-12-05-10",
-                "UPD-2026-12-07-01", "UPD-2026-12-07-02", "UPD-2026-12-07-03", "UPD-2026-12-07-04",
-                "UPD-2026-12-07-05", "UPD-2026-12-07-06", "UPD-2026-12-07-07", "UPD-2026-12-07-08",
-                "UPD-2026-12-07-09", "UPD-2026-12-07-10", "UPD-2026-12-07-11", "UPD-2026-12-07-12", "UPD-2026-12-07-13",
-                "UPD-2026-12-10-01", "UPD-2026-12-10-02", "UPD-2026-12-10-03", "UPD-2026-12-10-04",
-                "UPD-2026-12-10-05", "UPD-2026-12-10-06", "UPD-2026-12-10-07", "UPD-2026-12-10-08", "UPD-2026-12-10-09",
-                "UPD-2026-12-10-10", "UPD-2026-12-10-11", "UPD-2026-12-10-12", "UPD-2026-12-10-13",
-                "UPD-2026-12-11-01", "UPD-2026-12-11-02", "UPD-2026-12-11-03", "UPD-2026-12-11-04",
-                "UPD-2026-12-11-05", "UPD-2026-12-11-06", "UPD-2026-12-11-07",
-                "UPD-2026-12-11-08", "UPD-2026-12-11-09", "UPD-2026-12-11-10", "UPD-2026-12-12-01",
+                f"{n_stat_cur} / {n_stat_cur}",
+                *(ur["update_id"].strip() for ur in upd_rows_cur if ur.get("update_id", "").strip()),
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (8)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
@@ -1142,9 +1140,9 @@ def verify_phase4_gates(
                 "const DATA_NYGC_META =", "const DATA_FUNNEL =", "const DATA_DROPS =", "const DATA_SUM =",
                 "const DATA_LENSES =", "const DATA_CONTRASTS =", "const DATA_TRIALS =", "const DATA_INTL_TRIALS =",
                 "const DATA_RUNS =", "const DATA_DATASETS =", "const DATA_FORMULAS =", "const DATA_OVERLAP =",
-                "1. Triage Table (58)", "2. Candidate Reports (58)",
-                "3. Splice Windows (35)", "4. Clinical Trials (254)", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
-                "Subunit &amp; Selectivity", "214 / 214 (100%) 64-char SHA-256",
+                f"1. Triage Table ({len(port_rows)})", f"2. Candidate Reports ({len(port_rows)})",
+                f"3. Splice Windows ({len(cis_rows)})", "5. Replication", 'id="tab-btn-trials"', 'id="view-trials"', 'id="rep-dag-box"', 'id="sandbox-drawer"',
+                "Subunit &amp; Selectivity", f"{n_stat_cur} / {n_stat_cur} (100%) 64-char SHA-256",
                 "Monograph &rarr;", "Dossier &rarr;", "Structured Triage Dossier",
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
@@ -1156,9 +1154,16 @@ def verify_phase4_gates(
                 'id="d-aside"', 'id="d-slice-bar"', 'id="d-lens"', 'id="p-lens-bar"', 'id="contrasts-drawer"',
                 'id="tab-btn-home"', 'id="view-home"', 'id="tab-btn-updates"', 'id="view-updates"',
                 "const DATA_UPDATES =", "const DATA_RELEASE_META =", "Living Research Log",
-                "6. Research Log (103)", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
+                f"6. Research Log ({len(upd_rows_cur)})", "What&apos;s New", "DETAILED FINDINGS", "PORTFOLIO &amp; NEXT-STEP IMPACT",
                 "GO CRITERIA (ADVANCE THRESHOLDS)", "NO-GO CRITERIA (STOPPING THRESHOLDS)",
-            ):
+            ]
+            if cff_ver and cff_month_year:
+                req_anchors.append(f"Updated {cff_month_year} (v{cff_ver})")
+            tr_ct = _extract_inline_json(htxt, "DATA_TRIALS")
+            tr_intl = _extract_inline_json(htxt, "DATA_INTL_TRIALS")
+            if isinstance(tr_ct, list) and isinstance(tr_intl, list):
+                req_anchors.append(f"4. Clinical Trials ({len(tr_ct) + len(tr_intl)})")
+            for req_str in req_anchors:
                 if req_str not in htxt:
                     errors.append(f"Dossier Schema 3.0 missing verified anchor '{req_str}' in {lbl}")
             m_leg = SITE_LEGACY_ID_OR_ALIAS_RE.search(SITE_WORK_PATH_RE.sub("", htxt))
@@ -1433,7 +1438,7 @@ def verify_phase4_gates(
         if gh_readme.is_file() and SITE_EMDASH_RE.search(gh_readme.read_text(encoding="utf-8")):
             errors.append(f"{gh_readme.relative_to(carbon_root).as_posix()} contains disallowed em-dash token")
         if gh_readme.is_file():
-            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else "2.8.2"
+            latest_tag = str(upd_rows_all[0]["release_tag"]).strip().lstrip("v") if upd_rows_all else cff_ver
             trials_fp = reg_dir / "clinical_trials_ledger.csv"
             n_trials_cur = len(load_csv_fn("clinical_trials_ledger.csv")) if trials_fp.is_file() else 0
             ovl_fp = reg_dir / "cohort_overlap_map.csv"

@@ -34,6 +34,7 @@ DIRECT_SINGLE_FILE_HTTPS: dict[str, str] = {
     "DS_ZENODO_17467446": "https://zenodo.org/records/17467446/files/Loops_count_matrix.zip?download=1",
     "DS_ZENODO_22701437": "https://zenodo.org/records/22701437/files/bed.7z?download=1",
     "DS_PXD043641_KONIG": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70243-3/MediaObjects/41467_2026_70243_MOESM3_ESM.xlsx",
+    "DS_PMID41986690_ZHOU_SOMATIC": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-026-02570-6/MediaObjects/41588_2026_2570_MOESM4_ESM.xlsx",
 }
 
 DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
@@ -75,5 +76,13 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
         ("5EOA.cif", "https://files.rcsb.org/download/5EOA.cif"),
         ("6NT9.cif", "https://files.rcsb.org/download/6NT9.cif"),
         ("6RSU.cif", "https://files.rcsb.org/download/6RSU.cif"),
+    ],
+    "DS_PDB_EAAT2_KCC2": [
+        (f"{pid}.cif.gz", f"https://files.rcsb.org/download/{pid}.cif.gz")
+        for pid in (
+            "6M22", "6M23", "7D14", "7D8Z", "7D90", "7S1X",
+            "7VR8", "7XR4", "7XR6", "8CTC", "8CV2", "8CV3",
+            "9JVV", "9JVW", "9JVX", "9RNJ",
+        )
     ],
 }

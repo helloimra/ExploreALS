@@ -474,7 +474,15 @@ class TestStatisticalAndTableGuards(unittest.TestCase):
         self.assertEqual(ols_res["df"], 21)
         self.assertGreater(ols_res["se_hc3"], ols_res["se_homoscedastic"] * 1.5)
         self.assertGreater(ols_res["mde80_hc3"], 2.8016 * ols_res["se_hc3"])
-        self.assertEqual(ols_hc3_and_homoscedastic(np.arange(10, dtype=float), np.column_stack([np.ones(10), np.ones(10)]))["status"], "BLOCKED_RANK_DEFICIENT")
+        # Exact non-central t MDE80 parity with compute_mde_80 (not central-t approximation)
+        exp_mde_hc3 = compute_mde_80(ols_res["se_hc3"], df=21)
+        assert exp_mde_hc3 is not None
+        self.assertAlmostEqual(ols_res["mde80_hc3"], exp_mde_hc3, places=3)
+        rank_def = ols_hc3_and_homoscedastic(np.arange(10, dtype=float), np.column_stack([np.ones(10), np.ones(10)]))
+        self.assertEqual(rank_def["status"], "BLOCKED_RANK_DEFICIENT")
+        self.assertIsNone(rank_def["p_homoscedastic"])
+        self.assertIsNone(rank_def["p_hc3"])
+        self.assertIsNone(rank_def["mde80_hc3"])
 
         self.assertEqual(bh_fdr_strict([]), [])
         ps = [0.001, 0.04, 0.9954120297680473]

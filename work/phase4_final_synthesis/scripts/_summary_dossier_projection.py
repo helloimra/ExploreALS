@@ -85,7 +85,7 @@ CAUSAL_MAP: dict[str, str] = {
     "MICROMOLAR_CAD_PHOSPHOLIPIDOSIS_ARTIFACT": "Micromolar Cationic-Amphiphilic Phospholipidosis Artifact",
     "UNTESTED_MICROMOLAR_CAD_PHOSPHOLIPIDOSIS_HYPOTHESIS": "Untested Micromolar Cationic-Amphiphilic Phospholipidosis Hypothesis",
     "NON_CAUSAL_PLEIOTROPIC_MISMATCH": "Non-Causal Pleiotropic Target Mismatch",
-    "NON_CAUSAL_RODENT_PROMOTER_ARTIFACT": "Unvalidated In Vivo EAAT2 Induction & Undetected ALS SLC1A2 mRNA Deficit",
+    "NON_CAUSAL_RODENT_PROMOTER_ARTIFACT": "Unvalidated In Vivo EAAT2 Induction & Heterogeneous Regional SLC1A2 Deficit",
     "OFF_TARGET_HIGH_CONC_SCREEN_HIT": "High-Concentration Off-Target Screen Hit",
     "OFF_TARGET_MONOAMINERGIC_SEDATION_WITH_CLASS_ISR_FAILURE": "Off-Target 5-HT2A / α1-Adrenergic Sedation & Negative eIF2B Activator Outcomes",
     "PERIPHERAL_LYMPHOID_IMPDH_BLOCKER": "Peripheral Lymphoid IMPDH Immunosuppressant",

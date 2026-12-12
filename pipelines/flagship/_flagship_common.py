@@ -1,4 +1,4 @@
-"""Shared verification & dual-mode (cached + raw-data) audit utilities for the 8 ExploreALS v1.2 Flagship Monograph Reproducers."""
+"""Shared verification & dual-mode (cached + raw-data) audit utilities for the 8 ExploreALS Flagship Monograph Reproducers."""
 from __future__ import annotations
 
 import csv
@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sys
 from typing import Any, NamedTuple
 
@@ -71,8 +72,17 @@ def assert_equal(label: str, observed: Any, expected: Any) -> VerifiedCheck:
     return VerifiedCheck(label, observed, expected, "PASS")
 
 
+def _read_cff_version() -> str:
+    cff_fp = ROOT / "CITATION.cff"
+    if cff_fp.is_file():
+        m = re.search(r'^version:\s*"([^"]+)"', cff_fp.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return "unknown"
+
+
 def print_audit_report(cand_id: str, title: str, checks: list[VerifiedCheck], priors_note: str) -> None:
-    print(f"=== ExploreALS v2.8 Flagship Monograph Verification: {cand_id} ({title}) ===")
+    print(f"=== ExploreALS v{_read_cff_version()} Flagship Monograph Verification: {cand_id} ({title}) ===")
     for chk in checks:
         if not isinstance(chk, VerifiedCheck) or chk.status != "PASS":
             raise AssertionError(f"[FAIL] Unverified flagship check tuple in {cand_id}: {chk!r}")
