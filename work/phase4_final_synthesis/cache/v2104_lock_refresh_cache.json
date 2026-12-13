@@ -1,0 +1,325 @@
+{
+  "PMID:23323713": {
+    "pmid": "23323713",
+    "doi": "10.3109/21678421.2012.762930",
+    "pmcid": "",
+    "title": "The Combined Assessment of Function and Survival (CAFS): a new endpoint for ALS clinical trials.",
+    "first_author": "Berry JD",
+    "senior_author": "Archibald D",
+    "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+    "pubdate": "2013 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31113940": {
+    "pmid": "31113940",
+    "doi": "10.1038/s41467-019-08620-4",
+    "pmcid": "PMC6529454",
+    "title": "Development of human cGAS-specific small-molecule inhibitors for repression of dsDNA-triggered interferon expression.",
+    "first_author": "Lama L",
+    "senior_author": "Tuschl T",
+    "journal": "Nat Commun",
+    "pubdate": "2019 May 21",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33031745": {
+    "pmid": "33031745",
+    "doi": "10.1016/j.cell.2020.09.020",
+    "pmcid": "PMC7599077",
+    "title": "TDP-43 Triggers Mitochondrial DNA Release via mPTP to Activate cGAS/STING in ALS.",
+    "first_author": "Yu CH",
+    "senior_author": "Masters SL",
+    "journal": "Cell",
+    "pubdate": "2020 Oct 29",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34880495": {
+    "pmid": "34880495",
+    "doi": "10.1038/s41586-021-04199-3",
+    "pmcid": "PMC7612255",
+    "title": "Structure of pathological TDP-43 filaments from ALS with FTLD.",
+    "first_author": "Arseni D",
+    "senior_author": "Ryskeldi-Falcon B",
+    "journal": "Nature",
+    "pubdate": "2022 Jan",
+    "publication_types": [
+      "Case Reports",
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35112738": {
+    "pmid": "35112738",
+    "doi": "10.15252/embj.2021108443",
+    "pmcid": "PMC9016352",
+    "title": "Disease-linked TDP-43 hyperphosphorylation suppresses TDP-43 condensation and aggregation.",
+    "first_author": "Gruijs da Silva LA",
+    "senior_author": "Dormann D",
+    "journal": "EMBO J",
+    "pubdate": "2022 Apr 19",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35197628": {
+    "pmid": "35197628",
+    "doi": "10.1038/s41586-022-04436-3",
+    "pmcid": "PMC8891020",
+    "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A.",
+    "first_author": "Brown AL",
+    "senior_author": "Fratta P",
+    "journal": "Nature",
+    "pubdate": "2022 Mar",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "38890465"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35635952": {
+    "pmid": "35635952",
+    "doi": "10.1016/j.ejmech.2022.114480",
+    "pmcid": "",
+    "title": "Small molecules targeting cGAS-STING pathway for autoimmune disease.",
+    "first_author": "Zhao J",
+    "senior_author": "Zhang A",
+    "journal": "Eur J Med Chem",
+    "pubdate": "2022 Aug 05",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38183652": {
+    "pmid": "38183652",
+    "doi": "10.1016/j.celrep.2023.113636",
+    "pmcid": "PMC10926001",
+    "title": "TDP-43-stratified single-cell proteomics of postmortem human spinal motor neurons reveals protein dynamics in amyotrophic lateral sclerosis.",
+    "first_author": "Guise AJ",
+    "senior_author": "Kelly RT",
+    "journal": "Cell Rep",
+    "pubdate": "2024 Jan 23",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39291029": {
+    "pmid": "39291029",
+    "doi": "10.1021/acsmedchemlett.4c00356",
+    "pmcid": "PMC11403728",
+    "title": "Novel Azepino[4,5-b]indolone as cGAS Inhibitors for Treating Immune-Mediated Diseases.",
+    "first_author": "Sabnis RW",
+    "senior_author": "Sabnis RW",
+    "journal": "ACS Med Chem Lett",
+    "pubdate": "2024 Sep 12",
+    "publication_types": [
+      "Editorial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39361759": {
+    "pmid": "39361759",
+    "doi": "10.1126/science.adk2539",
+    "pmcid": "PMC7616720",
+    "title": "Creation of de novo cryptic splicing for ALS and FTD precision medicine.",
+    "first_author": "Wilkins OG",
+    "senior_author": "Fratta P",
+    "journal": "Science",
+    "pubdate": "2024 Oct 04",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Intramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39691514": {
+    "pmid": "39691514",
+    "doi": "10.1021/acsmedchemlett.4c00471",
+    "pmcid": "PMC11647726",
+    "title": "Discovery of Potent and Orally Bioavailable Pyrimidine Amide cGAS Inhibitors via Structure-Guided Hybridization.",
+    "first_author": "Cyr P",
+    "senior_author": "Beveridge RE",
+    "journal": "ACS Med Chem Lett",
+    "pubdate": "2024 Dec 12",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40121343": {
+    "pmid": "40121343",
+    "doi": "10.1038/s42004-025-01481-7",
+    "pmcid": "PMC11929900",
+    "title": "Structural insight into the cGAS active site explains differences between therapeutically relevant species.",
+    "first_author": "Skeldon AM",
+    "senior_author": "Pike KA",
+    "journal": "Commun Chem",
+    "pubdate": "2025 Mar 22",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41256508": {
+    "pmid": "41256508",
+    "doi": "10.1101/2025.09.29.679403",
+    "pmcid": "PMC12622070",
+    "title": "Integrative multiomic analysis links TDP-43-driven splicing defects to cascading proteomic disruption of ALS/FTD pathways.",
+    "first_author": "Kozareva V",
+    "senior_author": "Kargbo-Hill SE",
+    "journal": "bioRxiv",
+    "pubdate": "2025 Nov 01",
+    "publication_types": [
+      "Journal Article",
+      "Preprint"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:41542389": {
+    "pmid": "41542389",
+    "doi": "10.64898/2026.01.09.698641",
+    "pmcid": "PMC12803201",
+    "title": "TDP-43 dysfunction leads to the accumulation of cryptic transposable element-derived exons, crypTEs, in iPSC derived neurons and ALS/FTD patient tissues.",
+    "first_author": "Bolger I",
+    "senior_author": "Hammell MG",
+    "journal": "bioRxiv",
+    "pubdate": "2026 Jan 09",
+    "publication_types": [
+      "Journal Article",
+      "Preprint"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:41809005": {
+    "pmid": "41809005",
+    "doi": "10.64898/2026.02.24.707791",
+    "pmcid": "PMC12970331",
+    "title": "cGAS inhibition delays TDP-43-driven ALS Pathogenesis.",
+    "first_author": "Liu Y",
+    "senior_author": "Gan L",
+    "journal": "bioRxiv",
+    "pubdate": "2026 Feb 26",
+    "publication_types": [
+      "Journal Article",
+      "Preprint"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:42779622": {
+    "pmid": "42779622",
+    "doi": "10.64898/2026.09.11.751082",
+    "pmcid": "PMC13596259",
+    "title": "Restoring multiple TDP-43 cryptic targets, but not solely Unc13a , rescues motor neuron disease.",
+    "first_author": "Peethambaran Mallika A",
+    "senior_author": "Wong PC",
+    "journal": "bioRxiv",
+    "pubdate": "2026 Sep 18",
+    "publication_types": [
+      "Journal Article",
+      "Preprint"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:42834122": {
+    "pmid": "42834122",
+    "doi": "10.1038/s44319-026-00953-8",
+    "pmcid": "PMC13743774",
+    "title": "TBK1 eliminates aggregation-prone monomeric TDP-43 through an IFN\u03b2-immunoproteasome pathway in ALS models.",
+    "first_author": "Sakai S",
+    "senior_author": "Yamanaka K",
+    "journal": "EMBO Rep",
+    "pubdate": "2026 Nov",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

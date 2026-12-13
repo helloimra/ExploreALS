@@ -1068,8 +1068,9 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
 
         lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
-        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-13-01")
-        self.assertEqual(lu[0]["release_tag"], "v2.10.3")
+        lu_by_id = {r["update_id"]: r for r in lu}
+        self.assertIn("UPD-2026-12-13-01", lu_by_id)
+        self.assertEqual(lu_by_id["UPD-2026-12-13-01"]["release_tag"], "v2.10.3")
 
         html_path = ROOT / "docs" / "index.html"
         if not html_path.is_file():
@@ -1080,6 +1081,119 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertIn("288/288", html)
         self.assertIn("eLife and PMC mirrors", html)
         self.assertIn("Chen 2024 preprint", html)
+        self.assertIn("compartment-RNA leads such as EALS-054", html)
+        self.assertNotIn("neurite RNA leads such as EALS-054", html)
+        self.assertIn("<0.60 in gnomAD v4.1", html)
+        self.assertNotIn("below 0.35 indicates strong constraint", html)
+
+    def test_v2104_nonsplicing_guise_and_cgas_sar_invariants(self) -> None:
+        import csv
+        import json
+
+        r26_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_026_v2104_nonsplicing_guise_and_cgas_sar_eval.json"
+        self.assertTrue(r26_fp.is_file(), f"Missing RUN-P4-026 JSON at {r26_fp}")
+        r26_bytes = r26_fp.read_bytes()
+        self.assertNotIn(b"\r\n", r26_bytes)
+        r26 = json.loads(r26_bytes.decode("utf-8"))
+        self.assertTrue(r26["controls_passed"])
+        self.assertTrue(r26["published_benchmark_passed"])
+        ns = r26["nonsplicing_tdp43_and_guise_baseline_audit"]
+        self.assertEqual(ns["nonsplicing_gene_count"], 66)
+        self.assertEqual(ns["splicing_or_ale_gene_count"], 34)
+        self.assertEqual(ns["portfolio_overlap_nonsplicing"], {})
+        self.assertEqual(ns["synthetic_permutation_null_control"]["n_permutations"], 1000)
+        self.assertEqual(ns["e3_panel_detection_ceiling"]["guise_n_missing_union"], 15)
+        self.assertEqual(ns["e3_panel_detection_ceiling"]["guise_single_mn_union_detected"], ["CRBN", "HUWE1", "STUB1"])
+        self.assertAlmostEqual(ns["proteome_own_nullbg_benchmarks"]["Guise_ALS_MNs_non"]["all_detected_pct_down"], 71.4, places=1)
+        self.assertAlmostEqual(ns["proteome_own_nullbg_benchmarks"]["C9_FTLD_Proteomics"]["nonspl_mwu_p_one_sided_less"], 0.0293, places=4)
+        cg = r26["human_cgas_assay_stratified_sar_and_ddi_bounds"]
+        self.assertEqual(cg["assay_stratified_chembl_sar"]["CHEMBL5174318"]["biochem_ic50_median_nm"], 14.0)
+        self.assertEqual(cg["assay_stratified_chembl_sar"]["CHEMBL5174318"]["thp1_cellular_ic50_median_nm"], 1700.0)
+        self.assertEqual(cg["assay_stratified_chembl_sar"]["CHEMBL6142403"]["biochem_to_thp1_shift_fold"], 1.88)
+        self.assertEqual(cg["clean_ctgov_cgas_sting_audit"]["als_direct_cgas_inhibitor_trials"], 0)
+        self.assertEqual(cg["clean_ctgov_cgas_sting_audit"]["als_direct_sting_inhibitor_trials"], 0)
+        self.assertIn("NCT00114894", cg["clean_ctgov_cgas_sting_audit"]["excluded_false_positive_ncts"])
+        for sc in cg["poppk_1cpt_static_kpuu_model_prior"]["scenarios"].values():
+            self.assertLessEqual(sc["occ_24h_time_averaged_median_pct"], sc["occ_24h_naive_f_mean_ref_pct"])
+        ddi100 = cg["ich_m12_2024_riluzole_cyp1a2_ddi_model_prior"]["matched_dose_gates"]["100mg_BID"]
+        self.assertAlmostEqual(ddi100["aucr_lt_1p25_by_fm_cyp1a2_sensitivity"]["fm_90"]["min_ki_u_aucr_lt_1p25_p95_uM"], 7.23, places=2)
+        self.assertEqual(len(r26["citations_verified"]), 17)
+        self.assertTrue(all(str(c.get("doi", "")).strip() and not c.get("retracted") for c in r26["citations_verified"]))
+
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        self.assertGreaterEqual(len(lk["pmids"]), 1013)
+        self.assertGreaterEqual(len(lk["dois"]), 883)
+        self.assertEqual(len(lk["ncts"]), 233)
+        self.assertNotIn("NCT03059537", lk["ncts"])
+        dois_low = {k.lower(): v for k, v in lk["dois"].items()}
+        for c in r26["citations_verified"]:
+            pid = str(c["pmid"])
+            doi_s = str(c["doi"]).lower()
+            self.assertIn(pid, lk["pmids"], f"Missing PMID:{pid} in verified_citations_lock.json")
+            self.assertIn(doi_s, dois_low, f"Missing DOI {doi_s} in lock['dois']")
+            self.assertEqual(dois_low[doi_s].get("pmid"), pid, f"Reverse DOI->PMID mismatch for {doi_s}")
+
+        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        ar_by_id = {r["analysis_run_id"]: r for r in ar}
+        self.assertIn("RUN-P4-026", ar_by_id)
+        self.assertEqual(ar_by_id["RUN-P4-026"]["datasets_used"], "DS_CRYPTIC;DS_BRYCE_APA")
+        self.assertLessEqual(ar_by_id["RUN-P4-025"]["run_timestamp_utc"], ar_by_id["RUN-P4-026"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-026"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
+
+        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
+        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-13-02")
+        self.assertEqual(lu[0]["release_tag"], "v2.10.4")
+        self.assertIn("15/18", lu[0]["new_evidence_or_revision"])
+        self.assertIn("0.0293", lu[0]["new_evidence_or_revision"])
+        self.assertNotIn("16/18", lu[0]["new_evidence_or_revision"])
+        self.assertNotIn("0.0294", lu[0]["new_evidence_or_revision"])
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        self.assertIn("UPD-2026-12-13-02", html)
+        self.assertIn("CHEMBL5174318", html)
+        self.assertIn("WO2024137752A1", html)
+        self.assertIn("15/18", html)
+        self.assertNotIn("NCT03059537", html)
+        self.assertNotIn("DS010_BROWN", html)
+        self.assertNotIn("ChEMBL B-type", html)
+
+    def test_analysis_run_datasets_fk_gate(self) -> None:
+        import csv
+        import sys
+
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        from verify_carbon_als import verify_analysis_run_datasets_fk
+
+        dm_ids = {
+            r["dataset_id"]
+            for r in csv.DictReader((ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig"))
+        }
+        ar_rows = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        self.assertEqual(verify_analysis_run_datasets_fk(ar_rows, dm_ids), [])
+
+        bad_errs = verify_analysis_run_datasets_fk(
+            [
+                {"analysis_run_id": "RUN-TEST-OK", "datasets_used": "DS_CRYPTIC;DS_BRYCE_APA"},
+                {"analysis_run_id": "RUN-TEST-API", "datasets_used": ""},
+                {"analysis_run_id": "RUN-TEST-UNK", "datasets_used": "DS_UNREGISTERED_FAKE"},
+                {"analysis_run_id": "RUN-TEST-DUP", "datasets_used": "DS_CRYPTIC;DS_CRYPTIC"},
+                {"analysis_run_id": "RUN-TEST-BLANK", "datasets_used": "DS_CRYPTIC;;DS_BRYCE_APA"},
+                {"analysis_run_id": "RUN-TEST-PAD", "datasets_used": " DS_CRYPTIC"},
+                {"analysis_run_id": "RUN-TEST-WS", "datasets_used": "   "},
+            ],
+            dm_ids,
+        )
+        self.assertEqual(len(bad_errs), 5, f"Expected exactly 5 synthetic FK/format failures, got: {bad_errs}")
+        self.assertTrue(any("unknown dataset_id 'DS_UNREGISTERED_FAKE'" in e for e in bad_errs))
+        self.assertTrue(any("duplicate dataset_id 'DS_CRYPTIC'" in e for e in bad_errs))
+        self.assertTrue(any("RUN-TEST-BLANK" in e and "malformed or padded" in e for e in bad_errs))
+        self.assertTrue(any("RUN-TEST-PAD" in e and "malformed or padded" in e for e in bad_errs))
+        self.assertTrue(any("RUN-TEST-WS" in e and "whitespace-only" in e for e in bad_errs))
 
 
 if __name__ == "__main__":

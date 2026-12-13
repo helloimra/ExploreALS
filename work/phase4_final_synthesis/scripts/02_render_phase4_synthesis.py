@@ -326,7 +326,19 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.10.3 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-058 TBK1 Pre-Safety-Clearance Restoration Hypothesis with 4 hurdles alongside EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including v2.10.3 extraocular-muscle motor-unit resilience review [UPD-2026-12-13-01: unreplicated GSE249484 satellite-cell check, unresolved 288/288 eLife 92644 qRT-PCR supplement match, terminated Phase 2a ARGX-119 NCT06441682 MuSK anchor, and human ALS cross-checks holding single-molecule leads off-portfolio], Dec 2026 {_n_pmids:,}-PMID / {_n_dois:,}-DOI / {_n_ncts:,}-NCT citation lock with 0 retractions, and {len(ovl_rows)} participant-overlap groups). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials ({len(trials_rows) + len(js_intl_trials)} total studies including {len(js_intl_trials)} international trials), 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": (
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.10.4 Explorer and self-contained static web bundle "
+            f"(0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-058 TBK1, "
+            f"EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist). "
+            f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, adding "
+            f"non-splicing TDP-43 proteome collapse, Guise 2024 baseline and 4-stratum E3 ubiquitin ligase ceilings, and "
+            f"assay-stratified human cGAS SAR plus ICH M12 Riluzole CYP1A2 modeled bounds (UPD-2026-12-13-02, RUN-P4-026). "
+            f"Integrates {_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 retractions; "
+            f"{len(trials_rows) + len(js_intl_trials)} total studies including {len(js_intl_trials)} international trials), "
+            f"{len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 contrast anchors, {len(ds_rows)} hash-verified open core "
+            f"datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} participant-overlap donor groups, 3 sensitivity "
+            f"sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows."
+        ),
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

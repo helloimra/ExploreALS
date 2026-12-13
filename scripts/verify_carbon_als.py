@@ -155,6 +155,34 @@ def verify_option_c_atomic_update(ur: dict[str, str]) -> list[str]:
     return errs
 
 
+def verify_analysis_run_datasets_fk(
+    runs: list[dict[str, str]],
+    valid_ds_ids: set[str],
+) -> list[str]:
+    """Enforce exact datasets_manifest.csv foreign keys, formatting, and uniqueness on analysis_runs.csv datasets_used."""
+    errs: list[str] = []
+    for ar in runs:
+        rid = str(ar.get("analysis_run_id", "")).strip() or "<missing_run_id>"
+        raw = str(ar.get("datasets_used", ""))
+        if not raw.strip():
+            if raw != "":
+                errs.append(f"Analysis run {rid} has whitespace-only datasets_used")
+            continue
+        seen: set[str] = set()
+        for part in raw.split(";"):
+            if part == "" or part != part.strip():
+                errs.append(
+                    f"Analysis run {rid} has malformed or padded datasets_used token '{part}' in '{raw}'"
+                )
+                continue
+            if part not in valid_ds_ids:
+                errs.append(f"Analysis run {rid} references unknown dataset_id '{part}'")
+            if part in seen:
+                errs.append(f"Analysis run {rid} repeats duplicate dataset_id '{part}'")
+            seen.add(part)
+    return errs
+
+
 def verify_clinical_trials_ledger(
     rows: list[dict[str, str]],
     cite_lock: dict,
@@ -686,10 +714,7 @@ def verify_all(
 
     ev_ids = {e["evidence_id"] for e in evidence}
     run_ids = {ar["analysis_run_id"] for ar in runs}
-    for ar in runs:
-        for dsid in filter(None, ar["datasets_used"].split(";")):
-            if dsid not in ds_ids:
-                errors.append(f"Analysis run {ar['analysis_run_id']} references unknown dataset_id '{dsid}'")
+    errors.extend(verify_analysis_run_datasets_fk(runs, ds_ids))
     for e in evidence:
         if e["carbon_id"] not in intake_ids:
             errors.append(f"Evidence {e['evidence_id']} references unknown carbon_id {e['carbon_id']}")
@@ -953,6 +978,22 @@ def run_selftest(mode: str = "full") -> None:
     assert SITE_BAD_PDB_RE.search("PDB NADS") and not SITE_BAD_PDB_RE.search("PDB 6OFB"), "Self-test bad PDB regex failed!"
     assert STALE_RANK_DENOM_RE.search("#17/57") and not STALE_RANK_DENOM_RE.search("#17/58"), "Self-test stale rank regex failed!"
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
+    fk_ds = {"DS_CRYPTIC", "DS_BRYCE_APA"}
+    assert not verify_analysis_run_datasets_fk(
+        [{"analysis_run_id": "RUN-OK", "datasets_used": "DS_CRYPTIC;DS_BRYCE_APA"}, {"analysis_run_id": "RUN-API", "datasets_used": ""}],
+        fk_ds,
+    ), "Self-test valid datasets_used FK fixture failed!"
+    fk_bad = verify_analysis_run_datasets_fk(
+        [
+            {"analysis_run_id": "RUN-BAD-UNK", "datasets_used": "DS_UNREGISTERED_FAKE"},
+            {"analysis_run_id": "RUN-BAD-DUP", "datasets_used": "DS_CRYPTIC;DS_CRYPTIC"},
+            {"analysis_run_id": "RUN-BAD-PAD", "datasets_used": "DS_CRYPTIC;;DS_BRYCE_APA"},
+        ],
+        fk_ds,
+    )
+    assert any("unknown dataset_id 'DS_UNREGISTERED_FAKE'" in e for e in fk_bad), "Self-test failed to block unknown datasets_used!"
+    assert any("duplicate dataset_id 'DS_CRYPTIC'" in e for e in fk_bad), "Self-test failed to block duplicate datasets_used!"
+    assert any("malformed or padded datasets_used token" in e for e in fk_bad), "Self-test failed to block malformed datasets_used!"
 
 
 def _read_cff_version(root: Path = CARBON_ROOT) -> str:

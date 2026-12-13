@@ -84,7 +84,7 @@ V2103_LIVING_UPDATES: list[dict[str, str]] = [
             "vary in G93A differentiation under exploratory markers (0.61x Notch3, 1.07x Pax7, 1.54x Hmga2, "
             "8.03x Actn3). Across eLife and PMC mirrors (Version 1, Dec 2026), Figure 7 Source Data 4 "
             "(Growth) and 5 (Differentiation) have distinct checksums yet 288/288 identical numeric/text "
-            "entries (72 rows, 24 batches; intent not inferred), keeping neurite leads such as EALS-054 "
+            "entries (72 rows, 24 batches; intent not inferred), keeping compartment-RNA leads such as EALS-054 "
             "secondary. "
             "(2) Maintenance vs. Repair, ARGX-119 & Human Checks (0 Additions; EALS-005): "
             "Human eye muscles remodel (Liu 2013 PMID:23468993: 23 eye/10 limb, 7 ALS donors; Behzadi 2023 "

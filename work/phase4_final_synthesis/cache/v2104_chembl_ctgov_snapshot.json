@@ -1,0 +1,355 @@
+{
+  "chembl_molecules": {
+    "CHEMBL4448176": {
+      "smiles": "Nc1ccc(-c2cc(Cl)c(Cl)c3[nH]c4c(c23)CN(C(=O)CO)CC4)cn1",
+      "inchikey": "VVUOUIPXYFIWLE-UHFFFAOYSA-N",
+      "activities": [
+        {
+          "activity_id": 19125332,
+          "doc_id": "CHEMBL4373628",
+          "assay_id": "CHEMBL4373755",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.2",
+          "units": "nM",
+          "pchembl": "7.99",
+          "assay_desc": "Inhibition of human CGAS after 7 hrs by RF-MS analysis"
+        },
+        {
+          "activity_id": 24386377,
+          "doc_id": "CHEMBL5038595",
+          "assay_id": "CHEMBL5040038",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.0",
+          "units": "nM",
+          "pchembl": "8.00",
+          "assay_desc": "Inhibition of human cGAS"
+        },
+        {
+          "activity_id": 24663641,
+          "doc_id": "CHEMBL5096179",
+          "assay_id": "CHEMBL5097704",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.2",
+          "units": "nM",
+          "pchembl": "7.99",
+          "assay_desc": "Inhibition of full length human cGAS expressed in Escherichia coli BL21 (DE3) incubated for 2 hrs in presence of ATP by RF-MS analysis"
+        },
+        {
+          "activity_id": 24707282,
+          "doc_id": "CHEMBL5107968",
+          "assay_id": "CHEMBL5109083",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.2",
+          "units": "nM",
+          "pchembl": "7.99",
+          "assay_desc": "Inhibition of human cGAS"
+        },
+        {
+          "activity_id": 24707303,
+          "doc_id": "CHEMBL5107968",
+          "assay_id": "CHEMBL5109092",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "1960.0",
+          "units": "nM",
+          "pchembl": "5.71",
+          "assay_desc": "Inhibition of cGAS in human THP-1 cells"
+        },
+        {
+          "activity_id": 25985437,
+          "doc_id": "CHEMBL5543150",
+          "assay_id": "CHEMBL5548267",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.0",
+          "units": "nM",
+          "pchembl": "8.00",
+          "assay_desc": "Inhibition of full length human cGAS expressed in Escherichia coli BL21 (DE3) incubated for 7 hrs by Kinase-glo luminescent assay"
+        },
+        {
+          "activity_id": 25985443,
+          "doc_id": "CHEMBL5543150",
+          "assay_id": "CHEMBL5548269",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "1960.0",
+          "units": "nM",
+          "pchembl": "5.71",
+          "assay_desc": "Inhibition of cGAS in dsDNA stimulated human THP-1 cells assessed as inhibition of IFNB1 mRNA level by qRT-PCR analysis"
+        },
+        {
+          "activity_id": 29091035,
+          "doc_id": "CHEMBL6078715",
+          "assay_id": "CHEMBL6082489",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "10.0",
+          "units": "nM",
+          "pchembl": "8.00",
+          "assay_desc": "Inhibition of full length human cGAS expressed in Escherichia coli BL21 (DE3) incubated for 7 hrs by Kinase-glo max luminescent kinase assay"
+        },
+        {
+          "activity_id": 29110173,
+          "doc_id": "CHEMBL6087411",
+          "assay_id": "CHEMBL6088428",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "1960.0",
+          "units": "nM",
+          "pchembl": "5.71",
+          "assay_desc": "Inhibition of cGAS in dsDNA-stimulated human THP-1 cells assessed as cGAMP formation"
+        }
+      ]
+    },
+    "CHEMBL5174318": {
+      "smiles": "Cn1cc(-c2cc(Cl)c(Cl)c3[nH]c4c(c23)CN(C(=O)CO)CC4)cn1",
+      "inchikey": "CUFQQVSCNCLUFL-UHFFFAOYSA-N",
+      "activities": [
+        {
+          "activity_id": 24707281,
+          "doc_id": "CHEMBL5107968",
+          "assay_id": "CHEMBL5109083",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "14.0",
+          "units": "nM",
+          "pchembl": "7.85",
+          "assay_desc": "Inhibition of human cGAS"
+        },
+        {
+          "activity_id": 24707302,
+          "doc_id": "CHEMBL5107968",
+          "assay_id": "CHEMBL5109092",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "1700.0",
+          "units": "nM",
+          "pchembl": "5.77",
+          "assay_desc": "Inhibition of cGAS in human THP-1 cells"
+        }
+      ]
+    },
+    "CHEMBL6142403": {
+      "smiles": "C[C@H]1c2c([nH]c3c(Cl)c(Cl)ccc23)CCN1C(=O)c1ncc(OCCO)cn1",
+      "inchikey": "AIKATVNPTUCXJK-JTQLQIEISA-N",
+      "activities": [
+        {
+          "activity_id": 29090937,
+          "doc_id": "CHEMBL6078715",
+          "assay_id": "CHEMBL6082459",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "32.0",
+          "units": "nM",
+          "pchembl": "7.50",
+          "assay_desc": "Inhibition of human cGAS using ATP,GTP and dsDNA as substrate incubated for 3 hrs by Kinase-glo max luminescent kinase assay"
+        },
+        {
+          "activity_id": 29090960,
+          "doc_id": "CHEMBL6078715",
+          "assay_id": "CHEMBL6082461",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "60.0",
+          "units": "nM",
+          "pchembl": "7.22",
+          "assay_desc": "Inhibition of cGAS in human THP-1 cells transfected with dsDNA and lipofectamine assessed as accumulation of cGAMP measured after 120 mins by QExective analysis"
+        }
+      ]
+    },
+    "CHEMBL5620249": {
+      "smiles": "C[C@@H]1C(=O)NCCc2[nH]c3c(Cl)c(Cl)cc(OCC#N)c3c21",
+      "inchikey": "PRCAEWCHTPOBMT-ZETCQYMHSA-N",
+      "activities": [
+        {
+          "activity_id": 26131450,
+          "doc_id": "CHEMBL5614455",
+          "assay_id": "CHEMBL5617823",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "2.0",
+          "units": "nM",
+          "pchembl": "8.70",
+          "assay_desc": "Inhibition of full length his-tagged human recombinant cGAS extracted from Escherichia coli BL21 (DE3) incubated for 3 hrs by rapidfire 365 mass spectrometry analysis"
+        }
+      ]
+    },
+    "CHEMBL5620136": {
+      "smiles": "COCCCOc1cc(Cl)c(Cl)c2[nH]c3c(c12)[C@H](C)C(=O)NCC3",
+      "inchikey": "BQYWBDVGZKMUHJ-VIFPVBQESA-N",
+      "activities": [
+        {
+          "activity_id": 26131451,
+          "doc_id": "CHEMBL5614455",
+          "assay_id": "CHEMBL5617823",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "8.0",
+          "units": "nM",
+          "pchembl": "8.10",
+          "assay_desc": "Inhibition of full length his-tagged human recombinant cGAS extracted from Escherichia coli BL21 (DE3) incubated for 3 hrs by rapidfire 365 mass spectrometry analysis"
+        }
+      ]
+    },
+    "CHEMBL5619280": {
+      "smiles": "C[C@@H]1C(=O)NCCc2[nH]c3c(Cl)c(Cl)cc(OCCCO)c3c21",
+      "inchikey": "GPMMWBWYSHWSMK-QMMMGPOBSA-N",
+      "activities": [
+        {
+          "activity_id": 26131449,
+          "doc_id": "CHEMBL5614455",
+          "assay_id": "CHEMBL5617823",
+          "assay_type": "B",
+          "type": "IC50",
+          "rel": "=",
+          "val": "7.0",
+          "units": "nM",
+          "pchembl": "8.15",
+          "assay_desc": "Inhibition of full length his-tagged human recombinant cGAS extracted from Escherichia coli BL21 (DE3) incubated for 3 hrs by rapidfire 365 mass spectrometry analysis"
+        }
+      ]
+    }
+  },
+  "chembl_docs": {
+    "CHEMBL4373628": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 32206239,
+      "doi": "10.1039/C8MD00555A",
+      "year": 2019,
+      "title": "Interrupting cyclic dinucleotide-cGAS-STING axis with small molecules."
+    },
+    "CHEMBL5038595": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 34044539,
+      "doi": "10.1021/acs.jmedchem.1c00398",
+      "year": 2021,
+      "title": "Synthesis and Pharmacological Evaluation of Tetrahydro-\u03b3-carboline Derivatives as Potent Anti-inflammatory Agents Targeting Cyclic GMP-AMP Synthase."
+    },
+    "CHEMBL5096179": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 33984476,
+      "doi": "10.1016/j.bmcl.2021.128101",
+      "year": 2021,
+      "title": "Small molecule approaches to treat autoimmune and inflammatory diseases (Part II): Nucleic acid sensing antagonists and inhibitors."
+    },
+    "CHEMBL5107968": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 35635952,
+      "doi": "10.1016/j.ejmech.2022.114480",
+      "year": 2022,
+      "title": "Small molecules targeting cGAS-STING pathway for autoimmune disease."
+    },
+    "CHEMBL5543150": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 38619191,
+      "doi": "10.1021/acs.jmedchem.3c02229",
+      "year": 2024,
+      "title": "Design, Synthesis, and Pharmacological Evaluation of Spiro[carbazole-3,3'-pyrrolidine] Derivatives as cGAS Inhibitors for Treatment of Acute Lung Injury."
+    },
+    "CHEMBL5614455": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 39291029,
+      "doi": "10.1021/acsmedchemlett.4c00356",
+      "year": 2024,
+      "title": "Novel Azepino[4,5-&lt;i&gt;b&lt;/i&gt;]indolone as cGAS Inhibitors for Treating Immune-Mediated Diseases."
+    },
+    "CHEMBL6078715": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 39691514,
+      "doi": "10.1021/acsmedchemlett.4c00471",
+      "year": 2024,
+      "title": "Discovery of Potent and Orally Bioavailable Pyrimidine Amide cGAS Inhibitors via Structure-Guided Hybridization."
+    },
+    "CHEMBL6087411": {
+      "doc_type": "PUBLICATION",
+      "patent_id": null,
+      "pubmed_id": 39521150,
+      "doi": "10.1016/j.bmcl.2024.130007",
+      "year": 2025,
+      "title": "Cladophorol-A is an inhibitor of cyclic GMP-AMP synthase."
+    }
+  },
+  "ctgov_clean_queries": {
+    "cgas_als": {
+      "kept": [],
+      "excluded_false_positives": [
+        {
+          "nct_id": "NCT04233099",
+          "title": "Salivary Biomarker Discovery by Raman Spectroscopy in ALS (SalivALS)"
+        }
+      ]
+    },
+    "sting_als": {
+      "kept": [],
+      "excluded_false_positives": []
+    },
+    "vent03_all": {
+      "kept": [
+        {
+          "nct_id": "NCT07260877",
+          "title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 2a Study With an Open-Label Extension Evaluating the Efficacy and Safety of VENT-03 in Adult Participants With Active Cutaneous Lupus Erythematosus With or Without Systemic Lupus Erythematosus",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollment": {
+            "count": 24,
+            "type": "ESTIMATED"
+          },
+          "conditions": [
+            "Cutaneous Lupus Erythematosus (CLE)",
+            "Systemic Lupus Erythematosus",
+            "SLE",
+            "SLE (Systemic Lupus)",
+            "CLE"
+          ],
+          "sponsor": "Ventus Therapeutics U.S., Inc."
+        }
+      ],
+      "excluded_false_positives": []
+    },
+    "cgas_inhib_all": {
+      "kept": [],
+      "excluded_false_positives": []
+    },
+    "sting_antag_all": {
+      "kept": [],
+      "excluded_false_positives": [
+        {
+          "nct_id": "NCT00114894",
+          "title": "Prevention of Jellyfish Stings"
+        },
+        {
+          "nct_id": "NCT00693641",
+          "title": "Efficiency of a Jellyfish Sting Inhibitor Sun Lotion and Protocols for Jellyfish Sting Pain Relief"
+        }
+      ]
+    }
+  }
+}

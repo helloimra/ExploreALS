@@ -130,7 +130,7 @@ const GLOSSARY_ABBR = {
   'CLSI EP09c': 'Clinical and Laboratory Standards Institute guideline for method-comparison and bias estimation across assays',
   'ALSFRS-R': 'ALS Functional Rating Scale - Revised (0-48 clinical motor function score)',
   'TT-SICI': 'Threshold-tracking short-interval intracortical inhibition (transcranial magnetic stimulation measure of cortical motor inhibition)',
-  'LOEUF': 'Loss-of-function observed/expected upper-bound fraction (gnomAD gene intolerance; below 0.35 indicates strong constraint)',
+  'LOEUF': 'Loss-of-function observed/expected upper-bound fraction (gnomAD gene intolerance; <0.60 in gnomAD v4.1 and <0.35 in legacy v2.1 indicate strong constraint)',
   'Kp,uu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
   'Kpuu': 'Unbound brain-to-plasma partition coefficient (ratio of free CNS to free plasma drug exposure)',
   'NDEV': 'Neuron-derived extracellular vesicle isolated from CSF or blood for CNS target engagement',
