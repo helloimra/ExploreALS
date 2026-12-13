@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (111 rows, 27 releases).
+"""Clean display projection for Living Research Log entries (112 rows, 28 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.10.3",
+        "dt": "2026-12-13",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "Motor-Unit NMJ Review · 112 Log",
+        "summary": "Independently evaluated extraocular-muscle motor-unit resilience claims against NCBI GEO (GSE249484), eLife and PubMed Central mirrors (eLife.92644.4 Fig. 7 Source Data 4 and 5), ClinicalTrials.gov (ARGX-119 Phase 2a MuSK agonist NCT06441682), and ExploreALS human ALS genetic and multi-omic datasets (RUN-P4-025, UPD-2026-12-13-01). Locked 16 net-new PMIDs (14 peer-reviewed primary + 1 preprint + 1 corrigendum PMID:31471201; 1,005 PMIDs, 877 DOIs, 233 NCTs; 0 retractions) and held all single-molecule leads off-portfolio with zero shifts across all 58 hypotheses and historical ledgers.",
+        "bullets": [
+            "GSE249484 satellite-cell profiles & unresolved eLife 92644 qRT-PCR supplement: Re-checking Li 2024 (PMID:38661532, GSE249484; 12 unreplicated untreated mouse profiles, n=1 per condition; 4 sodium-butyrate files excluded) shows SOD1-G93A eye-to-hindlimb Cxcl12 ratios (13.58x growth: 88.55 vs. 6.52 TPM; 16.45x differentiation: 78.64 vs. 4.78) largely reflect hindlimb collapse (WT growth 40.39 to SOD1-G93A growth 6.52 TPM). Eye-to-diaphragm contrasts are smaller (2.26x growth: 88.55 vs. 39.17; 4.11x differentiation: 78.64 vs. 19.14) and vary in SOD1-G93A differentiation when scaled to exploratory cell-state markers (0.61x Notch3, 1.07x Pax7, 1.54x Hmga2, 8.03x Actn3). Across both eLife and PMC mirrors (eLife.92644.4 Version 1 of the Version of Record as of Dec 2026), Figure 7 Source Data 4 (Growth) and Source Data 5 (Differentiation) have distinct file checksums yet share 288/288 identical numeric and text entries (72 rows, 24 batch labels), leaving condition-specific qRT-PCR unresolved (intent not inferred) and keeping neurite RNA leads such as EALS-054 secondary.",
+            "Maintenance-vs-repair neuromuscular junction (NMJ) design, terminated ARGX-119 & human ALS cross-checks (0 additions): Human extraocular muscles show partial remodeling (Liu 2013: 23 eye and 10 limb samples across 7 ALS donors; Behzadi 2023), and static staining misses arbor turnover and human motor-unit remodeling (Martineau 2018: 13/19 arbors lost and gained junctions; Sleutjes 2026 CMAP-scan motor-unit number estimation). The mouse MuSK structural-vs-functional split (Cantor 2018; Sengupta-Ghosh 2019 and Corrigendum PMID:31471201) sits alongside 4-arm Phase 2a IV ARGX-119 (NCT06441682, N=60 enrolled, terminated on interim futility with unposted results and PD; regimen-specific, not class-wide falsification). Whole-EOM and NMJ confounders (Allodi 2019 mouse ESCs, Vemula 2024, Tremblay 2026 Schwann glia), human iPSC NMJ platforms (Ting 2025, Chen 2024 preprint), exome-wide null Hop 2026 genetics (11-gene P=0.017-0.979; focal 5-gene 0.017-0.942), and CNS/CSF-vs-peripheral-muscle firewalls (null Trautwig CSF CXCL12 n=121 p=0.346; composition-attenuated NYGC spinal CXCL12 LSC +0.258 p=0.053 vs. raw +0.545) keep CXCL12, MUSK, ALDH3A1, and unassayed microRNAs miR-206 and miR-126 off-portfolio.",
+            "Provenance & citation lock: Locked 16 net-new PMIDs (14 peer-reviewed primary + 1 preprint + 1 corrigendum) alongside previously locked Ionescu 2025 (PMID:41044342) to 1,005 PMIDs, 877 DOIs, and 233 NCTs (0 retractions; 71 core runs across 79 pipelines; 112 Living Research Log entries). All 58 candidate verdicts, tiers, ranks, hurdles, and historical ledgers remain unchanged.",
+        ],
+    },
     {
         "tag": "v2.10.2",
         "dt": "2026-12-12",
@@ -279,6 +291,17 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-13-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Extraocular-Muscle Motor-Unit Resilience Review, GSE249484/eLife Check & Human NMJ Bounds",
+        "dlt": ["288/288 qRT-PCR Match", "ARGX-119 Terminated", "1,005 PMIDs · 0 Shifts"],
+        "tk": "Mouse GSE249484 satellite-cell profiles are unreplicated (12 conditions, n=1; eye-to-diaphragm Cxcl12 2.26x-4.11x), and eLife 92644 shows an unresolved 288/288 qRT-PCR table match. Logging interim-futility termination of Phase 2a ARGX-119 (NCT06441682) locks 16 new PMIDs (1,005 total) and holds CXCL12, MUSK, ALDH3A1, miR-206, and miR-126 off-portfolio.",
+        "plbl": "Prior Mouse Extraocular-Muscle, NMJ & MuSK Literature",
+        "sv": [
+            "GSE249484 Mouse Satellite-Cell Profiles & Unresolved eLife 92644 qRT-PCR Supplement",
+            "Maintenance-vs-Repair Design, Terminated Phase 2a ARGX-119 & Human ALS Cross-Checks",
+        ],
+    },
     "UPD-2026-12-12-09": {
         "sc": "REGISTRY_GATE",
         "shdr": "Matched-Control Dargan Compartment Reanalysis (NADSYN1/CYFIP2) & Off-Portfolio Negative Evaluations",

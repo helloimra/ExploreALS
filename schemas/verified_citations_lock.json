@@ -1234,6 +1234,14 @@
       "verified_via": "ncbi_efetch_v291",
       "year": 2021
     },
+    "10.1016/j.cnp.2026.06.012": {
+      "doi": "10.1016/j.cnp.2026.06.012",
+      "pmid": "42434198",
+      "title": "Quantifying motor unit loss prior to functional impairment in muscles affected by amyotrophic lateral sclerosis.",
+      "first_author": "Sleutjes BTHM",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.1016/j.crtox.2022.100091": {
       "doi": "10.1016/j.crtox.2022.100091",
       "first_author": "Pognan F",
@@ -1365,6 +1373,14 @@
       "title": "Combined pharmacological targeting of NAD(+) metabolism preserves central and peripheral axons in an ex vivo model of Wallerian degeneration.",
       "type": "journal-article"
     },
+    "10.1016/j.freeradbiomed.2026.03.037": {
+      "doi": "10.1016/j.freeradbiomed.2026.03.037",
+      "pmid": "41831802",
+      "title": "Aldh3a1-mediated detoxification of reactive aldehydes contributes to distinct muscle responses to amyotrophic lateral sclerosis progression.",
+      "first_author": "Li A",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.1016/j.gim.2024.101125": {
       "title": "Homozygous missense variants in YKT6 result in loss of function and are associated with developmental delay, with or without severe infantile liver disease and risk for hepatocellular carcinoma.",
       "type": "journal-article"
@@ -1399,6 +1415,14 @@
       "pmid": "40933646",
       "title": "Functional variants of CFAP410 affect the DNA damage response leading to motor neuron degeneration - Implications for ALS.",
       "year": 2025
+    },
+    "10.1016/j.isci.2026.115565": {
+      "doi": "10.1016/j.isci.2026.115565",
+      "pmid": "42095090",
+      "title": "Neuromuscular junction innervation and motor function are preserved by restoring muscarinic signaling in perisynaptic glia in ALS.",
+      "first_author": "Tremblay E",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1016/j.isci.2026.117807": {
       "doi": "10.1016/j.isci.2026.117807",
@@ -1527,6 +1551,22 @@
       "first_author": "Reeb KL",
       "year": 2026,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1016/j.nbd.2018.12.002": {
+      "doi": "10.1016/j.nbd.2018.12.002",
+      "pmid": "30528255",
+      "title": "Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS.",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2103"
+    },
+    "10.1016/j.nbd.2019.104558": {
+      "doi": "10.1016/j.nbd.2019.104558",
+      "pmid": "31471201",
+      "title": "Corrigendum to \"Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS\" Neurobiology of Disease 124 (2019) 340-352.",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1016/j.nbd.2025.106861": {
       "doi": "10.1016/j.nbd.2025.106861",
@@ -1782,6 +1822,14 @@
       "title": "An organ-chip model of sporadic ALS using iPSC-derived spinal cord motor neurons and an integrated blood-brain-like barrier.",
       "verified_via": "ncbi_efetch_live_phase16_wave0",
       "year": "2025"
+    },
+    "10.1016/j.stemcr.2019.04.009": {
+      "doi": "10.1016/j.stemcr.2019.04.009",
+      "pmid": "31080111",
+      "title": "Modeling Motor Neuron Resilience in ALS Using Stem Cells.",
+      "first_author": "Allodi I",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1016/j.str.2005.05.012": {
       "doi": "10.1016/j.str.2005.05.012",
@@ -2265,6 +2313,14 @@
       "pubdate": "2026",
       "title": "Phenotypic screening in ALS motor neurons identifies SIRT1 activation as a genotype-independent neuroprotective strategy",
       "year": 2026
+    },
+    "10.1038/s41420-025-02302-5": {
+      "doi": "10.1038/s41420-025-02302-5",
+      "pmid": "39863573",
+      "title": "Rapid iPSC-derived neuromuscular junction model uncovers motor neuron dominance in amyotrophic lateral sclerosis cytopathy.",
+      "first_author": "Ting HC",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1038/s41422-020-00410-8": {
       "first_author": "Li X",
@@ -3845,6 +3901,14 @@
       "pubdate": "2023-08-25",
       "verified_via": "ncbi_efetch_v2100"
     },
+    "10.1101/2024.01.11.575304": {
+      "doi": "10.1101/2024.01.11.575304",
+      "pmid": "38260655",
+      "title": "Scalable, optically-responsive human neuromuscular junction model reveals convergent mechanisms of synaptic dysfunction in familial ALS.",
+      "first_author": "Chen D",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.1101/2024.01.31.572110": {
       "first_author": "Krispin S",
       "journal": "bioRxiv (preprint)",
@@ -4172,6 +4236,14 @@
       "title": "Adult-onset primary open-angle glaucoma caused by mutations in optineurin.",
       "year": "2002"
     },
+    "10.1126/science.1181046": {
+      "doi": "10.1126/science.1181046",
+      "pmid": "20007902",
+      "title": "MicroRNA-206 delays ALS progression and promotes regeneration of neuromuscular synapses in mice.",
+      "first_author": "Williams AH",
+      "year": 2009,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.1126/science.2185543": {
       "doi": "10.1126/science.2185543",
       "first_author": "Olney",
@@ -4330,6 +4402,22 @@
       "journal": "Circ Res",
       "title": "Unique cardiac Purkinje fiber transient outward current beta-subunit composition: a potential molecular link to idiopathic ventricular fibrillation",
       "year": 2013
+    },
+    "10.1167/iovs.64.5.15": {
+      "doi": "10.1167/iovs.64.5.15",
+      "pmid": "37200039",
+      "title": "Myofiber Type Shift in Extraocular Muscles in Amyotrophic Lateral Sclerosis.",
+      "first_author": "Behzadi A",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2103"
+    },
+    "10.1167/iovs.65.5.28": {
+      "doi": "10.1167/iovs.65.5.28",
+      "pmid": "38767908",
+      "title": "Neuromuscular Junction Development Differs Between Extraocular and Skeletal Muscles and Between Different Extraocular Muscles.",
+      "first_author": "Vemula S",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1172/JCI191508": {
       "first_author": "Michels S",
@@ -4669,6 +4757,14 @@
       "year": 2012,
       "verified_via": "ncbi_efetch_v2102"
     },
+    "10.1371/journal.pone.0057473": {
+      "doi": "10.1371/journal.pone.0057473",
+      "pmid": "23468993",
+      "title": "Distinct changes in synaptic protein composition at neuromuscular junctions of extraocular muscles versus limb muscles of ALS donors.",
+      "first_author": "Liu JX",
+      "year": 2013,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.1371/journal.pone.0061177": {
       "title": "Design and Initial Results of a Multi-Phase Randomized Trial of Ceftriaxone in Amyotrophic Lateral Sclerosis",
       "type": "journal-article"
@@ -4734,6 +4830,14 @@
       "first_author": "Mucha M",
       "year": 2010,
       "verified_via": "ncbi_efetch_v2101"
+    },
+    "10.1523/JNEUROSCI.3037-17.2018": {
+      "doi": "10.1523/JNEUROSCI.3037-17.2018",
+      "pmid": "29773756",
+      "title": "miR126-5p Downregulation Facilitates Axon Degeneration and NMJ Disruption via a Non-Cell-Autonomous Mechanism in ALS.",
+      "first_author": "Maimon R",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.1523/eneuro.0061-22.2022": {
       "title": "Pathogenic Mutation of TDP-43 Impairs RNA Processing in a Cell Type-Specific Manner.",
@@ -5459,6 +5563,14 @@
       "title": "PPP1R15A-mediated dephosphorylation of eIF2α is unaffected by Sephin1 or Guanabenz.",
       "year": "2017"
     },
+    "10.7554/eLife.34375": {
+      "doi": "10.7554/eLife.34375",
+      "pmid": "29460776",
+      "title": "Preserving neuromuscular synapses in ALS by stimulating MuSK with a therapeutic agonist antibody.",
+      "first_author": "Cantor S",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "10.7554/eLife.37754": {
       "doi": "10.7554/eLife.37754",
       "pmid": "30003873",
@@ -5466,6 +5578,14 @@
       "first_author": "Conlon EG",
       "year": 2018,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.7554/eLife.41973": {
+      "doi": "10.7554/eLife.41973",
+      "pmid": "30320556",
+      "title": "Dynamic neuromuscular remodeling precedes motor-unit loss in a mouse model of ALS.",
+      "first_author": "Martineau É",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.7554/eLife.50416": {
       "title": "PPM1H phosphatase counteracts LRRK2 signaling by selectively dephosphorylating Rab proteins.",
@@ -5505,6 +5625,14 @@
       "first_author": "Black HH",
       "year": 2023,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.7554/eLife.92644": {
+      "doi": "10.7554/eLife.92644",
+      "pmid": "38661532",
+      "title": "Distinct transcriptomic profile of satellite cells contributes to preservation of neuromuscular junctions in extraocular muscles of ALS mice.",
+      "first_author": "Li A",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "10.7554/eLife.96790": {
       "doi": "10.7554/eLife.96790",
@@ -9664,6 +9792,18 @@
       "pubdate": "2010 May 3",
       "title": "A phase II trial of talampanel in subjects with amyotrophic lateral sclerosis."
     },
+    "20007902": {
+      "pmid": "20007902",
+      "title": "MicroRNA-206 delays ALS progression and promotes regeneration of neuromuscular synapses in mice.",
+      "first_author": "Williams AH",
+      "year": 2009,
+      "pubdate": "2009 Dec 11",
+      "journal": "Science",
+      "doi": "10.1126/science.1181046",
+      "pmcid": "PMC2796560",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "20159557": {
       "first_author": "Wen W",
       "journal": "Mol Cell",
@@ -9957,6 +10097,18 @@
       "journal": "Hum Mol Genet",
       "pubdate": "2013",
       "title": "Hdac6 deletion delays disease progression in the SOD1G93A mouse model of ALS."
+    },
+    "23468993": {
+      "pmid": "23468993",
+      "title": "Distinct changes in synaptic protein composition at neuromuscular junctions of extraocular muscles versus limb muscles of ALS donors.",
+      "first_author": "Liu JX",
+      "year": 2013,
+      "pubdate": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0057473",
+      "pmcid": "PMC3582511",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "23524983": {
       "doi": "10.1038/nchembio.1223",
@@ -10776,6 +10928,18 @@
       "pubdate": "2018",
       "title": "Delipidation of mammalian Atg8-family proteins by each of the four ATG4 proteases."
     },
+    "29460776": {
+      "pmid": "29460776",
+      "title": "Preserving neuromuscular synapses in ALS by stimulating MuSK with a therapeutic agonist antibody.",
+      "first_author": "Cantor S",
+      "year": 2018,
+      "pubdate": "2018 Feb 20",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.34375",
+      "pmcid": "PMC5837562",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "29507424": {
       "doi": "10.1038/s41588-018-0070-7",
       "first_author": "Kramer NJ",
@@ -10842,6 +11006,18 @@
       ],
       "title": "Visual impairment and progressive phthisis bulbi caused by recessive pathogenic variant in MARK3.",
       "year": "2018"
+    },
+    "29773756": {
+      "pmid": "29773756",
+      "title": "miR126-5p Downregulation Facilitates Axon Degeneration and NMJ Disruption via a Non-Cell-Autonomous Mechanism in ALS.",
+      "first_author": "Maimon R",
+      "year": 2018,
+      "pubdate": "2018 Jun 13",
+      "journal": "J Neurosci",
+      "doi": "10.1523/JNEUROSCI.3037-17.2018",
+      "pmcid": "PMC6001038",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "29867214": {
       "first_author": "Liu H",
@@ -10973,6 +11149,18 @@
       "pubdate": "2018",
       "title": "Structural basis for σ1 receptor ligand recognition."
     },
+    "30320556": {
+      "pmid": "30320556",
+      "title": "Dynamic neuromuscular remodeling precedes motor-unit loss in a mouse model of ALS.",
+      "first_author": "Martineau É",
+      "year": 2018,
+      "pubdate": "2018 Oct 15",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.41973",
+      "pmcid": "PMC6234026",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "30406192": {
       "pmid": "30406192",
       "title": "Role of the K+-Cl- Cotransporter KCC2a Isoform in Mammalian Respiration at Birth.",
@@ -10991,6 +11179,18 @@
       "journal": "Front Cell Dev Biol",
       "pubdate": "2018",
       "title": "Identification of Kinases and Phosphatases That Regulate ATG4B Activity by siRNA and Small Molecule Screening in Cells."
+    },
+    "30528255": {
+      "pmid": "30528255",
+      "title": "Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS.",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "pubdate": "2019 Apr",
+      "journal": "Neurobiol Dis",
+      "doi": "10.1016/j.nbd.2018.12.002",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "30554828": {
       "first_author": "Riva N",
@@ -11161,6 +11361,18 @@
       "pubdate": "2019 Jun 13",
       "title": "Targeting Huntingtin Expression in Patients with Huntington's Disease."
     },
+    "31080111": {
+      "pmid": "31080111",
+      "title": "Modeling Motor Neuron Resilience in ALS Using Stem Cells.",
+      "first_author": "Allodi I",
+      "year": 2019,
+      "pubdate": "2019 Jun 11",
+      "journal": "Stem Cell Reports",
+      "doi": "10.1016/j.stemcr.2019.04.009",
+      "pmcid": "PMC6565614",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "31113940": {
       "doi": "10.1038/s41467-019-08620-4",
       "first_author": "Lama L",
@@ -11266,6 +11478,18 @@
       "pmcid": "PMC6706914",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "31471201": {
+      "pmid": "31471201",
+      "title": "Corrigendum to \"Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS\" Neurobiology of Disease 124 (2019) 340-352.",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "pubdate": "2019 Dec",
+      "journal": "Neurobiol Dis",
+      "doi": "10.1016/j.nbd.2019.104558",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "31539493": {
       "doi": "10.1016/j.cell.2019.08.050",
@@ -12778,6 +13002,18 @@
       "pubdate": "2023 Aug 11",
       "title": "A single-cell map of antisense oligonucleotide activity in the brain."
     },
+    "37200039": {
+      "pmid": "37200039",
+      "title": "Myofiber Type Shift in Extraocular Muscles in Amyotrophic Lateral Sclerosis.",
+      "first_author": "Behzadi A",
+      "year": 2023,
+      "pubdate": "2023 May 01",
+      "journal": "Invest Ophthalmol Vis Sci",
+      "doi": "10.1167/iovs.64.5.15",
+      "pmcid": "PMC10207955",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "37228252": {
       "first_author": "Liu X",
       "journal": "Front Aging Neurosci",
@@ -13106,6 +13342,18 @@
       "pubdate": "2024 Jan",
       "title": "Nicotinamide riboside, pterostilbene and ibudilast protect motor neurons and extend survival in ALS mice."
     },
+    "38260655": {
+      "pmid": "38260655",
+      "title": "Scalable, optically-responsive human neuromuscular junction model reveals convergent mechanisms of synaptic dysfunction in familial ALS.",
+      "first_author": "Chen D",
+      "year": 2024,
+      "pubdate": "2024 Jan 12",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2024.01.11.575304",
+      "pmcid": "PMC10802619",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "38277467": {
       "first_author": "Seddighi S",
       "journal": "Sci Transl Med",
@@ -13296,6 +13544,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "38661532": {
+      "pmid": "38661532",
+      "title": "Distinct transcriptomic profile of satellite cells contributes to preservation of neuromuscular junctions in extraocular muscles of ALS mice.",
+      "first_author": "Li A",
+      "year": 2024,
+      "pubdate": "2024 Apr 25",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.92644",
+      "pmcid": "PMC11045223",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "38683209": {
       "first_author": "Wohnrade C",
       "journal": "J Neurol",
@@ -13315,6 +13575,18 @@
       "pmcid": "PMC11091121",
       "pubdate": "2024 May 13",
       "title": "The structural basis for 2'-5'/3'-5'-cGAMP synthesis by cGAS."
+    },
+    "38767908": {
+      "pmid": "38767908",
+      "title": "Neuromuscular Junction Development Differs Between Extraocular and Skeletal Muscles and Between Different Extraocular Muscles.",
+      "first_author": "Vemula S",
+      "year": 2024,
+      "pubdate": "2024 May 01",
+      "journal": "Invest Ophthalmol Vis Sci",
+      "doi": "10.1167/iovs.65.5.28",
+      "pmcid": "PMC11114620",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "38771640": {
       "first_author": "Vanoye CG",
@@ -13776,6 +14048,18 @@
       "title": "Amyotrophic lateral sclerosis caused by FUS mutations: advances with broad implications.",
       "verified_via": "ncbi_efetch_and_crossref_v291",
       "year": 2025
+    },
+    "39863573": {
+      "pmid": "39863573",
+      "title": "Rapid iPSC-derived neuromuscular junction model uncovers motor neuron dominance in amyotrophic lateral sclerosis cytopathy.",
+      "first_author": "Ting HC",
+      "year": 2025,
+      "pubdate": "2025 Jan 25",
+      "journal": "Cell Death Discov",
+      "doi": "10.1038/s41420-025-02302-5",
+      "pmcid": "PMC11762734",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "39893000": {
       "doi": "10.1124/jpet.124.002152",
@@ -14497,7 +14781,7 @@
       "doi": "10.1038/s41593-025-02062-6",
       "pmcid": "PMC12586178",
       "retracted": false,
-      "verified_via": "ncbi_efetch_v2101"
+      "verified_via": "ncbi_efetch_v2103"
     },
     "41094691": {
       "first_author": "Caggiano C",
@@ -14982,6 +15266,18 @@
       "title": "Identification of drug repurposing candidates for amyotrophic lateral sclerosis using electronic health records: a retrospective cohort study.",
       "year": "2026"
     },
+    "41831802": {
+      "pmid": "41831802",
+      "title": "Aldh3a1-mediated detoxification of reactive aldehydes contributes to distinct muscle responses to amyotrophic lateral sclerosis progression.",
+      "first_author": "Li A",
+      "year": 2026,
+      "pubdate": "2026 Jun",
+      "journal": "Free Radic Biol Med",
+      "doi": "10.1016/j.freeradbiomed.2026.03.037",
+      "pmcid": "PMC13218201",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
+    },
     "41832177": {
       "doi": "10.1038/s41467-026-70243-3",
       "first_author": "König LE",
@@ -15177,6 +15473,18 @@
       "journal": "EMBO Mol Med",
       "pubdate": "2026 May 5",
       "title": "Costimulation loss enhances IL-2-driven Treg generation by PI3K-STAT3 inhibition in CNS autoimmunity."
+    },
+    "42095090": {
+      "pmid": "42095090",
+      "title": "Neuromuscular junction innervation and motor function are preserved by restoring muscarinic signaling in perisynaptic glia in ALS.",
+      "first_author": "Tremblay E",
+      "year": 2026,
+      "pubdate": "2026 May 15",
+      "journal": "iScience",
+      "doi": "10.1016/j.isci.2026.115565",
+      "pmcid": "PMC13141810",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "42127907": {
       "doi": "10.1016/j.molcel.2026.04.016",
@@ -15455,6 +15763,18 @@
       "source": "pubmed_efetch_v282",
       "title": "Integrative chemical genetics platform identifies condensate modulators linked to neurological disorders.",
       "year": "2026"
+    },
+    "42434198": {
+      "pmid": "42434198",
+      "title": "Quantifying motor unit loss prior to functional impairment in muscles affected by amyotrophic lateral sclerosis.",
+      "first_author": "Sleutjes BTHM",
+      "year": 2026,
+      "pubdate": "2026",
+      "journal": "Clin Neurophysiol Pract",
+      "doi": "10.1016/j.cnp.2026.06.012",
+      "pmcid": "PMC13351403",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2103"
     },
     "42446992": {
       "first_author": "Wong DYK",
@@ -16496,5 +16816,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.10.2"
+  "schema_version": "2.10.3"
 }

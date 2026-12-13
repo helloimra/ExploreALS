@@ -1,0 +1,326 @@
+{
+  "PMID:20007902": {
+    "pmid": "20007902",
+    "doi": "10.1126/science.1181046",
+    "pmcid": "PMC2796560",
+    "title": "MicroRNA-206 delays ALS progression and promotes regeneration of neuromuscular synapses in mice.",
+    "first_author": "Williams AH",
+    "senior_author": "Olson EN",
+    "journal": "Science",
+    "pubdate": "2009 Dec 11",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:23468993": {
+    "pmid": "23468993",
+    "doi": "10.1371/journal.pone.0057473",
+    "pmcid": "PMC3582511",
+    "title": "Distinct changes in synaptic protein composition at neuromuscular junctions of extraocular muscles versus limb muscles of ALS donors.",
+    "first_author": "Liu JX",
+    "senior_author": "Pedrosa-Domell\u00f6f F",
+    "journal": "PLoS One",
+    "pubdate": "2013",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29460776": {
+    "pmid": "29460776",
+    "doi": "10.7554/eLife.34375",
+    "pmcid": "PMC5837562",
+    "title": "Preserving neuromuscular synapses in ALS by stimulating MuSK with a therapeutic agonist antibody.",
+    "first_author": "Cantor S",
+    "senior_author": "Burden SJ",
+    "journal": "Elife",
+    "pubdate": "2018 Feb 20",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29773756": {
+    "pmid": "29773756",
+    "doi": "10.1523/JNEUROSCI.3037-17.2018",
+    "pmcid": "PMC6001038",
+    "title": "miR126-5p Downregulation Facilitates Axon Degeneration and NMJ Disruption via a Non-Cell-Autonomous Mechanism in ALS.",
+    "first_author": "Maimon R",
+    "senior_author": "Perlson E",
+    "journal": "J Neurosci",
+    "pubdate": "2018 Jun 13",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30320556": {
+    "pmid": "30320556",
+    "doi": "10.7554/eLife.41973",
+    "pmcid": "PMC6234026",
+    "title": "Dynamic neuromuscular remodeling precedes motor-unit loss in a mouse model of ALS.",
+    "first_author": "Martineau \u00c9",
+    "senior_author": "Robitaille R",
+    "journal": "Elife",
+    "pubdate": "2018 Oct 15",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30528255": {
+    "pmid": "30528255",
+    "doi": "10.1016/j.nbd.2018.12.002",
+    "pmcid": "",
+    "title": "Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS.",
+    "first_author": "Sengupta-Ghosh A",
+    "senior_author": "Easton A",
+    "journal": "Neurobiol Dis",
+    "pubdate": "2019 Apr",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "31471201"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31080111": {
+    "pmid": "31080111",
+    "doi": "10.1016/j.stemcr.2019.04.009",
+    "pmcid": "PMC6565614",
+    "title": "Modeling Motor Neuron Resilience in ALS Using Stem Cells.",
+    "first_author": "Allodi I",
+    "senior_author": "Hedlund E",
+    "journal": "Stem Cell Reports",
+    "pubdate": "2019 Jun 11",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31471201": {
+    "pmid": "31471201",
+    "doi": "10.1016/j.nbd.2019.104558",
+    "pmcid": "",
+    "title": "Corrigendum to \"Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS\" Neurobiology of Disease 124 (2019) 340-352.",
+    "first_author": "Sengupta-Ghosh A",
+    "senior_author": "Easton A",
+    "journal": "Neurobiol Dis",
+    "pubdate": "2019 Dec",
+    "publication_types": [
+      "Published Erratum"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37200039": {
+    "pmid": "37200039",
+    "doi": "10.1167/iovs.64.5.15",
+    "pmcid": "PMC10207955",
+    "title": "Myofiber Type Shift in Extraocular Muscles in Amyotrophic Lateral Sclerosis.",
+    "first_author": "Behzadi A",
+    "senior_author": "Pedrosa Domell\u00f6f F",
+    "journal": "Invest Ophthalmol Vis Sci",
+    "pubdate": "2023 May 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38260655": {
+    "pmid": "38260655",
+    "doi": "10.1101/2024.01.11.575304",
+    "pmcid": "PMC10802619",
+    "title": "Scalable, optically-responsive human neuromuscular junction model reveals convergent mechanisms of synaptic dysfunction in familial ALS.",
+    "first_author": "Chen D",
+    "senior_author": "Miranda HC",
+    "journal": "bioRxiv",
+    "pubdate": "2024 Jan 12",
+    "publication_types": [
+      "Preprint",
+      "Journal Article"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:38661532": {
+    "pmid": "38661532",
+    "doi": "10.7554/eLife.92644",
+    "pmcid": "PMC11045223",
+    "title": "Distinct transcriptomic profile of satellite cells contributes to preservation of neuromuscular junctions in extraocular muscles of ALS mice.",
+    "first_author": "Li A",
+    "senior_author": "Zhou J",
+    "journal": "Elife",
+    "pubdate": "2024 Apr 25",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38767908": {
+    "pmid": "38767908",
+    "doi": "10.1167/iovs.65.5.28",
+    "pmcid": "PMC11114620",
+    "title": "Neuromuscular Junction Development Differs Between Extraocular and Skeletal Muscles and Between Different Extraocular Muscles.",
+    "first_author": "Vemula S",
+    "senior_author": "Whitman MC",
+    "journal": "Invest Ophthalmol Vis Sci",
+    "pubdate": "2024 May 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39863573": {
+    "pmid": "39863573",
+    "doi": "10.1038/s41420-025-02302-5",
+    "pmcid": "PMC11762734",
+    "title": "Rapid iPSC-derived neuromuscular junction model uncovers motor neuron dominance in amyotrophic lateral sclerosis cytopathy.",
+    "first_author": "Ting HC",
+    "senior_author": "Chang CY",
+    "journal": "Cell Death Discov",
+    "pubdate": "2025 Jan 25",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41044342": {
+    "pmid": "41044342",
+    "doi": "10.1038/s41593-025-02062-6",
+    "pmcid": "PMC12586178",
+    "title": "Muscle-derived miR-126 regulates TDP-43 axonal local synthesis and NMJ integrity in ALS models.",
+    "first_author": "Ionescu A",
+    "senior_author": "Perlson E",
+    "journal": "Nat Neurosci",
+    "pubdate": "2025 Nov",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41831802": {
+    "pmid": "41831802",
+    "doi": "10.1016/j.freeradbiomed.2026.03.037",
+    "pmcid": "PMC13218201",
+    "title": "Aldh3a1-mediated detoxification of reactive aldehydes contributes to distinct muscle responses to amyotrophic lateral sclerosis progression.",
+    "first_author": "Li A",
+    "senior_author": "Zhou J",
+    "journal": "Free Radic Biol Med",
+    "pubdate": "2026 Jun",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42095090": {
+    "pmid": "42095090",
+    "doi": "10.1016/j.isci.2026.115565",
+    "pmcid": "PMC13141810",
+    "title": "Neuromuscular junction innervation and motor function are preserved by restoring muscarinic signaling in perisynaptic glia in ALS.",
+    "first_author": "Tremblay E",
+    "senior_author": "Robitaille R",
+    "journal": "iScience",
+    "pubdate": "2026 May 15",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42434198": {
+    "pmid": "42434198",
+    "doi": "10.1016/j.cnp.2026.06.012",
+    "pmcid": "PMC13351403",
+    "title": "Quantifying motor unit loss prior to functional impairment in muscles affected by amyotrophic lateral sclerosis.",
+    "first_author": "Sleutjes BTHM",
+    "senior_author": "van Eijk RPA",
+    "journal": "Clin Neurophysiol Pract",
+    "pubdate": "2026",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

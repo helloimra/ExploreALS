@@ -304,14 +304,21 @@ def main() -> None:
 
     runs = _read_csv("analysis_runs.csv")
     run_cols = list(runs[0].keys())
+    from datetime import datetime, timedelta, timezone
     _p4_up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if str(r.get("run_timestamp_utc", "")).strip()
+        if r.get("analysis_run_id") != "RUN-P4-002" and str(r.get("run_timestamp_utc", "")).strip()
     ]
-    p4_2_ts = max([*_p4_up_ts, "2026-12-12T21:45:10Z"])
+    _max_p4 = max([*_p4_up_ts, "2026-12-12T21:45:05Z"])
+    _dt_p4 = datetime.strptime(_max_p4, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    p4_2_ts = (_dt_p4 + timedelta(seconds=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
+    _cite_lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+    _n_pmids = len(_cite_lk.get("pmids", {}))
+    _n_dois = len(_cite_lk.get("dois", {}))
+    _n_ncts = len(_cite_lk.get("ncts", {}))
     p4_r2 = {
         "analysis_run_id": "RUN-P4-002", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/02_render_phase4_synthesis.py",
@@ -319,7 +326,7 @@ def main() -> None:
         "datasets_used": "DS001_COUNTS;DS001_META;DS001_ONEILL;DS_GENCODE_V46_COMP_GTF;DS_GNOMAD_V41_CONSTRAINT",
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
-        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.10.2 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-058 TBK1 Pre-Safety-Clearance Restoration Hypothesis with 4 hurdles alongside EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including v2.10.2 matched-control Dargan GSE299341 compartment reanalysis [UPD-2026-12-12-09: refreshed RUN-P4-006, active EALS-054/055 summaries, synced EV-LIV-004/005/006 SHA-256 anchors, and held off-portfolio negative evaluations HP1BP3, CTSS-CST3/CTSZ, LDHA-LDHB], Dec 2026 989-PMID / 861-DOI / 233-NCT citation lock with 0 retractions, and {len(ovl_rows)} participant-overlap groups). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials ({len(trials_rows) + len(js_intl_trials)} total studies including {len(js_intl_trials)} international trials), 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
+        "summary": f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.10.3 Explorer and self-contained static web bundle (0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-058 TBK1 Pre-Safety-Clearance Restoration Hypothesis with 4 hurdles alongside EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, {t4_cnt} Tier 4 Parked Watchlist, 9-row Mechanistic Contrasts matrix, and {len(js_updates)} Living Research Log entries including v2.10.3 extraocular-muscle motor-unit resilience review [UPD-2026-12-13-01: unreplicated GSE249484 satellite-cell check, unresolved 288/288 eLife 92644 qRT-PCR supplement match, terminated Phase 2a ARGX-119 NCT06441682 MuSK anchor, and human ALS cross-checks holding single-molecule leads off-portfolio], Dec 2026 {_n_pmids:,}-PMID / {_n_dois:,}-DOI / {_n_ncts:,}-NCT citation lock with 0 retractions, and {len(ovl_rows)} participant-overlap groups). Integrates the Replication Workbench with {len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 anchors, {len(ds_rows)} SHA-256-locked open core datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} cohort-overlap donor accounting groups, {len(trials_rows)} verified ClinicalTrials.gov trials ({len(trials_rows) + len(js_intl_trials)} total studies including {len(js_intl_trials)} international trials), 3 sensitivity sandboxes, and {len(cis_rows)} 1-based GRCh38 cis-regulatory target windows.",
     }
     runs = (
         [p4_r2 if r["analysis_run_id"] == "RUN-P4-002" else r for r in runs]

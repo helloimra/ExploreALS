@@ -988,8 +988,9 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertLessEqual(ar_by_id["RUN-P4-023"]["run_timestamp_utc"], ar_by_id["RUN-P4-024"]["run_timestamp_utc"])
         self.assertNotIn("verified 3 negative", ar_by_id["RUN-P4-024"]["summary"].lower())
         lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
-        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-12-09")
-        self.assertEqual(lu[0]["release_tag"], "v2.10.2")
+        lu_by_id = {r["update_id"]: r for r in lu}
+        self.assertIn("UPD-2026-12-12-09", lu_by_id)
+        self.assertEqual(lu_by_id["UPD-2026-12-12-09"]["release_tag"], "v2.10.2")
 
         # 4. Active compiled HTML surfaces, monographs, + Chat KB carry zero stale Dargan strings & zero deaudit inversion
         html_path = ROOT / "docs" / "index.html"
@@ -1017,6 +1018,68 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             cand_blob = json.dumps(kb.get("candidates", {}))
             for stale in ("-0.3841", "-0.384, p=0.004", "-0.7840, Welch", "Dargan neurite RNA"):
                 self.assertNotIn(stale, cand_blob, f"Stale pre-hardening Dargan string {stale!r} lingered in Chat KB candidates")
+
+    def test_v2103_motor_unit_resilience_invariants(self) -> None:
+        import csv
+        import json
+
+        r25_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_025_v2103_motor_unit_resilience_eval.json"
+        self.assertTrue(r25_fp.is_file(), f"Missing RUN-P4-025 JSON at {r25_fp}")
+        r25_bytes = r25_fp.read_bytes()
+        self.assertNotIn(b"\r\n", r25_bytes)
+        r25 = json.loads(r25_bytes.decode("utf-8"))
+        self.assertTrue(r25["controls_passed"])
+        self.assertTrue(r25["published_benchmark_passed"])
+        ext = r25["gse249484_and_elife92644_verification"]
+        self.assertEqual(ext["gse249484_primary_count"], 12)
+        self.assertEqual(ext["gse249484_excluded_separate_experiment_count"], 4)
+        qpcr = ext["elife_92644_fig7_qpcr_discrepancy"]
+        self.assertEqual(qpcr["matching_numeric_values"], 288)
+        self.assertEqual(qpcr["matching_text_values"], 288)
+        self.assertEqual(qpcr["rows_per_table"], 72)
+        self.assertEqual(qpcr["batch_labels_per_table"], 24)
+        self.assertTrue(qpcr["synthetic_1cell_perturbation_check"]["passed"])
+        hum = r25["human_als_genetics_omics_and_trial_crosscheck"]
+        self.assertEqual(hum["human_musk_clinical_trial_anchor"]["nct_id"], "NCT06441682")
+        self.assertEqual(hum["human_musk_clinical_trial_anchor"]["overall_status"], "TERMINATED")
+        self.assertEqual(hum["human_musk_clinical_trial_anchor"]["enrollment_type"], "ACTUAL")
+        self.assertTrue(str(hum["human_musk_clinical_trial_anchor"]["why_stopped"]).strip())
+        self.assertIn("comp_adj_hc3_beta", hum["nygc_3region_bulk_deseq2"]["CXCL12"]["LSC"])
+        self.assertEqual(len(r25["citations_verified"]), 17)
+        self.assertTrue(all(str(c.get("doi", "")).strip() and not c.get("retracted") for c in r25["citations_verified"]))
+
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        self.assertGreaterEqual(len(lk["pmids"]), 1005)
+        self.assertGreaterEqual(len(lk["dois"]), 877)
+        self.assertEqual(len(lk["ncts"]), 233)
+        dois_low = {k.lower(): v for k, v in lk["dois"].items()}
+        for c in r25["citations_verified"]:
+            pid = str(c["pmid"])
+            doi_s = str(c["doi"]).lower()
+            self.assertIn(pid, lk["pmids"], f"Missing PMID:{pid} in verified_citations_lock.json")
+            self.assertIn(doi_s, dois_low, f"Missing DOI {doi_s} in lock['dois']")
+            self.assertEqual(dois_low[doi_s].get("pmid"), pid, f"Reverse DOI->PMID mismatch for {doi_s}")
+
+        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        ar_by_id = {r["analysis_run_id"]: r for r in ar}
+        self.assertIn("RUN-P4-025", ar_by_id)
+        self.assertLessEqual(ar_by_id["RUN-P4-024"]["run_timestamp_utc"], ar_by_id["RUN-P4-025"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-025"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
+
+        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
+        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-13-01")
+        self.assertEqual(lu[0]["release_tag"], "v2.10.3")
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        self.assertIn("UPD-2026-12-13-01", html)
+        self.assertIn("NCT06441682", html)
+        self.assertIn("288/288", html)
+        self.assertIn("eLife and PMC mirrors", html)
+        self.assertIn("Chen 2024 preprint", html)
 
 
 if __name__ == "__main__":

@@ -350,12 +350,15 @@ def main() -> None:
     runs_fp = REG_DIR / "analysis_runs.csv"
     runs = _read_csv("analysis_runs.csv")
     run_cols = list(runs[0].keys())
+    from datetime import datetime, timedelta, timezone
     _up_ts = [
         r.get("run_timestamp_utc", "")
         for r in runs
-        if r.get("analysis_run_id") != "RUN-P4-002" and str(r.get("run_timestamp_utc", "")).strip()
+        if r.get("analysis_run_id") not in {"RUN-P4-001", "RUN-P4-002"} and str(r.get("run_timestamp_utc", "")).strip()
     ]
-    p4_1_ts = max([*_up_ts, "2026-12-12T21:45:05Z"])
+    _max_up = max([*_up_ts, "2026-12-12T21:45:00Z"])
+    _dt_up = datetime.strptime(_max_up, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    p4_1_ts = (_dt_up + timedelta(seconds=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     p4_run = {
         "analysis_run_id": "RUN-P4-001", "phase_batch": "Phase4_Final_Synthesis",
         "script_relpath": "work/phase4_final_synthesis/scripts/00_cache_celf5_profile.py;work/phase4_final_synthesis/scripts/01_build_phase4_unified_portfolio.py",

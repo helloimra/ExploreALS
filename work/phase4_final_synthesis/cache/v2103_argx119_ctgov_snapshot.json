@@ -1,0 +1,66 @@
+{
+  "nct_id": "NCT06441682",
+  "study_type": "INTERVENTIONAL",
+  "patient_registry": false,
+  "title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
+  "official_title": "A Phase 2a, Double-Blinded, Randomized, Placebo-Controlled, and Active-Treatment Extension Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of ARGX-119 in Participants With Amyotrophic Lateral Sclerosis",
+  "sponsor": "argenx",
+  "status": "TERMINATED",
+  "overall_status": "TERMINATED",
+  "why_stopped": "The study was terminated following review of interim data indicating that continuation was unlikely to demonstrate a clinically meaningful treatment effect. The decision was made to minimize unnecessary participant burden.",
+  "has_results": false,
+  "results_highlights": null,
+  "enrollment": 60,
+  "enrollment_type": "ACTUAL",
+  "phases": [
+    "PHASE2"
+  ],
+  "conditions": [
+    "Amyotrophic Lateral Sclerosis"
+  ],
+  "secondary_ids": [
+    "2024-511318-19-00"
+  ],
+  "n_primary_outcomes": 1,
+  "primary_outcomes": [
+    {
+      "measure": "Assessment of adverse events (AEs)",
+      "time_frame": "Up to week 96"
+    }
+  ],
+  "start_date": "2024-10-23",
+  "primary_completion_date": "2026-08-12",
+  "completion_date": "2026-08-12",
+  "last_update_post_date": "2026-09-15",
+  "interventions": [
+    "ARGX-119",
+    "Placebo"
+  ],
+  "arm_groups": [
+    {
+      "label": "ARGX-119 - Dose 1",
+      "type": "EXPERIMENTAL"
+    },
+    {
+      "label": "ARGX-119 - Dose 2",
+      "type": "EXPERIMENTAL"
+    },
+    {
+      "label": "ARGX-119 - Dose 3",
+      "type": "EXPERIMENTAL"
+    },
+    {
+      "label": "Placebo",
+      "type": "PLACEBO_COMPARATOR"
+    }
+  ],
+  "url": "https://clinicaltrials.gov/study/NCT06441682",
+  "lock_entry": {
+    "title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
+    "sponsor": "argenx",
+    "status": "TERMINATED",
+    "overall_status": "TERMINATED",
+    "has_results": false
+  },
+  "n_arm_groups": 4
+}

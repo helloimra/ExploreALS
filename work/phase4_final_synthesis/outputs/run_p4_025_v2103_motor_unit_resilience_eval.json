@@ -1,0 +1,1124 @@
+{
+  "analysis_run_id": "RUN-P4-025",
+  "release_tag": "v2.10.3",
+  "title": "Extraocular-Muscle Motor-Unit Resilience Hypothesis Review, GSE249484/eLife-92644 Primary Audit & Human ALS Cross-Check",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "gse249484_and_elife92644_verification": {
+    "pinned_sources": {
+      "GSE249484_RAW.tar": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE249nnn/GSE249484/suppl/GSE249484_RAW.tar",
+        "sha256": "4fe8ff9328da39ee924576b27af211d8d9f683a6632956756a7d5aab3f1d0557"
+      },
+      "GSE249484_series_matrix.txt.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE249nnn/GSE249484/matrix/GSE249484_series_matrix.txt.gz",
+        "sha256": "1451ba199c3c98116601dc5d846f8f625ecdcbc6c45bbeea05e3b2f53ba77e9a"
+      },
+      "elife-92644-fig7-data4-v1.docx": {
+        "url": "https://cdn.elifesciences.org/articles/92644/elife-92644-fig7-data4-v1.docx",
+        "sha256": "6c0af329f94943e769bcc41642c39ae36eb2ffcbc533783300e87cede3898d05"
+      },
+      "pmc-PMC11045223-fig7-data4.docx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11045223.1/elife-92644-fig7-data4.docx",
+        "sha256": "6c0af329f94943e769bcc41642c39ae36eb2ffcbc533783300e87cede3898d05"
+      },
+      "elife-92644-fig7-data5-v1.docx": {
+        "url": "https://cdn.elifesciences.org/articles/92644/elife-92644-fig7-data5-v1.docx",
+        "sha256": "03c6783e550ef8a841c180682c25b9839ee7d6ebbe244ea82987f681acacc990"
+      },
+      "pmc-PMC11045223-fig7-data5.docx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11045223.1/elife-92644-fig7-data5.docx",
+        "sha256": "03c6783e550ef8a841c180682c25b9839ee7d6ebbe244ea82987f681acacc990"
+      }
+    },
+    "gse249484_primary_count": 12,
+    "gse249484_excluded_separate_experiment_count": 4,
+    "gse249484_tpm_sum_range": [
+      999999.41,
+      1000000.55
+    ],
+    "gse249484_profiles": [
+      {
+        "gsm": "GSM7948776",
+        "geo_title": "WT_HL_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.39,
+        "Cxcl12": 40.39,
+        "Pax7": 37.51,
+        "Notch3": 72.9,
+        "Hmga2": 83.3,
+        "Actn3": 147.6,
+        "Aldh3a1": 6.37
+      },
+      {
+        "gsm": "GSM7948777",
+        "geo_title": "WT_HL_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.92,
+        "Cxcl12": 9.2,
+        "Pax7": 7.05,
+        "Notch3": 14.97,
+        "Hmga2": 10.82,
+        "Actn3": 629.68,
+        "Aldh3a1": 0.68
+      },
+      {
+        "gsm": "GSM7948778",
+        "geo_title": "WT_Dia_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.96,
+        "Cxcl12": 42.31,
+        "Pax7": 34.22,
+        "Notch3": 47.02,
+        "Hmga2": 50.89,
+        "Actn3": 369.87,
+        "Aldh3a1": 1.01
+      },
+      {
+        "gsm": "GSM7948779",
+        "geo_title": "WT_Dia_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.65,
+        "Cxcl12": 13.6,
+        "Pax7": 11.13,
+        "Notch3": 19.69,
+        "Hmga2": 10.7,
+        "Actn3": 956.59,
+        "Aldh3a1": 0.24
+      },
+      {
+        "gsm": "GSM7948780",
+        "geo_title": "WT_EOM_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.49,
+        "Cxcl12": 61.1,
+        "Pax7": 41.97,
+        "Notch3": 60.16,
+        "Hmga2": 158.77,
+        "Actn3": 90.17,
+        "Aldh3a1": 6.69
+      },
+      {
+        "gsm": "GSM7948781",
+        "geo_title": "WT_EOM_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.62,
+        "Cxcl12": 48.08,
+        "Pax7": 28.57,
+        "Notch3": 66.26,
+        "Hmga2": 44.53,
+        "Actn3": 287.95,
+        "Aldh3a1": 1.67
+      },
+      {
+        "gsm": "GSM7948782",
+        "geo_title": "G93A_HL_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.34,
+        "Cxcl12": 6.52,
+        "Pax7": 29.88,
+        "Notch3": 65.06,
+        "Hmga2": 67.71,
+        "Actn3": 298.67,
+        "Aldh3a1": 1.84
+      },
+      {
+        "gsm": "GSM7948783",
+        "geo_title": "G93A_HL_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.01,
+        "Cxcl12": 4.78,
+        "Pax7": 8.54,
+        "Notch3": 20.99,
+        "Hmga2": 13.94,
+        "Actn3": 847.2,
+        "Aldh3a1": 1.18
+      },
+      {
+        "gsm": "GSM7948784",
+        "geo_title": "G93A_Dia_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 999999.9,
+        "Cxcl12": 39.17,
+        "Pax7": 45.64,
+        "Notch3": 88.11,
+        "Hmga2": 38.16,
+        "Actn3": 159.32,
+        "Aldh3a1": 0.67
+      },
+      {
+        "gsm": "GSM7948785",
+        "geo_title": "G93A_Dia_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.55,
+        "Cxcl12": 19.14,
+        "Pax7": 10.23,
+        "Notch3": 18.6,
+        "Hmga2": 14.35,
+        "Actn3": 525.1,
+        "Aldh3a1": 0.23
+      },
+      {
+        "gsm": "GSM7948786",
+        "geo_title": "G93A_EOM_SC_G",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.4,
+        "Cxcl12": 88.55,
+        "Pax7": 55.96,
+        "Notch3": 112.37,
+        "Hmga2": 143.71,
+        "Actn3": 95.02,
+        "Aldh3a1": 4.81
+      },
+      {
+        "gsm": "GSM7948787",
+        "geo_title": "G93A_EOM_SC_D",
+        "grid": "primary",
+        "n_features": 17697,
+        "tpm_sum": 1000000.07,
+        "Cxcl12": 78.64,
+        "Pax7": 39.35,
+        "Notch3": 124.51,
+        "Hmga2": 38.25,
+        "Actn3": 268.72,
+        "Aldh3a1": 2.36
+      },
+      {
+        "gsm": "GSM7948788",
+        "geo_title": "G93A_HL_SC_D_Ctrl",
+        "grid": "separate_experiment_excluded",
+        "n_features": 16997,
+        "tpm_sum": 999999.41,
+        "Cxcl12": 7.8,
+        "Pax7": 5.97,
+        "Notch3": 16.17,
+        "Hmga2": 8.95,
+        "Actn3": 1184.62,
+        "Aldh3a1": 0.16
+      },
+      {
+        "gsm": "GSM7948789",
+        "geo_title": "G93A_HL_SC_D_NaBu3",
+        "grid": "separate_experiment_excluded",
+        "n_features": 16997,
+        "tpm_sum": 999999.98,
+        "Cxcl12": 36.9,
+        "Pax7": 12.64,
+        "Notch3": 34.58,
+        "Hmga2": 23.77,
+        "Actn3": 720.36,
+        "Aldh3a1": 5.55
+      },
+      {
+        "gsm": "GSM7948790",
+        "geo_title": "G93A_Dia_SC_D_Ctrl",
+        "grid": "separate_experiment_excluded",
+        "n_features": 16997,
+        "tpm_sum": 1000000.05,
+        "Cxcl12": 10.69,
+        "Pax7": 6.94,
+        "Notch3": 17.56,
+        "Hmga2": 4.18,
+        "Actn3": 1226.42,
+        "Aldh3a1": 0.4
+      },
+      {
+        "gsm": "GSM7948791",
+        "geo_title": "G93A_Dia_SC_D_NaBu3",
+        "grid": "separate_experiment_excluded",
+        "n_features": 16997,
+        "tpm_sum": 1000000.23,
+        "Cxcl12": 44.02,
+        "Pax7": 14.24,
+        "Notch3": 43.46,
+        "Hmga2": 12.83,
+        "Actn3": 740.37,
+        "Aldh3a1": 1.22
+      }
+    ],
+    "gse249484_cxcl12_contrasts": [
+      {
+        "genotype": "WT",
+        "medium": "Growth",
+        "comparator": "Hindlimb",
+        "cxcl12_eom_tpm": 61.1,
+        "cxcl12_comparator_tpm": 40.39,
+        "ratio_raw": 1.512751,
+        "ratio_rel_Pax7": 1.351996,
+        "ratio_rel_Notch3": 1.833104,
+        "ratio_rel_Hmga2": 0.793677,
+        "ratio_rel_Actn3": 2.476234
+      },
+      {
+        "genotype": "WT",
+        "medium": "Growth",
+        "comparator": "Diaphragm",
+        "cxcl12_eom_tpm": 61.1,
+        "cxcl12_comparator_tpm": 42.31,
+        "ratio_raw": 1.444103,
+        "ratio_rel_Pax7": 1.177441,
+        "ratio_rel_Notch3": 1.128686,
+        "ratio_rel_Hmga2": 0.462873,
+        "ratio_rel_Actn3": 5.923593
+      },
+      {
+        "genotype": "WT",
+        "medium": "Differentiation",
+        "comparator": "Hindlimb",
+        "cxcl12_eom_tpm": 48.08,
+        "cxcl12_comparator_tpm": 9.2,
+        "ratio_raw": 5.226087,
+        "ratio_rel_Pax7": 1.289601,
+        "ratio_rel_Notch3": 1.18072,
+        "ratio_rel_Hmga2": 1.269846,
+        "ratio_rel_Actn3": 11.428243
+      },
+      {
+        "genotype": "WT",
+        "medium": "Differentiation",
+        "comparator": "Diaphragm",
+        "cxcl12_eom_tpm": 48.08,
+        "cxcl12_comparator_tpm": 13.6,
+        "ratio_raw": 3.535294,
+        "ratio_rel_Pax7": 1.377243,
+        "ratio_rel_Notch3": 1.050558,
+        "ratio_rel_Hmga2": 0.849487,
+        "ratio_rel_Actn3": 11.744494
+      },
+      {
+        "genotype": "G93A",
+        "medium": "Growth",
+        "comparator": "Hindlimb",
+        "cxcl12_eom_tpm": 88.55,
+        "cxcl12_comparator_tpm": 6.52,
+        "ratio_raw": 13.581288,
+        "ratio_rel_Pax7": 7.251767,
+        "ratio_rel_Notch3": 7.863296,
+        "ratio_rel_Hmga2": 6.398922,
+        "ratio_rel_Actn3": 42.689154
+      },
+      {
+        "genotype": "G93A",
+        "medium": "Growth",
+        "comparator": "Diaphragm",
+        "cxcl12_eom_tpm": 88.55,
+        "cxcl12_comparator_tpm": 39.17,
+        "ratio_raw": 2.260659,
+        "ratio_rel_Pax7": 1.843754,
+        "ratio_rel_Notch3": 1.772596,
+        "ratio_rel_Hmga2": 0.600283,
+        "ratio_rel_Actn3": 3.790446
+      },
+      {
+        "genotype": "G93A",
+        "medium": "Differentiation",
+        "comparator": "Hindlimb",
+        "cxcl12_eom_tpm": 78.64,
+        "cxcl12_comparator_tpm": 4.78,
+        "ratio_raw": 16.451883,
+        "ratio_rel_Pax7": 3.570498,
+        "ratio_rel_Notch3": 2.773472,
+        "ratio_rel_Hmga2": 5.995797,
+        "ratio_rel_Actn3": 51.868246
+      },
+      {
+        "genotype": "G93A",
+        "medium": "Differentiation",
+        "comparator": "Diaphragm",
+        "cxcl12_eom_tpm": 78.64,
+        "cxcl12_comparator_tpm": 19.14,
+        "ratio_raw": 4.108673,
+        "ratio_rel_Pax7": 1.068151,
+        "ratio_rel_Notch3": 0.613777,
+        "ratio_rel_Hmga2": 1.541424,
+        "ratio_rel_Actn3": 8.02867
+      }
+    ],
+    "elife_92644_fig7_qpcr_discrepancy": {
+      "elife_data4_sha256": "6c0af329f94943e769bcc41642c39ae36eb2ffcbc533783300e87cede3898d05",
+      "elife_data5_sha256": "03c6783e550ef8a841c180682c25b9839ee7d6ebbe244ea82987f681acacc990",
+      "distinct_docx_hashes": true,
+      "publisher_matches_pmc_mirror_byte_for_byte": true,
+      "rows_per_table": 72,
+      "batch_labels_per_table": 24,
+      "value_pairs": 288,
+      "matching_numeric_values": 288,
+      "matching_text_values": 288,
+      "identical_multisets_ignoring_condition": true,
+      "distinct_rq_vectors_per_table": [
+        72,
+        72
+      ],
+      "synthetic_1cell_perturbation_check": {
+        "perturbed_matching_numeric_values": 287,
+        "perturbed_multiset_equal": false,
+        "passed": true
+      },
+      "elife_version_status_as_of_dec_2026": "version_1_of_vor_eLife_92644_4_2024_04_25_unresolved"
+    }
+  },
+  "human_als_genetics_omics_and_trial_crosscheck": {
+    "hop_2026_exome_omnibus_p": {
+      "ALDH3A1": 0.01654347413562212,
+      "CXCL12": 0.14199305001758197,
+      "HMGA2": 0.151252441593605,
+      "CXCR4": 0.18324285121031691,
+      "S100B": 0.40163838363135224,
+      "CHRNA1": 0.40865216767219825,
+      "ACTN3": 0.4910475986953929,
+      "NOTCH3": 0.619229434838397,
+      "ACKR3": 0.8950949230133542,
+      "MUSK": 0.9424476774444132,
+      "PAX7": 0.9787626364563804
+    },
+    "gnomad_v41_mane_constraint": {
+      "ACKR3": {
+        "transcript": "ENST00000272928",
+        "pLI": 0.9814,
+        "loeuf": 0.492,
+        "mis_z": 1.694
+      },
+      "ACTN3": {
+        "transcript": "ENST00000513398",
+        "pLI": 0.0,
+        "loeuf": 0.944,
+        "mis_z": -0.338
+      },
+      "ALDH3A1": {
+        "transcript": "ENST00000225740",
+        "pLI": 0.0,
+        "loeuf": 1.246,
+        "mis_z": 0.264
+      },
+      "CHRNA1": {
+        "transcript": "ENST00000348749",
+        "pLI": 0.0,
+        "loeuf": 0.943,
+        "mis_z": 1.685
+      },
+      "CXCL12": {
+        "transcript": "ENST00000343575",
+        "pLI": 0.1975,
+        "loeuf": 1.067,
+        "mis_z": -0.535
+      },
+      "CXCR4": {
+        "transcript": "ENST00000241393",
+        "pLI": 0.9691,
+        "loeuf": 0.514,
+        "mis_z": 2.613
+      },
+      "HMGA2": {
+        "transcript": "ENST00000403681",
+        "pLI": 0.0345,
+        "loeuf": 1.688,
+        "mis_z": -0.174
+      },
+      "MUSK": {
+        "transcript": "ENST00000374448",
+        "pLI": 0.0,
+        "loeuf": 0.778,
+        "mis_z": 1.274
+      },
+      "NOTCH3": {
+        "transcript": "ENST00000263388",
+        "pLI": 0.0,
+        "loeuf": 0.566,
+        "mis_z": 1.875
+      },
+      "PAX7": {
+        "transcript": "ENST00000420770",
+        "pLI": 0.9767,
+        "loeuf": 0.504,
+        "mis_z": 1.012
+      },
+      "S100B": {
+        "transcript": "ENST00000291700",
+        "pLI": 0.0582,
+        "loeuf": 1.494,
+        "mis_z": 0.689
+      }
+    },
+    "nygc_3region_bulk_deseq2": {
+      "CXCL12": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.1373,
+          "p_welch": 0.36417895702820124,
+          "comp_adj_hc3_beta": 0.0082,
+          "comp_adj_hc3_p": 0.9587273996306734
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.4694,
+          "p_welch": 0.004370802845987627,
+          "comp_adj_hc3_beta": 0.4254,
+          "comp_adj_hc3_p": 0.015508023827406911
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.545,
+          "p_welch": 0.00020008994859331157,
+          "comp_adj_hc3_beta": 0.2576,
+          "comp_adj_hc3_p": 0.05276263160030998
+        }
+      },
+      "CXCR4": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.1067,
+          "p_welch": 0.5568106624014484,
+          "comp_adj_hc3_beta": 0.2682,
+          "comp_adj_hc3_p": 0.19209955546752744
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 1.2678,
+          "p_welch": 4.0952022157663184e-09,
+          "comp_adj_hc3_beta": 1.1112,
+          "comp_adj_hc3_p": 1.6329207366787315e-05
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.851,
+          "p_welch": 1.747716212700108e-06,
+          "comp_adj_hc3_beta": 0.4537,
+          "comp_adj_hc3_p": 0.016668747940686665
+        }
+      },
+      "ACKR3": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.3315,
+          "p_welch": 0.03149529247755937,
+          "comp_adj_hc3_beta": -0.1112,
+          "comp_adj_hc3_p": 0.2827841908485731
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.2026,
+          "p_welch": 0.04602277680904541,
+          "comp_adj_hc3_beta": 0.0852,
+          "comp_adj_hc3_p": 0.4344576493348362
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.151,
+          "p_welch": 0.05264400579336432,
+          "comp_adj_hc3_beta": 0.06,
+          "comp_adj_hc3_p": 0.47412919611930243
+        }
+      },
+      "MUSK": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.1447,
+          "p_welch": 0.4377570945758733,
+          "comp_adj_hc3_beta": 0.0374,
+          "comp_adj_hc3_p": 0.8518923211868915
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.0783,
+          "p_welch": 0.6530359163816659,
+          "comp_adj_hc3_beta": -0.0548,
+          "comp_adj_hc3_p": 0.7947531763967376
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.3076,
+          "p_welch": 0.09350511854127193,
+          "comp_adj_hc3_beta": -0.1617,
+          "comp_adj_hc3_p": 0.40532755474552357
+        }
+      },
+      "ALDH3A1": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.1008,
+          "p_welch": 0.570158233698548,
+          "comp_adj_hc3_beta": -0.339,
+          "comp_adj_hc3_p": 0.08032224177146567
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": -0.2062,
+          "p_welch": 0.2101523440268763,
+          "comp_adj_hc3_beta": -0.4942,
+          "comp_adj_hc3_p": 0.007598831913370404
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.1341,
+          "p_welch": 0.3796035304442776,
+          "comp_adj_hc3_beta": -0.2086,
+          "comp_adj_hc3_p": 0.28043076994961613
+        }
+      },
+      "S100B": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.0842,
+          "p_welch": 0.5733486355617735,
+          "comp_adj_hc3_beta": -0.2611,
+          "comp_adj_hc3_p": 0.06504132234904313
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.0931,
+          "p_welch": 0.3234538215939517,
+          "comp_adj_hc3_beta": -0.1728,
+          "comp_adj_hc3_p": 0.09249219214921875
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.1424,
+          "p_welch": 0.11649515036312096,
+          "comp_adj_hc3_beta": -0.3552,
+          "comp_adj_hc3_p": 0.00024935550159891186
+        }
+      },
+      "HMGA2": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.1149,
+          "p_welch": 0.5016646077538298,
+          "comp_adj_hc3_beta": 0.2579,
+          "comp_adj_hc3_p": 0.17399993046296677
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 0.2287,
+          "p_welch": 0.2336381959303085,
+          "comp_adj_hc3_beta": 0.1361,
+          "comp_adj_hc3_p": 0.5380408535644837
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 0.4295,
+          "p_welch": 0.03146944903727357,
+          "comp_adj_hc3_beta": 0.3256,
+          "comp_adj_hc3_p": 0.11786609354301596
+        }
+      },
+      "NOTCH3": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.6339,
+          "p_welch": 0.019231512998219617,
+          "comp_adj_hc3_beta": -0.413,
+          "comp_adj_hc3_p": 0.12478052149734147
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": -1.0049,
+          "p_welch": 4.1543283662325114e-05,
+          "comp_adj_hc3_beta": -0.6558,
+          "comp_adj_hc3_p": 0.0052647272692453295
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.7342,
+          "p_welch": 0.00041875004753103706,
+          "comp_adj_hc3_beta": -0.3038,
+          "comp_adj_hc3_p": 0.12945959484650058
+        }
+      },
+      "PAX7": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.052,
+          "p_welch": 0.7339433718413291,
+          "comp_adj_hc3_beta": -0.1527,
+          "comp_adj_hc3_p": 0.2841829966864897
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": -0.986,
+          "p_welch": 8.419895285438738e-06,
+          "comp_adj_hc3_beta": -0.4583,
+          "comp_adj_hc3_p": 0.054647601640252
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.9219,
+          "p_welch": 2.2108128670118558e-06,
+          "comp_adj_hc3_beta": -0.19,
+          "comp_adj_hc3_p": 0.28237104161145277
+        }
+      },
+      "ACTN3": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": -0.2382,
+          "p_welch": 0.21679365087154678,
+          "comp_adj_hc3_beta": -0.177,
+          "comp_adj_hc3_p": 0.40350840302155594
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": -0.1775,
+          "p_welch": 0.2561323807543502,
+          "comp_adj_hc3_beta": -0.079,
+          "comp_adj_hc3_p": 0.7473367410694502
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": -0.1151,
+          "p_welch": 0.4459556693292594,
+          "comp_adj_hc3_beta": -0.1136,
+          "comp_adj_hc3_p": 0.507218545655793
+        }
+      },
+      "CHRNA1": {
+        "MTC": {
+          "n_als": 176,
+          "n_ctrl": 30,
+          "diff": 0.5921,
+          "p_welch": 0.008444972137120473,
+          "comp_adj_hc3_beta": 0.3187,
+          "comp_adj_hc3_p": 0.1579628624194218
+        },
+        "CSC": {
+          "n_als": 197,
+          "n_ctrl": 41,
+          "diff": 2.8115,
+          "p_welch": 2.3451669541554254e-15,
+          "comp_adj_hc3_beta": 2.7037,
+          "comp_adj_hc3_p": 1.2469760572568068e-13
+        },
+        "LSC": {
+          "n_als": 180,
+          "n_ctrl": 43,
+          "diff": 2.0847,
+          "p_welch": 2.7945386436157025e-12,
+          "comp_adj_hc3_beta": 1.5752,
+          "comp_adj_hc3_p": 6.042513188614648e-07
+        }
+      }
+    },
+    "nygc_canonical_positive_controls": {
+      "MTC": {
+        "GFAP": {
+          "diff": 0.2439,
+          "p_welch": 0.15064130658430802
+        },
+        "STMN2": {
+          "diff": 0.7278,
+          "p_welch": 0.007756603510972804
+        },
+        "NEFL": {
+          "diff": 0.1342,
+          "p_welch": 0.4218107948585974
+        }
+      },
+      "CSC": {
+        "GFAP": {
+          "diff": 0.3504,
+          "p_welch": 9.238165799029497e-07
+        },
+        "STMN2": {
+          "diff": -0.5961,
+          "p_welch": 0.03573858509987518
+        },
+        "NEFL": {
+          "diff": -0.9091,
+          "p_welch": 0.007384404367527953
+        }
+      },
+      "LSC": {
+        "GFAP": {
+          "diff": 0.001,
+          "p_welch": 0.9889202819723253
+        },
+        "STMN2": {
+          "diff": -0.1453,
+          "p_welch": 0.5764084958646715
+        },
+        "NEFL": {
+          "diff": -0.4337,
+          "p_welch": 0.15263892784082345
+        }
+      }
+    },
+    "trautwig_2025_csf_dia_hc3_t": {
+      "CHI3L1": {
+        "n": 122,
+        "beta": 0.6473,
+        "se_hc3": 0.1497,
+        "ci95": [
+          0.3508,
+          0.9438
+        ],
+        "p_hc3_t": 3.252093369588713e-05
+      },
+      "CXCL12": {
+        "n": 121,
+        "beta": 0.1714,
+        "se_hc3": 0.1809,
+        "ci95": [
+          -0.187,
+          0.5297
+        ],
+        "p_hc3_t": 0.3455328002732338
+      },
+      "NOTCH3": {
+        "n": 122,
+        "beta": -0.0947,
+        "se_hc3": 0.0568,
+        "ci95": [
+          -0.2073,
+          0.0178
+        ],
+        "p_hc3_t": 0.09812665112616438
+      },
+      "S100B": {
+        "n": 122,
+        "beta": 0.1638,
+        "se_hc3": 0.0959,
+        "ci95": [
+          -0.0261,
+          0.3537
+        ],
+        "p_hc3_t": 0.09029492438021298
+      }
+    },
+    "spillman_2026_c9ftd_moesm1": {
+      "CXCR4": {
+        "accession": "P61073;P61073-2",
+        "n_matching_rows": 1,
+        "syn_diff": 0.0285,
+        "syn_p_welch": 0.9575120450580975,
+        "hom_diff": -1.0163,
+        "hom_p_welch": 0.3437967696256256,
+        "n_syn": [
+          5,
+          5
+        ],
+        "n_hom": [
+          3,
+          2
+        ]
+      },
+      "ALDH3A1": {
+        "accession": "P30838",
+        "n_matching_rows": 1,
+        "syn_diff": 1.1167,
+        "syn_p_welch": null,
+        "hom_diff": null,
+        "hom_p_welch": null,
+        "n_syn": [
+          1,
+          4
+        ],
+        "n_hom": [
+          5,
+          0
+        ]
+      },
+      "S100B": {
+        "accession": "P04271",
+        "n_matching_rows": 1,
+        "syn_diff": 0.4794,
+        "syn_p_welch": 0.261634598266698,
+        "hom_diff": 0.293,
+        "hom_p_welch": 0.5941830299505467,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      },
+      "ACTN3": {
+        "accession": "Q08043",
+        "n_matching_rows": 1,
+        "syn_diff": -0.8687,
+        "syn_p_welch": 0.14784879520218344,
+        "hom_diff": 0.3932,
+        "hom_p_welch": 0.7934118887478352,
+        "n_syn": [
+          9,
+          9
+        ],
+        "n_hom": [
+          4,
+          2
+        ]
+      },
+      "STMN2": {
+        "accession": "Q93045",
+        "n_matching_rows": 1,
+        "syn_diff": -0.1327,
+        "syn_p_welch": 0.43665728231086987,
+        "hom_diff": -0.4825,
+        "hom_p_welch": 0.014034365613302248,
+        "n_syn": [
+          10,
+          10
+        ],
+        "n_hom": [
+          10,
+          10
+        ]
+      }
+    },
+    "non_assayed_micrornas_scope": {
+      "micrornas": [
+        "miR-126",
+        "miR-206"
+      ],
+      "status": "UNPROVEN_UNTESTED_NOT_ASSAYED_IN_CODING_EXOME_OR_PROTEOMICS"
+    },
+    "human_musk_clinical_trial_anchor": {
+      "nct_id": "NCT06441682",
+      "brief_title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "TERMINATED",
+      "phases": "PHASE2",
+      "n_arm_groups": 4,
+      "enrollment": 60,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "why_stopped": "The study was terminated following review of interim data indicating that continuation was unlikely to demonstrate a clinically meaningful treatment effect. The decision was made to minimize unnecessary participant burden.",
+      "snapshot_relpath": "work/phase4_final_synthesis/cache/v2103_argx119_ctgov_snapshot.json"
+    }
+  },
+  "contradictions_and_exclusions": {
+    "gse249484_unreplicated_single_profile_and_limb_collapse": "Li et al. 2024 (eLife 92644, PMID:38661532, GSE249484) deposited 12 primary untreated mouse satellite-cell RNA-seq TPM profiles (1 profile per genotype x muscle x medium condition; 4 separate sodium-butyrate experiment files excluded), precluding biological variance estimation, p-values, or confidence intervals. The large SOD1-G93A extraocular-to-hindlimb Cxcl12 ratios (13.58x growth: 88.55 vs 6.52 TPM; 16.45x differentiation: 78.64 vs 4.78 TPM) largely reflect hindlimb Cxcl12 collapse (WT growth 40.39 to SOD1-G93A growth 6.52 TPM), whereas the extraocular-to-diaphragm contrast is smaller (2.26x growth: 88.55 vs 39.17; 4.11x differentiation: 78.64 vs 19.14). In SOD1-G93A differentiation specifically, exploratory cell-state marker scaling shifts the 4.11x extraocular-to-diaphragm ratio to 0.61x (Notch3), 1.07x (Pax7), 1.54x (Hmga2), and 8.03x (Actn3) (versus 0.60x Hmga2, 1.77x Notch3, 1.84x Pax7, and 3.79x Actn3 in SOD1-G93A growth; note Pax7/Notch3/Actn3 scaling also adjusts away delayed EOM myogenic differentiation).",
+    "elife_92644_fig7_source_data_4_vs_5_discrepancy": "Across both eLife primary host (-v1.docx) and PubMed Central Open Access mirrors (PMC11045223.1), Figure 7 Source Data 4 (labeled Growth) and Source Data 5 (labeled Differentiation) have distinct file SHA-256 digests yet share 288/288 identical paired numeric and displayed text relative-quantity entries (72 rows x 4 genes: Actn3, Cxcl12, Hmga2, Notch3; 24 batch labels, 72 distinct RQ vectors) in both row-order and order-independent multiset checks. eLife.92644.4 remains at Version 1 of the Version of Record (2024-04-25) as of Dec 2026; condition-specific qRT-PCR replication is therefore treated as unresolved without inferring intent or dismissing the distinct RNA-seq or coculture experiments.",
+    "human_musk_clinical_futility_compartment_firewalls_and_zero_promotion": "Consistent with advancing the transferable functional comparison rather than any single molecule (0 portfolio additions), germline human ALS genetics provides zero exome-wide anchor across the 11-gene panel in Hop 2026 (P=0.017-0.979; 5 focal genes CXCL12 P=0.142, CXCR4 P=0.183, ACKR3 P=0.895, MUSK P=0.942, ALDH3A1 P=0.0165 vs 2.89e-6 threshold). CNS/CSF omics respect a strict peripheral-muscle-versus-CNS compartment firewall: Trautwig 2025 CSF DIA is null for CXCL12 (n=121, +0.171, p=0.346), S100B (n=122, +0.164, p=0.090), and NOTCH3 (n=122, -0.095, p=0.098; CHI3L1 benchmark +0.647, p=3.25e-5); Spillman 2026 C9-FTD frontal cortex (STMN2 homogenate -0.483, p=0.014) is null/sparse across detected targets and non-equivalent to sporadic ALS skeletal muscle; and NYGC bulk spinal cord (cervical positive controls GFAP +0.350, NEFL -0.909, STMN2 -0.596) shows glial/vascular-confounded CNS elevation of CXCL12 (raw LSC +0.545 p=0.00020 attenuating under +AIF1+PECAM1+GFAP+STMN2 HC3 OLS to +0.258 p=0.0528; CSC +0.469 to +0.425 p=0.0155) and CXCR4 (LSC +0.851 to +0.454 p=0.0167; CSC +1.268 to +1.111 p=1.63e-5) that cannot prove or falsify peripheral skeletal-muscle paracrine sufficiency for CXCL12, MUSK, or ALDH3A1 (Li 2026 PMID:41831802 mouse myotube 4-HNE detoxification). Separately, non-coding microRNAs miR-206 (Williams 2009 PMID:20007902) and miR-126 (Maimon 2018 PMID:29773756; Ionescu 2025 PMID:41044342) are not assayed in coding exome, bulk mRNA, or CSF proteomics and remain off-portfolio as UNPROVEN_UNTESTED. Clinically, the mouse MuSK structural-vs-functional split (Cantor 2018 PMID:29460776 vs Sengupta-Ghosh 2019 PMID:30528255 and Corrigendum PMID:31471201) sits alongside argenx's 4-arm Phase 2a IV MuSK agonist trial ARGX-119 (NCT06441682, N=60 actual enrolled, terminated on interim futility with unposted results and no human NMJ histology/PD; establishes regimen-specific futility in unstratified ALS without falsifying all NMJ biology).",
+    "confounders_human_models_and_preprint_boundaries": "Human extraocular muscles show partial remodeling rather than complete immunity (Liu 2013 PMID:23468993: 23 EOM and 10 limb samples from 7 ALS donors with S100B altered in both; Behzadi 2023 PMID:37200039 global-layer myofiber shifts), and static NMJ staining misses dynamic remodeling (Martineau 2018 PMID:30320556: 13/19 tracked arbors both lost and gained junctions; Sleutjes 2026 PMID:42434198 human CMAP-scan motor-unit number estimation showing MUNE decline preceding functional loss). Whole-EOM comparisons remain confounded by intrinsic oculomotor neuron resilience (Allodi 2019 PMID:31080111 mouse ESC-derived oculomotor neurons), developmental EOM NMJ anatomy (Vemula 2024 PMID:38767908), and perisynaptic Schwann-cell muscarinic signaling (Tremblay 2026 PMID:42095090 in SOD1G37R mice). Human PSC-derived NMJ co-culture platforms (peer-reviewed Ting 2025 PMID:39863573 showing motor-neuron dominance in isogenic SOD1 cultures; Chen 2024 PMID:38260655, DOI:10.1101/2024.01.11.575304, eLife Reviewed Preprint v1 with no Version of Record as of Dec 2026) support functional readouts, motivating matched human spinal-MN plus limb-muscle sister-branch or randomized transfer pilots with medium-only, within-arbor sibling-redistribution, and nerve-evoked versus direct-muscle controls."
+  },
+  "citations_verified": [
+    {
+      "pmid": "20007902",
+      "first_author": "Williams AH",
+      "year": 2009,
+      "journal": "Science",
+      "title": "MicroRNA-206 delays ALS progression and promotes regeneration of neuromuscular synapses in mice.",
+      "doi": "10.1126/science.1181046",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "23468993",
+      "first_author": "Liu JX",
+      "year": 2013,
+      "journal": "PLoS One",
+      "title": "Distinct changes in synaptic protein composition at neuromuscular junctions of extraocular muscles versus limb muscles of ALS donors.",
+      "doi": "10.1371/journal.pone.0057473",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "29460776",
+      "first_author": "Cantor S",
+      "year": 2018,
+      "journal": "Elife",
+      "title": "Preserving neuromuscular synapses in ALS by stimulating MuSK with a therapeutic agonist antibody.",
+      "doi": "10.7554/eLife.34375",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "29773756",
+      "first_author": "Maimon R",
+      "year": 2018,
+      "journal": "J Neurosci",
+      "title": "miR126-5p Downregulation Facilitates Axon Degeneration and NMJ Disruption via a Non-Cell-Autonomous Mechanism in ALS.",
+      "doi": "10.1523/JNEUROSCI.3037-17.2018",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "30320556",
+      "first_author": "Martineau É",
+      "year": 2018,
+      "journal": "Elife",
+      "title": "Dynamic neuromuscular remodeling precedes motor-unit loss in a mouse model of ALS.",
+      "doi": "10.7554/eLife.41973",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "30528255",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "journal": "Neurobiol Dis",
+      "title": "Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS.",
+      "doi": "10.1016/j.nbd.2018.12.002",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "31080111",
+      "first_author": "Allodi I",
+      "year": 2019,
+      "journal": "Stem Cell Reports",
+      "title": "Modeling Motor Neuron Resilience in ALS Using Stem Cells.",
+      "doi": "10.1016/j.stemcr.2019.04.009",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "31471201",
+      "first_author": "Sengupta-Ghosh A",
+      "year": 2019,
+      "journal": "Neurobiol Dis",
+      "title": "Corrigendum to \"Muscle specific kinase (MuSK) activation preserves neuromuscular junctions in the diaphragm but is not sufficient to provide a functional benefit in the SOD1G93A mouse model of ALS\" Neurobiology of Disease 124 (2019) 340-352.",
+      "doi": "10.1016/j.nbd.2019.104558",
+      "is_preprint": false,
+      "is_corrigendum": true,
+      "retracted": false
+    },
+    {
+      "pmid": "37200039",
+      "first_author": "Behzadi A",
+      "year": 2023,
+      "journal": "Invest Ophthalmol Vis Sci",
+      "title": "Myofiber Type Shift in Extraocular Muscles in Amyotrophic Lateral Sclerosis.",
+      "doi": "10.1167/iovs.64.5.15",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "38260655",
+      "first_author": "Chen D",
+      "year": 2024,
+      "journal": "bioRxiv",
+      "title": "Scalable, optically-responsive human neuromuscular junction model reveals convergent mechanisms of synaptic dysfunction in familial ALS.",
+      "doi": "10.1101/2024.01.11.575304",
+      "is_preprint": true,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "38661532",
+      "first_author": "Li A",
+      "year": 2024,
+      "journal": "Elife",
+      "title": "Distinct transcriptomic profile of satellite cells contributes to preservation of neuromuscular junctions in extraocular muscles of ALS mice.",
+      "doi": "10.7554/eLife.92644",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "38767908",
+      "first_author": "Vemula S",
+      "year": 2024,
+      "journal": "Invest Ophthalmol Vis Sci",
+      "title": "Neuromuscular Junction Development Differs Between Extraocular and Skeletal Muscles and Between Different Extraocular Muscles.",
+      "doi": "10.1167/iovs.65.5.28",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "39863573",
+      "first_author": "Ting HC",
+      "year": 2025,
+      "journal": "Cell Death Discov",
+      "title": "Rapid iPSC-derived neuromuscular junction model uncovers motor neuron dominance in amyotrophic lateral sclerosis cytopathy.",
+      "doi": "10.1038/s41420-025-02302-5",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "41044342",
+      "first_author": "Ionescu A",
+      "year": 2025,
+      "journal": "Nat Neurosci",
+      "title": "Muscle-derived miR-126 regulates TDP-43 axonal local synthesis and NMJ integrity in ALS models.",
+      "doi": "10.1038/s41593-025-02062-6",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "41831802",
+      "first_author": "Li A",
+      "year": 2026,
+      "journal": "Free Radic Biol Med",
+      "title": "Aldh3a1-mediated detoxification of reactive aldehydes contributes to distinct muscle responses to amyotrophic lateral sclerosis progression.",
+      "doi": "10.1016/j.freeradbiomed.2026.03.037",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42095090",
+      "first_author": "Tremblay E",
+      "year": 2026,
+      "journal": "iScience",
+      "title": "Neuromuscular junction innervation and motor function are preserved by restoring muscarinic signaling in perisynaptic glia in ALS.",
+      "doi": "10.1016/j.isci.2026.115565",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42434198",
+      "first_author": "Sleutjes BTHM",
+      "year": 2026,
+      "journal": "Clin Neurophysiol Pract",
+      "title": "Quantifying motor unit loss prior to functional impairment in muscles affected by amyotrophic lateral sclerosis.",
+      "doi": "10.1016/j.cnp.2026.06.012",
+      "is_preprint": false,
+      "is_corrigendum": false,
+      "retracted": false
+    }
+  ]
+}

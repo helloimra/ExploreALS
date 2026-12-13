@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
+    expandedUpdReleases['v2.10.3'] = true;
     expandedUpdReleases['v2.10.2'] = true;
-    expandedUpdReleases['v2.10.1'] = true;
   }
 }
 initDefaultExpandedReleases();
