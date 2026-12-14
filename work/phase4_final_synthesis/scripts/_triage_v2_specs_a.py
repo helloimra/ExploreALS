@@ -32,7 +32,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("ALS GWAS (p.V58L)", "P=2.65e-11 (beta=+0.418, N=69,810)"),
             ("Ultra-Rare pLoF Burden", "OR=7.17 (P=0.00169, Hop 2026)"),
             ("AAV Coding Payload", "768 bp CDS (fits CpG-free ssAAV)"),
-            ("Human Constraint", "gnomAD v4.1 LOEUF 1.453 (het-tolerant)"),
+            ("Human Constraint", "gnomAD v4.1.1 LOEUF 1.449 (het-tolerant)"),
         ],
         "proves_bullets": [
             ("Concordant GWAS & Rare Loss-of-Function Genetics", "European GWAS signal rs75087725 (p.V58L; PMID:34873335) aligns directionally with Hop 2026 ultra-rare pLoF enrichment (OR=7.17; PMID:41917433) and three-region NYGC CNS RNA loss (-0.35 to -0.46 log2)."),
@@ -101,7 +101,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "proves_bullets": [
             ("Published Cortical ASO Rescue & Proteomics", "Guo 2026 (PMID:42234776) demonstrated 2'-MOE ASO splice rescue and partial Kalirin protein and burst-firing recovery in cortical iNeurons alongside C9-FTLD protein loss (-0.555, FDR=0.0398; PMID:41256508)."),
-            ("Strong Splicing Magnitude & Clean Window #1", "Brown (dPSI=+0.495) and Ma (dPSI=0.831) show deep Intron-53 mis-splicing on constrained KALRN (LOEUF 0.231), while public Window #1 clears off-target and eCLIP screens."),
+            ("Strong Splicing Magnitude & Clean Window #1", "Brown (dPSI=+0.495) and Ma (dPSI=0.831) show deep Intron-53 mis-splicing on constrained KALRN (gnomAD v4.1.1 LOEUF 0.241), while public Window #1 clears off-target and eCLIP screens."),
         ],
         "disproves_bullets": [
             ("Low Spinal Cord Expression & Null GWAS", "GTEx v10 cervical cord expression is 1.04 TPM (14.9x below BA9 cortex), and rs2173852 (AF=17.6%) shows zero ALS GWAS credible sets across 40 Open Targets v4 studies."),
@@ -211,7 +211,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("High Control Baseline & Astrocyte Cassette Overlap", "The annotated cassette appears in 34.0% of non-TDP-43 NYGC libraries and healthy orbitofrontal cortex astrocytes (Zenodo 20301473), requiring a primary human astrocyte bystander counter-screen."),
-            ("Recessive Constraint, Neuron Survival & Null DIA", "Heterozygous pLoF is tolerated (LOEUF 1.192), Spillman C9-FTD DIA is null (p=0.28-0.84), and i3Neuron CRISPRi TRAPPC12 knockdown impairs survival (-3.64), mandating canonical preservation."),
+            ("Recessive Constraint, Neuron Survival & Null DIA", "Heterozygous pLoF is tolerated (gnomAD v4.1.1 LOEUF 1.091), Spillman C9-FTD DIA is null (p=0.28-0.84), and i3Neuron CRISPRi TRAPPC12 knockdown impairs survival (-3.64), mandating canonical preservation."),
         ],
         "next_short": "Benchmark Pass-Clean 20-nt Window #3 against Window #1 in Bye sALS and WT iPSC-MNs plus primary human astrocytes, checking full-length immunoblot recovery, secondary CE shunting, and Golgi/ATG9A flux.",
     },
@@ -275,7 +275,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Unpublished Phase 2a & Missing Sporadic CSF Assay", "NCT04993755 lacks peer-reviewed publication as of Dec 2026 (randomized ALSFRS-R -7.2 vs -6.7), cortical L1HS/HERV-K forms a unimodal continuum (dip p=0.62-0.99), and no validated ALS CSF ORF1p/L1HS enrichment assay exists."),
-            ("dsRNA Bypass, Kinase Gap & cART Precedent", "TPN-101 blocks ORF2p cDNA rather than Pol II dsRNA-TYK2 signaling (PMID:41832177), post-mitotic MN triphosphorylation is unmeasured, and unstratified HIV cART trials (LIGHTHOUSE II, NIH cART) failed."),
+            ("dsRNA Bypass, Kinase Gap & cART Precedent", "TPN-101 blocks ORF2p cDNA rather than Pol II dsRNA-TYK2 signaling (PMID:41832177), post-mitotic MN triphosphorylation is unmeasured, and unstratified HIV cART trials (LIGHTHOUSE II, NIH cART) failed. Separately, Lee 2026 (Brain, PMID:41830063) knocked down an overexpressed HML-2 Env transgene in transgenic mice, a circular paradigm that does not establish endogenous sporadic ALS HERV-K causality."),
         ],
         "next_short": "Publish peer-reviewed NCT04993755 outcomes, verify human iPSC-MN TPN-101-TP phosphorylation by LC-MS/MS, and validate CSF ORF1p/L1HS stratification for HEALEY sporadic ALS-TE enrollment.",
     },
@@ -307,13 +307,13 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "bluf": "Rare DNAJC7 loss-of-function variants establish exome-wide ALS risk (OR=2.87, P=2.22e-8) and uncouple Hsp70 ATPase activation via E425K (PMID:41531269), fitting CpG-free ssAAV restoration. With sporadic single-MN proteomics null (Guise q=0.797) and non-carrier tissue elevated in one study (PMID:42362484), non-carrier TDP-43 rescue and J-domain stoichiometry titration are decisive.",
         "kpis": [
             ("Exome-Wide ALS LoF", "Gene P=8.77e-8 (OR=2.87, Hop 2026)"),
-            ("Human Constraint", "gnomAD v4.1 pLI 1.000 · LOEUF 0.389"),
+            ("Human Constraint", "gnomAD v4.1.1 pLI 1.000 · LOEUF 0.396"),
             ("AAV Coding Payload", "1,485 bp CDS (~3.09 kb CpG-free ssAAV)"),
             ("Sporadic Single-MN MS", "Null (Guise q=0.797; rho=-0.02)"),
         ],
         "proves_bullets": [
             ("Exome-Wide Rare LoF & NMR Mechanistic Proof", "Hop 2026 (17,919 cases; PMID:41917433) confirmed exome-wide ALS LoF burden (singleton high-impact OR=7.61), while NMR proved ALS variant E425K uncouples Hsp70 ATPase relay while keeping TPR holdase binding (PMID:41531269)."),
-            ("Tight Constraint, ssAAV Tractability & Spatial Trend", "Strong LoF constraint (LOEUF 0.389) and non-essential dividing-line profile pair with a compact 1,485-bp CDS fitting CpG-free ssAAV and nominal Barretto M1 Layer-5 Visium decline (-0.163, perm p=0.020)."),
+            ("Tight Constraint, ssAAV Tractability & Spatial Trend", "Strong LoF constraint (gnomAD v4.1.1 LOEUF 0.396) and non-essential dividing-line profile pair with a compact 1,485-bp CDS fitting CpG-free ssAAV and nominal Barretto M1 Layer-5 Visium decline (-0.163, perm p=0.020)."),
         ],
         "disproves_bullets": [
             ("Null Sporadic Single-MN Protein & Non-Carrier Rise", "Guise single-MN proteomics (q=0.797), NYGC bulk RNA (FDR=0.45), and Ruf TDP-43-low nuclei (p=0.555) are null, while Nakayama 2026 reported elevated DNAJC7 in non-mutated ALS tissue (PMID:42362484)."),
@@ -325,9 +325,9 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "status": "Partial · Long-Read & Paralog Gate",
         "tone": "gate",
         "hyp_short": "Tightly constrained WAVE regulatory complex subunit CYFIP2 (pLI 1.00, dominant DEE65) governs dendritic and axonal actin remodeling and suffers severe TDP-43 translational collapse.",
-        "bluf": "CYFIP2 combines extreme genetic constraint (LOEUF 0.274, missense Z 6.94) with deep TDP-43 Ribo-seq collapse (-1.37 log2FC), independent iNeuron and FTLD-TDP cortical protein loss, and lumbar ventral-horn Visium depletion (q=0.0083). NMD-blocked Intron-19 long-read mapping must test whether reciprocal CYFIP1 upregulation (+0.93 log2FC) buffers synaptic recovery within DEE65 dosage limits.",
+        "bluf": "CYFIP2 combines extreme genetic constraint (gnomAD v4.1.1 LOEUF 0.249, missense Z 8.30) with deep TDP-43 Ribo-seq collapse (-1.37 log2FC), independent iNeuron and FTLD-TDP cortical protein loss, and lumbar ventral-horn Visium depletion (q=0.0083). NMD-blocked Intron-19 long-read mapping must test whether reciprocal CYFIP1 upregulation (+0.93 log2FC) buffers synaptic recovery within DEE65 dosage limits.",
         "kpis": [
-            ("Human Constraint", "LOEUF 0.274 · mis Z 6.94 (DEE65)"),
+            ("Human Constraint", "LOEUF 0.249 · mis Z 8.30 (DEE65)"),
             ("i3Neuron Ribo-seq", "-1.374 log2FC (adj. p=1.68e-14)"),
             ("Lumbar VH Visium", "-0.719 (q=0.0083; -0.345 neur-adj)"),
             ("Reciprocal CYFIP1", "+0.929 iN · +0.264 FTLD cortex"),
@@ -354,7 +354,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Human vs Mouse Pocket", "4/15 active-site residues diverge"),
         ],
         "proves_bullets": [
-            ("Spinal Glial Elevation, LoF Tolerance & Structures", "Covariate-adjusted NYGC spinal ALS-Glia elevates CGAS (+0.478, adj. p=1.69e-6) on a LoF-tolerant gene (LOEUF 1.529, 0 common pocket SNPs) with 1.25-2.41 Å crystal structures (PDB 9MDC, 9C8T, 6MJW)."),
+            ("Spinal Glial Elevation, LoF Tolerance & Structures", "Covariate-adjusted NYGC spinal ALS-Glia elevates CGAS (+0.478, adj. p=1.69e-6) on a LoF-tolerant gene (gnomAD v4.1.1 LOEUF 1.231, 0 common pocket SNPs) with 1.25-2.41 Å crystal structures (PDB 9MDC, 9C8T, 6MJW)."),
             ("Preclinical TDP-43/C9 Rescue Precedents", "TDP-43 mtDNA-cGAS-STING signaling (PMID:33031745) and mouse-active brain-penetrant tool TDI-6570 (PMID:41809005, preprint) rescued TDP-43 Q331K splicing and microglia-MN co-cultures."),
         ],
         "disproves_bullets": [
@@ -367,7 +367,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "status": "High Risk · Poison-Exon & eCLIP",
         "tone": "risk",
         "hyp_short": "Glycolytic gatekeeper PFKP partitions neuronal glucose between ATP production and antioxidant pentose phosphate flux, harboring a TDP-43-responsive GENCODE NMD poison exon.",
-        "bluf": "This PFKP event is an endogenous GENCODE NMD poison exon (ENSE00004576209) with >10% baseline inclusion in control human CNS (PMID:41332610, preprint). Low genetic constraint (LOEUF 1.286), higher bulk ALS mRNA (+0.42), flat spinal Visium, neuronal redox-shunt liability (PMID:19448625), and native TARDBP eCLIP overlap on Window #1 constrain priority.",
+        "bluf": "This PFKP event is an endogenous GENCODE NMD poison exon (ENSE00004576209) with >10% baseline inclusion in control human CNS (PMID:41332610, preprint). Low genetic constraint (LOEUF 1.264), higher bulk ALS mRNA (+0.42), flat spinal Visium, neuronal redox-shunt liability (PMID:19448625), and native TARDBP eCLIP overlap on Window #1 constrain priority.",
         "kpis": [
             ("Control CNS Baseline", ">10% inclusion in 1,945 NYGC ctrls"),
             ("i3Neuron Ribo-seq", "-1.865 log2FC (adj. p=3.12e-5)"),
@@ -380,7 +380,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Endogenous Control Poison Exon & Native TARDBP eCLIP", "ENSE00004576209 shows >10% baseline inclusion in non-neurological CNS controls (PMID:41332610), and Window #1 overlaps a native TARDBP repressor eCLIP site requiring a wild-type bystander counter-screen."),
-            ("Opposite Bulk RNA, Low Constraint & Redox Shunt Risk", "NYGC bulk RNA rises across all 3 CNS regions (+0.23 to +0.42), Visium is flat (BH=0.635), LOEUF is 1.286 with PFKM/PFKL redundancy, and boosting glycolysis risks draining neuronal PPP NADPH/GSH defense."),
+            ("Opposite Bulk RNA, Low Constraint & Redox Shunt Risk", "NYGC bulk RNA rises across all 3 CNS regions (+0.23 to +0.42), Visium is flat (BH=0.635), LOEUF is 1.264 with PFKM/PFKL redundancy, and boosting glycolysis risks draining neuronal PPP NADPH/GSH defense."),
         ],
         "next_short": "Test 5-meC Window #1 in TDP-43-KD and wild-type human iPSC-MNs under oxidative stress measuring bystander derepression, synaptosomal ATP versus PPP NADPH/GSH balance, and spinal alpha-MN ISH.",
     },
@@ -513,7 +513,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
     "EALS-044": {
         "status": "Biomarker · Conditional Stop-Rule Watch",
         "tone": "gate",
-        "hyp_short": "Paralogous non-catalytic Kv4 auxiliary subunit DPP10 (LOEUF 0.378) co-depletes with DPP6 in Emory CSF DIA and primary motor-cortex excitatory neurons.",
+        "hyp_short": "Paralogous non-catalytic Kv4 auxiliary subunit DPP10 (LOEUF 0.365) co-depletes with DPP6 in Emory CSF DIA and primary motor-cortex excitatory neurons.",
         "bluf": "DPP10 ranks #3 for CSF AQUA PRM-MS bridging under a conditional stop-rule watch matching DPP6. Nominal depletion in Emory DIA (-0.23, p=0.011) and MGH asymptomatic carriers (-0.20, p=0.0079) contrasts with 0 of 3 UK CSF cohorts, absence in NEALS PXD035026, null Emory TMT (p=0.649), and null SomaScan.",
         "kpis": [
             ("Emory CSF DIA", "-0.23 batched (p=0.011; unbatched -0.32)"),
@@ -527,7 +527,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Zero UK Replication, Missing NEALS & Null TMT/SomaScan", "DPP10 is 0 of 3 across UK AMBRoSIA/Oxford CSF cohorts (p=0.12-0.90), undetected in NEALS PXD035026, null in overlapping Emory TMTpro (p=0.649/0.991), and null in Dergai SomaScan (adj. p=0.94-0.99)."),
-            ("Non-Catalytic Sequence & Tight LoF Constraint", "Canonical Q8N608 substitutes Ser with Gly651 (non-catalytic) and carries strict LoF intolerance (pLI 1.000, LOEUF 0.378), confining DPP10 to a companion biomarker stop-rule watch."),
+            ("Non-Catalytic Sequence & Tight LoF Constraint", "Canonical Q8N608 substitutes Ser with Gly651 (non-catalytic) and carries strict LoF intolerance (pLI 1.000, LOEUF 0.365), confining DPP10 to a companion biomarker stop-rule watch."),
         ],
         "next_short": "Co-quantify CSF DPP10 with DPP6 via heavy-isotope AQUA PRM-MS in balanced longitudinal ALS versus mimic cohorts; demote from Candidate Biomarker if sporadic ALS fails separation.",
     },
@@ -547,9 +547,9 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Spinal Motor-Neuron Ser3 Hyperphosphorylation", "Jagaraj 2026 (PMID:41804798) demonstrated elevated LIMK1-driven pSer3-CFL1 (inactivation) in postmortem sporadic ALS spinal motor neurons promoting TDP-43 aggregation."),
         ],
         "disproves_bullets": [
-            ("Pan-Essentiality & Failed Upstream ROCK Trials", "DepMap Chronos (-1.35) and LoF constraint (pLI 0.990, LOEUF 0.408) bar CFL1 inhibition, while upstream ROCK inhibitor fasudil failed Phase 2a ROCK-ALS (PMID:39424560)."),
-            ("Lysis Sensitivity & Platform Discordance", "Dergai SomaScan CSF (adj. p=0.19-0.77) and NEALS PXD035026 (p=0.322) are null, Bellvitge 1-peptide inverts (-3.35), and Oxford Dellar 2024 paralog-ambiguous CFL1;CFL2 tracks cytosolic lysis (rho=+0.685)."),
+            ("Pan-Essentiality & Failed Upstream ROCK Trials", "DepMap Chronos (-1.35) and LoF constraint (gnomAD v4.1.1 pLI 0.993, LOEUF 0.387) bar CFL1 inhibition, while upstream ROCK inhibitor fasudil failed Phase 2a ROCK-ALS (PMID:39424560)."),
+            ("Lysis Sensitivity, PD Plasma EV Overlap & Platform Discordance", "Dergai SomaScan CSF (adj. p=0.19-0.77) and NEALS PXD035026 (p=0.322) are null, Bellvitge 1-peptide inverts (-3.35), and Oxford Dellar 2024 paralog-ambiguous CFL1;CFL2 tracks cytosolic lysis (rho=+0.685). Chandran 2026 (Ann Neurol, PMID:42677823) reported plasma EV (L1CAM+-enriched) CFL1 elevates specifically in Parkinson's disease (AUC 0.87 vs controls, 0.914 vs PSP; distinct matrix from total CSF PRM-MS), mandating a PD/synucleinopathy counter-screen."),
         ],
-        "next_short": "Enforce atraumatic-LP erythrocyte/platelet QC (HBB/CA1/PRDX2/PF4) and run phosphatase-stabilized pSer3-CFL1 versus total CFL1 AQUA PRM-MS testing incremental variance beyond NfL and pNfH.",
+        "next_short": "Enforce atraumatic-LP erythrocyte/platelet QC (HBB/CA1/PRDX2/PF4) and run phosphatase-stabilized pSer3-CFL1 versus total CFL1 AQUA PRM-MS with a Parkinson's/synucleinopathy counter-screen (PMID:42677823) testing incremental variance beyond NfL and pNfH.",
     },
 }

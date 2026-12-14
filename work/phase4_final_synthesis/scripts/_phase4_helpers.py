@@ -83,6 +83,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "C018": "IV C1q Ph2a NCT04569435 · Ph3 Ocular Fab ANX007",
     "C019": "Oral Baricitinib Excluded (PK/VTE) · Brain-Penetrant JAK1/TYK2 (BHV-8000 PD-Only, 0 ALS Trials as of Dec 2026)",
     "C020": "Ph2a C9 PD+ / NfL+ · VRG50635 Halted (Pulsed Untested)",
+    "C021": "Exploratory Bulbar Ph2 Completed (NCT05508074, PMID:43152665; CSF PK Unmeasured)",
     "S02": "Discontinued (Ph2/3 Unreported)",
     "DN-14": "N=8 ALS Single-Dose Ph1b Done (ACTRN12622000927729)",
     "DN-17": "1 Combo Ph2 (NAC+EH301 NCT07414212)",

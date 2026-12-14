@@ -46,7 +46,7 @@ V2110_LIVING_UPDATES: list[dict[str, str]] = [
         "headline": "ATG4B Moved to Tier 3, Evidence-First Ordering & SARM1 Modality Decoupling",
         "prior_state_or_assumption": (
             "EALS-034 (ATG4B) sat in Tier 2 under Retention-Gate Watch without human ALS genetics or "
-            "human neuronal SSO rescue; portfolio_sort_key placed unweighted hurdle count ahead of "
+            "human neuronal SSO rescue; within-tier sorting placed unweighted hurdle count ahead of "
             "evidence basis; EALS-030 grouped SARM1 biology with unproven non-covalent T-lock chemistry."
         ),
         "new_evidence_or_revision": (
@@ -55,7 +55,7 @@ V2110_LIVING_UPDATES: list[dict[str, str]] = [
             "ASO rescue, 4 hurdles) from Tier 2 to Tier 3 aligns Tier 2 (5 leads: UNC13A, SARM1, STMN2, "
             "KCNQ2, Aldesleukin) on human genetics, human neuronal rescue, or randomized Phase 2b survival "
             "data while preserving EALS-034's full monograph alongside EALS-037 (CELF5). Reordering "
-            "portfolio_sort_key to evaluate evidence basis ahead of unweighted hurdle count groups all 5 "
+            "within-tier sorting to evaluate evidence basis ahead of unweighted hurdle count groups all 5 "
             "genetically validated Tier 3 targets (SCFD1, CFAP410, YKT6, DNAJC7, TBK1) together "
             "and elevates Phase 2a C9orf72-ALS PD-positive EALS-020 (Apilimod, NCT05163886, PMID:38606777) "
             "to the top of Tier 4 ahead of nutraceuticals while keeping Tier 3 and Tier 4 labeled as "

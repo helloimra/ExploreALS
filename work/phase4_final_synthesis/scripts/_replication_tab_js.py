@@ -50,23 +50,32 @@ function renderRepDag(){
 
 function renderRepOverlap(){
   const tb = document.getElementById('rep-overlap-tbody');
-  if(!tb || typeof DATA_OVERLAP === 'undefined') return;
+  const cards = document.getElementById('rep-overlap-cards');
+  if((!tb && !cards) || typeof DATA_OVERLAP === 'undefined') return;
   const dsSet = new Set((typeof DATA_DATASETS !== 'undefined' ? DATA_DATASETS : []).map(x => x.id));
-  tb.innerHTML = DATA_OVERLAP.map(o => {
-    const dsPills = o.ds.split(';').map(x => x.trim()).filter(Boolean).map(d => {
-      const base = d.split(':')[0];
-      if(dsSet.has(base)){
-        return `<button type="button" data-open-rep-ds="${esc(base)}" class="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--link)] hover:underline font-mono text-xs cursor-pointer">${esc(d)}</button>`;
-      }
-      const cleanExt = d.replace(/^EXT:/, '').replace(/_/g, ' ');
-      return `<span class="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(cleanExt, '')}</span>`;
-    }).join('');
-    return `<tr class="align-top">
-      <td class="py-2 px-2"><div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div><div class="mt-1 flex flex-wrap items-center gap-1">${dsPills}</div></td>
+  const buildPills = o => o.ds.split(';').map(x => x.trim()).filter(Boolean).map(d => {
+    const base = d.split(':')[0];
+    if(dsSet.has(base)){
+      return `<button type="button" data-open-rep-ds="${esc(base)}" class="inline-flex items-center gap-1 min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--link)] hover:underline font-mono text-xs cursor-pointer">${esc(d)}</button>`;
+    }
+    const cleanExt = d.replace(/^EXT:/, '').replace(/_/g, ' ');
+    return `<span class="inline-flex items-center gap-1 min-h-[24px] px-1.5 py-0.5 rounded border border-[var(--card-border)] bg-[var(--background)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(cleanExt, '')}</span>`;
+  }).join('');
+  if(tb){
+    tb.innerHTML = DATA_OVERLAP.map(o => `<tr class="align-top">
+      <td class="py-2 px-2"><div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div><div class="mt-1 flex flex-wrap items-center gap-1">${buildPills(o)}</div></td>
       <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed">${esc(o.rule)}</td>
       <td class="py-2 px-2 font-mono text-xs text-[var(--foreground)] leading-relaxed">${esc(o.formula)}</td>
-    </tr>`;
-  }).join('');
+    </tr>`).join('');
+  }
+  if(cards){
+    cards.innerHTML = DATA_OVERLAP.map(o => `<article class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+      <div class="font-semibold text-[var(--foreground)]">${esc(o.name)}</div>
+      <div class="flex flex-wrap items-center gap-1">${buildPills(o)}</div>
+      <div class="text-[var(--muted-foreground)] leading-relaxed"><span class="font-mono font-semibold text-[var(--foreground)]">Rule:</span> ${esc(o.rule)}</div>
+      <div class="font-mono text-xs text-[var(--foreground)] leading-relaxed break-words"><span class="text-[var(--muted-foreground)]">Model:</span> ${esc(o.formula)}</div>
+    </article>`).join('');
+  }
 }
 
 function getRepFilterDefs(mode){

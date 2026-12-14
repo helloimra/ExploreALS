@@ -1,4 +1,4 @@
-"""Flagship Reproducer #8: EALS-007 — IL1RL1 / sST2 Decoy Suppression (Tier 3 Deep-Dive, Act #22 / Bio #13)."""
+"""Flagship Reproducer #8: EALS-007 — IL1RL1 / sST2 Decoy Suppression (Tier 3 Discovery Monograph)."""
 from __future__ import annotations
 
 import sys

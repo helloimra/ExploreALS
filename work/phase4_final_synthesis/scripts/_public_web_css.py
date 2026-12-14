@@ -168,10 +168,11 @@ svg { display: block; vertical-align: middle; }
 @media (prefers-reduced-motion: reduce) {
   #reading-progress { display: none; }
 }
-.sec-toc { scroll-target-group: auto; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.45rem 0.65rem; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sec-toc { scroll-target-group: auto; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.4rem 0.55rem; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.06); flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (min-width: 768px) { .sec-toc { flex-wrap: wrap; overflow-x: visible; } }
 @media (min-width: 1024px) { .sec-toc { position: sticky; top: 0; z-index: 15; box-shadow: 0 -10px 0 0 var(--background), 0 1px 2px 0 rgba(0,0,0,0.06); } }
-.sec-toc a { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 0.25rem; border: 1px solid var(--border); color: var(--link); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.sec-toc a { display: inline-block; padding: 0.12rem 0.36rem; border-radius: 0.25rem; border: 1px solid var(--border); color: var(--link); text-decoration: none; white-space: nowrap; flex-shrink: 0; font-size: 0.72rem; }
+@media print { body header, body aside, body .sec-toc, body .auto-hide-bar, body [data-print-page], body .no-print { display: none; } body { padding: 0; background: #fff; color: #000; } }
 .sec-toc a:hover { border-color: var(--primary); }
 .sec-toc a:is(:target-current, .target-current) { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .auto-hide-bar { transition: transform 180ms ease; }
@@ -288,7 +289,7 @@ def _esc_sel(cls: str) -> str:
 def _rule_for_base(b: str) -> tuple[int, str, str]:
     """Return (priority_order, suffix_selector, declarations) or raise ValueError."""
     static_map: dict[str, tuple[int, str]] = {
-        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "tr-table-cap": (1, ""), "tr-detail-cap": (1, ""), "upd-hit": (1, ""), "sr-only": (1, ""), "sr-skip": (1, ""),
+        "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "no-print": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "tr-table-cap": (1, ""), "tr-detail-cap": (1, ""), "upd-hit": (1, ""), "sr-only": (1, ""), "sr-skip": (1, ""),
         "upd-rel-grp": (1, ""), "upd-rel-hdr": (1, ""), "upd-rel-tri": (1, ""), "upd-rel-ver": (1, ""), "upd-rel-cnt": (1, ""), "upd-entry-list": (1, ""), "upd-entry-btn": (1, ""), "upd-entry-meta": (1, ""),
         "sec-toc": (1, ""), "auto-hide-bar": (1, ""), "sl-trunc": (1, ""), "tbl-region": (1, ""), "mwg-tip": (1, ""), "mwg-tip-inner": (1, ""), "mwg-hc": (1, ""), "mwg-pop": (1, ""), "target-current": (1, ""), "truncated": (1, ""), "r5-prose": (1, ""), "r5-audit": (1, ""), "r5-sum": (1, ""), "r5-tri": (1, ""), "r5-card": (1, ""), "r5-kpi-val": (1, ""), "prose-body": (1, ""), "kpi-val": (1, ""), "audit-drawer": (1, ""), "audit-sum": (1, ""), "audit-tri": (1, ""), "cq-pane": (1, ""), "cq-2": (1, ""), "cq-2-wide": (1, ""), "cq-3": (1, ""), "cq-4": (1, ""), "cq-6": (1, ""), "cq-date-3": (1, ""),
         "antialiased": (5, "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale"),
@@ -316,7 +317,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "w-full": (24, "width:100%"), "w-auto": (24, "width:auto"), "h-auto": (24, "height:auto"),
         "min-w-0": (25, "min-width:0px"), "min-h-0": (25, "min-height:0px"),
         "max-w-full": (26, "max-width:100%"), "max-w-[70ch]": (26, "max-width:70ch"), "max-w-[1440px]": (26, "max-width:1440px"), "max-w-[560px]": (26, "max-width:560px"), "max-w-[260px]": (26, "max-width:260px"), "max-w-[220px]": (26, "max-width:220px"), "max-w-[165px]": (26, "max-width:165px"),
-        "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"),
+        "min-w-[140px]": (26, "min-width:140px"), "min-w-[180px]": (26, "min-width:180px"), "min-w-[200px]": (26, "min-width:200px"), "min-w-[220px]": (26, "min-width:220px"), "min-w-[380px]": (26, "min-width:380px"), "min-w-[440px]": (26, "min-width:440px"), "min-w-[520px]": (26, "min-width:520px"),
         "min-h-[24px]": (26, "min-height:24px"), "min-h-[520px]": (26, "min-height:520px"),
         "max-h-[290px]": (26, "max-height:290px"), "max-h-[420px]": (26, "max-height:420px"), "max-h-none": (27, "max-height:none"),
         "max-h-[68vh]": (26, "max-height:68vh;max-height:68dvh"), "max-h-[74vh]": (26, "max-height:74vh;max-height:74dvh"), "max-h-[78vh]": (26, "max-height:78vh;max-height:78dvh"),

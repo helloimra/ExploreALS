@@ -167,8 +167,19 @@ class TestAllosteryPKPD(unittest.TestCase):
             calibrate_bexi_mwc_to_empirical,
             compute_cd38_cadpr_dilution_and_audit_bound,
             hetero_octamer_tlock_inhibition,
+            sarm1_octamer_mwc_biphasic_schematic,
             sweep_sarm1_mwc_threshold_synergy,
         )
+
+        # Single-Kd 8-protomer MWC schematic: true baseline-referenced IC50 = 0.5 * y0, monotonic at L0=0
+        sch = sarm1_octamer_mwc_biphasic_schematic(l0=8.0, c_kr_over_kt=0.01, n_protomers=8)
+        self.assertAlmostEqual(sch["baseline_activity_y0"], 1.0 / 9.0, places=4)
+        self.assertAlmostEqual(sch["ic50_activity_over_baseline"], 0.5, places=3)
+        self.assertGreater(sch["peak_fold_activation"], 4.0)
+        self.assertGreater(sch["ic50_to_peak_dose_ratio"], 20.0)
+        sch_zero = sarm1_octamer_mwc_biphasic_schematic(l0=0.0, c_kr_over_kt=0.01, n_protomers=8)
+        self.assertEqual(sch_zero["peak_fold_activation"], 1.0)
+        self.assertAlmostEqual(sch_zero["true_ic50_conc_over_kr"], 1.0, places=3)
 
         cal = calibrate_bexi_mwc_to_empirical(target_ic50_over_peak_ratio=8.6, target_peak_fold=2.8, n_sites=6)
         self.assertLess(abs(cal["ic50_to_peak_dose_ratio"] - 8.6), 0.4)

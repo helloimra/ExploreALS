@@ -346,7 +346,7 @@ const GLOSSARY_RE = new RegExp(
     .sort((a,b) => b.length - a.length)
     .map(k => {
       const escK = k.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\\\' + ch) + (GLOSSARY_PLURAL_OK.has(k) ? 's?' : '');
-      return k === 'MR' ? '(?<!-)MR(?!-)' : (k === 'FANS' ? '(?<!Flecainide\\\\s)(?<!flecainide\\\\s)(?<!Flecainide\\\\s\\\\()(?<!flecainide\\\\s\\\\()FANS(?!\\\\s+(?:PMID:26844270|Park\\\\b))' : escK);
+      return k === 'MR' ? '(?<!-)MR(?!-)' : (k === 'CST' ? 'CST(?!-\\\\d)' : (k === 'FANS' ? '(?<!Flecainide\\\\s)(?<!flecainide\\\\s)(?<!Flecainide\\\\s\\\\()(?<!flecainide\\\\s\\\\()FANS(?!\\\\s+(?:PMID:26844270|Park\\\\b))' : escK));
     })
     .join('|') +
   ')(?![A-Za-z0-9_])',

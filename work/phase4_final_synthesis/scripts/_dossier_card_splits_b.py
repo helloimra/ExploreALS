@@ -169,11 +169,6 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Open-label Phase 2a LIGHTHOUSE safety/tolerability", "- Open-Label Phase 2a LIGHTHOUSE Safety: Open-label Phase 2a LIGHTHOUSE safety/tolerability"),
         ("35 completers), Bye 2025 nominal 2.5 uM", "35 completers).\n- Nominal Screen Readout & Cortical ALS-TE Biology: Bye 2025 nominal 2.5 uM"),
     ],
-    ("EALS-021", "verdict"): [
-        ("Excluded on low human plasma exposure", "- Low Human Plasma Exposure & Unresolved Bioavailability: Excluded on low human plasma exposure"),
-        ("protein binding; modeled Cu,brain", "protein binding).\n- Modeled Brain Exposure Gap & Target Biochemistry: Modeled Cu,brain"),
-        ("PMID:43036320) with flat human GDF15", "PMID:43036320.\n- Null Phase 2 Biomarkers & Cardiac/Fall Safety Signals: Flat human GDF15"),
-    ],
     ("EALS-021", "disproves"): [
         ("Chemical registry verification refuted", "- Chemical Registry & Reconstituted PPP1R15A Refutation: Chemical registry verification refuted"),
         ("PMID:38359044); in Phase 2 NCT05508074", "PMID:38359044).\n- Phase 2 Oral Plasma & Modeled Brain Exposure Gap: In Phase 2 NCT05508074"),

@@ -1,4 +1,4 @@
-"""Flagship Reproducer #2: EALS-002 — STMN2 Cryptic-Exon-2a Steric SSO (Tier 2, Act #2 / Bio #2)."""
+"""Flagship Reproducer #2: EALS-002 — STMN2 Cryptic-Exon-2a Steric SSO (Tier 2 #2, Keep Core)."""
 from __future__ import annotations
 
 import sys

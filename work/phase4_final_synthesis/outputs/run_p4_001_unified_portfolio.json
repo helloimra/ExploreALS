@@ -7,36 +7,36 @@
     "PHASE3B_DENOVO_19": 19
   },
   "counts_by_decision": {
-    "KEEP_CORE": 4,
-    "KEEP_EXPLORATORY_UNPROVEN": 31,
+    "KEEP_CORE": 3,
+    "KEEP_EXPLORATORY_UNPROVEN": 33,
     "RECLASSIFY_BENCHMARK_OR_BIOMARKER": 7,
-    "DROP": 16
+    "DROP": 15
   },
   "counts_by_scientific_tier": {
     "TIER_2_FOCUSED_GATE_FIRST": 5,
     "TIER_3_EXPLORATORY_DISCOVERY": 21,
-    "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 8,
+    "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 9,
     "COMPANION_PROTOCOL_ONLY": 1,
     "BIOMARKER_BENCHMARK_ONLY": 7,
-    "DROPPED_FALSIFIED_EXCLUDED": 16
+    "DROPPED_FALSIFIED_EXCLUDED": 15
   },
   "counts_by_epistemic_state": {
-    "SUPPORTED": 4,
-    "UNPROVEN_UNTESTED": 31,
+    "SUPPORTED": 3,
+    "UNPROVEN_UNTESTED": 33,
     "ESTABLISHED_BENCHMARK": 3,
     "CANDIDATE_BIOMARKER": 4,
     "FALSIFIED_CLINICAL": 6,
-    "FALSIFIED_PK_SAFETY": 6,
+    "FALSIFIED_PK_SAFETY": 5,
     "DEPRIORITIZED_TESTED_REGIMEN": 4
   },
   "origin_x_tier_matrix": {
     "CURATED_CLINICAL_33": {
       "TIER_2_FOCUSED_GATE_FIRST": 5,
       "TIER_3_EXPLORATORY_DISCOVERY": 7,
-      "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 4,
+      "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 5,
       "COMPANION_PROTOCOL_ONLY": 1,
       "BIOMARKER_BENCHMARK_ONLY": 4,
-      "DROPPED_FALSIFIED_EXCLUDED": 12
+      "DROPPED_FALSIFIED_EXCLUDED": 11
     },
     "PHASE3B_DENOVO_19": {
       "TIER_3_EXPLORATORY_DISCOVERY": 9,
@@ -58,9 +58,8 @@
       "KEEP_CORE": 2
     },
     "Tier_3_Subtype_Restricted_Class_Caution_Or_Safety_Hold": {
-      "KEEP_EXPLORATORY_UNPROVEN": 2,
-      "RECLASSIFY_BENCHMARK_OR_BIOMARKER": 1,
-      "DROP": 1
+      "KEEP_EXPLORATORY_UNPROVEN": 3,
+      "RECLASSIFY_BENCHMARK_OR_BIOMARKER": 1
     },
     "Tier_4_Exploratory_Mechanistic_Comparators": {
       "KEEP_CORE": 1,
@@ -72,8 +71,7 @@
       "DROP": 6
     },
     "Unadopted_Screen_Or_Blind_Survivor": {
-      "KEEP_CORE": 1,
-      "KEEP_EXPLORATORY_UNPROVEN": 3,
+      "KEEP_EXPLORATORY_UNPROVEN": 4,
       "RECLASSIFY_BENCHMARK_OR_BIOMARKER": 1,
       "DROP": 4
     }
@@ -782,7 +780,7 @@
   },
   "registry_sha12": {
     "candidate_accessions": "19ccb4fdc58e",
-    "phase4_unified_portfolio": "ddf8e6baa674",
+    "phase4_unified_portfolio": "9b64489162cc",
     "phase4_unified_cis_intervals": "a8ee13219804",
     "phase3_sso_offtarget_audit": "84fbbcd5b9e2",
     "phase3_execution_readiness": "ea4b86a02f75",

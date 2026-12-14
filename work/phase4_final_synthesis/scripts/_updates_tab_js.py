@@ -711,7 +711,7 @@ function renderUpdateDetail(rows){
   const allAncs = u.ancs || [];
   const ancCap = 6;
   const allTrList = (typeof getAllTrials === 'function') ? getAllTrials() : ((typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : []);
-  const trCnt = allTrList.length || 263;
+  const trCnt = allTrList.length || 274;
   const updTxtBlob = (u.srcs || []).join(' ') + ' ' + String(u.post || '') + ' ' + String(u.hdr || '');
   const firstMatchedNct = (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && allTrList.some(t => t.nct === s))
     || (allTrList.find(t => t.reg && t.reg !== 'ClinicalTrials.gov' && (updTxtBlob.includes(t.nct) || (t.nct.startsWith('EUCT:') && updTxtBlob.includes(t.nct.slice(5))) || (t.cross && String(t.cross).split(/[;,\s]+/).some(cx => cx && updTxtBlob.includes(cx))))) || {}).nct
@@ -809,7 +809,7 @@ function renderUpdatesWorkbench(){
   if(retSlot) retSlot.innerHTML = updRetBar;
 
   if(!rows.length){
-    listEl.innerHTML = (retSlot ? '' : updRetBar) + '<div class="p-4 text-center text-[var(--muted-foreground)] text-xs">No matching updates. <button type="button" data-reset-updates="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></div>';
+    listEl.innerHTML = (retSlot ? '' : updRetBar) + '<div class="p-4 text-center text-[var(--muted-foreground)] text-xs">No matching updates.</div>';
     renderUpdateDetail(rows);
     return;
   }

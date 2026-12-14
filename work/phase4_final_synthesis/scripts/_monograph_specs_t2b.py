@@ -76,7 +76,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ],
         },
         "safety": [
-            ("Het-pLoF Constraint & KO Context", "LOW", "gnomAD v4.1 MANE pLI = 2.08e-6, LOEUF = 0.851 (29/46.5 LoF; Open Targets / gnomAD v4.1.1 pLI = 3.35e-4, LOEUF = 0.699; Atg4b-/- mice otoconia defects PMID:20577052 & accelerated SOD1 ALS PMID:39305312)"),
+            ("Het-pLoF Constraint & KO Context", "LOW", "gnomAD v4.1.1 MANE pLI = 0.0003, LOEUF = 0.699 (29/56.6 LoF; Atg4b-/- mice otoconia defects PMID:20577052 & accelerated SOD1 ALS PMID:39305312)"),
             ("Dividing-Line Paralog Buffering", "LOW", "DepMap median Chronos = -0.031 in dividing lines (ATG4A/C/D buffer mitosis, but do not prevent CNS LC3ylation pathology)"),
             ("Proposed IT 2'-MOE vs IV Pip8b2-PMO", "GATE", "GTEx Cervical = 30.3 / BA9 = 41.8 TPM; naked IT 2'-MOE is proposed to mitigate systemic IV cationic Pip8b2-ATG4B 25-nt peptide-PMO transient Day-2 murine urinary KIM-1 exposure (PMID:39305312), requiring empirical IT safety testing"),
             ("Head-to-Head vs ASO 3J & Wild-Type eCLIP Guard", "GATE", "Window #2 clears all 1-mm spliced, 50bp-SS, and pLI>=0.96 off-targets of ASO 3J, but overlaps a native TARDBP eCLIP repressor footprint requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue)."),
@@ -85,7 +85,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
         "safety_meta": {
             "status": "Conditional Watch · eCLIP Counter-Screen",
             "tone": "gate",
-            "bluf": "Population constraint is low (LOEUF 0.851) and Window #2 eliminates all four sequence off-target classes of Torres ASO 3J while avoiding IV peptide-PMO renal exposure. The central safety gate is a wild-type bystander splicing counter-screen across its overlapping native TARDBP footprint.",
+            "bluf": "Population constraint is low (LOEUF 0.699) and Window #2 eliminates all four sequence off-target classes of Torres ASO 3J while avoiding IV peptide-PMO renal exposure. The central safety gate is a wild-type bystander splicing counter-screen across its overlapping native TARDBP footprint.",
             "struct_bluf": "Paired wild-type (PDB 2CY7) and LC3B-bound (PDB 2Z0D) crystal structures align with 0.646 Å rigid-core RMSD. Cryptic Val319 truncation exposes 1,281-1,316 Å² of hydrophobic catalytic core, deletes 27 LC3B interface contacts, and severs the C-terminal FEIL LIR, favoring endogenous splice rescue over narrow-bell-curve viral overexpression.",
             "struct_table": {
                 "caption": "ATG4B Crystal Structure & Val319 Truncation Impact (PDB 2CY7 / 2Z0D)",
@@ -113,7 +113,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "metrics": [
                     ["i3Neuron Splicing", "Exon-10a dPSI = +0.243 (MAJIQ 1.16e-11)"],
                     ["i3Neuron Ribo-seq", "-1.550 log2FC (adj. p=5.78e-6)"],
-                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.851 (gnomAD v4.1.1 0.699)"],
+                    ["Human Constraint", "gnomAD v4.1.1 LOEUF 0.699 (29/56.6 LoF)"],
                     ["In Vivo Directionality", "Atg4b-KO accelerates SOD1 ALS (Torres 2024)"],
                 ],
                 "bullets": [
@@ -121,7 +121,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                     ("Human Spinal Pathology & In Vivo Causality", "Sporadic ALS spinal cords show ATG4B depletion and insoluble membrane protein LC3ylation, while Atg4b deletion accelerates motor neurodegeneration in mice (Torres et al. 2024, PMID:39305312)."),
                 ],
                 "audit_notes": [
-                    ("Gene Identifiers & Baseline KO Phenotype", "ATG4B (ENSG00000168397, UniProt Q9Y4P1) has gnomAD v4.1 MANE LOEUF = 0.851 and Open Targets / gnomAD v4.1.1 LOEUF = 0.699. In Torres et al. 2024 (PMID:39305312), sALS spinal-cord ATG4B loss and LC3ylation appear in Fig. 1c and 1e. Baseline Atg4b-/- mice show vestibular otoconia defects (Mariño et al. 2010, PMID:20577052)."),
+                    ("Gene Identifiers & Baseline KO Phenotype", "ATG4B (ENSG00000168397, UniProt Q9Y4P1) has gnomAD v4.1.1 MANE LOEUF = 0.699 (29/56.6 LoF). In Torres et al. 2024 (PMID:39305312), sALS spinal-cord ATG4B loss and LC3ylation appear in Fig. 1c and 1e. Baseline Atg4b-/- mice show vestibular otoconia defects (Mariño et al. 2010, PMID:20577052)."),
                 ],
             },
             {
@@ -299,7 +299,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             "spans": [{"lbl": "98bp Micro-Intron (~2.8% WT)", "lo": 3278111, "hi": 3278208}],
         },
         "safety": [
-            ("Restoration on pLI=1.00 Neuronal RBP", "MITIGATED", "gnomAD v4.1 MANE pLI = 1.00, LOEUF = 0.248 (6/47.7 LoF; Open Targets / gnomAD v4.1.1 LOEUF = 0.216, 6/54.9); requires <1-2% Exon-5 skip"),
+            ("Restoration on pLI=1.00 Neuronal RBP", "MITIGATED", "gnomAD v4.1.1 MANE pLI = 1.000, LOEUF = 0.216 (6/54.9 LoF); requires <1-2% Exon-5 skip"),
             ("Unliganded Tbio & Dividing-Line Context", "GATE", "Unliganded Tbio RBP (0 clinical drugs as of Dec 2026; dividing-line DepMap Chronos = -0.130 does not certify mature neuronal RBP safety)"),
             ("6.18x GTEx CNS Enrichment", "LOW", "BA9 = 43.1 & Cerebellum = 60.2 TPM vs max non-CNS Testis = 6.97 (Heart/Liver <0.2 TPM)"),
             ("GENCODE v46 Reference Hybridization", "GATE", "20-bp Window #1 Caution (zero protein-coding <=1-mm/wobble/25bp-SS hits, 0 bp from splice boundary; 1 non-constrained lncRNA ENSG00000257060 18-mer match 697 bp distant); empirical PS protein-binding & DRG screens required (PMID:31036929; PMID:39460376)"),
@@ -331,18 +331,18 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "tone": "partial",
                 "bluf": "CELF5 is a strongly constrained neuronal splicing regulator (pLI=1.00) with cryptic splicing replicated in unperturbed sALS patient iPSC-MNs, postmortem ALS cord/cortex, and Mayo FTLD-TDP, pending exact junction coordinate confirmation.",
                 "metrics": [
-                    ["Human Constraint", "gnomAD v4.1 pLI=1.00, LOEUF=0.248"],
+                    ["Human Constraint", "gnomAD v4.1.1 pLI=1.000, LOEUF=0.216"],
                     ["sALS iPSC-MN Cluster", "Bye clu_25763_+ adj. p=0.00904 (N=77)"],
                     ["Mayo FTLD-TDP Sole Hit", "1/14 cryptic targets (Type A adj. p=0.035)"],
                     ["Endogenous NMD Proof", "PSI 24.8% to 44.6% on NMD block"],
                 ],
                 "bullets": [
-                    ("Constrained Neuronal RNA-Binding Target", "CELF5 (ENSG00000161082, HGNC:14058; gnomAD v4.1 LOEUF=0.248) was discovered as a Tdp-43 cryptic target (PMID:29764981) and confirmed in human TDP-43-depleted i3Neurons via cryptic-peptide MS and Western blot (PMID:38277467)."),
+                    ("Constrained Neuronal RNA-Binding Target", "CELF5 (ENSG00000161082, HGNC:14058; gnomAD v4.1.1 LOEUF=0.216) was discovered as a Tdp-43 cryptic target (PMID:29764981) and confirmed in human TDP-43-depleted i3Neurons via cryptic-peptide MS and Western blot (PMID:38277467)."),
                     ("Unperturbed sALS Patient iPSC-MN Cluster Signal", "Australian ID-MND sporadic ALS patient iPSC-MNs (N=77: 65 sALS vs 12 control) show differential CELF5 splicing at LeafCutter cluster clu_25763_+ (adj. p=0.00904; PMID:41286450). Because Supplementary Table 6 omits coordinates and raw BAMs sit on EGA, junction RT-PCR or Nanopore confirmation is mandatory."),
                     ("Postmortem Cord/FTLD & Endogenous NMD Replication", "Cryptic CELF5 replicates by ALS cord/BA4 RT-qPCR (DOI:10.1186/s44477-025-00013-w), ALS Western blot (poster; see audit notes), and Mayo FTLD-TDP LeafCutter as the sole surviving locus among 14 TDP-43 targets (PMID:40478310). NMD inhibition lifts cryptic inclusion from 24.8% to 44.6% (PMID:40672339)."),
                 ],
                 "audit_notes": [
-                    ("Exact Patient Cluster, Mayo FTLD & i3Neuron Ribo-seq Statistics", "gnomAD v4.1 MANE reports 6/47.7 LoF (Open Targets / gnomAD v4.1.1 LOEUF=0.216, 6/54.9). Bye et al. 2025 (PMID:41286450, DOI:10.1038/s41593-025-02118-7; distinct from US Answer ALS) measured Day-49 loglr=12.45 without bulk nuclear TDP-43 IF depletion (P=0.990). Postmortem Western blot was reported in Liu et al. (Mar 2026, Univ. of Michigan RNA Symposium, Poster 28). Faura et al. 2025 (PMID:40478310, DOI:10.1007/s00401-025-02901-7) showed Type A |dPSI|=0.0751 (adj. p=0.0351 vs pooled 0.0305), with healthy sorted-nuclei FANS Iso-Seq (10.5281/zenodo.20301473) detecting the junction in 1/4 neuronal and 0/4 glial populations. Brown 2022 (PMID:35197628; Humphrey 2023 PMID:36482247) showed RNA-seq -0.887 (54.1% residual) and Ribo-seq -1.375 (38.6% residual, adj. p=5.65e-7). Zeng 2025 (PMID:40672339, PMC12265704 Fig. 2b / Table S8, preprint) gave FDR=0.0235."),
+                    ("Exact Patient Cluster, Mayo FTLD & i3Neuron Ribo-seq Statistics", "gnomAD v4.1.1 MANE reports 6/54.9 LoF (LOEUF=0.216). Bye et al. 2025 (PMID:41286450, DOI:10.1038/s41593-025-02118-7; distinct from US Answer ALS) measured Day-49 loglr=12.45 without bulk nuclear TDP-43 IF depletion (P=0.990). Postmortem Western blot was reported in Liu et al. (Mar 2026, Univ. of Michigan RNA Symposium, Poster 28). Faura et al. 2025 (PMID:40478310, DOI:10.1007/s00401-025-02901-7) showed Type A |dPSI|=0.0751 (adj. p=0.0351 vs pooled 0.0305), with healthy sorted-nuclei FANS Iso-Seq (10.5281/zenodo.20301473) detecting the junction in 1/4 neuronal and 0/4 glial populations. Brown 2022 (PMID:35197628; Humphrey 2023 PMID:36482247) showed RNA-seq -0.887 (54.1% residual) and Ribo-seq -1.375 (38.6% residual, adj. p=5.65e-7). Zeng 2025 (PMID:40672339, PMC12265704 Fig. 2b / Table S8, preprint) gave FDR=0.0235."),
                 ],
             },
             {

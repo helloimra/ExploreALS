@@ -1,4 +1,4 @@
-"""Data-calibrated cooperative MWC hetero-oligomer allostery and pulsed CNS PK/PD simulation engine."""
+"""Stylized cooperative MWC hetero-oligomer allostery and qualitative pulsed CNS PK/PD exploration engine."""
 
 from __future__ import annotations
 
@@ -6,6 +6,58 @@ import math
 
 import numpy as np
 from scipy.optimize import minimize
+
+
+def sarm1_octamer_mwc_biphasic_schematic(
+    l0: float = 8.0,
+    c_kr_over_kt: float = 0.01,
+    n_protomers: int = 8,
+) -> dict[str, float]:
+    """Single-Kd concerted n-protomer MWC schematic for orthosteric BEXi adducts (uncalibrated qualitative prior).
+
+    Uses ONE shared R-state dissociation constant (x = [BEXi] / K_R) for both cooperative R-state
+    stabilization (1 + x)^n and orthosteric active-site occlusion 1/(1 + x):
+      A(x) = R(x) / (1 + x) = (1 + x)^(n - 1) / ((1 + x)^n + L0 * (1 + c * x)^n).
+    True IC50 is defined strictly as 50% inhibition of baseline activity (A(x_IC50) = 0.5 * A(0))
+    on the descending inhibitory branch (x > x_peak), never relative to the activated peak.
+    """
+    grid = np.logspace(-4.0, 4.0, 20001)
+    y0 = 1.0 / (1.0 + l0)
+    num = (1.0 + grid) ** (n_protomers - 1)
+    den = (1.0 + grid) ** n_protomers + l0 * ((1.0 + c_kr_over_kt * grid) ** n_protomers)
+    y = num / den
+    pk_idx = int(np.argmax(y))
+    pk_x = float(grid[pk_idx]) if float(y[pk_idx]) > y0 * (1.0 + 1e-9) else 0.0
+    pk_y = float(y[pk_idx]) if pk_x > 0.0 else y0
+    post = np.where((grid > pk_x) & (y <= 0.5 * y0))[0]
+    if len(post) == 0:
+        ic50_x = float("nan")
+        ic50_frac = float("nan")
+    else:
+        idx = int(post[0])
+        if idx > 0 and y[idx - 1] > 0.5 * y0:
+            # Linear interpolation across fine log-grid bracket to exact 0.5 * y0
+            w = (0.5 * y0 - float(y[idx])) / max(float(y[idx - 1] - y[idx]), 1e-15)
+            ic50_x = float(grid[idx] + w * (grid[idx - 1] - grid[idx]))
+        else:
+            ic50_x = float(grid[idx])
+        ic50_y = float(
+            ((1.0 + ic50_x) ** (n_protomers - 1))
+            / ((1.0 + ic50_x) ** n_protomers + l0 * ((1.0 + c_kr_over_kt * ic50_x) ** n_protomers))
+        )
+        ic50_frac = ic50_y / max(y0, 1e-15)
+    return {
+        "n_protomers": float(n_protomers),
+        "l0_allosteric_constant": float(l0),
+        "c_kr_over_kt": float(c_kr_over_kt),
+        "baseline_activity_y0": round(y0, 5),
+        "peak_conc_over_kr": round(pk_x, 4),
+        "peak_activity": round(pk_y, 5),
+        "peak_fold_activation": round(pk_y / max(y0, 1e-15), 3),
+        "true_ic50_conc_over_kr": round(ic50_x, 4) if math.isfinite(ic50_x) else float("nan"),
+        "ic50_activity_over_baseline": round(ic50_frac, 4) if math.isfinite(ic50_frac) else float("nan"),
+        "ic50_to_peak_dose_ratio": round(ic50_x / pk_x, 3) if (pk_x > 0.0 and math.isfinite(ic50_x)) else float("nan"),
+    }
 
 
 def mwc_bexi_activity_curve(
@@ -28,7 +80,11 @@ def calibrate_bexi_mwc_to_empirical(
     target_peak_fold: float = 2.8,
     n_sites: int = 6,
 ) -> dict[str, float]:
-    """Fit (l_eff, alpha_glue) to empirical Leahey et al. 2025 BEXi median IC50/peak ratio (8.6x) and fold spike."""
+    """Legacy phenomenological 2-parameter curve-shape helper (superseded by sarm1_octamer_mwc_biphasic_schematic).
+
+    Retained solely for historical script compatibility; note this helper uses a separate alpha_glue
+    factor and half-of-peak threshold rather than a single-Kd baseline-referenced IC50.
+    """
     grid = np.logspace(-3.5, 2.5, 1600)
 
     def loss(params: np.ndarray) -> float:
@@ -162,7 +218,11 @@ def sweep_pulsed_pkpd_sensitivity(
     min_substrate_reduction_pct: float = 55.0,
     max_end_vac_index: float = 0.05,
 ) -> dict[str, float | int]:
-    """Deterministic multi-parameter sensitivity sweep quantifying kill-gate pass rate and p10/median/p90 bounds."""
+    """Uncalibrated qualitative multi-parameter regime illustration for decoupled osmotic vacuolation vs clearance.
+
+    Because postmitotic human motor-neuron clearance and vacuole repair rate constants are unmeasured,
+    pass fractions over arbitrary parameter grids are qualitative regime illustrations, not quantitative probabilities.
+    """
     reds: list[float] = []
     end_vacs: list[float] = []
     passes = 0
@@ -323,7 +383,10 @@ def sweep_coupled_pikfyve_casm_sensitivity(
     min_substrate_reduction_pct: float = 55.0,
     max_end_stress_index: float = 0.05,
 ) -> dict[str, float | int]:
-    """81-point sweep under stoichiometrically coupled +PI(3)P -> LRRK2/CASM activation (Kuwahara et al. 2026)."""
+    """Uncalibrated qualitative regime illustration for coupled +PI(3)P -> LRRK2/CASM stress (Kuwahara et al. 2026).
+
+    Grid pass fractions reflect unmeasured kinetic priors and serve strictly as qualitative regime illustrations.
+    """
     reds: list[float] = []
     end_casm: list[float] = []
     passes = 0

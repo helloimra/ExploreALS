@@ -12,10 +12,10 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
         "grades": [
             ("Human Genetics & Trials", "Rare ALS GoF variants (3D clustering NULL q=0.078); LY3873862 NCT07883590, NB-4746 NCT07369076 & SIR2501 ACTRN12626000441314"),
             ("10-Structure Cryo-EM & BEXi Class", "Spillman iPSC-N +0.675 (p=0.027); 10 structures map latch vs. 3-chain TIR bridge (7CM5-33GI-7ANW-7DJT-9UGJ); 15/15 Lundback & 122/122 Leahey BEXi compounds activate sub-IC50"),
-            ("Biophysical Allosteric Prior", "[MODEL_PRIOR] 8-protomer Monod-Wyman-Changeux (MWC) BEXi washout dwell (~40-80 h) vs. non-activating T-lock sensitivity curve (unmeasured dissociation priors)"),
+            ("Biophysical Allosteric Prior", "[MODEL_PRIOR] Stylized single-Kd 8-protomer Monod-Wyman-Changeux (MWC) washout schematic (L0=8 ALS vs. 120 WT; true 0.5x baseline IC50) illustrating biphasic BEXi activation alongside Leahey 2025's empirical 8.6x median IC50/C_act separation"),
         ],
         "verdict_box": {
-            "exec_bluf": "SARM1 target biology is supported as the central NAD+-cleaving executioner of Wallerian motor axonolysis (rare ALS gain-of-function variants and tolerated heterozygous loss of function). However, the named non-covalent ARM-TIR octamer T-lock modality remains preclinical and chemically unproven (0/57 RCSB PDB human SARM1 entries are non-covalent ARM-inhibitor co-crystals). It is prioritized over orthosteric BEXi prodrugs (122/122 activate below IC50) pending washout, Cys311Ala selectivity, and CD38-controlled biomarker proof.",
+            "exec_bluf": "SARM1 target biology is supported as the central NAD+-cleaving executioner of Wallerian motor axonolysis (rare ALS gain-of-function variants and tolerated heterozygous loss of function). However, the named non-covalent ARM-TIR octamer T-lock chemistry remains preclinical and unproven (0/57 RCSB PDB human SARM1 co-crystals). It is therefore held as Keep Exploratory at preclinical modality discovery rather than borrowing clinical Phase 1 readiness from other sponsors.",
             "pass_short": [
                 ("Monotonic Washout & Non-Covalency", "Suppress NADase and axonal cADPR monotonically from 0.01x to 10x IC50 across 48-72 h washout (zero >1.05x spike), with Cys311Ala and intact-protein MS ruling out covalency against EV-99, NB-9402, SIR2501, LY3873862, and NB-4746."),
                 ("Ecto-CD38 Counter-Screen", "Verify selective SARM1 blockade without ecto-CD38/BST1 cross-inhibition, because >90-95% of healthy-volunteer plasma cADPR is modeled as ecto-CD38-derived."),
@@ -72,7 +72,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
             "caption_detail": "Sensitivity curves model concerted n=8-protomer MWC allostery (monotonic T-Lock suppression by construction), a phenomenological low-reserve washout scenario (L0=2.5, n_eff=6, ~2.8x peak), and Binomial hetero-octamer kinetics (WT_k:GoF_8-k, d_lock=6.5; IQR 5.1-9.7x across 122 BEXi compounds). Independently, Ro et al. 2026 (npj Drug Discovery, PMID:43106601) fitted a minimal dimeric (n=2) MWC model (L=73 +/- 71, NMN KA=0.51 uM, NAD+ KI=6.6 uM, NB-3 KM=0.58-0.63 uM). Modeled dimer-to-octamer washout extrapolation across 48 parameter regimes yields 0 h paradoxical dwell for ARM-TIR T-locks and state-neutral c=1.0 scaffolds (pure 2-state MWC identity, human washout unmeasured; ~3% n=2 1:1 floor compresses to 0% at n=8). By contrast, across 28 switching regimes BEXi reaches ~160 h median full-curve dwell (distinct from the ~40-80 h 10x sub-IC50 band at t1/2=12-24 h) and R-preferring c=0.10 reaches ~84 h (20/28 regimes). Barbar et al. 2026 (PMID:42926506, preprint) linked mitochondrial NAD+ importer SLC25A51 to resilience despite active SARM1 (NYGC ALS-only OLS shows positive SLC25A51-NAMPT coupling in 3/3 regions, motor cortex p=0.00162; negative SLC25A51-SARM1 trend 0/3 HC3 p<0.05). Structurally anchored by PDB 9TZY (BEXi adduct-17 filament), PDB 7DJT, and NAD+-bound autoinhibited PDB 7ANW (PMID:33185189; 3.07 A inter-protomer ARM-TIR latch, yielding ~95% basal to ~45% at 10x to ~36% residual NADase floor in ~0.076% ARM-GoF heterozygotes). Branch A spans alpha=0 SARM1-independent microtubule regeneration (1.0x Kd shift; Krus et al. 2022, PMID:35767949; Matson & Holzbaur 2026, preprint) versus Branch B alpha>0 NMNAT2 co-transport (~2-7x, median ~3x floor-dose sparing; Beccari et al. 2025, PMID:40392845).",
         },
         "safety": [
-            ("Het-pLoF Population Constraint", "LOW", "gnomAD v4.1 MANE pLI = 2.28e-23, LOEUF = 1.413 (obs/exp 60/52.6; Open Targets / gnomAD v4.1.1 pLI = 2.75e-19, LOEUF = 1.143, 60/65.1; no strong het-pLoF depletion; distinct from biallelic KO phenotyping)"),
+            ("Het-pLoF Population Constraint", "LOW", "gnomAD v4.1.1 MANE pLI = 2.75e-19, LOEUF = 1.143 (obs/exp 60/65.1; no strong het-pLoF depletion; distinct from biallelic KO phenotyping)"),
             ("Dividing-Line & Mouse KO Context", "LOW", "Non-essential in dividing lines (DepMap); Sarm1-/- protects TDP-43Q331K axons/NMJs without rotarod rescue (PMID:31661035), rescues TBI-SOD1G93A (PMID:39791335), and lowers mSOD1G93A serum NfL/GFAP without soma/survival rescue (PMID:35863521)"),
             ("Non-Covalent T-Lock Selectivity", "GATE", "Prospective check on inter-protomer ARM–TIR octamer latch hypothesis (7ANW/7DJT): requires Cys311Ala Cys311-dependence + intact-protein MS non-covalency testing vs covalent EV-99 PMID:35994671, Phase 1 healthy-volunteer NB-9402 ACTRN12626000650392/WO2025090514A1, SIR2501 & preclinical ASHA-624"),
             ("Unbound CNS PK & CD38-Aware PD", "GATE", "4 clinical SARM1 inhibitors as of Dec 2026 (LY3873862 healthy-volunteer NCT05492201/ALS NCT07883590, NB-4746, healthy-volunteer Phase 1 NB-9402, SIR2501); healthy-volunteer plasma cADPR is >90–95% CD38 [MODEL_PRIOR], requiring CSF Kpuu >= 0.30, Ctrough,u >= IC80, MScanFit MUNE/CMAP & NDEV cADPR"),
@@ -81,7 +81,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
         "safety_meta": {
             "status": "Partial · Chemotype & PK Gates",
             "tone": "gate",
-            "bluf": "SARM1 heterozygous loss of function is well tolerated in human populations (LOEUF 1.413) and mouse knockouts spare survival. Key safety gates are eliminating covalent thiol reactivity, avoiding BEXi sub-IC50 washout agonism, and verifying CD38-independent CNS exposure.",
+            "bluf": "SARM1 heterozygous loss of function is well tolerated in human populations (gnomAD v4.1.1 LOEUF 1.143) and mouse knockouts spare survival. Key safety gates are eliminating covalent thiol reactivity, avoiding BEXi sub-IC50 washout agonism, and verifying CD38-independent CNS exposure.",
             "struct_bluf": "Ten-structure cryo-EM alignment spans autoinhibited octamers (7CM5, 9UGA, 7CM6, 33GI, 7ANW), covalent Cys311 dHNN (7DJT), and activated 3-chain TIR filaments (9TZY, 9UGJ). Primary ARM-TIR cavity volume varies from 62.4 to 201.2 Å³ across refinements (requiring NAD+-stripped apo MD), whereas the secondary BB-loop seam is pre-formed at 148.9-170.9 Å³.",
             "struct_table": {
                 "caption": "Four-State SARM1 Cryo-EM Structural Benchmark (10 Structures)",
@@ -106,13 +106,13 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                 "bluf": "Rare ALS ARM-ring gain-of-function alleles and post-translational NMN/NAD+ activation drive Wallerian axonolysis, whereas common-variant eQTL, exome burden, and 3D seam-clustering tests are null or discordant.",
                 "metrics": [
                     ["Human Genetic Signal", "Rare ALS ARM GoF (~0.076% gnomAD)"],
-                    ["Population Constraint", "gnomAD v4.1 LOEUF 1.413 (gnomAD v4.1.1 1.143)"],
+                    ["Population Constraint", "gnomAD v4.1.1 LOEUF 1.143 (60/65.1 LoF)"],
                     ["Spinal Colocalization", "0/5 chr17q11.2 genes (SARM1 PP.H3=0.883)"],
                     ["Cortical pQTL Paradox", "Wingo ALS Z=-5.53 · Bipolar Z=+3.39"],
                 ],
                 "bullets": [
                     ("Post-Translational Axonal Trigger", "Distal axonal NMNAT2 loss elevates the NMN/NAD+ ratio and unlocks SARM1's autoinhibitory ARM ring. Because this catalytic switch occurs post-translationally in distal axons, bulk cortical soma RNA-seq cannot detect it."),
-                    ("Rare GoF Enrichment vs. Tolerated Het-pLoF", "Rare-variant ALS cohorts enrich for constitutively active ARM gain-of-function alleles, while gnomAD v4.1 shows no population depletion of heterozygous loss-of-function variants (ENSG00000004139, ENST00000585482.6; distinct from biallelic KO phenotyping)."),
+                    ("Rare GoF Enrichment vs. Tolerated Het-pLoF", "Rare-variant ALS cohorts enrich for constitutively active ARM gain-of-function alleles, while gnomAD v4.1.1 shows no population depletion of heterozygous loss-of-function variants (ENSG00000004139, ENST00000585482.6; distinct from biallelic KO phenotyping)."),
                     ("Null Common-Variant & Conflicting QTL Boundaries", "Spinal eQTL/sQTL colocalization, rare-variant gene-burden testing (PMID:41917433), and 3D seam-clustering (q=0.078) are null, decoupling catalytic SARM1 biology from common-variant mRNA pleiotropy."),
                 ],
                 "tables": [
@@ -130,7 +130,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                     }
                 ],
                 "audit_notes": [
-                    ("Exact Multi-Locus QTL, Wingo COJO & Proteomics Statistics", "gnomAD v4.1 MANE reports obs/exp 60/52.6 (LOEUF=1.413; Open Targets / gnomAD v4.1.1 LOEUF=1.143). Across NYGC European bulk CNS regions (Zenodo 20596444 vs van Rheenen et al. 2021, PMID:34873335), lateral motor cortex SARM1 fails initial cis-eQTL FDR (q=0.2099, 0 SuSiE credible sets). Among 5 regionally FDR-passing chr17q11.2 genes, 3/5 (SARM1, POLDIP2, TMEM199) are spinal PP.H3-distinct and 2/5 (VTN, NLK) are spinal low or null. In Wingo 2025 (PMID:40921788), ALS PWAS FDR=2.36e-5 (HEIDI p=0.274; rs739439 conditioned on rs2239910: p=7.31e-6; rs2239910 conditioned on rs739439: p=0.978, pending Synapse weights), while Bipolar Disorder shows FDR=0.0196 and ALS-vs-BD PP.H4=0.464. 3D seam-clustering gives combined MWU p=0.0534 (BH q=0.0783) and missense-only p=0.1285 (q=0.1713). Smeyers et al. 2025 Day-28 cortical iNeurons (PMID:41171761) show 40-90% maturation confounding."),
+                    ("Exact Multi-Locus QTL, Wingo COJO & Proteomics Statistics", "gnomAD v4.1.1 MANE reports obs/exp 60/65.1 (LOEUF=1.143). Across NYGC European bulk CNS regions (Zenodo 20596444 vs van Rheenen et al. 2021, PMID:34873335), lateral motor cortex SARM1 fails initial cis-eQTL FDR (q=0.2099, 0 SuSiE credible sets). Among 5 regionally FDR-passing chr17q11.2 genes, 3/5 (SARM1, POLDIP2, TMEM199) are spinal PP.H3-distinct and 2/5 (VTN, NLK) are spinal low or null. In Wingo 2025 (PMID:40921788), ALS PWAS FDR=2.36e-5 (HEIDI p=0.274; rs739439 conditioned on rs2239910: p=7.31e-6; rs2239910 conditioned on rs739439: p=0.978, pending Synapse weights), while Bipolar Disorder shows FDR=0.0196 and ALS-vs-BD PP.H4=0.464. 3D seam-clustering gives combined MWU p=0.0534 (BH q=0.0783) and missense-only p=0.1285 (q=0.1713). Smeyers et al. 2025 Day-28 cortical iNeurons (PMID:41171761) show 40-90% maturation confounding."),
                 ],
             },
             {
@@ -253,7 +253,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
             ("Off-Target & WT-ISE Screen", "Pass-Clean anchor Window #5 (WT-neutral -0.35%) & ASO 13 trim Window #4 (Caution, -0.18%) clear off-target and WT ISE screens; Windows #1-#3 excluded"),
         ],
         "verdict_box": {
-            "exec_bluf": "TDP-43 depletion induces in-frame KCNQ2 Exon-5 skipping (dPSI +0.214), excising Trp236 and trapping Kv7.2-DeltaE5 in the ER to cut Kv7 current by 43.8%. Intrathecal steric splice restoration via Pass-Clean Window #5 and ASO 13 trim Window #4 aims to rebuild native channel density without systemic Kv7 opener side effects.",
+            "exec_bluf": "TDP-43 depletion induces in-frame KCNQ2 Exon-5 skipping (Brown i3Neuron dPSI +0.214), excising Trp236 and trapping Kv7.2-DeltaE5 in the ER; heterologous 1:1 CHO-KCNQ3 co-expression cuts Kv7 current by 43.8% (calibrated to ~19-21% loss at dPSI +0.214). Intrathecal steric splice restoration via Pass-Clean Window #5 and ASO 13 trim Window #4 aims to rebuild native channel density without systemic Kv7 opener side effects.",
             "pass_short": [
                 ("Intron-5 Exon-Inclusion Microwalk", "Benchmark Pass-Clean Window #5 and ASO 13 trim Window #4 head-to-head against intact ASO 13 and shifted 16-mer ASO 9 across 30%, 60%, and 90% TDP-43-KD iPSC-MNs and wild-type PV+/DRG neurons (>=60% skip suppression, zero WT ISE loss)."),
                 ("NHP Bridging & Excitability PD", "Confirm NHP cervical (C3-C5) and BA4 cortical EC80 rescue (<=3 mg/strand), complete standalone ICH M3(R2) GLP intrathecal toxicology, and pair with human EALS-005 TMS SICI/SDTC readouts."),
@@ -281,7 +281,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
             "nodes": [
                 ("Nuclear TDP-43 Depletion", "Loss of intronic UG-repeat splicing control at KCNQ2 Exon 5 (PMID:35197628)"),
                 ("In-Frame Exon-5 Skip (126 bp, 42 aa)", "Excises 42 aa (Glu231-Leu272: S5–turret–pore helix & Trp236 pocket), yielding translated KCNQ2-DeltaE5 protein (PMID:41174170)"),
-                ("ER Retention & Dominant-Negative Trap", "KCNQ2-DeltaE5 accumulates in the ER and cuts CHO-KCNQ3 Kv7 current by 43.8% at 1:1 input (117.3 vs 208.6 pA/pF; PMID:41174170; modeled RNA-to-tetramer loss spans 31-62%)"),
+                ("ER Retention & Dominant-Negative Trap", "KCNQ2-DeltaE5 accumulates in the ER and cuts heterologous CHO-KCNQ3 Kv7 current by 43.8% at 1:1 input (117.3 vs 208.6 pA/pF; PMID:41174170; calibrated to 18.7-20.8% interpolated loss at Brown dPSI +0.214)"),
                 ("Lead Clean Window #5 & ASO 13 Trim Window #4", "Candidate Windows #1–#3 fail off-target or wild-type enhancer screens; Pass-Clean Window #5 at 63442048-63442065(-) (WT-neutral -0.35%) & ASO 13 trim Window #4 advance vs. intact ASO 13 & shifted 16-mer ASO 9"),
             ],
             "trap_title": "MODALITY RATIONALE: Why Kv7 Openers Alone (C005 / C003) Face a Surface-Density Ceiling",
@@ -296,7 +296,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                 {"kind": "log2fc", "tone": "null_or_diluted", "lbl": "Spillman C9-FTD P2 Synaptosome DIA (n=19, PMID:42789089)", "val": 0.247, "stat": "+0.247 log2FC", "p": "p=0.527 NS", "tag": "MEASURED"},
             ],
             "callouts": [
-                {"lbl": "Conditional RNA-based channel scenarios (LSV1 0.214 / LSV2 0.170 vs CHO)", "stat": "38.2–61.8% (sens. 31.1–52.5%)", "p": "CHO 43.8% loss (56.2% I_WT)", "tag": "MODEL_PRIOR"},
+                {"lbl": "Joseph-calibrated heteromer interpolation (LSV1 0.214 / LSV2 0.170)", "stat": "18.7–20.8% (sens. 14.9–16.7%)", "p": "Anchored to CHO 1:1 43.8% loss", "tag": "MODEL_PRIOR"},
                 {"lbl": "Lead Windows #5 / #4 WT AlphaGenome canonical inclusion", "stat": "-0.35% / -0.18%", "p": "WT-neutral (vs ASO 9 -4.31%)", "tag": "MODEL_PRIOR"},
                 {"lbl": "PDB 7CR2 Exon-5 partner res <=5A & Trp236 NE1–O3 H-bond", "stat": "26 res · 3.00A (2.97A min)", "p": "42/42 aa", "tag": "MEASURED"},
             ],
@@ -322,7 +322,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
             "snps": [{"lbl": "3'SS AVI=54.8", "pos": 63442531}, {"lbl": "5'SS AVI=33.7", "pos": 63442405}],
         },
         "safety": [
-            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1 MANE pLI = 1.000, LOEUF = 0.295 (15/78.3 LoF; Open Targets / gnomAD v4.1.1 MANE Select LOEUF = 0.258, mis_z = 5.61, 14/84.8 LoF; gnomAD v2.1.1 gene LOEUF = 0.158, mis_z = 4.04; SSO restores WT Exon 5)"),
+            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1.1 MANE Select pLI = 1.000, LOEUF = 0.258 (14/84.8 LoF, mis_z = 5.61; gnomAD v2.1.1 gene LOEUF = 0.158; SSO restores WT Exon 5)"),
             ("Dividing-Line Context (DepMap)", "GATE", "Mean Chronos = +0.041 in dividing tumor lines (which lack M-current; human het LoF causes DEE7 epilepsy)"),
             ("CNS-Restricted Intrathecal Route", "MITIGATED", "IT 2'-MOE bypasses systemic bladder Kv7 urinary retention (CHEMBL41355) & systemic Kv7 CNS AEs (BHV-7000 confirmed not in ALS as of Dec 2026)"),
             ("Off-Target & WT-ISE Screen", "GATE", "Windows #1-#3 fail off-target or WT enhancer screens; Pass-Clean Window #5 (WT-neutral -0.35%) & ASO 13 trim Window #4 (WT-neutral -0.18%; Joseph ASO 2 fails 65 pre-mRNA 0-mm hits, ASO 9 -4.31% WT ISE) advance for head-to-head microwalk + PS/DRG screens"),
@@ -353,20 +353,20 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                 "title": "Disease Mechanism & Human Genetics",
                 "status": "Strong",
                 "tone": "strong",
-                "bluf": "Nuclear TDP-43 loss triggers in-frame skipping of KCNQ2 Exon 5 (126 bp, 42 pore residues), trapping Kv7.2-DeltaE5 in the ER and directly cutting Kv7 current density by 43.8%.",
+                "bluf": "Nuclear TDP-43 loss triggers in-frame skipping of KCNQ2 Exon 5 (126 bp, 42 pore residues; Brown i3Neuron dPSI +0.214), trapping Kv7.2-DeltaE5 in the ER; heterologous 1:1 CHO-KCNQ3 expression reduces Kv7 current by 43.8%.",
                 "metrics": [
                     ["Measured CHO Current", "56.2% residual WT (-43.8% loss at 1:1)"],
-                    ["Human Constraint", "gnomAD v4.1 pLI=1.000, LOEUF=0.295"],
+                    ["Human Constraint", "gnomAD v4.1.1 pLI=1.000, LOEUF=0.258"],
                     ["Exon-5 Excision", "42 aa (Glu231-Leu272; includes Trp236)"],
-                    ["RNA Binomial Bound", "38.2-61.8% (LSV2 sens. 31.1-52.5%)"],
+                    ["Calibrated RNA Model", "18.7-20.8% (LSV2 sens. 14.9-16.7%)"],
                 ],
                 "bullets": [
-                    ("Direct ER-Trap Electrophysiology", "Joseph et al. 2025 (PMID:41174170) proved that translated KCNQ2-DeltaE5 accumulates in the ER and cuts +40 mV Kv7 current from 208.62 to 117.30 pA/pF (43.8% loss at 1:1 WT:mutant input). Splice-modulating smKCNQ2 rescued firing in TDP-43-depleted human neurons."),
-                    ("Partial Dominant-Negative Penetrance", "Strict single-subunit binomial poisoning at 1:1 plasmid input would predict 75.0% (2:2) to 93.8% (4:0) current loss, showing the measured 43.8% drop reflects partial dominant-negative penetrance rather than complete heteromer ablation."),
-                    ("Conditional RNA Scenario Boundary", "Mapping local RNA dPSI onto protein stoichiometry is strictly a conditional upper-bound scenario [MODEL_PRIOR], spanning 38.2-61.8% under Brown LSV 1 (dPSI=0.2139) and 31.1-52.5% under LSV 2 (dPSI=0.1697)."),
+                    ("Direct ER-Trap Electrophysiology", "Joseph et al. 2025 (PMID:41174170) proved that translated KCNQ2-DeltaE5 accumulates in the ER and cuts +40 mV Kv7 current from 208.62 to 117.30 pA/pF (43.8% loss at 1:1 WT:mutant input in CHO-KCNQ3 heteromers). Splice-modulating smKCNQ2 rescued firing in TDP-43-depleted human neurons."),
+                    ("Partial Dominant-Negative vs. Haploinsufficiency Bound", "Strict complete single-subunit poisoning at 1:1 plasmid input predicts 75.0% (2:2) to 93.8% (4:0) loss versus measured 43.8%, ruling out complete ablation and consistent with partial dominant-negative ER retention or buffered haploinsufficiency (1-point p=0.50 anchor)."),
+                    ("Joseph-Calibrated Heteromer Interpolation", "Fitting partial penetrance to Joseph 2025's 43.8% loss at p=0.50 yields convergent M-current losses of 18.7-20.8% at Brown LSV 1 (dPSI=0.2139) and 14.9-16.7% at LSV 2 (dPSI=0.1697) across linear, 2:2, and 3:1 heteromers [MODEL_PRIOR]."),
                 ],
                 "audit_notes": [
-                    ("Binomial Model Equations & LSV Sensitivity", "At 1:1 plasmid input (p=0.50), strict single-subunit poisoning yields 1 - (1 - 0.50)^2 = 75.0% for 2:2 heterotetramers and 1 - (1 - 0.50)^4 = 93.8% for 4:0 homomers (Joseph et al. 2025, PMID:41174170, Fig. 3h). Substituting Brown LSV 1 (dPSI=0.2139) gives 38.2% (2:2) and 61.8% (4:0), whereas Brown LSV 2 (dPSI=0.1697) gives 31.1% (2:2) and 52.5% (4:0) without changing channel assembly assumptions."),
+                    ("Calibrated Heteromer Model Equations & Retired Uncalibrated Bound", "Anchoring (1 - gamma * p)^k = 117.30 / 208.62 = 0.5623 at p=0.50 (Joseph et al. 2025, PMID:41174170, Fig. 3h CHO-KCNQ3 heteromers) solves gamma=0.5003 (2:2 heteromer) and gamma=0.3493 (3:1 cryo-EM heteromer, PDB 24VI). At Brown LSV 1 (dPSI=0.2139), predicted loss is 18.7% (linear), 20.3% (2:2), and 20.8% (3:1); at LSV 2 (dPSI=0.1697), 14.9% (linear), 16.3% (2:2), and 16.7% (3:1). Uncalibrated complete single-subunit poisoning is retired because it predicts 75.0-93.8% loss at p=0.50, contradicting the measured 43.8%."),
                 ],
             },
             {

@@ -25,6 +25,7 @@ from _living_v271_post_v270_specs import V271_PORTFOLIO_CELL_OVERRIDES  # noqa: 
 from _living_v272_post_v271_specs import V272_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v280_post_v272_specs import V280_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v2110_post_v2105_specs import V2110_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+from _living_v2120_post_v2110_specs import V2120_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     DROP_MODEL_PRIOR_MAP,
     EXPLORE_BENCHMARK_SPECS,
@@ -277,7 +278,7 @@ def main() -> None:
         })
 
     for row in rows:
-        for ov_map in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES, V272_PORTFOLIO_CELL_OVERRIDES, V280_PORTFOLIO_CELL_OVERRIDES, V2110_PORTFOLIO_CELL_OVERRIDES):
+        for ov_map in (V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES, V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES, V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES, V272_PORTFOLIO_CELL_OVERRIDES, V280_PORTFOLIO_CELL_OVERRIDES, V2110_PORTFOLIO_CELL_OVERRIDES, V2120_PORTFOLIO_CELL_OVERRIDES):
             ov = ov_map.get(row["portfolio_id"])
             if ov:
                 for k_ov, v_ov in ov.items():
@@ -285,10 +286,14 @@ def main() -> None:
                         for old_s, new_s in v_ov:
                             assert old_s in row["key_quantitative_anchor"], f"Missing anchor substring on {row['portfolio_id']}: {old_s}"
                             row["key_quantitative_anchor"] = row["key_quantitative_anchor"].replace(old_s, new_s)
+                    elif k_ov == "key_quantitative_anchor_append":
+                        row["key_quantitative_anchor"] = row["key_quantitative_anchor"].rstrip() + str(v_ov)
                     elif k_ov == "discriminating_next_test_replacements":
                         for old_s, new_s in v_ov:
                             assert old_s in row["discriminating_next_test"], f"Missing next_test substring on {row['portfolio_id']}: {old_s}"
                             row["discriminating_next_test"] = row["discriminating_next_test"].replace(old_s, new_s)
+                    elif k_ov == "discriminating_next_test_append":
+                        row["discriminating_next_test"] = row["discriminating_next_test"].rstrip() + str(v_ov)
                     else:
                         row[k_ov] = v_ov
         if "\u2014" in row["gene_or_drug"]:

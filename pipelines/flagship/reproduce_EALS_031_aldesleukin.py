@@ -1,4 +1,4 @@
-"""Flagship Reproducer #5: EALS-031 — Low-Dose Aldesleukin / IL-2 (Tier 2, Act #5 / Bio #5)."""
+"""Flagship Reproducer #5: EALS-031 — Low-Dose Aldesleukin / IL-2 (Tier 2 #5, Keep Exploratory)."""
 from __future__ import annotations
 
 import math

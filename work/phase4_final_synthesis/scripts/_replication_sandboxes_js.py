@@ -71,9 +71,13 @@ function renderRepInspector(isEmpty=false){
     if(!r){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching run.</div>'; return; }
     const sLinks = r.script.split(';').filter(Boolean).map(sp => `<div><a href="https://github.com/helloimra/ExploreALS/blob/main/${esc(sp)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono break-all">${esc(sp)} &nearr;</a></div>`).join('');
     const isLivSynth = Boolean(r.liv) || /^RUN-P4-(?:00[7-9]|0[1-9]\d|[1-9]\d\d)$/.test(r.id);
+    const isHistRun = !r.flag && r.id !== 'RUN-P4-002' && r.id !== 'RUN-P4-029' && /^RUN-(?:P2|P3A|P3B|P4-(?:00[13-9]|01\d|02[0-8]))/.test(r.id);
+    const histChip = isHistRun
+      ? ' <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="Historical stage or prior-release run summary; see RUN-P4-002 and RUN-P4-029 for current v2.12.0 portfolio counts">Historical Stage Run</span>'
+      : '';
     const scopeChip = isLivSynth
-      ? `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the ${DATA_DATASETS.length} core staged datasets">Living-Log Registry Synthesis</span>`
-      : '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs whitespace-nowrap">Executable Core Pipeline</span>';
+      ? `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the ${DATA_DATASETS.length} core staged datasets">Living-Log Registry Synthesis</span>${histChip}`
+      : `<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-mono text-xs whitespace-nowrap">Executable Core Pipeline</span>${histChip}`;
     const dsChips = r.ds ? r.ds.split(';').filter(Boolean).map(d => `<button type="button" data-open-rep-ds="${esc(d)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">${esc(d)} &rarr;</button>`).join(' ') : '<span class="text-[var(--muted-foreground)] font-mono">Cached API / Portfolio Synthesis</span>';
     const allCands = r.cands ? r.cands.split(';').filter(Boolean) : [];
     const mkCandChip = c => `<button type="button" data-open-dossier="${esc(c)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--primary)] cursor-pointer">${esc(c)}</button>`;
@@ -250,9 +254,9 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.11.0'};
+    const outObj = {version:'2.12.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_11_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_12_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];

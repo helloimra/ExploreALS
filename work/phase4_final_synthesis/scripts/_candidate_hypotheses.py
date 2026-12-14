@@ -175,7 +175,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "Identified as the top downregulated untargeted protein in Emory ALS CSF DIA proteomics alongside cortical synaptosome depletion (with MS2-TMTpro omnibus discordance pending PRM bridging), it serves as a pre-validation candidate fluid marker of somatodendritic attrition."
     ),
     "DN-11": (
-        "DPP10 (ENSG00000175497) encodes a catalytically inactive neuronal Kv4 potassium-channel auxiliary subunit paralogous to DPP6 (canonical UniProt Q8N608: Ser->Gly651 in GKGYGG [796 aa]; isoform Q8N608-3: Gly655 [800 aa]; LOEUF=0.378) that governs somatodendritic A-type current gating. "
+        "DPP10 (ENSG00000175497) encodes a catalytically inactive neuronal Kv4 potassium-channel auxiliary subunit paralogous to DPP6 (canonical UniProt Q8N608: Ser->Gly651 in GKGYGG [796 aa]; isoform Q8N608-3: Gly655 [800 aa]; gnomAD v4.1.1 LOEUF=0.365) that governs somatodendritic A-type current gating. "
         "Co-depleted with DPP6 in Emory ALS CSF DIA proteomics and primary motor cortex excitatory neurons (with MS2-TMTpro omnibus and WashU non-parametric caveats), it serves as a pre-validation candidate fluid marker of somatodendritic attrition."
     ),
     "DN-12": (
@@ -212,14 +212,14 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     ),
     "L01": (
         "CGAS (ENSG00000164430, UniProt Q8N884) encodes cyclic GMP-AMP synthase, the upstream cytosolic DNA sensor activated by TDP-43-triggered mitochondrial DNA leakage (PMID:33031745) and nuclear DNA damage/retroelement cDNA to synthesize 2'3'-cGAMP and engage STING1; it is hypothesized to spare cGAS-independent neuronal TBK1-STING-IFN-beta-PSMB8 clearance of monomeric TDP-43 pending direct cGAS knockdown testing (PMID:42834122). "
-        "Anchored by covariate-adjusted spinal cord ALS-Glia upregulation, human loss-of-function tolerance (gnomAD v4.1 LOEUF=1.529), and 2.41A active-site crystal structures (PDB 6MJW, PMID:31113940), this exploratory hypothesis tests brain-penetrant human-selective active-site cGAS inhibition across sporadic and C9orf72 ALS microglia-motor neuron co-cultures against microgliosis confounding, human-mouse pocket divergence, and co-sensor IFI16 redundancy."
+        "Anchored by covariate-adjusted spinal cord ALS-Glia upregulation, human loss-of-function tolerance (gnomAD v4.1.1 LOEUF=1.231), and 2.41A active-site crystal structures (PDB 6MJW, PMID:31113940), this exploratory hypothesis tests brain-penetrant human-selective active-site cGAS inhibition across sporadic and C9orf72 ALS microglia-motor neuron co-cultures against microgliosis confounding, human-mouse pocket divergence, and co-sensor IFI16 redundancy."
     ),
     "L02": (
         "NADSYN1 (ENSG00000172890, UniProt Q6IA69) encodes glutamine-dependent NAD+ synthetase (PDB 6OFB, 2.84A octamer, PMID:31911602), which catalyzes the terminal de novo biosynthesis and Preiss-Handler amidation of NaAD to NAD+ upstream of SARM1 axonolysis, with bi-allelic loss of function causing congenital NAD deficiency (VCRL3, OMIM 618845, PMID:31883644). "
         "With zero independent human CNS protein replications after raw-only proteomics quarantine, this exploratory hypothesis tests covariate-adjusted NYGC motor cortex RNA loss, Brown 2022 TDP-43-induced Intron-15 retention upstream of Exon 16 (6 catalytic NaAD+/AMP contacts in PDB 6OFB), GSE315972 BA46 Iso-Seq, Dargan TDP-43 knockdown compartment RNA, and Tian CRISPRi sensitivity, pending direct human sporadic ALS spinal motor-neuron protein and splicing verification under low-nicotinamide conditions against NAMPT-to-NMNAT2 salvage redundancy."
     ),
     "L03": (
-        "CYFIP2 (ENSG00000055163, UniProt Q96F07) encodes an extremely constrained subunit of the Rac1-regulated WAVE regulatory complex (gnomAD v4.1 pLI=1.000, LOEUF=0.274, mis_z=6.94; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WRC PDB 3P8C, PMID:21107423) governing dendritic and axonal actin remodeling. "
+        "CYFIP2 (ENSG00000055163, UniProt Q96F07) encodes an extremely constrained subunit of the Rac1-regulated WAVE regulatory complex (gnomAD v4.1.1 pLI=1.000, LOEUF=0.249, mis_z=8.30; autosomal dominant DEE65 OMIM 618008, PMID:29534297; paralog CYFIP1 WRC PDB 3P8C, PMID:21107423) governing dendritic and axonal actin remodeling. "
         "Backed by severe TDP-43 knockdown translation collapse (Brown Ribo-seq), independent protein depletion across iNeurons and FTLD-TDP cortex (raw-only Spiteri 2025 PXD062542 excluded from evidence grading; Munich BA6 premotor cortex null under an insensitive anatomical bulk ceiling), plus lumbar spinal ventral horn Visium depletion, this exploratory hypothesis tests NMD-blocked cryptic-junction mapping and steric splice rescue against reciprocal CYFIP1 paralog upregulation and dosage bounds."
     ),
     "L04": (

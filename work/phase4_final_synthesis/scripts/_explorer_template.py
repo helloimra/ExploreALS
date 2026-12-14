@@ -57,7 +57,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       <button type="button" data-quick-filter="CORE" title="Causal human ALS genetics and/or human TDP-43 pathology + functional rescue" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
         <div class="text-[var(--muted-foreground)] text-xs">Keep &middot; Core Leads</div>
         <div class="text-lg font-bold font-mono tabular-nums text-[var(--primary)] mt-0.5">__N_CORE__</div>
-        <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">1 Oral + 3 Intrathecal SSO</div>
+        <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">__CORE_MOD_SUB__</div>
       </button>
       <button type="button" data-quick-filter="EXPL" title="Untested preclinical/biofluid triage queue (not therapeutic endorsement)" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
         <div class="text-[var(--muted-foreground)] text-xs">Keep &middot; Exploratory</div>
@@ -65,7 +65,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
         <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">Untested &ne; Falsified</div>
       </button>
       <button type="button" data-switch-tab="intervals" title="__N_CIS__ scanned GRCh38 windows (__N_CIS_PASS__ Pass &middot; Clean, __N_CIS_CAUT__ Caution); __N_CIS_LEADS__ promoted lead windows" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
-        <div class="text-[var(--muted-foreground)] text-xs">GRCh38 Splice Windows &rarr;</div>
+        <div class="text-[var(--muted-foreground)] text-xs whitespace-nowrap">GRCh38 Splice Windows &rarr;</div>
         <div class="text-lg font-bold font-mono tabular-nums mt-0.5">__N_CIS__</div>
         <div class="text-xs font-mono text-[var(--success)] mt-0.5">__N_CIS_PASS__ Clean &middot; __N_CIS_LEADS__ Leads</div>
       </button>
@@ -83,7 +83,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.11.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.12.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -199,12 +199,12 @@ __HOME_MONO_PILLS__
           <option value="DROP_CLIN">&nbsp;&nbsp;&larrhk; Drop: Human RCT Futility (__N_DROP_CLIN__)</option>
           <option value="DROP_PK">&nbsp;&nbsp;&larrhk; Drop: CNS Exposure / Safety Limit (__N_DROP_PK__)</option>
           <option value="DROP_DEP">&nbsp;&nbsp;&larrhk; Drop: Deprioritized Tested Regimen (__N_DROP_DEP__)</option>
-          <option value="DROP_ART">&nbsp;&nbsp;&larrhk; Drop: Assay Confounding (__N_DROP_ART__)</option>
+          <option value="DROP_ART"__DROP_ART_DISABLED__>&nbsp;&nbsp;&larrhk; Drop: Assay Confounding (__N_DROP_ART__)</option>
         </select>
         <select id="p-tier" aria-label="Filter by translational priority tier" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Priority Tier: All (__N_PORT__)</option>
           <option value="TIER_12">__TIER12_OPT_LABEL__</option>
-          <option value="TIER_1_ACTIONABLE_NOW">Tier 1 &middot; Translational Lead (__N_T1__)</option>
+          <option value="TIER_1_ACTIONABLE_NOW"__T1_DISABLED__>Tier 1 &middot; Translational Lead (__N_T1__)</option>
           <option value="TIER_2_FOCUSED_GATE_FIRST">Tier 2 &middot; Validation Gate (__N_T2__)</option>
           <option value="TIER_3_EXPLORATORY_DISCOVERY">Tier 3 &middot; Exploratory Discovery (__N_T3__)</option>
           <option value="TIER_4_PARKED_INSUFFICIENT_EVIDENCE">Tier 4 &middot; Parked Watchlist (__N_T4__)</option>
@@ -400,7 +400,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono font-semibold text-xs text-[var(--success)]">LEVEL 1 &middot; SCHEMA &amp; CHECKSUM CHECKS (&lt;10s &middot; 0 MB)</span>
-            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">Offline Ready</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0">Offline Ready</span>
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Clones the &lt;18 MB repository, installs pinned Python 3.12 dependencies (<span class="font-mono">uv.lock</span>), and verifies all 21 CSV schemas, foreign keys, primary citations, decision rules, and __N_EV_STAT__ recorded 64-char SHA-256 digests (<span class="font-mono">__N_UNIQUE_FILES__</span> unique source files; <span class="font-mono">__N_BUNDLED_SHA__/__N_EV_STAT__</span> bundled in clean checkout, <span class="font-mono">__N_EV_STAT__/__N_EV_STAT__</span> with staged data).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
@@ -411,7 +411,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono font-semibold text-xs text-[var(--primary)]">LEVEL 2 &middot; __N_MONO__ FLAGSHIP &amp; RAW COHORTS</span>
-            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">rtol = 1e-4</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0">rtol = 1e-4</span>
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Runs the __N_MONO__ single-command Flagship Monograph reproducers immediately, or fetches the __N_EXT_DATASETS__ external datasets (<span class="font-mono">__DS_MB_1DP__ MB</span> across __N_DATASETS__ SHA-256-locked resources: __N_DS_TA__ open/redistributable, __N_DS_TB__ publisher HTTPS, __N_DS_TC__ registered Synapse) to rerun donor-level OLS and 254,070-transcript scans.</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
@@ -422,7 +422,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono font-semibold text-xs text-[var(--warning)]">LEVEL 3 &middot; REBUILD EXPLORER &amp; MONOGRAPHS</span>
-            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">Zero-CDN</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0">Zero-CDN</span>
           </div>
           <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Re-compiles this 7-view Explorer and all __N_MONO__ standalone monographs directly from the CSV registries into self-contained HTML (<span class="font-mono">0</span> external CDN requests).</p>
           <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 font-mono text-xs">
@@ -446,7 +446,8 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <h2 class="text-sm font-semibold">Cohort Participant Overlap &amp; Donor-Accounting Rules (__N_OVERLAP__ Groups)</h2>
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Donor-Level Independence Rules</span>
           </div>
-          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="tbl-region max-h-[420px] overflow-y-auto overflow-x-auto">
+          <div id="rep-overlap-cards" class="md:hidden max-h-[420px] overflow-y-auto space-y-2" aria-label="Cohort Participant Overlap cards"></div>
+          <div tabindex="0" role="region" aria-label="Cohort Participant Overlap table" class="hidden md:block tbl-region max-h-[420px] overflow-y-auto overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <caption class="sr-only">Cohort Participant Overlap and Donor-Accounting Rules</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)]">
@@ -672,6 +673,14 @@ def render_explorer_html_shell(
     n_proto_only = sum(1 for r in ordered if r["scientific_actionability_tier"] == "COMPANION_PROTOCOL_ONLY")
     biocal = n_bench_only + n_proto_only
     n_core = sum(1 for r in ordered if r["decision"] == "KEEP_CORE")
+    core_rows = [r for r in ordered if r["decision"] == "KEEP_CORE"]
+    n_core_sso = sum(1 for r in core_rows if "SSO" in r.get("primary_modality_specific", "").upper() or "ASO" in r.get("primary_modality_specific", "").upper())
+    n_core_other = len(core_rows) - n_core_sso
+    core_mod_sub = (
+        f"{n_core_sso} Intrathecal SSO"
+        if n_core_other == 0
+        else f"{n_core_other} Oral + {n_core_sso} Intrathecal SSO"
+    )
     n_expl = sum(1 for r in ordered if r["decision"] == "KEEP_EXPLORATORY_UNPROVEN")
     n_bench = sum(1 for r in ordered if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER")
     n_bench_est = sum(1 for r in ordered if r["decision"] == "RECLASSIFY_BENCHMARK_OR_BIOMARKER" and r["epistemic_state"] == "ESTABLISHED_BENCHMARK")
@@ -793,6 +802,9 @@ def render_explorer_html_shell(
         "__N_ORIG_CLIN__": str(orig_counts.get("CLINICAL_TRIALS_SUBGROUPS", 0)),
         "__N_ORIG_IPSC__": str(orig_counts.get("IPSC_PHENOTYPIC_SCREEN", 0)),
         "__N_CORE__": str(n_core),
+        "__CORE_MOD_SUB__": core_mod_sub,
+        "__T1_DISABLED__": " disabled" if n_t1 == 0 else "",
+        "__DROP_ART_DISABLED__": " disabled" if n_drop_art == 0 else "",
         "__N_EXPL__": str(n_expl),
         "__N_BENCH__": str(n_bench),
         "__N_BENCH_EST__": str(n_bench_est),

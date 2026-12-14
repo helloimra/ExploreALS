@@ -1260,7 +1260,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
             port = list(csv.DictReader(fh))
         t2_ids = [r["accession_id"] for r in port if r["scientific_actionability_tier"] == "TIER_2_FOCUSED_GATE_FIRST"]
-        self.assertEqual(t2_ids, ["EALS-001", "EALS-030", "EALS-002", "EALS-006", "EALS-031"])
+        self.assertEqual(t2_ids, ["EALS-001", "EALS-002", "EALS-006", "EALS-030", "EALS-031"])
         p_by_id = {r["accession_id"]: r for r in port}
         self.assertEqual(p_by_id["EALS-034"]["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
         self.assertEqual(p_by_id["EALS-020"]["primary_evidence_basis"], "MEASURED_HUMAN_RCT_SUBGROUP")
@@ -1332,7 +1332,6 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             "43152665",
             "NCT07688239",
             "Portfolio-Wide",
-            "Updated Dec 2026 (v2.11.0)",
         ):
             self.assertIn(required, html, f"Missing expected v2.10.5/v2.11.0 token {required!r} in Explorer HTML")
 
@@ -1371,6 +1370,143 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             kb_active = json.dumps({"candidates": kb.get("candidates", {}), "subunits": kb.get("subunits", {})})
             for forbidden in ("Open Targets v2.1.1", "OT v2.1.1", "transcriptional potency", "Modeled: modeled", "excluded TBK1 ("):
                 self.assertNotIn(forbidden, kb_active, f"Forbidden stale string {forbidden!r} in Chat KB active records")
+
+    def test_v2120_release_gates(self) -> None:
+        import csv
+        import json
+        import re
+        from collections import Counter
+
+        # 1. RUN-P4-029 empirical JSON (LF-only, controls & benchmarks passing) + gnomAD v4.1.1 snapshot
+        r29_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_029_v2120_gnomad_biophysics_and_horizon_eval.json"
+        self.assertTrue(r29_fp.is_file(), f"Missing RUN-P4-029 JSON at {r29_fp}")
+        raw29 = r29_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw29, "CRLF detected in RUN-P4-029 JSON")
+        r29 = json.loads(raw29.decode("utf-8"))
+        self.assertTrue(r29["controls_passed"])
+        self.assertTrue(r29["published_benchmark_passed"])
+        self.assertEqual(r29["gnomad_v411_audit"]["n_genes_queried"], 72)
+        self.assertEqual(r29["gnomad_v411_audit"]["n_qualitative_constraint_flips"], 6)
+        self.assertAlmostEqual(r29["kcnq2_joseph_calibrated_model"]["lsv1_brown_row4527"]["calibrated_linear_loss_pct"], 18.72, places=1)
+        self.assertAlmostEqual(r29["kcnq2_joseph_calibrated_model"]["lsv1_brown_row4527"]["calibrated_3to1_cryoem_het_loss_pct"], 20.78, places=1)
+        self.assertEqual(r29["sarm1_octamer_mwc_schematic"]["n_protomers"], 8.0)
+        self.assertAlmostEqual(r29["sarm1_octamer_mwc_schematic"]["ic50_activity_over_baseline"], 0.5, places=3)
+        self.assertEqual(r29["pgam5_living_watch_triage"]["pmid"], "41819100")
+
+        snap_fp = ROOT / "cache" / "api_snapshots" / "gnomad_v411_portfolio_subnodes_snapshot.json"
+        self.assertTrue(snap_fp.is_file(), "Missing live gnomAD v4.1.1 snapshot")
+        snap = json.loads(snap_fp.read_text(encoding="utf-8"))
+        self.assertEqual(snap["n_genes"], 72)
+
+        # 2. Citation lock (2.12.0: >=1,032 PMIDs, >=902 DOIs, >=249 NCTs) & registries chronology
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        self.assertGreaterEqual(len(lk["pmids"]), 1032)
+        self.assertGreaterEqual(len(lk["dois"]), 902)
+        self.assertGreaterEqual(len(lk["ncts"]), 249)
+        for pmid in ("41665049", "41819100", "41830063", "42112660", "42309005", "42385702", "42636000", "42677823", "42736600"):
+            self.assertIn(pmid, lk["pmids"], f"Missing net-new v2.12.0 PMID:{pmid} in citation lock")
+        for nct in ("NCT07401121", "NCT06671236", "NCT06556394", "NCT07080801", "NCT07095712", "NCT07743268", "NCT07294144", "NCT06973629", "NCT07169175", "NCT07138014", "NCT05683860"):
+            self.assertIn(nct, lk["ncts"], f"Missing net-new v2.12.0 NCT {nct} in citation lock")
+
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar_rows = list(csv.DictReader(fh))
+        ar_by_id = {r["analysis_run_id"]: r for r in ar_rows}
+        self.assertGreaterEqual(len(ar_rows), 75)
+        self.assertIn("RUN-P4-029", ar_by_id)
+        self.assertLessEqual(ar_by_id["RUN-P4-028"]["run_timestamp_utc"], ar_by_id["RUN-P4-029"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-029"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(lu_rows), 118)
+        lu_by_id = {r["update_id"]: r for r in lu_rows}
+        self.assertEqual(lu_by_id["UPD-2026-12-14-01"]["release_tag"], "v2.12.0")
+        self.assertEqual(lu_by_id["UPD-2026-12-14-02"]["release_tag"], "v2.12.0")
+        self.assertNotIn("portfolio_sort_key", lu_by_id["UPD-2026-12-13-04"]["new_evidence_or_revision"])
+
+        # 3. Portfolio governance counts (3 Core, 33 Exploratory, 7 Benchmark/Biomarker, 15 Drop)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port = list(csv.DictReader(fh))
+        p_by_id = {r["accession_id"]: r for r in port}
+        dec_cnt = Counter(r["decision"] for r in port)
+        tier_cnt = Counter(r["scientific_actionability_tier"] for r in port)
+        self.assertEqual(dec_cnt["KEEP_CORE"], 3)
+        self.assertEqual(dec_cnt["KEEP_EXPLORATORY_UNPROVEN"], 33)
+        self.assertEqual(dec_cnt["RECLASSIFY_BENCHMARK_OR_BIOMARKER"], 7)
+        self.assertEqual(dec_cnt["DROP"], 15)
+        self.assertEqual(tier_cnt["TIER_2_FOCUSED_GATE_FIRST"], 5)
+        self.assertEqual(tier_cnt["TIER_3_EXPLORATORY_DISCOVERY"], 21)
+        self.assertEqual(tier_cnt["TIER_4_PARKED_INSUFFICIENT_EVIDENCE"], 9)
+
+        # EALS-030 decoupling & EALS-021 Tier 4 reclassification
+        self.assertEqual(p_by_id["EALS-030"]["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+        self.assertEqual(p_by_id["EALS-030"]["epistemic_state"], "UNPROVEN_UNTESTED")
+        self.assertEqual(p_by_id["EALS-030"]["clinical_readiness_trl"], "TRL_2_PRECLINICAL_MODALITY_DISCOVERY")
+        self.assertEqual(p_by_id["EALS-030"]["next_gate_experimental_class"], "DE_NOVO_CHEMICAL_OR_BIOLOGIC_DISCOVERY_GATE")
+        self.assertEqual(int(p_by_id["EALS-030"]["unified_rank"]), 4)
+        self.assertEqual(p_by_id["EALS-021"]["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+        self.assertEqual(p_by_id["EALS-021"]["epistemic_state"], "UNPROVEN_UNTESTED")
+        self.assertEqual(p_by_id["EALS-021"]["scientific_actionability_tier"], "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
+        self.assertEqual(int(p_by_id["EALS-021"]["unsolved_hurdle_count"]), 3)
+        self.assertIn("18.7-20.8%", p_by_id["EALS-006"]["key_quantitative_anchor"])
+        self.assertNotIn("61.8%", p_by_id["EALS-006"]["key_quantitative_anchor"])
+        self.assertNotIn("64/81", p_by_id["EALS-020"]["key_quantitative_anchor"])
+        self.assertNotIn("64/81", p_by_id["EALS-020"]["discriminating_next_test"])
+        self.assertIn("PMID:42677823", p_by_id["EALS-045"]["key_quantitative_anchor"])
+        self.assertIn("missense Z=4.018", p_by_id["EALS-045"]["key_quantitative_anchor"])
+        self.assertIn("missense Z=8.295", p_by_id["EALS-055"]["key_quantitative_anchor"])
+        self.assertIn("PMID:41830063", p_by_id["EALS-033"]["key_quantitative_anchor"])
+        self.assertNotIn("9TZY, PMID:42156967 weighted low", lu_by_id["UPD-2026-12-14-01"]["new_evidence_or_revision"])
+
+        # 4. Clinical trials ledger (>=249 CT.gov rows, CTx1000 & Novabio linked) + manifest zero shell-brace URLs
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(tr_rows), 249)
+        tr_by_nct = {r["nct_id"]: r for r in tr_rows}
+        self.assertEqual(tr_by_nct["NCT07401121"]["affected_eals_ids"], "EALS-001;EALS-002;EALS-006;EALS-034")
+        self.assertEqual(tr_by_nct["NCT06671236"]["affected_eals_ids"], "EALS-031")
+
+        with (ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig") as fh:
+            for drow in csv.DictReader(fh):
+                self.assertNotIn("{", drow.get("source_url", ""), f"Shell-brace URL in datasets_manifest.csv {drow.get('dataset_id')}")
+
+        # 5. SCHEMAS.md parity (v2.12.0, exact counts, evidence-first sort key)
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        for req_s in ("v2.12.0", "`3 KEEP_CORE`", "`33 KEEP_EXPLORATORY_UNPROVEN`", "`15 DROP`", "249", "118", "75", "(tier, decision_is_not_core, primary_evidence_basis_order, unsolved_hurdle_count, accession_id)"):
+            self.assertIn(req_s, sch_txt, f"SCHEMAS.md missing v2.12.0 anchor {req_s!r}")
+
+        # 6. Explorer HTML active surfaces, monographs & Chat KB hygiene
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        self.assertIn("Updated Dec 2026 (v2.12.0)", html)
+        self.assertIn("274 Verified Clinical Trials", html)
+        self.assertNotIn("263 Verified Clinical Trials", html)
+        self.assertIn("Drop \u00b7 Excluded", html)
+        self.assertNotIn("Drop \u00b7 Falsified", html)
+        self.assertIn("Historical Stage Run", html)
+        self.assertIn('id="rep-overlap-cards"', html)
+        self.assertIn("3 Intrathecal SSO", html)
+
+        dsum = json.loads(re.search(r"^const DATA_SUM = (\{.*\});$", html, re.M).group(1))
+        dmono = json.loads(re.search(r"^const DATA_MONOGRAPHS = (\{.*\});$", html, re.M).group(1))
+        dupd = json.loads(re.search(r"^const DATA_UPDATES = (\[.*\]);$", html, re.M).group(1))
+        self.assertNotIn("portfolio_sort_key", json.dumps(dupd))
+        self.assertNotIn("61.8%", json.dumps(dsum["EALS-006"]))
+        self.assertNotIn("61.8%", json.dumps(dmono["EALS-006"]))
+        self.assertNotIn("64/81", json.dumps(dsum["EALS-020"]))
+        self.assertNotIn("1.413", json.dumps(dsum["EALS-030"]))
+        self.assertNotIn("1.413", json.dumps(dmono["EALS-030"]))
+        self.assertEqual(dsum["EALS-021"]["edge_kind"], "TIER4_PARKED_WATCHLIST")
+
+        mono_dir = html_path.parent / "monographs"
+        if mono_dir.is_dir():
+            for t3_id in ("EALS-007", "EALS-034", "EALS-037"):
+                mtxt = (mono_dir / f"{t3_id}.html").read_text(encoding="utf-8")
+                self.assertIn("Tier 3 \u00b7", mtxt, f"Missing Tier 3 title label in {t3_id}.html")
+                self.assertIn("data-print-page", mtxt, f"Missing Print button in {t3_id}.html")
 
 
 if __name__ == "__main__":

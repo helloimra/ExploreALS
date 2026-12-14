@@ -184,7 +184,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("mean +50% (+49.7%, n=4); and in distinct inhibitor VRG50635", "mean +50% (+49.7%, n=4).\n- Comparator VRG50635 Clinical SAEs & Trial Termination: In distinct inhibitor VRG50635"),
     ],
     ("EALS-020", "nxt"): [
-        ("Apilimod (CHEMBL4297643; resolving the modeled ODE sensitivity", "Apilimod (CHEMBL4297643); (2) Resolve the modeled ODE sensitivity"),
+        ("Apilimod (CHEMBL4297643; empirically distinguishing decoupled osmotic vacuolation kinetics", "Apilimod (CHEMBL4297643); (2) Empirically distinguish decoupled osmotic vacuolation kinetics"),
         ("10.26508/lsa.202603939); (2) Pair intracellular", "10.26508/lsa.202603939; (3) Pair intracellular"),
     ],
     ("EALS-019", "verdict"): [

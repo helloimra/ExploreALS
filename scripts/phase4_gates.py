@@ -726,7 +726,10 @@ def check_cross_surface_numeric_drift(
         exp_rank = int(prow["unified_rank"])
         title_m = re.search(r"<title>(.*?)</title>", mhtml, re.I | re.S)
         title_txt = title_m.group(1) if title_m else ""
-        if not re.search(rf"#{exp_rank}\b.*\({re.escape(aid)}\)", title_txt, re.S):
+        if prow["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY":
+            if not re.search(rf"Tier 3\s*\u00b7.*\({re.escape(aid)}\)", title_txt, re.S) or re.search(rf"#{exp_rank}\b", title_txt):
+                errs.append(f"{lbl} MONOGRAPH_TIER3_TITLE_MISMATCH[{aid}]: expected 'Tier 3 · ... ({aid})' without '#{exp_rank}' in <title>, got={title_txt!r}")
+        elif not re.search(rf"#{exp_rank}\b.*\({re.escape(aid)}\)", title_txt, re.S):
             errs.append(f"{lbl} MONOGRAPH_RANK_MISMATCH[{aid}]: expected '#{exp_rank} ... ({aid})' in <title>, got={title_txt!r}")
         if exp_ver_short and f"ExploreALS {exp_ver_short}" not in mhtml:
             errs.append(f"{lbl} MONOGRAPH_VERSION_MISMATCH[{aid}]: missing 'ExploreALS {exp_ver_short}'")
@@ -813,6 +816,7 @@ def verify_phase4_gates(
     from _living_v272_post_v271_specs import V272_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v280_post_v272_specs import V280_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v2110_post_v2105_specs import V2110_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v2120_post_v2110_specs import V2120_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -886,26 +890,36 @@ def verify_phase4_gates(
 
         if port_override is None:
             src_row = rd_map.get(pid) or p3b_map.get(pid) or liv_map.get(pid)
-            if pid in dec_map and (r["decision"] != dec_map[pid]["decision"] or r["epistemic_state"] != dec_map[pid]["epistemic_state"]):
+            merged_p_ov = {
+                **V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V24_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V25_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V26_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V27_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V272_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V280_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V2110_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V2120_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+            }
+            if pid in dec_map and (
+                r["decision"] != merged_p_ov.get("decision", dec_map[pid]["decision"])
+                or r["epistemic_state"] != merged_p_ov.get("epistemic_state", dec_map[pid]["epistemic_state"])
+            ):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with candidate_decisions.csv")
-            if pid in p3b_map and (r["decision"] != p3b_map[pid]["decision"] or r["epistemic_state"] != p3b_map[pid]["epistemic_state"]):
+            if pid in p3b_map and (
+                r["decision"] != merged_p_ov.get("decision", p3b_map[pid]["decision"])
+                or r["epistemic_state"] != merged_p_ov.get("epistemic_state", p3b_map[pid]["epistemic_state"])
+            ):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with phase3b_denovo_candidates.csv")
-            if pid in liv_map and (r["decision"] != liv_map[pid]["decision"] or r["epistemic_state"] != liv_map[pid]["epistemic_state"]):
+            if pid in liv_map and (
+                r["decision"] != merged_p_ov.get("decision", liv_map[pid]["decision"])
+                or r["epistemic_state"] != merged_p_ov.get("epistemic_state", liv_map[pid]["epistemic_state"])
+            ):
                 errors.append(f"{pid}: Phase 4 decision/epistemic_state out of sync with living_evidence_candidates.csv")
             if src_row is not None:
-                merged_p_ov = {
-                    **V21_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V22_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V23_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V24_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V25_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V26_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V27_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V272_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V280_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                    **V2110_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
-                }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
                     if r[k_chk] != exp_v:
@@ -1109,7 +1123,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
                 "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
-                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "212 / 212", "1. Triage Table (57)", "2. Candidate Reports (57)",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Drop \u00b7 Falsified", "212 / 212", "1. Triage Table (57)", "2. Candidate Reports (57)",
                 "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
@@ -1164,7 +1178,10 @@ def verify_phase4_gates(
             tr_ct = _extract_inline_json(htxt, "DATA_TRIALS")
             tr_intl = _extract_inline_json(htxt, "DATA_INTL_TRIALS")
             if isinstance(tr_ct, list) and isinstance(tr_intl, list):
-                req_anchors.append(f"4. Clinical Trials ({len(tr_ct) + len(tr_intl)})")
+                n_tr_tot = len(tr_ct) + len(tr_intl)
+                req_anchors.append(f"4. Clinical Trials ({n_tr_tot})")
+                if is_public_export:
+                    req_anchors.append(f"{n_tr_tot} Verified Clinical Trials")
             for req_str in req_anchors:
                 if req_str not in htxt:
                     errors.append(f"Dossier Schema 3.0 missing verified anchor '{req_str}' in {lbl}")
@@ -1226,6 +1243,15 @@ def verify_phase4_gates(
             errors.extend(
                 check_portfolio_override_dossier_parity(
                     htxt, V280_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs, src_anchors, lbl
+                )
+            )
+            prior_p_ovs_v212 = {**prior_p_ovs}
+            for _ov_src2 in (V280_PORTFOLIO_CELL_OVERRIDES, V2110_PORTFOLIO_CELL_OVERRIDES):
+                for _k2, _v2 in _ov_src2.items():
+                    prior_p_ovs_v212[_k2] = {**prior_p_ovs_v212.get(_k2, {}), **_v2}
+            errors.extend(
+                check_portfolio_override_dossier_parity(
+                    htxt, V2120_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v212, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
@@ -1942,6 +1968,10 @@ for (const name of surfaces) {
       const k = `GLOSSARY_COLLISION_HYPHEN_MR[${name}]`;
       if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'MR' matched hyphenated compound`); }
     }
+    if (tok === "CST" && i + 3 < txt.length && txt[i + 3] === "-" && /\d/.test(txt[i + 4] || "")) {
+      const k = `GLOSSARY_COLLISION_HYPHEN_CST[${name}]`;
+      if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'CST' matched hyphenated drug code (e.g., CST-210)`); }
+    }
     if (tok.length <= 4 && i >= 3 && txt[i - 1] === "-" && /[A-Z0-9]{2}$/.test(txt.slice(i - 3, i - 1)) && !suffixAllow.has(tok)) {
       let s = i - 2;
       while (s > 0 && /[A-Za-z0-9-]/.test(txt[s - 1])) s--;
@@ -1950,6 +1980,21 @@ for (const name of surfaces) {
       if (!seen.has(k)) { seen.add(k); errs.push(`${k}: short glossary key '${tok}' matched inside compound '${comp}'`); }
     }
   }
+}
+const mTr = html.match(/^const DATA_TRIALS = (\[.*\]);$/m);
+if (mTr) {
+  const tTxt = mTr[1];
+  re.lastIndex = 0;
+  let th;
+  while ((th = re.exec(tTxt)) !== null) {
+    if (th[0] === "CST" && tTxt[th.index + 3] === "-" && /\d/.test(tTxt[th.index + 4] || "")) {
+      const k = "GLOSSARY_COLLISION_TRIALS_CST_DRUG";
+      if (!seen.has(k)) { seen.add(k); errs.push(`${k}: 'CST' matched inside CST-<digits> drug code in DATA_TRIALS`); }
+    }
+  }
+}
+if (re.test("CST-210")) {
+  errs.push("GLOSSARY_COLLISION_CST210_SYNTHETIC: GLOSSARY_RE matched synthetic 'CST-210'");
 }
 process.stdout.write(JSON.stringify(errs));
 """

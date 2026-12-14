@@ -159,6 +159,7 @@ const HURDLE_TOK = {
   CFAP410:'CFAP410', C21ORF2:'C21orf2', DNAJC7:'DNAJC7', TPR:'TPR', LRR:'LRR',
   TARDBP:'TARDBP', KD:'KD', VCAM1:'VCAM1+', TBK1:'TBK1', IRF3:'IRF3', IFNI:'IFN-I', IFNAR:'IFNAR',
   SSAAV:'ssAAV', '2187BP':'2,187-bp', EALS019:'EALS-019', EALS053:'EALS-053',
+  '25MG':'25 mg', NCT05508074:'NCT05508074', PPP1R15A:'PPP1R15A', ITT:'ITT', ALSFRSR:'ALSFRS-R', CMAX:'Cmax',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -1299,20 +1300,21 @@ function renderDossierMain(){
   const nextId = (!isFullExplorer && pIdx >= 0) ? MONOGRAPH_ORDER[(pIdx + 1) % MONOGRAPH_ORDER.length] : navPool[(poolIdx + 1) % navPool.length].id;
   const prevObj = DATA_PORT.find(x=>x.id===prevId) || r;
   const nextObj = DATA_PORT.find(x=>x.id===nextId) || r;
-  const prevLbl = `#${prevObj.rk} ${prevObj.sym || prevObj.id}`;
-  const nextLbl = `#${nextObj.rk} ${nextObj.sym || nextObj.id}`;
+  const _chipTag = o => isDossierTopTier(o.tier) ? `#${o.rk}` : (o.tier==='TIER_3_EXPLORATORY_DISCOVERY' ? 'T3 ·' : (o.tier==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE' ? 'T4 ·' : (o.tier==='COMPANION_PROTOCOL_ONLY' ? 'PD ·' : (o.tier==='BIOMARKER_BENCHMARK_ONLY' ? 'BM ·' : 'EX ·'))));
+  const prevLbl = `${_chipTag(prevObj)} ${prevObj.sym || prevObj.id}`;
+  const nextLbl = `${_chipTag(nextObj)} ${nextObj.sym || nextObj.id}`;
   const mp = document.getElementById('d-mobile-prev'), mn = document.getElementById('d-mobile-next');
   if(mp){
     mp.setAttribute('data-open-dossier', prevId);
     mp.textContent = '\u2190';
-    mp.setAttribute('title', 'Previous: #' + prevObj.rk + ' ' + (prevObj.sym || prevObj.id));
-    mp.setAttribute('aria-label', 'Prev #' + prevObj.rk + ': ' + (prevObj.sym || prevObj.id));
+    mp.setAttribute('title', 'Previous: ' + prevLbl);
+    mp.setAttribute('aria-label', 'Prev ' + prevLbl);
   }
   if(mn){
     mn.setAttribute('data-open-dossier', nextId);
     mn.textContent = '\u2192';
-    mn.setAttribute('title', 'Next: #' + nextObj.rk + ' ' + (nextObj.sym || nextObj.id));
-    mn.setAttribute('aria-label', 'Next #' + nextObj.rk + ': ' + (nextObj.sym || nextObj.id));
+    mn.setAttribute('title', 'Next: ' + nextLbl);
+    mn.setAttribute('aria-label', 'Next ' + nextLbl);
   }
   const secH = isFullExplorer ? 'h3' : 'h2';
 
@@ -1426,7 +1428,7 @@ function renderDossierMain(){
     const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
-      ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
+      ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rPfx=rp?(_chipTag(rp)+' '):''; const rTip=rp?`${_chipTag(rp)} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${esc(rPfx)}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
       : '';
     const tv = (s && s.triage_v2) ? s.triage_v2 : null;
     if(tv){
@@ -1691,7 +1693,7 @@ function renderDossierMain(){
       <div class="cq-6 gap-2">
         ${w.ident.map(([k,v])=>`<div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] leading-normal"><div class="text-[var(--muted-foreground)] font-mono text-xs">${esc(k)}</div><div class="kpi-val font-semibold mt-0.5 break-words">${escLink(v, r.id)}</div></div>`).join('')}
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 text-xs pt-0.5"><span class="text-[var(--muted-foreground)]">Related:</span>${w.related.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=x==='EALS-005'?'Excitability PD':(rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):''); const rTip=rp?`#${rp.rk} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${rp?'#'+rp.rk+' ':''}${esc(rShort || x)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs pt-0.5"><span class="text-[var(--muted-foreground)]">Related:</span>${w.related.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=x==='EALS-005'?'Excitability PD':(rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):''); const rPfx=rp?(_chipTag(rp)+' '):''; const rTip=rp?`${_chipTag(rp)} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${esc(rPfx)}${esc(rShort || x)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>
     </div>
 
     <div id="sec-cascade" tabindex="-1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2.5">
@@ -1706,7 +1708,7 @@ function renderDossierMain(){
       </div>
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
         <${secH} class="text-sm font-semibold">${esc(w.sig_fig.title)}</${secH}>
-        <div class="overflow-x-auto"><div class="min-w-0 w-full max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
+        <div class="overflow-x-auto pb-1"><div class="min-w-[520px] sm:min-w-0 w-full max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
         <p class="prose-body text-[var(--muted-foreground)] text-xs leading-relaxed">${escLink(w.sig_fig.caption, r.id)}</p>
         ${w.sig_fig.caption_detail ? `<details class="audit-drawer rounded bg-[var(--background)] border border-[var(--card-border)] p-2.5 mt-1"><summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--foreground)]">Model Calibration, Parameter Regimes &amp; Reference Constants</span></summary><div class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed pt-2 mt-2 border-t border-[var(--card-border)]">${escLink(w.sig_fig.caption_detail, r.id)}</div></details>` : ''}
         ${atlasBtns?`<div class="flex flex-wrap gap-1.5 pt-1">${atlasBtns}</div>`:''}

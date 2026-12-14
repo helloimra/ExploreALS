@@ -90,7 +90,7 @@ SUBNODE_V4_SUMMARY: dict[str, dict[str, str]] = {
         "ruling_bluf": "Decoupled from deep-knockdown-lethal SCFD1 by neuronal non-essentiality and glial motor-cortex snATAC promoter shifts (Oligo q=0.014). However, bulk cryptic detection is 0.54%, Ribo-seq and DIA protein are null, and Intron-1 Alu windows fail off-target screening.",
     },
     "YKT6": {
-        "gnomad_kpi": "LOEUF 0.636 · p.Y64C 0.18% ALS",
+        "gnomad_kpi": "LOEUF 0.663 (v4.1.1) · p.Y64C 0.18% ALS",
         "depmap_kpi": "Chronos -1.54 (pan-essential)",
         "pocket_kpi": "Rat 3KYQ / Human 6J74 · 0 ligands",
         "ruling_1line": "Primary rare-coding target (p.Y64C); positive Longin stabilization only.",
@@ -132,28 +132,28 @@ SUBNODE_V4_SUMMARY: dict[str, dict[str, str]] = {
         "ruling_bluf": "Excluded as a null CSF protein counter-screen: Trautwig sALS CSF DIA (p=0.50) and TMT (p=0.21) plus C9-FTD synaptosome DIA (p=0.82) are completely null, with zero ALS genetics or TDP-43 splicing shifts.",
     },
     "CHIT1": {
-        "gnomad_kpi": "LOEUF 1.147 · rs3831317 AF 0.22",
+        "gnomad_kpi": "LOEUF 1.152 (v4.1.1) · rs3831317 AF 0.22",
         "depmap_kpi": "~9% clinic nulls (unchanged ALS)",
         "pocket_kpi": "Tchem (OATD-01 Ph2 · 0 ALS trials)",
         "ruling_1line": "Strong symptomatic CSF marker; human nulls refute inhibition.",
         "ruling_bluf": "Reclassified as a symptomatic CSF staging biomarker (DIA +2.01, q=3.2e-9) requiring mandatory rs3831317 genotyping. Homozygous null carriers lack CSF CHIT1 without altered ALS progression (PMID:33576252), refuting chitinase inhibition.",
     },
     "GPNMB": {
-        "gnomad_kpi": "LOEUF 1.496 · PD 7p15 L2G",
+        "gnomad_kpi": "LOEUF 1.509 (v4.1.1) · PD 7p15 L2G",
         "depmap_kpi": "Neuroprotective in SOD1/TDP-43",
         "pocket_kpi": "Oncology ADC only · PIKfyve PD marker",
         "ruling_1line": "Reactive lysosomal marker; neuroprotective role bars inhibition.",
         "ruling_bluf": "Reclassified as a reactive lysosomal and PIKfyve target-engagement biomarker (Visium +2.60, CSF DIA +0.40). Endogenous GPNMB protects SOD1 and TDP-43 motor neurons (PMID:22891158), ruling out therapeutic inhibition.",
     },
     "CHI3L1": {
-        "gnomad_kpi": "LOEUF 1.000 · pLI 3.2e-8",
+        "gnomad_kpi": "LOEUF 0.999 (v4.1.1) · pLI 0.0",
         "depmap_kpi": "Chil1-/- mice viable",
         "pocket_kpi": "Inactive pseudochitinase · 0 drugs",
         "ruling_1line": "Symptomatic CSF astrogliosis marker; catalytically inactive.",
         "ruling_bluf": "Reclassified as a symptomatic CSF reactive astrogliosis biomarker (DIA +0.65, q=8.0e-4; flat in asymptomatic carriers). Catalytically inactive pseudochitinase whose bulk cord RNA collapses after glial adjustment (p=0.75).",
     },
     "CHI3L2": {
-        "gnomad_kpi": "LOEUF 1.250 · pLI 5.6e-13",
+        "gnomad_kpi": "LOEUF 1.266 (v4.1.1) · pLI 0.0",
         "depmap_kpi": "No standard mouse ortholog",
         "pocket_kpi": "Inactive pseudochitinase · 0 ligands",
         "ruling_1line": "Symptomatic CSF marker; catalytically inactive, lacks mouse ortholog.",
@@ -209,6 +209,34 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
     gnomad = SCORE_100_RE.sub("", clean_ui_fn(s["gnomad_essentiality_check"])).strip()
     if gnomad and not gnomad.endswith("."):
         gnomad += "."
+    # Project canonical live gnomAD v4.1.1 MANE Select values onto active UI surface (frozen subnode_dissection.csv stays zero-diff)
+    _SUBNODE_GNOMAD_V411_FIXES = (
+        ("gnomAD v4.1 MANE ENST00000458591 LOEUF=0.809, pLI=0.232 (7/16.2 LoF; Open Targets / gnomAD v4.1.1 LOEUF=0.472, pLI=0.996)", "gnomAD v4.1.1 MANE ENST00000458591 LOEUF=0.472, pLI=0.996 (37/103.2 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000458591 LOEUF=0.809, pLI=0.232 (7/16.2 LoF; Open Targets v2.1.1 LOEUF=0.472, pLI=0.996)", "gnomAD v4.1.1 MANE ENST00000458591 LOEUF=0.472, pLI=0.996 (37/103.2 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000206595 LOEUF=0.600, pLI=0.888 (2/10.5 LoF; Open Targets / gnomAD v4.1.1 LOEUF=0.500, pLI=0.939)", "gnomAD v4.1.1 MANE ENST00000206595 LOEUF=0.500, pLI=0.939 (35/92.8 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000206595 LOEUF=0.600, pLI=0.888 (2/10.5 LoF; Open Targets v2.1.1 LOEUF=0.500, pLI=0.939)", "gnomAD v4.1.1 MANE ENST00000206595 LOEUF=0.500, pLI=0.939 (35/92.8 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000578049 LOEUF=1.829, pLI=0.047 (Open Targets / gnomAD v4.1.1 LOEUF=0.541, pLI=0.939)", "gnomAD v4.1.1 MANE ENST00000578049 LOEUF=0.541, pLI=0.939 (10/31.4 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000578049 LOEUF=1.829, pLI=0.047 (Open Targets v2.1.1 LOEUF=0.541, pLI=0.939)", "gnomAD v4.1.1 MANE ENST00000578049 LOEUF=0.541, pLI=0.939 (10/31.4 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000294179 LOEUF=0.549, pLI=0.869 (Open Targets / gnomAD v4.1.1 LOEUF=0.538, pLI=0.913)", "gnomAD v4.1.1 MANE ENST00000294179 LOEUF=0.538, pLI=0.913 (15/42.9 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000294179 LOEUF=0.549, pLI=0.869 (Open Targets v2.1.1 LOEUF=0.538, pLI=0.913)", "gnomAD v4.1.1 MANE ENST00000294179 LOEUF=0.538, pLI=0.913 (15/42.9 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000451249 LOEUF=1.753, pLI=0.244 (Open Targets / gnomAD v4.1.1 LOEUF=0.851, pLI=0.0002)", "gnomAD v4.1.1 MANE ENST00000451249 LOEUF=0.851, pLI=0.0002"),
+        ("gnomAD v4.1 MANE ENST00000451249 LOEUF=1.753, pLI=0.244 (Open Targets v2.1.1 LOEUF=0.851, pLI=0.0002)", "gnomAD v4.1.1 MANE ENST00000451249 LOEUF=0.851, pLI=0.0002"),
+        ("gnomAD v4.1 MANE ENST00000380191 LOEUF=0.774, pLI=0.481 (Open Targets / gnomAD v4.1.1 LOEUF=0.580, pLI=0.350)", "gnomAD v4.1.1 MANE ENST00000380191 LOEUF=0.580, pLI=0.350 (22/54.2 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000380191 LOEUF=0.774, pLI=0.481 (Open Targets v2.1.1 LOEUF=0.580, pLI=0.350)", "gnomAD v4.1.1 MANE ENST00000380191 LOEUF=0.580, pLI=0.350 (22/54.2 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000397677.6 LOEUF=0.496, pLI=0.984 (13/41.6 LoF; Open Targets / gnomAD v4.1.1 LOEUF=0.430, pLI=1.000)", "gnomAD v4.1.1 MANE ENST00000397677.6 LOEUF=0.430, pLI=1.000 (15/53.7 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000397677.6 LOEUF=0.496, pLI=0.984 (13/41.6 LoF; Open Targets v2.1.1 LOEUF=0.430, pLI=1.000)", "gnomAD v4.1.1 MANE ENST00000397677.6 LOEUF=0.430, pLI=1.000 (15/53.7 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000263780.9 LOEUF=1.503", "gnomAD v4.1.1 MANE ENST00000263780.9 LOEUF=1.054 (22/29.8 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000435363 LOEUF=0.413, pLI=0.998 (Open Targets LOEUF=0.257)", "gnomAD v4.1.1 MANE ENST00000435363 LOEUF=0.257, pLI=1.000 (6/46.2 LoF)"),
+        ("gnomAD v4.1 MANE ENST00000374642 LOEUF=0.997, pLI=0.060 (Open Targets / gnomAD v4.1.1 LOEUF=1.125, pLI=0.271)", "gnomAD v4.1.1 MANE ENST00000374642 LOEUF=1.125, pLI=0.271"),
+        ("gnomAD v4.1 MANE ENST00000374642 LOEUF=0.997, pLI=0.060 (Open Targets v2.1.1 LOEUF=1.125, pLI=0.271)", "gnomAD v4.1.1 MANE ENST00000374642 LOEUF=1.125, pLI=0.271"),
+        ("gnomAD v4.1 MANE ENST00000509305 LOEUF=1.001, pLI=0.249 (Open Targets / gnomAD v4.1.1 LOEUF=1.359, pLI=0.284)", "gnomAD v4.1.1 MANE ENST00000509305 LOEUF=1.359, pLI=0.284"),
+        ("gnomAD v4.1 MANE ENST00000509305 LOEUF=1.001, pLI=0.249 (Open Targets v2.1.1 LOEUF=1.359, pLI=0.284)", "gnomAD v4.1.1 MANE ENST00000509305 LOEUF=1.359, pLI=0.284"),
+        ("gnomAD v4.1 MANE ENST00000374640 LOEUF=1.643, pLI=0.018 (Open Targets / gnomAD v4.1.1 LOEUF=1.553, pLI=0.058)", "gnomAD v4.1.1 MANE ENST00000374640 LOEUF=1.553, pLI=0.058"),
+        ("gnomAD v4.1 MANE ENST00000374640 LOEUF=1.643, pLI=0.018 (Open Targets v2.1.1 LOEUF=1.553, pLI=0.058)", "gnomAD v4.1.1 MANE ENST00000374640 LOEUF=1.553, pLI=0.058"),
+    )
+    for old_g, new_g in _SUBNODE_GNOMAD_V411_FIXES:
+        gnomad = gnomad.replace(old_g, new_g)
+    gnomad = gnomad.replace(" \u2014 ", "; ").replace("\u2014", "; ")
     drug = clean_ui_fn(s["druggability_check"]).strip()
     for raw_p, nice_p in PREFIX_REPLACEMENTS:
         gnomad = gnomad.replace(raw_p, nice_p)

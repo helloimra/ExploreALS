@@ -90,7 +90,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ],
         },
         "safety": [
-            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1 MANE pLI = 1.000, LOEUF = 0.389 (61/194.0 LoF; Open Targets / gnomAD v4.1.1 LOEUF = 0.344; biallelic LoF causes fatal synaptic encephalopathy PMID:27648472; SSO restores WT)"),
+            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1.1 MANE pLI = 1.000, LOEUF = 0.344 (61/219.7 LoF; biallelic LoF causes fatal synaptic encephalopathy PMID:27648472; SSO restores WT)"),
             ("Dividing-Line Context (DepMap)", "GATE", "Mean Chronos = -0.043 in dividing cancer lines (which lack synapses; canonical splicing preservation mandatory)"),
             ("CNS Specificity & IT Delivery", "LOW", "Strictly neuronal presynaptic expression; IT 2'-MOE restricts exposure to CNS"),
             ("GENCODE v46 Reference Hybridization", "GATE", "CAUTION on Window #2 under the zero-hit <=25-bp 2-mismatch rule (spliced mRNA 0 exact/1-mm/wobble, 50bp-SS 1mm=0, bulge=0, 0 PC 18-mer hits; 25bp-SS 2mm=4); empirical PS protein-binding, TLR9, DRG & 178-bp upstream 3'SS checks required"),
@@ -113,7 +113,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 "bluf": "UNC13A is the strongest genetically anchored TDP-43 cryptic-splicing target in ALS, with causal GWAS risk alleles and direct human neuronal synaptic rescue.",
                 "metrics": [
                     ["ALS GWAS Signal", "rs12608932-C P=3.0e-25 (Open Targets 4.04e-25)"],
-                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.389 (gnomAD v4.1.1 0.344)"],
+                    ["Human Constraint", "gnomAD v4.1.1 LOEUF 0.344 (pLI 1.000)"],
                     ["Human Synaptic Rescue", "CRISPR ~75% / 2'-MOE ASO 30-50% (>50% M18-17)"],
                     ["Key Boundary", "Mouse >30% threshold uncalibrated in humans"],
                 ],
@@ -123,7 +123,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                     ("Independent Splicing & Calibration Boundary", "Intron-20 rescue operates independently of STMN2 polyadenylation (EALS-002), KCNQ2 Exon-5 skipping (EALS-006), and downstream UNC13A Intron-31 retention. The >30% Munc13-1 protein recovery threshold cited for synaptic rescue comes from earlier mouse culture work rather than a human motor-neuron dose-titration curve."),
                 ],
                 "audit_notes": [
-                    ("Gene Identifiers & Population Frequencies", "UNC13A (ENSG00000130477) carries gnomAD v4.1 MANE LOEUF = 0.389 and Open Targets / gnomAD v4.1.1 LOEUF = 0.344. In European ALS cohorts, rs12608932 A/A homozygotes represent ~35-38% of patients versus ~43% in gnomAD v4 non-Finnish Europeans. GWAS replication spans van Rheenen et al. 2021 (PMID:34873335, P=3.0e-25) and Open Targets 6-study catalog p=4.04e-25."),
+                    ("Gene Identifiers & Population Frequencies", "UNC13A (ENSG00000130477) carries gnomAD v4.1.1 MANE LOEUF = 0.344 (61/219.7 LoF). In European ALS cohorts, rs12608932 A/A homozygotes represent ~35-38% of patients versus ~43% in gnomAD v4 non-Finnish Europeans. GWAS replication spans van Rheenen et al. 2021 (PMID:34873335, P=3.0e-25) and Open Targets 6-study catalog p=4.04e-25."),
                     ("Keuss 2026 Experimental Breakdown, REST Repression & Mouse Thresholds", "Keuss et al. 2026 (Nature, PMID:43015463, DOI:10.1038/s41586-026-11256-2) tested HaloTDP cortical iNeurons (rs12608932 A/A, rs12973192 C/C) and iPSC-derived spinal motor neurons (iMNs; single healthy heterozygous line GM25256, 3 differentiations). CRISPR deletion reached ~75% protein recovery, while 18- and 21-nt 2'-O-MOE ASOs restored splicing to >90% (Fig. 3b,e) and protein to 30-50% (>50% with ASO M18-17, Fig. 3c,f). Discrete cortical clones tested ~30% and >50% recovery (Fig. 4a-b). In Fig. 4d, autaptic spinal iMNs were transduced with VGlut1-GFP 1 week before recording to enable glutamatergic evoked excitatory postsynaptic currents (eEPSCs), since cholinergic iMNs lack postsynaptic nicotinic receptors (34, 30, and 25 neurons across 3 differentiations). Across all 3 differentiations, mean evoked current with ASO M21-6 exceeded knockdown (44%, 101%, and 110% of control). Separately, Fig. 4e measured optical iGluSnFR3 single-synapse release probability in conventional cortical iNeurons, where improvement narrowly missed significance (p=0.052) and authors reported no recovery of active synapse number (Extended Data Fig. 11a) or dendritic synapse density (Extended Data Figs. 7c,d and 11b). Even in late day-in-vitro (DIV) 33 cortical TDP-43 knockdown, 0.5 uM ASO M18-17 began at DIV14 (19 days before HaloPROTAC depletion). In spinal iMNs, 2-4 uM ASO M21-6 was co-administered with TRTDP43 gapmer at DIV45 (3 weekly doses), leaving post-deficit rescue in sporadic ALS motor neurons and cholinergic nerve-to-muscle transmission untested. Separately, Watanabe et al. 2025 (EMBO J, PMID:40707625) showed FUS/MATR3/hnRNPA1 loss can repress UNC13A transcription via REST independently of TDP-43 cryptic splicing, delimiting splice-SSO scope. The cited >30% Munc13-1 recovery threshold originates from mouse neuronal cultures (Zarebidaki et al. 2020 PMID:33139401; Asadollahi et al. 2025 PMID:41125872; compare ~25% STMN2 regeneration in Baughn et al. 2023 PMID:36927019)."),
                     ("Conditional Intron-31 Local-LSV Ratio Calculation", "In Brown et al. 2022 MAJIQ data (PMID:35197628), Intron-31 retention rises from PSI 0.097 to 0.444 (dPSI=+0.3543, source MAJIQ 'FDR'=1.82e-15), while Exon 31-32 canonical splicing drops from 0.791 to 0.461. Dividing local junction ratios (canonical 0.461 / 0.791 = 58.3% and non-retained 0.556 / 0.903 = 61.6%) assuming independent local splice variations (LSVs) yields a conditional 46.1-55.6% raw PSI (~58.3-61.6% of control baseline) Intron-20-only mRNA scenario under severe CRISPRi TDP-43 knockdown rather than a measured protein ceiling [MODEL_PRIOR]."),
                 ],
@@ -312,7 +312,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             "snps": [{"lbl": "Cryptic 3'SS AVI=23.6", "pos": 79616821}, {"lbl": "Premature PAS (ATTAAA)", "pos": 79617025}],
         },
         "safety": [
-            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1 MANE pLI = 1.000, LOEUF = 0.250 (2/25.1 LoF; Open Targets / gnomAD v4.1.1 LOEUF = 0.261); restores endogenous SCG10"),
+            ("Restoration on Constrained Gene", "MITIGATED", "gnomAD v4.1.1 MANE pLI = 1.000, LOEUF = 0.261 (2/24.1 LoF); restores endogenous SCG10"),
             ("Peripheral / DRG Expression Check", "GATE", "Dividing-line Chronos = -0.047, but STMN2 is expressed in peripheral sympathetic/autonomic & DRG neurons, requiring IT DRG/autonomic monitoring"),
             ("ANQUR Ph1 & Pivotal CONQUR IND", "GATE", "QRL-201 ANQUR (N=69: completed N=52 DRF with 0 DRF SAEs; ongoing N=41 3 mg OLE as of Dec 2026) + 16 Nov 2026 CONQUR IND (sponsor disclosure; CT.gov results unposted as of Dec 2026; validates target, not Window #2 oligo)"),
             ("GENCODE v46 Reference Hybridization", "GATE", "CAUTION on Window #2 under the harmonized zero-hit <=25-bp 2-mismatch rule (spliced mRNA 0 exact/1-mm/wobble, 50bp-SS 1mm=0, bulge=0, 0 PC 18-mer hits; 25bp-SS 2mm=2); empirical PS protein-binding & TLR9 screens required"),
@@ -335,7 +335,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 "bluf": "STMN2 is the most penetrant TDP-43 cryptic-polyadenylation target in human motor neurons, acting via SARM1-independent microtubule dynamicity and NMNAT2 vesicular co-transport.",
                 "metrics": [
                     ["Human Specificity", "383/926 ALS-TDP vs 0/750 controls"],
-                    ["Human Constraint", "gnomAD v4.1 LOEUF 0.250 (gnomAD v4.1.1 0.261)"],
+                    ["Human Constraint", "gnomAD v4.1.1 LOEUF 0.261 (pLI 1.000)"],
                     ["In Vitro Rescue Floor", "~25% STMN2 restores regeneration (Baughn)"],
                     ["Axonal Pathway", "Parallel to SARM1 (no dose sparing) + NMNAT2"],
                 ],
@@ -345,7 +345,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                     ("Microtubule & Axonal Biology", "SCG10 promotes plus-end microtubule dynamicity and catastrophe while suppressing runaway tubulin polymerization. Loss impairs post-stress outgrowth and human NMJ resilience independently of SARM1 (10.64898/2026.11.07.764673; PMID:35767949), alongside tubulin-independent axonal regeneration and NMNAT2 co-transport roles (PMID:40392845)."),
                 ],
                 "audit_notes": [
-                    ("Gene Identifiers & Constraint", "STMN2 (ENSG00000104435) carries gnomAD v4.1 MANE LOEUF = 0.250 and Open Targets / gnomAD v4.1.1 LOEUF = 0.261. Preprint Matson & Holzbaur 2026 (10.64898/2026.11.07.764673) demonstrated TIRF microtubule catastrophe and human iPSC-MN-myocyte NMJ resilience deficits independently of SARM1."),
+                    ("Gene Identifiers & Constraint", "STMN2 (ENSG00000104435) carries gnomAD v4.1.1 MANE LOEUF = 0.261 (2/24.1 LoF). Preprint Matson & Holzbaur 2026 (10.64898/2026.11.07.764673) demonstrated TIRF microtubule catastrophe and human iPSC-MN-myocyte NMJ resilience deficits independently of SARM1."),
                 ],
             },
             {
@@ -530,7 +530,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
             ],
         },
         "safety": [
-            ("Het-pLoF Population Constraint", "LOW", "gnomAD v4.1 MANE pLI = 8.59e-6, LOEUF = 1.063 (20/27.4 LoF; Open Targets / gnomAD v4.1.1 pLI = 4.86e-7, LOEUF = 0.845, 32/50.9; does not certify Treg ST2L blockade)"),
+            ("Het-pLoF Population Constraint", "LOW", "gnomAD v4.1.1 MANE pLI = 0.000, LOEUF = 0.845 (32/50.9 LoF; does not certify Treg ST2L blockade)"),
             ("Nuclear Gapmer Ban & Zone 2 Guard", "GATE", "Must resolve Secreted Decoy sST2 vs. Membrane ST2L first; nuclear RNase H1 Intron-8 gapmers & Zone 2 Exon-8 5'SS masking at 102343400-102343435(+) are banned to protect nascent ST2L"),
             ("Capillary Shuttle & Lung Sink", "GATE", "Mortberg 2023 (PMID:37188501) shows naked IT 2'-MOE misses brain capillaries; low-dose IT CD98hc/TfR1-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS 2'-MOE SSO bypasses the 140.08 TPM GTEx Lung IV sink (PMID:37598178; PMID:39141703)"),
             ("Cys327 Thiol & SLC3A2 Counter-Screen", "GATE", "Backup intact-FcRn sweeping mAb on 324-SKECF-328 faces unpaired Cys327 thiol adducts (+119/+305 Da, dimers) & sole 4/5 human C-terminome match SLC3A2 (-SKEDF)"),
@@ -539,7 +539,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
         "safety_meta": {
             "status": "High Risk · Isoform & Shuttle Gates",
             "tone": "gate",
-            "bluf": "Although population het-pLoF is tolerated (LOEUF 1.063), pan-ST2 antibodies and nuclear Intron-8 gapmers ablate protective Treg ST2L. Safe translation requires capillary-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSOs, normoxic CSF verification, and Cys327/SLC3A2 screening on backup biologics.",
+            "bluf": "Although population het-pLoF is tolerated (LOEUF 0.845), pan-ST2 antibodies and nuclear Intron-8 gapmers ablate protective Treg ST2L. Safe translation requires capillary-shuttled cytoplasmic sST2 siRNA or Zone 1 PAS SSOs, normoxic CSF verification, and Cys327/SLC3A2 screening on backup biologics.",
             "struct_bluf": "In PDB 4KC3 (ST2 D1-D3 bound to IL-33, resolved aa 21-317), all 30 IL-33 interface residues are 100% shared between decoy sST2 and membrane ST2L. All 10 D1-D3 cysteines form 5 closed disulfides, leaving Cys327 in sST2's unique 5-aa C-tail (324-SKECF-328) as an unpaired 11th thiol whose CSF redox state is unmeasured.",
             "struct_table": {
                 "caption": "PDB 4KC3 Shared Interface vs. sST2 Unique C-Tail Structural Mapping",

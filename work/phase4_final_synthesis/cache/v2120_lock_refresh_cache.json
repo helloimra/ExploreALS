@@ -1,0 +1,166 @@
+{
+  "PMID:41665049": {
+    "pmid": "41665049",
+    "doi": "10.1002/ana.78172",
+    "pmcid": "PMC13206350",
+    "title": "Sex-Specific Genetic Architecture of ALS: Evidence of a Female Protective Effect?",
+    "first_author": "Grassano M",
+    "senior_author": "Chi\u00f2 A",
+    "journal": "Ann Neurol",
+    "pubdate": "2026 Jun",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41819100": {
+    "pmid": "41819100",
+    "doi": "10.1016/j.neuron.2026.02.003",
+    "pmcid": "",
+    "title": "Targeting PGAM5-driven mitochondrial integrated stress response slows ALS progression across subtypes.",
+    "first_author": "Zheng Z",
+    "senior_author": "Guo X",
+    "journal": "Neuron",
+    "pubdate": "2026 Jun 17",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41830063": {
+    "pmid": "41830063",
+    "doi": "10.1093/brain/awag102",
+    "pmcid": "PMC13730603",
+    "title": "HML-2 env knockdown by AAV9-mediated miRNAs attenuates amyotrophic lateral sclerosis-like manifestations in mice.",
+    "first_author": "Lee MH",
+    "senior_author": "Nath A",
+    "journal": "Brain",
+    "pubdate": "2026 Nov 04",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42112660": {
+    "pmid": "42112660",
+    "doi": "10.1002/ana.78227",
+    "pmcid": "PMC13327596",
+    "title": "Alzheimer's Disease Co-Pathology and Cognitive Impairment in Amyotrophic Lateral Sclerosis.",
+    "first_author": "Kasper E",
+    "senior_author": "Hermann A",
+    "journal": "Ann Neurol",
+    "pubdate": "2026 Jul",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42309005": {
+    "pmid": "42309005",
+    "doi": "10.1016/j.neuron.2026.04.030",
+    "pmcid": "",
+    "title": "Limiting neurodegeneration in ALS: A phosphatase paves the way.",
+    "first_author": "Rugarli EI",
+    "senior_author": "Langer T",
+    "journal": "Neuron",
+    "pubdate": "2026 Jun 17",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42385702": {
+    "pmid": "42385702",
+    "doi": "10.1016/j.cell.2026.06.013",
+    "pmcid": "PMC13340254",
+    "title": "Recurrent patterns of TOP1-mediated neuronal genomic damage shared by major neurodegenerative disorders.",
+    "first_author": "Zhou Z",
+    "senior_author": "Walsh CA",
+    "journal": "Cell",
+    "pubdate": "2026 Sep 03",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42636000": {
+    "pmid": "42636000",
+    "doi": "10.1001/jamaneurol.2026.2812",
+    "pmcid": "",
+    "title": "TDP-43-Associated Neurodegenerative Disease Conceptualization and Integrated Staging: A Review.",
+    "first_author": "Benatar M",
+    "senior_author": "Lee EB",
+    "journal": "JAMA Neurol",
+    "pubdate": "2026 Oct 01",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42677823": {
+    "pmid": "42677823",
+    "doi": "10.1002/ana.78348",
+    "pmcid": "",
+    "title": "Cofilin 1 Is an Extracellular Vesicle-Associated Plasma Biomarker of Parkinson's Disease in Humans.",
+    "first_author": "Chandran D",
+    "senior_author": "Urulangodi M",
+    "journal": "Ann Neurol",
+    "pubdate": "2026 Sep 01",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42736600": {
+    "pmid": "42736600",
+    "doi": "10.1093/brain/awag313",
+    "pmcid": "PMC13846701",
+    "title": "The diagnostic biomarker problem in amyotrophic lateral sclerosis.",
+    "first_author": "Benatar M",
+    "senior_author": "Macklin EA",
+    "journal": "Brain",
+    "pubdate": "2026 Dec 08",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (116 rows, 31 releases).
+"""Clean display projection for Living Research Log entries (118 rows, 32 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -9,18 +9,31 @@ from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
     {
+        "tag": "v2.12.0",
+        "dt": "2026-12-14",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "v2.12 Calibration · 118 Log",
+        "digest": "Decoupled SARM1 T-lock chemistry to preclinical Keep Exploratory, moved icerguastat (EALS-021) to Tier 4 Watchlist, calibrated KCNQ2 channel loss to Joseph 2025, synced 72 genes to gnomAD v4.1.1, and added 11 ALS trials plus 9 late-2026 studies.",
+        "summary": "Enacted scientific governance, biophysical calibration, live gnomAD v4.1.1 constraint synchronization, and late-2026 literature and trial intake (RUN-P4-029, UPD-2026-12-14-01/02): decoupled EALS-030 (SARM1) unproven non-covalent ARM-TIR T-lock chemistry (0/57 RCSB co-crystals) to preclinical discovery and Keep Exploratory (Tier 2 #4; stylized single-Kd 8-protomer MWC schematic with true 0.5x baseline IC50; unadjusted n=3 vs 3 iPSC-neuron contrast weighted low), reclassified EALS-021 (icerguastat; NCT05508074 PMID:43152665 identical 23.5% SAEs, unmeasured CSF Kp,uu) from Drop to Tier 4 Parked Watchlist (3 Keep Core, 33 Keep Exploratory, 7 Benchmark/Biomarker, 15 Drop), calibrated EALS-006 (KCNQ2) heteromer loss to Joseph 2025 1:1 CHO-KCNQ3 43.8% (18.7-20.8% at LSV 1; 14.9-16.7% at LSV 2), reframed EALS-020 ODE sweeps qualitatively, synced live gnomAD v4.1.1 across 72 genes (59 shifts, 6 qualitative flips incl. SCFD1 and SEC22B), added 9 live 2026 PMIDs (1,032 PMIDs, 902 DOIs) plus 11 CT.gov v2 ALS trials (249 CT.gov / 274 total), and triaged PGAM5 (PMID:41819100) on Living Watch.",
+        "bullets": [
+            "SARM1 & icerguastat governance (UPD-2026-12-14-01): Decoupled unproven EALS-030 non-covalent T-lock chemistry (0/57 co-crystals) to preclinical Keep Exploratory (Tier 2 #4; stylized 8-protomer MWC schematic), and moved EALS-021 (icerguastat) from Drop into Tier 4 Watchlist behind CSF PK, cardiac monitoring, and target-engagement gates.",
+            "KCNQ2 & Apilimod calibration: Retired uncalibrated 61.8% KCNQ2 complete poisoning for Joseph 2025-calibrated partial-penetrance heteromer interpolation (18.7-20.8% at LSV 1; 14.9-16.7% at LSV 2) and reframed EALS-020 ODE sweeps as qualitative osmotic vs. LRRK2/CASM regimes.",
+            "Live 72-gene gnomAD v4.1.1 sync: Replaced Apr-2024 gnomAD v4.1.0 flat-TSV numbers across active surfaces, resolving 6 qualitative constraint flips (SCFD1, SEC22B, G2E3, GDI2, SLC1A2, STX5) with zero frozen-CSV diffs.",
+            "11 ALS trials, 9 studies & PGAM5 watch (UPD-2026-12-14-02): Added 11 CT.gov v2 trials (274 total, linking CTx1000 NCT07401121 and Novabio Tregs NCT06671236) and 9 verified 2026 papers (1,032 PMIDs), adding a PD plasma-EV counter-screen on EALS-045 (CFL1), transgenic caveat on EALS-033, and empirical PGAM5 triage held off-portfolio.",
+        ],
+    },
+    {
         "tag": "v2.11.0",
         "dt": "2026-12-13",
         "scope": "PORTFOLIO_CHANGE",
         "badge": "v2.11 Governance · 116 Log",
         "digest": "Moved ATG4B (EALS-034) to Tier 3 (monograph retained), switched to evidence-first band sorting, decoupled SARM1 T-lock chemistry (0/57 co-crystals), and locked 8 verified 2026 papers plus 5 CT.gov trials.",
-        "summary": "Enacted structural portfolio governance, late-2026 horizon intake, and Explorer UX upgrades (RUN-P4-028, UPD-2026-12-13-04/05): moved EALS-034 (ATG4B) from Tier 2 to Tier 3 while retaining its full monograph pending empirical human iPSC-MN rescue (5 Tier 2, 21 Tier 3), switched deterministic within-tier sorting to evidence-basis first ahead of unweighted hurdle counts, decoupled EALS-030 SARM1 target support from unproven non-covalent T-lock chemistry (0/57 RCSB co-crystals), locked 8 live-verified 2026 ALS papers (7 human/translational leads + 1 mouse-only context benchmark; 0 portfolio additions) plus 5 live ClinicalTrials.gov v2 ALS trials (238 CT.gov / 263 total studies; 1,023 PMIDs, 893 DOIs; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050), and streamlined Home entry cards, consolidated Findings onto Home, and upgraded mobile navigation and responsive GRCh38 SVGs.",
+        "summary": "Enacted structural portfolio governance and late-2026 horizon intake (RUN-P4-028, UPD-2026-12-13-04/05): moved EALS-034 (ATG4B) from Tier 2 to Tier 3 while retaining its full monograph pending empirical human iPSC-MN rescue (5 Tier 2, 21 Tier 3), switched deterministic within-tier sorting to evidence-basis first ahead of unweighted hurdle counts, decoupled EALS-030 SARM1 target support from unproven non-covalent T-lock chemistry (0/57 RCSB co-crystals), and locked 8 live-verified 2026 ALS papers (7 human/translational leads + 1 mouse-only context benchmark; 0 portfolio additions) plus 5 live ClinicalTrials.gov v2 ALS trials (238 CT.gov / 263 total studies; 1,023 PMIDs, 893 DOIs; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050).",
         "bullets": [
             "ATG4B moved to Tier 3 (UPD-2026-12-13-04): EALS-034 moves from Tier 2 to Tier 3 while keeping its full monograph pending human iPSC-MN rescue, leaving 5 Tier 2 validation leads.",
             "Evidence-first band ordering: Within-tier sorting now ranks human evidence basis ahead of hurdle count, grouping all 5 genetically validated Tier 3 targets and placing EALS-020 atop Tier 4.",
-            "SARM1 modality decoupling: EALS-030 target biology remains Keep Core, while non-covalent ARM-TIR T-lock chemistry is flagged as preclinical and unproven (0/57 RCSB PDB co-crystals; MWC priors rounded).",
+            "SARM1 modality decoupling: Separated SARM1 axonal target biology from unproven non-covalent ARM-TIR T-lock chemistry (0/57 RCSB PDB co-crystals; MWC priors rounded).",
             "2026 horizon scan & 5 trials (UPD-2026-12-13-05): Logged 8 verified 2026 ALS papers on Living Watch (7 human/translational, 1 mouse-only; 0 additions) and added 5 live CT.gov trials (263 total; 1,023 PMIDs, 893 DOIs).",
-            "Explorer & monograph UX: Streamlined Home cards, consolidated Highest-Value Findings onto Home (removing Tab 1 duplication), split Benchmarks/Biomarkers/Protocol badges, fixed mobile tabs and GRCh38 SVGs, and slimmed monographs by ~66%.",
         ],
     },
     {
@@ -332,6 +345,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-14-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "11 Net-New ALS Trials, 9 Late-2026 Studies & PGAM5 Living Watch",
+        "dlt": ["274 Trials (+11)", "1,032 PMIDs (+9)", "PGAM5 Living Watch"],
+        "htk": "Added 11 live CT.gov v2 ALS trials and 9 verified 2026 studies, adding an EALS-045 PD counter-screen, EALS-033 circularity note, and PGAM5 triage.",
+        "tk": "Expands Clinical Trials to 274 studies (249 CT.gov + 25 international, linking CTx1000 AAV9 and Novabio Tregs), locks 9 verified 2026 papers (1,032 PMIDs), adds a Parkinson plasma-EV counter-screen on EALS-045 (CFL1) and transgenic caveat on EALS-033, and holds PGAM5 (PMID:41819100) on Living Watch after human triage.",
+        "plbl": "Prior 1,023-PMID Lock & 238-NCT ClinicalTrials.gov Coverage",
+        "sv": [
+            "Late-2026 Biomarker Caveats, Horizon Papers & Empirical PGAM5 Triage (9 PMIDs; 0 Additions)",
+            "Eleven Net-New ClinicalTrials.gov v2 ALS Trials (238 to 249 CT.gov; 274 Total)",
+        ],
+    },
+    "UPD-2026-12-14-01": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "SARM1 Readiness & Icerguastat Reclassification, KCNQ2 Calibration & gnomAD v4.1.1 Sync",
+        "dlt": ["SARM1 → Preclin Mod", "EALS-021 → Tier 4", "72 Genes → gnomAD v4.1.1"],
+        "htk": "Decoupled SARM1 T-lock to preclinical Keep Exploratory, moved icerguastat to Tier 4 Watchlist, calibrated KCNQ2 to Joseph 2025, and synced 72 genes to gnomAD v4.1.1.",
+        "tk": "Decouples EALS-030 (SARM1) unproven T-lock chemistry to preclinical Keep Exploratory (Tier 2 #4; stylized 8-protomer MWC schematic), moves EALS-021 (icerguastat) into Tier 4 Watchlist (3 hurdles), calibrates EALS-006 (KCNQ2) to 18.7-20.8% via Joseph 2025, reframes EALS-020 qualitatively, and syncs live gnomAD v4.1.1 across 72 genes.",
+        "plbl": "Prior SARM1 Ph1 Readiness, Icerguastat Drop, Uncalibrated KCNQ2 61.8% & gnomAD v4.1.0 TSVs",
+        "sv": [
+            "Epistemic Governance & Biophysical Calibration (EALS-030, EALS-021, EALS-006 & EALS-020)",
+            "Live 72-Gene gnomAD v4.1.1 GraphQL Constraint Synchronization (6 Qualitative Flips)",
+        ],
+    },
     "UPD-2026-12-13-05": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Late-2026 ALS Mechanistic & Modality Horizon & 5 Net-New Trials",
