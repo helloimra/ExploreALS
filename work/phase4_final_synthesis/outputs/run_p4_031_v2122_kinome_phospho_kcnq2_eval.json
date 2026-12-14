@@ -1,0 +1,449 @@
+{
+  "run_id": "RUN-P4-031",
+  "release_version": "2.12.2",
+  "generated_utc": "2026-12-14T14:14:00Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "component_verification": {
+    "license_citation_and_sanitization_guardrails": {
+      "status": "COMPUTED",
+      "license_section4_cc_by_nc_present": true,
+      "citation_lock_v2122_pmids_verified": true,
+      "sanitization_selftest_passed": true,
+      "assertions_passed": true
+    },
+    "kcnq2_gencode_v46_coordinate_lock": {
+      "status": "COMPUTED",
+      "transcript_id": "ENST00000359125.7",
+      "strand": "-",
+      "cds_length_nt": 2616,
+      "exon5_1based_closed": "chr20:63442406-63442531(-)",
+      "exon5_width_bp": 126,
+      "exon17_1based_closed": "chr20:63400208-63407375(-)",
+      "s810_1based_closed": "chr20:63406833-63406835(-)",
+      "s810_width_bp": 3,
+      "ankg_i834_d844_1based_closed": "chr20:63406731-63406763(-)",
+      "ankg_width_bp": 33,
+      "last_coding_nt_aa872": 63406647,
+      "stop_codon_1based_closed": "chr20:63406644-63406646(-)",
+      "input_sha256": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+      "assertions_passed": true
+    },
+    "kcnq2_apa_zeng_brycesmith_reconciliation": {
+      "status": "COMPUTED",
+      "zeng2025_kcnq2_hits_all_sheets": 0,
+      "brycesmith2025_table_s3_kcnq2_hits": 7,
+      "brycesmith2025_ex17_3utr_downstream_of_stop": 6,
+      "brycesmith2025_skndz_intron8_ipa": 1,
+      "zeng_sha256": "2c509dfd82e6889a95085bbb539aeddb771e6804cdf4bd31566e17eb025835c9",
+      "bryce_sha256": "837d82c65895a9594bcdcf632e530051888a1d1dfcb53434a20319e163b6d107",
+      "assertions_passed": true
+    },
+    "bye2026_107drug_kinome_audit": {
+      "status": "COMPUTED",
+      "n_drugs_screened": 107,
+      "n_curated_direct_kinase_inhibitors_present": 9,
+      "n_direct_focal_ser_thr_inhibitors": 0,
+      "n_qualified_ser_thr_hits_q_lt_0_10": 0,
+      "key_drugs": {
+        "Riluzole": {
+          "rank_107": 1,
+          "mean_paired_dmso_days": 3.9591,
+          "q_bh_107_ttest_2s": 1.324e-10
+        },
+        "Baricitinib": {
+          "rank_107": 2,
+          "mean_paired_dmso_days": 3.7742,
+          "q_bh_107_ttest_2s": 6.852e-06
+        },
+        "Apilimod": {
+          "rank_107": 5,
+          "mean_paired_dmso_days": 1.8367,
+          "q_bh_107_ttest_2s": 0.01732
+        },
+        "Trametinib": {
+          "rank_107": 24,
+          "mean_paired_dmso_days": 0.5555,
+          "q_bh_107_ttest_2s": 0.4681
+        },
+        "Rapamycin": {
+          "rank_107": 28,
+          "mean_paired_dmso_days": 0.493,
+          "q_bh_107_ttest_2s": 0.333
+        },
+        "Tideglusib": {
+          "rank_107": 32,
+          "mean_paired_dmso_days": 0.4617,
+          "q_bh_107_ttest_2s": 0.2649
+        },
+        "Fasudil": {
+          "rank_107": 39,
+          "mean_paired_dmso_days": 0.368,
+          "q_bh_107_ttest_2s": 0.3994
+        },
+        "Sotuletinib": {
+          "rank_107": 21,
+          "mean_paired_dmso_days": 0.6492,
+          "q_bh_107_ttest_2s": 0.2726
+        },
+        "Masitinib": {
+          "rank_107": 98,
+          "mean_paired_dmso_days": -1.4133,
+          "q_bh_107_ttest_2s": 0.02104
+        },
+        "Bosutinib": {
+          "rank_107": 106,
+          "mean_paired_dmso_days": -4.632,
+          "q_bh_107_ttest_2s": 1.052e-06
+        },
+        "Lithium carbonate": {
+          "rank_107": 34,
+          "mean_paired_dmso_days": 0.4458,
+          "q_bh_107_ttest_2s": 0.2356
+        }
+      },
+      "assertions_passed": true
+    },
+    "sarm1_ser373_cryoem_uniprot_mapping": {
+      "status": "COMPUTED",
+      "structures": {
+        "7ANW": {
+          "status": "MAPPED_OK",
+          "mapped_auth_seq_id": 373,
+          "comp_id": "SER",
+          "primary_segment_identity_pct": 99.8,
+          "b_factor_a2": 111.8,
+          "heavy_contacts_6A_same_chain": 34,
+          "heavy_contacts_6A_interchain": 3
+        },
+        "7DJT": {
+          "status": "MAPPED_OK",
+          "mapped_auth_seq_id": 373,
+          "comp_id": "SER",
+          "primary_segment_identity_pct": 100.0,
+          "b_factor_a2": 70.4,
+          "heavy_contacts_6A_same_chain": 35,
+          "heavy_contacts_6A_interchain": 0
+        }
+      },
+      "assertions_passed": true
+    }
+  },
+  "non_commercial_exploratory_summary": {
+    "status": "NON_COMMERCIAL_SUMMARY_RECORDED",
+    "scope_note": "Aggregate summary metrics only; raw EMBL-EBI / Google DeepMind AlphaFold Kinome (CC BY-NC 4.0) API payloads are excluded from public export and governed by LICENSE-DATA.md Section 4.",
+    "ws1_controls_passed": true,
+    "ws1_benchmarks_passed": true,
+    "ws1_n_panel_genes": 91,
+    "ws1_hop2026_novel_hits_excl_mendelian_q_lt_0_10": 0,
+    "ws1_hop2026_mark3_q_novel": 0.483,
+    "ws1_hop2026_ttbk2_gene_p": 0.6552,
+    "ws1_tian2021_cdc7_phenotype": -6.54,
+    "ws1_tian2021_plk1_phenotype": -3.97,
+    "ws1_tian2021_pikfyve_phenotype": -2.76,
+    "ws1_wingo2025_smr": {
+      "TBK1_beta": -0.224725,
+      "SARM1_beta": -0.068714,
+      "OPTN_smr_p": 0.4761185
+    },
+    "ws1_bye2026_untreated_vs_dmso_days": 0.5398,
+    "ws1_bye2026_untreated_vs_dmso_p": 0.013,
+    "ws2_controls_passed": true,
+    "ws2_benchmarks_passed": true,
+    "ws2_zeng2025_kcnq2_hits": 0,
+    "ws2_brycesmith2025_kcnq2_hits": 7,
+    "ws2_brycesmith2025_ex17_3utr_hits": 6,
+    "ws2_brycesmith2025_skndz_ipa_hits": 1,
+    "ws2_kozareva_clip_ex17_3ext_int16_peaks": 0,
+    "ws3_controls_passed": true,
+    "ws3_e696k_het_proteomewide_median_l2fc": -0.1889,
+    "ws3_unbiased_bg_matched_sites": 412,
+    "ws3_table_s11_full_n_of_17": 15,
+    "ws3_table_s11_full_auroc": 0.8866,
+    "ws3_table_s11_prev_pub_n": 6,
+    "ws3_table_s11_prev_pub_auroc": 0.978,
+    "ws3_table_s11_novel_smeyers_n": 9,
+    "ws3_table_s11_novel_smeyers_auroc": 0.8256,
+    "ws3_proteomewide_tbk1_ko_detected_auroc": 0.5549,
+    "ws3_proteomewide_tbk1_ko_excl_s11_auroc": 0.5307,
+    "ws3_proteomewide_tbk1_ko_unmapped_zero_auroc": 0.4532,
+    "ws3_unmapped_rate_pct_pos_vs_neg": [
+      33.1,
+      17.6
+    ],
+    "ws3_tbk1_ko_down_tbk1_rank_full_kinome": 8,
+    "ws3_tbk1_ko_down_tbk1_q": 0.0186,
+    "ws3_e696k_up_ck2_student_q": 0.1488,
+    "ws3_e696k_up_ck2_welch_q": 0.0372,
+    "ws3_stmn2_diphospho_optn_ko": {
+      "l2fc": 0.2989,
+      "p_welch": 0.0267
+    },
+    "ws3_panel_fdr_n_sites": 647,
+    "ws3_rb1cc1_s222_tbk1_l2fc": -0.0759,
+    "ws3_ripk1_s416_tbk1_q_welch": 0.4184,
+    "ws3_sarm1_s373_tbk1_p_welch": 0.0858,
+    "ws3_welch_arms_with_supported_hits": {
+      "iNeuron_TBK1_KO_DOWN": [
+        "PRKD1",
+        "PRKD2",
+        "PRKD3",
+        "IKBKB",
+        "CHUK",
+        "CHEK2",
+        "TBK1",
+        "IKBKE",
+        "RIPK2",
+        "CHEK1",
+        "PRKDC",
+        "ATR",
+        "PRKAA1",
+        "MAPKAPK2"
+      ],
+      "iNeuron_TBK1_KO_UP": [],
+      "iNeuron_OPTN_KO_DOWN": [],
+      "iNeuron_OPTN_KO_UP": [
+        "MAPK14",
+        "MAPK9",
+        "MAPK10",
+        "MAPK11",
+        "MAPK8"
+      ],
+      "iNeuron_E696K_HOM_DOWN": [
+        "PRKCA",
+        "PRKCB",
+        "PRKCE",
+        "PRKCD",
+        "PRKCG",
+        "PRKCH"
+      ],
+      "iNeuron_E696K_HOM_UP": [
+        "CSNK2A1",
+        "CSNK2A3",
+        "CSNK2A2",
+        "CSNK1D"
+      ]
+    },
+    "ws3_measured_canonical_checkpoints": [
+      "ACACA_S80",
+      "EIF2AK3_T982",
+      "MAPK14_T180",
+      "MAPK1_T185",
+      "MAPK3_T202",
+      "PRKD2_S214",
+      "PRKD2_S225",
+      "PRKD2_S710",
+      "STMN2_S50_S62_diphospho"
+    ],
+    "ws3_unmeasured_canonical_checkpoints": [
+      "EIF2S1_S52",
+      "MAPK10_T221",
+      "MAPK8_T183",
+      "MAPK9_T183",
+      "PRKAA1_T183",
+      "PRKAA2_T172",
+      "RIPK1_T189",
+      "RPTOR_S792"
+    ]
+  },
+  "study_design_context": {
+    "source_coverage": "Cross-linked Living Research Log synthesis (UPD-2026-12-14-05/06) spanning 91 ALS kinome/substrate panel genes across staged CRISPR screens, Bye 2026 107-drug iPSC-MN screen, Hop 2026 exome, Wingo 2025 brain pQTL, Ruf 2026 FANS, KCNQ2 GENCODE v46/APA/CLIP/long-read cohorts, and Smeyers 2025 iNeuron phosphoproteomics x non-commercial EMBL-EBI/Google DeepMind AlphaFold Kinome (CC BY-NC 4.0; raw API payloads never re-hosted).",
+    "cohort_arm_reconciliation": "Strict lineage, modality, and estimator separation across dividing progenitors vs post-mitotic cortical i3Neurons, pure MN monoculture vs glia, hiPSC vs iNeuron TMT, and equal-variance Student vs heteroscedasticity-robust Welch permutation sensitivities.",
+    "preanalytical_and_demographic_asymmetries": "Bye 2026 exhibits a +0.54 d Untreated-vs-DMSO vehicle penalty and single-dose 2.5 uM ceiling; Smeyers 2025 Table S8 (mmc9) is protein-level-corrected in source (requiring KO-target protein-depletion guards) and basal unstimulated (canonical RB1CC1 S222 null).",
+    "published_benchmark_target": "KCNQ2 ENST00000359125.7 zero-mismatch coordinate lock, Bye 2026 Riluzole/Baricitinib top-2 controls, SARM1 7ANW/7DJT Ser373 UniProt mapping, and Smeyers Table S11 direct TBK1 substrate recall."
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Hop 2026 yields 0 novel non-Mendelian panel hits at q<0.10 once established Mendelian ALS controls are excluded (MARK3 q=0.483).",
+      "All 4 single-dose 2.5 uM Ser/Thr (incl. dual-spec MEK1/2) inhibitors in Bye 2026 read null near or below the +0.54 d Untreated-vs-DMSO baseline (3 below: Rapamycin +0.49 d, Tideglusib +0.46 d, Fasudil +0.37 d; Trametinib +0.56 d, q=0.468).",
+      "All 4 predicted TBK1 ALS sites (CFAP410 S201, YKT6 S159, FUS S462, ATXN2 S431) read null in basal TBK1 KO alongside canonical RB1CC1 S222 (-0.08) and remain unproven under inducible stress.",
+      "Zero primary-panel Smeyers Table S8 (mmc9) watch sites pass panel BH-FDR across 647 sites; EIF2AK3 T982 is directly measured and flat."
+    ],
+    "opposite_or_companion_arms": [
+      "Wingo 2025 Table S11 shows stringent LOF causality on TBK1 (SMR beta -0.225), an inverted negative SMR sign on SARM1 (-0.069), and failed SMR on OPTN (p=0.476).",
+      "Apilimod rescue in Bye 2026 (+1.84 d) opposes chronic PIKFYVE CRISPRi toxicity in Tian 2021 (-2.76); Baricitinib MN rescue (+3.77 d, dual JAK1/2 + AAK1/BMP2K) opposes Leng 2022 JAK1 astrocyte reactivity (+0.452).",
+      "E696K HOM UP acidophilic CK2/CSNK1D and E696K HOM DOWN PKC are estimator-discordant across Student vs Welch permutation arms; OPTN KO UP enriches CMGC [S/T]-P with MAPK14 T180 trending down, ERK1/2 mild upward trend, and diphosphorylated STMN2 pS50;pS62 nominally up."
+    ],
+    "unmeasured_denominators": [
+      "0/107 Bye 2026 drugs directly inhibit CSNK1D/E, CK2, MARK2, JNK, or TBK1; Lithium carbonate delivers 5.0 uM Li+ (200-fold to 400-fold below GSK3B Ki).",
+      "Canonical checkpoints EIF2S1 S52, RIPK1 T189, PRKAA1 T183, PRKAA2 T172, RPTOR S792, and MAPK8/9/10 activation loops are unmeasured in basal mmc9."
+    ],
+    "status_downgrades": [
+      "Zero new candidates promoted (58 hypotheses unchanged; 0 tier, rank, verdict, or frozen-CSV changes); TTBK2, CDC7, PLK1, CAMK2B, PKN1, and exploratory phosphosites held off-portfolio."
+    ],
+    "confounding_notes": [
+      "Raw non-commercial EMBL-EBI / Google DeepMind AlphaFold Kinome payloads are excluded from public export and governed by LICENSE-DATA.md Section 4 (CC BY-NC 4.0)."
+    ]
+  },
+  "citations_verified": {
+    "25998125": {
+      "pmid": "25998125",
+      "title": "An Ankyrin-G N-terminal Gate and Protein Kinase CK2 Dually Regulate Binding of Voltage-gated Sodium and KCNQ2/3 Potassium Channels.",
+      "first_author": "Xu M",
+      "year": 2015,
+      "pubdate": "2015 Jul 03",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M115.638932",
+      "pmcid": "PMC4505415",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2122"
+    },
+    "30003873": {
+      "pmid": "30003873",
+      "title": "Unexpected similarities between C9ORF72 and sporadic forms of ALS/FTD suggest a common disease mechanism.",
+      "first_author": "Conlon EG",
+      "year": 2018,
+      "pubdate": "2018 Jul 13",
+      "journal": "Elife",
+      "doi": "10.7554/eLife.37754",
+      "pmcid": "PMC6103746",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2100"
+    },
+    "30146158": {
+      "doi": "10.1016/j.cell.2018.07.041",
+      "first_author": "Xu D",
+      "journal": "Cell",
+      "pmcid": "PMC6128749",
+      "pubdate": "2018 Sep 6",
+      "title": "TBK1 Suppresses RIPK1-Driven Apoptosis and Inflammation during Development and in Aging.",
+      "year": "2018"
+    },
+    "33185189": {
+      "first_author": "Sporny M",
+      "journal": "Elife",
+      "pubdate": "2020 Nov 13",
+      "title": "Structural basis for SARM1 inhibition and activation under energetic stress."
+    },
+    "33944777": {
+      "first_author": "Li WH",
+      "journal": "Elife",
+      "pubdate": "2021 May 4",
+      "title": "Permeant fluorescent probes visualize the activation of SARM1 and uncover an anti-neurodegenerative drug candidate."
+    },
+    "34031600": {
+      "doi": "10.1038/s41593-021-00862-0",
+      "first_author": "Tian R",
+      "journal": "Nat Neurosci",
+      "pmcid": "PMC8254803",
+      "pubdate": "2021 Jul",
+      "title": "Genome-wide CRISPRi/a screens in human neurons link lysosomal failure to ferroptosis."
+    },
+    "35953545": {
+      "doi": "10.1038/s41593-022-01131-4",
+      "first_author": "Dräger NM",
+      "journal": "Nat Neurosci",
+      "pmcid": "PMC9448678",
+      "pubdate": "2022 Sep",
+      "title": "A CRISPRi/a platform in human iPSC-derived microglia uncovers regulators of disease states."
+    },
+    "36303069": {
+      "doi": "10.1038/s41593-022-01180-9",
+      "first_author": "Leng K",
+      "journal": "Nat Neurosci",
+      "pmcid": "PMC9633461",
+      "pubdate": "2022 Nov",
+      "title": "CRISPRi screens in human iPSC-derived astrocytes elucidate regulators of distinct inflammatory reactive states."
+    },
+    "37384704": {
+      "pmid": "37384704",
+      "title": "Metabolic orchestration of cell death by AMPK-mediated phosphorylation of RIPK1.",
+      "first_author": "Zhang T",
+      "year": 2023,
+      "pubdate": "2023 Jun 30",
+      "journal": "Science",
+      "doi": "10.1126/science.abn1725",
+      "pmcid": "PMC10617018",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2122"
+    },
+    "40921788": {
+      "first_author": "Wingo AP",
+      "journal": "Nat Genet",
+      "pubdate": "2025 Sep",
+      "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions."
+    },
+    "41120750": {
+      "first_author": "Zeng Y",
+      "journal": "Nat Neurosci",
+      "pubdate": "2025 Nov",
+      "title": "TDP-43 nuclear loss in FTD/ALS causes widespread alternative polyadenylation changes."
+    },
+    "41120751": {
+      "first_author": "Bryce-Smith S",
+      "journal": "Nat Neurosci",
+      "pubdate": "2025 Nov",
+      "title": "TDP-43 loss induces cryptic polyadenylation in ALS/FTD."
+    },
+    "41171761": {
+      "doi": "10.1016/j.celrep.2025.116494",
+      "first_author": "Smeyers J",
+      "journal": "Cell Rep",
+      "pubdate": "2025 Nov 25",
+      "title": "Phospho-proteome profiling in human neurons reveals targets of TBK1 in ALS/FTD-associated autophagy networks."
+    },
+    "41174170": {
+      "first_author": "Joseph BJ",
+      "journal": "Nat Neurosci",
+      "pubdate": "2025 Dec",
+      "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD."
+    },
+    "41256508": {
+      "pmid": "41256508",
+      "title": "Integrative multiomic analysis links TDP-43-driven splicing defects to cascading proteomic disruption of ALS/FTD pathways.",
+      "first_author": "Kozareva V",
+      "year": 2025,
+      "pubdate": "2025 Nov 01",
+      "journal": "bioRxiv",
+      "doi": "10.1101/2025.09.29.679403",
+      "pmcid": "PMC12622070",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2104"
+    },
+    "41286450": {
+      "first_author": "Bye CR",
+      "journal": "Nat Neurosci",
+      "pubdate": "2026 Jan",
+      "title": "Large-scale drug screening in iPSC-derived motor neurons from sporadic ALS patients identifies a potential combinatorial therapy."
+    },
+    "41542389": {
+      "pmid": "41542389",
+      "title": "TDP-43 dysfunction leads to the accumulation of cryptic transposable element-derived exons, crypTEs, in iPSC derived neurons and ALS/FTD patient tissues.",
+      "first_author": "Bolger I",
+      "year": 2026,
+      "pubdate": "2026 Jan 09",
+      "journal": "bioRxiv",
+      "doi": "10.64898/2026.01.09.698641",
+      "pmcid": "PMC12803201",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2104"
+    },
+    "41803120": {
+      "first_author": "Ruf WP",
+      "journal": "Nat Commun",
+      "pubdate": "2026 Mar 9",
+      "title": "Multi-modal dissection of cell-type specific TDP-43 pathology in the motor cortex."
+    },
+    "41832177": {
+      "doi": "10.1038/s41467-026-70243-3",
+      "first_author": "König LE",
+      "journal": "Nat Commun",
+      "pubdate": "2026 Mar 14",
+      "title": "TYK2 mediates neuroinflammation in Alzheimer's disease brains with TDP-43 pathology."
+    },
+    "41917433": {
+      "doi": "10.1038/s41588-026-02535-9",
+      "first_author": "Hop PJ",
+      "journal": "Nat Genet",
+      "pmcid": "PMC13083253",
+      "pubdate": "2026 Apr",
+      "title": "Large-scale exome analyses reveal new rare variant contributions in amyotrophic lateral sclerosis."
+    },
+    "43015463": {
+      "first_author": "Keuss MJ",
+      "journal": "Nature",
+      "pubdate": "2026 Nov 11",
+      "title": "UNC13A splice correction rescues synaptic dysfunction induced by TDP-43 loss."
+    }
+  }
+}

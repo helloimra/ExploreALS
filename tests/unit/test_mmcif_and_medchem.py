@@ -347,6 +347,63 @@ class TestMMCIFParserAndGeometry(unittest.TestCase):
         umap = map_chain_auth_to_uniprot(ParsedMMCIF(polymer_atoms=seg_atoms), "D", u_seq)
         self.assertEqual((umap["coverage_pct"], umap["auth_to_uniprot"][0], umap["auth_to_uniprot"][613]), (100.0, 1, 13))
         self.assertEqual(umap["mutation_mismatches"][0]["label"], "K9E")
+        self.assertEqual(umap["terminal_overhang_unmapped"], [])
+
+        # N-terminal cloning scars (auth_seq_id <= 0, e.g. 3KYQ Leu0 / 6RSU Ala-1,Met0), C-terminal His-tag overhang,
+        # point-mutation vs overhang tie-break, gap inside overhang, and <4-aa orphan overhang
+        scar_atoms = [
+            AtomRecord("ATOM", "CA", "ALA", "A", -1, -1.0, 0.0, 0.0, 20.0, "C", 1.0),
+            AtomRecord("ATOM", "CA", "MET", "A", 0, 0.0, 0.0, 0.0, 20.0, "C", 1.0),
+        ] + [
+            # Position 1 mutated A->G (like 6RSU M1G) plus positions 2..20 exact, plus C-term His2 overhang (21, 22)
+            AtomRecord("ATOM", "CA", aa3["G" if i == 1 else u_seq[i - 1]], "A", i, float(i), 0.0, 0.0, 20.0, "C", 1.0)
+            for i in range(1, 21)
+        ] + [
+            AtomRecord("ATOM", "CA", "HIS", "A", 21, 21.0, 0.0, 0.0, 20.0, "C", 1.0),
+            AtomRecord("ATOM", "CA", "HIS", "A", 22, 22.0, 0.0, 0.0, 20.0, "C", 1.0),
+        ]
+        umap_scar = map_chain_auth_to_uniprot(ParsedMMCIF(polymer_atoms=scar_atoms), "A", u_seq)
+        self.assertEqual(umap_scar["n_mapped"], 20)
+        self.assertEqual(umap_scar["n_unmapped"], 4)
+        self.assertEqual(umap_scar["auth_to_uniprot"][1], 1)
+        self.assertEqual(umap_scar["auth_to_uniprot"][20], 20)
+        self.assertNotIn(-1, umap_scar["auth_to_uniprot"])
+        self.assertNotIn(0, umap_scar["auth_to_uniprot"])
+        self.assertNotIn(21, umap_scar["auth_to_uniprot"])
+        self.assertEqual([m["label"] for m in umap_scar["mutation_mismatches"]], ["A1G"])
+        self.assertEqual(
+            [(o["auth_seq_id"], o["side"]) for o in umap_scar["terminal_overhang_unmapped"]],
+            [(-1, "N_TERMINAL"), (0, "N_TERMINAL"), (21, "C_TERMINAL"), (22, "C_TERMINAL")],
+        )
+
+        # Gap inside C-terminal overhang + <4-aa orphan fragment with 1-aa N-terminal overhang
+        u_seq40 = u_seq + u_seq
+        orphan_gap_atoms = [
+            AtomRecord("ATOM", "CA", "GLY", "B", 0, 0.0, 0.0, 0.0, 20.0, "C", 1.0),
+            AtomRecord("ATOM", "CA", aa3[u_seq40[0]], "B", 1, 1.0, 0.0, 0.0, 20.0, "C", 1.0),
+            AtomRecord("ATOM", "CA", aa3[u_seq40[1]], "B", 2, 2.0, 0.0, 0.0, 20.0, "C", 1.0),
+        ] + [
+            AtomRecord("ATOM", "CA", aa3[u_seq40[i - 1]], "B", i, float(i), 0.0, 0.0, 20.0, "C", 1.0)
+            for i in range(21, 41)
+        ] + [
+            AtomRecord("ATOM", "CA", "HIS", "B", 45, 45.0, 0.0, 0.0, 20.0, "C", 1.0),
+        ]
+        umap_og = map_chain_auth_to_uniprot(ParsedMMCIF(polymer_atoms=orphan_gap_atoms), "B", u_seq40)
+        self.assertEqual(umap_og["n_mapped"], 22)
+        self.assertEqual(umap_og["auth_to_uniprot"][1], 1)
+        self.assertEqual(umap_og["auth_to_uniprot"][40], 40)
+        self.assertEqual(
+            sorted((o["auth_seq_id"], o["side"]) for o in umap_og["terminal_overhang_unmapped"]),
+            [(0, "N_TERMINAL"), (45, "C_TERMINAL")],
+        )
+        # Collision guard: uniprot_to_auth preserves first auth_seq_id deterministically if two segments ever project to same upos
+        dup_atoms = [
+            AtomRecord("ATOM", "CA", aa3[u_seq[i - 1]], "C", i, float(i), 0.0, 0.0, 20.0, "C", 1.0) for i in range(1, 11)
+        ] + [
+            AtomRecord("ATOM", "CA", aa3[u_seq[i - 1]], "C", i + 50, float(i), 0.0, 0.0, 20.0, "C", 1.0) for i in range(1, 11)
+        ]
+        umap_dup = map_chain_auth_to_uniprot(ParsedMMCIF(polymer_atoms=dup_atoms), "C", u_seq)
+        self.assertEqual(umap_dup["uniprot_to_auth"][1], 1)
 
         # exptl_method, struct_conn, waters, strict_space_group, centered shift, AND hexagonal gamma=120 deg metric check
         with tempfile.TemporaryDirectory() as td:

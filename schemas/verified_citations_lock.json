@@ -3470,6 +3470,14 @@
       "title": "Histone deacetylase (HDAC) inhibitor kinetic rate constants correlate with cellular histone acetylation but not transcription and cell viability.",
       "year": 2013
     },
+    "10.1074/jbc.M115.638932": {
+      "doi": "10.1074/jbc.M115.638932",
+      "pmid": "25998125",
+      "title": "An Ankyrin-G N-terminal Gate and Protein Kinase CK2 Dually Regulate Binding of Voltage-gated Sodium and KCNQ2/3 Potassium Channels.",
+      "first_author": "Xu M",
+      "year": 2015,
+      "verified_via": "ncbi_efetch_v2122"
+    },
     "10.1074/jbc.M115.658088": {
       "doi": "10.1074/jbc.M115.658088",
       "first_author": "Yang Z",
@@ -4485,6 +4493,14 @@
       "pmid": "33004675",
       "title": "Autosomal dominant VCP hypomorph mutation impairs disaggregation of PHF-tau.",
       "year": 2020
+    },
+    "10.1126/science.abn1725": {
+      "doi": "10.1126/science.abn1725",
+      "pmid": "37384704",
+      "title": "Metabolic orchestration of cell death by AMPK-mediated phosphorylation of RIPK1.",
+      "first_author": "Zhang T",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2122"
     },
     "10.1126/science.abq5622": {
       "title": "Mechanism of STMN2 cryptic splice-polyadenylation and its correction for TDP-43 proteinopathies.",
@@ -10918,6 +10934,18 @@
       "pubdate": "2015 May 5",
       "title": "SIRT1-Mediated eNAMPT Secretion from Adipose Tissue Regulates Hypothalamic NAD+ and Function in Mice."
     },
+    "25998125": {
+      "pmid": "25998125",
+      "title": "An Ankyrin-G N-terminal Gate and Protein Kinase CK2 Dually Regulate Binding of Voltage-gated Sodium and KCNQ2/3 Potassium Channels.",
+      "first_author": "Xu M",
+      "year": 2015,
+      "pubdate": "2015 Jul 03",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.M115.638932",
+      "pmcid": "PMC4505415",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2122"
+    },
     "26036940": {
       "doi": "10.1038/jcbfm.2015.119",
       "first_author": "Boileau I",
@@ -13627,6 +13655,18 @@
       "journal": "Neuropathol Appl Neurobiol",
       "pubdate": "2023 Aug",
       "title": "Treatment with the copper compound CuATSM has no significant effect on motor neuronal pathology in patients with ALS."
+    },
+    "37384704": {
+      "pmid": "37384704",
+      "title": "Metabolic orchestration of cell death by AMPK-mediated phosphorylation of RIPK1.",
+      "first_author": "Zhang T",
+      "year": 2023,
+      "pubdate": "2023 Jun 30",
+      "journal": "Science",
+      "doi": "10.1126/science.abn1725",
+      "pmcid": "PMC10617018",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2122"
     },
     "37390818": {
       "first_author": "Zhang J",
@@ -17709,5 +17749,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.1"
+  "schema_version": "2.12.2"
 }

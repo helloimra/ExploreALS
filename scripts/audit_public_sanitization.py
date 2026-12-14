@@ -1,4 +1,4 @@
-"""Archive-aware biosecurity & host-sanitization gate for the exported ExploreALS v1.2 repository.
+"""Archive-aware biosecurity & host-sanitization gate for the exported ExploreALS public repository.
 
 Scans every text file AND decompresses `.gz` / `.tar.*` streams in-memory inside the target export
 directory (default: `reports/github_pages`) to block:
@@ -14,6 +14,7 @@ import gzip
 import io
 import re
 import tarfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +36,24 @@ MODIFIED_ASO_RE = re.compile(r"(?:\+[ACGTU]|\b(?:mA|mC|mG|mU|moeA|moeC|moeG|moeT
 RAW_OLIGO_SEQ_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", re.IGNORECASE)
 GAPPED_OLIGO_RE = re.compile(r"(?<![A-Za-z0-9_])(?:[ACGTU][\s\-_:|,;/\\]+){14,}[ACGTU](?![A-Za-z0-9_])", re.IGNORECASE)
 PRIVATE_REVIEW_FOLDER_RE = re.compile(r"\bExploreALS-(?:audit|whitespace|review)-\d{4}-\d{2}-\d{2}\b", re.IGNORECASE)
+AF_KINOME_CC_BY_NC_LEAK_RE = re.compile(
+    r"(?:alphafold_kinome_license|NON_COMMERCIAL_PRIVATE_EXPLORATORY_ONLY|"
+    r"AlphaFold Kinome data,\s*which are available under.*NonCommercial|"
+    r'"kinase_model_entity_id"\s*:|"site_prediction_confidence"\s*:|'
+    r'"kinase_accession"\s*:|"af_kinome_tbk1_score"\s*:|"af_top5_kinases"\s*:|'
+    r"https?://alphafold\.ebi\.ac\.uk/api/kinase-)",
+    re.IGNORECASE | re.DOTALL,
+)
+AF_KINOME_SCAN_EXEMPT_EXACT = frozenset({
+    "src/carbon_als/public_apis.py",
+    "scripts/audit_public_sanitization.py",
+    "LICENSE-DATA.md",
+})
 
-TEXT_EXTS = {".py", ".md", ".csv", ".tsv", ".json", ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", ""}
+TEXT_EXTS = {
+    ".py", ".md", ".csv", ".tsv", ".json", ".jsonl", ".ndjson", ".yaml", ".yml",
+    ".html", ".js", ".css", ".toml", ".lock", ".cff", ".txt", ".bed", "",
+}
 PROSE_OR_DOC_PREFIXES = ("docs/", "registries/", "pipelines/flagship/", "README.md", "CITATION.cff", "LICENSE")
 LF_REQUIRED_PREFIXES = (
     "docs/", "registries/", "schemas/", "src/", "scripts/", "tests/", "pipelines/",
@@ -44,11 +61,18 @@ LF_REQUIRED_PREFIXES = (
 )
 FORBIDDEN_LOCAL_TEST_PREFIXES = ("tests/workspace/", "tests/integration/")
 LF_REQUIRED_WORK_RE = re.compile(
-    r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_001)_.*\.json$"
+    r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_0(?:01|0[6-9]|[1-9]\d))_.*\.json$"
 )
 FORBIDDEN_WORK_BIN_EXTS = frozenset({".xlsx", ".xls", ".docx", ".pptx", ".pdf", ".npz", ".h5ad", ".xml", ".parquet", ".feather"})
-EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/phase(?:[5-9]|\d{2,})_")
+EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/(?:phase(?:[5-9]|\d{2,})[a-z0-9_]*_|\.private_cc_by_nc_cache/)")
 MAX_PUBLIC_FILE_BYTES = 10_000_000
+
+
+def _is_af_kinome_exempt(inner_label: str) -> bool:
+    norm = inner_label.lstrip("./")
+    if norm in AF_KINOME_SCAN_EXEMPT_EXACT:
+        return True
+    return norm.startswith("tests/unit/") and norm.endswith(".py")
 
 
 def _scan_text_blob(label: str, text: str, errors: list[str]) -> None:
@@ -70,6 +94,20 @@ def _scan_text_blob(label: str, text: str, errors: list[str]) -> None:
     if label.startswith(PROSE_OR_DOC_PREFIXES):
         if RAW_OLIGO_SEQ_RE.search(text) or GAPPED_OLIGO_RE.search(text):
             errors.append(f"[BIOSECURITY_RAW_OLIGO] {label}: >=15-nt raw or gapped nucleotide sequence")
+    inner_label = label.split("::", 1)[-1]
+    if not _is_af_kinome_exempt(inner_label):
+        if AF_KINOME_CC_BY_NC_LEAK_RE.search(text):
+            errors.append(
+                f"[CC_BY_NC_AF_KINOME_LEAK] {label}: raw non-commercial AlphaFold Kinome payload/URL must not be re-hosted in public export"
+            )
+
+
+def _should_scan_archive_member(member_name: str) -> bool:
+    low = member_name.lower()
+    if low.endswith(".gz"):
+        base_suf = Path(low[:-3]).suffix
+        return base_suf in TEXT_EXTS
+    return Path(low).suffix in TEXT_EXTS
 
 
 def audit_directory(target_dir: Path) -> list[str]:
@@ -92,26 +130,27 @@ def audit_directory(target_dir: Path) -> list[str]:
             errors.append(f"[FORBIDDEN_WORK_BINARY] {rel}: forbidden binary/publisher-supplement extension in public work/")
         if not name_low.endswith((".tar.gz", ".tgz")) and p.stat().st_size > MAX_PUBLIC_FILE_BYTES:
             errors.append(f"[FILE_SIZE_BLOAT] {rel}: {p.stat().st_size / 1e6:.2f} MB exceeds {MAX_PUBLIC_FILE_BYTES / 1e6:.0f} MB public-repo limit")
-        if name_low.endswith((".tar.gz", ".tgz")):
+        if name_low.endswith((".tar.gz", ".tgz", ".tar", ".tar.xz", ".tar.bz2")):
             with tarfile.open(p, "r:*") as tf:
                 for mem in tf.getmembers():
-                    msuf = Path(mem.name).suffix.lower()
-                    if mem.isfile() and (msuf in TEXT_EXTS or mem.name.lower().endswith((".txt.gz", ".tsv.gz", ".csv.gz"))):
+                    if mem.isfile() and _should_scan_archive_member(mem.name):
                         fobj = tf.extractfile(mem)
                         if fobj:
                             raw_m = fobj.read()
                             if mem.name.lower().endswith(".gz"):
                                 raw_m = gzip.decompress(raw_m)
                             _scan_text_blob(f"{rel}::{mem.name}", raw_m.decode("utf-8", errors="ignore"), errors)
+        elif name_low.endswith(".zip"):
+            with zipfile.ZipFile(p, "r") as zf:
+                for zinfo in zf.infolist():
+                    if not zinfo.is_dir() and _should_scan_archive_member(zinfo.filename):
+                        raw_m = zf.read(zinfo)
+                        if zinfo.filename.lower().endswith(".gz"):
+                            raw_m = gzip.decompress(raw_m)
+                        _scan_text_blob(f"{rel}::{zinfo.filename}", raw_m.decode("utf-8", errors="ignore"), errors)
         elif name_low.endswith(".gz"):
             raw = gzip.decompress(p.read_bytes())
-            if name_low.endswith(".tar.gz"):
-                with tarfile.open(fileobj=io.BytesIO(raw), mode="r:*") as tf:
-                    for mem in tf.getmembers():
-                        if mem.isfile() and (fobj := tf.extractfile(mem)):
-                            _scan_text_blob(f"{rel}::{mem.name}", fobj.read().decode("utf-8", errors="ignore"), errors)
-            else:
-                _scan_text_blob(rel, raw.decode("utf-8", errors="ignore"), errors)
+            _scan_text_blob(rel, raw.decode("utf-8", errors="ignore"), errors)
         elif p.suffix.lower() in TEXT_EXTS or p.name in {".gitignore", ".python-version", "LICENSE"}:
             raw_bytes = p.read_bytes()
             if (rel.startswith(LF_REQUIRED_PREFIXES) or LF_REQUIRED_WORK_RE.match(rel)) and b"\r\n" in raw_bytes:
@@ -126,10 +165,26 @@ def _run_selftest() -> None:
     _scan_text_blob("selftest_host", f"path = '{fake_win}'", errs)
     _scan_text_blob("selftest_oligo", '{"aso_sequence": "' + ("ACGT" * 5) + '"}', errs)
     _scan_text_blob("selftest_priv_slug", "reproducing ExploreALS-" + "whitespace-2026-12-12", errs)
-    assert len(errs) == 3, f"Sanitization self-test failed: {errs}"
+    _scan_text_blob("cache/selftest_afkinome.json", '{"alphafold_kinome_license": "CC BY-NC 4.0"}', errs)
+    _scan_text_blob(
+        "cache/selftest_afkinome_sorted.json",
+        '{"kinase_model_entity_id": "AF-Q9UHD2-F1", "pad": "' + ("x" * 5000) + '", "site_prediction_confidence": 2.3}',
+        errs,
+    )
+    _scan_text_blob("releases/explore.tar.gz::cache/site_Q9UHD2.json", '{"site_prediction_confidence": 1.5}', errs)
+    _scan_text_blob("pipelines/flagship/selftest.py", 'URL = "https://alphafold.ebi.ac.uk/api/kinase-annotations/Q9UHD2"', errs)
+    _scan_text_blob("LICENSE-DATA.md_backup.json", '{"kinase_accession": "Q9UHD2"}', errs)
+    _scan_text_blob("tests/unit/leaked_cache.json", '{"af_kinome_tbk1_score": 0.51}', errs)
+    assert len(errs) == 9, f"Sanitization self-test failed: {errs}"
+    assert _should_scan_archive_member("cache/site_Q9UHD2.json.gz"), "Must scan .json.gz archive members"
+    assert EXPLORATORY_WORK_DIR_RE.match("work/.private_cc_by_nc_cache/site.json"), "Must block private CC BY-NC cache"
+    assert EXPLORATORY_WORK_DIR_RE.match("work/phase20a_exploratory/cache/x.json"), "Must block letter-suffixed phase5+ dirs"
     clean: list[str] = []
     _scan_text_blob("selftest_protein_ok", "Hepatic:\\n\\n* MAGAGAGAGAGAGAGAGAGA protein", clean)
-    assert not clean, f"False positive on benign protein/Hepatic newline: {clean}"
+    _scan_text_blob("src/carbon_als/public_apis.py", 'ALPHAFOLD_KINOME_LICENSE_TAG = "CC BY-NC 4.0"', clean)
+    _scan_text_blob("LICENSE-DATA.md", "EMBL-EBI / Google DeepMind AlphaFold Kinome CC BY-NC 4.0 notice", clean)
+    _scan_text_blob("releases/pkg.tar.gz::./LICENSE-DATA.md", "EMBL-EBI / Google DeepMind AlphaFold Kinome CC BY-NC 4.0 notice", clean)
+    assert not clean, f"False positive on benign protein/Hepatic newline or exempt file: {clean}"
 
 
 def main() -> None:

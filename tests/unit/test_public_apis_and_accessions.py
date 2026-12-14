@@ -415,6 +415,127 @@ class TestPublicAPIsHelpers(unittest.TestCase):
             )
             self.assertEqual(rcpt_supp["added_dois"], ["10.1080/21678421.2026.2732361"])
 
+    def test_alphafold_kinome_offline_client_validation_and_cc_by_nc_guard(self) -> None:
+        import urllib.error as _uerr
+
+        from carbon_als.public_apis import (
+            ALPHAFOLD_KINOME_LICENSE_TAG,
+            build_alphafold_kinome_annotations_url,
+            build_alphafold_kinome_substrates_url,
+            build_alphafold_kinome_summary_url,
+            load_or_fetch_alphafold_kinome,
+            validate_alphafold_kinome_payload,
+        )
+
+        self.assertEqual(
+            build_alphafold_kinome_annotations_url("o43526", residue=810, confidence_threshold="High"),
+            "https://alphafold.ebi.ac.uk/api/kinase-annotations/O43526?residue=810&confidence_threshold=high",
+        )
+        self.assertEqual(
+            build_alphafold_kinome_summary_url("Q9UHD2"),
+            "https://alphafold.ebi.ac.uk/api/kinase-summary/Q9UHD2",
+        )
+        self.assertEqual(
+            build_alphafold_kinome_substrates_url("Q9UHD2", limit=50, offset=10, kinase_score_rank=1, confidence_threshold="medium"),
+            "https://alphafold.ebi.ac.uk/api/kinase-substrates/Q9UHD2?limit=50&offset=10&kinase_score_rank=1&confidence_threshold=medium",
+        )
+
+        for bad_call in (
+            lambda: build_alphafold_kinome_annotations_url("NOT_AN_ACC"),
+            lambda: build_alphafold_kinome_annotations_url("O43526", residue=0),
+            lambda: build_alphafold_kinome_annotations_url("O43526", residue=True),
+            lambda: build_alphafold_kinome_annotations_url("O43526", confidence_threshold="ultra"),
+            lambda: build_alphafold_kinome_substrates_url("Q9UHD2", limit=5000),
+            lambda: build_alphafold_kinome_substrates_url("Q9UHD2", limit=True),
+            lambda: build_alphafold_kinome_substrates_url("Q9UHD2", offset=-1),
+            lambda: build_alphafold_kinome_substrates_url("Q9UHD2", offset=False),
+            lambda: build_alphafold_kinome_substrates_url("Q9UHD2", kinase_score_rank=True),
+        ):
+            with self.assertRaises(ValueError):
+                bad_call()
+
+        ok_payload = {
+            "license": {"text": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)"},
+            "results": [{"residue_number": 810, "kinase_accession": "P48730", "score": 0.91}],
+        }
+        v_ok = validate_alphafold_kinome_payload(ok_payload, endpoint_kind="annotations")
+        self.assertTrue(v_ok["valid"] and v_ok["license_text_present"])
+        self.assertEqual(v_ok["n_results"], 1)
+        self.assertEqual(v_ok["license_tag"], ALPHAFOLD_KINOME_LICENSE_TAG)
+
+        with self.assertRaises(ValueError) as ctx_det:
+            validate_alphafold_kinome_payload({"detail": "Kinase not found"}, endpoint_kind="summary")
+        self.assertIn("AF_KINOME_API_ERROR_DETAIL", str(ctx_det.exception))
+        with self.assertRaises(ValueError) as ctx_lic:
+            validate_alphafold_kinome_payload({"results": []}, endpoint_kind="annotations", require_license_text=True)
+        self.assertIn("AF_KINOME_MISSING_CC_BY_NC_LICENSE", str(ctx_lic.exception))
+
+        with tempfile.TemporaryDirectory() as td:
+            fake_root = Path(td)
+            url_ok = build_alphafold_kinome_annotations_url("O43526")
+            # Strict CC BY-NC allowlist must block all TIER_A / public / canonical work paths
+            for forbidden in (
+                "cache/api_snapshots/af_kinome.json",
+                "data/af_kinome.json",
+                "registries/af_kinome.json",
+                "reports/github_pages/af_kinome.json",
+                "work/phase10_structural/af_kinome.json",
+                "work/phase4_final_synthesis_exploratory/cache/af_kinome.json",
+                "../escape.json",
+            ):
+                with self.assertRaises(ValueError) as ctx_forb:
+                    load_or_fetch_alphafold_kinome(forbidden, url_ok, live_api=False, root=fake_root)
+                self.assertIn("AF_KINOME_CC_BY_NC_", str(ctx_forb.exception))
+
+            # Allowed exploratory cache path: missing offline -> FileNotFoundError
+            rel_ok = "work/phase20_kinome_exploratory/cache/O43526.json"
+            with self.assertRaises(FileNotFoundError):
+                load_or_fetch_alphafold_kinome(rel_ok, url_ok, live_api=False, root=fake_root)
+
+            # Live mocked 200 writes cache with CC BY-NC tag and replays offline without calling fetcher
+            fetched = load_or_fetch_alphafold_kinome(
+                rel_ok,
+                url_ok,
+                endpoint_kind="annotations",
+                live_api=True,
+                polite_delay_s=0.0,
+                root=fake_root,
+                _http_get_json_fn=lambda _u: ok_payload,
+            )
+            self.assertEqual(fetched["http_status"], 200)
+            self.assertEqual(fetched["redistribution_tier"], "NON_COMMERCIAL_PRIVATE_EXPLORATORY_ONLY")
+            replayed = load_or_fetch_alphafold_kinome(
+                rel_ok,
+                url_ok,
+                endpoint_kind="annotations",
+                live_api=False,
+                root=fake_root,
+                _http_get_json_fn=lambda _u: (_ for _ in ()).throw(AssertionError("Should replay from cache")),
+            )
+            self.assertEqual(replayed["response"]["results"][0]["residue_number"], 810)
+
+            # Live mocked 404 (e.g. non-Ser/Thr kinase like JAK1/PIKFYVE) caches cleanly with http_status=404
+            def _mock_404(u: str):
+                raise _uerr.HTTPError(u, 404, "Not Found", hdrs=None, fp=io.BytesIO(b'{"detail":"Not found"}'))
+
+            rel_404 = "work/.private_cc_by_nc_cache/Q9Y2I7_summary.json"
+            url_404 = build_alphafold_kinome_summary_url("Q9Y2I7")
+            res_404 = load_or_fetch_alphafold_kinome(
+                rel_404,
+                url_404,
+                endpoint_kind="summary",
+                live_api=True,
+                polite_delay_s=0.0,
+                root=fake_root,
+                _http_get_json_fn=_mock_404,
+            )
+            self.assertEqual(res_404["http_status"], 404)
+            self.assertIsNone(res_404["response"])
+            replayed_404 = load_or_fetch_alphafold_kinome(
+                rel_404, url_404, endpoint_kind="summary", live_api=False, root=fake_root
+            )
+            self.assertEqual(replayed_404["http_status"], 404)
+
 
 if __name__ == "__main__":
     unittest.main()

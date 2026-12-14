@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (120 rows, 33 releases).
+"""Clean display projection for Living Research Log entries (122 rows, 34 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.2",
+        "dt": "2026-12-14",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "v2.12.2 Kinome · 122 Log",
+        "digest": "Added ALS kinome CRISPR/drug/exome bounds, KCNQ2 Exon-17 APA/CK2 AIS guardrails, and unbiased Smeyers 2025 phosphoproteomics calibration with a Section 4 AlphaFold Kinome CC BY-NC 4.0 notice in LICENSE-DATA.md (0 candidate additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion across ALS kinome functional screens, KCNQ2 Exon-17 APA/CLIP/long-read isoform mapping, and Smeyers 2025 human iNeuron phosphoproteomics calibrated against non-commercial EMBL-EBI/Google DeepMind AlphaFold Kinome (RUN-P4-031, UPD-2026-12-14-05/06; 1,035 PMIDs, 905 DOIs, 274 trials; 0 portfolio or frozen-CSV changes): audited 91 kinome/substrate genes across Hop 2026 (0 novel non-Mendelian hits at q<0.10; MARK3 q=0.483), Wingo 2025 Table S11 (TBK1 LOF causal, SARM1 inverted negative sign, OPTN fails SMR), Konig 2026/Tian 2021/Drager 2022/Leng 2022 glial and safety bounds, and Bye 2026 (0/107 focal Ser/Thr inhibitors; 4 single-dose nulls near/below +0.54 d untreated baseline [Trametinib +0.56 d q=0.468; 3 below]; Lithium sub-Ki at 5.0 uM Li+; Baricitinib dual JAK1/2 + AAK1/BMP2K; Apilimod vs PIKFYVE CRISPRi opposition); locked KCNQ2 Exon 5 (126 bp) and Exon 17 S810/Ankyrin-G I834-D844 with 7 Bryce-Smith Table S3 APA rows (6 cortical 3'UTR rows downstream of stop 63406644-63406646(-) + 1 SK-N-DZ Intron-8 IPA) preserving the CNS CK2 S839/S843 AIS guardrail (PMID:25998125); added Section 4 CC BY-NC 4.0 attribution/NonCommercial/Sui Generis notice in LICENSE-DATA.md with zero raw payload re-hosting; and calibrated Smeyers 2025 against 412 protein-disjoint flat sites (Table S11 15/17 AUROC=0.887 vs chronic TBK1 KO down 0.555; basal RB1CC1 S222 null leaving predicted TBK1 ALS sites unproven; EIF2AK3 T982 flat; AMPK-mediated inhibitory RIPK1 pS416 PMID:37384704 and SARM1 pS373 7DJT 0 vs 7ANW 3 interchain contacts exploratory).",
+        "bullets": [
+            "ALS kinome CRISPR, drug & genetic bounds (UPD-2026-12-14-05): Excluding Mendelian controls leaves 0 novel Hop 2026 exome hits (MARK3 q=0.483); Wingo Table S11 shows inverted negative SMR on SARM1 (-0.069) and failed SMR on OPTN; Konig dividing-progenitor hits fail safety/lineage (CDC7, PLK1, TTBK2); and Bye 2026 screens 0/107 focal Ser/Thr inhibitors with 4 single-dose nulls near or below the +0.54 d Untreated-vs-DMSO baseline (3 below; Trametinib +0.56 d, q=0.468).",
+            "KCNQ2 Exon-17 coordinate lock, APA & CK2 AIS guardrail: GENCODE v46 locks S810 (3 bp), Ankyrin-G I834-D844 (33 bp), and Exon 5 (126 bp) with 0 Zeng 2025 / 0 Kozareva CLIP peaks in Exon 17/3'Ext/Intron 16 and 7 Bryce-Smith Table S3 APA rows (6 cortical 3'UTR rows downstream of stop + 1 SK-N-DZ Intron-8 IPA), preserving CK2 S839/S843 AIS-destabilization liability (PMID:25998125) alongside dominant-negative KCNQ2-deltaE5.",
+            "Smeyers 2025 phosphoproteome calibration & Section 4 CC BY-NC 4.0 notice (UPD-2026-12-14-06): Added EMBL-EBI/Google DeepMind AlphaFold Kinome CC BY-NC 4.0 notice to LICENSE-DATA.md (raw payloads never re-hosted); against 412 protein-disjoint flat sites, full Table S11 achieves AUROC=0.887 vs 0.555 on chronic TBK1 KO down sites (0.453 unmapped-as-zero with 33.1% vs 17.6% missingness); only TBK1 KO down (PRKD1/2/3, IKBKB, TBK1 #8) and OPTN KO up (CMGC [S/T]-P; STMN2 pS50;pS62 +0.30) pass both Student and Welch.",
+            "Basal insensitivity & exploratory watch bounds: Flat canonical RB1CC1 pS222 (-0.08) keeps predicted basal TBK1 ALS sites unproven rather than refuted; EIF2AK3 T982 is measured and flat; AMPK-mediated inhibitory RIPK1 pS416 (PMID:37384704) and SARM1 pS373 (7DJT 0 vs 7ANW 3 interchain contacts) remain exploratory (1,035 PMIDs, 905 DOIs; 0 candidate additions).",
+        ],
+    },
     {
         "tag": "v2.12.1",
         "dt": "2026-12-14",
@@ -359,6 +373,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-14-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Smeyers 2025 iNeuron Phosphoproteome Calibration & Non-Commercial Kinome Notice",
+        "dlt": ["CC BY-NC Sec 4 Notice", "S11 0.887 vs KO 0.555", "0 Portfolio Shifts"],
+        "htk": "Calibrated Smeyers 2025 cortical iNeuron phosphoproteomics against 412 protein-disjoint flat sites, added a Section 4 AlphaFold Kinome CC BY-NC 4.0 notice, and kept predicted TBK1 sites unproven.",
+        "tk": "Calibrates Smeyers 2025 (PMID:41171761) protein-corrected cortical iNeurons with non-commercial AlphaFold Kinome (Section 4 CC BY-NC 4.0 notice in LICENSE-DATA.md; zero raw payloads re-hosted), showing Table S11 AUROC=0.887 vs 0.555 on chronic TBK1 KO down sites, flat basal RB1CC1 S222 and EIF2AK3 T982, and exploratory RIPK1 pS416 (PMID:37384704) and SARM1 pS373.",
+        "plbl": "Prior Uncalibrated Basal Phosphoproteome & Missing AlphaFold Kinome License Notice",
+        "sv": [
+            "Unbiased Calibration, Source Normalization & Section 4 CC BY-NC 4.0 Notice",
+            "Basal Assay Insensitivity & Exploratory ALS Substrate Watch (0 Verdict Shifts)",
+        ],
+    },
+    "UPD-2026-12-14-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "ALS Kinome CRISPR and Drug Bounds Plus KCNQ2 Exon-17 CK2 AIS Guardrail",
+        "dlt": ["0 Novel Hop Hits", "0/107 Focal Bye Drugs", "KCNQ2 CK2 Guardrail"],
+        "htk": "Audited 91 kinome genes across CRISPR, Bye 2026, Hop 2026, and Wingo 2025, and locked KCNQ2 Exon-17 APA/CLIP coordinates preserving the CNS CK2 AIS guardrail.",
+        "tk": "Audits 91 ALS kinome/substrate genes (0 novel Hop 2026 exome hits excl Mendelian controls; Wingo SARM1 negative SMR; Konig TTBK2/CDC7/PLK1 exclusions; 0/107 focal Ser/Thr drugs in Bye 2026) and locks KCNQ2 Exon 17 with 7 Bryce-Smith Table S3 APA rows preserving CNS CK2 S839/S843 AIS liability (PMID:25998125).",
+        "plbl": "Prior Unintegrated Kinome CRISPR/Drug Screens & Unaudited KCNQ2 Exon-17 APA",
+        "sv": [
+            "Staged Kinome CRISPR, Bye 2026 Drug & Human Exome/pQTL Bounds (0 Additions)",
+            "KCNQ2 Exon-17 Coordinate Lock, Bryce-Smith APA & CK2 AIS Guardrail",
+        ],
+    },
     "UPD-2026-12-14-04": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "December 2026 Plasma Proteomics Confounder & Longitudinal Biomarker Watch",

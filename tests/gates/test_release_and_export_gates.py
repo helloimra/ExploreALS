@@ -1645,7 +1645,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html = html_path.read_text(encoding="utf-8")
         mono_dir = html_path.parent / "monographs"
         mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
-        self.assertIn("Updated Dec 2026 (v2.12.1)", html)
+        self.assertIn("Updated Dec 2026 (v2.12.2)", html)
         self.assertEqual(check_active_surface_retired_audit_claims(html, mono_paths, lbl="index.html"), [])
         self.assertTrue(
             check_active_surface_retired_audit_claims("WO2023235719A1 and 41/52 attrition and All 995 ChEMBL ATG4B"),
@@ -1755,6 +1755,69 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         )
         self.assertEqual(parsed_halt["n_temporary_halts"], 1)
         self.assertEqual(parsed_halt["halt_countries"], ["France", "Germany"])
+
+    def test_v2122_kinome_phospho_option1_gates(self) -> None:
+        """v2.12.2 Option 1 Living Research Log ingestion (UPD-2026-12-14-05/06, RUN-P4-031, LICENSE-DATA Section 4)."""
+        import csv
+        import json
+
+        from audit_public_sanitization import AF_KINOME_CC_BY_NC_LEAK_RE, _run_selftest
+
+        _run_selftest()
+
+        # 1. LICENSE-DATA.md Section 4 & README.md CC BY-NC 4.0 notice
+        lic_txt = (ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
+        self.assertIn("## 4. EMBL-EBI / Google DeepMind AlphaFold Kinome Non-Commercial Notice", lic_txt)
+        self.assertIn("CC BY-NC 4.0", lic_txt)
+        self.assertIn("https://creativecommons.org/licenses/by-nc/4.0/", lic_txt)
+        self.assertIn("never re-hosted", lic_txt)
+        readme_fp = ROOT / "README.md"
+        if readme_fp.is_file() and "Data & Tool Attributions" in readme_fp.read_text(encoding="utf-8"):
+            rd_txt = readme_fp.read_text(encoding="utf-8")
+            self.assertIn("AlphaFold Kinome", rd_txt)
+            self.assertIn("CC BY-NC 4.0", rd_txt)
+            self.assertNotIn("Konig 2026 CRISPRi", rd_txt)
+
+        # 2. RUN-P4-031 JSON (LF-only, dynamic controls & benchmarks, zero raw AF-Kinome leaks, no 0.0 q underflow)
+        r31_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_031_v2122_kinome_phospho_kcnq2_eval.json"
+        self.assertTrue(r31_fp.is_file(), f"Missing {r31_fp}")
+        raw_bytes = r31_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-031 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(AF_KINOME_CC_BY_NC_LEAK_RE.search(raw_txt), "RUN-P4-031 must not contain raw AF-Kinome payload/URL tokens")
+        r31 = json.loads(raw_txt)
+        self.assertTrue(r31.get("controls_passed"))
+        self.assertTrue(r31.get("published_benchmark_passed"))
+        comp = r31.get("component_verification", {})
+        self.assertIn("kcnq2_apa_zeng_brycesmith_reconciliation", comp)
+        for d_name, d_rec in comp.get("bye2026_107drug_kinome_audit", {}).get("key_drugs", {}).items():
+            self.assertGreater(float(d_rec.get("q_bh_107_ttest_2s", 0.0)), 0.0, f"{d_name} q rounded to 0.0")
+
+        # 3. Citation lock v2.12.2 + net-new mechanistic PMIDs/DOIs (Xu 2015 & Zhang 2023)
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(lk.get("schema_version"), "2.12.2")
+        self.assertGreaterEqual(len(lk.get("pmids", {})), 1035)
+        self.assertGreaterEqual(len(lk.get("dois", {})), 905)
+        self.assertIn("25998125", lk["pmids"])
+        self.assertIn("37384704", lk["pmids"])
+        self.assertIn("10.1074/jbc.M115.638932", lk["dois"])
+        self.assertIn("10.1126/science.abn1725", lk["dois"])
+
+        # 4. Option 1 Living Research Log entries registered (0 new candidates -> 58 unchanged; zero Stage-C regressions)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_rows = list(csv.DictReader(fh))
+        self.assertEqual(len(port_rows), 58)
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("UPD-2026-12-14-05", lu_by_id)
+        self.assertIn("UPD-2026-12-14-06", lu_by_id)
+        self.assertIn("PMID:25998125", lu_by_id["UPD-2026-12-14-05"]["new_evidence_or_revision"])
+        self.assertIn("PMID:37384704", lu_by_id["UPD-2026-12-14-06"]["new_evidence_or_revision"])
+        self.assertIn("LICENSE-DATA.md Section 4", lu_by_id["UPD-2026-12-14-06"]["new_evidence_or_revision"])
+        for uid in ("UPD-2026-12-14-05", "UPD-2026-12-14-06"):
+            body = lu_by_id[uid]["new_evidence_or_revision"]
+            for banned in ("at/below", "at or below", "404-as-zero", "404s as zero", "PRKAA1/2 T172", "AMPK-inhibitory", "q_W="):
+                self.assertNotIn(banned, body, f"{uid} regressed banned phrase {banned!r}")
 
 
 if __name__ == "__main__":

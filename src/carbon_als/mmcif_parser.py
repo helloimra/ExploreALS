@@ -1428,8 +1428,10 @@ def map_chain_auth_to_uniprot(
     """Segment-aware alignment mapping PDB `auth_seq_id` -> 1-based canonical UniProt residue position.
 
     Handles uniform depositor numbering offsets (e.g. -1 on KCNQ2 24VI/24VJ/24VK), mid-chain numbering
-    jumps (e.g. +600 S6 jump on 24VJ chain D auth 902-927 = O43526 302-327), and surface crystallization
-    point mutations (e.g. 6MJW K427E/K428E) while reporting exact coverage and mutation mismatches.
+    jumps (e.g. +600 S6 jump on 24VJ chain D auth 902-927 = O43526 302-327), N/C-terminal cloning-scar
+    or His-tag overhangs (`auth_seq_id <= 0` as on 3KYQ `Leu0` / 6RSU `Ala-1,Met0`, or `>u_len`), and
+    surface crystallization point mutations (e.g. 6MJW K427E/K428E) while reporting exact coverage,
+    out-of-bounds terminal overhangs, and mutation mismatches.
     """
     u_seq = uniprot_seq.strip().upper()
     u_len = len(u_seq)
@@ -1453,6 +1455,7 @@ def map_chain_auth_to_uniprot(
             "coverage_pct": 0.0,
             "offset_segments": [],
             "mutation_mismatches": [],
+            "terminal_overhang_unmapped": [],
             "auth_to_uniprot": {},
             "uniprot_to_auth": {},
         }
@@ -1467,17 +1470,22 @@ def map_chain_auth_to_uniprot(
 
     auth_to_uni: dict[int, int] = {}
     offset_segments: list[dict[str, Any]] = []
+    terminal_overhang_unmapped: list[dict[str, Any]] = []
     dominant_delta: int | None = None
-    best_seg_len = -1
+    best_seg_valid = -1
 
     for seg in segments:
         if len(seg) < 4:
             continue
         s0 = seg[0][0]
-        s_span = seg[-1][0] - s0
-        best_hits = -1
+        min_valid = max(4, math.ceil(0.75 * len(seg)))
+        best_rank: tuple[int, int, int] | None = None
         best_delta: int | None = None
-        for u_start in range(1, max(2, u_len - s_span + 1)):
+        best_hits = 0
+        best_valid = 0
+        lo_u = 1 - (seg[len(seg) - min_valid][0] - s0)
+        hi_u = u_len - (seg[min_valid - 1][0] - s0) + 1
+        for u_start in range(lo_u, hi_u):
             delta = u_start - s0
             hits = 0
             valid = 0
@@ -1487,44 +1495,79 @@ def map_chain_auth_to_uniprot(
                     valid += 1
                     if u_seq[upos - 1] == aa1:
                         hits += 1
-            if valid == len(seg) and hits > best_hits:
-                best_hits = hits
-                best_delta = delta
-        if best_delta is not None and (best_hits / float(len(seg))) >= min_segment_identity:
-            for a_id, _ in seg:
-                auth_to_uni[a_id] = a_id + best_delta
-            offset_segments.append({
-                "auth_range": [seg[0][0], seg[-1][0]],
-                "uniprot_range": [seg[0][0] + best_delta, seg[-1][0] + best_delta],
-                "offset_uniprot_minus_auth": best_delta,
-                "n_residues": len(seg),
-                "identity_pct": round(100.0 * best_hits / float(len(seg)), 1),
-            })
-            if len(seg) > best_seg_len:
-                best_seg_len = len(seg)
-                dominant_delta = best_delta
+            if valid >= min_valid and (hits / float(valid)) >= min_segment_identity:
+                rank = (hits, -(valid - hits), -abs(delta))
+                if best_rank is None or rank > best_rank:
+                    best_rank = rank
+                    best_delta = delta
+                    best_hits = hits
+                    best_valid = valid
+        if best_delta is not None:
+            mapped_seg: list[tuple[int, int]] = []
+            for a_id, aa1 in seg:
+                upos = a_id + best_delta
+                if 1 <= upos <= u_len:
+                    auth_to_uni[a_id] = upos
+                    mapped_seg.append((a_id, upos))
+                else:
+                    terminal_overhang_unmapped.append({
+                        "auth_seq_id": a_id,
+                        "pdb_aa": aa1,
+                        "projected_uniprot_pos": upos,
+                        "side": "N_TERMINAL" if upos < 1 else "C_TERMINAL",
+                    })
+            if mapped_seg:
+                offset_segments.append({
+                    "auth_range": [mapped_seg[0][0], mapped_seg[-1][0]],
+                    "uniprot_range": [mapped_seg[0][1], mapped_seg[-1][1]],
+                    "offset_uniprot_minus_auth": best_delta,
+                    "n_residues": len(mapped_seg),
+                    "identity_pct": round(100.0 * best_hits / float(best_valid), 1),
+                })
+                if best_valid > best_seg_valid:
+                    best_seg_valid = best_valid
+                    dominant_delta = best_delta
 
-    # Try dominant offset on any short (<4-residue) orphaned fragments if they match >=75%
+    # Try dominant offset on any short (<4-residue) orphaned fragments, filtering terminal overhangs safely
     if dominant_delta is not None:
         for seg in segments:
-            if len(seg) >= 4 or seg[0][0] in auth_to_uni:
+            if len(seg) >= 4 or any(a_id in auth_to_uni for a_id, _ in seg):
                 continue
-            valid = [
+            in_bounds = [
                 (a_id, aa1) for a_id, aa1 in seg
                 if 1 <= (a_id + dominant_delta) <= u_len
             ]
-            if len(valid) == len(seg):
-                hits = sum(1 for a_id, aa1 in valid if u_seq[a_id + dominant_delta - 1] == aa1)
-                if hits / float(len(seg)) >= 0.75:
-                    for a_id, _ in seg:
-                        auth_to_uni[a_id] = a_id + dominant_delta
+            if not in_bounds:
+                for a_id, aa1 in seg:
+                    upos = a_id + dominant_delta
+                    terminal_overhang_unmapped.append({
+                        "auth_seq_id": a_id,
+                        "pdb_aa": aa1,
+                        "projected_uniprot_pos": upos,
+                        "side": "N_TERMINAL" if upos < 1 else "C_TERMINAL",
+                    })
+                continue
+            hits = sum(1 for a_id, aa1 in in_bounds if u_seq[a_id + dominant_delta - 1] == aa1)
+            if (hits / float(len(in_bounds))) >= 0.75:
+                for a_id, aa1 in seg:
+                    upos = a_id + dominant_delta
+                    if 1 <= upos <= u_len:
+                        auth_to_uni[a_id] = upos
+                    else:
+                        terminal_overhang_unmapped.append({
+                            "auth_seq_id": a_id,
+                            "pdb_aa": aa1,
+                            "projected_uniprot_pos": upos,
+                            "side": "N_TERMINAL" if upos < 1 else "C_TERMINAL",
+                        })
 
     mismatches: list[dict[str, Any]] = []
     uniprot_to_auth: dict[int, int] = {}
     for a_id, aa1 in res_list:
         upos = auth_to_uni.get(a_id)
-        if upos is not None:
-            uniprot_to_auth[upos] = a_id
+        if upos is not None and 1 <= upos <= u_len:
+            if upos not in uniprot_to_auth:
+                uniprot_to_auth[upos] = a_id
             u_aa = u_seq[upos - 1]
             if u_aa != aa1:
                 mismatches.append({
@@ -1545,6 +1588,7 @@ def map_chain_auth_to_uniprot(
         "coverage_pct": round(100.0 * n_mapped / float(n_total), 2) if n_total else 0.0,
         "offset_segments": offset_segments,
         "mutation_mismatches": mismatches,
+        "terminal_overhang_unmapped": terminal_overhang_unmapped,
         "auth_to_uniprot": auth_to_uni,
         "uniprot_to_auth": uniprot_to_auth,
     }

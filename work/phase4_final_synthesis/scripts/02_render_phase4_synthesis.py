@@ -329,16 +329,16 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.1 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.2 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.1 EU CTIS UNITE-ALS hepatic halt tracking, clinical/genetic/assay "
-        f"attribution precision, dynamic RUN-P4-029/030 verification, JS/Python biophysical model parity, and Dec 2026 plasma "
-        f"proteomics Living Watch alongside v2.12.0 SARM1 modality/TRL decoupling, EALS-021 reclassification, "
-            f"Joseph 2025 KCNQ2 heteromer calibration, live 72-gene (69 comparable) gnomAD v4.1.1 sync, 9 verified late-2026 papers, PGAM5 "
-            f"Living Watch triage, and 11 net-new CT.gov v2 ALS trials (UPD-2026-12-14-01/02, RUN-P4-029). Integrates "
+            f"Living Research Log entries, incorporating v2.12.2 ALS kinome CRISPR/drug/exome bounds, KCNQ2 Exon-17 "
+            f"APA/CK2 AIS guardrails, and unbiased Smeyers 2025 phosphoproteome calibration with a Section 4 AlphaFold "
+            f"Kinome CC BY-NC 4.0 notice in LICENSE-DATA.md (UPD-2026-12-14-05/06, RUN-P4-031) alongside v2.12.1 EU "
+            f"CTIS UNITE-ALS hepatic halt tracking, clinical/genetic/assay attribution precision, dynamic RUN-P4-029/030 "
+            f"verification, JS/Python biophysical model parity, and Dec 2026 plasma proteomics Living Watch. Integrates "
             f"{_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 unexpected "
             f"retractions; 1 flagged historical comparator PMID:28388050; {len(trials_rows) + len(js_intl_trials)} total "
             f"studies including {len(js_intl_trials)} international trials), {len(stat_rows)}/{len(stat_rows)} 64-character "

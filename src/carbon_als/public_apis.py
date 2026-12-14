@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -971,3 +972,196 @@ def upsert_verified_citations_lock(
         "total_dois": len(lock_obj["dois"]),
         "erratum_pmids_detected": erratum_detected,
     }
+
+
+# ---------------------------------------------------------------------------
+# AlphaFold Kinome (EMBL-EBI) offline-first client — strict CC BY-NC 4.0 guard
+# ---------------------------------------------------------------------------
+ALPHAFOLD_KINOME_BASE_URL = "https://alphafold.ebi.ac.uk/api"
+ALPHAFOLD_KINOME_LICENSE_TAG = "CC BY-NC 4.0 (Non-Commercial Only — Excluded from TIER_A Redistribution)"
+ALPHAFOLD_KINOME_CONFIDENCE_TIERS = frozenset({"very low", "low", "medium", "high", "very high"})
+_UNIPROT_ACC_RE = re.compile(r"^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-[1-9]\d*)?$")
+_AF_KINOME_ALLOWED_CACHE_RE = re.compile(
+    r"^work/(?:phase(?:[5-9]|\d{2,})[a-z0-9_]*_exploratory/cache/|\.private_cc_by_nc_cache/)",
+)
+
+
+def _validate_uniprot_accession(accession: str) -> str:
+    clean = str(accession or "").strip().upper()
+    if not _UNIPROT_ACC_RE.match(clean):
+        raise ValueError(f"INVALID_UNIPROT_ACCESSION: {accession!r}")
+    return clean
+
+
+def _assert_alphafold_kinome_cache_path(cache_relpath: str | Path, *, root: Path | None = None) -> Path:
+    """Enforce a strict allowlist so CC BY-NC 4.0 AF-Kinome files can NEVER enter TIER_A/public paths."""
+    base = (root or repo_root_from_here()).resolve()
+    p = Path(cache_relpath)
+    full = p.resolve() if p.is_absolute() else (base / p).resolve()
+    try:
+        rel_posix = full.relative_to(base).as_posix()
+    except ValueError as exc:
+        raise ValueError(f"AF_KINOME_CC_BY_NC_PATH_OUTSIDE_ROOT: {cache_relpath!r}") from exc
+    if not _AF_KINOME_ALLOWED_CACHE_RE.match(rel_posix):
+        raise ValueError(
+            f"AF_KINOME_CC_BY_NC_FORBIDDEN_CACHE_PATH: {rel_posix!r} is outside allowed non-exported "
+            "cache roots (work/phase5+_exploratory/cache/ or work/.private_cc_by_nc_cache/)."
+        )
+    return full
+
+
+def build_alphafold_kinome_annotations_url(
+    substrate_accession: str,
+    *,
+    residue: int | None = None,
+    confidence_threshold: str | None = None,
+) -> str:
+    acc = _validate_uniprot_accession(substrate_accession)
+    params: dict[str, str] = {}
+    if residue is not None:
+        if isinstance(residue, bool) or not isinstance(residue, int) or residue < 1:
+            raise ValueError(f"INVALID_RESIDUE_NUMBER: {residue!r}")
+        params["residue"] = str(residue)
+    if confidence_threshold is not None:
+        ct = confidence_threshold.strip().lower()
+        if ct not in ALPHAFOLD_KINOME_CONFIDENCE_TIERS:
+            raise ValueError(f"INVALID_CONFIDENCE_THRESHOLD: {confidence_threshold!r}")
+        params["confidence_threshold"] = ct
+    qs = f"?{urllib.parse.urlencode(params)}" if params else ""
+    return f"{ALPHAFOLD_KINOME_BASE_URL}/kinase-annotations/{acc}{qs}"
+
+
+def build_alphafold_kinome_summary_url(kinase_accession: str) -> str:
+    acc = _validate_uniprot_accession(kinase_accession)
+    return f"{ALPHAFOLD_KINOME_BASE_URL}/kinase-summary/{acc}"
+
+
+def build_alphafold_kinome_substrates_url(
+    kinase_accession: str,
+    *,
+    limit: int = 100,
+    offset: int = 0,
+    kinase_score_rank: int | None = None,
+    confidence_threshold: str | None = None,
+) -> str:
+    acc = _validate_uniprot_accession(kinase_accession)
+    if isinstance(limit, bool) or not isinstance(limit, int) or not (1 <= limit <= 1000):
+        raise ValueError(f"INVALID_LIMIT: {limit!r} (must be int 1..1000)")
+    if isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
+        raise ValueError(f"INVALID_OFFSET: {offset!r}")
+    params: dict[str, str] = {"limit": str(limit), "offset": str(offset)}
+    if kinase_score_rank is not None:
+        if isinstance(kinase_score_rank, bool) or not isinstance(kinase_score_rank, int) or kinase_score_rank < 1:
+            raise ValueError(f"INVALID_KINASE_SCORE_RANK: {kinase_score_rank!r}")
+        params["kinase_score_rank"] = str(kinase_score_rank)
+    if confidence_threshold is not None:
+        ct = confidence_threshold.strip().lower()
+        if ct not in ALPHAFOLD_KINOME_CONFIDENCE_TIERS:
+            raise ValueError(f"INVALID_CONFIDENCE_THRESHOLD: {confidence_threshold!r}")
+        params["confidence_threshold"] = ct
+    return f"{ALPHAFOLD_KINOME_BASE_URL}/kinase-substrates/{acc}?{urllib.parse.urlencode(params)}"
+
+
+def validate_alphafold_kinome_payload(
+    payload: Any,
+    *,
+    endpoint_kind: str = "annotations",
+    require_license_text: bool = False,
+) -> dict[str, Any]:
+    """Validate an EMBL-EBI AlphaFold Kinome JSON response and verify embedded non-commercial license metadata."""
+    if not isinstance(payload, dict):
+        raise ValueError(f"AF_KINOME_INVALID_PAYLOAD_TYPE: expected dict, got {type(payload).__name__}")
+    if "detail" in payload and "results" not in payload and "kinase_accession" not in payload:
+        raise ValueError(f"AF_KINOME_API_ERROR_DETAIL: {payload['detail']!r}")
+    lic = payload.get("license")
+    lic_text = str(lic.get("text", "") if isinstance(lic, dict) else (lic or ""))
+    lic_low = lic_text.lower()
+    has_nc_license = ("noncommercial" in lic_low) or ("non-commercial" in lic_low) or ("by-nc" in lic_low)
+    if require_license_text and not has_nc_license:
+        raise ValueError(f"AF_KINOME_MISSING_CC_BY_NC_LICENSE: license={lic!r}")
+    if endpoint_kind in ("annotations", "substrates"):
+        if not isinstance(payload.get("results"), list):
+            raise ValueError(f"AF_KINOME_MISSING_RESULTS_LIST: keys={sorted(payload.keys())}")
+    elif endpoint_kind == "summary":
+        if not payload.get("kinase_accession"):
+            raise ValueError(f"AF_KINOME_MISSING_KINASE_ACCESSION: keys={sorted(payload.keys())}")
+    else:
+        raise ValueError(f"AF_KINOME_UNKNOWN_ENDPOINT_KIND: {endpoint_kind!r}")
+    return {
+        "valid": True,
+        "endpoint_kind": endpoint_kind,
+        "license_tag": ALPHAFOLD_KINOME_LICENSE_TAG,
+        "license_text_present": has_nc_license,
+        "n_results": len(payload["results"]) if isinstance(payload.get("results"), list) else 1,
+    }
+
+
+def load_or_fetch_alphafold_kinome(
+    cache_relpath: str | Path,
+    url: str,
+    *,
+    endpoint_kind: str = "annotations",
+    live_api: bool = False,
+    polite_delay_s: float = 0.15,
+    root: Path | None = None,
+    _http_get_json_fn: Any = None,
+) -> dict[str, Any]:
+    """Offline-first AlphaFold Kinome fetcher locked to private non-exported CC BY-NC 4.0 cache roots."""
+    import time as _time
+    import urllib.error as _uerr
+
+    cache_path = _assert_alphafold_kinome_cache_path(cache_relpath, root=root)
+    if cache_path.is_file() and not live_api:
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if cached.get("http_status") == 200:
+            validate_alphafold_kinome_payload(
+                cached.get("response"), endpoint_kind=endpoint_kind, require_license_text=True
+            )
+        elif cached.get("http_status") != 404:
+            raise ValueError(f"AF_KINOME_INVALID_CACHED_HTTP_STATUS: {cached.get('http_status')!r}")
+        return cached
+    if not live_api:
+        raise FileNotFoundError(f"Offline AlphaFold Kinome cache missing: {cache_path}")
+    parsed_url = urllib.parse.urlparse(url)
+    if (
+        not url.startswith(f"{ALPHAFOLD_KINOME_BASE_URL}/kinase-")
+        or ".." in parsed_url.path.split("/")
+        or "%2e%2e" in url.lower()
+    ):
+        raise ValueError(f"AF_KINOME_INVALID_ENDPOINT_URL: {url!r}")
+
+    fetcher = _http_get_json_fn or _http_get_json
+    if polite_delay_s > 0:
+        _time.sleep(float(polite_delay_s))
+    try:
+        raw_payload = fetcher(url)
+        val = validate_alphafold_kinome_payload(raw_payload, endpoint_kind=endpoint_kind, require_license_text=True)
+        wrapped = {
+            "alphafold_kinome_license": ALPHAFOLD_KINOME_LICENSE_TAG,
+            "redistribution_tier": "NON_COMMERCIAL_PRIVATE_EXPLORATORY_ONLY",
+            "retrieved_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "canonical_url": url,
+            "endpoint_kind": endpoint_kind,
+            "http_status": 200,
+            "validation": val,
+            "response": raw_payload,
+        }
+    except _uerr.HTTPError as exc:
+        if exc.code == 404:
+            detail_body = exc.read().decode("utf-8", errors="replace")[:300]
+            wrapped = {
+                "alphafold_kinome_license": ALPHAFOLD_KINOME_LICENSE_TAG,
+                "redistribution_tier": "NON_COMMERCIAL_PRIVATE_EXPLORATORY_ONLY",
+                "retrieved_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "canonical_url": url,
+                "endpoint_kind": endpoint_kind,
+                "http_status": 404,
+                "detail": detail_body,
+                "response": None,
+            }
+        else:
+            raise
+
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(wrapped, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return wrapped
