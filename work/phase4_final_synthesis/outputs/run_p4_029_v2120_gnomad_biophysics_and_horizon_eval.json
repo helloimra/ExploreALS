@@ -1,13 +1,77 @@
 {
   "run_id": "RUN-P4-029",
-  "release_version": "2.12.0",
-  "generated_utc": "2026-12-14T03:45:00Z",
+  "release_version": "2.12.1",
+  "release_as_of_utc": "2026-12-14T03:45:00Z",
+  "generated_utc": "2026-12-14T09:45:15Z",
   "controls_passed": true,
   "published_benchmark_passed": true,
+  "component_verification": {
+    "gnomad_v411_snapshot": {
+      "status": "CACHED_SNAPSHOT",
+      "input_relpath": "cache/api_snapshots/gnomad_v411_portfolio_subnodes_snapshot.json",
+      "input_sha256": "036bb4b361fcfa7ef2fa15a195d1c509b583853836669ba356958b06bfbbdda8",
+      "retrieved_utc": "2026-12-14T03:45:00Z",
+      "assertions_passed": true
+    },
+    "gnomad_v410_tsv_comparison": {
+      "status": "COMPUTED",
+      "input_relpath": "data/genomics_splicing/gencode_v46/gnomad.v4.1.constraint_metrics.tsv",
+      "input_sha256": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+      "assertions_passed": true
+    },
+    "kcnq2_joseph_calibrated_model": {
+      "status": "COMPUTED",
+      "assertions_passed": true
+    },
+    "sarm1_octamer_mwc_schematic": {
+      "status": "COMPUTED",
+      "assertions_passed": true
+    },
+    "citations_lock_parity": {
+      "status": "COMPUTED",
+      "input_relpath": "schemas/verified_citations_lock.json",
+      "input_sha256": "6bdd5b6ef9bb2c7a2411671314aa7d821d2037126061ac07d49a3b96ef10a27a",
+      "assertions_passed": true
+    },
+    "pgam5_hop2026_exome": {
+      "status": "COMPUTED",
+      "input_relpath": "data/expansion_2026_11/genetics_qtls/hop2026_exome/41588_2026_2535_MOESM6_ESM.csv",
+      "input_sha256": "4afe6c16ba580721b490a4682e559920e64ba241456ec72d39151c16d11240fa",
+      "assertions_passed": true
+    },
+    "pgam5_nygc_bulk_rnaseq": {
+      "status": "COMPUTED",
+      "input_relpath": "work/phase10_v25/cache/nygc_regions_deseq2_v1.npz",
+      "input_sha256": "651e7b0a22d3d56d3c661156446069a7b3f87c694cc42fd5fdfbd880779af0f9",
+      "meta_sha256": "1ab704e4d38f19a3e7920c7417531d1160f49010f715d33fc41af9a1454ce9e7",
+      "cache_builder_relpath": "work/phase10_v25/scripts/_wave1_nygc_loader.py",
+      "assertions_passed": true
+    },
+    "pgam5_spillman2026_proteomics": {
+      "status": "COMPUTED",
+      "input_relpath": "data/proteomics/spillman2026_d029_d030/401_2026_3084_MOESM1_ESM.xlsx",
+      "input_sha256": "36a1d5886f4117c8336b323897ce5655dae636b1917ecb4f5c0f25a1f9578520",
+      "assertions_passed": true
+    },
+    "telmisartan_pubchem_pk": {
+      "status": "LIVE_QUERIED",
+      "assertions_passed": true
+    }
+  },
   "gnomad_v411_audit": {
     "snapshot_relpath": "cache/api_snapshots/gnomad_v411_portfolio_subnodes_snapshot.json",
     "snapshot_sha256": "036bb4b361fcfa7ef2fa15a195d1c509b583853836669ba356958b06bfbbdda8",
+    "snapshot_retrieved_utc": "2026-12-14T03:45:00Z",
     "n_genes_queried": 72,
+    "n_genes_comparable_v410_v411": 69,
+    "missing_v410_mane_genes": [
+      "ELK1",
+      "MAOB",
+      "OMA1"
+    ],
+    "missing_v411_loeuf_genes": [
+      "ELK1"
+    ],
     "n_genes_shifted_ge_001": 59,
     "n_qualitative_constraint_flips": 6,
     "qualitative_flips": [
@@ -862,6 +926,8 @@
   },
   "kcnq2_joseph_calibrated_model": {
     "empirical_anchor_pmid": "41174170",
+    "empirical_anchor_source": "Joseph 2025 Nat Neurosci MOESM6 Fig. 3h row 14 (2 electroporations, 3 replicate recording experiments)",
+    "scenario_interpretation": "pooled_and_recording_level_sensitivity_not_ci_rna_subunit_proxy",
     "empirical_cho_kcnq3_1to1_wt_pa_pf": 208.62,
     "empirical_cho_kcnq3_1to1_het_pa_pf": 117.3,
     "empirical_cho_kcnq3_1to1_loss_pct": 43.77,
@@ -892,6 +958,62 @@
       ],
       "retired_uncalibrated_2to2_complete_poisoning_pct": 31.06,
       "retired_uncalibrated_4to0_complete_poisoning_pct": 52.48
+    },
+    "recording_level_sensitivity": {
+      "n_electroporations": 2,
+      "n_recordings": 3,
+      "lsv1_full_span_pct": [
+        12.8,
+        31.0
+      ],
+      "lsv2_full_span_pct": [
+        10.1,
+        25.2
+      ],
+      "per_recording": [
+        {
+          "recording": "recording_1_cols_D_N",
+          "wt_pa_pf": 241.38433350854245,
+          "het_pa_pf": 93.31367231521472,
+          "het_loss_pct_at_1to1": 61.3,
+          "lsv1_range_pct": [
+            26.2,
+            31.0
+          ],
+          "lsv2_range_pct": [
+            20.8,
+            25.2
+          ]
+        },
+        {
+          "recording": "recording_2_cols_F_P",
+          "wt_pa_pf": 179.69109356132455,
+          "het_pa_pf": 126.1157826087452,
+          "het_loss_pct_at_1to1": 29.8,
+          "lsv1_range_pct": [
+            12.8,
+            13.6
+          ],
+          "lsv2_range_pct": [
+            10.1,
+            10.9
+          ]
+        },
+        {
+          "recording": "recording_3_cols_H_R",
+          "wt_pa_pf": 203.33641376047152,
+          "het_pa_pf": 116.48127223824241,
+          "het_loss_pct_at_1to1": 42.7,
+          "lsv1_range_pct": [
+            18.3,
+            20.2
+          ],
+          "lsv2_range_pct": [
+            14.5,
+            16.3
+          ]
+        }
+      ]
     }
   },
   "sarm1_octamer_mwc_schematic": {
@@ -994,13 +1116,15 @@
         "n_c9": 10,
         "n_ctrl": 10,
         "log2fc": 0.308,
-        "p_welch": 0.02535
+        "p_welch": 0.02535,
+        "p_adj_publisher": 0.1578
       },
       "Synaptosome": {
         "n_c9": 10,
         "n_ctrl": 10,
         "log2fc": -0.1659,
-        "p_welch": 0.1475
+        "p_welch": 0.1475,
+        "p_adj_publisher": 0.4823
       }
     },
     "telmisartan_pubchem": {
@@ -1014,12 +1138,12 @@
     }
   },
   "contradictions_and_exclusions": [
-    "Broad GCS flat TSV gnomad.v4.1.constraint_metrics.tsv (Last-Modified 2024-04-18) retains v4.1.0 low-expected-count artifacts flipping SCFD1 (pLI 0.232 -> 0.996) and SEC22B (pLI 0.047 -> 0.939); superseded on active surfaces by live gnomAD v4.1.1 GraphQL snapshot while frozen upstream CSVs stay zero-diff.",
-    "EALS-006 uncalibrated complete single-subunit poisoning (61.8% 4:0 / 38.2% 2:2 at p=0.2139) predicts 75.0-93.8% loss at p=0.50, contradicting Joseph 2025 CHO-KCNQ3 43.8% loss at 1:1; retired in favor of empirical partial-penetrance interpolation (18.7-20.8% at LSV1; 14.9-16.7% at LSV2).",
+    "Broad GCS flat TSV gnomad.v4.1.constraint_metrics.tsv (Last-Modified 2024-04-18) retains v4.1.0 low-expected-count artifacts flipping SCFD1 (pLI 0.232 -> 0.996) and SEC22B (pLI 0.047 -> 0.939) across 59/69 comparable MANE genes among 72 queried (ELK1, MAOB, OMA1 lack eligible v4.1.0 MANE rows); superseded on active surfaces by live gnomAD v4.1.1 GraphQL snapshot while frozen upstream CSVs stay zero-diff.",
+    "EALS-006 uncalibrated complete single-subunit poisoning (61.8% 4:0 / 38.2% 2:2 at p=0.2139) predicts 75.0-93.8% loss at p=0.50, contradicting Joseph 2025 CHO-KCNQ3 43.8% pooled loss at 1:1; retired in favor of empirical partial-penetrance interpolation (pooled 18.7-20.8% at LSV1 and 14.9-16.7% at LSV2; 3-recording replicate sensitivity span 12.8-31.0% at LSV1 across 2 electroporations / 3 recordings, not a CI and using RNA dPSI as a subunit proxy).",
     "EALS-030 non-covalent ARM-TIR T-lock chemistry (0/57 RCSB PDB structures, 0 verified leads) cannot borrow competitor clinical Ph1/NCE TRL while UNC13A and STMN2 hold preclinical SSO TRL_3; decoupled to TRL_2, DE_NOVO_CHEMICAL_OR_BIOLOGIC_DISCOVERY_GATE, and KEEP_EXPLORATORY_UNPROVEN; legacy 0-df 6-site MWC fit retired in favor of a single-Kd 8-protomer qualitative schematic using true 0.5x baseline IC50.",
     "EALS-021 icerguastat (PMID:43152665, NCT05508074) has identical 23.5% SAE rates, baseline imbalance, and unmeasured human CSF PK (only COARSE_PRIOR_ONLY), violating FALSIFIED_PK_SAFETY criteria; reclassified to TIER_4_PARKED_INSUFFICIENT_EVIDENCE while retaining the unresolved 2-sudden-death cardiac safety gate and disputed PPP1R15A mechanism.",
-    "Lee et al. 2026 Brain (PMID:41830063) knocks down a transgenic HML-2 env cassette in HML-2 Env overexpressing mice (circular transgene-knockdown paradigm), and Chandran et al. 2026 Ann Neurol (PMID:42677823) measures plasma EV (L1CAM+-enriched) CFL1 (not total CSF AQUA PRM-MS), imposing a PD specificity counter-screen on EALS-045 without falsifying CSF CFL1.",
-    "Zheng et al. 2026 Neuron PGAM5 (PMID:41819100) is held on Living Watch (0 portfolio additions) pending independent human genetic validation, unbound human CNS PK verification for telmisartan (MW 514.6, f_u,p < 0.005, systemic AT1R hypotension ceiling), and CNS delivery proof for the TAT-PO1 PPI-disrupting peptide; unadjusted NYGC MTC and LSC bulk RNA failed 3/3 canonical ALS compartment positive controls (insensitive bulk ceiling rather than biological nullification, whereas CSC passed 3/3 controls with nominal PGAM5 -0.127 p=0.039)."
+    "Lee et al. 2026 Brain (PMID:41830063) knocks down a transgenic HML-2 env cassette in HML-2 Env overexpressing mice (circular transgene-knockdown paradigm), and Chandran et al. 2026 Ann Neurol (PMID:42677823) measures total plasma EV-CFL1 (AUC 0.87 vs controls, 0.914 vs PSP; with L1CAM+ enrichment reported separately, distinct from total CSF AQUA PRM-MS), imposing a PD specificity counter-screen on EALS-045 without falsifying CSF CFL1.",
+    "Zheng et al. 2026 Neuron PGAM5 (PMID:41819100) is held on Living Watch (0 portfolio additions) pending independent human genetic validation (Hop 2026 Supplementary Data 3 P=0.292), Spillman C9-FTD homogenate (+0.308, p=0.025, publisher adj. p=0.158; synaptosomes -0.166, p=0.148, adj. p=0.482), unbound human CNS PK verification for telmisartan (MW 514.6, f_u,p < 0.005, systemic AT1R hypotension ceiling), and CNS delivery proof for TAT-PO1; unadjusted NYGC MTC and LSC bulk RNA failed 3/3 canonical ALS compartment positive controls (insensitive bulk ceiling rather than biological nullification, whereas CSC passed 3/3 controls with nominal PGAM5 -0.127 p=0.039)."
   ],
   "citations_verified": {
     "41174170": {
@@ -1150,6 +1274,6 @@
     }
   },
   "status_digest": {
-    "summary": "v2.12.0 empirical evaluation locked live gnomAD v4.1.1 GraphQL across 72 portfolio/subnode genes (59 shifts >=0.01 LOEUF; 6 qualitative constraint flips incl. SCFD1 & SEC22B), calibrated KCNQ2 partial-penetrance heteromer interpolation to Joseph 2025 CHO 43.8% (yielding 18.7-20.8% at LSV1 and 14.9-16.7% at LSV2), unified SARM1 onto a single-Kd 8-protomer qualitative MWC schematic (L0=8, c=0.01; true 0.5x baseline IC50, peak 4.73x, IC50/peak 25.731x), and triaged PGAM5 (PMID:41819100) on Living Watch."
+    "summary": "v2.12.0/v2.12.1 empirical evaluation locked live gnomAD v4.1.1 GraphQL across 72 queried portfolio/subnode genes (69 comparable vs v4.1.0 MANE; 59 shifts >=0.01 LOEUF; 6 qualitative constraint flips incl. SCFD1 & SEC22B), calibrated KCNQ2 partial-penetrance heteromer interpolation to Joseph 2025 CHO 43.8% pooled loss (18.7-20.8% pooled, 3-recording span 12.8-31.0% at LSV1; 14.9-16.7% pooled at LSV2), unified SARM1 onto a single-Kd 8-protomer qualitative MWC schematic (L0=8, c=0.01; true 0.5x baseline IC50, peak 4.73x, IC50/peak 25.731x), and triaged PGAM5 (PMID:41819100; Spillman homogenate adj. p=0.158, synaptosome p=0.148) on Living Watch [controls=True, published_benchmarks=True]."
   }
 }

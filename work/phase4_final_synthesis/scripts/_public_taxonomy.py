@@ -412,6 +412,29 @@ def sanitize_public_prose(txt: str) -> str:
         ("MND-SMART, 40 mg/d TAME & MEDALS \u2014 plus 2", "MND-SMART, 40 mg/d TAME & MEDALS, plus 2"),
         ("3 negative placebo-controlled human ALS RCTs \u2014 MND-SMART", "3 negative placebo-controlled human ALS RCTs: MND-SMART"),
         ("tests CHIT1 knockout \u2014 check if", "tests CHIT1 knockout: check if"),
+        # Prospective v2.12.1 active-projection sanitizers for echoes from frozen historical CSVs (0 diffs on frozen CSVs)
+        ("WO2023235719A1", "WO2023235719A2"),
+        ("41/52 attrition", "52 MAD and 41 OLE participants"),
+        (
+            "CHEMBL1741221 (995 inhibitors, 0 activators)",
+            "CHEMBL1741221 (995 activity records across 665 unique molecules, incl. 42 inactive and 9 undetermined; 0 validated activators)",
+        ),
+        (
+            "[11C]-L-deprenyl PET-measured >85-90% human brain saturation in N=3 healthy volunteers",
+            "near-complete relative [11C]-L-deprenyl PET tracer blockade to nonspecific white-matter background in N=3 healthy volunteers",
+        ),
+        (
+            "PET-measured >85-90% human brain saturation",
+            "near-complete relative [11C]-L-deprenyl PET tracer blockade",
+        ),
+        ("Open Targets v2.1.1 LOEUF=0.430, pLI=0.9996", "gnomAD v4.1.1 / Open Targets GraphQL LOEUF=0.430, pLI=0.9996"),
+        ("Open Targets v2.1.1 LOEUF=1.054", "gnomAD v4.1.1 / Open Targets GraphQL LOEUF=1.054"),
+        (
+            "TDI-6570 CID:137943015 rescuing TDP-43 Q331K mouse splicing & iPSC microglia-MN co-cultures",
+            "mouse-selective TDI-6570 (CID:137943015) rescuing TDP-43 Q331K mice and human-selective SS-1386 rescuing human iPSC microglia-MN co-cultures",
+        ),
+        ("Suppl. Data 6 gene P=0.00334", "Supplementary Data 3 (file MOESM6) gene omnibus P=0.00334"),
+        ("Suppl. Data 6 P=0.00334", "Supplementary Data 3 (file MOESM6) P=0.00334"),
     ):
         s = s.replace(old_em, new_em)
     assert "\u2014" not in s and "&mdash;" not in s, f"Unhandled em-dash in sanitize_public_prose: {s!r}"
@@ -579,6 +602,22 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
          "gnomAD v4.1.1 ENST00000410059 LOEUF=0.365, pLI=1.000"),
         ("gnomAD v4.1 MANE ENST00000620254: pLI=1.000, LOEUF=0.274, 29/144.5 obs/exp LoF, missense Z=6.94",
          "gnomAD v4.1.1 MANE ENST00000620254: pLI=1.000, LOEUF=0.249, 29/158.7 obs/exp LoF, missense Z=8.30"),
+        ("gnomAD v4.1 MANE LOEUF=0.636",
+         "gnomAD v4.1.1 MANE LOEUF=0.663"),
+        ("gnomAD v4.1 LOEUF=0.231, pLI=1.00",
+         "gnomAD v4.1.1 LOEUF=0.241, pLI=1.00"),
+        ("gnomAD v4.1 LOEUF=1.192, pLI=6.41e-17",
+         "gnomAD v4.1.1 LOEUF=1.091, pLI=0.000"),
+        ("No gnomAD v4.1 pLoF depletion is observed (LOEUF=1.192",
+         "No gnomAD v4.1.1 pLoF depletion is observed (LOEUF=1.091"),
+        ("gnomAD v4.1 LOEUF=0.224, pLI=1.00",
+         "gnomAD v4.1.1 LOEUF=0.201, pLI=1.00"),
+        ("gnomAD v4.1 LOEUF=1.529, 26/23.6 obs/exp LoF",
+         "gnomAD v4.1.1 LOEUF=1.231, 31/34.0 obs/exp LoF"),
+        ("gnomAD v4.1 MANE LOEUF=1.010, pLI=4.63e-23",
+         "gnomAD v4.1.1 MANE LOEUF=0.970, pLI=0.000"),
+        ("PET-saturated (>85-90% brain MAOB)",
+         "relative [11C]-L-deprenyl PET-blocking (N=3 healthy volunteers, white-matter background; PMID:16204711)"),
         ("; 0 retractions)", "; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050)"),
         ("(0 retractions;", "(0 unexpected retractions [1 flagged historical comparator PMID:28388050];"),
         ("(0 retractions)", "(0 unexpected retractions; 1 flagged historical comparator PMID:28388050)"),

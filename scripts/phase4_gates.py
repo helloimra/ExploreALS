@@ -1553,6 +1553,37 @@ def verify_phase4_gates(
                             errors.extend(audit_quarantined_dataset_cooccurrence(json.dumps(cv_q), f"{cname_q}.{ck_q}"))
                     except Exception:
                         pass
+            errors.extend(check_biophysical_js_python_parity(gh_idx_txt, [p for p in gh_htmls if p.is_file() and p.name != "index.html"], lbl=gh_idx.name))
+            errors.extend(check_active_gnomad_v411_snapshot_parity(gh_idx_txt, carbon_root / "cache" / "api_snapshots" / "gnomad_v411_portfolio_subnodes_snapshot.json", lbl=gh_idx.name))
+            active_csvs = [
+                reg_dir / fn
+                for fn in (
+                    "phase4_unified_portfolio.csv",
+                    "statistical_models_and_contrasts.csv",
+                    "living_evidence_updates.csv",
+                    "datasets_manifest.csv",
+                    "analysis_runs.csv",
+                )
+                if (reg_dir / fn).is_file()
+            ]
+            chat_kb_fp = carbon_root / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
+            mono_list = [p for p in gh_htmls if p.is_file() and p.name != "index.html"]
+            errors.extend(
+                check_active_surface_retired_audit_claims(
+                    gh_idx_txt,
+                    mono_list,
+                    lbl=gh_idx.name,
+                    active_csv_paths=active_csvs,
+                    chat_kb_path=chat_kb_fp if chat_kb_fp.is_file() else None,
+                )
+            )
+            errors.extend(check_post_sanitizer_grammar_scars(gh_idx_txt, mono_list, lbl=gh_idx.name))
+        errors.extend(check_citation_lock_doi_hygiene(carbon_root / "schemas" / "verified_citations_lock.json"))
+        eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("3[0-9]b_*.py"))
+        errors.extend(check_evaluator_no_hardcoded_benchmark_pass(eval_scripts))
+        errors.extend(check_run_artifact_chronology(carbon_root))
+        if synth_md.is_file():
+            errors.extend(check_synthesis_tier_partition_arithmetic(synth_md.read_text(encoding="utf-8"), port_rows))
 
         no_money_paths = [
             reg_dir / "phase3_execution_readiness.csv",
@@ -2089,4 +2120,274 @@ def check_python_syntax_warnings(root_dir: Path) -> list[str]:
                     errs.append(
                         f"PYTHON_SYNTAX_WARNING[{py_fp.relative_to(root_dir).as_posix()}:{w.lineno}]: {w.message}"
                     )
+    return errs
+
+
+_RETIRED_MWC_PATS = (
+    (r"5\.154", "retired 6-site MWC alpha constant 5.154"),
+    (r"6-site\s+low-reserve", "retired 6-site low-reserve regime label"),
+    (r"Low-Reserve\s*\(2\.8x\)", "retired Low-Reserve (2.8x) SVG legend"),
+    (r"K_R\s*=\s*0\.22", "retired dual-Kd K_R=0.22 MWC prior"),
+    (r"L0\s*=\s*2\.5\s*,\s*n_eff\s*=\s*6", "retired L0=2.5 n_eff=6 MWC caption"),
+    (r"~2\.8x\s*\(L0\s*=\s*2\.5\)", "retired ~2.8x (L0=2.5) MWC stat"),
+)
+
+
+def _strip_historical_js_blobs(html_text: str) -> str:
+    """Remove frozen-ledger DATA_EV, DATA_FORMULAS, and DATA_UPDATES lines before scanning active HTML/JS."""
+    out = re.sub(r"^const DATA_(?:EV|FORMULAS|UPDATES)\s*=.*$", "", html_text, flags=re.M)
+    return out
+
+
+def check_biophysical_js_python_parity(
+    html_text: str,
+    mono_htmls: list[Path] | None = None,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Enforce zero retired 6-site/dual-Kd MWC literals across active Explorer/monograph JS & data, plus exact single-Kd formula parity."""
+    errs: list[str] = []
+    surfaces: list[tuple[str, str]] = [(lbl, _strip_historical_js_blobs(html_text))]
+    for mp in (mono_htmls or []):
+        if mp.is_file():
+            surfaces.append((mp.name, _strip_historical_js_blobs(mp.read_text(encoding="utf-8"))))
+    for sname, stxt in surfaces:
+        for pat, desc in _RETIRED_MWC_PATS:
+            if re.search(pat, stxt, re.I):
+                errs.append(f"BIOPHYSICAL_JS_RETIRED_MWC[{sname}]: found {desc} ({pat})")
+    # Verify single-Kd 8-protomer formula is wired in both renderMwcSarm1Svg and Tab 5 sandbox
+    if "function renderMwcSarm1Svg()" in html_text:
+        if "Math.pow(1 + u, 7)" not in html_text or "0.01 * u" not in html_text:
+            errs.append(f"BIOPHYSICAL_JS_MWC_FORMULA_MISSING[{lbl}]: active JS lacks unified single-Kd 8-protomer MWC formula (1+u)^7 / ((1+u)^8 + L0*(1+0.01*u)^8)")
+    return errs
+
+
+def check_active_gnomad_v411_snapshot_parity(
+    html_text: str,
+    snap_fp: Path,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Assert zero un-synced gnomAD v4.1.0 LOEUF holdovers remain in active DATA_PORT, DATA_SUB, DATA_SUM, or DATA_MONOGRAPHS."""
+    if not snap_fp.is_file():
+        return []
+    snap = json.loads(snap_fp.read_text(encoding="utf-8"))
+    genes = snap.get("genes", snap)
+    valid_loeufs = [float(d["loeuf"]) for d in genes.values() if isinstance(d, dict) and d.get("loeuf") is not None]
+    if not valid_loeufs:
+        return []
+    errs: list[str] = []
+    allow_thresholds = {0.6, 0.35, 0.5, 0.2, 1.0}
+    allow_ctx_re = re.compile(
+        r"gnomAD\s+v2\.1\.1|vs\s+gnomAD\s+v4\.1\.1|Open\s+Targets|ENST00000392086\.8|threshold|cutoff|<0\.60|<0\.35",
+        re.I,
+    )
+    for cname in ("DATA_PORT", "DATA_SUB", "DATA_SUM", "DATA_MONOGRAPHS"):
+        obj = _extract_inline_json(html_text, cname)
+        if obj is None:
+            continue
+        blob = json.dumps(obj)
+        for m in re.finditer(r"LOEUF\s*(?:is\s+|[=:<>\s]+)\s*([0-9]+\.[0-9]+)", blob):
+            val = float(m.group(1))
+            if val in allow_thresholds:
+                continue
+            if any(abs(val - ref) <= 0.005 for ref in valid_loeufs):
+                continue
+            ctx = blob[max(0, m.start() - 75):min(len(blob), m.end() + 75)]
+            if allow_ctx_re.search(ctx):
+                continue
+            errs.append(f"GNOMAD_V411_ACTIVE_STALE_LOEUF[{lbl}:{cname}]: LOEUF={val} not in {len(valid_loeufs)}-gene v4.1.1 snapshot | {ctx}")
+    return errs
+
+
+def check_synthesis_tier_partition_arithmetic(synth_text: str, port_rows: list[dict[str, str]]) -> list[str]:
+    """Assert Tier-2 decision partition label in CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md matches live port_rows."""
+    errs: list[str] = []
+    t2 = [r for r in port_rows if r.get("scientific_actionability_tier") == "TIER_2_FOCUSED_GATE_FIRST"]
+    exp_core = sum(1 for r in t2 if r.get("decision") == "KEEP_CORE")
+    exp_exp = sum(1 for r in t2 if r.get("decision") == "KEEP_EXPLORATORY_UNPROVEN")
+    m = re.search(r"TIER_2_FOCUSED_GATE_FIRST[^\n]*\(`(\d+)\s+KEEP_CORE`\s*\+\s*`(\d+)\s+KEEP_EXPLORATORY`\)", synth_text)
+    if not m:
+        errs.append("SYNTHESIS_TIER2_LABEL_MISSING: missing dynamic Tier-2 (N KEEP_CORE + M KEEP_EXPLORATORY) label")
+    else:
+        obs_c, obs_e = int(m.group(1)), int(m.group(2))
+        if (obs_c, obs_e) != (exp_core, exp_exp) or (obs_c + obs_e) != len(t2):
+            errs.append(
+                f"SYNTHESIS_TIER2_ARITHMETIC_DRIFT: label says ({obs_c} KEEP_CORE + {obs_e} KEEP_EXPLORATORY = {obs_c + obs_e}) "
+                f"vs live portfolio ({exp_core} + {exp_exp} = {len(t2)})"
+            )
+    return errs
+
+
+def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
+    """Assert zero banned IDs appear in lock['dois'] and zero same-prefix/journal/year duplicate-title orphan DOI collisions."""
+    if not lock_fp.is_file():
+        return []
+    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+    dois = lk.get("dois") or {}
+    banned = {str(x).lower() for x in (lk.get("banned_mismatched_ids") or [])}
+    errs: list[str] = []
+    by_sig: dict[tuple[str, str, str, str], list[str]] = {}
+    for doi, rec in dois.items():
+        dl = str(doi).lower()
+        if dl in banned:
+            errs.append(f"CITATION_LOCK_BANNED_DOI_PRESENT: {doi} is listed in both dois and banned_mismatched_ids")
+        if dl.startswith("10.5281/zenodo."):
+            continue
+        pref = dl.split("/", 1)[0]
+        t_norm = re.sub(r"[^a-z0-9]+", " ", str((rec or {}).get("title") or "").lower()).strip()
+        j_norm = re.sub(r"[^a-z0-9]+", " ", str((rec or {}).get("journal") or "").lower()).strip()
+        yr = str((rec or {}).get("year") or "").strip()
+        if len(t_norm) >= 35 and pref and j_norm and yr:
+            by_sig.setdefault((pref, j_norm, yr, t_norm), []).append(doi)
+    for (pref, j_norm, yr, t_norm), dlist in by_sig.items():
+        uniq = sorted({d.lower() for d in dlist})
+        if len(uniq) > 1:
+            errs.append(
+                f"CITATION_LOCK_DUPLICATE_TITLE_SAME_JOURNAL_YEAR_DOI: {uniq} share identical title ({t_norm[:60]!r}) in {j_norm} ({yr})"
+            )
+    return errs
+
+
+def check_evaluator_no_hardcoded_benchmark_pass(script_paths: list[Path]) -> list[str]:
+    """AST gate banning literal True assigned to 'published_benchmark_passed' and literal ISO timestamps on 'fetched_at_utc'."""
+    import ast as _ast
+
+    errs: list[str] = []
+    iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+    for fp in script_paths:
+        if not fp.is_file():
+            continue
+        try:
+            tree = _ast.parse(fp.read_text(encoding="utf-8"), filename=str(fp))
+        except SyntaxError as exc:
+            errs.append(f"EVALUATOR_AST_SYNTAX_ERR[{fp.name}]: {exc}")
+            continue
+        for node in _ast.walk(tree):
+            if isinstance(node, _ast.Dict):
+                for k_node, v_node in zip(node.keys, node.values):
+                    if not isinstance(k_node, _ast.Constant) or not isinstance(k_node.value, str):
+                        continue
+                    if k_node.value == "published_benchmark_passed":
+                        if isinstance(v_node, _ast.Constant) and v_node.value is True:
+                            errs.append(
+                                f"EVALUATOR_HARDCODED_BENCHMARK_PASS[{fp.name}:L{getattr(v_node, 'lineno', 0)}]: "
+                                "'published_benchmark_passed' must be computed dynamically from assertions, not literal True"
+                            )
+                    elif k_node.value == "fetched_at_utc":
+                        if isinstance(v_node, _ast.Constant) and isinstance(v_node.value, str) and iso_re.match(v_node.value):
+                            errs.append(
+                                f"EVALUATOR_HARDCODED_FETCH_TIMESTAMP[{fp.name}:L{getattr(v_node, 'lineno', 0)}]: "
+                                f"'fetched_at_utc' hardcodes static timestamp {v_node.value!r}"
+                            )
+    return errs
+
+
+_RETIRED_AUDIT_ACTIVE_PATS = (
+    (r"WO2023235719A1", "404 patent identifier WO2023235719A1 (use WO2023235719A2)"),
+    (r"41/52\s+attrition", "inverted retention phrase '41/52 attrition'"),
+    (r"All\s+995\s+ChEMBL\s+ATG4B", "overstated 'All 995 ChEMBL ATG4B' claim"),
+    (r"995\s+inhibitors,\s*0\s+activators", "conflated '995 inhibitors, 0 activators' claim"),
+    (r"0/995\s+ChEMBL\s+activators\s*\(all\s+inhibitors\)", "overstated '0/995 ChEMBL activators (all inhibitors)' claim"),
+    (r"safety\s+termination\s+of\s+VRG50635", "misstated VRG50635 stopping reason ('lack of risk-benefit data')"),
+    (r">85[\-\u2013]90%", "unverified absolute '>85-90%' Freedman PET saturation floor"),
+    (r"TDI-6570\s+CID:137943015\s+rescuing\s+TDP-43\s+Q331K\s+mouse\s+splicing\s*&\s*iPSC", "merged mouse TDI-6570 / human SS-1386 cGAS claim"),
+    (r"Suppl\.\s*Data\s*6\s+gene\s+P=0\.00334", "mislabeled Hop 2026 Supplementary Data 3 (MOESM6) as Suppl. Data 6"),
+    (r">90[\-\u2013]95%\s+plasma\s+cADPR\s+is\s+ecto-CD38|plasma\s+cADPR\s+is\s+>90[\-\u2013]95%\s+(?:ecto-)?CD38", "unqualified '>90-95% plasma cADPR is CD38' claim"),
+    (r"10\.1038/s41588-025-02293-0", "banned orphan Arabidopsis DOI 10.1038/s41588-025-02293-0"),
+    (r"(?<!from ')(?<!labeled ')\b(?:Open Targets|OT)\s+v2\.1\.1\b", "retired active 'Open Targets / OT v2.1.1' constraint label"),
+    (r"\b68-gene\s+gnomAD\b", "stale '68-gene gnomAD' count (use 72 queried / 69 comparable)"),
+)
+
+_POST_SANITIZER_SCAR_PATS = (
+    (r"factorial\s+combination-contribution\s+principles\s+\d", "blind '21 CFR 300.50' substitution scar inside metric/prose"),
+    (r"\bCombinatorial\s+(?:evaluates|tests|compares|assesses|gates)\b", "missing subject noun after blind 'Stage 2 -> Combinatorial' substitution"),
+    (r"\bweighted\s+low\s+on\s+PDB\b", "subject-loss fusion scar after stripping EV-* token"),
+    (r"(?<=[.!?]\s)[a-z]+\s+combination-contribution\b", "sentence-initial lowercase substitution scar"),
+)
+
+
+def check_active_surface_retired_audit_claims(
+    html_text: str,
+    mono_htmls: list[Path] | None = None,
+    lbl: str = "index.html",
+    active_csv_paths: list[Path] | None = None,
+    chat_kb_path: Path | None = None,
+) -> list[str]:
+    """Assert zero retired v2.12.1 external-audit strings survive across active Explorer, monograph, CSV, and Chat KB surfaces."""
+    errs: list[str] = []
+    surfaces: list[tuple[str, str]] = [(lbl, _strip_historical_js_blobs(html_text))]
+    for mp in (mono_htmls or []):
+        if mp.is_file():
+            surfaces.append((mp.name, _strip_historical_js_blobs(mp.read_text(encoding="utf-8"))))
+    for cfp in (active_csv_paths or []):
+        if cfp.is_file():
+            surfaces.append((cfp.name, cfp.read_text(encoding="utf-8-sig")))
+    if chat_kb_path is not None and chat_kb_path.is_file():
+        kb_txt = re.sub(r'"banned_ids"\s*:\s*\[[^\]]*\]', '"banned_ids":[]', chat_kb_path.read_text(encoding="utf-8"))
+        surfaces.append((chat_kb_path.name, kb_txt))
+    for sname, stxt in surfaces:
+        for pat, desc in _RETIRED_AUDIT_ACTIVE_PATS:
+            if re.search(pat, stxt, re.I):
+                errs.append(f"RETIRED_AUDIT_CLAIM_ACTIVE[{sname}]: found {desc} ({pat})")
+    return errs
+
+
+def check_post_sanitizer_grammar_scars(
+    html_text: str,
+    mono_htmls: list[Path] | None = None,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Assert zero blind-token-substitution grammar scars appear in compiled public Explorer or monograph HTML."""
+    errs: list[str] = []
+    surfaces: list[tuple[str, str]] = [(lbl, html_text)]
+    for mp in (mono_htmls or []):
+        if mp.is_file():
+            surfaces.append((mp.name, mp.read_text(encoding="utf-8")))
+    for sname, stxt in surfaces:
+        for pat, desc in _POST_SANITIZER_SCAR_PATS:
+            if re.search(pat, stxt):
+                errs.append(f"POST_SANITIZER_SCAR[{sname}]: found {desc} ({pat})")
+    return errs
+
+
+def check_run_artifact_chronology(carbon_root: Path) -> list[str]:
+    """Assert RUN-P4-* JSON generated_utc timestamps stay strictly monotonic against analysis_runs.csv and RUN-P4-001/002."""
+    import csv
+
+    ar_fp = carbon_root / "registries" / "analysis_runs.csv"
+    out_dir = carbon_root / "work" / "phase4_final_synthesis" / "outputs"
+    if not ar_fp.is_file() or not out_dir.is_dir():
+        return []
+    with ar_fp.open(encoding="utf-8-sig", newline="") as fh:
+        runs = {r["analysis_run_id"]: r for r in csv.DictReader(fh)}
+    r1 = runs.get("RUN-P4-001", {}).get("run_timestamp_utc", "")
+    r2 = runs.get("RUN-P4-002", {}).get("run_timestamp_utc", "")
+    errs: list[str] = []
+    if not r1 or not r2:
+        return errs
+    if not (r1 < r2):
+        errs.append(f"RUN_CHRONOLOGY_BUILD_ORDER: expected RUN-P4-001 ({r1}) < RUN-P4-002 ({r2})")
+    p4_other: list[tuple[int, str, str]] = []
+    for rid, row in runs.items():
+        m = re.fullmatch(r"RUN-P4-(\d+)", rid)
+        if m and rid not in {"RUN-P4-001", "RUN-P4-002"}:
+            ts = str(row.get("run_timestamp_utc", "")).strip()
+            p4_other.append((int(m.group(1)), rid, ts))
+            if ts and not (ts < r1):
+                errs.append(f"RUN_CHRONOLOGY_UPSTREAM_AFTER_BUILD[{rid}]: {ts} must be < RUN-P4-001 ({r1})")
+    latest_rid = max(p4_other, key=lambda x: x[0])[1] if p4_other else ""
+    for _, rid, ts in p4_other:
+        pref = rid.lower().replace("-", "_")
+        for jp in sorted(out_dir.glob(f"{pref}*.json")):
+            try:
+                obj = json.loads(jp.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            gen_ts = str(obj.get("generated_utc", "")).strip()
+            rel_ts = str(obj.get("release_as_of_utc", "")).strip()
+            if gen_ts and not (gen_ts < r1):
+                errs.append(f"RUN_ARTIFACT_GENERATED_AFTER_BUILD[{rid}]: {jp.name} generated_utc ({gen_ts}) must be < RUN-P4-001 ({r1})")
+            if rel_ts and ts and not (rel_ts <= ts):
+                errs.append(f"RUN_ARTIFACT_ASOF_AFTER_REG[{rid}]: {jp.name} release_as_of_utc ({rel_ts}) must be <= analysis_runs ({ts})")
+            if rid == latest_rid and gen_ts and ts and not (gen_ts <= ts):
+                errs.append(f"RUN_ARTIFACT_LATEST_GEN_AFTER_REG[{rid}]: {jp.name} generated_utc ({gen_ts}) must be <= analysis_runs ({ts})")
     return errs

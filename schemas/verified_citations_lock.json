@@ -3,6 +3,7 @@
     "10.1016/j.stem.2018.12.005",
     "10.1038/s41586-026-08912-4",
     "10.1038/s41586-026-10912-3",
+    "10.1038/s41588-025-02293-0",
     "10.1038/s41588-026-02189-3",
     "NCT05868837",
     "NCT06069687",
@@ -1375,6 +1376,14 @@
       "journal": "EBioMedicine",
       "title": "Cerebrospinal fluid amyloid and neurodegeneration biomarkers in the diagnosis and prognosis of amyotrophic lateral sclerosis: a multicohort observational study.",
       "year": 2026
+    },
+    "10.1016/j.ebiom.2026.106593": {
+      "doi": "10.1016/j.ebiom.2026.106593",
+      "pmid": "43159808",
+      "title": "APOE ε4-associated systemic immune endophenotype in amyotrophic lateral sclerosis: a longitudinal proteomic biomarker study.",
+      "first_author": "Shvetcov A",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2121"
     },
     "10.1016/j.eclinm.2022.101707": {
       "doi": "10.1016/j.eclinm.2022.101707",
@@ -2854,12 +2863,6 @@
       "journal": "Nat Genet",
       "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions.",
       "year": "2025"
-    },
-    "10.1038/s41588-025-02293-0": {
-      "first_author": "Wingo AP",
-      "journal": "Nat Genet",
-      "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions.",
-      "year": 2025
     },
     "10.1038/s41588-025-02361-5": {
       "journal": "Nat Genet",
@@ -5731,8 +5734,13 @@
       "year": 2026
     },
     "10.64898/2026.11.15.26368153": {
+      "doi": "10.64898/2026.11.15.26368153",
+      "first_author": "Finney C",
+      "journal": "medRxiv",
       "title": "Amyotrophic lateral sclerosis progression is tracked in plasma by systemic proteins independent of motor neurons",
-      "type": "posted-content"
+      "year": 2026,
+      "is_preprint": true,
+      "verified_via": "crossref_v2121"
     },
     "10.64898/2026.11.16.767080": {
       "title": "Human Endogenous Retrovirus K RNA triggers cytoplasmic TDP-43 aggregation by initiating pathological nuclear condensates",
@@ -5776,6 +5784,15 @@
       "journal": "biorxiv",
       "title": "A Longitudinal Comparison of Human iPSC-derived Motor Neurons Against Embryonic and Fetal Neurogenesis Reveals Uneven Transcriptomic Fidelity",
       "year": "2026"
+    },
+    "10.64898/2026.12.08.26369462": {
+      "doi": "10.64898/2026.12.08.26369462",
+      "first_author": "Freyre CAC",
+      "journal": "medRxiv",
+      "title": "Uncovering the Biology of Pre-symptomatic ALS: From Compensation to Collapse",
+      "year": 2026,
+      "is_preprint": true,
+      "verified_via": "crossref_v2121"
     },
     "10.7150/thno.85356": {
       "doi": "10.7150/thno.85356",
@@ -17564,6 +17581,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "43159808": {
+      "pmid": "43159808",
+      "title": "APOE ε4-associated systemic immune endophenotype in amyotrophic lateral sclerosis: a longitudinal proteomic biomarker study.",
+      "first_author": "Shvetcov A",
+      "year": 2026,
+      "pubdate": "2026 Dec 09",
+      "journal": "EBioMedicine",
+      "doi": "10.1016/j.ebiom.2026.106593",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2121"
+    },
     "6354290": {
       "first_author": "Schoenfeld DA",
       "journal": "Biometrics",
@@ -17680,5 +17709,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.0"
+  "schema_version": "2.12.1"
 }

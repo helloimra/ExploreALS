@@ -1,6 +1,6 @@
 {
   "source": "ExploreALS verified non-ClinicalTrials.gov international trial ledger (EMA EU CTIS API, ISRCTN XML API, NCBI PubMed efetch, ANZCTR/NMPA/jRCT Research Log records)",
-  "fetched_at_utc": "2026-12-12T15:40:00Z",
+  "fetched_at_utc": "2026-12-14T09:41:23Z",
   "n_trials": 25,
   "trials": [
     {
@@ -440,21 +440,21 @@
       "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2025-524019-35-00",
       "btl": "Three-Part PK and PD Study of Oral KCC2 Potentiator AXN-027 in Healthy Volunteers (AXN-027-1101)",
       "ttl": "Three-part PK and PD study of AXN-027",
-      "bsum": "EU CTIS Phase 1 three-part healthy-volunteer pharmacokinetic and pharmacodynamic study (protocol AXN-027-1101, Netherlands; estimated recruitment start 29 Jun 2026) evaluating oral KCC2 positive allosteric modulator AXN-027 from Axonis Therapeutics Inc. (listed conditions: chronic pain, refractory epilepsy, and neurological excitation/inhibition imbalance disorders; zero ALS trials or peer-reviewed human CNS PK/PD results posted as of Dec 2026).\n\nTracked on the standalone SLC12A5 (KCC2) Living Watch (UPD-2026-12-12-03), decoupled from permanently excluded EALS-011 furosemide.",
+      "bsum": "EU CTIS Phase 1 three-part healthy-volunteer pharmacokinetic and pharmacodynamic study (protocol AXN-027-1101, Netherlands; planned target enrollment 64 in the Netherlands; trial start 29 Jun 2026, recruitment start 3 Jul 2026; actual enrollment unposted) evaluating oral KCC2 positive allosteric modulator AXN-027 from Axonis Therapeutics Inc. (listed conditions: chronic pain, refractory epilepsy, and neurological excitation/inhibition imbalance disorders; zero ALS trials or peer-reviewed human CNS PK/PD results posted as of Dec 2026).\n\nTracked on the standalone SLC12A5 (KCC2) Living Watch (UPD-2026-12-12-03), decoupled from permanently excluded EALS-011 furosemide.",
       "bsum_src": "Primary Objective & Scope (EU CTIS)",
       "st": "RECRUITING",
       "ph": "PHASE1",
-      "enr": "N/A",
+      "enr": "64",
       "res": "false",
       "pcd": "",
       "cd": "",
-      "lup": "2026-06-29",
+      "lup": "2026-07-03",
       "sp": "Axonis Therapeutics Inc.",
       "eals": "NONE",
       "role": "EXTERNAL_WATCHLIST",
       "ind": "HEALTHY_VOLUNTEER_PK_PD",
       "cits": [],
-      "asof": "2026-12-12"
+      "asof": "2026-12-14"
     },
     {
       "nct": "EUCT:2025-524480-21-00",

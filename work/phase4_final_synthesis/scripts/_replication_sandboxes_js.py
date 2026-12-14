@@ -254,7 +254,7 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.12.0'};
+    const outObj = {version:'2.12.1'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
     downloadBlob('exploreals_v2_12_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
@@ -276,7 +276,7 @@ function initSandboxes(){
   sb.innerHTML = `
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
       <div class="font-mono font-semibold text-[var(--foreground)]">1. KCNQ2 ER Co-Trapping &amp; 2:2 Heteromers (${esc(rkLbl('EALS-006'))})</div>
-      <label class="block"><span>RNA Exon-5 Skip (&Delta;PSI): <strong id="sb-k-p-val" class="font-mono">0.214</strong></span><input id="sb-k-p" aria-label="KCNQ2 RNA Exon-5 Skip fraction" type="range" min="0.05" max="0.50" step="0.005" value="0.214" class="w-full mt-0.5"/></label>
+      <label class="block"><span>RNA Exon-5 Skip (&Delta;PSI): <strong id="sb-k-p-val" class="font-mono">0.214</strong></span><input id="sb-k-p" aria-label="KCNQ2 RNA Exon-5 Skip fraction" type="range" min="0.05" max="0.50" step="0.001" value="0.214" class="w-full mt-0.5"/></label>
       <label class="block"><span>2:2 Kv7.2:Kv7.3 Heteromer Share (&theta;): <strong id="sb-k-h-val" class="font-mono">1.00 (2:2 Heteromer)</strong></span><input id="sb-k-h" aria-label="Kv7.2 to Kv7.3 heteromer share" type="range" min="0" max="1" step="0.05" value="1" class="w-full mt-0.5"/></label>
       <label class="block"><span>Mutant Surface Escape (&alpha;<sub>esc</sub>): <strong id="sb-k-a-val" class="font-mono">0.15</strong></span><input id="sb-k-a" aria-label="Mutant subunit surface escape" type="range" min="0" max="1" step="0.05" value="0.15" class="w-full mt-0.5"/></label>
       <div id="sb-k-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
@@ -287,8 +287,8 @@ function initSandboxes(){
         <option value="bliss">Mode 1 (Default): Parallel Bliss Independence (Krus 2022)</option>
         <option value="mwc">Mode 2: Hypothetical Indirect L_eff Shift (Unproven in Mice)</option>
       </select>
-      <label class="block"><span>Oral Washout Ratio ([I]/K<sub>d</sub>): <strong id="sb-s-u-val" class="font-mono">0.20x</strong></span><input id="sb-s-u" aria-label="Inhibitor over Kd washout ratio" aria-valuetext="0.20x Kd" type="range" min="-2.0" max="1.3" step="0.05" value="-0.70" class="w-full mt-0.5"/></label>
-      <label class="block"><span>Allosteric L<sub>eff</sub>: <strong id="sb-s-l-val" class="font-mono">2.5 (Low-Reserve Prior)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L_eff" type="range" min="2.0" max="65.0" step="0.5" value="2.5" class="w-full mt-0.5"/><span class="block text-[var(--muted-foreground)] mt-0.5">Regime switch at L<sub>eff</sub> = 4.0 (&lt;4: 6-site low-reserve; &ge;4: 8-mer MWC)</span></label>
+      <label class="block"><span>Oral Washout Ratio ([I]/K<sub>R</sub>): <strong id="sb-s-u-val" class="font-mono">0.66x</strong></span><input id="sb-s-u" aria-label="Inhibitor over KR washout ratio" aria-valuetext="0.66x KR" type="range" min="-2.0" max="2.0" step="0.01" value="-0.18" class="w-full mt-0.5"/></label>
+      <label class="block"><span>Allosteric L<sub>0</sub>: <strong id="sb-s-l-val" class="font-mono">8.0 (ALS Axon Schematic)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L0" type="range" min="0" max="120" step="1" value="8" class="w-full mt-0.5"/><span class="block text-[var(--muted-foreground)] mt-0.5">Single-K<sub>d</sub> 8-protomer MWC schematic (c=0.01; L<sub>0</sub>=0 monotonic control; L<sub>0</sub>=8 ALS peak 4.73x &amp; true 0.5x IC50=17.0x)</span></label>
       <div id="sb-s-out" aria-live="polite" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5"></div>
     </div>
     <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
@@ -321,25 +321,26 @@ function updateSandboxes(){
   const ns = (1-th)*Math.pow(1-p+al*p,4) + th*Math.pow(1-p+al*p,2);
   const erTrap = Math.max(0, 1 - ns), surfDead = Math.max(0, ns - im);
   const poisPct = ns > 0 ? (100 * surfDead / ns).toFixed(0) : '0';
-  document.getElementById('sb-k-out').innerHTML = `<div>WT Functional M-Current: <strong class="text-[var(--warning)]">${(100*im).toFixed(1)}%</strong> (${(100*(1-im)).toFixed(1)}% loss)</div><div>ER-Trapped: <strong>${(100*erTrap).toFixed(1)}%</strong> &middot; Surface Pore-Dead: <strong>${(100*surfDead).toFixed(1)}%</strong></div><div class="text-[var(--muted-foreground)]">Joseph Fig. 3h (1:1 CHO-KCNQ3): 56.2% I<sub>WT</sub> (43.8% loss: 117.3 vs 208.6 pA/pF)</div>`;
+  const iRel50 = 117.30 / 208.62;
+  const g31 = (1 - Math.cbrt(iRel50)) / 0.5;
+  const jLin = 100 * ((1 - iRel50) / 0.5) * p;
+  const jCryo = 100 * (1 - Math.pow(1 - g31 * p, 3));
+  document.getElementById('sb-k-out').innerHTML = `<div>Joseph-Calibrated Heteromer Loss: <strong class="text-[var(--warning)]">${jLin.toFixed(1)}&ndash;${jCryo.toFixed(1)}%</strong> (anchored to 1:1 CHO 43.8%)</div><div>Uncalibrated Complete-Poisoning Bound: <strong>${(100*(1-im)).toFixed(1)}%</strong> (ER-Trapped ${(100*erTrap).toFixed(1)}% &middot; Surface ${(100*surfDead).toFixed(1)}%)</div><div class="text-[var(--muted-foreground)]">Joseph Fig. 3h (1:1 CHO-KCNQ3): 56.2% I<sub>WT</sub> (43.8% loss: 117.3 vs 208.6 pA/pF)</div>`;
 
   const sm = document.getElementById('sb-s-mode').value;
   const suEl = document.getElementById('sb-s-u');
   const u = Math.pow(10, parseFloat(suEl.value));
   const l0 = parseFloat(document.getElementById('sb-s-l').value);
-  suEl.setAttribute('aria-valuetext', u.toFixed(2) + 'x Kd');
+  suEl.setAttribute('aria-valuetext', u.toFixed(2) + 'x KR');
   document.getElementById('sb-s-u-val').textContent = u.toFixed(2) + 'x';
-  document.getElementById('sb-s-l-val').textContent = l0.toFixed(1) + (l0 < 4.0 ? ' (Low-Reserve Prior)' : (l0 <= 10 ? ' (8-mer ALS Prior)' : ' (8-mer WT Ceiling)'));
+  document.getElementById('sb-s-l-val').textContent = l0.toFixed(1) + (l0 === 0 ? ' (Monotonic Control)' : (l0 <= 12 ? ' (ALS Axon Schematic)' : ' (High-Reserve WT Ceiling)'));
   const base = 1 / (1 + l0);
-  const zR6 = Math.pow(1 + 5.154 * u, 6);
-  const aBexi = l0 < 4.0
-    ? ((zR6 / (l0 + zR6)) / (1 + u))
-    : (Math.pow(1 + u/0.22, 7) / (l0 * Math.pow(1 + 0.05*u, 8) + Math.pow(1 + u/0.22, 8)));
+  const aBexi = Math.pow(1 + u, 7) / (Math.pow(1 + u, 8) + l0 * Math.pow(1 + 0.01 * u, 8));
   const aTlock = Math.pow(1 + u/6.5, 8) / (l0*Math.pow(1+u, 8) + Math.pow(1+u/6.5, 8));
   const rB = aBexi / base, rT = aTlock / base;
   const fRatio = ((1 + l0) / (1 + 8)).toFixed(1);
-  const combLine = sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L<sub>eff</sub> 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x (unproven)`;
-  document.getElementById('sb-s-out').innerHTML = `<div>BEXi (Base-Exchange) vs Base: <strong class="${rB>1.05?'text-[var(--error)]':'text-[var(--success)]'}">${rB.toFixed(2)}x</strong> ${rB>1.05?'(Washout Spike!)':''}</div><div>T-Lock (ARM&ndash;TIR) vs Base: <strong class="text-[var(--success)]">${rT.toFixed(2)}x</strong> (Monotonic &le;1.0x)</div><div class="text-[var(--muted-foreground)]">${combLine}</div>`;
+  const combLine = l0 === 0 ? 'Monotonic L<sub>0</sub>=0 control: zero spike (IC50=1.0x K<sub>R</sub>)' : (sm === 'bliss' ? 'STMN2+SARM1: 1.0x IC90 shift (Bliss E=83.5% at 45%+70%)' : `Hypothetical L<sub>0</sub> 8&rarr;${l0.toFixed(1)}: IC90 1.0x; floor-dose ~${fRatio}x (unproven)`);
+  document.getElementById('sb-s-out').innerHTML = `<div>BEXi (Single-K<sub>d</sub> 8-Mer) vs Base: <strong class="${rB>1.05?'text-[var(--error)]':'text-[var(--success)]'}">${rB.toFixed(2)}x</strong> ${rB>1.05?'(Washout Spike!)':(rB<=0.505?'(&le;0.5x Baseline IC50)':'')}</div><div>T-Lock (ARM&ndash;TIR) vs Base: <strong class="text-[var(--success)]">${rT.toFixed(2)}x</strong> (Monotonic &le;1.0x)</div><div class="text-[var(--muted-foreground)]">${combLine}</div>`;
 
   const hr = parseFloat(document.getElementById('sb-m-hr').value), p0 = parseFloat(document.getElementById('sb-m-p0').value);
   document.getElementById('sb-m-hr-val').textContent = hr.toFixed(2);

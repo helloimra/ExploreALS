@@ -1,0 +1,20 @@
+{
+  "PMID:43159808": {
+    "pmid": "43159808",
+    "doi": "10.1016/j.ebiom.2026.106593",
+    "pmcid": "",
+    "title": "APOE \u03b54-associated systemic immune endophenotype in amyotrophic lateral sclerosis: a longitudinal proteomic biomarker study.",
+    "first_author": "Shvetcov A",
+    "senior_author": "Finney CA",
+    "journal": "EBioMedicine",
+    "pubdate": "2026 Dec 09",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

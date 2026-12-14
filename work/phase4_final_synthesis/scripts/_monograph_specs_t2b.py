@@ -43,8 +43,8 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 ("IT Steric SSO (Window #2 Lead, 0 <=1-mm)", "chr2:241668970-241668987(+) shifts 10 bp upstream of Torres ASO 3J, clearing spliced and 50bp-SS 1-mm flags (proposed IT route vs. IV Pip8b2)"),
             ],
             "trap_title": "MODALITY & BENCHMARK RATIONALE: Why Intrathecal 2'-MOE Window #2 Improves Off-Target Margins Over ASO 3J & Avoids ChEMBL Inhibitor Polarity",
-            "trap_short": "All 995 ChEMBL ATG4B records are inhibitors (0 activators). Torres 16-nt LNA ASO 3J carries 10 spliced 1-mm, 18 splice-site 1-mm, and 5 pLI>=0.96 off-target hits (PMID:39305312), while IV Pip8b2-PMO caused transient renal KIM-1 rise, favoring naked intrathecal 2'-MOE Window #2.",
-            "trap_desc": "All 995 ChEMBL ATG4B records (CHEMBL1741221) are inhibitors (0/995 activators). In Torres et al. 2024 (PMID:39305312, PMC11416411 Table 3), unconjugated 16-nt 6-LNA/15-PS ASO 3J at chr2:241668980-241668995(+) (heuristic 6-LNA Tm ~80C, 1-mm ~74C) carries 10 spliced 1-mm hits (CLN6, DOCK3), 18 50bp-SS 1-mm hits, and 5 pLI>=0.96 CNS sequence hits. Separate IV 25-nt Pip8b2-ATG4B peptide-PMO caused transient Day-2 mouse urinary KIM-1 elevation, prompting empirical safety testing of naked IT 2'-MOE Window #2.",
+            "trap_short": "ChEMBL ATG4B records (CHEMBL1741221: 995 activity rows across 665 unique molecules, incl. 42 inactive and 9 undetermined) contain 0 validated small-molecule activators. Torres 16-nt LNA ASO 3J carries 10 spliced 1-mm, 18 splice-site 1-mm, and 5 pLI>=0.96 off-target hits (PMID:39305312), while IV Pip8b2-PMO caused transient renal KIM-1 rise, favoring naked intrathecal 2'-MOE Window #2.",
+            "trap_desc": "ChEMBL ATG4B records (CHEMBL1741221: 995 activity rows across 665 unique molecules, including 42 inactive and 9 undetermined rows) contain 0 validated small-molecule activators. In Torres et al. 2024 (PMID:39305312, PMC11416411 Table 3), unconjugated 16-nt 6-LNA/15-PS ASO 3J at chr2:241668980-241668995(+) (heuristic 6-LNA Tm ~80C, 1-mm ~74C) carries 10 spliced 1-mm hits (CLN6, DOCK3), 18 50bp-SS 1-mm hits, and 5 pLI>=0.96 CNS sequence hits. Separate IV 25-nt Pip8b2-ATG4B peptide-PMO caused transient Day-2 mouse urinary KIM-1 elevation, prompting empirical safety testing of naked IT 2'-MOE Window #2.",
         },
         "ev_matrix": {
             "tracks": [
@@ -167,15 +167,15 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "title": "Steric SSO Window #2, ASO 3J Comparison & Wild-Type eCLIP Guard",
                 "status": "Conditional Watch · eCLIP Counter-Screen",
                 "tone": "gate",
-                "bluf": "Small molecules all inhibit ATG4B, while intrathecal 2'-MOE Window #2 clears all four sequence off-target classes of Torres ASO 3J but overlaps a native TARDBP footprint requiring a wild-type bystander counter-screen.",
+                "bluf": "No validated small-molecule ATG4B activators exist in ChEMBL, while intrathecal 2'-MOE Window #2 clears all four sequence off-target classes of Torres ASO 3J but overlaps a native TARDBP footprint requiring a wild-type bystander counter-screen.",
                 "metrics": [
-                    ["Small Molecules", "0/995 ChEMBL activators (all inhibitors)"],
+                    ["Small Molecules", "0 validated activators (995 rows / 665 mols)"],
                     ["Clinical / Patent ASOs", "0 clinical trials or patents (as of Dec 2026)"],
                     ["Off-Target vs ASO 3J", "0 vs 10 mRNA, 18 SS, 7 bulge, 5 pLI"],
                     ["Native TARDBP Guard", "CLIP + ENCODE eCLIP WT counter-screen"],
                 ],
                 "bullets": [
-                    ("Why Small Molecules Fail", "All 995 ChEMBL ATG4B compounds (CHEMBL1741221) inhibit catalysis rather than restoring the excised C-terminal LC3B binding patch (PDB 2Z0D; PMID:19322194) and FEIL LIR motif (PMID:28287329; PMID:41256508). Post-mitotic i3Neuron CRISPRi confirms ATG4B loss elevates lipid peroxidation (+2.4435, p=0.00703; PMID:34031600)."),
+                    ("Why Small Molecules Fail", "Across 995 ChEMBL ATG4B records covering 665 molecules (CHEMBL1741221; 42 inactive, 9 undetermined), zero validated activators replace the excised C-terminal LC3B patch (PDB 2Z0D; PMID:19322194) and FEIL LIR motif (PMID:28287329; PMID:41256508). Post-mitotic i3Neuron CRISPRi confirms ATG4B loss elevates lipid peroxidation (+2.4435, p=0.00703; PMID:34031600)."),
                     ("Superior Sequence Selectivity Over Torres ASO 3J", "Shifting 18-bp intrathecal 2'-MOE Window #2 10 bp upstream of Torres 2024 16-nt LNA ASO 3J (PMID:39305312) eliminates off-target hits across spliced mRNA, 50bp splice sites, bulges, and constrained pLI>=0.96 genes. The intrathecal route also avoids systemic IV Pip8b2-PMO transient renal injury (urinary KIM-1 elevation)."),
                     ("Native TARDBP Footprint Requires Wild-Type Bystander Testing", "Both Kozareva neuronal TDP-43 CLIP (70-bp footprint) and expression-gated ENCODE eCLIP (K562/HepG2) confirm Window #2 overlaps a native TARDBP repressor site. Advancing requires a formal wild-type bystander splicing and cis-5'SS shunting counter-screen in TDP-43-intact neurons."),
                 ],

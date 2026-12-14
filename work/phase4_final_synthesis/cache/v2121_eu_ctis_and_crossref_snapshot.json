@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.12.1",
+  "retrieved_utc": "2026-12-14T09:41:23Z",
+  "orphan_doi_removed_and_banned": "10.1038/s41588-025-02293-0",
+  "orphan_was_present": true,
+  "crossref_verified": {
+    "10.1038/s41588-025-02291-2": {
+      "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions",
+      "first_author": "Wingo AP",
+      "year": 2025
+    },
+    "10.64898/2026.12.08.26369462": {
+      "doi": "10.64898/2026.12.08.26369462",
+      "first_author": "Freyre CAC",
+      "journal": "medRxiv",
+      "title": "Uncovering the Biology of Pre-symptomatic ALS: From Compensation to Collapse",
+      "year": 2026,
+      "is_preprint": true,
+      "verified_via": "crossref_v2121"
+    },
+    "10.64898/2026.11.15.26368153": {
+      "doi": "10.64898/2026.11.15.26368153",
+      "first_author": "Finney C",
+      "journal": "medRxiv",
+      "title": "Amyotrophic lateral sclerosis progression is tracked in plasma by systemic proteins independent of motor neurons",
+      "year": 2026,
+      "is_preprint": true,
+      "verified_via": "crossref_v2121"
+    }
+  },
+  "eu_ctis_axn027_2025_524019_35_00": {
+    "ct_number": "2025-524019-35-00",
+    "country": "Netherlands",
+    "planned_recruitment_subject_count": 64,
+    "start_of_trial_date": "2026-06-29",
+    "start_of_recruitment_date": "2026-07-03"
+  },
+  "eu_ctis_unite_als_2025_522580_15_00": {
+    "ct_number": "2025-522580-15-00",
+    "linked_nct": "NCT07023835",
+    "protocol": "USNO.24.002",
+    "n_member_state_halt_notices": 9,
+    "countries_halted": [
+      "Belgium",
+      "France",
+      "Germany",
+      "Ireland",
+      "Italy",
+      "Netherlands",
+      "Poland",
+      "Spain",
+      "Sweden"
+    ],
+    "halt_date": "2026-11-06",
+    "planned_restart_date": "2026-12-15",
+    "submit_date": "2026-11-19T12:54:36",
+    "is_treatment_stopped": false,
+    "is_benefit_risk_balance_change": true,
+    "subjects_still_receiving_treatment": 75,
+    "reasons": [
+      "Sponsor decision",
+      "Safety related (clinical or pre-clinical results)"
+    ],
+    "sponsor_justification_excerpt": "Zydus Therapeutics Inc. hereby notifies the Member States Concerned and Ethics Committees, as applicable, of the implementation of a temporary halt on screening and randomization of new participants in Study USNO.24.002 pending completion of an ongoing evaluation of recently identified hepatic safety findings by the HSAC and DSMB. The Sponsor is undertaking a comprehensive review of all available safety data, including clinical course, laboratory trends, concomitant medications, medical history,",
+    "benefit_risk_change_excerpt": "The hepatic events identified by the HSAC and DSMB meeting protocol-defined monitoring and adjudication criteria have been reported across multiple countries. The findings include elevations in aminotransferases, alkaline phosphatase, and total bilirubin, generally occurring 3 to 6 weeks after initiation of treatment. Further investigations, including repeat laboratory assessments, diagnostic evaluations, and review of additional clinical data, are ongoing to characterize these events and assess",
+    "ctgov_us_status": "ACTIVE_NOT_RECRUITING",
+    "ctgov_enrollment_count": 240,
+    "ctgov_enrollment_type": "ESTIMATED"
+  },
+  "lock_sha256": "6bdd5b6ef9bb2c7a2411671314aa7d821d2037126061ac07d49a3b96ef10a27a",
+  "intl_ledger_sha256": "5b718125782dd867a8280c3661e008f3fbef946a480a727e4af4b0c52f4634a3"
+}

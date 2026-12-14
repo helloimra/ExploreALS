@@ -233,6 +233,9 @@ def project_subnode_v3(s: dict[str, str], clean_ui_fn) -> dict[str, str]:
         ("gnomAD v4.1 MANE ENST00000509305 LOEUF=1.001, pLI=0.249 (Open Targets v2.1.1 LOEUF=1.359, pLI=0.284)", "gnomAD v4.1.1 MANE ENST00000509305 LOEUF=1.359, pLI=0.284"),
         ("gnomAD v4.1 MANE ENST00000374640 LOEUF=1.643, pLI=0.018 (Open Targets / gnomAD v4.1.1 LOEUF=1.553, pLI=0.058)", "gnomAD v4.1.1 MANE ENST00000374640 LOEUF=1.553, pLI=0.058"),
         ("gnomAD v4.1 MANE ENST00000374640 LOEUF=1.643, pLI=0.018 (Open Targets v2.1.1 LOEUF=1.553, pLI=0.058)", "gnomAD v4.1.1 MANE ENST00000374640 LOEUF=1.553, pLI=0.058"),
+        ("gnomAD v4.1 MANE ENST00000223369.9 LOEUF=0.636, pLI=0.462 (12/30.6 LoF;", "gnomAD v4.1.1 MANE ENST00000223369.3 LOEUF=0.663, pLI=0.324 (12/29.3 LoF;"),
+        ("gnomAD v4.1 MANE ENST00000258733 o/e=1.187 (52/43.8 LoF), LOEUF=1.496, pLI=6.06e-21", "gnomAD v4.1.1 MANE ENST00000258733.9 o/e=1.239 (71/57.3 LoF), LOEUF=1.509, pLI=0.000"),
+        ("gnomAD v4.1 MANE ENST00000369748 o/e=0.954 (38/39.8 LoF), LOEUF=1.250, pLI=5.57e-13", "gnomAD v4.1.1 MANE ENST00000369748.9 o/e=0.993 (47/47.3 LoF), LOEUF=1.266, pLI=0.000"),
     )
     for old_g, new_g in _SUBNODE_GNOMAD_V411_FIXES:
         gnomad = gnomad.replace(old_g, new_g)

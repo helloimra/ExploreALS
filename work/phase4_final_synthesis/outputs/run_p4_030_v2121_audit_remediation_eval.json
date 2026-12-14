@@ -1,0 +1,338 @@
+{
+  "run_id": "RUN-P4-030",
+  "release_version": "2.12.1",
+  "release_as_of_utc": "2026-12-14T09:50:00Z",
+  "generated_utc": "2026-12-14T10:26:37Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "component_verification": {
+    "hop2026_discovery_bins": {
+      "status": "COMPUTED",
+      "moesm6_sha256": "4afe6c16ba580721b490a4682e559920e64ba241456ec72d39151c16d11240fa",
+      "moesm7_sha256": "95305659f8f713c2b4e6b3e43642c81d9bde55b174a73f3b11b3570c1aed5168",
+      "assertions_passed": true
+    },
+    "spillman_stmn2_pgam5_padj": {
+      "status": "COMPUTED",
+      "input_sha256": "36a1d5886f4117c8336b323897ce5655dae636b1917ecb4f5c0f25a1f9578520",
+      "assertions_passed": true
+    },
+    "kcc2_structure_paralog_separation": {
+      "status": "COMPUTED",
+      "input_sha256": "0e739c6e73edd908ef9b3da2e5e94a31164357e3da970b6476732d47452983ed",
+      "assertions_passed": true
+    },
+    "live_eu_ctis_and_citation_lock": {
+      "status": "COMPUTED",
+      "live_snapshot_sha256": "b2fe472225a7e28856d1e169c09f5c7e33ae22417b2ad659553679d0617d7596",
+      "lock_sha256": "6bdd5b6ef9bb2c7a2411671314aa7d821d2037126061ac07d49a3b96ef10a27a",
+      "assertions_passed": true
+    },
+    "run_p4_029_hardened_parity": {
+      "status": "COMPUTED",
+      "r29_sha256": "12140e9da0d0c3f50c0ab53a7fcc9978d2db115ed6c518e21451fb071c3fdbc2",
+      "assertions_passed": true
+    }
+  },
+  "hop2026_discovery_verification": {
+    "discovery_cases": 13138,
+    "discovery_controls": 69775,
+    "study_total_cases": 17919,
+    "study_total_controls": 200703,
+    "supplementary_data_3_moesm6_omnibus_p": {
+      "TBK1": 1e-16,
+      "DNAJC7": 8.765064359639912e-08,
+      "CFAP410": 0.00333653540678572,
+      "OMA1": 0.10560064195445326,
+      "PGAM5": 0.29180967329687757
+    },
+    "supplementary_data_4_moesm7_bins": {
+      "DNAJC7": [
+        {
+          "bin": "URV",
+          "varSetName": "moderate + high-impact",
+          "nvar": 94,
+          "OR": 2.8699,
+          "P": 2.22142245709378e-08
+        },
+        {
+          "bin": "URV",
+          "varSetName": "high-impact only",
+          "nvar": 16,
+          "OR": 4.6617,
+          "P": 0.00128760004863548
+        },
+        {
+          "bin": "singletons-only",
+          "varSetName": "moderate + high-impact",
+          "nvar": 62,
+          "OR": 3.8373,
+          "P": 1.62190624042324e-06
+        },
+        {
+          "bin": "singletons-only",
+          "varSetName": "high-impact only",
+          "nvar": 13,
+          "OR": 7.6121,
+          "P": 0.00045844633855007
+        }
+      ],
+      "TBK1": [
+        {
+          "bin": "URV",
+          "varSetName": "moderate + high-impact",
+          "nvar": 168,
+          "OR": 4.034,
+          "P": 1e-16
+        },
+        {
+          "bin": "URV",
+          "varSetName": "high-impact only",
+          "nvar": 27,
+          "OR": 18.4705,
+          "P": 1e-16
+        },
+        {
+          "bin": "singletons-only",
+          "varSetName": "moderate + high-impact",
+          "nvar": 114,
+          "OR": 5.0001,
+          "P": 1.88737914186277e-15
+        },
+        {
+          "bin": "singletons-only",
+          "varSetName": "high-impact only",
+          "nvar": 19,
+          "OR": 38.8388,
+          "P": 3.45079520513991e-12
+        }
+      ],
+      "CFAP410": [
+        {
+          "bin": "URV",
+          "varSetName": "moderate + high-impact",
+          "nvar": 54,
+          "OR": 1.6049,
+          "P": 0.0544354231551725
+        },
+        {
+          "bin": "URV",
+          "varSetName": "high-impact only",
+          "nvar": 7,
+          "OR": 7.1698,
+          "P": 0.00169465374837585
+        },
+        {
+          "bin": "singletons-only",
+          "varSetName": "moderate + high-impact",
+          "nvar": 29,
+          "OR": 1.4095,
+          "P": 0.455452526037567
+        }
+      ]
+    }
+  },
+  "spillman2026_stmn2_pgam5": {
+    "STMN2": {
+      "accession": "Q93045",
+      "homogenate_log2fc": -0.4825,
+      "homogenate_p": 0.014034,
+      "homogenate_padj_publisher": 0.11313,
+      "synaptosome_log2fc": -0.1327,
+      "synaptosome_p": 0.43666,
+      "synaptosome_padj_publisher": 0.73055
+    },
+    "PGAM5": {
+      "accession": "Q96HS1",
+      "homogenate_log2fc": 0.308,
+      "homogenate_p": 0.02535,
+      "homogenate_padj_publisher": 0.15779,
+      "synaptosome_log2fc": -0.1659,
+      "synaptosome_p": 0.1475,
+      "synaptosome_padj_publisher": 0.48229
+    }
+  },
+  "kcc2_structure_separation": {
+    "6M22": {
+      "protein": "KCC3",
+      "uniprot_ref": "Q9UHW9",
+      "role": "Inward-facing human KCC3 dimer + DIOA (EZC dimer-interface inhibitor; paralog comparator)"
+    },
+    "6M23": {
+      "protein": "KCC2b",
+      "uniprot_ref": "Q9H2X9-2",
+      "role": "Inward-facing human WT KCC2 dimer + K+/Cl- (Chi 2021 PMID:33199848; Erratum PMID:34267353)"
+    },
+    "7D14": {
+      "protein": "mKCC2a",
+      "uniprot_ref": "Q9H2X9-1",
+      "role": "Inward-facing mouse KCC2 dimer (Zhang 2021 PMID:33597714; ortholog comparator)"
+    },
+    "7D8Z": {
+      "protein": "KCC2a",
+      "uniprot_ref": "Q9H2X9-1",
+      "role": "Inward-facing human WT KCC2 dimer (Xie 2020 PMID:33310850)"
+    },
+    "7D90": {
+      "protein": "KCC3",
+      "uniprot_ref": "Q9UHW9",
+      "role": "Inward-facing human KCC3 dimer (Xie 2020 PMID:33310850; paralog comparator)"
+    },
+    "9RNJ": {
+      "protein": "KCC2b",
+      "uniprot_ref": "Q9H2X9-2",
+      "role": "Outward-facing human KCC2b T906A/T1007A phospho-KO dimer + ATP + selective KCC2 INHIBITOR JUX (VU0463271)"
+    }
+  },
+  "eu_ctis_live_snapshot": {
+    "retrieved_utc": "2026-12-14T09:41:23Z",
+    "axn027": {
+      "ct_number": "2025-524019-35-00",
+      "country": "Netherlands",
+      "planned_recruitment_subject_count": 64,
+      "start_of_trial_date": "2026-06-29",
+      "start_of_recruitment_date": "2026-07-03"
+    },
+    "unite_als": {
+      "ct_number": "2025-522580-15-00",
+      "linked_nct": "NCT07023835",
+      "protocol": "USNO.24.002",
+      "n_member_state_halt_notices": 9,
+      "countries_halted": [
+        "Belgium",
+        "France",
+        "Germany",
+        "Ireland",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden"
+      ],
+      "halt_date": "2026-11-06",
+      "planned_restart_date": "2026-12-15",
+      "submit_date": "2026-11-19T12:54:36",
+      "is_treatment_stopped": false,
+      "is_benefit_risk_balance_change": true,
+      "subjects_still_receiving_treatment": 75,
+      "reasons": [
+        "Sponsor decision",
+        "Safety related (clinical or pre-clinical results)"
+      ],
+      "sponsor_justification_excerpt": "Zydus Therapeutics Inc. hereby notifies the Member States Concerned and Ethics Committees, as applicable, of the implementation of a temporary halt on screening and randomization of new participants in Study USNO.24.002 pending completion of an ongoing evaluation of recently identified hepatic safety findings by the HSAC and DSMB. The Sponsor is undertaking a comprehensive review of all available safety data, including clinical course, laboratory trends, concomitant medications, medical history,",
+      "benefit_risk_change_excerpt": "The hepatic events identified by the HSAC and DSMB meeting protocol-defined monitoring and adjudication criteria have been reported across multiple countries. The findings include elevations in aminotransferases, alkaline phosphatase, and total bilirubin, generally occurring 3 to 6 weeks after initiation of treatment. Further investigations, including repeat laboratory assessments, diagnostic evaluations, and review of additional clinical data, are ongoing to characterize these events and assess",
+      "ctgov_us_status": "ACTIVE_NOT_RECRUITING",
+      "ctgov_enrollment_count": 240,
+      "ctgov_enrollment_type": "ESTIMATED"
+    }
+  },
+  "horizon_living_watch_dec2026": {
+    "ingested_watch_only_zero_additions": [
+      {
+        "id": "PMID:43159808",
+        "overlap_cluster": "OVL_ANSWERALS_IPSC",
+        "note": "44-protein APOE e4 plasma genotype classifier (AUC 0.98 ALS, 0.86 non-ALS MND), elevated at baseline in unimpaired carriers, absent in iPSC-MNs; biomarker stratification confounder."
+      },
+      {
+        "id": "DOI:10.64898/2026.12.08.26369462",
+        "is_preprint": true,
+        "overlap_cluster": "OVL_CREATE_BENATAR_PREFALS",
+        "note": "Pre-fALS longitudinal SomaScan (517 CSF, 1,649 plasma; 38 phenoconverters); non-independent of CREATE/Pre-fALS."
+      },
+      {
+        "id": "DOI:10.64898/2026.11.15.26368153",
+        "is_preprint": true,
+        "overlap_cluster": "OVL_ANSWERALS_IPSC",
+        "note": "Answer ALS longitudinal SomaScan plasma progression markers largely systemic/MN-independent; separates prognostic vs longitudinal PD endpoints."
+      }
+    ],
+    "deferred": [
+      {
+        "id": "DOI:10.64898/2026.12.01.770603",
+        "reason": "Unreviewed mechanistic/foundation-model bioRxiv preprint on C/EBPgamma iron-stress; zero human ALS genetics or druggability validation."
+      }
+    ]
+  },
+  "contradictions_and_exclusions": [
+    "EU CTIS 2025-522580-15-00 documents a 2026-11-06 multi-country (9 EU member states) temporary halt on screening and randomization in Phase 2b UNITE-ALS (NCT07023835, usnoflast) pending HSAC/DSMB review of hepatic enzyme/bilirubin elevations at 3-6 weeks (75 enrolled subjects continuing under enhanced monitoring; planned 2026-12-15 restart unconfirmed); US CT.gov remains ACTIVE_NOT_RECRUITING (planned N=240), and neither causality nor global termination is established.",
+    "EALS-056 DNAJC7 combines Farhan et al. 2019 (PMID:31768050) genome-wide significant PTV discovery (3,864 cases vs 7,839 controls) with Hop et al. 2026 (PMID:41917433) discovery-stage (13,138 vs 69,775) exome-wide omnibus (P=8.765e-8) and moderate+high burden (P=2.221e-8) plus nominal high-impact bins (P=0.00046-0.00129).",
+    "EALS-034 ChEMBL CHEMBL1741221 holds 995 activity records across 665 unique molecules (including 42 inactive and 9 undetermined rows) with 0 validated small-molecule activators; EALS-046 Freedman 2005 PET (PMID:16204711) proves near-complete relative tracer blockade to nonspecific white-matter background in N=3 healthy volunteers without an absolute >85-90% floor.",
+    "Wave 3 structural scripts (00a/03b) already separated human KCC2 (6M23/7D8Z/9RNJ), human KCC3 paralogs (6M22/7D90), and mouse Kcc2 (7D14); DS_PDB_EAAT2_KCC2 manifest description fixed with zero downstream pooling impact.",
+    "Orphan Arabidopsis DOI alias (0 repo references; valid Wingo DOI 10.1038/s41588-025-02291-2 retained) removed from verified_citations_lock.json and banned; EV-99 patent fixed from 404 WO2023235719A1 to resolving WO2023235719A2; C/EBPgamma bioRxiv preprint 10.64898/2026.12.01.770603 deferred pending peer review."
+  ],
+  "citations_verified": {
+    "31768050": {
+      "doi": "10.1038/s41593-019-0530-0",
+      "first_author": "Farhan SMK",
+      "journal": "Nat Neurosci",
+      "pmcid": "PMC6919277",
+      "pubdate": "2019 Dec",
+      "title": "Exome sequencing in amyotrophic lateral sclerosis implicates a novel gene, DNAJC7, encoding a heat-shock protein."
+    },
+    "41917433": {
+      "doi": "10.1038/s41588-026-02535-9",
+      "first_author": "Hop PJ",
+      "journal": "Nat Genet",
+      "pmcid": "PMC13083253",
+      "pubdate": "2026 Apr",
+      "title": "Large-scale exome analyses reveal new rare variant contributions in amyotrophic lateral sclerosis."
+    },
+    "40921788": {
+      "first_author": "Wingo AP",
+      "journal": "Nat Genet",
+      "pubdate": "2025 Sep",
+      "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions."
+    },
+    "16204711": {
+      "first_author": "Freedman NM",
+      "journal": "J Nucl Med",
+      "pubdate": "2005 Oct",
+      "title": "In vivo measurement of brain monoamine oxidase B occupancy by rasagiline, using (11)C-l-deprenyl and PET."
+    },
+    "42677823": {
+      "pmid": "42677823",
+      "title": "Cofilin 1 Is an Extracellular Vesicle-Associated Plasma Biomarker of Parkinson's Disease in Humans.",
+      "first_author": "Chandran D",
+      "year": 2026,
+      "pubdate": "2026 Sep 01",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.78348",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2120"
+    },
+    "43159808": {
+      "pmid": "43159808",
+      "title": "APOE ε4-associated systemic immune endophenotype in amyotrophic lateral sclerosis: a longitudinal proteomic biomarker study.",
+      "first_author": "Shvetcov A",
+      "year": 2026,
+      "pubdate": "2026 Dec 09",
+      "journal": "EBioMedicine",
+      "doi": "10.1016/j.ebiom.2026.106593",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2121"
+    },
+    "41174170": {
+      "first_author": "Joseph BJ",
+      "journal": "Nat Neurosci",
+      "pubdate": "2025 Dec",
+      "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD."
+    },
+    "42156967": {
+      "first_author": "Lundbäck T",
+      "journal": "Commun Chem",
+      "pubdate": "2026 May 19",
+      "title": "The rise and fall of SARM1 base-exchange inhibitors."
+    },
+    "42380237": {
+      "first_author": "Leahey RR",
+      "journal": "NPJ Drug Discov",
+      "pubdate": "2025 Aug 25",
+      "title": "Therapeutic safety implications of SARM1 active site inhibitors: subinhibitory concentrations cause neurodegeneration."
+    }
+  },
+  "status_digest": {
+    "summary": "v2.12.1 external-audit remediation & precision pass verified Hop 2026 discovery denominators (13,138 vs 69,775), Spillman publisher adjusted P values (STMN2 padj=0.11313, PGAM5 padj=0.15779), Wave 3 KCC2/KCC3/mKCC2 paralog separation, EU CTIS 2025-522580-15-00 UNITE-ALS hepatic halt (9 EU states, 2026-11-06) & AXN-027 NL target N=64 (2026-07-03), orphan Arabidopsis DOI removal/ban, and 3 Dec-2026 plasma-proteomics Living Watch leads [controls=True, published_benchmarks=True]."
+  }
+}

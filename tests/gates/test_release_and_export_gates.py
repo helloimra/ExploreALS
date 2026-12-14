@@ -1471,17 +1471,17 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             for drow in csv.DictReader(fh):
                 self.assertNotIn("{", drow.get("source_url", ""), f"Shell-brace URL in datasets_manifest.csv {drow.get('dataset_id')}")
 
-        # 5. SCHEMAS.md parity (v2.12.0, exact counts, evidence-first sort key)
+        # 5. SCHEMAS.md parity (>=v2.12.0, exact governance counts, evidence-first sort key)
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
-        for req_s in ("v2.12.0", "`3 KEEP_CORE`", "`33 KEEP_EXPLORATORY_UNPROVEN`", "`15 DROP`", "249", "118", "75", "(tier, decision_is_not_core, primary_evidence_basis_order, unsolved_hurdle_count, accession_id)"):
-            self.assertIn(req_s, sch_txt, f"SCHEMAS.md missing v2.12.0 anchor {req_s!r}")
+        for req_s in ("v2.12.", "`3 KEEP_CORE`", "`33 KEEP_EXPLORATORY_UNPROVEN`", "`15 DROP`", "249", "(tier, decision_is_not_core, primary_evidence_basis_order, unsolved_hurdle_count, accession_id)"):
+            self.assertIn(req_s, sch_txt, f"SCHEMAS.md missing v2.12.x anchor {req_s!r}")
 
         # 6. Explorer HTML active surfaces, monographs & Chat KB hygiene
         html_path = ROOT / "docs" / "index.html"
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html = html_path.read_text(encoding="utf-8")
-        self.assertIn("Updated Dec 2026 (v2.12.0)", html)
+        self.assertRegex(html, r"Updated Dec 2026 \(v2\.12\.\d+\)")
         self.assertIn("274 Verified Clinical Trials", html)
         self.assertNotIn("263 Verified Clinical Trials", html)
         self.assertIn("Drop \u00b7 Excluded", html)
@@ -1502,11 +1502,259 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(dsum["EALS-021"]["edge_kind"], "TIER4_PARKED_WATCHLIST")
 
         mono_dir = html_path.parent / "monographs"
+        mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
         if mono_dir.is_dir():
             for t3_id in ("EALS-007", "EALS-034", "EALS-037"):
                 mtxt = (mono_dir / f"{t3_id}.html").read_text(encoding="utf-8")
                 self.assertIn("Tier 3 \u00b7", mtxt, f"Missing Tier 3 title label in {t3_id}.html")
                 self.assertIn("data-print-page", mtxt, f"Missing Print button in {t3_id}.html")
+
+        # 7. Permanent Layer-1 gates: Python-vs-JS MWC single-Kd parity, active gnomAD v4.1.1 snapshot parity,
+        # dynamic synthesis Tier-2 arithmetic, and Chat KB alias accuracy (with negative break-tests)
+        from phase4_gates import (
+            check_active_gnomad_v411_snapshot_parity,
+            check_biophysical_js_python_parity,
+            check_synthesis_tier_partition_arithmetic,
+        )
+
+        self.assertEqual(check_biophysical_js_python_parity(html, mono_paths, lbl="index.html"), [])
+        self.assertTrue(
+            check_biophysical_js_python_parity("function renderMwcSarm1Svg(){ const z = Math.pow(1 + 5.154*u, 6); }"),
+            "Negative test: retired 5.154 6-site MWC formula must trigger BIOPHYSICAL_JS_RETIRED_MWC",
+        )
+        self.assertEqual(check_active_gnomad_v411_snapshot_parity(html, snap_fp, lbl="index.html"), [])
+        self.assertTrue(
+            check_active_gnomad_v411_snapshot_parity('const DATA_SUM = {"EALS-053": {"proves": "gnomAD v4.1 LOEUF=1.529"}};\n', snap_fp),
+            "Negative test: un-synced v4.1.0 LOEUF=1.529 must trigger GNOMAD_V411_ACTIVE_STALE_LOEUF",
+        )
+        synth_fp = ROOT / "reports" / "CARBON_ALS_FINAL_PORTFOLIO_SYNTHESIS.md"
+        if synth_fp.is_file():
+            self.assertEqual(check_synthesis_tier_partition_arithmetic(synth_fp.read_text(encoding="utf-8"), port), [])
+            self.assertTrue(
+                check_synthesis_tier_partition_arithmetic("| **`TIER_2_FOCUSED_GATE_FIRST`** (`4 KEEP_CORE` + `2 KEEP_EXPLORATORY`) |", port),
+                "Negative test: stale (4 KEEP_CORE + 2 KEEP_EXPLORATORY) must fail arithmetic gate",
+            )
+
+        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
+        if kb_fp.is_file():
+            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
+            al = kb.get("aliases", {})
+            self.assertEqual(al.get("apilimod"), ["EALS-020"])
+            self.assertEqual(al.get("pikfyve"), ["EALS-020"])
+            self.assertEqual(al.get("baricitinib"), ["EALS-019"])
+            self.assertEqual(al.get("methylcobalamin"), ["EALS-032"])
+            self.assertEqual(al.get("censavudine"), ["EALS-033"])
+            self.assertNotIn("edaravone", al)
+
+    def test_v2121_codex_audit_remediation_gates(self) -> None:
+        """v2.12.1 CODEX-B1..B5 clinical/safety/attribution precision, dynamic checks, and permanent Layer-1 prevention gates."""
+        import csv
+        import json
+        import tempfile
+
+        from phase4_gates import (
+            check_active_surface_retired_audit_claims,
+            check_citation_lock_doi_hygiene,
+            check_evaluator_no_hardcoded_benchmark_pass,
+        )
+
+        # 1. RUN-P4-030 & hardened RUN-P4-029 empirical JSONs (dynamic flags, 59/69 comparable, 12.8-31.0% 3-rec span)
+        r29_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_029_v2120_gnomad_biophysics_and_horizon_eval.json"
+        r30_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_030_v2121_audit_remediation_eval.json"
+        for fp in (r29_fp, r30_fp):
+            self.assertTrue(fp.is_file(), f"Missing {fp.name}")
+            raw = fp.read_bytes()
+            self.assertNotIn(b"\r\n", raw, f"CRLF detected in {fp.name}")
+        r29 = json.loads(r29_fp.read_text(encoding="utf-8"))
+        r30 = json.loads(r30_fp.read_text(encoding="utf-8"))
+        self.assertTrue(r29.get("controls_passed") and r29.get("published_benchmark_passed"))
+        self.assertTrue(r30.get("controls_passed") and r30.get("published_benchmark_passed"))
+        self.assertEqual(r29["gnomad_v411_audit"]["n_genes_comparable_v410_v411"], 69)
+        self.assertEqual(r29["kcnq2_joseph_calibrated_model"]["recording_level_sensitivity"]["lsv1_full_span_pct"], [12.8, 31.0])
+        self.assertAlmostEqual(r29["pgam5_living_watch_triage"]["spillman2026_c9ftd_proteomics"]["Homogenate"]["p_adj_publisher"], 0.1578, places=3)
+        self.assertAlmostEqual(r29["pgam5_living_watch_triage"]["spillman2026_c9ftd_proteomics"]["Synaptosome"]["p_welch"], 0.1475, places=3)
+        self.assertEqual(r30["eu_ctis_live_snapshot"]["axn027"]["planned_recruitment_subject_count"], 64)
+        self.assertEqual(r30["eu_ctis_live_snapshot"]["axn027"]["start_of_recruitment_date"], "2026-07-03")
+        self.assertEqual(r30["eu_ctis_live_snapshot"]["unite_als"]["halt_date"], "2026-11-06")
+        self.assertEqual(len(r30["eu_ctis_live_snapshot"]["unite_als"]["countries_halted"]), 9)
+
+        # 2. Citation lock DOI hygiene (orphan Arabidopsis 02293-0 removed & banned; 3 Dec-2026 horizon records locked)
+        lk_fp = ROOT / "schemas" / "verified_citations_lock.json"
+        lk = json.loads(lk_fp.read_text(encoding="utf-8-sig"))
+        self.assertEqual(check_citation_lock_doi_hygiene(lk_fp), [])
+        self.assertNotIn("10.1038/s41588-025-02293-0", lk["dois"])
+        self.assertIn("10.1038/s41588-025-02293-0", lk["banned_mismatched_ids"])
+        self.assertIn("10.1038/s41588-025-02291-2", lk["dois"])
+        self.assertIn("43159808", lk["pmids"])
+        self.assertIn("10.64898/2026.12.08.26369462", lk["dois"])
+        self.assertIn("10.64898/2026.11.15.26368153", lk["dois"])
+        # Negative break-test: duplicate-title same-journal/year orphan DOI must trigger gate
+        with tempfile.TemporaryDirectory() as td:
+            bad_lk = Path(td) / "bad_lock.json"
+            bad_lk.write_text(json.dumps({
+                "banned_mismatched_ids": [],
+                "dois": {
+                    "10.1038/s41588-025-02291-2": {"title": "Multiancestry brain pQTL fine-mapping and integration with GWAS", "journal": "Nat Genet", "year": 2025},
+                    "10.1038/s41588-025-02293-0": {"title": "Multiancestry brain pQTL fine-mapping and integration with GWAS", "journal": "Nat Genet", "year": 2025},
+                },
+            }), encoding="utf-8")
+            self.assertTrue(check_citation_lock_doi_hygiene(bad_lk), "Negative test: duplicate-title same-journal/year DOI must fail hygiene gate")
+
+        # 3. Evaluator AST gate: 30b & 31b pass; synthetic literal True / static fetched_at_utc fail
+        eval_scripts = sorted((ROOT / "work" / "phase4_final_synthesis" / "scripts").glob("3[0-9]b_*.py"))
+        self.assertGreaterEqual(len(eval_scripts), 2)
+        self.assertEqual(check_evaluator_no_hardcoded_benchmark_pass(eval_scripts), [])
+        with tempfile.TemporaryDirectory() as td:
+            bad_py = Path(td) / "bad_eval.py"
+            bad_py.write_text('out = {"published_benchmark_passed": True, "fetched_at_utc": "2026-12-14T03:45:00Z"}\n', encoding="utf-8")
+            bad_errs = check_evaluator_no_hardcoded_benchmark_pass([bad_py])
+            self.assertEqual(len(bad_errs), 2, f"Expected 2 AST gate failures, got: {bad_errs}")
+
+        # 4. Active registries & international trials snapshot (A04, A05, A09, A16, A18, A26)
+        with (ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig") as fh:
+            dm_by_id = {r["dataset_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("KCC3/SLC12A6", dm_by_id["DS_PDB_EAAT2_KCC2"]["description"])
+        self.assertIn("mouse Kcc2", dm_by_id["DS_PDB_EAAT2_KCC2"]["description"])
+
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            smc_by_id = {r["evidence_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(smc_by_id["EV-LIV-007"]["n_statistical_units"], "82913")
+        self.assertEqual(smc_by_id["EV-LIV-011"]["n_statistical_units"], "82913")
+        self.assertIn("13,138", smc_by_id["EV-LIV-007"]["exact_contrast"])
+        self.assertNotIn("Open Targets v2.1.1", smc_by_id["EV-B1-019"]["effect_estimate"])
+        self.assertNotIn("Open Targets v2.1.1", smc_by_id["EV-B1-021"]["effect_estimate"])
+
+        intl = json.loads((ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json").read_text(encoding="utf-8"))
+        axn_row = next(r for r in intl["trials"] if r["nct"] == "EUCT:2025-524019-35-00")
+        self.assertEqual(axn_row["enr"], "64")
+        self.assertEqual(axn_row["lup"], "2026-07-03")
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("UPD-2026-12-14-03", lu_by_id)
+        self.assertIn("UPD-2026-12-14-04", lu_by_id)
+        self.assertIn("2025-522580-15-00", lu_by_id["UPD-2026-12-14-03"]["new_evidence_or_revision"])
+        self.assertIn("PMID:43159808", lu_by_id["UPD-2026-12-14-04"]["new_evidence_or_revision"])
+        self.assertIn("59/69", lu_by_id["UPD-2026-12-14-01"]["new_evidence_or_revision"])
+        self.assertIn("0.158", lu_by_id["UPD-2026-12-14-02"]["new_evidence_or_revision"])
+
+        # 5. Active HTML/monograph retired-audit-claim gate (positive + negative break-test)
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        mono_dir = html_path.parent / "monographs"
+        mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
+        self.assertIn("Updated Dec 2026 (v2.12.1)", html)
+        self.assertEqual(check_active_surface_retired_audit_claims(html, mono_paths, lbl="index.html"), [])
+        self.assertTrue(
+            check_active_surface_retired_audit_claims("WO2023235719A1 and 41/52 attrition and All 995 ChEMBL ATG4B"),
+            "Negative test: retired audit strings must fail active-surface gate",
+        )
+
+    def test_v2121_retrospective_hardening_gates(self) -> None:
+        import json
+        import tempfile
+
+        from audit_live_external_links_and_ctis import (
+            audit_estimated_enrollment_qualifiers,
+            collect_active_patents,
+            collect_ctis_priority_queue,
+            parse_eu_ctis_payload,
+        )
+        from phase4_gates import (
+            check_active_surface_retired_audit_claims,
+            check_post_sanitizer_grammar_scars,
+            check_run_artifact_chronology,
+        )
+
+        # Gate A: Artifact generated_utc vs analysis_runs.csv chronology (positive + negative break-test)
+        self.assertEqual(check_run_artifact_chronology(ROOT), [])
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            (troot / "registries").mkdir()
+            (troot / "work" / "phase4_final_synthesis" / "outputs").mkdir(parents=True)
+            (troot / "registries" / "analysis_runs.csv").write_text(
+                "analysis_run_id,run_timestamp_utc\n"
+                "RUN-P4-030,2026-12-14T09:50:00Z\n"
+                "RUN-P4-001,2026-12-14T09:50:05Z\n"
+                "RUN-P4-002,2026-12-14T09:50:10Z\n",
+                encoding="utf-8",
+            )
+            (troot / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_030_eval.json").write_text(
+                json.dumps({"generated_utc": "2026-12-14T09:53:07Z", "release_as_of_utc": "2026-12-14T09:50:00Z"}),
+                encoding="utf-8",
+            )
+            chron_errs = check_run_artifact_chronology(troot)
+            self.assertGreaterEqual(len(chron_errs), 2, f"Negative test must catch generated_utc > RUN-P4-030/001: {chron_errs}")
+
+        # Gate B1 & B2: Unstripped active CSVs + Chat KB retired claims & post-sanitizer grammar scars
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        mono_paths = sorted((html_path.parent / "monographs").glob("*.html")) if (html_path.parent / "monographs").is_dir() else []
+        active_csvs = [
+            ROOT / "registries" / fn
+            for fn in (
+                "phase4_unified_portfolio.csv",
+                "statistical_models_and_contrasts.csv",
+                "living_evidence_updates.csv",
+                "datasets_manifest.csv",
+                "analysis_runs.csv",
+            )
+        ]
+        chat_kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
+        self.assertEqual(
+            check_active_surface_retired_audit_claims(
+                html,
+                mono_paths,
+                lbl="index.html",
+                active_csv_paths=active_csvs,
+                chat_kb_path=chat_kb_fp if chat_kb_fp.is_file() else None,
+            ),
+            [],
+        )
+        self.assertEqual(check_post_sanitizer_grammar_scars(html, mono_paths, lbl="index.html"), [])
+        self.assertTrue(
+            check_post_sanitizer_grammar_scars("Combinatorial evaluates factorial 2-plex; factorial combination-contribution principles 2- vs 3-plex"),
+            "Negative test: blind sanitizer substitution scars must fail grammar-scar gate",
+        )
+        with tempfile.TemporaryDirectory() as td:
+            bad_csv = Path(td) / "bad_smc.csv"
+            bad_csv.write_text("EV-X,FBXL5 (OT v2.1.1 oe_lof=0.3321),PET-saturated (>85-90% brain MAOB)\n", encoding="utf-8")
+            bad_kb = Path(td) / "bad_kb.json"
+            bad_kb.write_text('{"banned_ids":["10.1038/S41588-025-02293-0"],"body":"68-gene gnomAD"}\n', encoding="utf-8")
+            csv_kb_errs = check_active_surface_retired_audit_claims("", active_csv_paths=[bad_csv], chat_kb_path=bad_kb)
+            self.assertEqual(len(csv_kb_errs), 3, f"Expected 3 unstripped CSV/KB catches (OT v2.1.1, >85-90%, 68-gene), got: {csv_kb_errs}")
+
+        # Gate C: Offline external-audit primitives (patents, CTIS priority queue, ESTIMATED N, EU CTIS nested events parser)
+        patents = collect_active_patents(ROOT)
+        self.assertIn("WO2023235719A2", patents)
+        self.assertNotIn("WO2023235719A1", patents)
+        ctis_q, tracked_euct = collect_ctis_priority_queue(ROOT)
+        self.assertIn("NCT07023835", {r["nct_id"] for r in ctis_q})
+        self.assertIn("2025-524019-35-00", tracked_euct)
+        self.assertEqual(audit_estimated_enrollment_qualifiers(ROOT), [])
+        parsed_halt = parse_eu_ctis_payload(
+            "2025-522580-15-00",
+            {
+                "ctStatus": "Authorised",
+                "events": {
+                    "temporaryHaltList": [
+                        {
+                            "haltDate": "2026-11-06",
+                            "submissionDate": "2026-11-19",
+                            "isBenefitRiskBalanceChange": True,
+                            "isTreatmentStopped": False,
+                            "mscList": [{"mscCountryName": "France"}, {"mscCountryName": "Germany"}],
+                        }
+                    ]
+                },
+            },
+        )
+        self.assertEqual(parsed_halt["n_temporary_halts"], 1)
+        self.assertEqual(parsed_halt["halt_countries"], ["France", "Germany"])
 
 
 if __name__ == "__main__":

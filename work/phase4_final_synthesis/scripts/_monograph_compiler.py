@@ -86,7 +86,24 @@ def compile_monograph_bundle(
                 "notes": (
                     f"{row['notes']} [Historical uncalibrated complete-poisoning upper bound retired; "
                     "active Joseph 2025-calibrated partial-penetrance heteromer interpolation yields 18.7-20.8% "
-                    "at LSV 1 and 14.9-16.7% at LSV 2.]"
+                    "pooled (3-recording replicate span 12.8-31.0%, not a CI) at LSV 1 and 14.9-16.7% pooled at LSV 2.]"
+                ),
+            }
+        elif row["evidence_id"] == "EV-P2-T2-002":
+            row = {
+                **row,
+                "notes": (
+                    f"{row['notes']} [Historical 6-site L0=2.5 heuristic retired; active single-Kd 8-protomer "
+                    "MWC schematic (c=0.01) yields 4.73x peak at L0=8 ALS (true 0.5x baseline IC50=17.0x) "
+                    "and 45.0x at L0=120 WT alongside Leahey 2025's empirical 8.6x median IC50/C_act.]"
+                ),
+            }
+        elif row["evidence_id"] == "EV-P2-T3-005":
+            row = {
+                **row,
+                "notes": (
+                    f"{row['notes']} [Historical 64/81 vs. 24/81 parameter-grid tally retired; active surfaces "
+                    "frame decoupled-osmotic vs. coupled +PI(3)P->LRRK2/CASM pulsed ODE sweeps qualitatively.]"
                 ),
             }
         cid = legacy_to_accession(row["carbon_id"])
@@ -167,7 +184,7 @@ def write_standalone_monographs(
             '  <a href="#main-content" class="sr-skip">Skip to main content</a>',
             '  <div class="max-w-[1440px] mx-auto pb-4">',
             '    <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
-            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.12.0 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
+            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.12.1 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
             f'      <div class="flex flex-wrap items-center gap-3"><button type="button" data-print-page="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer no-print" title="Print monograph or save as PDF">Print</button><a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication/cand/{cid}" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><a id="explorer-back-link" href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/{cid}" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full {len(js_port)}-Hypothesis Explorer</a></div>',
             "    </header>",
             '    <main id="main-content" tabindex="-1">',

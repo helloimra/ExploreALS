@@ -329,13 +329,15 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.1 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.0 SARM1 modality/TRL decoupling, EALS-021 reclassification, "
-            f"Joseph 2025 KCNQ2 heteromer calibration, live 68-gene gnomAD v4.1.1 sync, 9 verified late-2026 papers, PGAM5 "
+            f"Living Research Log entries, incorporating v2.12.1 EU CTIS UNITE-ALS hepatic halt tracking, clinical/genetic/assay "
+        f"attribution precision, dynamic RUN-P4-029/030 verification, JS/Python biophysical model parity, and Dec 2026 plasma "
+        f"proteomics Living Watch alongside v2.12.0 SARM1 modality/TRL decoupling, EALS-021 reclassification, "
+            f"Joseph 2025 KCNQ2 heteromer calibration, live 72-gene (69 comparable) gnomAD v4.1.1 sync, 9 verified late-2026 papers, PGAM5 "
             f"Living Watch triage, and 11 net-new CT.gov v2 ALS trials (UPD-2026-12-14-01/02, RUN-P4-029). Integrates "
             f"{_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 unexpected "
             f"retractions; 1 flagged historical comparator PMID:28388050; {len(trials_rows) + len(js_intl_trials)} total "
@@ -451,14 +453,14 @@ def main() -> None:
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
             mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
-            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials))
+            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_living=len(js_updates))
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
     html_fp.write_text(html_text, encoding="utf-8", newline="\n")
     mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
-    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials))
+    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_living=len(js_updates))
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=run_cols, lineterminator="\r\n")

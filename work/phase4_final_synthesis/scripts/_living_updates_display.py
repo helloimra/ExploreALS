@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (118 rows, 32 releases).
+"""Clean display projection for Living Research Log entries (120 rows, 33 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -9,16 +9,30 @@ from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
     {
+        "tag": "v2.12.1",
+        "dt": "2026-12-14",
+        "scope": "REGISTRY_GATE",
+        "badge": "v2.12.1 Precision · 120 Log",
+        "digest": "Added the EU CTIS UNITE-ALS hepatic halt notice, repaired clinical, compound, genetic, and PET attributions across active surfaces, made RUN-P4-029/030 pass flags dynamic, synced JS/Python biophysical sandboxes, removed an orphan DOI alias, and logged 3 Dec-2026 plasma biomarker studies.",
+        "summary": "Remediated independent external public-evidence audit findings alongside internal biophysical/snapshot parity checks (RUN-P4-030, UPD-2026-12-14-03/04; 0 candidate verdict or frozen-CSV changes): added dated EU CTIS 2025-522580-15-00 temporary enrollment halt for Phase 2b UNITE-ALS (9 EU countries, Nov 6, 2026, HSAC/DSMB hepatic safety review; 75 enrolled continuing) and AXN-027 NL target N=64 / recruitment start Jul 3, 2026; corrected EALS-002 ANQUR 3 mg OLE plasma NfL comparators and MAD/OLE counts, EALS-053 mouse TDI-6570 vs human SS-1386 split, EALS-056/057/058 Hop 2026 discovery denominators (13,138 vs 69,775) and Supplementary Data 3/4 labels alongside Farhan 2019 PTVs, EALS-034 ChEMBL 995 records/665 molecules, EALS-046 Freedman relative PET blockade, EALS-020 VRG50635 registered stopping reason, EALS-030 WO2023235719A2 patent and stylized cADPR sensitivity prior, EALS-006 Joseph 3-recording KCNQ2 span (12.8-31.0%), and DS_PDB_EAAT2_KCC2 KCC3/mKCC2 manifest wording; made RUN-P4-029/030 benchmark flags and timestamps dynamic; removed and banned an orphan Arabidopsis DOI alias; aligned client-side JS MWC/KCNQ2 sandboxes and remaining active gnomAD v4.1.1 projections; and logged 3 Dec-2026 plasma-proteomics Living Watch leads (1,033 PMIDs, 903 DOIs, 274 trials).",
+        "bullets": [
+            "EU CTIS clinical safety & trial precision (UPD-2026-12-14-03): Logged the Nov 6, 2026 9-country EU temporary enrollment halt on Phase 2b UNITE-ALS (NCT07023835 / EUCT:2025-522580-15-00; HSAC/DSMB hepatic safety review) and updated AXN-027 EUCT:2025-524019-35-00 to planned N=64 (NL) and Jul 3, 2026 recruitment start.",
+            "Clinical, compound & genetic attribution fixes: Separated EALS-002 ANQUR 3 mg OLE Day-337 baseline/placebo vs Day-421 comparators and MAD/OLE counts, split EALS-053 mouse TDI-6570 from human SS-1386, paired Hop 2026 discovery stats (13,138 vs 69,775) with Supplementary Data 3/4 and Farhan 2019 PTVs, and updated EALS-020, EALS-030, EALS-034, EALS-046, and DS_PDB_EAAT2_KCC2.",
+            "Dynamic verification, JS parity & lock hygiene: Replaced static RUN-P4-029 pass flags and timestamps with component-verified dynamic checks, added KCNQ2 3-recording sensitivity (12.8-31.0%) and 59/69 comparable gnomAD counts, synced JS/Python MWC/KCNQ2 sandboxes, and removed/banned an orphan Arabidopsis DOI alias.",
+            "December 2026 plasma biomarker watch (UPD-2026-12-14-04): Logged Shvetcov et al. (PMID:43159808, APOE e4 44-protein plasma genotype confounder) plus Pre-fALS and Answer ALS longitudinal SomaScan preprints with explicit cohort-overlap caveats (0 portfolio additions; 1,033 PMIDs, 903 DOIs).",
+        ],
+    },
+    {
         "tag": "v2.12.0",
         "dt": "2026-12-14",
         "scope": "PORTFOLIO_CHANGE",
         "badge": "v2.12 Calibration · 118 Log",
         "digest": "Decoupled SARM1 T-lock chemistry to preclinical Keep Exploratory, moved icerguastat (EALS-021) to Tier 4 Watchlist, calibrated KCNQ2 channel loss to Joseph 2025, synced 72 genes to gnomAD v4.1.1, and added 11 ALS trials plus 9 late-2026 studies.",
-        "summary": "Enacted scientific governance, biophysical calibration, live gnomAD v4.1.1 constraint synchronization, and late-2026 literature and trial intake (RUN-P4-029, UPD-2026-12-14-01/02): decoupled EALS-030 (SARM1) unproven non-covalent ARM-TIR T-lock chemistry (0/57 RCSB co-crystals) to preclinical discovery and Keep Exploratory (Tier 2 #4; stylized single-Kd 8-protomer MWC schematic with true 0.5x baseline IC50; unadjusted n=3 vs 3 iPSC-neuron contrast weighted low), reclassified EALS-021 (icerguastat; NCT05508074 PMID:43152665 identical 23.5% SAEs, unmeasured CSF Kp,uu) from Drop to Tier 4 Parked Watchlist (3 Keep Core, 33 Keep Exploratory, 7 Benchmark/Biomarker, 15 Drop), calibrated EALS-006 (KCNQ2) heteromer loss to Joseph 2025 1:1 CHO-KCNQ3 43.8% (18.7-20.8% at LSV 1; 14.9-16.7% at LSV 2), reframed EALS-020 ODE sweeps qualitatively, synced live gnomAD v4.1.1 across 72 genes (59 shifts, 6 qualitative flips incl. SCFD1 and SEC22B), added 9 live 2026 PMIDs (1,032 PMIDs, 902 DOIs) plus 11 CT.gov v2 ALS trials (249 CT.gov / 274 total), and triaged PGAM5 (PMID:41819100) on Living Watch.",
+        "summary": "Enacted scientific governance, biophysical calibration, live gnomAD v4.1.1 constraint synchronization, and late-2026 literature and trial intake (RUN-P4-029, UPD-2026-12-14-01/02): decoupled EALS-030 (SARM1) unproven non-covalent ARM-TIR T-lock chemistry (0/57 RCSB co-crystals) to preclinical discovery and Keep Exploratory (Tier 2 #4; stylized single-Kd 8-protomer MWC schematic with true 0.5x baseline IC50; unadjusted n=3 vs 3 iPSC-neuron contrast weighted low), reclassified EALS-021 (icerguastat; NCT05508074 PMID:43152665 identical 23.5% SAEs, unmeasured CSF Kp,uu) from Drop to Tier 4 Parked Watchlist (3 Keep Core, 33 Keep Exploratory, 7 Benchmark/Biomarker, 15 Drop), calibrated EALS-006 (KCNQ2) heteromer loss to Joseph 2025 1:1 CHO-KCNQ3 43.8% pooled loss (pooled 18.7-20.8% / 3-recording span 12.8-31.0% at LSV 1; pooled 14.9-16.7% at LSV 2), reframed EALS-020 ODE sweeps qualitatively, synced live gnomAD v4.1.1 across 72 queried genes (59/69 comparable shifts, 6 qualitative flips incl. SCFD1 and SEC22B), added 9 live 2026 PMIDs (1,032 PMIDs, 902 DOIs) plus 11 CT.gov v2 ALS trials (249 CT.gov / 274 total), and triaged PGAM5 (PMID:41819100) on Living Watch.",
         "bullets": [
             "SARM1 & icerguastat governance (UPD-2026-12-14-01): Decoupled unproven EALS-030 non-covalent T-lock chemistry (0/57 co-crystals) to preclinical Keep Exploratory (Tier 2 #4; stylized 8-protomer MWC schematic), and moved EALS-021 (icerguastat) from Drop into Tier 4 Watchlist behind CSF PK, cardiac monitoring, and target-engagement gates.",
-            "KCNQ2 & Apilimod calibration: Retired uncalibrated 61.8% KCNQ2 complete poisoning for Joseph 2025-calibrated partial-penetrance heteromer interpolation (18.7-20.8% at LSV 1; 14.9-16.7% at LSV 2) and reframed EALS-020 ODE sweeps as qualitative osmotic vs. LRRK2/CASM regimes.",
-            "Live 72-gene gnomAD v4.1.1 sync: Replaced Apr-2024 gnomAD v4.1.0 flat-TSV numbers across active surfaces, resolving 6 qualitative constraint flips (SCFD1, SEC22B, G2E3, GDI2, SLC1A2, STX5) with zero frozen-CSV diffs.",
+            "KCNQ2 & Apilimod calibration: Retired uncalibrated 61.8% KCNQ2 complete poisoning for Joseph 2025-calibrated partial-penetrance heteromer interpolation (pooled 18.7-20.8% / 3-recording span 12.8-31.0% at LSV 1; pooled 14.9-16.7% at LSV 2) and reframed EALS-020 ODE sweeps as qualitative osmotic vs. LRRK2/CASM regimes.",
+            "Live 72-gene gnomAD v4.1.1 sync: Replaced Apr-2024 gnomAD v4.1.0 flat-TSV numbers across active surfaces (59/69 comparable shifts among 72 queried), resolving 6 qualitative constraint flips (SCFD1, SEC22B, G2E3, GDI2, SLC1A2, STX5) with zero frozen-CSV diffs.",
             "11 ALS trials, 9 studies & PGAM5 watch (UPD-2026-12-14-02): Added 11 CT.gov v2 trials (274 total, linking CTx1000 NCT07401121 and Novabio Tregs NCT06671236) and 9 verified 2026 papers (1,032 PMIDs), adding a PD plasma-EV counter-screen on EALS-045 (CFL1), transgenic caveat on EALS-033, and empirical PGAM5 triage held off-portfolio.",
         ],
     },
@@ -31,7 +45,7 @@ RELEASE_META: list[dict[str, object]] = [
         "summary": "Enacted structural portfolio governance and late-2026 horizon intake (RUN-P4-028, UPD-2026-12-13-04/05): moved EALS-034 (ATG4B) from Tier 2 to Tier 3 while retaining its full monograph pending empirical human iPSC-MN rescue (5 Tier 2, 21 Tier 3), switched deterministic within-tier sorting to evidence-basis first ahead of unweighted hurdle counts, decoupled EALS-030 SARM1 target support from unproven non-covalent T-lock chemistry (0/57 RCSB co-crystals), and locked 8 live-verified 2026 ALS papers (7 human/translational leads + 1 mouse-only context benchmark; 0 portfolio additions) plus 5 live ClinicalTrials.gov v2 ALS trials (238 CT.gov / 263 total studies; 1,023 PMIDs, 893 DOIs; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050).",
         "bullets": [
             "ATG4B moved to Tier 3 (UPD-2026-12-13-04): EALS-034 moves from Tier 2 to Tier 3 while keeping its full monograph pending human iPSC-MN rescue, leaving 5 Tier 2 validation leads.",
-            "Evidence-first band ordering: Within-tier sorting now ranks human evidence basis ahead of hurdle count, grouping all 5 genetically validated Tier 3 targets and placing EALS-020 atop Tier 4.",
+            "Evidence-first band ordering: Within-tier sorting now ranks human evidence basis ahead of hurdle count, grouping all 5 Tier 3 entries with human genetic anchors (including unresolved chr14q12) and placing EALS-020 atop Tier 4.",
             "SARM1 modality decoupling: Separated SARM1 axonal target biology from unproven non-covalent ARM-TIR T-lock chemistry (0/57 RCSB PDB co-crystals; MWC priors rounded).",
             "2026 horizon scan & 5 trials (UPD-2026-12-13-05): Logged 8 verified 2026 ALS papers on Living Watch (7 human/translational, 1 mouse-only; 0 additions) and added 5 live CT.gov trials (263 total; 1,023 PMIDs, 893 DOIs).",
         ],
@@ -58,7 +72,7 @@ RELEASE_META: list[dict[str, object]] = [
         "summary": "Independently evaluated non-splicing TDP-43 proteome collapse and Guise 2024 single-motor-neuron whole-proteome baseline and 4-stratum E3 ubiquitin ligase detection ceilings alongside assay-stratified human cGAS (EALS-053) ChEMBL biochemical-versus-cellular SAR, patent crowding, ClinicalTrials.gov queries, and matched-dose ICH M12 Riluzole CYP1A2 modeled bounds (RUN-P4-026, UPD-2026-12-13-02). Locked 8 net-new PMIDs (1,013 PMIDs, 883 DOIs, 233 NCTs; 0 retractions) with zero shifts across all 58 hypotheses and historical ledgers.",
         "bullets": [
             "Non-splicing TDP-43 proteome collapse & Guise 2024 baseline and 4-stratum E3 ceilings (EALS-001/002/054/055): Re-analyzing Brown 2022 operationally non-splicing, non-alternative-last-exon Ribo-seq depleted genes (n=66; 0/66 in portfolio vs. 8/34 splicing genes) against each cohort's own null background replicates collapse in acute human iNeuron TDP-43 knockdown (Kozareva 2025 preprint PMID:41256508: n=38, median -0.352 vs. -0.005 log2FC, two-sided p=9.25e-11, 89.5% down; 1,000-draw permutation null FPR=0.049), shows a modest directional shift in C9orf72 FTLD (n=37, -0.292 vs. -0.064 log2FC, one-sided p=0.0293, two-sided p=0.0587), and is null in Umoh FTD (two-sided p=0.180). Across all 2,434-2,629 proteins in Guise 2024 single-motor-neuron proteomics (PMID:38183652), 71.4%-76.8% shift negative (null background 76.9%-81.9% down, -0.920 to -1.110 log2FC; even canonical splicing controls n=11-12 fail two-sided p<0.05 at p=0.054-0.291), leaving non-splicing enrichment null above baseline (two-sided p=0.155-0.979). Across all 4 Guise Table S15 strata, 15/18 (83.3%) tested E3 ubiquitin ligases go undetected (CRBN in mild, HUWE1, and STUB1 detected; TRIM21 absent in 0/4 strata vs. bulk mixed-cell C9orf72 FTLD +0.160, p=0.662 null, leaving adult motor-neuron sufficiency unproven alongside wild-type nuclear TDP-43 safety).",
-            "Human cGAS (EALS-053) assay-stratified ChEMBL SAR, patent landscape, trial audit & ICH M12 DDI bounds: Stratifying ChEMBL binding-annotated records removes naive pooling artifacts: primary Lama 2019 (PMID:31113940) measured G140 at 14.0 nM biochemical and 1,700 nM THP-1 cellular (121.4x shift; curated in ChEMBL via the Zhao 2022 review PMID:35635952 onto regioisomer CHEMBL5174318) vs. G150 (CHEMBL4448176: 10.2 nM primary / 10.1 nM ChEMBL echo median and 1,960 nM THP-1, 1.37x enzyme ratio, refuting phantom 857 nM / 84x enzymatic cliffs), whereas Ventus Compound 36 (CHEMBL6142403, PDB 9MDC, Cyr 2024 PMID:39691514) cuts shift to 1.88x (32.0 nM Kinase-Glo Max vs. 60.0 nM THP-1 cGAMP LC-MS on a distinct readout platform). Eli Lilly WO2024137752A1 azepino-indolones (Sabnis 2024 Patent Highlight PMID:39291029) reach 2.0-8.0 nM biochemical (CHEMBL5620249 carries an -OCH2CN cyanogenic alert; CHEMBL5620136 8.0 nM is non-cyanogenic; 0 ChEMBL THP-1 IC50s; bare 2-fluoroethoxy introduces fluoroacetate toxicity risk). ClinicalTrials.gov queries confirm 0 active ALS direct cGAS or STING inhibitor trials (VENT-03 NCT07260877 CLE/SLE), and modeled 1-compartment bounds (assuming f_u,p=0.10, CL/F=12 L/h, K_p,uu=0.60, p95) require <=1-2 nM biochemical potency under 5x cellular shift (87.3% trough, 91.4% time-averaged occupancy) plus ICH M12 Riluzole CYP1A2 bounds at a 100 mg BID candidate dose (R1 Ki,u >20.0 uM, AUCR<1.25 >4.65-7.23 uM across fm 0.65-0.90, R2 TDI <1.25, and R3 AhR induction >0.80).",
+            "Human cGAS (EALS-053) assay-stratified ChEMBL SAR, patent landscape, trial audit & ICH M12 DDI bounds: Stratifying ChEMBL binding-annotated records removes naive pooling artifacts: primary Lama 2019 (PMID:31113940) measured G140 at 14.0 nM biochemical and 1,700 nM THP-1 cellular (121.4x shift; curated in ChEMBL via the Zhao 2022 review PMID:35635952 onto regioisomer CHEMBL5174318) vs. G150 (CHEMBL4448176: 10.2 nM primary / 10.1 nM ChEMBL echo median and 1,960 nM THP-1, 1.37x enzyme ratio, refuting phantom 857 nM / 84x enzymatic cliffs), whereas Ventus Compound 36 (CHEMBL6142403, PDB 9MDC, Cyr 2024 PMID:39691514) shows an observed 1.88x ratio between 32.0 nM 3h biochemical Kinase-Glo Max luminescence and 60.0 nM 2h cellular THP-1 cGAMP LC-MS (changing both assay system and readout). Eli Lilly WO2024137752A1 azepino-indolones (Sabnis 2024 Patent Highlight PMID:39291029) reach 2.0-8.0 nM biochemical (CHEMBL5620249 carries an -OCH2CN cyanogenic alert; CHEMBL5620136 8.0 nM is non-cyanogenic; 0 ChEMBL THP-1 IC50s; bare 2-fluoroethoxy introduces fluoroacetate toxicity risk). ClinicalTrials.gov queries confirm 0 active ALS direct cGAS or STING inhibitor trials (VENT-03 NCT07260877 CLE/SLE), and modeled 1-compartment bounds (assuming f_u,p=0.10, CL/F=12 L/h, K_p,uu=0.60, p95) require <=1-2 nM biochemical potency under 5x cellular shift (87.3% trough, 91.4% time-averaged occupancy) plus ICH M12 Riluzole CYP1A2 bounds at a 100 mg BID candidate dose (R1 Ki,u >20.0 uM, AUCR<1.25 >4.65-7.23 uM across fm 0.65-0.90, R2 TDI <1.25, and R3 AhR induction >0.80).",
             "Provenance & citation lock: Locked 8 net-new PMIDs (linking Bolger 2026 preprint PMID:41542389 and Peethambaran Mallika 2026 preprint PMID:42779622 to DOIs already cited in ExploreALS alongside Gruijs da Silva 2022, Berry 2013, Arseni 2022, Wilkins 2024, Zhao 2022, and Sabnis 2024) to 1,013 PMIDs, 883 DOIs, and 233 NCTs (0 retractions; 72 core runs across 80 pipelines; 113 Living Research Log entries). All 58 verdicts, tiers, ranks, hurdles, and historical ledgers remain unchanged.",
         ],
     },
@@ -345,6 +359,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-14-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "December 2026 Plasma Proteomics Confounder & Longitudinal Biomarker Watch",
+        "dlt": ["+1 PMID · +2 Preprints", "APOE e4 Confounder", "0 Portfolio Adds"],
+        "htk": "Logged Shvetcov et al. (APOE e4 plasma confounder) plus Pre-fALS and Answer ALS longitudinal SomaScan preprints with cohort-overlap caveats.",
+        "tk": "Logs Shvetcov et al. (PMID:43159808: 44-protein APOE e4 plasma genotype classifier, AUC 0.98 in ALS, elevated in unimpaired carriers) alongside Pre-fALS (OVL_CREATE_BENATAR_PREFALS) and Answer ALS (OVL_ANSWERALS_IPSC) longitudinal SomaScan preprints on Living Watch (0 additions; C/EBPgamma preprint deferred).",
+        "plbl": "Prior Biofluid Lysis & Matrix Caveats Without APOE e4 Plasma Stratification",
+        "sv": [
+            "APOE e4 Systemic Immune Plasma Endophenotype Confounder (PMID:43159808)",
+            "Longitudinal Pre-fALS & Answer ALS SomaScan Preprints (Overlap-Flagged)",
+        ],
+    },
+    "UPD-2026-12-14-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "EU UNITE-ALS Halt, Attribution Precision, Dynamic Verification & JS Parity",
+        "dlt": ["EUCT UNITE-ALS Halt", "A01-A27 Fixes", "JS & Dynamic Checks"],
+        "htk": "Added EU CTIS UNITE-ALS hepatic halt notice, repaired clinical/compound/genetic attributions, made RUN-P4-029/030 checks dynamic, and synced JS sandboxes.",
+        "tk": "Logs the 2026-11-06 9-country EU CTIS temporary enrollment halt for UNITE-ALS (hepatic safety review; 75 enrolled continuing) and AXN-027 NL target N=64, repairs clinical, compound, genetic, and PET attributions across active surfaces, makes RUN-P4-029/030 verification dynamic, removes an orphan DOI alias, and aligns JS biophysical sandboxes.",
+        "plbl": "Prior Compressed Active Summaries, Unlogged EU Halt, Static Flags & Legacy JS",
+        "sv": [
+            "EU CTIS Safety Notices & Clinical/Compound/Genetic Attribution Precision",
+            "Dynamic Verification, Biophysical Sensitivity, Orphan DOI Removal & JS Parity",
+        ],
+    },
     "UPD-2026-12-14-02": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "11 Net-New ALS Trials, 9 Late-2026 Studies & PGAM5 Living Watch",
@@ -362,7 +400,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "shdr": "SARM1 Readiness & Icerguastat Reclassification, KCNQ2 Calibration & gnomAD v4.1.1 Sync",
         "dlt": ["SARM1 → Preclin Mod", "EALS-021 → Tier 4", "72 Genes → gnomAD v4.1.1"],
         "htk": "Decoupled SARM1 T-lock to preclinical Keep Exploratory, moved icerguastat to Tier 4 Watchlist, calibrated KCNQ2 to Joseph 2025, and synced 72 genes to gnomAD v4.1.1.",
-        "tk": "Decouples EALS-030 (SARM1) unproven T-lock chemistry to preclinical Keep Exploratory (Tier 2 #4; stylized 8-protomer MWC schematic), moves EALS-021 (icerguastat) into Tier 4 Watchlist (3 hurdles), calibrates EALS-006 (KCNQ2) to 18.7-20.8% via Joseph 2025, reframes EALS-020 qualitatively, and syncs live gnomAD v4.1.1 across 72 genes.",
+        "tk": "Decouples EALS-030 (SARM1) T-lock chemistry to preclinical Keep Exploratory (Tier 2 #4; 8-protomer MWC schematic), moves EALS-021 to Tier 4 Watchlist (3 hurdles), calibrates EALS-006 (KCNQ2) to 18.7-20.8% pooled (3-rec 12.8-31.0%), reframes EALS-020 qualitatively, and syncs live gnomAD v4.1.1 (59/69 shifts; 72 queried).",
         "plbl": "Prior SARM1 Ph1 Readiness, Icerguastat Drop, Uncalibrated KCNQ2 61.8% & gnomAD v4.1.0 TSVs",
         "sv": [
             "Epistemic Governance & Biophysical Calibration (EALS-030, EALS-021, EALS-006 & EALS-020)",
@@ -1669,13 +1707,13 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     "UPD-2026-11-18-03": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "SARM1 Model Bounds Parallel Bliss Floor, GoF Ceiling, and CD38 Plasma Interference",
-        "dlt": ["Keep · Core Held", "1.0x Bliss Floor", ">90% CD38 Plasma"],
-        "tk": "Mechanistic bounding anchors STMN2+SARM1 synergy at a 1.0x parallel Bliss floor, quantifies a ~30-40% residual NADase ceiling in rare ARM-GoF carriers, and shows ecto-CD38 generates >90-95% of cell-free plasma cADPR. EALS-030 stays Keep · Core with Cys311Ala, GoF exclusion, CD38 counter-screen, and CSF trough PK gates.",
+        "dlt": ["Keep · Core Held", "1.0x Bliss Floor", "CD38 Counter-Screen"],
+        "tk": "Mechanistic bounding anchors STMN2+SARM1 synergy at a 1.0x parallel Bliss floor, quantifies a ~30-40% residual NADase ceiling in rare ARM-GoF carriers, and notes human plasma cADPR source shares remain unmeasured (under a stylized 5-10% SARM1 prior, >90% maps to non-SARM1 sources such as CD38/BST1), mandating enzymatic CD38 counter-screening.",
         "plbl": "Prior Synergy & cADPR Assumptions",
         "sv": [
             "Parallel Bliss Floor vs. MWC Bound: 1.0x SARM1-Independent Floor vs. ~2-7x NMNAT2 Coupling",
             "Rare ARM-GoF Ceiling: ~30-40% Residual NADase Floor at 100x Kd Requires Carrier Exclusion",
-            "Ecto-CD38 Background: >90-95% Plasma cADPR Origin Bars Bulk Plasma Drops as Selective PD",
+            "Ecto-CD38 Sensitivity Prior: Unmeasured Plasma cADPR Shares Mandate Enzymatic CD38 Counter-Screening",
         ],
     },
     "UPD-2026-11-18-02": {

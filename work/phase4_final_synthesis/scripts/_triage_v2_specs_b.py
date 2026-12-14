@@ -90,7 +90,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         "status": "Parked · Washout Window Narrow",
         "tone": "risk",
         "hyp_short": "Lipid kinase inhibitor apilimod (AIT-101) blocks endolysosomal PIKfyve to drive secretory poly(GP) clearance, testing whether intermittent q48h-q72h pulsing avoids continuous vacuolation and axonal injury.",
-        "bluf": "Continuous PIKfyve inhibition causes neuronal ClC-7 osmotic vacuolation and LRRK2-CASM stress (PMID:42900584; PMID:42994990), mirroring exploratory NfL elevations in AIT-101 and safety termination of VRG50635 (NCT06215755). Qualitative PK/PD regimes separate a decoupled osmotic vacuolation window from a narrow or absent window under coupled stress kinetics, requiring an empirical 14-day washout falsification gate.",
+        "bluf": "Continuous PIKfyve inhibition causes neuronal ClC-7 osmotic vacuolation and LRRK2-CASM stress (PMID:42900584; PMID:42994990), alongside exploratory NfL elevations in AIT-101. Comparator VRG50635 (NCT06215755) was terminated for lack of risk-benefit data, with 8/50 treatment-related SAEs reported separately at AAN 2026. Qualitative PK/PD regimes separate a decoupled osmotic vacuolation window from a narrow or absent window under coupled stress kinetics, requiring an empirical 14-day washout falsification gate.",
         "kpis": [
             ("AIT-101 C9 Phase 2a", "-73% CSF poly(GP) · 0 drug SAEs (N=15)"),
             ("AIT-101 Exploratory NfL", "Wk12 plasma +39% · Wk24 OLE CSF +50%"),
@@ -275,21 +275,21 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         "next_short": "",
     },
     "EALS-046": {
-        "status": "Excluded · 3 Negative RCTs (PET >85%)",
+        "status": "Excluded · 3 Negative RCTs (PET Blockade)",
         "tone": "risk",
         "hyp_short": "Astroglial mitochondrial enzyme MAOB generates H2O2 and rises in postmortem ALS tissue, motivating irreversible MAO-B inhibition (rasagiline/selegiline) to curb glial oxidative stress.",
-        "bluf": "Postmortem spatial and cortical MAOB elevation reflects reactive astrogliosis rather than causal neuronal drive. Selective irreversible MAO-B inhibitors achieving PET-confirmed >85-90% brain occupancy failed three double-blind placebo-controlled ALS trials (RAS-ALS N=251, Statland N=80, Lange N=133) plus one open-label study.",
+        "bluf": "Postmortem spatial and cortical MAOB elevation reflects reactive astrogliosis rather than causal neuronal drive. Irreversible MAO-B inhibitors with near-complete relative [11C]-L-deprenyl PET blockade (reduced to white-matter background in N=3 volunteers, PMID:16204711) failed three double-blind ALS RCTs (RAS-ALS N=251, Statland N=80, Lange N=133) plus one open-label study.",
         "kpis": [
             ("RAS-ALS Ph2 (N=251)", "18-mo survival HR=0.91 (p=0.31; NfL null)"),
             ("Additional RCTs", "Statland N=80 & Lange N=133 both null"),
-            ("Human Brain Occupancy", ">85-90% by [11C]-L-deprenyl PET"),
+            ("Human PET Blockade", "Relative tracer block to background (N=3)"),
             ("Biological Mechanism", "Reactive astroglial expansion marker"),
         ],
         "proves_bullets": [
             ("Postmortem Spatial & Homogenate Elevation", "Cervical MN Visium (+1.18, BH=0.0024) and C9-FTD frontal homogenate DIA (+1.16, adj. p=0.028) show elevated MAOB consistent with reactive astrogliosis."),
         ],
         "disproves_bullets": [
-            ("Three Negative Double-Blind RCTs at PET Saturation", "At >85-90% PET brain saturation (PMID:16204711), rasagiline 1 mg/d (RAS-ALS N=251 HR=0.91 p=0.31, null NfL; PMID:29934198), rasagiline 2 mg/d (N=80), selegiline 10 mg/d (N=133), and open-label Mazzini (N=111) all failed."),
+            ("Three Negative Double-Blind RCTs After PET Target Blockade", "In N=3 healthy volunteers, clinical MAO-B doses showed near-complete relative [11C]-L-deprenyl PET blockade, though absolute residual uptake was unquantified (PMID:16204711). Yet rasagiline 1 mg/d (RAS-ALS N=251 HR=0.91 p=0.31, null NfL; PMID:29934198), rasagiline 2 mg/d (N=80), selegiline 10 mg/d (N=133), and open-label Mazzini (N=111) all failed."),
             ("Low & Discordant Glia-Free Neuronal Signal", "Glia-free cortical excitatory snRNA is discordant (Pineda -0.51, FDR=0.16 vs Edinburgh +0.21), confirming enzymatic MAOB blockade does not modify ALS progression."),
         ],
         "next_short": "",

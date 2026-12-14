@@ -1,6 +1,6 @@
-# ExploreALS v2.12.0 Registry & Provenance Lock Schemas
+# ExploreALS v2.12.1 Registry & Provenance Lock Schemas
 
-`ExploreALS v2.12.0` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
+`ExploreALS v2.12.1` stores its relational data across **`21` normalized, schema-verified CSV ledgers** under `registries/` and **`2` deterministic JSON lock manifests** (`dataset_files_lock.json` and `verified_citations_lock.json`) shipped under `schemas/`, validated end-to-end by `scripts/verify_explore_als.py`.
 
 ## 1. `registries/candidate_intake_ledger.csv`
 Tracks all `33` published clinical, Mendelian/GWAS, and neuropathological ALS programs across two intake cohorts:
@@ -41,7 +41,7 @@ Stores `170` atomic, header-resolved quantitative, structural, and bibliographic
 `evidence_id,carbon_id,subnode_id,analysis_run_id,source_type,source_id_or_locator,cohort_and_stratum,assay_and_contrast,effect_direction,effect_estimate,p_value,fdr_or_adjusted_p,sample_size_n,epistemic_weight,notes`
 
 ## 6. `registries/analysis_runs.csv`
-Logs all `75` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-029`, plus `RUN-P4-001` and `RUN-P4-002`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `83`-pipeline Replication Workbench).
+Logs all `76` core computational, genomic, structural, and statistical analysis runs (`CAR-RUN-000` through `RUN-P4-030`, plus `RUN-P4-001` and `RUN-P4-002`, paired with the `8` single-command Flagship Monograph reproducers in the Explorer's `84`-pipeline Replication Workbench).
 
 **Columns:**
 `analysis_run_id,phase_batch,script_relpath,output_artifacts,datasets_used,tools_and_skills_used,reproduced_verified,run_timestamp_utc,summary`
@@ -61,7 +61,7 @@ Exhaustive human spliced-transcriptome (`GENCODE v46` transcripts, exon-exon jun
 ## 9. `registries/phase3_execution_readiness.csv`
 Scientific actionability & experimental-gate staging (separating causal human genetics/pathology anchor strength from clinical `TRL` readiness), atomic 1-domain-per-token hurdle decomposition, sequential single-to-multiplex IND staging, empirical (`MEASURED_*`) vs. modeled-estimate (`COARSE_PRIOR_ONLY:*`) separation, and backup-modality symmetry across the `17` non-dropped curated survivors (`4 KEEP_CORE` + `13 KEEP_EXPLORATORY_UNPROVEN`).
 
-> **Frozen Historical Stage Ledgers vs. Active Canonical Views:** Foundational intake, screening, and stage-snapshot ledgers (`candidate_intake_ledger.csv`, `subnode_dissection.csv`, `candidate_decisions.csv`, `evidence_ledger.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3_execution_readiness.csv`, `phase3b_denovo_candidates.csv`, `phase3b_denovo_sso_intervals.csv`, `phase3b_denovo_evidence.csv`, `living_evidence_candidates.csv`, `living_evidence_candidate_evidence.csv`, and `cohort_overlap_map.csv`) are preserved as frozen stage-specific provenance snapshots (superseded historical verdicts, tiers, or `gnomAD v4.1.0` flat-TSV numbers remain archival audit history). Prospective governance, live `gnomAD v4.1.1` constraint, clinical-trial, and living-evidence updates are compiled deterministically into the active canonical ledgers: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `clinical_trials_ledger.csv`, `analysis_runs.csv`, and `living_evidence_updates.csv`.
+> **Frozen Historical Stage Ledgers vs. Active Canonical Views:** Foundational intake, screening, and stage-snapshot ledgers (`candidate_intake_ledger.csv`, `subnode_dissection.csv`, `candidate_decisions.csv`, `evidence_ledger.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3_execution_readiness.csv`, `phase3b_denovo_candidates.csv`, `phase3b_denovo_sso_intervals.csv`, `phase3b_denovo_evidence.csv`, `living_evidence_candidates.csv`, `living_evidence_candidate_evidence.csv`, and `cohort_overlap_map.csv`) are preserved as frozen stage-specific provenance snapshots (superseded historical verdicts, tiers, or `gnomAD v4.1.0` flat-TSV numbers remain archival audit history). Prospective governance, live `gnomAD v4.1.1` constraint, exact statistical contrast provenance, dataset-manifest metadata, clinical-trial, and living-evidence updates are maintained deterministically in the active canonical ledgers: `phase4_unified_portfolio.csv`, `phase4_unified_cis_intervals.csv`, `statistical_models_and_contrasts.csv`, `datasets_manifest.csv`, `clinical_trials_ledger.csv`, `analysis_runs.csv`, and `living_evidence_updates.csv`.
 
 **Columns:**
 `priority_rank_overall,candidate_id,gene_or_drug,primary_modality_specific,phase2_decision_tier,epistemic_state,clinical_readiness_trl,next_gate_experimental_class,primary_evidence_basis,model_prior_dependency,unsolved_hurdle_count,unsolved_hurdles_structured,regulatory_ind_staging,phase3a_safety_or_generalization_gate,backup_modality,backup_class_warning,backup_delivery_pk_hurdle,backup_lost_target,scientific_actionability_tier,analysis_run_id`
@@ -109,7 +109,7 @@ Explicit participant-sharing and nested-sampling matrix across all `19` empirica
 `overlap_group_id,cluster_name,datasets_involved,overlap_mechanism,donor_accounting_and_anti_pseudoreplication_rule,canonical_model_formula`
 
 ## 17. `registries/living_evidence_updates.csv`
-Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`118` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
+Chronological living-evidence, clinical-trial readout, and structural/genomic model-revision ledger (`120` rows: `UPD-*`), tracking explicit before/after revisions (`prior_state_or_assumption` vs `new_evidence_or_revision`), portfolio & gate consequences, verified primary identifiers, and reproducible verification anchors. Releases `>= v2.5.0` enforce atomic single-topic bounds (`headline <= 14 words`, `decision_impact <= 50 words`, `new_evidence_or_revision <= 260 words`, `<= 2` sub-points).
 
 **Columns:**
 `update_id,date_iso,release_tag,update_category,affected_ids,decision_impact,headline,prior_state_or_assumption,new_evidence_or_revision,portfolio_and_gate_consequence,primary_sources,verification_anchor`
