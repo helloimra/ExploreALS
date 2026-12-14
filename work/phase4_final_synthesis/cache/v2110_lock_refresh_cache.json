@@ -1,0 +1,147 @@
+{
+  "PMID:41061670": {
+    "pmid": "41061670",
+    "doi": "10.1093/brain/awaf380",
+    "pmcid": "PMC13140536",
+    "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+    "first_author": "James RE",
+    "senior_author": "Gilbert TM",
+    "journal": "Brain",
+    "pubdate": "2026 May 05",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41986736": {
+    "pmid": "41986736",
+    "doi": "10.1038/s41591-026-04341-6",
+    "pmcid": "PMC13279261",
+    "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+    "first_author": "Honey MIJ",
+    "senior_author": "Teunissen CE",
+    "journal": "Nat Med",
+    "pubdate": "2026 Jun",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42096556": {
+    "pmid": "42096556",
+    "doi": "10.1126/science.adv3301",
+    "pmcid": "PMC13155378",
+    "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+    "first_author": "Copley KE",
+    "senior_author": "Shorter J",
+    "journal": "Science",
+    "pubdate": "2026 May 07",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42335888": {
+    "pmid": "42335888",
+    "doi": "10.1016/j.cell.2026.05.047",
+    "pmcid": "PMC13446465",
+    "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+    "first_author": "Gautier O",
+    "senior_author": "Gitler AD",
+    "journal": "Cell",
+    "pubdate": "2026 Aug 06",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42420559": {
+    "pmid": "42420559",
+    "doi": "10.1038/s41593-026-02348-3",
+    "pmcid": "PMC13433257",
+    "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+    "first_author": "Compagnion AC",
+    "senior_author": "Paolicelli RC",
+    "journal": "Nat Neurosci",
+    "pubdate": "2026 Aug",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42458007": {
+    "pmid": "42458007",
+    "doi": "10.1038/s41591-026-04491-7",
+    "pmcid": "PMC13375534",
+    "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+    "first_author": "Chen W",
+    "senior_author": "Wang Y",
+    "journal": "Nat Med",
+    "pubdate": "2026 Jul",
+    "publication_types": [
+      "Journal Article",
+      "Clinical Trial, Phase I"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42803299": {
+    "pmid": "42803299",
+    "doi": "10.1093/brain/awag334",
+    "pmcid": "",
+    "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+    "first_author": "Shirakawa T",
+    "senior_author": "Tamura M",
+    "journal": "Brain",
+    "pubdate": "2026 Sep 28",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:43155131": {
+    "pmid": "43155131",
+    "doi": "10.1038/s41593-026-02524-5",
+    "pmcid": "",
+    "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+    "first_author": "Pal K",
+    "senior_author": "Patani R",
+    "journal": "Nat Neurosci",
+    "pubdate": "2026 Dec 08",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

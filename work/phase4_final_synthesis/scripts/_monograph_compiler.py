@@ -57,7 +57,7 @@ def compile_monograph_bundle(
         r.get("accession_id") or legacy_to_accession(r["portfolio_id"])
         for r in port_rows
         if r["scientific_actionability_tier"] in {"TIER_1_ACTIONABLE_NOW", "TIER_2_FOCUSED_GATE_FIRST"}
-        or (r.get("accession_id") or legacy_to_accession(r["portfolio_id"])) in {"EALS-007", "EALS-037"}
+        or (r.get("accession_id") or legacy_to_accession(r["portfolio_id"])) in {"EALS-007", "EALS-034", "EALS-037"}
     }
     assert set(mono_map) == exp_pilot, f"Monograph IDs {set(mono_map)} != Expected 8 Monographs {exp_pilot}"
     for cid, spec in mono_map.items():
@@ -121,17 +121,30 @@ def write_standalone_monographs(
     mono_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     port_by_id = {r["id"]: r for r in js_port}
-    pilot_ids = ["EALS-001", "EALS-002", "EALS-006", "EALS-030", "EALS-031", "EALS-034", "EALS-007", "EALS-037"]
+    pilot_ids = ["EALS-001", "EALS-030", "EALS-002", "EALS-006", "EALS-031", "EALS-007", "EALS-034", "EALS-037"]
     keep_stems = set(pilot_ids)
     for stale_fp in mono_dir.glob("*.html"):
         if stale_fp.stem not in keep_stems:
             stale_fp.unlink()
-    standalone_ev_ids = sorted(set(pilot_ids) | {rel for k in pilot_ids for rel in mono_map[k]["related"]})
 
     for idx, cid in enumerate(pilot_ids):
         r = port_by_id[cid]
         prev_cid = pilot_ids[(idx - 1) % len(pilot_ids)]
         next_cid = pilot_ids[(idx + 1) % len(pilot_ids)]
+        slim_mono = {cid: mono_map[cid], **{k: 1 for k in pilot_ids if k != cid}}
+        slim_ev = {cid: ev_by_id.get(cid, [])}
+        slim_sum = {
+            cid: js_sum[cid],
+            **{
+                k: {
+                    "sub": str(v.get("sub", "")),
+                    "edge_text": str(v.get("edge_text", "")),
+                    "verdict": str(v.get("verdict", ""))[:220],
+                }
+                for k, v in js_sum.items()
+                if k != cid
+            },
+        }
         page = "\n".join([
             "<!DOCTYPE html>",
             f"<!-- {sha_stamp} -->",
@@ -143,7 +156,7 @@ def write_standalone_monographs(
             '  <a href="#main-content" class="sr-skip">Skip to main content</a>',
             '  <div class="max-w-[1440px] mx-auto pb-4">',
             '    <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
-            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.10.4 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
+            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.11.0 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
             f'      <div class="flex flex-wrap items-center gap-3"><a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication/cand/{cid}" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><a id="explorer-back-link" href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/{cid}" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full {len(js_port)}-Hypothesis Explorer</a></div>',
             "    </header>",
             '    <main id="main-content" tabindex="-1">',
@@ -159,7 +172,7 @@ def write_standalone_monographs(
             f'        <div class="flex items-center justify-between"><span class="font-semibold text-xs">Candidate Directory</span><span id="d-nav-count" role="status" aria-live="polite" class="font-mono tabular-nums text-xs text-[var(--muted-foreground)]">{len(js_port)} / {len(js_port)}</span></div>',
             f'        <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph ({len(pilot_ids)}) &middot; Triage Dossier ({len(js_port) - len(pilot_ids)})</div>',
             '        <label for="d-search" class="sr-only">Search candidate directory</label>',
-            f'        <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Jump: EALS-006, KCNQ2, #{port_by_id["EALS-006"]["rk"]}..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />',
+            '        <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID, gene, drug..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />',
             '        <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>',
             '        <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>',
             '        <div id="d-nav" class="space-y-0.5 flex-1 min-h-0 max-h-[68vh] overflow-y-auto pr-0.5"></div>',
@@ -187,9 +200,9 @@ def write_standalone_monographs(
             "  <script>",
             f"const DATA_PORT = {_safe_json(js_port)};",
             f"const DATA_CIS = {_safe_json(js_cis)};",
-            f"const DATA_MONOGRAPHS = {_safe_json({k: mono_map[k] for k in pilot_ids})};",
-            f"const DATA_EV = {_safe_json({k: ev_by_id[k] for k in standalone_ev_ids})};",
-            f"const DATA_SUM = {_safe_json(js_sum)};",
+            f"const DATA_MONOGRAPHS = {_safe_json(slim_mono)};",
+            f"const DATA_EV = {_safe_json(slim_ev)};",
+            f"const DATA_SUM = {_safe_json(slim_sum)};",
             f"const DATA_LENSES = {_safe_json(js_lenses)};",
             'function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}',
             'function decBadge(d, id="", epi=""){if(d==="KEEP_CORE")return \'<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Causal human ALS genetics and/or human TDP-43 pathology + functional rescue">Keep &middot; Core</span>\';if(d==="KEEP_EXPLORATORY_UNPROVEN")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="Untested preclinical/biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory</span>\';if(d==="RECLASSIFY_BENCHMARK_OR_BIOMARKER"){if(id==="EALS-013"||id==="EALS-032")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical ALS standard-of-care &amp; in vitro screen calibration benchmark">SOC Benchmark</span>\';if(id==="EALS-003")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established human physiological Kv7.2/7.3 pharmacodynamic reference (commercially withdrawn drug)">Clinical PD Reference</span>\';if(id==="EALS-017")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation candidate CSF biomarker panel (rs3831317-genotyped; individual symptomatic associations)">Candidate CSF Panel</span>\';if(epi==="CANDIDATE_BIOMARKER"||id==="EALS-043"||id==="EALS-044"||id==="EALS-045")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation untargeted CSF proteomic candidate marker requiring targeted PRM / immunoassay bridging">Candidate CSF Marker</span>\';return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical benchmark or fluid staging biomarker">Benchmark</span>\';}if(epi==="DEPRIORITIZED_TESTED_REGIMEN")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-dashed border-[var(--error)] text-xs whitespace-nowrap" title="Tested regimen deprioritized based on negative biomarker, combination, or sensitivity outcomes and exposure margins (distinct from target falsification)">Drop &middot; Deprioritized</span>\';return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Falsified</span>\';}',

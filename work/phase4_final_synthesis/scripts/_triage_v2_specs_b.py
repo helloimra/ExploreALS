@@ -179,7 +179,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         "kpis": [
             ("Phase 3 RCT (N=513)", "ALSFRS-R p=0.237 · OS HR=0.90 (p=0.415)"),
             ("Biliary Toxicity", "62% AEs · 12.1% SAEs vs 0% placebo"),
-            ("Human CSF vs EAAT2", "2-6 uM CSF vs >10 uM ChEMBL EC50"),
+            ("Human CSF vs EAAT2", "2-6 uM CSF vs >10 uM 5-min MDCK"),
             ("ALS SLC1A2 mRNA", "Regional (cervical astrocyte -1.75; M1 null)"),
         ],
         "proves_bullets": [
@@ -188,7 +188,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Definitive Phase 3 Futility & Biliary SAEs", "Stage 3 RCT NCT00349622 (N=513 analyzed at 4 g/d IV + ursodiol; PMID:25297012) halted early for futility on ALSFRS-R (+0.09 pts/mo, p=0.237) and survival (HR=0.90, p=0.415) with 12.1% vs 0% biliary SAEs."),
-            ("Weak Human Potency & Regional SLC1A2 Deficit", "Human EAAT2 transcriptional potency exceeds 10 uM, astrocyte-free Bye 2025 motor-neuron survival was null (+0.27d, p=0.257), and SLC1A2 loss is regional (-1.75 log2 inside reactive cervical astrogliosis vs. null M1/BA44/BA46, lumbar astrocytes, and bulk NYGC cord)."),
+            ("No Acute EAAT2 Activation & Regional SLC1A2 Deficit", "Acute catalytic human EAAT2 activation is absent (EC50 > 10 uM in 5-min MDCK reuptake assay CHEMBL5130945, PMID:36262387; distinct from 24-72 h NF-kB astrocyte transcription, PMID:18326497). Astrocyte-free Bye 2025 motor-neuron survival was null (+0.27d, p=0.257), and SLC1A2 loss is regional (-1.75 log2 in cervical reactive astrogliosis vs. null M1/BA44/BA46, lumbar astrocytes, and bulk NYGC cord)."),
         ],
         "next_short": "",
     },
@@ -330,7 +330,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Severe Oral Plasma/CNS Gap & Disputed Biochemistry", "High oral clearance (CL/F 580-1,388 L/h) yields 35-61 nM total plasma (modeled 5-20 nM unbound brain vs 1-5 uM GluN2B/PHB2 activity), while reconstituted assays refute direct PPP1R15A inhibition (PMID:28447936)."),
-            ("Null Phase 2 Biomarkers, Falls & Cardiac Arrests", "Bulbar Phase 2 NCT05508074 (N=51) showed flat GDF15, null ALSFRS-R (p=0.923) and NfL (p=0.609), significantly elevated falls (8/34 vs 0/17, p=0.041), and 2/34 possibly drug-related cardiac fatal TEAEs (p=0.547)."),
+            ("Null Phase 2 Biomarkers, Falls & Sudden Deaths", "Bulbar Phase 2 TRIALS (NCT05508074, N=51; Brain Dec 2026 PMID:43152665) showed flat GDF15, null ITT ALSFRS-R (p=0.923), and null NfL (p=0.609). Treatment showed elevated falls (8/34 vs 0/17, p=0.041) and 5/34 vs 2/17 deaths including 2 unexplained sudden deaths prompting cardiac monitoring."),
         ],
         "next_short": "",
     },

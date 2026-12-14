@@ -1,0 +1,418 @@
+{
+  "captured_for_release": "v2.10.5",
+  "chembl_ceftriaxone_eaat2": {
+    "total_count": 1,
+    "activities": [
+      {
+        "activity_id": 24786547,
+        "assay_chembl_id": "CHEMBL5130945",
+        "assay_description": "Activation of human EAAT2 overexpressed in MDCK cells assessed as glutamate reuptake incubated for 5 mins by LCMS assay",
+        "document_chembl_id": "CHEMBL5126643",
+        "standard_type": "EC50",
+        "standard_relation": ">",
+        "standard_value": 10000.0,
+        "standard_units": "nM"
+      }
+    ],
+    "document": {
+      "pubmed_id": "36262387",
+      "doi": "10.1021/acsmedchemlett.2c00304",
+      "journal": "ACS Med Chem Lett",
+      "year": 2022,
+      "title": "Design and Characterization of Novel Small Molecule Activators of Excitatory Amino Acid Transporter 2."
+    }
+  },
+  "gnomad_ot_15_genes": {
+    "SCFD1": {
+      "ensembl_gene_id": "ENSG00000092108",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 103.22000122070312,
+        "obs": 37,
+        "score": 0.9957600235939026,
+        "oe": 0.35844001173973083,
+        "oeUpper": 0.47154998779296875,
+        "oeLower": 0.27570998668670654
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.3584415741458559,
+        "oe_lof_upper": 0.4715491225309076,
+        "pli": 0.9957644896627205,
+        "obs_lof": 37,
+        "exp_lof": 103.22463315860809
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.1120115942156124,
+        "oe_lof_upper": 0.236,
+        "pli": 0.9996178184862244,
+        "obs_lof": 5,
+        "exp_lof": 44.63823620236529
+      }
+    },
+    "G2E3": {
+      "ensembl_gene_id": "ENSG00000092140",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 92.83499908447266,
+        "obs": 35,
+        "score": 0.9387500286102295,
+        "oe": 0.3770099878311157,
+        "oeUpper": 0.49985000491142273,
+        "oeLower": 0.28793999552726746
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.37701166564481753,
+        "oe_lof_upper": 0.49985429432500034,
+        "pli": 0.9387470658448096,
+        "obs_lof": 35,
+        "exp_lof": 92.83532365010021
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.16751182813504953,
+        "oe_lof_upper": 0.315,
+        "pli": 0.9708324759748966,
+        "obs_lof": 7,
+        "exp_lof": 41.78809387929632
+      }
+    },
+    "SEC22B": {
+      "ensembl_gene_id": "ENSG00000265808",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 31.368999481201172,
+        "obs": 10,
+        "score": 0.9387199878692627,
+        "oe": 0.3187899887561798,
+        "oeUpper": 0.5407400131225586,
+        "oeLower": 0.19665999710559845
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.3187908709809545,
+        "oe_lof_upper": 0.5407400643925684,
+        "pli": 0.9387248302790394,
+        "obs_lof": 10,
+        "exp_lof": 31.368526862858097
+      },
+      "gnomad_v211_grch37": null
+    },
+    "STX5": {
+      "ensembl_gene_id": "ENSG00000162236",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 42.89899826049805,
+        "obs": 15,
+        "score": 0.9128699898719788,
+        "oe": 0.3496600091457367,
+        "oeUpper": 0.5383999943733215,
+        "oeLower": 0.2339400053024292
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.3496564682748092,
+        "oe_lof_upper": 0.5384040546143516,
+        "pli": 0.9128702725990445,
+        "obs_lof": 15,
+        "exp_lof": 42.89924929462735
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.1556627724542381,
+        "oe_lof_upper": 0.402,
+        "pli": 0.8429655915438583,
+        "obs_lof": 3,
+        "exp_lof": 19.272430734085397
+      }
+    },
+    "GOSR1": {
+      "ensembl_gene_id": "ENSG00000108587",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 35.54100036621094,
+        "obs": 21,
+        "score": 0.00016728999617043883,
+        "oe": 0.5908700227737427,
+        "oeUpper": 0.8508700132369995,
+        "oeLower": 0.41905999183654785
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.5908737782911608,
+        "oe_lof_upper": 0.8508707135548644,
+        "pli": 0.0001672884145359284,
+        "obs_lof": 21,
+        "exp_lof": 35.54058543727079
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.3052541853384213,
+        "oe_lof_upper": 0.642,
+        "pli": 0.06282347880713639,
+        "obs_lof": 5,
+        "exp_lof": 16.37979179370376
+      }
+    },
+    "NSF": {
+      "ensembl_gene_id": "ENSG00000073969",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 50.28099822998047,
+        "obs": 14,
+        "score": 0.9993000030517578,
+        "oe": 0.2784300148487091,
+        "oeUpper": 0.4352799952030182,
+        "oeLower": 0.18388999998569489
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.27843462769675137,
+        "oe_lof_upper": 0.4352825397671756,
+        "pli": 0.9992972384149372,
+        "obs_lof": 14,
+        "exp_lof": 50.28110230329424
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.3214554965242535,
+        "oe_lof_upper": 0.604,
+        "pli": 0.018338475215865097,
+        "obs_lof": 7,
+        "exp_lof": 21.775953672242956
+      }
+    },
+    "GDI2": {
+      "ensembl_gene_id": "ENSG00000057608",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 54.159000396728516,
+        "obs": 22,
+        "score": 0.34973999857902527,
+        "oe": 0.4062100052833557,
+        "oeUpper": 0.5800399780273438,
+        "oeLower": 0.29023998975753784
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.40620825558038615,
+        "oe_lof_upper": 0.5800434205930892,
+        "pli": 0.3497446991244947,
+        "obs_lof": 22,
+        "exp_lof": 54.159411330935725
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.16798115687428034,
+        "oe_lof_upper": 0.384,
+        "pli": 0.8493301633133327,
+        "obs_lof": 4,
+        "exp_lof": 23.81219462010052
+      }
+    },
+    "C1QA": {
+      "ensembl_gene_id": "ENSG00000173372",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 6.894599914550781,
+        "obs": 3,
+        "score": 0.2708300054073334,
+        "oe": 0.43511998653411865,
+        "oeUpper": 1.1246000528335571,
+        "oeLower": 0.198170006275177
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.435121967684445,
+        "oe_lof_upper": 1.1245954283944763,
+        "pli": 0.27083035576009684,
+        "obs_lof": 3,
+        "exp_lof": 6.894618573189647
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.5490222390051516,
+        "oe_lof_upper": 1.153,
+        "pli": 0.003820365688910046,
+        "obs_lof": 5,
+        "exp_lof": 9.107099211609686
+      }
+    },
+    "C1QB": {
+      "ensembl_gene_id": "ENSG00000173369",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 4.631899833679199,
+        "obs": 2,
+        "score": 0.2836799919605255,
+        "oe": 0.43178999423980713,
+        "oeUpper": 1.3592000007629395,
+        "oeLower": 0.17653000354766846
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.4317884531415781,
+        "oe_lof_upper": 1.3592254946433597,
+        "pli": 0.2836813959517135,
+        "obs_lof": 2,
+        "exp_lof": 4.631897832025222
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.33220014791074565,
+        "oe_lof_upper": 1.044,
+        "pli": 0.15391786286663336,
+        "obs_lof": 2,
+        "exp_lof": 6.020466916039282
+      }
+    },
+    "C1QC": {
+      "ensembl_gene_id": "ENSG00000159189",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 5.894999980926514,
+        "obs": 4,
+        "score": 0.05756799876689911,
+        "oe": 0.6785500049591064,
+        "oeUpper": 1.5528000593185425,
+        "oeLower": 0.33421000838279724
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.6785455353378583,
+        "oe_lof_upper": 1.552769867038766,
+        "pli": 0.05756775615875577,
+        "obs_lof": 4,
+        "exp_lof": 5.8949617847066635
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.4238686401574738,
+        "oe_lof_upper": 1.094,
+        "pli": 0.04859073784098128,
+        "obs_lof": 3,
+        "exp_lof": 7.077664436051352
+      }
+    },
+    "CHMP7": {
+      "ensembl_gene_id": "ENSG00000147457",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 53.722999572753906,
+        "obs": 15,
+        "score": 0.9995700120925903,
+        "oe": 0.27921000123023987,
+        "oeUpper": 0.4299300014972687,
+        "oeLower": 0.18681000173091888
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.2792081975280106,
+        "oe_lof_upper": 0.4299271978932698,
+        "pli": 0.9995696933328534,
+        "obs_lof": 15,
+        "exp_lof": 53.723351007612074
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.16591023460823165,
+        "oe_lof_upper": 0.38,
+        "pli": 0.8630107107588354,
+        "obs_lof": 4,
+        "exp_lof": 24.10942284208873
+      }
+    },
+    "CHMP2B": {
+      "ensembl_gene_id": "ENSG00000083937",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 29.819000244140625,
+        "obs": 22,
+        "score": 2.6220000108878594e-06,
+        "oe": 0.7378000020980835,
+        "oeUpper": 1.0535000562667847,
+        "oeLower": 0.5271700024604797
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.7377959078013486,
+        "oe_lof_upper": 1.0535326551874777,
+        "pli": 2.6219977755890756e-06,
+        "obs_lof": 22,
+        "exp_lof": 29.81854435267957
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.7167537504808408,
+        "oe_lof_upper": 1.216,
+        "pli": 4.620278113369692e-06,
+        "obs_lof": 10,
+        "exp_lof": 13.951793057645542
+      }
+    },
+    "FBXL5": {
+      "ensembl_gene_id": "ENSG00000118564",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 78.29499816894531,
+        "obs": 26,
+        "score": 0.998520016670227,
+        "oe": 0.33208000659942627,
+        "oeUpper": 0.46077999472618103,
+        "oeLower": 0.24341000616550446
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.3320769534926776,
+        "oe_lof_upper": 0.46077731172007,
+        "pli": 0.9985226592221241,
+        "obs_lof": 26,
+        "exp_lof": 78.29510517529278
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.09309681525342571,
+        "oe_lof_upper": 0.241,
+        "pli": 0.9985353646582766,
+        "obs_lof": 3,
+        "exp_lof": 32.22451801206603
+      }
+    },
+    "IREB2": {
+      "ensembl_gene_id": "ENSG00000136381",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 118.80999755859375,
+        "obs": 39,
+        "score": 0.9999799728393555,
+        "oe": 0.328249990940094,
+        "oeUpper": 0.428739994764328,
+        "oeLower": 0.25415000319480896
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.3282483761495596,
+        "oe_lof_upper": 0.42874066528366256,
+        "pli": 0.999979283184502,
+        "obs_lof": 39,
+        "exp_lof": 118.81246895256675
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.1131786120662095,
+        "oe_lof_upper": 0.223,
+        "pli": 0.999913260052871,
+        "obs_lof": 6,
+        "exp_lof": 53.013549914271785
+      }
+    },
+    "KCNQ2": {
+      "ensembl_gene_id": "ENSG00000075043",
+      "open_targets_v4_lof": {
+        "constraintType": "lof",
+        "exp": 84.82599639892578,
+        "obs": 14,
+        "score": 1,
+        "oe": 0.1650400012731552,
+        "oeUpper": 0.2580200135707855,
+        "oeLower": 0.10899999737739563
+      },
+      "gnomad_v411_grch38": {
+        "oe_lof": 0.1650437842672,
+        "oe_lof_upper": 0.2580163185265008,
+        "pli": 0.9999999999770498,
+        "obs_lof": 14,
+        "exp_lof": 84.82597549589931
+      },
+      "gnomad_v211_grch37": {
+        "oe_lof": 0.050283862594082525,
+        "oe_lof_upper": 0.158,
+        "pli": 0.9999832542969692,
+        "obs_lof": 2,
+        "exp_lof": 39.77419189422737
+      }
+    }
+  },
+  "pubmed_43152665_icerguastat": {
+    "pmid": "43152665",
+    "journal": "Brain",
+    "pubdate": "2026-Dec-08",
+    "title": "Icerguastat in bulbar-onset amyotrophic lateral sclerosis: an exploratory phase 2 study of safety and biomarkers.",
+    "abstract": "Treatment combining Riluzole and IFB-088 in bulbar Amyotrophic Lateral Sclerosis ((TRIALS); NCT05508074) was an international randomized, double-blind, placebo-controlled phase 2 study in patients with probable or definite bulbar-onset ALS on riluzole (100\u2005mg/day) to test the safety and tolerability of icerguastat, a molecule targeting stress and proteostasis pathways implicated in ALS. Participants were randomized 2:1 to icerguastat (50\u2005mg/day) or placebo for 6 months. Main inclusion criteria were symptom onset \u226418 months, slow vital capacity (sVC) >60%, and Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised (ALSFRS-R) score \u226536. Main exclusion criteria were non-progressing (<0.1) or fast-progressing (>1.2 point/month) disease and non-invasive ventilation or tracheotomy. Secondary outcomes included pharmacokinetics, plasma and urine biomarkers, and efficacy. Fifty-one patients were enrolled between December 2022 and January 2024, and 41 were available for 6-month analysis. At baseline, patients assigned to icerguastat showed lower ALSFRS-R scores, higher progression rate and higher plasma neurofilament light chain (NfL) levels, suggesting a less favourable disease profile. Seven deaths occurred during the study observation period, 5 among 34 patients assigned to icerguastat (14.7%) and 2 among 17 assigned to placebo (11.8%). Five deaths were attributed to ALS progression with respiratory failure or complication. Two icerguastat-treated patients experienced unexplained sudden deaths. No definitive cause of death was established. In one patient, concomitant amphotericin B, tramadol and escitalopram shortly before death represented a potential contributor to arrhythmic risk. These events remain an unresolved safety signal. Following the second death, additional cardiac monitoring was introduced, because a treatment-related risk could not be excluded. At least one adverse event was reported in 25/34 patients receiving icerguastat (73.5%) and 10/17 receiving placebo (58.8%), whereas the proportion of patients experiencing at least one serious adverse event was identical in both groups (23.5%; 8/34 versus 4/17). Gastrointestinal disorders were reported in 12/34 patients receiving icerguastat (35.3%) and 2/17 receiving placebo (11.8%), while the proportion of patients experiencing infections was slightly lower in the icerguastat arm (8/34; 23.5%) than in the placebo arm (5/17; 29.4%). As this trial was not powered to demonstrate clinical efficacy, analyses of secondary clinical outcomes were exploratory. The pre-specified intention-to-treat analysis of ALSFRS-R did not show statistically significant differences between groups. Post hoc analyses, prompted by baseline imbalance showed an isolated difference in respiratory subscore in the per-protocol population, which remains a hypothesis-generating observation that cannot establish a definite functional benefit. Exploratory biomarker analyses identified between-arm relative change of plasma TGF-\u03b21, urinary p75 extracelllular domain (p75ECD)/creatinine and extracellular vesicle-associated DNAJC7. These findings provide a coherent exploratory pharmacodynamic profile that warrant confirmation in larger, adequately powered and prospectively monitored trials."
+  }
+}

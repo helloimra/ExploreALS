@@ -218,7 +218,7 @@ def portfolio_sort_key(
     ev_ord = EVIDENCE_BASIS_ORDER.get(row["primary_evidence_basis"], 99)
     acc = row.get("accession_id") or legacy_to_accession(row["portfolio_id"])
     if t_ord <= 5:
-        return (t_ord, is_non_core, h_cnt, ev_ord, acc)
+        return (t_ord, is_non_core, ev_ord, h_cnt, acc)
     if t_ord == 6:
         bm_ord = 0 if row["epistemic_state"] == "ESTABLISHED_BENCHMARK" else 1
         return (t_ord, bm_ord, h_cnt, ev_ord, acc)

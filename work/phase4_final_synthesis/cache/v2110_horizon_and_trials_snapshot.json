@@ -1,0 +1,167 @@
+{
+  "captured_for_release": "v2.11.0",
+  "horizon_papers": {
+    "41061670": {
+      "pmid": "41061670",
+      "journal": "Brain",
+      "pubdate": "2026-May-05",
+      "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "abstract": "Dysregulated proteostasis and intracellular transport contribute to neurodegeneration. Histone deacetylase 6 (HDAC6), a therapeutic target of interest for neurodegenerative diseases, acts at a nexus modulating both proteostasis and intracellular transport. Inhibition of HDAC6 deacetylase activity promotes autophagic clearance of protein aggregates and increases \u03b1-tubulin acetylation, thereby enhancing microtubule resiliency and motor protein-microtubule binding, which facilitates intracellular transport and, subsequently, proteostasis. Despite these benefits, advancement of HDAC6 inhibitor therapeutics for neurodegenerative disease has been hindered by inadequate selectivity and CNS-penetrance of first-generation compounds. Here, we characterize a next-generation small molecule HDAC6 inhibitor, EKZ-438, in preclinical models of amyotrophic lateral sclerosis and frontotemporal dementia. We present the pharmacological properties of EKZ-438, which demonstrate high selectivity for HDAC6 (>8500-fold selectivity for HDAC6 versus all other HDAC6 paralogues), low nanomolar potency (12\u2005nM) for HDAC6, and importantly, CNS-penetrance (unbound brain-to-plasma partition coefficient [Kp,uu,brain] \u2265 0.55) and high oral bioavailability (fraction of dose absorbed [F%] = 70). In complementary preclinical in vitro and in vivo immunolabelling and live imaging studies we tested the hypothesis that selective inhibition of HDAC6 deacetylase activity is sufficient to improve pathophysiological proteostasis and intracellular transport deficits in animal models of familial and sporadic amyotrophic lateral sclerosis and frontotemporal dementia. Notably, we extended these findings to human induced pluripotent stem cell-derived neuronal cellular models, supporting the relevance of our findings to human disease. EKZ-438 treatment rescued superoxide dismutase 1 (SOD1) (q < 0.0001) and transactive response DNA binding protein 43 kDa (TDP-43) (q < 0.001) proteostasis defects following an excitotoxic glutamate challenge, and increased survival of SOD1G93A and wild-type motor neurons by 59% (q < 0.0001) and 37% (q < 0.01), respectively, demonstrating in vitro neuroprotection. In SOD1G93A mice, EKZ-438 improved axonal transport by 16% (q < 0.05), motor performance by \u223c40% (q < 0.05) and decreased plasma neurofilament light chain levels by 35% (q < 0.05), demonstrating in vivo neuroprotection. In a TDP-43 mouse model, EKZ-438 reduced TDP-43 pathology by \u223c30% (q < 0.05) and neuroinflammation by \u223c26% (q < 0.05) in the brain, supporting HDAC6 inhibition for sporadic amyotrophic lateral sclerosis and frontotemporal dementia. Furthermore, EKZ-438 treatment improved intracellular transport by 39% (q < 0.001), rescued cytoplasmic TDP-43 accumulation by 87% (q < 0.0001) and restored nuclear TDP-43 splicing activity (P < 0.05) in human TARDBP neurons. These mechanistic improvements aligned with nearly complete rescue of human TARDBP and C9orf72 mutant neuron survival (P < 0.0001). We conclude that selective HDAC6 inhibition represents a promising therapeutic approach for potential disease modification in amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "species_scope_auto": "HUMAN_AND_MOUSE",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "CNS-penetrant selective HDAC6 inhibitor EKZ-438 (Brain May 2026; preclinical, 0 HDAC6 ALS genetics)"
+    },
+    "41986736": {
+      "pmid": "41986736",
+      "journal": "Nat Med",
+      "pubdate": "2026-Jun",
+      "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+      "abstract": "Biomarkers to determine underlying frontotemporal lobar degeneration (FTLD) tau or TAR DNA-binding protein (TDP) pathology during life are needed to advance clinical trials targeting specific FTD pathologies. For this purpose, we developed a new ultrasensitive immunoassay to quantify acetylated tau at lysine 174 (AcTau174) in cerebrospinal fluid (CSF). In a sporadic cohort (n\u2009=\u2009513), AcTau174 concentrations were higher in all dementia groups (FTLD-TDP, FTLD-Tau, Alzheimer's disease (AD), mild cognitive impairment (MCI)-AD and dementia with Lewy bodies (DLB)) compared to controls. The largest increase was observed in the FTLD-TDP group, particularly patients with semantic variant primary progressive aphasia (svPPA) and GRN mutation carriers. Notably, AcTau174 discriminated FTLD-TDP from FTLD-Tau (area under the curve (AUC)\u2009=\u20090.83, 95% confidence interval (CI)\u2009=\u20090.75-0.91) and FTLD-TDP from controls (AUC\u2009=\u20090.95, 95% CI\u2009=\u20090.92-0.99) with high accuracy. This was replicated in independent, sporadic and genetic validation cohorts (164 patients and 24 controls), albeit with somewhat lower accuracy (FTLD-TDP versus FTLD-Tau; AUC range\u2009=\u20090.75-0.79) and wider CIs. Within the FTLD-TDP, AD and MCI-AD groups, higher AcTau174 concentrations were associated with a faster cognitive decline over time. In summary, CSF AcTau174 has great potential to discriminate FTLD-TDP from FTLD-Tau as a biomarker reflecting FTLD-TDP disease severity and progression.",
+      "species_scope_auto": "HUMAN_PRIMARY",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "CSF AcTau174 immunoassay discriminating FTLD-TDP vs FTLD-Tau (Nat Med Jun 2026; FTLD validation, sALS untested)"
+    },
+    "42096556": {
+      "pmid": "42096556",
+      "journal": "Science",
+      "pubdate": "2026-May-07",
+      "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+      "abstract": "Aberrant aggregation of the prion-like RNA binding protein TDP-43 drives several fatal neurodegenerative proteinopathies, including amyotrophic lateral sclerosis (ALS). In this work, we define how short, specific RNAs solubilize TDP-43. These short RNAs engage and stabilize the TDP-43 RNA recognition motifs, which allosterically destabilizes a conserved helical region in the prion-like domain, thereby promoting aggregation-resistant conformers. Sequence-space mining identified short RNA chaperones with enhanced activity against TDP-43 and disease-linked variants. Enhanced short RNA chaperones mitigated aberrant TDP-43 phenotypes in optogenetic models and in ALS patient-derived and control motor neurons. In mice with cytoplasmic TDP-43 aggregation and motor neuron loss, an enhanced short RNA chaperone reduced pathological aggregation, restored TDP-43 function, and conferred neuroprotection. These results define a mechanistic and therapeutic framework for RNA-based strategies to counter TDP-43 proteinopathies.",
+      "species_scope_auto": "HUMAN_AND_MOUSE",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "Short RNA chaperones solubilizing TDP-43 via RRM-to-helix allostery (Science May 2026)"
+    },
+    "42335888": {
+      "pmid": "42335888",
+      "journal": "Cell",
+      "pubdate": "2026-Aug-06",
+      "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+      "abstract": "To define molecular determinants of motor neuron degeneration in amyotrophic lateral sclerosis (ALS), we generated longitudinal single-nucleus transcriptomes and chromatin accessibility profiles of spinal motor neurons together with spatial transcriptomics from the SOD1-G93A mouse model. Vulnerable alpha motor neurons showed thousands of molecular changes, marking a transition into a distinct cell state we named \"disease-associated motor neurons\" (DMs). We identified transcription factor networks that govern how healthy cells transition into DMs and those associated with motor neuron subtype-selective vulnerability. Upregulation of DM-associated transcription factors in human motor neurons induced key features of DMs, demonstrating an active regulatory component. Human ALS spinal cord single-nucleus RNA sequencing data demonstrated conservation of the DM signature in alpha motor neurons, and human orthologs of regions differentially accessible in SOD1-G93A mouse motor neurons were enriched for ALS genetic risk variants. Together, these findings establish a conserved, genetically linked motor neuron signature in ALS.",
+      "species_scope_auto": "HUMAN_AND_MOUSE",
+      "bucket": "MOUSE_ONLY_MECHANISTIC_CONTEXT",
+      "topic": "Emergent disease-associated alpha-MN state in SOD1-G93A mouse model (Cell Aug 2026; mouse-only non-TDP-43)"
+    },
+    "42420559": {
+      "pmid": "42420559",
+      "journal": "Nat Neurosci",
+      "pubdate": "2026-Aug",
+      "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+      "abstract": "TDP-43 proteinopathy is a hallmark of neurodegenerative disorders such as amyotrophic lateral sclerosis and frontotemporal dementia where mislocalization of TDP-43 has been observed in neurons and glial cells. However, the role of TDP-43 in microglia and the consequences of its loss of function remain unexplored. Combining magnetic resonance imaging, and confocal, and electron microscopy, we uncovered structural changes and myelin abnormalities in the early postnatal brain of mice lacking microglial TDP-43. Spatial transcriptomics further revealed an enriched interferon-responsive signature associated with oligodendrocyte dysfunction. Early depletion of microglial TDP-43 led to motor deficits in adult mice. Mechanistically, knocking out TDP-43 impaired microglial ability to engulf and degrade myelin. It also led to cryptic exon inclusion in the Tyrobp mRNA, resulting in truncated DAP12 protein, thus causing defective TREM2 signaling. Our findings reveal a role for TDP-43 in regulating the TREM2-DAP12 axis in mice, highlighting a previously unrecognized mechanism through which TDP-43 controls microglial function.",
+      "species_scope_auto": "MOUSE_ONLY",
+      "bucket": "MOUSE_ONLY_MECHANISTIC_CONTEXT",
+      "topic": "Microglial TDP-43 repression of Tyrobp cryptic exon in early postnatal mice (Nat Neurosci Aug 2026; species-specific CE)"
+    },
+    "42458007": {
+      "pmid": "42458007",
+      "journal": "Nat Med",
+      "pubdate": "2026-Jul",
+      "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+      "abstract": "Amyotrophic lateral sclerosis (ALS) is a fatal neurodegenerative disease partly caused by gain-of-function mutations in superoxide dismutase 1 (SOD1). Here we developed RAG-17, an siRNA-targeting SOD1, using an accessory oligonucleotide conjugate platform for enhanced central nervous system (CNS) delivery. Preclinically, RAG-17 rescued motor neuron degeneration, delayed disease progression, preserved motor function and extended survival in SOD1G93A ALS rodents, even with advanced-stage treatment. In cynomolgus monkeys, intrathecal RAG-17 led to dose-dependent, durable reductions in SOD1 mRNA (CNS) and protein (cerebrospinal fluid (CSF)). In a first-in-human trial in patients with SOD1-ALS (n\u2009=\u20096), participants were assigned to two cohorts-cohort 1 (n\u2009=\u20093) received an initial 60\u2009mg dose (seven doses total) and cohort 2 (n\u2009=\u20093) received an initial 90\u2009mg dose (six doses total). The dose was escalated in 30\u2009mg steps to maintenance doses of 150\u2009mg (n\u2009=\u20095) or 180\u2009mg (n\u2009=\u20091). Thus, the primary safety endpoint was met, showing acceptable safety and tolerability. Treatment-emergent adverse events (TEAEs) occurred in 33% of participants (two of six). All TEAEs were mild to moderate, including muscle tremor (two patients) and elevated alanine aminotransferase (one patient), all of which resolved. No serious adverse events were reported. Furthermore, no other clinically meaningful changes were observed in laboratory parameters, vital signs, the ALS Functional Rating Scale-Revised score, physical or neurological examinations or ECG. The key secondary endpoints showed CSF SOD1 reductions of 69% (cohort 1, day 240) and 56% (cohort 2, day 210), and plasma neurofilament light chain reductions of 62% (cohort 1) and 52% (cohort 2), from baseline; no patient required invasive mechanical ventilation or died by the end of the study. These results demonstrate a favorable safety outcome, supporting the continued clinical evaluation of RAG-17 for SOD1-ALS. ClinicalTrials.gov registration: NCT05903690 .",
+      "species_scope_auto": "HUMAN_AND_MOUSE",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "RAG-17 SOD1 siRNA-conjugate Phase 1 trial NCT05903690 (Nat Med Jul 2026; monogenic SOD1 modality benchmark)"
+    },
+    "42803299": {
+      "pmid": "42803299",
+      "journal": "Brain",
+      "pubdate": "2026-Sep-28",
+      "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+      "abstract": "Amyotrophic lateral sclerosis is a fatal neurodegenerative disease characterized by the cytoplasmic mislocalization, aberrant phosphorylation and pathological aggregation of TDP-43, a nuclear RNA-binding protein essential for RNA metabolism. Despite its central involvement in ALS pathogenesis, the molecular mechanisms that govern TDP-43 proteostasis remain incompletely understood. Here, we investigated the role of LRSAM1, an E3 ubiquitin ligase, in regulating TDP-43 localization and degradation. Postmortem spinal cord tissues from five patients with sporadic amyotrophic lateral sclerosis and five healthy controls were examined. Immunohistochemical analyses revealed that LRSAM1 preferentially colocalized with diffusely mislocalized cytoplasmic TDP-43 but not with dense cytoplasmic aggregates, suggesting a potential role in early-stage pathological processing. To model these effects in vitro, induced pluripotent stem cell-derived motor neurons from three patients with amyotrophic lateral sclerosis and four healthy control participants were used. Knockdown of LRSAM1 in induced pluripotent stem cell-derived motor neurons from patients with amyotrophic lateral sclerosis significantly increased cytoplasmic TDP-43 accumulation and phosphorylation, as measured by immunofluorescence imaging. Moreover, STMN2 mRNA splicing, a well-established TDP-43 functional readout, was disrupted upon LRSAM1 depletion. Conversely, overexpression of LRSAM1 ameliorated stress-induced TDP-43 mislocalization and phosphorylation in induced pluripotent stem cell-derived motor neurons from patients with amyotrophic lateral sclerosis but had minimal impact in control cells, indicating disease-specific vulnerability. Mechanistically, LRSAM1 interacted directly with the aggregation-prone C-terminal fragments of TDP-43 via the RRM2 domain of TDP-43 and promoted their proteasomal degradation. This selective interaction reduced the accumulation of toxic TDP-43 species and supported cytoplasmic proteostasis, particularly under conditions of cellular stress. In summary, our study identifies LRSAM1 as a novel modulator of cytoplasmic TDP-43 dynamics in amyotrophic lateral sclerosis. By facilitating degradation of pathogenic TDP-43 fragments, LRSAM1 preserves neuronal RNA processing and mitigates molecular hallmarks of amyotrophic lateral sclerosis. These findings enhance our understanding of post-translational control of TDP-43 and highlight LRSAM1 as a promising therapeutic target for modifying disease progression in amyotrophic lateral sclerosis.",
+      "species_scope_auto": "HUMAN_PRIMARY",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "LRSAM1 E3 ubiquitin ligase degrading TDP-43 CTFs via RRM2 (Brain Sep 2026; n=5 sALS cords, n=3 ALS iPSC-MNs)"
+    },
+    "43155131": {
+      "pmid": "43155131",
+      "journal": "Nat Neurosci",
+      "pubdate": "2026-Dec-08",
+      "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+      "abstract": "Microsatellite repeat expansion is an established cause of neurodegenerative disease, yet the role of repeat sequences embedded within introns remains unclear. Here we identify repeat-containing introns (RCIs) as a disease-relevant class of RNAs in amyotrophic lateral sclerosis (ALS). Integrating transcriptomic data from 828 human induced pluripotent stem cells differentiated into motor neurons (iPSC-MNs) and 1,256 postmortem brain and spinal cord samples from ALS cases and controls, we show that cumulative RCI burden associates with earlier symptom onset, whereas relative intronic output associates with faster disease progression. RCIs are enriched for R-loop-forming sequences in ALS, particularly at hexanucleotide repeats. We found that the RNA-binding protein SFPQ, but not TDP-43 or FUS, represses R-loop-containing RCIs in human motor neurons. We identify and validate SFPQ-responsive RCIs with prognostic relevance in peripheral blood mononuclear cell (PBMC) RNA sequencing data from patients with sporadic ALS and find that intron-derived plasma microRNAs originating from RCIs stratify patients with ALS by progression. Together, these findings define intronic repeat expression as a regulated and clinically informative layer of RNA dysregulation in ALS.",
+      "species_scope_auto": "HUMAN_PRIMARY",
+      "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+      "topic": "SFPQ-regulated repeat-containing introns and R-loops in 828 iPSC-MNs + 1,256 postmortem CNS (Nat Neurosci Dec 8 2026)"
+    }
+  },
+  "new_ctgov_trials": {
+    "NCT04745299": {
+      "nct_id": "NCT04745299",
+      "brief_title": "Evaluation the Efficacy and Safety of Mutiple Lenzumestrocel (Neuronata-R\u00ae Inj.) Treatment in Patients With ALS",
+      "overall_status": "COMPLETED",
+      "why_stopped": null,
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": {
+        "count": 123,
+        "type": "ACTUAL"
+      },
+      "has_results": false,
+      "last_update_post_date": "2026-04-30",
+      "sponsor": "Corestemchemon, Inc."
+    },
+    "NCT05151471": {
+      "nct_id": "NCT05151471",
+      "brief_title": "Efficacy and Safety Extension Study of Oral Edaravone Administered in Subjects With ALS",
+      "overall_status": "TERMINATED",
+      "why_stopped": "Futility Analysis of parent study MT-1186-A02 was met.",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": {
+        "count": 202,
+        "type": "ACTUAL"
+      },
+      "has_results": true,
+      "last_update_post_date": "2026-10-21",
+      "sponsor": "Shionogi"
+    },
+    "NCT05903690": {
+      "nct_id": "NCT05903690",
+      "brief_title": "Safety and Tolerance of RAG-17 in Amyotrophic Lateral Sclerosis Patients With SOD1 Gene Mutation",
+      "overall_status": "COMPLETED",
+      "why_stopped": null,
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "enrollment": {
+        "count": 6,
+        "type": "ACTUAL"
+      },
+      "has_results": false,
+      "last_update_post_date": "2025-04-24",
+      "sponsor": "Beijing Tiantan Hospital"
+    },
+    "NCT07688239": {
+      "nct_id": "NCT07688239",
+      "brief_title": "The BANYAN Trial, an ALS MyMatch Trial Evaluating Safety, Biomarker Activity, and Microglial Activation of Nasal Foralumab",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "why_stopped": null,
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": {
+        "count": 44,
+        "type": "ESTIMATED"
+      },
+      "has_results": false,
+      "last_update_post_date": "2026-10-28",
+      "sponsor": "Tiziana Life Sciences LTD"
+    },
+    "NCT07987694": {
+      "nct_id": "NCT07987694",
+      "brief_title": "A Phase 2 Evaluation of CST-210 in Amyotrophic Lateral Sclerosis",
+      "overall_status": "NOT_YET_RECRUITING",
+      "why_stopped": null,
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": {
+        "count": 50,
+        "type": "ESTIMATED"
+      },
+      "has_results": false,
+      "last_update_post_date": "2026-12-11",
+      "sponsor": "CuraSen Therapeutics, Inc."
+    }
+  }
+}

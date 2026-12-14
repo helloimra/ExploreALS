@@ -812,6 +812,7 @@ def verify_phase4_gates(
     from _living_v271_post_v270_specs import V271_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v272_post_v271_specs import V272_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v280_post_v272_specs import V280_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v2110_post_v2105_specs import V2110_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -903,6 +904,7 @@ def verify_phase4_gates(
                     **V271_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V272_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                     **V280_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                    **V2110_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 }
                 for k_chk in ("scientific_actionability_tier", "clinical_readiness_trl", "next_gate_experimental_class", "primary_evidence_basis", "model_prior_dependency", "unsolved_hurdle_count", "unsolved_hurdles_structured"):
                     exp_v = merged_p_ov.get(k_chk, src_row[k_chk])
@@ -1395,7 +1397,7 @@ def verify_phase4_gates(
             f"{r['accession_id']}.html"
             for r in port_rows
             if r["scientific_actionability_tier"] in {"TIER_1_ACTIONABLE_NOW", "TIER_2_FOCUSED_GATE_FIRST"}
-            or r["accession_id"] in {"EALS-007", "EALS-037"}
+            or r["accession_id"] in {"EALS-007", "EALS-034", "EALS-037"}
         }
         if mode == "full":
             if {p.name for p in mono_htmls} != exp_pilot_files:

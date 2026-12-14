@@ -30,7 +30,7 @@ def _build_theme_head_init(n_port: int = 58, n_cis: int = 35, description: str |
         if description
         else (
             f"ExploreALS: Unified {n_port}-Hypothesis ALS Therapeutic & Biomarker Triage, "
-            f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, 258 Verified Clinical Trials, and Open Computational Replication Package."
+            f"18 Subunit Dissections, {n_cis} GRCh38 Cis-Regulatory Target Windows, 263 Verified Clinical Trials, and Open Computational Replication Package."
         ),
         quote=True,
     )
@@ -53,15 +53,15 @@ THEME_BTN_HTML = (
     'class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:border-[var(--primary)] '
     'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer">'
     'Shortcuts</button>'
-    '<div id="explorer-guide-pop" popover="auto" class="mwg-pop">'
+    '<div id="explorer-guide-pop" popover="auto" role="dialog" aria-modal="false" aria-labelledby="explorer-guide-title" class="mwg-pop">'
     '<div class="p-3 space-y-2 text-xs leading-relaxed">'
-    '<div class="font-mono font-semibold text-[var(--foreground)]">Reading &amp; Navigation Shortcuts</div>'
+    '<div id="explorer-guide-title" class="font-mono font-semibold text-[var(--foreground)]">Reading &amp; Navigation Shortcuts</div>'
     '<ul class="space-y-1 text-[var(--muted-foreground)]">'
-    '<li><strong class="font-mono text-[var(--foreground)]">[ / ]</strong> Previous / next candidate report</li>'
-    '<li><strong class="font-mono text-[var(--foreground)]">&larr; / &rarr;</strong> Switch Explorer tabs when tab bar is focused</li>'
-    '<li><strong class="font-mono text-[var(--foreground)]">&uarr; / &darr;</strong> Step through table rows and research log entries</li>'
-    '<li><strong class="font-mono text-[var(--foreground)]">Ctrl+F</strong> Native find-in-page searches open sections and previously visited tabs</li>'
-    '<li><strong class="font-mono text-[var(--foreground)]">Hover / Focus</strong> Candidate pills open preview cards with a direct link to the full report</li>'
+    '<li><kbd>[</kbd> / <kbd>]</kbd> Previous / next candidate report</li>'
+    '<li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> Switch Explorer tabs when tab bar is focused</li>'
+    '<li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> Step through table rows and research log entries</li>'
+    '<li><kbd>Ctrl</kbd>+<kbd>F</kbd> Native find-in-page searches open sections and previously visited tabs</li>'
+    '<li><kbd>Tap</kbd> / <kbd>Focus</kbd> Glossary terms &amp; candidate pills open accessible definitions and previews</li>'
     '</ul>'
     '<div class="pt-1.5 border-t border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">'
     'Progressive web reading tools active &middot; Press Esc or click outside to close'
@@ -329,22 +329,93 @@ THEME_BODY_JS = """
   document.addEventListener('keydown', ev => {
     if(ev.key === 'Escape' && activePop) hideOverlays();
   });
+
+  // 6. Touch- & Keyboard-Accessible Glossary Popover (#glossary-tip) for <abbr title="...">
+  const glPop = document.getElementById('glossary-tip');
+  const glInner = document.getElementById('glossary-tip-inner');
+  let activeGlossEl = null;
+  function enhanceAbbrFocusable(){
+    document.querySelectorAll('abbr[title]').forEach(el => {
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    });
+  }
+  function hideGlossary(){
+    if(glPop && hasPopover){
+      try { if(glPop.matches(':popover-open')) glPop.hidePopover(); } catch(_e) {}
+    }
+    if(activeGlossEl){
+      if(activeGlossEl.getAttribute('aria-describedby') === 'glossary-tip') activeGlossEl.removeAttribute('aria-describedby');
+      try { activeGlossEl.style.removeProperty('anchor-name'); } catch(_e) {}
+      activeGlossEl = null;
+    }
+  }
+  function showGlossary(abbrEl){
+    if(!glPop || !glInner || !hasPopover || !abbrEl) return;
+    const tip = abbrEl.getAttribute('title') || '';
+    if(!tip) return;
+    hideOverlays();
+    if(activeGlossEl && activeGlossEl !== abbrEl) hideGlossary();
+    activeGlossEl = abbrEl;
+    if(hasAnchorCss){
+      try { abbrEl.style.setProperty('anchor-name', '--mwg-anchor'); } catch(_e) {}
+    } else {
+      const rect = abbrEl.getBoundingClientRect();
+      glPop.style.position = 'fixed';
+      glPop.style.margin = '0';
+      glPop.style.left = Math.max(8, Math.min(window.innerWidth - 300, rect.left)) + 'px';
+      glPop.style.top = (rect.top > 90 ? Math.max(8, rect.top - 58) : Math.min(window.innerHeight - 70, rect.bottom + 6)) + 'px';
+    }
+    const escFn = (typeof esc === 'function') ? esc : (v => String(v||''));
+    glInner.innerHTML = `<div class="space-y-0.5"><div class="font-mono font-semibold text-[var(--foreground)]">${escFn(abbrEl.textContent || '')}</div><div class="text-[var(--muted-foreground)] leading-snug">${escFn(tip)}</div></div>`;
+    abbrEl.setAttribute('aria-describedby', 'glossary-tip');
+    try { glPop.showPopover(); } catch(_e) {}
+  }
+  enhanceAbbrFocusable();
+  if(typeof MutationObserver !== 'undefined'){
+    const moAbbr = new MutationObserver(enhanceAbbrFocusable);
+    moAbbr.observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener('click', ev => {
+    const raw = ev.target;
+    const el = raw && raw.closest ? raw : (raw && raw.parentElement ? raw.parentElement : null);
+    const ab = el ? el.closest('abbr[title]') : null;
+    if(ab){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(activeGlossEl === ab && glPop && glPop.matches(':popover-open')) hideGlossary();
+      else showGlossary(ab);
+    }
+  });
+  document.addEventListener('focusin', ev => {
+    const ab = ev.target && ev.target.closest ? ev.target.closest('abbr[title]') : null;
+    if(ab && ab.matches && ab.matches(':focus-visible')) showGlossary(ab);
+  });
+  document.addEventListener('focusout', ev => {
+    if(activeGlossEl && ev.target === activeGlossEl) hideGlossary();
+  });
+  document.addEventListener('keydown', ev => {
+    if(ev.key === 'Escape' && activeGlossEl){ hideGlossary(); return; }
+    if((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('abbr[title]')){
+      ev.preventDefault();
+      showGlossary(ev.target);
+    }
+  });
 })();
 """
 
-GITHUB_README_MD = """# ExploreALS v2.10: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
+GITHUB_README_MD = """# ExploreALS v2.11: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
 
 **Live Interactive Explorer (7 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
 **Author:** Ricardo Agoga · [ricardo.agoga@proton.me](mailto:ricardo.agoga@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
-`ExploreALS v2.10` is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
+`ExploreALS v2.11` is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
 - **58 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-058`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
 - **18 subunit and selectivity dissections** (`EALS-014.1`–`EALS-023.6`) decomposing 5 multi-gene loci and protein complexes (`EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`).
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
-- **233 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 233-NCT ClinicalTrials.gov ledger, 258 verified studies total).
+- **238 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 238-NCT ClinicalTrials.gov ledger, 263 verified studies total).
 
-**Evidence base:** `65` SHA-256-locked core replication datasets and reference maps (`63` external accessions plus `2` bundled reference maps: `44` open/redistributable Tier A, `19` direct publisher/GEO/PRIDE Tier B, and `2` registered-access Synapse Tier C), spanning `37` human tissue/CSF/iPSC/in-vitro cohort and assay files, `21` 3D structure entries, and `7` genome/feature/constraint references from published tables and counts with zero new wet-lab data. These are supplemented by external 2025–2026 validation cohorts cross-checked in the `113`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)), resolving into **`19` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
+**Evidence base:** `65` SHA-256-locked core replication datasets and reference maps (`63` external accessions plus `2` bundled reference maps: `44` open/redistributable Tier A, `19` direct publisher/GEO/PRIDE Tier B, and `2` registered-access Synapse Tier C), spanning `37` human tissue/CSF/iPSC/in-vitro cohort and assay files, `21` 3D structure entries, and `7` genome/feature/constraint references from published tables and counts with zero new wet-lab data. These are supplemented by external 2025–2026 validation cohorts cross-checked in the `116`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)), resolving into **`19` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
 - **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022, Bryce-Smith 2025, 9-Region QTL Zenodo 2026, `GSE315972` BA46 Iso-Seq, `GSE116622` Conlon cerebellum, Zhou 2026 `PMID:41986690`, `GSE313918` spatial, and `GSE308462` CSF/CNS RNA reconciliation) · Pineda 2024 BA4/BA9 snRNA-seq (+ Liao 2026 cortical reanalysis) · Edinburgh `GSE290359` snRNA-seq & `GSE313918` BA44/BA46 Visium spatial (incl. Zenodo 18370646 multi-center M1 multiome link) · NIH cervical spinal cord snRNA (`GSE287257` Zelic 2025 + Liao 2026 spinal reanalysis) · Barretto lumbar spinal cord and motor cortex multiome plus spatial Visium (`GSE330130` & `GSE330224`, 22 shared donors) · Yadav 2023 healthy adult spinal cord snRNA atlas (`GSE190442`) & Black 2023 lumbar cord TMT proteomics (`PXD031964`) · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
 - **Antemortem biofluids & clinical trials:** Trautwig 2025 multi-center CSF proteomics (+ Oh 2023 independent external CSF cohort, 40/61 discovery-protein overlap) · NEALS CSF biorepository overlap (`PXD035026` longitudinal immunodepleted DIA + Oh 2023 parallel reaction monitoring [PRM]) · UK AMBRoSIA/Oxford CSF network (Sheffield `PXD053927` + Oxford `PXD044274` / `PXD051859`) · CReATe/Pre-fALS, Ulm/DZNE & Nagoya/Bologna/BioFINDER (`NCT03174938`) biomarker pools · MIROCALS `N=220` single-cohort publications · HEALEY platform shared-placebo pool (Regimens A/D/E/F/G; Regimens F/G 126/139 = 90.65% overlap)
 - **Patient-derived and in-vitro models:** Australian ID-MND (`Bye 2025`) sALS iPSC-MN drug screen & Day-49 splicing + US Answer ALS (`N=594` + `GSE255606` organ-chip SuperSeries) · TDP-43 knockdown/eCLIP/SLAM-seq neuron series (Brown 2022, Zeng 2025, Bryce-Smith 2025 `GSE296716`, Sinha 2025, Rhine 2025, `GSE310723`) + Konig 2026 CRISPRi (`PXD043641`), Scialo 2025 seeded DIA (`PXD058981`), Boyden-chamber neurite proteomics (`PXD054548`), cytoplasmic TDP-43 (delta-NLS) fractionation (`PXD063188`), and Zenodo 3D Hi-C/DRIP-seq sets
@@ -457,7 +528,7 @@ def render_github_readme(port_rows: list[dict[str, str]] | None = None) -> str:
             for r in rows
         )
 
-    t3_deep = [r for r in t3 if r["accession_id"] in {"EALS-037", "EALS-007"}]
+    t3_deep = [r for r in t3 if r["accession_id"] in {"EALS-034", "EALS-037", "EALS-007"}]
     t1_line = (
         f"- **Tier 1 (`Translational Lead`, `{len(t1)}` Leads):** {_mk_links(t1)}"
         if t1
@@ -514,10 +585,12 @@ def export_public_web_bundle(
     index_pop_markup = (
         '<div id="reading-progress" class="hidden" aria-hidden="true"></div>\n'
         '  <div id="cand-hovercard" popover="hint" role="tooltip" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
+        '  <div id="glossary-tip" popover="auto" role="tooltip" aria-label="Glossary definition" class="mwg-hc"><div id="glossary-tip-inner" class="mwg-tip-inner"></div></div>\n'
     )
     mono_pop_markup = (
         '<div id="reading-progress" aria-hidden="true"></div>\n'
         '  <div id="cand-hovercard" popover="hint" role="tooltip" aria-label="Candidate preview" class="mwg-hc"><div id="cand-hovercard-inner" class="mwg-tip-inner"></div></div>\n'
+        '  <div id="glossary-tip" popover="auto" role="tooltip" aria-label="Glossary definition" class="mwg-hc"><div id="glossary-tip-inner" class="mwg-tip-inner"></div></div>\n'
     )
     pub_index = pub_index.replace("<!-- THEME_TOGGLE_SLOT -->", THEME_BTN_HTML, 1)
     pub_index = pub_index.replace(
@@ -547,10 +620,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.10 Translational Monograph for #{pr['unified_rank']} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.11 Translational Monograph for #{pr['unified_rank']} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.10 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.11 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

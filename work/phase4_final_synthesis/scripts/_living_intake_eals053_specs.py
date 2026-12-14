@@ -43,7 +43,7 @@ RUN_P4_005_ROW: dict[str, str] = {
     "tools_and_skills_used": "gnomad-database;gtex-database;chembl-database;pubchem-database;clinical-trials-database;pdb-database;tooluniverse-gene-liability;carbon_als.mmcif_parser;uv-python",
     "reproduced_verified": "yes",
     "run_timestamp_utc": "2026-11-26T09:14:30Z",
-    "summary": "Living-evidence 7-cohort human ALS omics (incl. NYGC genotype-stratified spinal/cortical contrasts & staged 3'-UTR APA check), 5-structure RCSB mmCIF (PDB 6MJW 2.41A human CGAS+G150 vs mouse Q8C6L5 pocket conservation, 6LRC, 6NT5, 4KSY, 6MXE), and gene-inhibition safety evaluation establishing single-gene human CGAS (EALS-053) in Tier 3 ahead of STING1 and excluded TBK1.",
+    "summary": "Living-evidence 7-cohort human ALS omics (incl. NYGC genotype-stratified spinal/cortical contrasts & staged 3'-UTR APA check), 5-structure RCSB mmCIF (PDB 6MJW 2.41A human CGAS+G150 vs mouse Q8C6L5 pocket conservation, 6LRC, 6NT5, 4KSY, 6MXE), and gene-inhibition safety evaluation establishing single-gene human CGAS (EALS-053) in Tier 3 ahead of STING1 and excluded TBK1 inhibition (distinct from EALS-058 neuronal TBK1 restoration).",
 }
 
 LIVING_CANDIDATE_L01: dict[str, str] = {

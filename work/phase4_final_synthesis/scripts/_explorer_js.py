@@ -269,6 +269,47 @@ function shortMod(s){
   return fm;
 }
 
+function renderHomeTopLeads(){
+  const box = document.getElementById('home-top-leads');
+  if(!box || typeof DATA_PORT === 'undefined') return;
+  const t1 = DATA_PORT.filter(r => r.tier === 'TIER_1_ACTIONABLE_NOW');
+  const leads = DATA_PORT.filter(r => isTopPriorityTier(r.tier));
+  const nCore = leads.filter(r => r.dec === 'KEEP_CORE').length;
+  const nExpl = leads.length - nCore;
+  const cards = leads.map(r => {
+    const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
+    const shortBlurb = (s && s.triage_v2 && s.triage_v2.bluf)
+      ? s.triage_v2.bluf
+      : ((s && (s.edge_text || s.verdict)) ? String(s.edge_text || s.verdict).split(/(?<=[.!?])\\s+/)[0] : '');
+    const clipped = shortBlurb.length > 145 ? shortBlurb.slice(0, 142).replace(/[,;:\\s]+$/, '') + '...' : shortBlurb;
+    return `<article class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex flex-col justify-between gap-2 text-xs">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <span class="font-mono font-bold text-[var(--primary)]">#${r.rk} &middot; ${esc(r.id)}</span>
+          ${decBadge(r.dec, r.id, r.epi)}
+        </div>
+        <h3 class="font-semibold text-[var(--foreground)] leading-snug">${esc(r.name)}</h3>
+        <div class="font-mono text-xs text-[var(--muted-foreground)] leading-snug">${esc(shortMod(r.mod))}</div>
+        <div class="text-xs text-[var(--muted-foreground)] leading-snug">${esc(humanizeEnum(r.basis))} &middot; ${r.hcnt} gate${r.hcnt===1?'':'s'}</div>
+        ${clipped ? `<p class="text-xs text-[var(--foreground)] leading-snug pt-1 border-t border-[var(--card-border)]">${esc(clipped)}</p>` : ''}
+      </div>
+      <div class="pt-1 flex items-center justify-between gap-1.5">
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(shortTrl(r.trl))}</span>
+        <button type="button" data-open-dossier="${esc(r.id)}" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer whitespace-nowrap">Monograph &rarr;</button>
+      </div>
+    </article>`;
+  }).join('');
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)] font-mono font-semibold text-xs shrink-0">TOP ${leads.length} VALIDATION LEADS</span>
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">${t1.length} Tier 1 Translational Leads &middot; ${leads.length} Tier 2 Preclinical / PD Validation Programs (${nCore} Keep &middot; Core + ${nExpl} Biomarker-Gated Trial)</h2>
+      </div>
+      <button type="button" data-switch-tab="portfolio" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Open ${DATA_PORT.length}-Hypothesis Triage Table &rarr;</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">${cards}</div>`;
+}
+
 let homeContrastPage = 0;
 function renderHomeContrastsPreview(){
   const box = document.getElementById('home-contrasts-strip');
@@ -298,7 +339,7 @@ function renderHomeContrastsPreview(){
       const sLbl = cp ? (cp.sym || cp.name).split(/[\\s(/]/)[0] : '';
       return `<button type="button" data-open-dossier="${esc(cid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cid + ')') : esc(cid)}" class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-[var(--link)] text-xs cursor-pointer whitespace-nowrap">${sLbl ? esc(sLbl) + ' &middot; ' : ''}${esc(cid)} &rarr;</button>`;
     }).join(' ');
-    const naiveCls = showAll ? 'leading-relaxed' : 'leading-snug line-clamp-2';
+    const naiveCls = showAll ? 'leading-relaxed' : 'leading-snug';
     const findCls = showAll ? 'leading-relaxed' : 'leading-snug line-clamp-3';
     const gateHtml = showAll
       ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1.5 border-t border-[var(--card-border)]"><strong class="font-mono text-[var(--success)]">Validation Rule:</strong> ${escLink(row.gate, ctx)}</p>`
@@ -321,7 +362,7 @@ function renderHomeContrastsPreview(){
       </div>
       <div class="flex flex-wrap items-center gap-1.5 shrink-0">
         <div class="flex items-center gap-1" role="group" aria-label="Browse highest-value findings">${pageBtns}</div>
-        <button type="button" data-home-contrasts="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Full Matrix &rarr;</button>
+        <button type="button" data-switch-tab="portfolio" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Triage Table &rarr;</button>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cardsHtml}</div>`;
@@ -402,13 +443,13 @@ function renderPortfolio(){
     const bandTag = tierBandPrefix(r.tier);
     const rkPrimary = sortBy==='bio'
       ? `#${r.brk}`
-      : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag} &middot; #${r.rk}</span>`);
+      : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`);
     const rkSecondary = (topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
-      ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag+' #'+r.rk) : 'Evid #'+r.brk}</div>`
+      ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
       : '';
     const rkTip = topTier
-      ? `Tier 2 Validation Lead #${r.rk} · Deterministic Evidence #${r.brk}`
-      : `${shortTier(r.tier)} deterministic row #${r.rk} (sorted by validation steps, evidence basis, and accession ID; not a probability rank) · Evidence #${r.brk}`;
+      ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk}`
+      : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk}`;
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
     const matchedSub = q ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mSub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(q))).map(sn => sn.gene) : [];
     const subCnt = DATA_SUB.filter(sn => sn.par === r.id).length;
@@ -1048,10 +1089,10 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const on = btn.dataset.tab === tab;
     const isHome = btn.dataset.tab === 'home';
-    const layoutCls = isHome ? 'col-span-2 flex items-center justify-center sm:justify-start gap-1.5 ' : '';
+    const layoutCls = isHome ? 'flex items-center gap-1.5 ' : '';
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
     btn.setAttribute('tabindex', on ? '0' : '-1');
-    btn.className = 'tab-btn ' + layoutCls + 'px-2 xl:px-2.5 py-1.5 rounded border font-medium text-xs cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
+    btn.className = 'tab-btn ' + layoutCls + 'px-2.5 py-1.5 rounded border font-medium text-xs whitespace-nowrap shrink-0 cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
   });
   const hdrSub = document.getElementById('hdr-sub');
   if(hdrSub) hdrSub.classList.toggle('hidden', tab !== 'home');
@@ -1065,6 +1106,7 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   }
   if(!fromBeforeMatch){
     if(tab==='home'){
+      renderHomeTopLeads();
       renderHomeContrastsPreview();
       if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
     }
@@ -1138,7 +1180,7 @@ function restoreHistorySnapshot(snap){
   setValOf('p-tier', snap.pTier || 'ALL');
   setValOf('p-sort', snap.pSort || 'rank');
   const dr = document.getElementById('contrasts-drawer');
-  if(dr) dr.open = (snap.contrastsOpen !== undefined) ? Boolean(snap.contrastsOpen) : true;
+  if(dr) dr.open = Boolean(snap.contrastsOpen);
   if(typeof homeDigestFilter !== 'undefined'){
     homeDigestFilter = snap.homeDigestFilter || 'ALL';
     if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();

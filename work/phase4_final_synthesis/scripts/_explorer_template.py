@@ -47,7 +47,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
       <button type="button" data-quick-filter="ALL" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
         <div class="text-[var(--muted-foreground)] text-xs">Evaluated Hypotheses</div>
         <div class="text-lg font-bold font-mono tabular-nums mt-0.5">__N_PORT__</div>
-        <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">__N_CORE__ Core &middot; __N_EXPL__ Expl &middot; __N_BENCH__ Bio &middot; __N_DROP__ Drop</div>
+        <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">__N_CORE__ Core &middot; __N_EXPL__ Expl &middot; __N_BENCH_EST__ Bench &middot; __N_BENCH_CAND__ Biom &middot; __N_DROP__ Drop</div>
       </button>
       <button type="button" data-quick-filter="TIER12" class="kpi-btn text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-lg p-3 transition cursor-pointer">
         <div class="text-[var(--muted-foreground)] text-xs">__TIER12_KPI_LABEL__</div>
@@ -77,13 +77,14 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
     </div>
 
     <div id="view-home" role="tabpanel" aria-labelledby="tab-btn-home" class="space-y-3">
+      <section id="home-top-leads" aria-label="Top Tier 2 Validation Leads" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)] rounded-lg p-3.5 space-y-2.5"></section>
       <section id="home-contrasts-strip" aria-label="Highest-Value Cross-Portfolio Findings" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg p-3.5 space-y-2.5"></section>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
         <div class="lg:col-span-5 space-y-2.5">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.10.4)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.11.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -144,7 +145,7 @@ __HOME_MONO_PILLS__
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] select-none">Methodology &amp; Decision Guide: Clinical Regimens, Molecular Targets &amp; Evidence Triage</summary>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">
           <div class="prose-body"><strong class="text-[var(--foreground)]">1. Clinical Regimens &amp; Molecular Targets:</strong> Evaluates __N_PORT__ ALS therapeutic and biomarker hypotheses across 6 biological evidence sources (including __N_SUB__ pathway subunits and selectivity comparators) using donor-level statistics and unbound human CNS pharmacokinetics (<span class="font-mono">Cu,brain</span> / <span class="font-mono">Kp,uu</span>). Overlapping cohorts and multi-region NYGC/Pineda donors are analyzed per cohort or region without pooling.</div>
-          <div class="prose-body"><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Hypotheses are never discarded solely because bulk assays, fixed-dose screens, or unstratified cohorts could not resolve them. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> marks an untested queue paired with prospective Go/No-Go criteria (including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist drugs), whereas <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> applies strictly to the tested population, regimen, exposure, and endpoint.</div>
+          <div class="prose-body"><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Hypotheses are never discarded solely because bulk assays, fixed-dose screens, or unstratified cohorts could not resolve them. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> marks an untested queue paired with prospective Go/No-Go criteria (including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist hypotheses), whereas <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> applies strictly to the tested population, regimen, exposure, and endpoint.</div>
           <div class="prose-body"><strong class="text-[var(--foreground)]">3. Combinatorial Portfolio Thesis:</strong>
             <ul class="list-disc pl-4 space-y-1 mt-1">
               <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue:</strong> Genotype-stratified 2-plex (KCNQ2 EALS-006 + STMN2 EALS-002) or 3-plex (+ UNC13A EALS-001) at 6&ndash;9 mg (&le;3 mg/strand), avoiding unvalidated &ge;24&ndash;48 mg radiculotoxicity loads.</li>
@@ -158,7 +159,7 @@ __HOME_MONO_PILLS__
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 text-[var(--muted-foreground)]">
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--foreground)]">Priority #Rk (Default Sort)</div>
-              <p>Rule-based work-queue order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) fewest validation steps, (4) primary evidence basis, and (5) EALS ID. Across all tiers (including Tier 2), row order reflects validation-gate readiness rather than estimating probability of clinical success; switch to <span class="font-mono">Genetic &amp; Pathology Evidence</span> to sort by evidence basis first.</p>
+              <p>Rule-based work-queue order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) primary evidence basis, (4) fewest validation steps, and (5) EALS ID. Tier 3 and Tier 4 display deterministic evidence bands rather than cardinal probability scores; switch to <span class="font-mono">Genetic &amp; Pathology Evidence</span> to sort purely by evidence basis across all tiers.</p>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #)</div>
@@ -176,7 +177,7 @@ __HOME_MONO_PILLS__
           <div class="text-[var(--muted-foreground)] pt-0.5"><strong class="text-[var(--foreground)]">Data &amp; Provenance Standards:</strong> <span class="font-mono text-[var(--foreground)]">__N_DATASETS__</span> SHA-256-locked published datasets (__N_DS_TA__ open/redistributable, __N_DS_TB__ direct publisher downloads, __N_DS_TC__ registered-access Synapse) &middot; Open Targets / NIH IDG target classes &middot; GENCODE v46 Off-Target Alignment Screen (1-based GRCh38 target windows) &middot; linked scripts, SHA-256 checksums &amp; study-type evidence categories.</div>
         </div>
       </details>
-      <details id="contrasts-drawer" open class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
+      <details id="contrasts-drawer" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--primary)] rounded-lg px-4 py-2.5 text-xs">
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
           <span class="flex flex-wrap items-center gap-2"><span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">HIGHEST-VALUE</span><span>Highest-Value Cross-Portfolio Findings: Field Assumptions vs. Verified Evidence &amp; Validation Rules</span></span>
           <span class="font-mono font-normal text-[var(--muted-foreground)]">9 core contrasts &middot; Click to toggle</span>
@@ -199,7 +200,7 @@ __HOME_MONO_PILLS__
       </details>
       <search id="p-filter-bar" aria-label="Filter portfolio candidates" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <label for="p-search" class="sr-only">Search candidates</label>
-        <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID (e.g. EALS-006, #__RK_KCNQ2__), gene/drug, subunit (G2E3, C1QA)..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID, gene, drug, subunit..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
         <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Evidence Source: All (__N_PORT__)</option>
           <option value="GENETICS_MENDELIAN_GWAS">Human ALS Genetics: Mendelian &amp; GWAS (__N_ORIG_GEN__)</option>
@@ -229,10 +230,10 @@ __HOME_MONO_PILLS__
           <option value="TIER_2_FOCUSED_GATE_FIRST">Tier 2 &middot; Validation Gate (__N_T2__)</option>
           <option value="TIER_3_EXPLORATORY_DISCOVERY">Tier 3 &middot; Exploratory Discovery (__N_T3__)</option>
           <option value="TIER_4_PARKED_INSUFFICIENT_EVIDENCE">Tier 4 &middot; Parked Watchlist (__N_T4__)</option>
-          <option value="BIO_AND_CAL">Biomarkers &amp; Benchmarks (__N_BIOCAL__: __N_BENCH_ONLY__ Biomarker/SOC + __N_PROTO_ONLY__ PD Protocol)</option>
+          <option value="BIO_AND_CAL">Benchmarks, Biomarkers &amp; Protocol (__N_BIOCAL__: __N_BENCH_EST__ Clinical + __N_BENCH_CAND__ Biomarker + __N_PROTO_ONLY__ Protocol)</option>
           <option value="DROPPED_FALSIFIED_EXCLUDED">Drop &middot; Excluded Regimens (__N_DROP__)</option>
         </select>
-        <select id="p-sort" aria-label="Sort portfolio candidates" title="Rule-based order (zero manual within-tier overrides): (1) Priority Tier, (2) Keep·Core first, (3) fewest validation steps, (4) primary evidence basis, (5) EALS ID. Across all tiers (including Tier 2), row order reflects validation-gate readiness rather than clinical success probability. Select Genetic &amp; Pathology Evidence to sort by evidence basis first. Biophysical priors (Tm/ΔG37, AlphaGenome AVI) never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+        <select id="p-sort" aria-label="Sort portfolio candidates" title="Evidence-first deterministic order (zero manual within-tier overrides): (1) Priority Tier, (2) Keep·Core first, (3) primary evidence basis, (4) fewest validation steps, (5) EALS ID. Tier 3 and Tier 4 are deterministic evidence bands, not cardinal probability scores. Biophysical priors (Tm/ΔG37, AlphaGenome AVI) never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="rank">Sort: Translational Priority Rank</option>
           <option value="bio">Sort: Genetic &amp; Pathology Evidence</option>
           <option value="trl">Sort: Development Stage</option>
@@ -348,7 +349,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           </div>
           <div class="text-xs text-[var(--muted-foreground)] leading-normal"><span class="font-mono font-semibold text-[var(--primary)]">M</span> Full Monograph (__N_MONO__) &middot; Triage Dossier (__N_TRIAGE__)</div>
           <label for="d-search" class="sr-only">Search candidate directory</label>
-          <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Jump: EALS-006, KCNQ2, #__RK_KCNQ2__..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
+          <input id="d-search" aria-label="Search candidate directory" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID, gene, drug..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
           <div id="d-slice-bar" class="flex flex-wrap gap-1"></div>
           <select id="d-lens" aria-label="Filter by biological pathway or mechanism" class="w-full bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]"></select>
           <div id="d-nav" class="space-y-0.5 flex-1 min-h-0 max-h-[68vh] overflow-y-auto pr-0.5"></div>
@@ -400,7 +401,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5 shrink-0">Quick Filter:</span>
           <div id="tr-subfilter-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 max-w-full"></div>
         </div>
-        <div class="w-full text-xs text-[var(--muted-foreground)]">__N_TRIALS__ ClinicalTrials.gov v2 records + __N_TRIALS_INTL__ international non-CT.gov studies (EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026).</div>
+        <div class="w-full text-xs text-[var(--muted-foreground)]">Inclusion scope: __N_TRIALS__ ClinicalTrials.gov v2 + __N_TRIALS_INTL__ international non-CT.gov studies (EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026) linked to portfolio hypotheses, safety/futility benchmarks, and major 2024&ndash;2026 ALS comparators (curated subset of global ALS registries).</div>
       </search>
       <div id="tr-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="tr-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
@@ -488,7 +489,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Registry:</span>
           <button type="button" data-rep-mode="runs" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_MONO__ Flagship + __N_RUNS__ Runs (__N_PIPELINES__)</button>
           <button type="button" data-rep-mode="datasets" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">Datasets (__N_DATASETS__)</button>
-          <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Evidence SHA-256 &amp; Formulas</button>
+          <button type="button" data-rep-mode="evidence" class="rep-mode-btn px-2.5 py-1.5 rounded border font-mono text-xs cursor-pointer">__N_EV_STAT__ Unique Evidence SHA-256 &amp; Formulas</button>
         </div>
         <label for="rep-search" class="sr-only">Search replication workbench</label>
         <input id="rep-search" aria-label="Search replication workbench" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search Run, Dataset, EV ID..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
@@ -711,7 +712,7 @@ def render_explorer_html_shell(
     n_t1, n_t2, n_t12 = len(t1_rows), len(t2_rows), len(t1_rows) + len(t2_rows)
 
     t12_rows = [*t1_rows, *t2_rows]
-    t3_deep = [r for r in t3_rows if r["accession_id"] in {"EALS-037", "EALS-007"}]
+    t3_deep = [r for r in t3_rows if r["accession_id"] in {"EALS-034", "EALS-037", "EALS-007"}]
     pills: list[str] = []
     for r in t12_rows:
         aid = r["accession_id"]

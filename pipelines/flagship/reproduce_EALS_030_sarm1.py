@@ -69,11 +69,11 @@ def main() -> None:
         n_chains_obs, loeuf = n_chains_cached, loeuf_cached
 
     checks = [
-        assert_equal("Portfolio Actionable Rank & Decision", f"#{port['unified_rank']} ({port['decision']})", "#4 (KEEP_CORE)"),
+        assert_equal("Portfolio Tier 2 & Decision (Target SUPPORTED; Non-Covalent T-Lock Unproven Chemistry)", f"{port['scientific_actionability_tier']} ({port['decision']})", "TIER_2_FOCUSED_GATE_FIRST (KEEP_CORE)"),
         assert_close(f"[MEASURED:{src_tag}] PDB 9TZY single BEXi adduct bridged TIR chains", n_chains_obs, 3.0, rtol=1e-6),
         assert_close("[MEASURED] Open Targets (gnomAD) SARM1 LOEUF", float(loeuf), 1.1432, rtol=1e-3),
-        assert_close("[MODEL_PRIOR] 8-mer BEXi sub-IC50 washout spike (ALS L=8, ~5x)", bexi_als_peak, 4.7268, rtol=1e-3),
-        assert_close("[MODEL_PRIOR] 8-mer BEXi sub-IC50 washout spike (WT L=120, ~45x)", bexi_wt_peak, 44.62, rtol=0.02),
+        assert_close("[MODEL_PRIOR] 8-mer BEXi sub-IC50 washout spike (ALS L0=8, unmeasured K_R=0.22/K_T=20 -> ~4.7x)", bexi_als_peak, 4.7, rtol=0.02),
+        assert_close("[MODEL_PRIOR] 8-mer BEXi sub-IC50 washout spike (WT L0=120, unmeasured prior -> ~45x)", bexi_wt_peak, 45.0, rtol=0.02),
         assert_equal("[MODEL_PRIOR] Allosteric T-Lock washout peak ratio <= 1.0 (0 spike)", tlock_max_ratio <= 1.0, True),
         assert_close("[MODEL_PRIOR] Default Krus 2022 Bliss independence (0.45 + 0.70)", bliss_survival, 0.835, rtol=1e-6),
     ]

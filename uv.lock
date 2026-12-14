@@ -87,7 +87,7 @@ wheels = [
 
 [[package]]
 name = "carbon-als"
-version = "0.2.0"
+version = "2.11.0"
 source = { editable = "." }
 dependencies = [
     { name = "biopython" },

@@ -462,7 +462,7 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
             'font-size="13.5"',
         ):
             self.assertIn(tok, html, f"Missing site-wide UX token {tok!r} in Explorer HTML")
-        self.assertIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to open")
+        self.assertNotIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to collapsed (F-014)")
 
         ds = json.loads(re.search(r"^const DATA_SUM = (.*);$", html, re.M).group(1))
         dm = json.loads(re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M).group(1))
@@ -819,7 +819,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         import re
 
         # 1. MIROCALS contrasts must link cleanly to OVL_MIROCALS_N220 and >=100 total / >=83 primary SE/CI rows populated + EV-B3-020 normalized
-        smc = list(csv.DictReader((ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            smc = list(csv.DictReader(fh))
         by_eid = {r["evidence_id"]: r for r in smc}
         for eid in ("EV-B6-046", "EV-B6-047"):
             self.assertEqual(by_eid[eid]["overlap_group_id"], "OVL_MIROCALS_N220", f"{eid} must link to OVL_MIROCALS_N220")
@@ -843,7 +844,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         cal_meta_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "phase3_calibration_53_benchmark_metadata.json"
         self.assertTrue(cal_fp.is_file(), f"Missing public calibration benchmark at {cal_fp}")
         self.assertTrue(cal_meta_fp.is_file(), f"Missing calibration metadata at {cal_meta_fp}")
-        cal_rows = list(csv.DictReader(cal_fp.open(encoding="utf-8-sig")))
+        with cal_fp.open(encoding="utf-8-sig") as fh:
+            cal_rows = list(csv.DictReader(fh))
         cal_meta = json.loads(cal_meta_fp.read_text(encoding="utf-8"))
         self.assertEqual(len(cal_rows), 53)
         self.assertEqual(sum(r["v14_decision"] == "DROP" for r in cal_rows), 16)
@@ -943,7 +945,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertAlmostEqual(pc["dargan_keuss2025_soma"]["CYFIP2"]["diff"], -0.7872, places=3)
         self.assertAlmostEqual(pc["dargan_keuss2025_neurite"]["CYFIP2"]["diff"], -0.6846, places=3)
 
-        smc = list(csv.DictReader((ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            smc = list(csv.DictReader(fh))
         by_eid = {r["evidence_id"]: r for r in smc}
         for eid in ("EV-LIV-004", "EV-LIV-005", "EV-LIV-006"):
             self.assertEqual(by_eid[eid]["sha64"], r06_sha, f"{eid} sha64 out of sync with refreshed RUN-P4-006")
@@ -977,7 +980,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             "chrX_absent_in_autosomal_staged_gnomad_v41_table",
         )
 
-        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar = list(csv.DictReader(fh))
         ar_by_id = {r["analysis_run_id"]: r for r in ar}
         self.assertIn("RUN-P4-024", ar_by_id)
         max_upstream_ts = max(
@@ -987,7 +991,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
         self.assertLessEqual(ar_by_id["RUN-P4-023"]["run_timestamp_utc"], ar_by_id["RUN-P4-024"]["run_timestamp_utc"])
         self.assertNotIn("verified 3 negative", ar_by_id["RUN-P4-024"]["summary"].lower())
-        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu = list(csv.DictReader(fh))
         lu_by_id = {r["update_id"]: r for r in lu}
         self.assertIn("UPD-2026-12-12-09", lu_by_id)
         self.assertEqual(lu_by_id["UPD-2026-12-12-09"]["release_tag"], "v2.10.2")
@@ -1012,6 +1017,16 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if mono_dir.is_dir():
             for mp in sorted(mono_dir.glob("*.html")):
                 self.assertNotIn("Dargan neurite RNA", mp.read_text(encoding="utf-8"), f"Stale Dargan phrase in {mp.name}")
+        # Packaging version parity: pyproject.toml == uv.lock (carbon-als) == CITATION.cff
+        pyp_ver = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+        cit_ver = re.search(r'^version:\s*"?([^"\r\n]+)"?', (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M)
+        uvl_ver = re.search(r'name\s*=\s*"carbon-als"\s*\nversion\s*=\s*"([^"]+)"', (ROOT / "uv.lock").read_text(encoding="utf-8"))
+        self.assertIsNotNone(pyp_ver, "Missing version in pyproject.toml")
+        self.assertIsNotNone(cit_ver, "Missing version in CITATION.cff")
+        self.assertIsNotNone(uvl_ver, "Missing carbon-als version in uv.lock")
+        self.assertEqual(pyp_ver.group(1), uvl_ver.group(1), "uv.lock carbon-als version out of sync with pyproject.toml")
+        self.assertEqual(pyp_ver.group(1), cit_ver.group(1), "CITATION.cff version out of sync with pyproject.toml")
+
         kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
         if kb_fp.is_file():
             kb = json.loads(kb_fp.read_text(encoding="utf-8"))
@@ -1051,7 +1066,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
         self.assertGreaterEqual(len(lk["pmids"]), 1005)
         self.assertGreaterEqual(len(lk["dois"]), 877)
-        self.assertEqual(len(lk["ncts"]), 233)
+        self.assertGreaterEqual(len(lk["ncts"]), 233)
         dois_low = {k.lower(): v for k, v in lk["dois"].items()}
         for c in r25["citations_verified"]:
             pid = str(c["pmid"])
@@ -1060,14 +1075,16 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertIn(doi_s, dois_low, f"Missing DOI {doi_s} in lock['dois']")
             self.assertEqual(dois_low[doi_s].get("pmid"), pid, f"Reverse DOI->PMID mismatch for {doi_s}")
 
-        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar = list(csv.DictReader(fh))
         ar_by_id = {r["analysis_run_id"]: r for r in ar}
         self.assertIn("RUN-P4-025", ar_by_id)
         self.assertLessEqual(ar_by_id["RUN-P4-024"]["run_timestamp_utc"], ar_by_id["RUN-P4-025"]["run_timestamp_utc"])
         self.assertLess(ar_by_id["RUN-P4-025"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
         self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
 
-        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu = list(csv.DictReader(fh))
         lu_by_id = {r["update_id"]: r for r in lu}
         self.assertIn("UPD-2026-12-13-01", lu_by_id)
         self.assertEqual(lu_by_id["UPD-2026-12-13-01"]["release_tag"], "v2.10.3")
@@ -1123,7 +1140,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
         self.assertGreaterEqual(len(lk["pmids"]), 1013)
         self.assertGreaterEqual(len(lk["dois"]), 883)
-        self.assertEqual(len(lk["ncts"]), 233)
+        self.assertGreaterEqual(len(lk["ncts"]), 233)
         self.assertNotIn("NCT03059537", lk["ncts"])
         dois_low = {k.lower(): v for k, v in lk["dois"].items()}
         for c in r26["citations_verified"]:
@@ -1133,7 +1150,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertIn(doi_s, dois_low, f"Missing DOI {doi_s} in lock['dois']")
             self.assertEqual(dois_low[doi_s].get("pmid"), pid, f"Reverse DOI->PMID mismatch for {doi_s}")
 
-        ar = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar = list(csv.DictReader(fh))
         ar_by_id = {r["analysis_run_id"]: r for r in ar}
         self.assertIn("RUN-P4-026", ar_by_id)
         self.assertEqual(ar_by_id["RUN-P4-026"]["datasets_used"], "DS_CRYPTIC;DS_BRYCE_APA")
@@ -1141,13 +1159,16 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertLess(ar_by_id["RUN-P4-026"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
         self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
 
-        lu = list(csv.DictReader((ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig")))
-        self.assertEqual(lu[0]["update_id"], "UPD-2026-12-13-02")
-        self.assertEqual(lu[0]["release_tag"], "v2.10.4")
-        self.assertIn("15/18", lu[0]["new_evidence_or_revision"])
-        self.assertIn("0.0293", lu[0]["new_evidence_or_revision"])
-        self.assertNotIn("16/18", lu[0]["new_evidence_or_revision"])
-        self.assertNotIn("0.0294", lu[0]["new_evidence_or_revision"])
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu = list(csv.DictReader(fh))
+        lu_by_id = {r["update_id"]: r for r in lu}
+        self.assertIn("UPD-2026-12-13-02", lu_by_id)
+        u02 = lu_by_id["UPD-2026-12-13-02"]
+        self.assertEqual(u02["release_tag"], "v2.10.4")
+        self.assertIn("15/18", u02["new_evidence_or_revision"])
+        self.assertIn("0.0293", u02["new_evidence_or_revision"])
+        self.assertNotIn("16/18", u02["new_evidence_or_revision"])
+        self.assertNotIn("0.0294", u02["new_evidence_or_revision"])
 
         html_path = ROOT / "docs" / "index.html"
         if not html_path.is_file():
@@ -1169,11 +1190,10 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             sys.path.insert(0, str(ROOT / "scripts"))
         from verify_carbon_als import verify_analysis_run_datasets_fk
 
-        dm_ids = {
-            r["dataset_id"]
-            for r in csv.DictReader((ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig"))
-        }
-        ar_rows = list(csv.DictReader((ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig")))
+        with (ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig") as fh:
+            dm_ids = {r["dataset_id"] for r in csv.DictReader(fh)}
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar_rows = list(csv.DictReader(fh))
         self.assertEqual(verify_analysis_run_datasets_fk(ar_rows, dm_ids), [])
 
         bad_errs = verify_analysis_run_datasets_fk(
@@ -1194,6 +1214,160 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertTrue(any("RUN-TEST-BLANK" in e and "malformed or padded" in e for e in bad_errs))
         self.assertTrue(any("RUN-TEST-PAD" in e and "malformed or padded" in e for e in bad_errs))
         self.assertTrue(any("RUN-TEST-WS" in e and "whitespace-only" in e for e in bad_errs))
+
+    def test_v2105_and_v2110_external_audit_and_governance_invariants(self) -> None:
+        import csv
+        import json
+
+        # 1. RUN-P4-027 (v2.10.5) & RUN-P4-028 (v2.11.0) JSON outputs LF-only + controls/benchmarks passing
+        r27_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_027_v2105_external_audit_gnomad_chembl_icerguastat.json"
+        r28_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_028_v2110_horizon_2026_and_governance_eval.json"
+        for fp in (r27_fp, r28_fp):
+            self.assertTrue(fp.is_file(), f"Missing output JSON at {fp}")
+            raw = fp.read_bytes()
+            self.assertNotIn(b"\r\n", raw, f"CRLF detected in {fp.name}")
+            obj = json.loads(raw.decode("utf-8"))
+            self.assertTrue(obj["controls_passed"], f"controls_passed=False in {fp.name}")
+            self.assertTrue(obj["published_benchmark_passed"], f"published_benchmark_passed=False in {fp.name}")
+
+        r27 = json.loads(r27_fp.read_text(encoding="utf-8"))
+        self.assertEqual(r27["gnomad_v411_vs_v410_tsv_and_v211_audit"]["n_ot_v4_matching_gnomad_v411"], 14)
+        self.assertEqual(r27["gnomad_v411_vs_v410_tsv_and_v211_audit"]["n_ot_v4_matching_gnomad_v211"], 0)
+        self.assertEqual(r27["eals004_ceftriaxone_chembl_audit"]["assay_chembl_id"], "CHEMBL5130945")
+        self.assertEqual(r27["icerguastat_phase2_brain_2026_audit"]["pmid"], "43152665")
+
+        r28 = json.loads(r28_fp.read_text(encoding="utf-8"))
+        self.assertEqual(r28["horizon_2026_partition"]["n_human_or_translational"], 7)
+        self.assertEqual(r28["horizon_2026_partition"]["n_mouse_only_context"], 1)
+        self.assertEqual(
+            [k for k, v in r28["horizon_2026_partition"]["studies"].items() if v.get("species_scope_auto") == "MOUSE_ONLY"],
+            ["42420559"],
+        )
+        self.assertEqual(len(r28["clinical_trials_2026_expansion"]["new_ncts_added"]), 5)
+
+        # 2. Citation lock (2.11.0: >=1,023 PMIDs, >=893 DOIs, >=238 NCTs) & registries chronology
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        self.assertGreaterEqual(len(lk["pmids"]), 1023)
+        self.assertGreaterEqual(len(lk["dois"]), 893)
+        self.assertGreaterEqual(len(lk["ncts"]), 238)
+        for nct in ("NCT05151471", "NCT07688239", "NCT04745299", "NCT05903690", "NCT07987694"):
+            self.assertIn(nct, lk["ncts"], f"Missing new v2.11.0 trial {nct} in citation lock")
+
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar_by_id = {r["analysis_run_id"]: r for r in csv.DictReader(fh)}
+        self.assertLessEqual(ar_by_id["RUN-P4-026"]["run_timestamp_utc"], ar_by_id["RUN-P4-027"]["run_timestamp_utc"])
+        self.assertLessEqual(ar_by_id["RUN-P4-027"]["run_timestamp_utc"], ar_by_id["RUN-P4-028"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-028"]["run_timestamp_utc"], ar_by_id["RUN-P4-001"]["run_timestamp_utc"])
+        self.assertLess(ar_by_id["RUN-P4-001"]["run_timestamp_utc"], ar_by_id["RUN-P4-002"]["run_timestamp_utc"])
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(lu_by_id["UPD-2026-12-13-03"]["release_tag"], "v2.10.5")
+        self.assertEqual(lu_by_id["UPD-2026-12-13-04"]["release_tag"], "v2.11.0")
+        self.assertEqual(lu_by_id["UPD-2026-12-13-05"]["release_tag"], "v2.11.0")
+
+        # 3. Evidence-first portfolio sort (F-008) & EALS-034 Tier 3 reclassification (F-009)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port = list(csv.DictReader(fh))
+        t2_ids = [r["accession_id"] for r in port if r["scientific_actionability_tier"] == "TIER_2_FOCUSED_GATE_FIRST"]
+        self.assertEqual(t2_ids, ["EALS-001", "EALS-030", "EALS-002", "EALS-006", "EALS-031"])
+        p_by_id = {r["accession_id"]: r for r in port}
+        self.assertEqual(p_by_id["EALS-034"]["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
+        self.assertEqual(p_by_id["EALS-020"]["primary_evidence_basis"], "MEASURED_HUMAN_RCT_SUBGROUP")
+        self.assertEqual(p_by_id["EALS-033"]["primary_evidence_basis"], "MEASURED_HUMAN_RCT_SUBGROUP")
+        self.assertLess(int(p_by_id["EALS-020"]["unified_rank"]), int(p_by_id["EALS-050"]["unified_rank"]))
+        self.assertLess(int(p_by_id["EALS-020"]["unified_rank"]), int(p_by_id["EALS-052"]["unified_rank"]))
+        # Stage C cross-surface synchronization invariants (EALS-034 Tier 3 prose, EALS-030 T-lock, EALS-021/056 PMID:43152665, UPD-03 quote fidelity)
+        self.assertNotIn("Held in Tier 2", p_by_id["EALS-034"]["key_quantitative_anchor"])
+        self.assertNotIn("Retention-Gate Watch", p_by_id["EALS-034"]["discriminating_next_test"])
+        self.assertIn("0/57 RCSB PDB", p_by_id["EALS-030"]["key_quantitative_anchor"])
+        self.assertIn("PMID:43152665", p_by_id["EALS-021"]["key_quantitative_anchor"])
+        self.assertIn("PMID:43152665", p_by_id["EALS-056"]["discriminating_next_test"])
+        self.assertIn("previously labeled 'Open Targets v2.1.1'", lu_by_id["UPD-2026-12-13-03"]["new_evidence_or_revision"])
+        self.assertNotIn("previously labeled 'gnomAD v4.1.1", lu_by_id["UPD-2026-12-13-03"]["new_evidence_or_revision"])
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_nct = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(tr_by_nct["NCT05508074"]["affected_eals_ids"], "EALS-021;EALS-056")
+
+        # 4. Compiled Explorer HTML, Slim Monographs, & Chat KB hygiene
+        import re
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html = html_path.read_text(encoding="utf-8")
+        # Structural/global forbidden strings must be absent from the entire HTML
+        for forbidden in (
+            "Modeled: modeled",
+            "excluded TBK1 (",
+            "min-w-[380px]",
+            "Bio/PD (",
+            "Held in Tier 2",
+            "YET held in Tier 2",
+            "previously labeled 'gnomAD v4.1.1",
+            ">10 uM ChEMBL/HTS potency",
+            ">10 uM ChEMBL EAAT2 potency",
+            ">10 uM ChEMBL EC50",
+            "CHMP7 LOEUF 0.496",
+        ):
+            self.assertNotIn(forbidden, html, f"Forbidden stale string {forbidden!r} in Explorer HTML")
+        # Active portfolio/summary/monograph cards must have 0 stale Tier-2 ATG4B retention language
+        for var_name in ("DATA_PORT", "DATA_SUM", "DATA_MONOGRAPHS"):
+            m_var = re.search(rf"^const {var_name} = (.*);$", html, re.M)
+            self.assertIsNotNone(m_var, f"Missing {var_name} in Explorer HTML")
+            blob = m_var.group(1)
+            for forbidden in ("Retention-Gate Watch", "Tier-2 IT-ASO", "Tier 2 to Tier 3 retention trigger"):
+                self.assertNotIn(forbidden, blob, f"Forbidden stale string {forbidden!r} in active {var_name}")
+        # Historical erratum strings must be 0 across ALL active candidate/monograph/subunit/evidence/run payloads
+        for var_name in ("DATA_PORT", "DATA_SUM", "DATA_SUB", "DATA_EV", "DATA_MONOGRAPHS", "DATA_RUNS", "DATA_FORMULAS", "DATA_CONTRASTS"):
+            m_var = re.search(rf"^const {var_name} = (.*);$", html, re.M)
+            self.assertIsNotNone(m_var, f"Missing {var_name} in Explorer HTML")
+            blob = m_var.group(1)
+            if var_name == "DATA_RUNS":
+                # Permit only RUN-P4-027's explicit historical erratum quotation
+                blob = blob.replace("from 'Open Targets v2.1.1' to gnomAD v4.1.1", "from '[ERRATUM_QUOTE]' to gnomAD v4.1.1")
+            for forbidden in ("Open Targets v2.1.1", "OT v2.1.1", "transcriptional potency", "Modeled: modeled", "excluded TBK1 ("):
+                self.assertNotIn(forbidden, blob, f"Forbidden stale string {forbidden!r} in {var_name}")
+        for required in (
+            'id="home-top-leads"',
+            'id="glossary-tip"',
+            'role="dialog"',
+            "<kbd>",
+            "CHEMBL5130945",
+            "43152665",
+            "NCT07688239",
+            "Portfolio-Wide",
+            "Updated Dec 2026 (v2.11.0)",
+        ):
+            self.assertIn(required, html, f"Missing expected v2.10.5/v2.11.0 token {required!r} in Explorer HTML")
+
+        mono_dir = html_path.parent / "monographs"
+        if mono_dir.is_dir():
+            mono_files = sorted(mono_dir.glob("*.html"))
+            self.assertEqual(len(mono_files), 8, "Expected 8 standalone monographs (5 Tier 2 + 3 Tier 3 Deep-Dive)")
+            self.assertTrue((mono_dir / "EALS-034.html").is_file(), "EALS-034 standalone monograph must remain live")
+            eals034_mono = (mono_dir / "EALS-034.html").read_text(encoding="utf-8")
+            for forbidden in ("Retention-Gate Watch", "Held in Tier 2", "Tier-2 IT-ASO", "Tier 2 to Tier 3 retention trigger"):
+                self.assertNotIn(forbidden, eals034_mono, f"Forbidden stale string {forbidden!r} in EALS-034.html")
+            max_sz = max(p.stat().st_size for p in mono_files)
+            self.assertLess(max_sz, 650_000, f"Standalone monograph bloat regression: max {max_sz} bytes >= 650 KB")
+
+        # Packaging version parity: pyproject.toml == uv.lock (carbon-als) == CITATION.cff
+        pyp_ver = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+        cit_ver = re.search(r'^version:\s*"?([^"\r\n]+)"?', (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M)
+        uvl_ver = re.search(r'name\s*=\s*"carbon-als"\s*\nversion\s*=\s*"([^"]+)"', (ROOT / "uv.lock").read_text(encoding="utf-8"))
+        self.assertIsNotNone(pyp_ver, "Missing version in pyproject.toml")
+        self.assertIsNotNone(cit_ver, "Missing version in CITATION.cff")
+        self.assertIsNotNone(uvl_ver, "Missing carbon-als version in uv.lock")
+        self.assertEqual(pyp_ver.group(1), uvl_ver.group(1), "uv.lock carbon-als version out of sync with pyproject.toml")
+        self.assertEqual(pyp_ver.group(1), cit_ver.group(1), "CITATION.cff version out of sync with pyproject.toml")
+
+        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
+        if kb_fp.is_file():
+            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
+            kb_active = json.dumps({"candidates": kb.get("candidates", {}), "subunits": kb.get("subunits", {})})
+            for forbidden in ("Open Targets v2.1.1", "OT v2.1.1", "transcriptional potency", "Modeled: modeled", "excluded TBK1 ("):
+                self.assertNotIn(forbidden, kb_active, f"Forbidden stale string {forbidden!r} in Chat KB active records")
 
 
 if __name__ == "__main__":

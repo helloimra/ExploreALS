@@ -3,19 +3,19 @@ from __future__ import annotations
 
 MONOGRAPH_SPECS_T2B: dict[str, dict] = {
     "DN-01": {
-        "subtitle": "Transcriptome-Wide Cryptic-Splice Lead (Tier 2 · Retention-Gate Watch): Steric SSO (Window #2, 0 <=1-mm Off-Targets) Restoring Autophagy Protease ATG4B & C-Terminal LC3-Interacting Region (LIR)",
+        "subtitle": "Transcriptome-Wide Cryptic-Splice Lead (Tier 3 · Discovery Monograph): Steric SSO (Window #2, 0 <=1-mm Off-Targets) Restoring Autophagy Protease ATG4B & C-Terminal LC3-Interacting Region (LIR)",
         "ident": [
             ("Gene / HGNC", "ATG4B (HGNC:20790)"), ("MANE", "ENST00000404914.8 (+)"), ("UniProt", "Q9Y4P1 (393 aa)"),
             ("3D Crystals", "PDB 2CY7 (WT) · PDB 2Z0D (ATG4B–LC3B)"), ("IDG TDL / ChEMBL", "Tchem (Inh Only) · CHEMBL1741221"),
-            ("Promoted SSO", "Window #2 chr2:241668970-241668987(+) · Retention-Gate Watch"),
+            ("Promoted SSO", "Window #2 chr2:241668970-241668987(+) · Tier 3 Discovery"),
         ],
         "grades": [
             ("C9-FTD Brain DIA, Spatial & Cord", "Spillman C9-FTD DIA -0.491 (p=0.023, PMID:42789089); Barretto LSC_VH -0.3064 (p=0.00173, neuron-adjusted p=0.00715); spinal 31.9 TPM; 6/8 neuronal cohorts null"),
             ("Ribo-seq, ASO 3J & 3D Crystals", "Ribo-seq -1.550 (PMID:35197628); WT 2CY7 + H280A 2Z0D (+1,281–1,316 Å² core exposure, 70–73% apolar); HeLa ASO 3J mRNA only (0 human neuronal ASO rescue)"),
-            ("Retention-Gate Watch & Off-Target", "Lead Window #2 clears spliced/SS/pLI 1-mm flags vs. ASO 3J; ENCODE eCLIP requires a formal wild-type native-TARDBP bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger) alongside human iPSC-MN autophagic-flux rescue (Xie 2025/2026) & CSF PD scoping"),
+            ("Discovery Gates & Off-Target", "Lead Window #2 clears spliced/SS/pLI 1-mm flags vs. ASO 3J; ENCODE eCLIP requires a formal wild-type native-TARDBP bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue) alongside autophagic-flux proof (Xie 2025/2026) & CSF PD scoping"),
         ],
         "verdict_box": {
-            "exec_bluf": "Held in Tier 2 under Retention-Gate Watch: TDP-43 loss truncates autophagy protease ATG4B after Val319, severing 27 LC3B contacts and driving spinal LC3ylation, with ventral-horn and C9-FTLD protein loss. However, 6/8 neuronal cohorts are null, human neuronal ASO flux rescue is unexecuted, and native TARDBP eCLIP overlap on Window #2 mandates a wild-type bystander counter-screen.",
+            "exec_bluf": "Scoped to Tier 3 Exploratory Discovery (retaining its full structural monograph): TDP-43 loss truncates autophagy protease ATG4B after Val319, severing 27 LC3B contacts and driving spinal LC3ylation, with ventral-horn and C9-FTLD protein loss. Human ALS genetics is absent, 6/8 neuronal cohorts are null, and native TARDBP eCLIP overlaps Window #2. Tier 2 promotion therefore awaits empirical human motor-neuron ASO flux rescue and wild-type bystander counter-screening.",
             "pass_short": [
                 ("Graded Human iPSC-MN Flux & WT Counter-Screen", "Benchmark Window #2 against Window #1 and Torres ASO 3J across 30%, 60%, and 90% TDP-43-KD human iPSC-MNs, proving full-length ATG4B protein and autophagic-flux rescue plus zero wild-type TARDBP bystander shunting."),
                 ("Early Cervical Alpha-MN Penetrance", "Confirm cryptic ATG4B inclusion by duplex BaseScope ISH and FACS RT-ddPCR in early pre-inclusion (partially nuclear-TDP-43-depleted) cervical C3-C8 alpha-MNs (<18-24 mo sALS vs SOD1/FUS controls)."),
@@ -44,7 +44,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ],
             "trap_title": "MODALITY & BENCHMARK RATIONALE: Why Intrathecal 2'-MOE Window #2 Improves Off-Target Margins Over ASO 3J & Avoids ChEMBL Inhibitor Polarity",
             "trap_short": "All 995 ChEMBL ATG4B records are inhibitors (0 activators). Torres 16-nt LNA ASO 3J carries 10 spliced 1-mm, 18 splice-site 1-mm, and 5 pLI>=0.96 off-target hits (PMID:39305312), while IV Pip8b2-PMO caused transient renal KIM-1 rise, favoring naked intrathecal 2'-MOE Window #2.",
-            "trap_desc": "All 995 ChEMBL ATG4B records (CHEMBL1741221) are inhibitors (0/995 activators). In Torres et al. 2024 (PMID:39305312, PMC11416411 Table 3), unconjugated 16-nt 6-LNA/15-PS ASO 3J at chr2:241668980-241668995(+) (heuristic 6-LNA Tm ~80.1C, 1-mm ~74.1C) carries 10 spliced 1-mm hits (CLN6, DOCK3), 18 50bp-SS 1-mm hits, and 5 pLI>=0.96 CNS sequence hits. Separate IV 25-nt Pip8b2-ATG4B peptide-PMO caused transient Day-2 mouse urinary KIM-1 elevation, prompting empirical safety testing of naked IT 2'-MOE Window #2.",
+            "trap_desc": "All 995 ChEMBL ATG4B records (CHEMBL1741221) are inhibitors (0/995 activators). In Torres et al. 2024 (PMID:39305312, PMC11416411 Table 3), unconjugated 16-nt 6-LNA/15-PS ASO 3J at chr2:241668980-241668995(+) (heuristic 6-LNA Tm ~80C, 1-mm ~74C) carries 10 spliced 1-mm hits (CLN6, DOCK3), 18 50bp-SS 1-mm hits, and 5 pLI>=0.96 CNS sequence hits. Separate IV 25-nt Pip8b2-ATG4B peptide-PMO caused transient Day-2 mouse urinary KIM-1 elevation, prompting empirical safety testing of naked IT 2'-MOE Window #2.",
         },
         "ev_matrix": {
             "tracks": [
@@ -79,7 +79,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("Het-pLoF Constraint & KO Context", "LOW", "gnomAD v4.1 MANE pLI = 2.08e-6, LOEUF = 0.851 (29/46.5 LoF; Open Targets / gnomAD v4.1.1 pLI = 3.35e-4, LOEUF = 0.699; Atg4b-/- mice otoconia defects PMID:20577052 & accelerated SOD1 ALS PMID:39305312)"),
             ("Dividing-Line Paralog Buffering", "LOW", "DepMap median Chronos = -0.031 in dividing lines (ATG4A/C/D buffer mitosis, but do not prevent CNS LC3ylation pathology)"),
             ("Proposed IT 2'-MOE vs IV Pip8b2-PMO", "GATE", "GTEx Cervical = 30.3 / BA9 = 41.8 TPM; naked IT 2'-MOE is proposed to mitigate systemic IV cationic Pip8b2-ATG4B 25-nt peptide-PMO transient Day-2 murine urinary KIM-1 exposure (PMID:39305312), requiring empirical IT safety testing"),
-            ("Head-to-Head vs ASO 3J & Wild-Type eCLIP Guard", "GATE", "Window #2 clears all 1-mm spliced, 50bp-SS, and pLI>=0.96 off-targets of ASO 3J, but overlaps a native TARDBP eCLIP repressor footprint requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger)."),
+            ("Head-to-Head vs ASO 3J & Wild-Type eCLIP Guard", "GATE", "Window #2 clears all 1-mm spliced, 50bp-SS, and pLI>=0.96 off-targets of ASO 3J, but overlaps a native TARDBP eCLIP repressor footprint requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue)."),
             ("In Vivo & ASO 3J Directionality Proof", "LOW", "Torres et al. 2024 (PMID:39305312) proved Atg4b-KO accelerates SOD1 ALS and RNAiMAX-transfected 16-nt 6-LNA ASO 3J rescues canonical mRNA in TARDBP-KD HeLa cells"),
         ],
         "safety_meta": {
@@ -97,7 +97,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 ],
             },
             "audit_notes": [
-                ("Full ASO 3J vs. Window #2 Hybridization & Lipid-Peroxidation Metrics", "Lead Window #2 Caution (sequence scan: mRNA 1-mm=0, 50bp-SS 1-mm=0, 25bp-SS 2-mm=2, 0 pLI flags vs. 16-nt 6-LNA ASO 3J mRNA 1-mm=10 incl. CLN6/DOCK3, 50bp-SS 0-mm=1, 50bp-SS 1-mm=18, 5 pLI flags). Expression-gated ENCODE eCLIP confirms native TARDBP repressor footprint overlap in K562/HepG2 (adult spinal MN threshold unproven), requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; conditional Tier 2 to Tier 3 retention trigger) alongside empirical PS protein-binding/DRG screens (PMID:31036929; PMID:39460376) and Tian 2021 i3N KD lipid-peroxidation (+2.4435, p=0.00703, PMID:34031600)."),
+                ("Full ASO 3J vs. Window #2 Hybridization & Lipid-Peroxidation Metrics", "Lead Window #2 Caution (sequence scan: mRNA 1-mm=0, 50bp-SS 1-mm=0, 25bp-SS 2-mm=2, 0 pLI flags vs. 16-nt 6-LNA ASO 3J mRNA 1-mm=10 incl. CLN6/DOCK3, 50bp-SS 0-mm=1, 50bp-SS 1-mm=18, 5 pLI flags). Expression-gated ENCODE eCLIP confirms native TARDBP repressor footprint overlap in K562/HepG2 (adult spinal MN threshold unproven), requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue) alongside empirical PS protein-binding/DRG screens (PMID:31036929; PMID:39460376) and Tian 2021 i3N KD lipid-peroxidation (+2.4435, p=0.00703, PMID:34031600)."),
             ],
         },
         "struct_note": "Paired WT PDB 2CY7 (Sugawara et al. 2005, PMID:16183633) and H280A PDB 2Z0D (Satoo et al. 2009, PMID:19322194, Thr5–Gln354) align with rigid-core RMSD=0.646 Å (N-tail opening up to 48.41 Å; regulatory loop 259–262 up to 6.221 Å). Catalytic Cys74/Asp278/His280 sits 2.9 Å from LC3B Gly120, while Exon-10 Val319 truncation exposes 1,280.88 Å² (2CY7, 70.4% apolar) to 1,316.37 Å² (2Z0D, 72.6% apolar) of hydrophobic catalytic-core surface. Truncation also deletes 73 intra-chain residue-pair contacts (<=4.0 Å) and 27 heavy-atom contacts (<=4.5 Å, min 2.7 Å) to LC3B Val89–Val91, and severs the disordered C-terminal FEIL LIR (UniProt Q9Y4P1 aa 388–391, PMID:28287329). Narrow dosage bell-curve sensitivity (PMID:15187094; PMID:18768752) favors endogenous steric splice rescue over viral overexpression.",
@@ -128,7 +128,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "key": "tissue",
                 "num": "02",
                 "pillar": "Right Tissue & Exposure",
-                "title": "Human CNS Pathology & Conditional Evidence Watch",
+                "title": "Human CNS Pathology & Tier 3 Discovery Gates",
                 "status": "Conditional Watch · 6/8 Cohorts Null",
                 "tone": "gate",
                 "bluf": "Spinal cord, ventral-horn spatial transcriptomics, and C9-FTLD proteomics confirm ATG4B depletion, but 6/8 postmortem neuronal cohorts are null, CSF detection sits below 50%, and human neuronal ASO rescue remains unexecuted.",
@@ -141,7 +141,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "bullets": [
                     ("Retained Spinal & Cortical Protein Signals", "ATG4B drops in TDP-43-KD i3Neuron proteomics (-1.183, adj. p=1.32e-5; PMID:41256508), C9-FTLD cortex (-1.273), C9-FTD homogenate (-0.491; PMID:42789089), NYGC cervical cord (-0.164 to -0.270), and Barretto lumbar ventral-horn Visium (neuron-adjusted p=0.00715)."),
                     ("Compartmental Decay & Motor-Neuron Specificity", "Consistent with cytosolic NMD decay, sorted TDP-43-low L2/3 cortical nuclei stay flat (+0.223, p=0.149; PMID:41803120), whereas TDP-43-KD i3Neuron somata and neurites show steep loss (PMID:40737092). Pure iPSC motor neurons selectively express cryptic ATG4B splicing."),
-                    ("Why ATG4B Carries a Conditional Evidence Watch", "EALS-034 carries a Conditional Evidence Watch because 6/8 postmortem neuronal cohorts are null and antemortem CSF detection sits below 50% (Trautwig DIA 4.6%, TMT 0%, NEALS 0%). Human neuronal ASO protein and autophagic-flux rescue also remain unexecuted against the Xie 2025/2026 ATG8ylation rival (PMID:41187061; PMID:41450159)."),
+                    ("Why ATG4B Remains in Tier 3 Discovery", "EALS-034 sits in Tier 3 Exploratory Discovery because human ALS genetics is absent, 6/8 postmortem neuronal cohorts are null, and antemortem CSF detection is rare (Trautwig DIA 4.6%, TMT 0%, NEALS 0%). Human neuronal ASO protein and autophagic-flux rescue also remain unexecuted against the Xie 2025/2026 ATG8ylation rival (PMID:41187061; PMID:41450159)."),
                 ],
                 "tables": [
                     {
@@ -191,7 +191,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                     }
                 ],
                 "audit_notes": [
-                    ("Coordinates, Off-Target Gene List & CLIP Boundaries", "Torres et al. 2024 (PMC11416411 Fig. 6 & Table 3) targeted chr2:241668980-241668995(+), with heuristic 6-LNA Tm ~80.1C and 1-mm ~74.1C [MODEL_PRIOR], hitting 1 exact 0-mm <=50bp splice site and 5 pLI>=0.96 CNS genes (DOCK3, SNRNP200, PSMA5, KHDC4, SNU13). Lead Window #2 sits at chr2:241668970-241668987(+) with an 8-bp cryptic 5'SS overlap at chr2:241668980-241668987(+) (mean 100-vertebrate phyloP=-0.03), overlapping Kozareva's 70-bp neuronal TDP-43 CLIP footprint at chr2:241668943-241669012 (6 entries, 10.1101/2025.09.29.679403, preprint). Adult spinal MN native-repressor eviction threshold remains unproven and serves as an explicit retention watch."),
+                    ("Coordinates, Off-Target Gene List & CLIP Boundaries", "Torres et al. 2024 (PMC11416411 Fig. 6 & Table 3) targeted chr2:241668980-241668995(+), with heuristic 6-LNA Tm ~80.1C and 1-mm ~74.1C [MODEL_PRIOR], hitting 1 exact 0-mm <=50bp splice site and 5 pLI>=0.96 CNS genes (DOCK3, SNRNP200, PSMA5, KHDC4, SNU13). Lead Window #2 sits at chr2:241668970-241668987(+) with an 8-bp cryptic 5'SS overlap at chr2:241668980-241668987(+) (mean 100-vertebrate phyloP=-0.03), overlapping Kozareva's 70-bp neuronal TDP-43 CLIP footprint at chr2:241668943-241669012 (6 entries, 10.1101/2025.09.29.679403, preprint). Adult spinal MN native-repressor eviction threshold remains unproven and serves as an explicit Tier 2 promotion gate."),
                     ("Full-Intron-10 MaxEntScan & WT AlphaGenome Polarity Guard", "Full-Intron-10 MaxEntScan confirms 0 proximal (<250 bp) downstream 5'SS donors >=5 bits (6 distal donors, 2 upstream cryptic-exon donors, 0 IPA PAS hexamers). AlphaGenome UG-ablated max cryptic PSI is 0.575% (below 5% calibration floor) and donor knockout yields max downstream donor probability 0.00044, excluding 4/4 cryptic 3'SS windows. Used strictly as a TDP-43-intact 1-nt WT safety guard, positive control Exon-10 5'SS chr2:241668686 disrupts canonical splicing across 3/3 alleles. Motor neurons, C1 cord, and frontal cortex show 3/3 canonical-enhancing shifts at cryptic 5'SS bases chr2:241668986, 241668987, and 241668990 (serving LeafCutter acceptors 241668782 and 241668875), while Window #2 interior 241668979 stays WT-neutral."),
                 ],
             },

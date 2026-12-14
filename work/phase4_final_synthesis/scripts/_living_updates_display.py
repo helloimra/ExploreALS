@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (113 rows, 29 releases).
+"""Clean display projection for Living Research Log entries (116 rows, 31 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,30 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.11.0",
+        "dt": "2026-12-13",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "v2.11 Governance · 116 Log",
+        "summary": "Enacted structural portfolio governance, late-2026 horizon intake, and Explorer UX upgrades (RUN-P4-028, UPD-2026-12-13-04/05): moved EALS-034 (ATG4B) from Tier 2 to Tier 3 while retaining its full monograph pending empirical human iPSC-MN rescue (5 Tier 2, 21 Tier 3), switched deterministic within-tier sorting to evidence-basis first ahead of unweighted hurdle counts, decoupled EALS-030 SARM1 target support from unproven non-covalent T-lock chemistry (0/57 RCSB co-crystals), locked 8 live-verified 2026 ALS papers (7 human/translational leads + 1 mouse-only context benchmark; 0 portfolio additions) plus 5 live ClinicalTrials.gov v2 ALS trials (238 CT.gov / 263 total studies; 1,023 PMIDs, 893 DOIs; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050), and refactored Home orientation, Tab 1 defaults, mobile navigation, and responsive GRCh38 SVGs.",
+        "bullets": [
+            "Symmetric Tier 2 gate, evidence-first band ordering & EALS-030 modality decoupling (UPD-2026-12-13-04): Moved EALS-034 (ATG4B; 0 human ALS genetics, 6/8 neuronal cohorts null, 0 human iPSC-MN ASO rescue, 4 hurdles) to Tier 3 Exploratory Discovery alongside EALS-037 (CELF5), leaving 5 Tier 2 validation leads (UNC13A, SARM1, STMN2, KCNQ2, Aldesleukin). Reordering portfolio_sort_key to place primary_evidence_basis ahead of unweighted hurdle count groups all 5 genetically validated Tier 3 targets together (SCFD1, CFAP410, YKT6, DNAJC7, TBK1) and lifts Phase 2a C9orf72-ALS PD-positive Apilimod (EALS-020, NCT05163886) to the top of Tier 4 ahead of nutraceuticals, while qualifying Tier 3/4 as deterministic evidence bands rather than cardinal priority scores and decoupling EALS-030 SARM1 target biology (Supported) from unproven non-covalent T-lock chemistry (0/57 RCSB co-crystals; stylized MWC priors disclosed and rounded).",
+            "Late-2026 horizon intake & 5 net-new ClinicalTrials.gov v2 ALS trials (UPD-2026-12-13-05): Locked 8 live-verified 2026 papers on Living Watch (0 portfolio additions): short RNA TDP-43 chaperones (Science May 2026 PMID:42096556), selective CNS-penetrant HDAC6 inhibitor EKZ-438 (Brain May 2026 PMID:41061670; preclinical, 0 HDAC6 ALS genetics), RAG-17 SOD1 siRNA-conjugate Phase 1 (Nat Med Jul 2026 PMID:42458007, NCT05903690), SFPQ repeat-containing introns and R-loops (Nat Neurosci Dec 8 2026 PMID:43155131; 828 iPSC-MNs, 1,256 CNS samples), CSF AcTau174 (Nat Med Jun 2026 PMID:41986736; FTLD-TDP validation), LRSAM1 E3 ligase (Brain Sep 2026 PMID:42803299), conserved DM alpha-MN state (Cell Aug 2026 PMID:42335888), plus mouse-only microglial TDP-43 Tyrobp cryptic exon context (Nat Neurosci Aug 2026 PMID:42420559). Expanded Clinical Trials to 263 studies (238 CT.gov + 25 international) by adding MT-1186 futility extension NCT05151471 (with posted results, complementing parent NCT04569084), intranasal Foralumab BANYAN Phase 2 NCT07688239 (EALS-031 Treg comparator), Lenzumestrocel Phase 3 NCT04745299, RAG-17 NCT05903690, and CuraSen CST-210 NCT07987694.",
+            "Explorer UX, accessibility & monograph optimization: Added a Top 5 Validation Leads executive summary above the fold on Home, collapsed duplicated Findings on Tab 1 by default so Triage Table jumps straight to the filters and 58-row matrix, split Bio/PD UI badges into Clinical Benchmarks (3), Candidate Biomarkers (4), and Protocol (1), fixed mobile tab clipping and responsive GRCh38 SVGs (opaque label pill backgrounds eliminating vertical dashed-line strike-through), slimmed standalone monograph payloads by ~65%, and added keyboard/touch glossary popovers plus ARIA Shortcuts dialog semantics.",
+        ],
+    },
+    {
+        "tag": "v2.10.5",
+        "dt": "2026-12-13",
+        "scope": "REGISTRY_GATE",
+        "badge": "Audit Fixes · 114 Log",
+        "summary": "Remediated independent external review findings across live ChEMBL, Open Targets v4, gnomAD v4.1.1, PubMed, and clean-clone SHA-256 verification (RUN-P4-027, UPD-2026-12-13-03; 1,015 PMIDs, 885 DOIs, 233 NCTs; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050): corrected EALS-004 ceftriaxone CHEMBL5130945 (PMID:36262387) to 5-min acute MDCK catalytic activation, relabeled 14 genes (22 active instances) from 'Open Targets v2.1.1' to gnomAD v4.1.1, specified excluded TBK1 inhibition on EALS-053, ingested Dec 8, 2026 Brain Phase 2 icerguastat (PMID:43152665, NCT05508074) onto EALS-021 and EALS-056, re-locked DS001_FEAT and DS_ELIG_BED to canonical LF SHA-256s, added 4 direct GEO Tier A fetch recipes plus unstaged warnings, and cleaned up packaging and test handle warnings.",
+        "bullets": [
+            "EALS-004 assay fidelity & 14-gene gnomAD v4.1.1 provenance (EALS-004/014/015/016/018/023/053): Verified live ChEMBL CHEMBL161 x human EAAT2 sole record CHEMBL5130945 (PMID:36262387) is a 5-min acute MDCK glutamate-reuptake catalytic assay (>10 uM), distinct from 24-72 h NF-kB astrocyte transcription (PMID:18326497), preserving EALS-004 DROP on Phase 3 futility (NCT00349622). Verified 14/14 genes previously labeled 'Open Targets v2.1.1' match live gnomAD v4.1.1 (0/14 match v2.1.1), updating all 22 active instances and subnode KPIs (correcting v4.1.0 TSV underestimates on SCFD1 0.809 to 0.472, SEC22B 1.829 to 0.541, G2E3 0.600 to 0.500, and GDI2 0.774 to 0.580) with zero edits to frozen historical CSVs. Updated active EALS-053 prose to specify excluded TBK1 inhibition.",
+            "Brain 2026 Phase 2 icerguastat publication & EV-DNAJC7 shift (EALS-021/056): Ingested Dec 8, 2026 Brain TRIALS publication (PMID:43152665, NCT05508074; N=51 bulbar ALS, 41 evaluable at 6 mo), confirming null ITT ALSFRS-R, worse baseline profile in icerguastat, and 5/34 (14.7%) vs. 2/17 (11.8%) deaths including 2 unexplained sudden deaths prompting added cardiac monitoring (reinforcing EALS-021 DROP), while logging exploratory between-arm EV-associated DNAJC7, plasma TGF-beta1, and urinary p75ECD shifts onto EALS-056.",
+            "Clean-clone LF SHA-256 parity, GEO fetch recipes & code hygiene: Converted bundled git files in DS001_FEAT and DS_ELIG_BED from CRLF to LF and re-locked canonical LF SHA-256 digests so fetch_open_datasets.py --verify-existing passes cleanly on fresh clones; added direct NCBI GEO HTTPS recipes for 4 post-v1.2 Tier A datasets plus explicit unstaged warnings and dynamic CLI help; fixed duplicate Modeled-prefix root sanitizer stutter, EV-P3A-004 Portfolio-Wide labeling, and 10 unclosed file handles in release gate tests.",
+        ],
+    },
     {
         "tag": "v2.10.4",
         "dt": "2026-12-13",
@@ -263,7 +287,7 @@ RELEASE_META: list[dict[str, object]] = [
         "dt": "2026-11-26",
         "scope": "PORTFOLIO_CHANGE",
         "badge": "+1 Target (52\u219253)",
-        "summary": "Added single-gene human CGAS (EALS-053) ahead of polymorphic STING1 and excluded TBK1.",
+        "summary": "Added single-gene human CGAS (EALS-053) ahead of polymorphic STING1 and excluded TBK1 inhibition.",
     },
     {
         "tag": "v1.3.1",
@@ -303,6 +327,39 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-13-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Late-2026 ALS Mechanistic & Modality Horizon & 5 Net-New Trials",
+        "dlt": ["+8 2026 Papers", "263 Trials (+5)", "1,023 PMIDs · 0 Adds"],
+        "tk": "Locks 8 verified 2026 ALS papers on Living Watch (7 human/translational including Science RNA chaperones, EKZ-438 HDAC6i, RAG-17 siRNA, SFPQ R-loops, CSF AcTau174, LRSAM1, and DM alpha-MNs; 1 mouse-only Tyrobp) and adds 5 live CT.gov trials (MT-1186 futility ext, Foralumab BANYAN, Lenzumestrocel, RAG-17, CST-210).",
+        "plbl": "Prior 1,015-PMID Lock & 233-NCT ClinicalTrials.gov Coverage",
+        "sv": [
+            "Late-2026 Modality, Proteostasis & Biomarker Horizon (7 Human/Translational + 1 Mouse)",
+            "Five Net-New ClinicalTrials.gov v2 ALS Trials (233 to 238 CT.gov; 263 Total)",
+        ],
+    },
+    "UPD-2026-12-13-04": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "ATG4B Moved to Tier 3, Evidence-First Ordering & SARM1 Modality Decoupling",
+        "dlt": ["ATG4B T2→T3", "Evidence-First Bands", "SARM1 Target vs. T-Lock"],
+        "tk": "Moves EALS-034 (ATG4B) to Tier 3 (retaining its full monograph pending human iPSC-MN rescue; 5 Tier 2, 21 Tier 3), places evidence basis ahead of unweighted hurdle count in within-tier sorting, and decouples EALS-030 SARM1 target support from unproven non-covalent T-lock chemistry (0/57 co-crystals).",
+        "plbl": "Prior ATG4B Tier 2 Watch, Hurdle-First Ordering & Combined SARM1 Status",
+        "sv": [
+            "Symmetric Tier 2 Gate & Evidence-First Band Ordering (EALS-034/058/057/020)",
+            "EALS-030 Target-Biology vs. Modality Separation & Stylized Model Rounding",
+        ],
+    },
+    "UPD-2026-12-13-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "EALS-004 Assay Fix, 14-Gene gnomAD v4.1.1 Provenance & Brain 2026 Icerguastat",
+        "dlt": ["14 Genes → v4.1.1", "EALS-004 5-min MDCK", "Brain 2026 Icerguastat"],
+        "tk": "Corrects ceftriaxone CHEMBL5130945 to 5-min acute MDCK catalytic EAAT2 activation (>10 uM), relabels 14 genes (22 active instances) from 'Open Targets v2.1.1' to gnomAD v4.1.1, fixes LF SHA-256 dataset locks and EALS-053 TBK1-inhibition phrasing, and logs Brain 2026 icerguastat sudden deaths plus EV-DNAJC7 shifts.",
+        "plbl": "Prior EALS-004 ChEMBL Wording, Open Targets Constraint Labels & NCT05508074 Summary",
+        "sv": [
+            "Primary ChEMBL Assay Fidelity, 14-Gene gnomAD v4.1.1 Provenance & LF SHA-256 Locks",
+            "Brain Dec 2026 Phase 2 Icerguastat Readout (2 Sudden Deaths & EV-DNAJC7 Shift)",
+        ],
+    },
     "UPD-2026-12-13-02": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Non-Splicing TDP-43 Proteome, Guise Baselines & Assay-Stratified Human cGAS SAR",
@@ -1483,10 +1540,10 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "sc": "PORTFOLIO_CHANGE",
         "shdr": "Single-Gene Human CGAS (EALS-053) Added at #23/53 Ahead of STING1 and TBK1",
         "dlt": ["Portfolio 52\u219253", "+EALS-053 CGAS", "#1-#22 Unchanged"],
-        "tk": "Seven-cohort human omics, 5-structure 3D pocket checks, and polymorphism screening promote human CGAS (EALS-053) at #23/53 in Tier 3 Exploratory, avoiding common STING1 HAQ/H232 haplotypes and excluded TBK1 loss-of-function risks. Progression gates on human 2'3'-cGAMP proof, PDB 6MJW potency bridging, and CNS Kp,uu >= 0.30.",
+        "tk": "Seven-cohort human omics, 5-structure 3D pocket checks, and polymorphism screening promote human CGAS (EALS-053) at #23/53 in Tier 3 Exploratory, avoiding common STING1 HAQ/H232 haplotypes and excluded TBK1 inhibition loss-of-function risks. Progression gates on human 2'3'-cGAMP proof, PDB 6MJW potency bridging, and CNS Kp,uu >= 0.30.",
         "plbl": "Prior Cytosolic DNA-Sensing Ambiguity",
         "sv": [
-            "Target Selection: Single-Gene Human CGAS Selected Over Polymorphic STING1 & Excluded TBK1",
+            "Target Selection: Single-Gene Human CGAS Selected Over Polymorphic STING1 & Excluded TBK1 Inhibition",
             "Multi-Cohort ALS Omics: NYGC ALS-Glia Cord Elevates CGAS mRNA (C9-Neg Attenuates)",
             "3D Ortholog & CNS PK Bounds: Flags 3/13 Human-vs-Mouse Pocket Substitutions in PDB 6MJW",
         ],

@@ -313,6 +313,7 @@ def main() -> None:
     _max_p4 = max([*_p4_up_ts, "2026-12-12T21:45:05Z"])
     _dt_p4 = datetime.strptime(_max_p4, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     p4_2_ts = (_dt_p4 + timedelta(seconds=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    t2_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_2_FOCUSED_GATE_FIRST")
     t3_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_3_EXPLORATORY_DISCOVERY")
     t4_cnt = sum(1 for r in port_rows if r["scientific_actionability_tier"] == "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
     _cite_lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
@@ -327,13 +328,15 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.10.4 Explorer and self-contained static web bundle "
-            f"(0 Tier 1, 6 Tier 2 plus 2 Tier 3 Deep-Dive Monographs, {t3_cnt} Tier 3 Discovery including EALS-058 TBK1, "
-            f"EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist). "
-            f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, adding "
-            f"non-splicing TDP-43 proteome collapse, Guise 2024 baseline and 4-stratum E3 ubiquitin ligase ceilings, and "
-            f"assay-stratified human cGAS SAR plus ICH M12 Riluzole CYP1A2 modeled bounds (UPD-2026-12-13-02, RUN-P4-026). "
-            f"Integrates {_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 retractions; "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.11.0 Explorer and self-contained static web bundle "
+            f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
+            f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
+            f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist under evidence-first deterministic sorting). "
+            f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, incorporating "
+            f"v2.10.5 provenance/assay/LF-checksum remediations (UPD-2026-12-13-03, RUN-P4-027) plus v2.11.0 evidence-first "
+            f"governance, 8-paper 2026 ALS horizon scan (7 human/translational + 1 mouse-only), and 5-trial CT.gov expansion "
+            f"(UPD-2026-12-13-04/05, RUN-P4-028). Integrates {_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} "
+            f"ClinicalTrials.gov records (0 unexpected retractions; 1 flagged historical comparator PMID:28388050; "
             f"{len(trials_rows) + len(js_intl_trials)} total studies including {len(js_intl_trials)} international trials), "
             f"{len(stat_rows)}/{len(stat_rows)} 64-character SHA-256 contrast anchors, {len(ds_rows)} hash-verified open core "
             f"datasets ({len(ds_rows) - 2} external, 2 bundled), {len(ovl_rows)} participant-overlap donor groups, 3 sensitivity "

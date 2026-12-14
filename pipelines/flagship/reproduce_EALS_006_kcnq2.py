@@ -61,7 +61,7 @@ def main() -> None:
     win5_v22 = cis_v21["chr20:63442048-63442065(-)"]
 
     checks = [
-        assert_equal("Portfolio Actionable Rank & Promoted Lead (v2.2 Pass Clean #5 anchor)", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#3 (chr20:63442048-63442065(-))"),
+        assert_equal("Portfolio Tier 2 & Promoted Lead (Pass Clean #5 anchor)", f"{port['scientific_actionability_tier']} ({port['lead_cis_interval_id']})", "TIER_2_FOCUSED_GATE_FIRST (chr20:63442048-63442065(-))"),
         assert_close(f"[MEASURED:{src_tag}] Brown 2022 i3Neuron KCNQ2 Exon-4-Exon-6 skip dPSI (LSV 1, row 4527)", i3n_dpsi, 0.2139, rtol=1e-3),
         assert_close(f"[MEASURED:{src_tag}] Brown 2022 i3Neuron KCNQ2 Exon-4-Exon-6 skip dPSI (LSV 2, row 4529)", i3n_dpsi_alt, 0.1697, rtol=1e-3),
         assert_close("[MEASURED] Exon 5 in-frame length (bp = 42 aa Glu231-Leu272)", float(63442531 - 63442406 + 1), 126.0, rtol=1e-6),

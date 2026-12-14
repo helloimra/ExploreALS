@@ -1,0 +1,344 @@
+{
+  "analysis_run_id": "RUN-P4-028",
+  "release_tag": "v2.11.0",
+  "title": "Late-2026 ALS Mechanistic/Modality Horizon Intake, 5 Net-New ClinicalTrials.gov v2 Records, Evidence-First Tier Ordering, and EALS-034 (ATG4B) Tier 3 Re-Tiering",
+  "controls_passed": true,
+  "controls_detail": {
+    "species_scope_classifier_separates_mouse_only_from_human": true,
+    "evidence_first_sort_places_genetics_before_hurdle_count": true,
+    "closed_horizon_partition_equals_8": true,
+    "five_new_ncts_verified_live": true
+  },
+  "published_benchmark_passed": true,
+  "published_benchmark_detail": {
+    "mouse_only_and_human_and_mouse_flagged": true,
+    "mt1186_ext_confirms_parent_futility_and_results": true,
+    "foralumab_banyan_phase2_verified": true,
+    "all_4_parent_trials_already_tracked": true
+  },
+  "staged_input_checksums": {
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+    "v2110_horizon_and_trials_snapshot": "292d2d2dde33c8bdb118ad467074b162e8c728bcb2ad3076388d37ce0926a5b2"
+  },
+  "horizon_2026_partition": {
+    "n_total": 8,
+    "n_human_or_translational": 7,
+    "n_mouse_only_context": 1,
+    "studies": {
+      "41061670": {
+        "pmid": "41061670",
+        "journal": "Brain",
+        "pubdate": "2026-May-05",
+        "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+        "species_scope_auto": "HUMAN_AND_MOUSE",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "CNS-penetrant selective HDAC6 inhibitor EKZ-438 (Brain May 2026; preclinical, 0 HDAC6 ALS genetics)"
+      },
+      "41986736": {
+        "pmid": "41986736",
+        "journal": "Nat Med",
+        "pubdate": "2026-Jun",
+        "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+        "species_scope_auto": "HUMAN_PRIMARY",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "CSF AcTau174 immunoassay discriminating FTLD-TDP vs FTLD-Tau (Nat Med Jun 2026; FTLD validation, sALS untested)"
+      },
+      "42096556": {
+        "pmid": "42096556",
+        "journal": "Science",
+        "pubdate": "2026-May-07",
+        "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+        "species_scope_auto": "HUMAN_AND_MOUSE",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "Short RNA chaperones solubilizing TDP-43 via RRM-to-helix allostery (Science May 2026)"
+      },
+      "42335888": {
+        "pmid": "42335888",
+        "journal": "Cell",
+        "pubdate": "2026-Aug-06",
+        "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+        "species_scope_auto": "HUMAN_AND_MOUSE",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "Emergent disease-associated alpha-MN state (SOD1-G93A mouse multiome + conserved human ALS spinal snRNA, human MN TF perturbation, and ALS GWAS enrichment; Cell Aug 2026)"
+      },
+      "42420559": {
+        "pmid": "42420559",
+        "journal": "Nat Neurosci",
+        "pubdate": "2026-Aug",
+        "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+        "species_scope_auto": "MOUSE_ONLY",
+        "bucket": "MOUSE_ONLY_MECHANISTIC_CONTEXT",
+        "topic": "Microglial TDP-43 repression of Tyrobp cryptic exon in early postnatal mice (Nat Neurosci Aug 2026; mouse-only species-specific CE)"
+      },
+      "42458007": {
+        "pmid": "42458007",
+        "journal": "Nat Med",
+        "pubdate": "2026-Jul",
+        "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+        "species_scope_auto": "HUMAN_AND_MOUSE",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "RAG-17 SOD1 siRNA-conjugate Phase 1 trial NCT05903690 (Nat Med Jul 2026; monogenic SOD1 modality benchmark)"
+      },
+      "42803299": {
+        "pmid": "42803299",
+        "journal": "Brain",
+        "pubdate": "2026-Sep-28",
+        "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+        "species_scope_auto": "HUMAN_PRIMARY",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "LRSAM1 E3 ubiquitin ligase degrading TDP-43 CTFs via RRM2 (Brain Sep 2026; n=5 sALS cords, n=3 ALS iPSC-MNs)"
+      },
+      "43155131": {
+        "pmid": "43155131",
+        "journal": "Nat Neurosci",
+        "pubdate": "2026-Dec-08",
+        "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+        "species_scope_auto": "HUMAN_PRIMARY",
+        "bucket": "HUMAN_OR_TRANSLATIONAL_HORIZON",
+        "topic": "SFPQ-regulated repeat-containing introns and R-loops in 828 iPSC-MNs + 1,256 postmortem CNS (Nat Neurosci Dec 8 2026)"
+      }
+    },
+    "staged_gnomad_v41_horizon_genes": {
+      "LRSAM1": {
+        "transcript": "ENST00000300417",
+        "loeuf_v410_tsv": 0.944,
+        "pli_v410_tsv": 0.0
+      },
+      "SFPQ": {
+        "transcript": "ENST00000357214",
+        "loeuf_v410_tsv": 0.284,
+        "pli_v410_tsv": 1.0
+      },
+      "HDAC6": "chrX_absent_in_autosomal_staged_gnomad_v41_tsv"
+    },
+    "live_gnomad_v411_chrX_checks": {
+      "HDAC6": {
+        "chrom": "X",
+        "pLI": 1.0,
+        "oe_lof": 0.0563,
+        "loeuf_v411": 0.1183,
+        "obs_lof": 5,
+        "exp_lof": 88.88
+      },
+      "ELK1": {
+        "chrom": "X",
+        "pLI": null,
+        "loeuf_v411": null,
+        "flags": [
+          "no_exp_lof"
+        ]
+      }
+    }
+  },
+  "clinical_trials_2026_expansion": {
+    "new_ncts_added": [
+      "NCT04745299",
+      "NCT05151471",
+      "NCT05903690",
+      "NCT07688239",
+      "NCT07987694"
+    ],
+    "new_trial_details": {
+      "NCT04745299": {
+        "nct_id": "NCT04745299",
+        "brief_title": "Evaluation the Efficacy and Safety of Mutiple Lenzumestrocel (Neuronata-R\u00ae Inj.) Treatment in Patients With ALS",
+        "overall_status": "COMPLETED",
+        "why_stopped": null,
+        "phases": [
+          "PHASE3"
+        ],
+        "enrollment": {
+          "count": 123,
+          "type": "ACTUAL"
+        },
+        "has_results": false,
+        "last_update_post_date": "2026-04-30",
+        "sponsor": "Corestemchemon, Inc."
+      },
+      "NCT05151471": {
+        "nct_id": "NCT05151471",
+        "brief_title": "Efficacy and Safety Extension Study of Oral Edaravone Administered in Subjects With ALS",
+        "overall_status": "TERMINATED",
+        "why_stopped": "Futility Analysis of parent study MT-1186-A02 was met.",
+        "phases": [
+          "PHASE3"
+        ],
+        "enrollment": {
+          "count": 202,
+          "type": "ACTUAL"
+        },
+        "has_results": true,
+        "last_update_post_date": "2026-10-21",
+        "sponsor": "Shionogi"
+      },
+      "NCT05903690": {
+        "nct_id": "NCT05903690",
+        "brief_title": "Safety and Tolerance of RAG-17 in Amyotrophic Lateral Sclerosis Patients With SOD1 Gene Mutation",
+        "overall_status": "COMPLETED",
+        "why_stopped": null,
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "enrollment": {
+          "count": 6,
+          "type": "ACTUAL"
+        },
+        "has_results": false,
+        "last_update_post_date": "2025-04-24",
+        "sponsor": "Beijing Tiantan Hospital"
+      },
+      "NCT07688239": {
+        "nct_id": "NCT07688239",
+        "brief_title": "The BANYAN Trial, an ALS MyMatch Trial Evaluating Safety, Biomarker Activity, and Microglial Activation of Nasal Foralumab",
+        "overall_status": "ENROLLING_BY_INVITATION",
+        "why_stopped": null,
+        "phases": [
+          "PHASE2"
+        ],
+        "enrollment": {
+          "count": 44,
+          "type": "ESTIMATED"
+        },
+        "has_results": false,
+        "last_update_post_date": "2026-10-28",
+        "sponsor": "Tiziana Life Sciences LTD"
+      },
+      "NCT07987694": {
+        "nct_id": "NCT07987694",
+        "brief_title": "A Phase 2 Evaluation of CST-210 in Amyotrophic Lateral Sclerosis",
+        "overall_status": "NOT_YET_RECRUITING",
+        "why_stopped": null,
+        "phases": [
+          "PHASE2"
+        ],
+        "enrollment": {
+          "count": 50,
+          "type": "ESTIMATED"
+        },
+        "has_results": false,
+        "last_update_post_date": "2026-12-11",
+        "sponsor": "CuraSen Therapeutics, Inc."
+      }
+    },
+    "already_tracked_parent_trials": {
+      "NCT04569084": {
+        "already_in_ledger": true,
+        "status": "TERMINATED"
+      },
+      "NCT05021536": {
+        "already_in_ledger": true,
+        "status": "UNKNOWN"
+      },
+      "NCT03792490": {
+        "already_in_ledger": true,
+        "status": "COMPLETED"
+      },
+      "NCT03280056": {
+        "already_in_ledger": true,
+        "status": "COMPLETED"
+      }
+    }
+  },
+  "governance_and_ranking_changes": {
+    "eals034_atg4b_tier_transition": {
+      "from": "TIER_2_FOCUSED_GATE_FIRST",
+      "to": "TIER_3_EXPLORATORY_DISCOVERY",
+      "decision_unchanged": "KEEP_EXPLORATORY_UNPROVEN",
+      "retains_full_monograph": true,
+      "rationale": "Zero human ALS genetics, 6/8 postmortem neuronal cohorts null, unexecuted human iPSC-MN SSO autophagic-flux rescue, and 4 open hurdles; held in Tier 3 alongside EALS-037 (CELF5) until empirical human motor-neuron rescue passes."
+    },
+    "portfolio_sort_key_upgrade": {
+      "old_tuple": "(t_ord, is_non_core, h_cnt, ev_ord, acc)",
+      "new_tuple": "(t_ord, is_non_core, ev_ord, h_cnt, acc)",
+      "effect": "Places human genetic and clinical evidence basis ahead of unweighted hurdle counts within Tiers 2-4 (moving all 5 genetically validated Tier 3 targets SCFD1/CFAP410/YKT6/DNAJC7/TBK1 together at the top of Tier 3, aligning C9orf72 Phase 2a subgroup trials EALS-033 Censavudine and EALS-020 Apilimod symmetrically on MEASURED_HUMAN_RCT_SUBGROUP, and moving Phase 2a C9-ALS PD-positive Apilimod to the top of Tier 4 ahead of EALS-016 FBXL5 and nutraceuticals NAC and L-Serine)."
+    },
+    "eals030_target_vs_modality_decoupling": "Target biology (SARM1) remains KEEP_CORE | SUPPORTED; named non-covalent ARM-TIR T-lock modality explicitly flagged as preclinical/unproven chemistry (0/57 RCSB PDB non-covalent ARM-inhibitor co-crystals)."
+  },
+  "contradictions_and_exclusions": {
+    "mouse_only_2026_studies_excluded_from_human_portfolio": "PMID:42420559 (Nat Neurosci Aug 2026 microglial TDP-43 Tyrobp cryptic exon in early postnatal mice) is strictly mouse-only and logged as mechanistic context because cryptic exons show low mouse-to-human conservation. PMID:42335888 (Cell Aug 2026 emergent DM alpha-MN state) originates in SOD1-G93A mice with human spinal snRNA conservation, human MN TF perturbation, and ALS GWAS enrichment, and is held on Living Watch pending sporadic TDP-43 target druggability.",
+    "human_2026_horizon_preclinical_boundaries": "All 7 human/translational 2026 leads are held on Living Watch (0 immediate portfolio additions): EKZ-438 (PMID:41061670) is preclinical with zero HDAC6 human ALS genetics; short RNA TDP-43 chaperones (PMID:42096556) lack in vivo primate CNS delivery; LRSAM1 (PMID:42803299) rests on n=5 postmortem cords and n=3 ALS iPSC-MNs; RAG-17 (PMID:42458007, NCT05903690) is a monogenic SOD1 siRNA benchmark; CSF AcTau174 (PMID:41986736) was validated in FTLD/dementia rather than sporadic ALS; SFPQ R-loops (PMID:43155131) require independent therapeutic causality testing; and the DM alpha-MN transcriptional state (PMID:42335888) requires druggable sporadic TDP-43 validation.",
+    "apilimod_vs_aldesleukin_boundary": "EALS-031 (Aldesleukin) stays in Tier 2 (21-month N=220 sporadic ALS survival RCT MIROCALS with positive prespecified adjusted survival p=0.0070 and interaction p=0.0011, kept KEEP_EXPLORATORY_UNPROVEN pending Phase 3). EALS-020 (Apilimod) stays in Tier 4 (now top of Tier 4 ahead of NAC/L-Serine) because NCT05163886 was a 12-week N=15 C9orf72-only poly(GP) PD study alongside null sALS CSF GDI2 and severe continuous PIKFYVE ClC-7 vacuolation toxicity (peer VRG50635 halted)."
+  },
+  "citations_verified": [
+    {
+      "pmid": "41061670",
+      "first_author": "James RE",
+      "year": 2026,
+      "journal": "Brain",
+      "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "doi": "10.1093/brain/awaf380",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "41986736",
+      "first_author": "Honey MIJ",
+      "year": 2026,
+      "journal": "Nat Med",
+      "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+      "doi": "10.1038/s41591-026-04341-6",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42096556",
+      "first_author": "Copley KE",
+      "year": 2026,
+      "journal": "Science",
+      "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+      "doi": "10.1126/science.adv3301",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42335888",
+      "first_author": "Gautier O",
+      "year": 2026,
+      "journal": "Cell",
+      "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+      "doi": "10.1016/j.cell.2026.05.047",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42420559",
+      "first_author": "Compagnion AC",
+      "year": 2026,
+      "journal": "Nat Neurosci",
+      "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+      "doi": "10.1038/s41593-026-02348-3",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42458007",
+      "first_author": "Chen W",
+      "year": 2026,
+      "journal": "Nat Med",
+      "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+      "doi": "10.1038/s41591-026-04491-7",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "42803299",
+      "first_author": "Shirakawa T",
+      "year": 2026,
+      "journal": "Brain",
+      "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+      "doi": "10.1093/brain/awag334",
+      "is_preprint": false,
+      "retracted": false
+    },
+    {
+      "pmid": "43155131",
+      "first_author": "Pal K",
+      "year": 2026,
+      "journal": "Nat Neurosci",
+      "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+      "doi": "10.1038/s41593-026-02524-5",
+      "is_preprint": false,
+      "retracted": false
+    }
+  ]
+}

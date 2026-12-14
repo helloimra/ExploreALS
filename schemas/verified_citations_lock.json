@@ -1107,6 +1107,14 @@
       "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
       "year": "2026"
     },
+    "10.1016/j.cell.2026.05.047": {
+      "doi": "10.1016/j.cell.2026.05.047",
+      "pmid": "42335888",
+      "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+      "first_author": "Gautier O",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "10.1016/j.cell.2026.07.008": {
       "doi": "10.1016/j.cell.2026.07.008",
       "first_author": "Petrescu J",
@@ -1993,7 +2001,9 @@
       "pmcid": null,
       "pmid": "30717590",
       "title": "Retraction of \"CNS Physicochemical Property Space Shaped by a Diverse Set of Molecules with Experimentally Determined Exposure in the Mouse Brain\".",
-      "year": 2019
+      "year": 2019,
+      "doi": "10.1021/acs.jmedchem.8b01388",
+      "first_author": "Rankovic Z"
     },
     "10.1021/acs.jmedchem.9b01460": {
       "doi": "10.1021/acs.jmedchem.9b01460",
@@ -2042,6 +2052,14 @@
     "10.1021/acschemneuro.6c00600": {
       "title": "All Roads Lead to Rome: Non-canonical Modulators of RNA Metabolism in ALS Pathogenesis.",
       "type": "journal-article"
+    },
+    "10.1021/acsmedchemlett.2c00304": {
+      "doi": "10.1021/acsmedchemlett.2c00304",
+      "pmid": "36262387",
+      "title": "Design and Characterization of Novel Small Molecule Activators of Excitatory Amino Acid Transporter 2.",
+      "first_author": "Das S",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2105"
     },
     "10.1021/acsmedchemlett.3c00391": {
       "doi": "10.1021/acsmedchemlett.3c00391",
@@ -2862,11 +2880,27 @@
       "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
       "year": 2026
     },
+    "10.1038/s41591-026-04341-6": {
+      "doi": "10.1038/s41591-026-04341-6",
+      "pmid": "41986736",
+      "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+      "first_author": "Honey MIJ",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "10.1038/s41591-026-04415-5": {
       "first_author": "Finkel RS",
       "journal": "Nat Med",
       "title": "Author Correction: High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
       "year": 2026
+    },
+    "10.1038/s41591-026-04491-7": {
+      "doi": "10.1038/s41591-026-04491-7",
+      "pmid": "42458007",
+      "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+      "first_author": "Chen W",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "10.1038/s41591-026-04528-x": {
       "title": "Longitudinal plasma proteomics predict phenoconversion to clinically manifest ALS.",
@@ -2990,6 +3024,14 @@
       "title": "Integrated single-cell and spatial transcriptomic profiling in ALS uncovers peripheral-to-central immune infiltration and reprogramming",
       "type": "journal-article"
     },
+    "10.1038/s41593-026-02348-3": {
+      "doi": "10.1038/s41593-026-02348-3",
+      "pmid": "42420559",
+      "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+      "first_author": "Compagnion AC",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "10.1038/s41593-026-02464-0": {
       "first_author": "Stavrou M",
       "journal": "Nat Neurosci",
@@ -3003,6 +3045,14 @@
       "pmid": "43139831",
       "title": "Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD.",
       "year": "2026"
+    },
+    "10.1038/s41593-026-02524-5": {
+      "doi": "10.1038/s41593-026-02524-5",
+      "pmid": "43155131",
+      "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+      "first_author": "Pal K",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "10.1038/s41594-018-0137-2": {
       "doi": "10.1038/s41594-018-0137-2",
@@ -3690,6 +3740,14 @@
       "title": "C21ORF2 mutations point towards primary cilia dysfunction in amyotrophic lateral sclerosis.",
       "year": 2025
     },
+    "10.1093/brain/awaf380": {
+      "doi": "10.1093/brain/awaf380",
+      "pmid": "41061670",
+      "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "first_author": "James RE",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "10.1093/brain/awaf426": {
       "title": "Single-nucleus multiome shows motor neuron glutamate overactivation in amyotrophic lateral sclerosis.",
       "type": "journal-article"
@@ -3725,6 +3783,22 @@
       "first_author": "Ellis BCS",
       "year": 2026,
       "verified_via": "ncbi_efetch_v2101"
+    },
+    "10.1093/brain/awag318": {
+      "doi": "10.1093/brain/awag318",
+      "pmid": "43152665",
+      "title": "Icerguastat in bulbar-onset amyotrophic lateral sclerosis: an exploratory phase 2 study of safety and biomarkers.",
+      "first_author": "Attarian S",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2105"
+    },
+    "10.1093/brain/awag334": {
+      "doi": "10.1093/brain/awag334",
+      "pmid": "42803299",
+      "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+      "first_author": "Shirakawa T",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "10.1093/brain/awag378": {
       "first_author": "Zhang J",
@@ -4348,6 +4422,14 @@
       "first_author": "Wilkins OG",
       "year": 2024,
       "verified_via": "ncbi_efetch_v2104"
+    },
+    "10.1126/science.adv3301": {
+      "doi": "10.1126/science.adv3301",
+      "pmid": "42096556",
+      "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+      "first_author": "Copley KE",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "10.1126/scitranslmed.aad9157": {
       "doi": "10.1126/scitranslmed.aad9157",
@@ -7281,6 +7363,22 @@
       "status": "COMPLETED",
       "title": "iPSC-based Drug Repurposing for ALS Medicine (iDReAM) Study"
     },
+    "NCT04745299": {
+      "brief_title": "Evaluation the Efficacy and Safety of Mutiple Lenzumestrocel (Neuronata-R® Inj.) Treatment in Patients With ALS",
+      "official_title": "A Double-blind, Randomized, Multicenter, Placebo-Controlled, Parallel, Phase III Clinical Trial to Evaluate the Efficacy and Safety of Lenzumestrocel(Neuronata-R® Inj.) in Patients With Amyotrophic Lateral Sclerosis",
+      "title": "Evaluation the Efficacy and Safety of Mutiple Lenzumestrocel (Neuronata-R® Inj.) Treatment in Patients With ALS",
+      "sponsor": "Corestemchemon, Inc.",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 123,
+      "has_results": false,
+      "primary_completion_date": "2024-10-03",
+      "completion_date": "2024-11-13",
+      "last_update_post_date": "2026-04-30"
+    },
     "NCT04747431": {
       "brief_title": "A Study of PBFT02 in Participants With FTD and Mutations in the Granulin Precursor (GRN) or C9ORF72 Genes",
       "completion_date": "2026-06-19",
@@ -7618,6 +7716,22 @@
       "sponsor": "Target ALS Foundation, Inc.",
       "status": "RECRUITING",
       "title": "Target ALS Biomarker Study; Longitudinal Biofluids, Clinical Measures, and At Home Measures"
+    },
+    "NCT05151471": {
+      "brief_title": "Efficacy and Safety Extension Study of Oral Edaravone Administered in Subjects With ALS",
+      "official_title": "A Phase 3b, Multicenter, Randomized, Double-blind Extension Study to Evaluate the Continued Efficacy and Safety of Oral Edaravone Administered for an Additional Period of up to 48 Weeks Following Study MT-1186-A02 in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "Efficacy and Safety Extension Study of Oral Edaravone Administered in Subjects With ALS",
+      "sponsor": "Shionogi",
+      "status": "TERMINATED",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 202,
+      "has_results": true,
+      "primary_completion_date": "2023-09-29",
+      "completion_date": "2023-09-29",
+      "last_update_post_date": "2026-10-21"
     },
     "NCT05156320": {
       "brief_title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam",
@@ -8181,6 +8295,22 @@
       "sponsor": "Spinogenix",
       "status": "COMPLETED",
       "title": "Study of SPG302 in Healthy Volunteers and ALS Participants"
+    },
+    "NCT05903690": {
+      "brief_title": "Safety and Tolerance of RAG-17 in Amyotrophic Lateral Sclerosis Patients With SOD1 Gene Mutation",
+      "official_title": "Safety and Tolerance of RAG-17 in Amyotrophic Lateral Sclerosis Patients With SOD1 Gene Mutation",
+      "title": "Safety and Tolerance of RAG-17 in Amyotrophic Lateral Sclerosis Patients With SOD1 Gene Mutation",
+      "sponsor": "Beijing Tiantan Hospital",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "enrollment": 6,
+      "has_results": false,
+      "primary_completion_date": "2024-07-11",
+      "completion_date": "2024-07-11",
+      "last_update_post_date": "2025-04-24"
     },
     "NCT05959850": {
       "brief_title": "A Double-blind Randomised, Placebo-controlled Clinical Trial to Test Ambroxol Treatment in ALS",
@@ -9361,6 +9491,22 @@
       "status": "RECRUITING",
       "title": "FUNCtion ALS: Aiming to Restore UNC13A Function in People Living With ALS"
     },
+    "NCT07688239": {
+      "brief_title": "The BANYAN Trial, an ALS MyMatch Trial Evaluating Safety, Biomarker Activity, and Microglial Activation of Nasal Foralumab",
+      "official_title": "A Phase 2a Randomized, Double-Blind Study to Evaluate the Safety, Biomarker Activity, and Microglial Activation of Nasal Foralumab in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "The BANYAN Trial, an ALS MyMatch Trial Evaluating Safety, Biomarker Activity, and Microglial Activation of Nasal Foralumab",
+      "sponsor": "Tiziana Life Sciences LTD",
+      "status": "ENROLLING_BY_INVITATION",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 44,
+      "has_results": false,
+      "primary_completion_date": "2027-07",
+      "completion_date": "2027-11",
+      "last_update_post_date": "2026-10-28"
+    },
     "NCT07765446": {
       "brief_title": "Study of SIR2501 in Solid Tumor Patients Receiving Paclitaxel",
       "completion_date": "2027-12-31",
@@ -9487,6 +9633,22 @@
       "sponsor": "Sachi Bioworks Inc.",
       "status": "NOT_YET_RECRUITING",
       "title": "A Study of Single Ascending Doses of NI112 in Adults With Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT07987694": {
+      "brief_title": "A Phase 2 Evaluation of CST-210 in Amyotrophic Lateral Sclerosis",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, 2-way Crossover Study to Evaluate the Safety, Tolerability and Effect of CST-210 in Participants With ALS",
+      "title": "A Phase 2 Evaluation of CST-210 in Amyotrophic Lateral Sclerosis",
+      "sponsor": "CuraSen Therapeutics, Inc.",
+      "status": "NOT_YET_RECRUITING",
+      "overall_status": "NOT_YET_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 50,
+      "has_results": false,
+      "primary_completion_date": "2028-06",
+      "completion_date": "2028-07",
+      "last_update_post_date": "2026-12-11"
     }
   },
   "pmids": {
@@ -9770,7 +9932,7 @@
       "doi": "10.1074/jbc.M707697200",
       "pmcid": "PMC2442320",
       "retracted": false,
-      "verified_via": "ncbi_efetch_v2100"
+      "verified_via": "ncbi_efetch_v2105"
     },
     "18445682": {
       "first_author": "Soh UJ",
@@ -10404,11 +10566,16 @@
       "title": "ING116070: a study of the pharmacokinetics and antiviral activity of dolutegravir in cerebrospinal fluid in HIV-1-infected, antiretroviral therapy-naive subjects."
     },
     "25297012": {
-      "doi": "10.1016/S1474-4422(14)70222-4",
+      "pmid": "25297012",
+      "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial.",
       "first_author": "Cudkowicz ME",
-      "journal": "Lancet Neurol",
+      "year": 2014,
       "pubdate": "2014 Nov",
-      "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial."
+      "journal": "Lancet Neurol",
+      "doi": "10.1016/S1474-4422(14)70222-4",
+      "pmcid": "PMC4216315",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2105"
     },
     "25374358": {
       "doi": "10.1016/j.neuron.2014.09.027",
@@ -11376,14 +11543,16 @@
       "title": "Long-term interleukin-33 treatment delays disease onset and alleviates astrocytic activation in a transgenic mouse model of amyotrophic lateral sclerosis."
     },
     "30717590": {
-      "doi": "10.1021/acs.jmedchem.8b01388",
+      "pmid": "30717590",
+      "title": "Retraction of \"CNS Physicochemical Property Space Shaped by a Diverse Set of Molecules with Experimentally Determined Exposure in the Mouse Brain\".",
       "first_author": "Rankovic Z",
-      "journal": "J Med Chem",
-      "pmcid": null,
+      "year": 2019,
       "pubdate": "2019 Feb 14",
-      "publication_type": "Retraction Notice",
-      "retracts_pmid": "28388050",
-      "title": "Retraction of \"CNS Physicochemical Property Space Shaped by a Diverse Set of Molecules with Experimentally Determined Exposure in the Mouse Brain\"."
+      "journal": "J Med Chem",
+      "doi": "10.1021/acs.jmedchem.8b01388",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2105"
     },
     "30735053": {
       "first_author": "Al-Majdoub ZM",
@@ -12795,6 +12964,18 @@
       "journal": "Nucleic Acids Res",
       "pubdate": "2023 Jan 6",
       "title": "Brain Catalog: a comprehensive resource for the genetic landscape of brain-related traits."
+    },
+    "36262387": {
+      "pmid": "36262387",
+      "title": "Design and Characterization of Novel Small Molecule Activators of Excitatory Amino Acid Transporter 2.",
+      "first_author": "Das S",
+      "year": 2022,
+      "pubdate": "2022 Oct 13",
+      "journal": "ACS Med Chem Lett",
+      "doi": "10.1021/acsmedchemlett.2c00304",
+      "pmcid": "PMC9575181",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2105"
     },
     "36279431": {
       "first_author": "Oh S",
@@ -14956,6 +15137,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
     },
+    "41061670": {
+      "pmid": "41061670",
+      "title": "A next-generation HDAC6 inhibitor for amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "first_author": "James RE",
+      "year": 2026,
+      "pubdate": "2026 May 05",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awaf380",
+      "pmcid": "PMC13140536",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "41094691": {
       "first_author": "Caggiano C",
       "journal": "Genome Med",
@@ -15597,6 +15790,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "41986736": {
+      "pmid": "41986736",
+      "title": "An acetylated Tau-174 CSF biomarker discriminates between TDP-43 and tau pathology in patients with frontotemporal lobar degeneration.",
+      "first_author": "Honey MIJ",
+      "year": 2026,
+      "pubdate": "2026 Jun",
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-026-04341-6",
+      "pmcid": "PMC13279261",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "41987881": {
       "first_author": "Li R",
       "journal": "Front Aging Neurosci",
@@ -15682,6 +15887,18 @@
       "pmcid": "PMC13141810",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
+    },
+    "42096556": {
+      "pmid": "42096556",
+      "title": "Short RNA chaperones promote aggregation-resistant TDP-43 conformers to mitigate neurodegeneration.",
+      "first_author": "Copley KE",
+      "year": 2026,
+      "pubdate": "2026 May 07",
+      "journal": "Science",
+      "doi": "10.1126/science.adv3301",
+      "pmcid": "PMC13155378",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "42127907": {
       "doi": "10.1016/j.molcel.2026.04.016",
@@ -15858,6 +16075,18 @@
       "pubdate": "2026 Jul 1",
       "title": "Cryo-EM-guided subtractive optimization of a novel VCP/p97 inhibitor."
     },
+    "42335888": {
+      "pmid": "42335888",
+      "title": "An emergent disease-associated motor neuron state precedes cell death in ALS.",
+      "first_author": "Gautier O",
+      "year": 2026,
+      "pubdate": "2026 Aug 06",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2026.05.047",
+      "pmcid": "PMC13446465",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "42343570": {
       "pmid": "42343570",
       "title": "STMN2 protein depletion via translation deficits and stress granules in amyotrophic lateral sclerosis.",
@@ -15961,6 +16190,18 @@
       "title": "Integrative chemical genetics platform identifies condensate modulators linked to neurological disorders.",
       "year": "2026"
     },
+    "42420559": {
+      "pmid": "42420559",
+      "title": "Microglial TDP-43 mediates myelin refinement and represses Tyrobp cryptic exon inclusion in mice.",
+      "first_author": "Compagnion AC",
+      "year": 2026,
+      "pubdate": "2026 Aug",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-026-02348-3",
+      "pmcid": "PMC13433257",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "42434198": {
       "pmid": "42434198",
       "title": "Quantifying motor unit loss prior to functional impairment in muscles affected by amyotrophic lateral sclerosis.",
@@ -15978,6 +16219,18 @@
       "journal": "Proc Natl Acad Sci U S A",
       "pubdate": "2026 Jul 21",
       "title": "Repurposing trazodone for Alzheimer's disease to modulate soluble ST2 levels and alleviate Alzheimer's pathology."
+    },
+    "42458007": {
+      "pmid": "42458007",
+      "title": "Oligonucleotide-siRNA conjugate for SOD1 amyotrophic lateral sclerosis: a phase 1 trial.",
+      "first_author": "Chen W",
+      "year": 2026,
+      "pubdate": "2026 Jul",
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-026-04491-7",
+      "pmcid": "PMC13375534",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "42463664": {
       "doi": "10.1038/s41467-026-74765-8",
@@ -16289,6 +16542,18 @@
       "pmid": "42799586",
       "pubdate": "2026",
       "title": "Correction."
+    },
+    "42803299": {
+      "pmid": "42803299",
+      "title": "LRSAM1, an E3 ubiquitin ligase, modulates TDP-43 proteostasis in amyotrophic lateral sclerosis.",
+      "first_author": "Shirakawa T",
+      "year": 2026,
+      "pubdate": "2026 Sep 28",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awag334",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
     },
     "42810574": {
       "first_author": "An X",
@@ -16903,6 +17168,30 @@
       "pubdate": "2026",
       "title": "Intrathecal humoral response and blood-CSF barrier integrity in amyotrophic lateral sclerosis."
     },
+    "43152665": {
+      "pmid": "43152665",
+      "title": "Icerguastat in bulbar-onset amyotrophic lateral sclerosis: an exploratory phase 2 study of safety and biomarkers.",
+      "first_author": "Attarian S",
+      "year": 2026,
+      "pubdate": "2026 Dec 08",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awag318",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2105"
+    },
+    "43155131": {
+      "pmid": "43155131",
+      "title": "Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis.",
+      "first_author": "Pal K",
+      "year": 2026,
+      "pubdate": "2026 Dec 08",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-026-02524-5",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2110"
+    },
     "43159451": {
       "pmid": "43159451",
       "title": "Targeting potassium chloride cotransporter KCC2 to restore motor neuron function in models of amyotrophic lateral sclerosis.",
@@ -17031,5 +17320,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.10.4"
+  "schema_version": "2.11.0"
 }

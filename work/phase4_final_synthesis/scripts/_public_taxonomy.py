@@ -192,6 +192,7 @@ def sanitize_public_prose(txt: str) -> str:
     s = re.sub(r",\s*\[MODEL_PRIOR:\s*([^\]]+)\]\s+(?=sits\b)", r", modeled unbound CNS exposure (\1) ", s)
     s = re.sub(r"\[MODEL_PRIOR:\s*([^\]]+)\]", r"(modeled estimate: \1)", s)
     s = re.sub(r"\b(the|a|an)\s+\[MODEL_PRIOR\]\s+", r"\1 modeled ", s, flags=re.I)
+    s = re.sub(r"^\[MODEL_PRIOR\]\s+modeled\b", "Modeled", s, flags=re.I)
     s = re.sub(
         r"^\[MODEL_PRIOR\]\s+([A-Za-z0-9\-]+)",
         lambda m: "Modeled: " + (
@@ -550,9 +551,34 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
          "Dargan 2025 TDP-43 knockdown uniform whole-cell RNA depletion (matched 5 vs. 5 Neurite and 4 vs. 5 Soma DESeq2 normalization excluding failed 541-read TDP43.20: Soma -0.787, p=7.09e-7; Neurite -0.685, p=0.000499; compartment interaction +0.076, p=0.356; PMID:40737092)"),
         ("+ Dargan neurite (Spiteri PXD062542",
          "+ Dargan soma/neurite (Spiteri PXD062542"),
+        ("weak ceftriaxone (CHEMBL161) human EAAT2 transcriptional potency (>10 uM in ChEMBL/HTS profiling)",
+         "no acute catalytic human EAAT2 activation by ceftriaxone (CHEMBL161; EC50 > 10 uM in 5-min MDCK glutamate-reuptake assay CHEMBL5130945, PMID:36262387; distinct from 24-72 h NF-kB promoter induction in primary human astrocytes, PMID:18326497)"),
+        ("Ceftriaxone (CHEMBL161) shows >10 uM human EAAT2 transcriptional potency in ChEMBL/HTS profiling",
+         "Ceftriaxone (CHEMBL161) shows no acute catalytic human EAAT2 activation (EC50 > 10 uM in 5-min MDCK reuptake assay CHEMBL5130945, PMID:36262387; distinct from 24-72 h NF-kB astrocyte promoter induction, PMID:18326497)"),
+        ("Human EAAT2 transcriptional potency exceeds 10 uM",
+         "Acute catalytic human EAAT2 activation is absent (EC50 > 10 uM in 5-min MDCK reuptake assay CHEMBL5130945, PMID:36262387; distinct from 24-72 h NF-kB astrocyte transcription, PMID:18326497)"),
+        ("Adult human in vivo EAAT2 transcriptional induction by ceftriaxone (CHEMBL161) remains unvalidated (>10 uM ChEMBL/HTS potency despite",
+         "Adult human in vivo EAAT2 transcriptional induction by ceftriaxone (CHEMBL161) remains unvalidated (EC50 > 10 uM in 5-min acute MDCK catalytic reuptake assay CHEMBL5130945, PMID:36262387; distinct from 24-72 h NF-kB"),
+        ("Held in Tier 2 under Retention-Gate Watch because 6/8 postmortem neuronal cohorts are null",
+         "Scoped to Tier 3 Exploratory Discovery (retaining its full monograph) because 0 human ALS genetics exist and 6/8 postmortem neuronal cohorts are null"),
+        ("Tier-2 IT-ASO stoichiometry confirms an 8.536:1 divalent-cation margin",
+         "Intrathecal ASO stoichiometry confirms an 8.536:1 divalent-cation margin"),
+        ("(4 open hurdles; conditional Tier 2 to Tier 3 retention trigger if wild-type bystander cryptic inclusion occurs)",
+         "(4 open hurdles; Tier 2 promotion requires human iPSC-MN autophagic-flux rescue and zero wild-type bystander cryptic inclusion)"),
+        ("unreviewed PR with post-hoc baseline-NfL tertile exclusion on Day 253 ALSFRS-R and 10 mg->3 mg OLE dose-switch/lag/attrition confounders on Day 421 NfL",
+         "unreviewed corporate slides where top-baseline-NfL tertile exclusion applied to March 2026 Day-169 [n=12 vs 4], Day-253 10 mg DRF slowing [mITT N=36] rested on 6/10 placebo observed, and 10 mg-to-3 mg OLE Day-421 NfL reflected n=5-6"),
+        ("Day 253 10 mg -50% ALSFRS-R slowing relied on NEALS 5 Nov 2026 post-hoc exclusion of the top baseline-NfL fast-progressor tertile",
+         "March 2026 Day-169 ALSFRS-R analysis [n=12 vs 4] excluded the top baseline-NfL fast-progressor tertile while Day-253 10 mg DRF slowing [mITT N=36] rested on 6/10 placebo observed"),
+        ("gnomAD v4.1 MANE CHMP7 LOEUF=0.496 (pLI=0.984)",
+         "gnomAD v4.1.1 MANE CHMP7 LOEUF=0.430 (pLI=1.000)"),
+        ("; 0 retractions)", "; 0 unexpected retractions; 1 flagged historical comparator PMID:28388050)"),
+        ("(0 retractions;", "(0 unexpected retractions [1 flagged historical comparator PMID:28388050];"),
+        ("(0 retractions)", "(0 unexpected retractions; 1 flagged historical comparator PMID:28388050)"),
+        (", 0 retractions)", ", 0 unexpected retractions [1 flagged historical comparator PMID:28388050])"),
     )
     for old, new in swaps:
         s = s.replace(old, new)
+    s = re.sub(r"(?<!previously labeled ')(?<!from ')\b(?:Open Targets|OT)\s+v2\.1\.1\b", "gnomAD v4.1.1 / Open Targets v4", s)
     s = re.sub(r"\bBEIs\b", "BEXi", s)
     s = re.sub(r"(?<![A-Za-z0-9_.-])(\d+\.\d+)A\b", r"\1 Å", s)
     s = re.sub(r"(?<!-)(<=|>=|<|>|~|within\s+)([1-9]\d?)A\b", r"\1\2 Å", s)

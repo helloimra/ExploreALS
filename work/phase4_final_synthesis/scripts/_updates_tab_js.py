@@ -17,8 +17,8 @@ function initDefaultExpandedReleases(){
   if(typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length){
     DATA_RELEASE_META.slice(0, 2).forEach(r => { expandedUpdReleases[r.tag] = true; });
   } else {
-    expandedUpdReleases['v2.10.4'] = true;
-    expandedUpdReleases['v2.10.2'] = true;
+    expandedUpdReleases['v2.11.0'] = true;
+    expandedUpdReleases['v2.10.5'] = true;
   }
 }
 initDefaultExpandedReleases();
@@ -701,7 +701,7 @@ function renderUpdateDetail(rows){
   const allAncs = u.ancs || [];
   const ancCap = 6;
   const allTrList = (typeof getAllTrials === 'function') ? getAllTrials() : ((typeof DATA_TRIALS !== 'undefined') ? DATA_TRIALS : []);
-  const trCnt = allTrList.length || 249;
+  const trCnt = allTrList.length || 263;
   const updTxtBlob = (u.srcs || []).join(' ') + ' ' + String(u.post || '') + ' ' + String(u.hdr || '');
   const firstMatchedNct = (u.srcs || []).find(s => /^NCT\d{8}$/.test(s) && allTrList.some(t => t.nct === s))
     || (allTrList.find(t => t.reg && t.reg !== 'ClinicalTrials.gov' && (updTxtBlob.includes(t.nct) || (t.nct.startsWith('EUCT:') && updTxtBlob.includes(t.nct.slice(5))) || (t.cross && String(t.cross).split(/[;,\s]+/).some(cx => cx && updTxtBlob.includes(cx))))) || {}).nct

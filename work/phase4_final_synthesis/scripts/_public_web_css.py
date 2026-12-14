@@ -77,6 +77,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: inherit; }
 abbr[title] { text-decoration: underline dotted var(--muted-foreground); text-decoration-color: color-mix(in srgb, var(--muted-foreground) 42%, transparent); text-underline-offset: 2px; transition: text-decoration-color 150ms; cursor: help; }
 abbr[title]:hover, abbr[title]:focus { text-decoration-color: var(--primary); }
+kbd { display: inline-block; padding: 0.08rem 0.35rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 0.72rem; line-height: 1.3; color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: 0.25rem; }
 mark.upd-hit { background-color: var(--hit-bg); color: var(--foreground); border-radius: 2px; padding: 0 2px; }
 b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
@@ -241,6 +242,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
         "grid-cols-2": (20, "grid-template-columns:repeat(2,minmax(0,1fr))"),
         "grid-cols-3": (20, "grid-template-columns:repeat(3,minmax(0,1fr))"),
         "grid-cols-4": (20, "grid-template-columns:repeat(4,minmax(0,1fr))"),
+        "grid-cols-5": (20, "grid-template-columns:repeat(5,minmax(0,1fr))"),
         "grid-cols-6": (20, "grid-template-columns:repeat(6,minmax(0,1fr))"),
         "grid-cols-12": (20, "grid-template-columns:repeat(12,minmax(0,1fr))"),
         "grid-cols-[228px_minmax(0,1fr)]": (20, "grid-template-columns:228px minmax(0,1fr)"),

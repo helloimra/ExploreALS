@@ -117,13 +117,17 @@ function renderRepInspector(isEmpty=false){
     if(!f){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching evidence record.</div>'; return; }
     const cidHdr = f.cid
       ? `<button type="button" data-open-dossier="${esc(f.cid)}" class="text-[var(--primary)] hover:underline cursor-pointer">${esc(f.cid)} Dossier &rarr;</button>`
-      : '<span class="text-[var(--muted-foreground)]">Portfolio-Wide Check</span>';
+      : '<span class="text-[var(--primary)]">Portfolio-Wide Check</span>';
+    const portScopeNote = !f.cid
+      ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Scope note:</strong> Portfolio-wide execution-readiness check spanning 17 curated active programs (counted once in the ${DATA_FORMULAS.length} unique statistical contrasts alongside 213 candidate-linked rows; 4 multi-candidate contrasts are cross-referenced across dossier tables).</div>`
+      : '';
     box.innerHTML = `${retBar}
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div><div class="font-mono font-bold text-sm">${esc(f.eid)} &middot; ${cidHdr}</div><div class="text-[var(--muted-foreground)] text-xs mt-0.5 font-mono">${esc(fmtRepEnum(f.cls))} &middot; ${esc(fmtRepEnum(f.anc))}</div></div>
         <button type="button" data-copy-sha="${esc(f.sha)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">Copy 64-Char SHA-256</button>
       </div>
       <div class="space-y-2 text-xs">
+        ${portScopeNote}
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono mb-0.5">Exact Cohort &amp; Adjusted Contrast</div><div class="leading-relaxed">${esc(f.con)}</div></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Statistical Unit &amp; True Donor N</div><div class="font-mono mt-0.5">${esc(f.unit)} (units=${esc(f.nu||'N/A')} &middot; donors=${esc(f.ndon||'N/A')})</div></div>
@@ -246,9 +250,9 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.10.4'};
+    const outObj = {version:'2.11.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_10_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_11_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];

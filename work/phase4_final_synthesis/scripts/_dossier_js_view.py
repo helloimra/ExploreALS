@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 DOSSIER_JS_VIEW = """
-const MONOGRAPH_ORDER = ['EALS-001','EALS-002','EALS-006','EALS-030','EALS-031','EALS-034','EALS-007','EALS-037'];
+const MONOGRAPH_ORDER = ['EALS-001','EALS-030','EALS-002','EALS-006','EALS-031','EALS-007','EALS-034','EALS-037'];
 function dossierTierBand(t){
   if(t==='TIER_1_ACTIONABLE_NOW') return 'T1 Lead';
   if(t==='TIER_2_FOCUSED_GATE_FIRST') return 'T2 Validation';
@@ -582,8 +582,43 @@ function formatProseParas(raw, ctx, gapCls='space-y-2', toneCls='text-[var(--for
           fine.push(seg);
         }
       }
+      const splitLongParen = rawP => {
+        const s = String(rawP || '');
+        if(s.length < 280 || !s.includes('(')) return { main: s, notes: [] };
+        let depth = 0, start = -1;
+        const spans = [];
+        for(let i = 0; i < s.length; i++){
+          if(s[i] === '('){
+            if(depth === 0) start = i;
+            depth++;
+          } else if(s[i] === ')'){
+            depth = Math.max(0, depth - 1);
+            if(depth === 0 && start >= 0){
+              if(i - start + 1 >= 220) spans.push([start, i]);
+              start = -1;
+            }
+          }
+        }
+        if(!spans.length) return { main: s, notes: [] };
+        let out = '';
+        let prev = 0;
+        const notes = [];
+        for(const [a, b] of spans){
+          out += s.slice(prev, a);
+          notes.push(s.slice(a + 1, b).trim());
+          prev = b + 1;
+        }
+        out += s.slice(prev);
+        out = out.replace(/\\s+([.,;:])/g, (_m, ch) => ch).replace(/\\s{2,}/g, ' ').trim();
+        if(out.length < 45) return { main: s, notes: [] };
+        return { main: out, notes };
+      };
       for(let idx = 0; idx < fine.length; idx++){
-        const p = idx < fine.length - 1 ? ensurePeriod(fine[idx]) : fine[idx];
+        const pRaw = idx < fine.length - 1 ? ensurePeriod(fine[idx]) : fine[idx];
+        const { main: p, notes: parenNotes } = splitLongParen(pRaw);
+        const noteDrawer = parenNotes.length
+          ? `<details class="audit-drawer rounded bg-[var(--background)] border border-[var(--card-border)] px-2.5 py-1.5 mt-1"><summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono text-[var(--muted-foreground)]">Technical caveat &amp; source note (${parenNotes.length})</span></summary><div class="pt-1.5 mt-1.5 border-t border-[var(--card-border)] space-y-1 text-xs text-[var(--muted-foreground)]">${parenNotes.map(nt => `<p class="break-words">${renderBoldMarkup(escLink(nt, ctx))}</p>`).join('')}</div></details>`
+          : '';
         const dpP = topDepths(p);
         let cIdx = -1;
         for(let k = 8; k <= Math.min(64, p.length - 40); k++){
@@ -592,10 +627,10 @@ function formatProseParas(raw, ctx, gapCls='space-y-2', toneCls='text-[var(--for
         if(cIdx > 0){
           const lead = p.slice(0, cIdx + 1).replace(/^\\*\\*|\\*\\*$/g, '').trim();
           const tail = p.slice(cIdx + 1).trim();
-          htmlBlocks.push(`<p class="break-words"><strong class="font-semibold text-[var(--foreground)]">${escLink(lead, ctx)}</strong> ${renderBoldMarkup(escLink(tail, ctx))}</p>`);
+          htmlBlocks.push(`<p class="break-words"><strong class="font-semibold text-[var(--foreground)]">${escLink(lead, ctx)}</strong> ${renderBoldMarkup(escLink(tail, ctx))}</p>${noteDrawer}`);
           continue;
         }
-        htmlBlocks.push(`<p class="break-words">${renderBoldMarkup(escLink(p, ctx))}</p>`);
+        htmlBlocks.push(`<p class="break-words">${renderBoldMarkup(escLink(p, ctx))}</p>${noteDrawer}`);
       }
     }
   }
@@ -1126,6 +1161,9 @@ function getFilteredDossierList(){
     if(dossierSlice === 'WATCH' && r.tier !== 'TIER_3_EXPLORATORY_DISCOVERY') continue;
     if(dossierSlice === 'PARK' && r.tier !== 'TIER_4_PARKED_INSUFFICIENT_EVIDENCE') continue;
     if(dossierSlice === 'BIO' && r.tier !== 'BIOMARKER_BENCHMARK_ONLY' && r.tier !== 'COMPANION_PROTOCOL_ONLY') continue;
+    if(dossierSlice === 'BENCH' && !(r.tier === 'BIOMARKER_BENCHMARK_ONLY' && r.epi === 'ESTABLISHED_BENCHMARK')) continue;
+    if(dossierSlice === 'BIOM' && !(r.tier === 'BIOMARKER_BENCHMARK_ONLY' && r.epi === 'CANDIDATE_BIOMARKER')) continue;
+    if(dossierSlice === 'PROTO' && r.tier !== 'COMPANION_PROTOCOL_ONLY') continue;
     if(dossierSlice === 'DROP' && r.tier !== 'DROPPED_FALSIFIED_EXCLUDED') continue;
     if(!q){ scored.push({r: r, tier: 9}); continue; }
     const sObj = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
@@ -1143,16 +1181,18 @@ function renderDossierSidebar(){
   const nT12 = DATA_PORT.filter(r => r.tier === 'TIER_1_ACTIONABLE_NOW' || r.tier === 'TIER_2_FOCUSED_GATE_FIRST').length;
   const nT3 = DATA_PORT.filter(r => r.tier === 'TIER_3_EXPLORATORY_DISCOVERY').length;
   const nT4 = DATA_PORT.filter(r => r.tier === 'TIER_4_PARKED_INSUFFICIENT_EVIDENCE').length;
-  const nBenchOnly = DATA_PORT.filter(r => r.tier === 'BIOMARKER_BENCHMARK_ONLY').length;
+  const nBenchEst = DATA_PORT.filter(r => r.tier === 'BIOMARKER_BENCHMARK_ONLY' && r.epi === 'ESTABLISHED_BENCHMARK').length;
+  const nBenchCand = DATA_PORT.filter(r => r.tier === 'BIOMARKER_BENCHMARK_ONLY' && r.epi === 'CANDIDATE_BIOMARKER').length;
   const nProtoOnly = DATA_PORT.filter(r => r.tier === 'COMPANION_PROTOCOL_ONLY').length;
-  const nBio = nBenchOnly + nProtoOnly;
   const nDrop = DATA_PORT.filter(r => r.tier === 'DROPPED_FALSIFIED_EXCLUDED').length;
   const sliceDefs = [
     ['ALL', 'All', 'Show all candidates'],
     ['T12', nT1 ? `T1/2 (${nT12})` : `T2 (${nT12})`, 'Tier 2 Validation Gate leads'],
     ['WATCH', `T3 (${nT3})`, 'Tier 3 Exploratory Discovery'],
     ['PARK', `T4 (${nT4})`, 'Tier 4 Parked Watchlist'],
-    ['BIO', `Bio/PD (${nBio})`, `${nBenchOnly} Benchmark/Biomarker verdicts + ${nProtoOnly} Exploratory PD Protocol`],
+    ['BENCH', `Bench (${nBenchEst})`, 'Established clinical & pharmacodynamic benchmarks'],
+    ['BIOM', `Biom (${nBenchCand})`, 'Pre-validation candidate CSF biomarkers'],
+    ['PROTO', `Protocol (${nProtoOnly})`, 'Clinical PD companion protocol'],
     ['DROP', `Drop (${nDrop})`, 'Excluded regimens'],
   ];
   const sBar = document.getElementById('d-slice-bar');
@@ -1205,7 +1245,9 @@ function renderDossierSidebar(){
   const t2 = matched.filter(r => r.tier==='TIER_2_FOCUSED_GATE_FIRST');
   const t3 = matched.filter(r => r.tier==='TIER_3_EXPLORATORY_DISCOVERY');
   const t4 = matched.filter(r => r.tier==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE');
-  const bm = matched.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' || r.tier==='COMPANION_PROTOCOL_ONLY');
+  const bmEst = matched.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' && r.epi==='ESTABLISHED_BENCHMARK');
+  const bmCand = matched.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' && r.epi==='CANDIDATE_BIOMARKER');
+  const bmProto = matched.filter(r => r.tier==='COMPANION_PROTOCOL_ONLY');
   const dr = matched.filter(r => r.tier==='DROPPED_FALSIFIED_EXCLUDED');
   const totMatched = matched.length;
   const cntEl = document.getElementById('d-nav-count');
@@ -1215,7 +1257,9 @@ function renderDossierSidebar(){
   if(t2.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T2 &middot; Validation Gate (${t2.length})</div>` + t2.map(mkBtn).join('');
   if(t3.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--warning)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T3 &middot; Discovery (${t3.length})</div>` + t3.map(mkBtn).join('');
   if(t4.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--muted-foreground)] font-mono font-semibold text-xs pt-1.5 pb-0.5">T4 &middot; Parked Watchlist (${t4.length})</div>` + t4.map(mkBtn).join('');
-  if(bm.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Biomarkers &amp; Benchmarks (${bm.length})</div>` + bm.map(mkBtn).join('');
+  if(bmEst.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Clinical Benchmarks (${bmEst.length})</div>` + bmEst.map(mkBtn).join('');
+  if(bmCand.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Candidate Biomarkers (${bmCand.length})</div>` + bmCand.map(mkBtn).join('');
+  if(bmProto.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Clinical PD Protocol (${bmProto.length})</div>` + bmProto.map(mkBtn).join('');
   if(dr.length) html += `<div class="sticky top-0 z-10 bg-[var(--card)] text-[var(--error)] font-mono font-semibold text-xs pt-1.5 pb-0.5">Excluded Regimens (${dr.length})</div>` + dr.map(mkBtn).join('');
   const nav = document.getElementById('d-nav');
   if(nav) nav.innerHTML = html || '<div class="text-[var(--muted-foreground)] text-xs py-2">No matching dossiers. <button type="button" data-reset-d-nav="1" class="text-[var(--link)] underline font-mono cursor-pointer">Show all</button></div>';
@@ -1226,14 +1270,16 @@ function renderDossierSidebar(){
       const g2 = DATA_PORT.filter(r => r.tier==='TIER_2_FOCUSED_GATE_FIRST');
       const g3 = DATA_PORT.filter(r => r.tier==='TIER_3_EXPLORATORY_DISCOVERY');
       const g4 = DATA_PORT.filter(r => r.tier==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE');
-      const gB = DATA_PORT.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' || r.tier==='COMPANION_PROTOCOL_ONLY');
+      const gBEst = DATA_PORT.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' && r.epi==='ESTABLISHED_BENCHMARK');
+      const gBCand = DATA_PORT.filter(r => r.tier==='BIOMARKER_BENCHMARK_ONLY' && r.epi==='CANDIDATE_BIOMARKER');
+      const gBProto = DATA_PORT.filter(r => r.tier==='COMPANION_PROTOCOL_ONLY');
       const gD = DATA_PORT.filter(r => r.tier==='DROPPED_FALSIFIED_EXCLUDED');
       const mkOpt = r => {
         const mNm = SHORT_NAV_NAME[r.id] || r.name.split('(')[0].trim();
         const pfx = isDossierTopTier(r.tier) ? `#${r.rk} ` : '';
         return `<option value="${esc(r.id)}">${pfx}${esc(mNm)} \u00b7 ${esc(r.id)} ${DATA_MONOGRAPHS[r.id]?'[M]':'[D]'}</option>`;
       };
-      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Biomarkers & Benchmarks (${gB.length})">${gB.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Excluded Regimens (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
+      mobSel.innerHTML = (g1.length ? `<optgroup label="Tier 1 · Actionable Leads (${g1.length})">${g1.map(mkOpt).join('')}</optgroup>` : '') + `<optgroup label="Tier 2 · Validation Gate (${g2.length})">${g2.map(mkOpt).join('')}</optgroup><optgroup label="Tier 3 · Exploratory Discovery (${g3.length})">${g3.map(mkOpt).join('')}</optgroup><optgroup label="Tier 4 · Parked Watchlist (${g4.length})">${g4.map(mkOpt).join('')}</optgroup><optgroup label="Clinical Benchmarks (${gBEst.length})">${gBEst.map(mkOpt).join('')}</optgroup><optgroup label="Candidate Biomarkers (${gBCand.length})">${gBCand.map(mkOpt).join('')}</optgroup><optgroup label="Clinical PD Protocol (${gBProto.length})">${gBProto.map(mkOpt).join('')}</optgroup><optgroup label="Dropped · Excluded Regimens (${gD.length})">${gD.map(mkOpt).join('')}</optgroup>`;
     }
     mobSel.value = dossierId;
   }
@@ -1632,7 +1678,7 @@ function renderDossierMain(){
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs" title="${isDossierTopTier(r.tier) ? `Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Evidence #${r.brk}/${DATA_PORT.length}` : `${esc(dossierTierBand(r.tier))} deterministic row #${r.rk}/${DATA_PORT.length} (sorted by validation steps, evidence basis, and accession ID; not a probability rank) · Evidence #${r.brk}/${DATA_PORT.length}`}">${isDossierTopTier(r.tier) ? `Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk})` : `${esc(dossierTierBand(r.tier))} &middot; Row #${r.rk}/${DATA_PORT.length} (Evid #${r.brk})`} &middot; ${esc(r.id)}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs" title="${isDossierTopTier(r.tier) ? `Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Evidence #${r.brk}/${DATA_PORT.length}` : `${esc(dossierTierBand(r.tier))} evidence band (deterministic row #${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and accession ID; not a cardinal probability score) · Evidence #${r.brk}/${DATA_PORT.length}`}">${isDossierTopTier(r.tier) ? `Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk})` : `${esc(dossierTierBand(r.tier))} &middot; Band (Evid #${r.brk})`} &middot; ${esc(r.id)}</span>
             ${decBadge(r.dec, r.id, r.epi)}
             <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span>
             ${(r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : ''}
@@ -1670,7 +1716,7 @@ function renderDossierMain(){
       </div>
       <div class="xl:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
         <${secH} class="text-sm font-semibold">${esc(w.sig_fig.title)}</${secH}>
-        <div class="overflow-x-auto"><div class="min-w-[380px] xl:min-w-0 max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
+        <div class="overflow-x-auto"><div class="min-w-0 w-full max-w-[560px] mx-auto">${renderSignatureSvg(r.id, w.sig_fig)}</div></div>
         <p class="prose-body text-[var(--muted-foreground)] text-xs leading-relaxed">${escLink(w.sig_fig.caption, r.id)}</p>
         ${w.sig_fig.caption_detail ? `<details class="audit-drawer rounded bg-[var(--background)] border border-[var(--card-border)] p-2.5 mt-1"><summary class="audit-sum text-xs select-none"><span class="audit-tri" aria-hidden="true"></span><span class="font-mono font-semibold text-[var(--foreground)]">Model Calibration, Parameter Regimes &amp; Reference Constants</span></summary><div class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed pt-2 mt-2 border-t border-[var(--card-border)]">${escLink(w.sig_fig.caption_detail, r.id)}</div></details>` : ''}
         ${atlasBtns?`<div class="flex flex-wrap gap-1.5 pt-1">${atlasBtns}</div>`:''}

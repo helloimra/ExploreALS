@@ -1,0 +1,98 @@
+{
+  "PMID:18326497": {
+    "pmid": "18326497",
+    "doi": "10.1074/jbc.M707697200",
+    "pmcid": "PMC2442320",
+    "title": "Mechanism of ceftriaxone induction of excitatory amino acid transporter-2 expression and glutamate uptake in primary human astrocytes.",
+    "first_author": "Lee SG",
+    "senior_author": "Fisher PB",
+    "journal": "J Biol Chem",
+    "pubdate": "2008 May 09",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:25297012": {
+    "pmid": "25297012",
+    "doi": "10.1016/S1474-4422(14)70222-4",
+    "pmcid": "PMC4216315",
+    "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial.",
+    "first_author": "Cudkowicz ME",
+    "senior_author": "Shefner JM",
+    "journal": "Lancet Neurol",
+    "pubdate": "2014 Nov",
+    "publication_types": [
+      "Clinical Trial, Phase III",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30717590": {
+    "pmid": "30717590",
+    "doi": "10.1021/acs.jmedchem.8b01388",
+    "pmcid": "",
+    "title": "Retraction of \"CNS Physicochemical Property Space Shaped by a Diverse Set of Molecules with Experimentally Determined Exposure in the Mouse Brain\".",
+    "first_author": "Rankovic Z",
+    "senior_author": "Rankovic Z",
+    "journal": "J Med Chem",
+    "pubdate": "2019 Feb 14",
+    "publication_types": [
+      "Retraction Notice"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36262387": {
+    "pmid": "36262387",
+    "doi": "10.1021/acsmedchemlett.2c00304",
+    "pmcid": "PMC9575181",
+    "title": "Design and Characterization of Novel Small Molecule Activators of Excitatory Amino Acid Transporter 2.",
+    "first_author": "Das S",
+    "senior_author": "Kortagere S",
+    "journal": "ACS Med Chem Lett",
+    "pubdate": "2022 Oct 13",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:43152665": {
+    "pmid": "43152665",
+    "doi": "10.1093/brain/awag318",
+    "pmcid": "",
+    "title": "Icerguastat in bulbar-onset amyotrophic lateral sclerosis: an exploratory phase 2 study of safety and biomarkers.",
+    "first_author": "Attarian S",
+    "senior_author": "Lauria G",
+    "journal": "Brain",
+    "pubdate": "2026 Dec 08",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

@@ -1,4 +1,4 @@
-"""Canonical direct HTTPS single-file and multi-file publisher recipes for ExploreALS v1.2."""
+"""Canonical direct HTTPS single-file and multi-file open/publisher recipes for ExploreALS."""
 from __future__ import annotations
 
 SPRINGER_BROWN = "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-022-04436-3/MediaObjects"
@@ -35,6 +35,7 @@ DIRECT_SINGLE_FILE_HTTPS: dict[str, str] = {
     "DS_ZENODO_22701437": "https://zenodo.org/records/22701437/files/bed.7z?download=1",
     "DS_PXD043641_KONIG": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70243-3/MediaObjects/41467_2026_70243_MOESM3_ESM.xlsx",
     "DS_PMID41986690_ZHOU_SOMATIC": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-026-02570-6/MediaObjects/41588_2026_2570_MOESM4_ESM.xlsx",
+    "DS_GSE296716_SLAMSEQ": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296716/suppl/GSE296716_grandslam_exp1_grandR.geo_sample_names.tsv.gz",
 }
 
 DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
@@ -84,5 +85,20 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
             "7VR8", "7XR4", "7XR6", "8CTC", "8CV2", "8CV3",
             "9JVV", "9JVW", "9JVX", "9RNJ",
         )
+    ],
+    "DS_GSE315972_ISOSEQ": [
+        ("GSE315972_NYGC_isoseq_extended_annotations.gtf.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315972/suppl/GSE315972_NYGC_isoseq_extended_annotations.gtf.gz"),
+        ("GSE315972_NYGC_isoseq_fullLengthCounts_transcript.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315972/suppl/GSE315972_NYGC_isoseq_fullLengthCounts_transcript.txt.gz"),
+        ("GSE315972_NYGC_isoseq_uniqueCounts_transcript.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315972/suppl/GSE315972_NYGC_isoseq_uniqueCounts_transcript.txt.gz"),
+        ("GSE315972_series_matrix.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315972/matrix/GSE315972_series_matrix.txt.gz"),
+    ],
+    "DS_GSE116622_CONLON": [
+        ("GSE116622_DS_leafcutter.ratios_Conlon_et_al_2018.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116622/suppl/GSE116622_DS_leafcutter.ratios_Conlon_et_al_2018.txt.gz"),
+        ("GSE116622_sig.junctions.padj01.sorted_by_max_deltapsi_Conlon_et_al_2018.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116622/suppl/GSE116622_sig.junctions.padj01.sorted_by_max_deltapsi_Conlon_et_al_2018.txt.gz"),
+        ("GSE116622_series_matrix.txt.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116622/matrix/GSE116622_series_matrix.txt.gz"),
+    ],
+    "DS_GSE190442_YADAV": [
+        ("GSE190442_aggregated_counts_postqc.csv.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190442/suppl/GSE190442_aggregated_counts_postqc.csv.gz"),
+        ("GSE190442_aggregated_metadata_postqc.csv.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190442/suppl/GSE190442_aggregated_metadata_postqc.csv.gz"),
     ],
 }

@@ -770,13 +770,21 @@ function renderLocusSsoSvg(candId, sig){
       const noteCol = c.st==='PASS_CLEAN_GE2MM' ? 'var(--success)' : ((isFail || isWarn) ? 'var(--error)' : 'var(--warning)');
       const rawBw = Math.max(0, bx2 - bx1), drawBw = Math.max(5, rawBw);
       const drawBx = Math.max(L, Math.min(R - drawBw, (bx1 + bx2) / 2 - drawBw / 2));
+      const ivLbl = (c.lead ? '★ ' : '') + '#' + c.rk + ' ' + String(c.iv || '');
+      const ivW = Math.min(265, Math.ceil(ivLbl.length * 7.5 + 8));
+      const stW = Math.ceil(stShort.length * 7.6 + 8);
+      const metaLbl = `${c.len}bp \u00b7 Tm=${c.tm}\u00b0C \u00b7 max AVI=${c.avi}`;
+      const metaW = Math.min(320, Math.ceil(metaLbl.length * 7.4 + 8));
       ssoSvg += `<g>${cs?`<title>${cs.tip}</title>`:''}
-        <line x1="${L}" y1="${y+5}" x2="${R}" y2="${y+5}" stroke="var(--card-border)" stroke-width="1.5"/>
-        <rect x="${drawBx.toFixed(1)}" y="${y}" width="${drawBw.toFixed(1)}" height="10" rx="3" fill="${bCol}" ${barStroke}/>
-        <text x="${L}" y="${y+23}" font-size="12.5" font-family="monospace" font-weight="${c.lead?'700':'500'}" fill="var(--foreground)">${c.lead?'★ ':''}#${c.rk} ${esc(c.iv)}</text>
-        <text x="${R}" y="${y+23}" text-anchor="end" font-size="12.4" font-family="monospace" font-weight="600" fill="${bCol}">${esc(stShort)}</text>
-        <text x="${L}" y="${y+39}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${c.len}bp \u00b7 Tm=${c.tm}\u00b0C \u00b7 max AVI=${c.avi}</text>
-        ${ivNote?`<text x="${L}" y="${y+56}" font-size="12.2" fill="${noteCol}">&#9656; ${esc(ivNote)}</text>`:''}
+        <line x1="${L}" y1="${y+4.5}" x2="${R}" y2="${y+4.5}" stroke="var(--card-border)" stroke-width="1.5"/>
+        <rect x="${drawBx.toFixed(1)}" y="${y}" width="${drawBw.toFixed(1)}" height="9" rx="3" fill="${bCol}" ${barStroke}/>
+        <rect x="${L-2}" y="${y+12}" width="${ivW}" height="15" rx="3" fill="var(--card)" fill-opacity="0.94"/>
+        <rect x="${(R - stW + 2).toFixed(1)}" y="${y+12}" width="${stW}" height="15" rx="3" fill="var(--card)" fill-opacity="0.95"/>
+        <rect x="${L-2}" y="${y+29}" width="${metaW}" height="14" rx="3" fill="var(--card)" fill-opacity="0.92"/>
+        <text x="${L}" y="${y+24}" font-size="12.5" font-family="monospace" font-weight="${c.lead?'700':'500'}" fill="var(--foreground)">${c.lead?'★ ':''}#${c.rk} ${esc(c.iv)}</text>
+        <text x="${R}" y="${y+24}" text-anchor="end" font-size="12.4" font-family="monospace" font-weight="600" fill="${bCol}">${esc(stShort)}</text>
+        <text x="${L}" y="${y+40}" font-size="12.3" font-family="monospace" fill="var(--muted-foreground)">${metaLbl}</text>
+        ${ivNote?`<rect x="${L-2}" y="${y+45}" width="${Math.min(W+4, Math.ceil((ivNote.length+2)*6.8+8))}" height="14" rx="3" fill="var(--card)" fill-opacity="0.92"/><text x="${L}" y="${y+56}" font-size="12.2" fill="${noteCol}">&#9656; ${esc(ivNote)}</text>`:''}
       </g>`;
     });
     baseRowY = startRowY + cis.length * rowH;
@@ -786,10 +794,14 @@ function renderLocusSsoSvg(candId, sig){
       const zCol = zs.tone==='clean' ? 'var(--success)' : (zs.tone==='hazard' ? 'var(--error)' : 'var(--warning)');
       const rawZw = Math.max(0, zx2 - zx1), drawZw = Math.max(5, rawZw);
       const drawZx = Math.max(L, Math.min(R - drawZw, (zx1 + zx2) / 2 - drawZw / 2));
+      const zLblW = Math.min(W + 4, Math.ceil(String(zs.lbl || '').length * 7.2 + 8));
+      const zSubW = Math.min(W + 4, Math.ceil(String(zs.sub || '').length * 7.3 + 8));
       ssoSvg += `<g>
         <line x1="${L}" y1="${zy+4.5}" x2="${R}" y2="${zy+4.5}" stroke="var(--card-border)" stroke-width="1.5"/>
         <rect x="${drawZx.toFixed(1)}" y="${zy}" width="${drawZw.toFixed(1)}" height="9" rx="2.5" fill="${zCol}" fill-opacity="0.78" stroke="${zCol}" stroke-dasharray="3,2"/>
-        <text x="${L}" y="${zy+23}" font-size="12.4" font-weight="600" fill="${zCol}">${esc(zs.lbl)}</text>
+        <rect x="${L-2}" y="${zy+12}" width="${zLblW}" height="15" rx="3" fill="var(--card)" fill-opacity="0.94"/>
+        ${zs.sub ? `<rect x="${L-2}" y="${zy+29}" width="${zSubW}" height="14" rx="3" fill="var(--card)" fill-opacity="0.92"/>` : ''}
+        <text x="${L}" y="${zy+24}" font-size="12.4" font-weight="600" fill="${zCol}">${esc(zs.lbl)}</text>
         <text x="${L}" y="${zy+40}" font-size="12.2" font-family="monospace" fill="var(--muted-foreground)">${esc(zs.sub || '')}</text>
       </g>`;
     });

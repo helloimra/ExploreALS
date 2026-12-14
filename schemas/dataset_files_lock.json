@@ -16,12 +16,12 @@
     "local_relpath": "data/transcriptomics/nygc_d001/provisional_unique_feature_map.csv",
     "is_dir": false,
     "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
-    "sha256": "783ea8747344ab00564c525238623343b98c6352afca7fb13966b8e160065f36",
+    "sha256": "c9e3dfba8ed6eaf418aa1075d2bc6c314300c48e1bd77bd08c6d0d2b9f52df13",
     "files": [
       {
         "rel": ".",
-        "size_bytes": 2536087,
-        "sha256": "783ea8747344ab00564c525238623343b98c6352afca7fb13966b8e160065f36"
+        "size_bytes": 2510764,
+        "sha256": "c9e3dfba8ed6eaf418aa1075d2bc6c314300c48e1bd77bd08c6d0d2b9f52df13"
       }
     ]
   },
@@ -1716,17 +1716,17 @@
     "local_relpath": "data/genomics_splicing/eligibility_v1.0",
     "is_dir": true,
     "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
-    "sha256": "79f79fd2e783104681064fc3a1350ccb2eb6e41da0435f165b0aec26a875f21a",
+    "sha256": "1264591c51a8275dcd3eb84114d74198cbcc49cbc3ea88c9eca456ec9a9337a3",
     "files": [
       {
         "rel": "donor_adjudication_rules_v1.0.json",
-        "size_bytes": 4052,
-        "sha256": "709b0aec5a990e98b420ab9a687213addc27d6efccaff2d22c98db5e1b0c538a"
+        "size_bytes": 3954,
+        "sha256": "d304896a81bd6ddfbf2cb2daaba430f7155c900693839b5892ea6cb53e33143c"
       },
       {
         "rel": "package.json",
-        "size_bytes": 593,
-        "sha256": "7f97ff1ae63bdf038cb4ca6a5b35a6f33853e1d32cd5af2685b9c2c867488b42"
+        "size_bytes": 579,
+        "sha256": "acbfab1194c6d71a2854650485bcd8256f02a83e484052d56d8f7ffeb29a1d64"
       },
       {
         "rel": "scope_blockers_resolved.csv",
@@ -1735,13 +1735,13 @@
       },
       {
         "rel": "sequence_audit_union_v1.0.bed",
-        "size_bytes": 10257,
-        "sha256": "6c618ba5a59221efa08d3f4c651d3c96a96621121b45d68b6f4473dd041ab258"
+        "size_bytes": 9994,
+        "sha256": "fd6dba738fbffe7a359a1d5a4b9799e686fe3332af3434b02f5e58c665c5686f"
       },
       {
         "rel": "sequence_union_summary_v1.0.csv",
-        "size_bytes": 1273,
-        "sha256": "8d650f0e8beefc7444552380acc0775f2601e7e98ee2467856c0958ed4ccdb37"
+        "size_bytes": 1254,
+        "sha256": "21c325cc9039209d26300e160dcddcb4d69664932e49f914d55471f04f9036dc"
       }
     ]
   },

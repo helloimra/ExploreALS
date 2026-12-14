@@ -7,6 +7,7 @@ from typing import Any
 
 from _candidate_contrasts_b import KEY_MECHANISTIC_CONTRASTS_9
 from _phase4_helpers import biological_evidence_sort_key
+from _public_taxonomy import sanitize_active_csv_prose
 from carbon_als.accessions import legacy_to_accession, translate_legacy_tokens_in_prose
 
 
@@ -229,7 +230,8 @@ def build_roadmaps_and_tables_md(
     ])
     for s in sub_rows:
         v_short = s["subnode_verdict"].split(":")[0].strip()
-        gn_short = s["gnomad_essentiality_check"].split(";")[0] + "; " + (s["gnomad_essentiality_check"].split(";")[1].strip() if ";" in s["gnomad_essentiality_check"] else "")
+        gn_clean = sanitize_active_csv_prose(s["gnomad_essentiality_check"])
+        gn_short = gn_clean.split(";")[0] + "; " + (gn_clean.split(";")[1].strip() if ";" in gn_clean else "")
         if gn_short.count("(") > gn_short.count(")"):
             gn_short += ")" * (gn_short.count("(") - gn_short.count(")"))
         lines.append(f"| `{legacy_to_accession(s['subnode_id'])}` | `{legacy_to_accession(s['parent_carbon_id'])}` | **`{s['gene_symbol']}`** | {s['molecular_role']} | {gn_short} | **`{v_short}`** |")

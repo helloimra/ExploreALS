@@ -70,10 +70,10 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "status": "Partial · Import-Blockade Gate",
         "tone": "gate",
         "hyp_short": "Aberrant SUN1-dependent nuclear retention of ESCRT-III factor CHMP7 (with CHMP2B co-involvement) strips nuclear pore complexes upstream of TDP-43 mis-splicing in sporadic and C9orf72 ALS.",
-        "bluf": "Nuclear CHMP7 accumulation injures nuclear pores despite flat bulk mRNA and total protein, while partial CHMP2B knockdown also rescues pore defects (PMID:39709457). Because human neuron CRISPRi CHMP7 knockdown impairs survival (PMID:34031600) amid tight constraint (LOEUF 0.496), this axis favors selective SUN1-CHMP7 nuclear-import blockade over pan-knockdown ASOs.",
+        "bluf": "Nuclear CHMP7 accumulation injures nuclear pores despite flat bulk mRNA and total protein, while partial CHMP2B knockdown also rescues pore defects (PMID:39709457). Because human neuron CRISPRi CHMP7 knockdown impairs survival (PMID:34031600) amid tight constraint (gnomAD v4.1.1 LOEUF 0.430), this axis favors selective SUN1-CHMP7 nuclear-import blockade over pan-knockdown ASOs.",
         "kpis": [
             ("Primary / Secondary", "CHMP7 (primary) · CHMP2B (secondary)"),
-            ("Human Constraint", "CHMP7 LOEUF 0.496 (pLI 0.984)"),
+            ("Human Constraint", "CHMP7 LOEUF 0.430 (pLI 1.000)"),
             ("Neuron CRISPRi Survival", "-3.56 to -4.29 (Tian 2021)"),
             ("Active Pipeline", "IND-enabling CHMP7 ASO (Ionis/JHU)"),
         ],
@@ -317,9 +317,9 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Null Sporadic Single-MN Protein & Non-Carrier Rise", "Guise single-MN proteomics (q=0.797), NYGC bulk RNA (FDR=0.45), and Ruf TDP-43-low nuclei (p=0.555) are null, while Nakayama 2026 reported elevated DNAJC7 in non-mutated ALS tissue (PMID:42362484)."),
-            ("Bell-Curve J-Domain Toxicity & Missing CSF PD", "Supraphysiologic J-domain expression risks Hsp70 ATPase bell-curve toxicity (PMID:12853476), DNAJC7 is absent from cis-pQTL panels, and augmentation does not directly halt nuclear TDP-43 mis-splicing."),
+            ("Bell-Curve J-Domain Toxicity & Unvalidated EV PD", "Supraphysiologic J-domain expression risks Hsp70 ATPase bell-curve toxicity (PMID:12853476), DNAJC7 is absent from cis-pQTL panels, and augmentation does not halt nuclear TDP-43 mis-splicing. Exploratory EV-associated DNAJC7 shifts in Phase 2 icerguastat (PMID:43152665; NCT05508074) remain unvalidated as target-engagement biomarkers."),
         ],
-        "next_short": "Run graded ssAAV-DNAJC7 titration (0.5x to 5x) in PTV/E425K carrier and sporadic TDP-43-stressed human iPSC-MNs measuring insoluble pTDP-43 clearance, J-domain toxicity ceiling, and CSF/EV PD markers.",
+        "next_short": "Run graded ssAAV-DNAJC7 titration (0.5x to 5x) in PTV/E425K carrier and sporadic TDP-43-stressed human iPSC-MNs measuring insoluble pTDP-43 clearance, J-domain toxicity ceiling, and validated CSF/EV DNAJC7 PD markers (contextualizing exploratory PMID:43152665).",
     },
     "EALS-055": {
         "status": "Partial · Long-Read & Paralog Gate",

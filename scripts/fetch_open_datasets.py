@@ -1,4 +1,4 @@
-"""Automated stdlib HTTPS fetcher & 64-character SHA-256 verifier for ExploreALS v1.2 datasets.
+"""Automated stdlib HTTPS fetcher & 64-character SHA-256 verifier for ExploreALS open datasets.
 
 Usage:
   uv run python scripts/fetch_open_datasets.py --list
@@ -70,14 +70,15 @@ def _extract_tar_safe(tar_path: Path, target_root: Path) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Fetch and SHA-256 verify ExploreALS v1.2 open datasets.")
-    ap.add_argument("--list", action="store_true", help="Print 42-dataset legal tier & status summary.")
+    with MANIFEST.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    ap = argparse.ArgumentParser(description="Fetch and SHA-256 verify ExploreALS open datasets.")
+    ap.add_argument("--list", action="store_true", help=f"Print {len(rows)}-dataset legal tier & status summary.")
     ap.add_argument("--verify-existing", action="store_true", help="Verify SHA-256 of all currently staged datasets.")
     ap.add_argument("--source", choices=["release", "upstream"], default="release")
     ap.add_argument("--with-synapse", action="store_true", help="Validate SYNAPSE_AUTH_TOKEN and print Synapse CLI staging commands for Tier C cohorts.")
     args = ap.parse_args()
 
-    rows = list(csv.DictReader(MANIFEST.open(encoding="utf-8")))
     lock_raw = json.loads(LOCK_JSON.read_text(encoding="utf-8"))
     lock_ds = lock_raw.get("datasets", lock_raw)
     if args.list or args.verify_existing:
@@ -135,6 +136,8 @@ def main() -> None:
                 raise EnvironmentError("Set SYNAPSE_AUTH_TOKEN and install `uv sync --extra synapse` for --with-synapse.")
             syn_id = "syn51105515" if did == "DS003_PB" else "syn52335732"
             print(f"[SYNAPSE] Run: `uv run synapse get -r {syn_id} --downloadLocation {r['local_relpath']}` then re-run --verify-existing.")
+        else:
+            print(f"[UNSTAGED/{r['redistribution_tier']}] {did}: no automated recipe; stage manually from {r['canonical_fetch_url_or_instructions']} -> {r['local_relpath']}")
 
 
 if __name__ == "__main__":

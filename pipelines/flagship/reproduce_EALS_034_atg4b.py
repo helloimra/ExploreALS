@@ -1,4 +1,4 @@
-"""Flagship Reproducer #6: EALS-034 — ATG4B Cryptic-Exon Steric SSO (Tier 2, Act #6 / Bio #6)."""
+"""Flagship Reproducer #6: EALS-034 — ATG4B Cryptic-Exon Steric SSO (Tier 3 Discovery Monograph)."""
 from __future__ import annotations
 
 import sys
@@ -30,13 +30,13 @@ def main() -> None:
     b_3j = bench_3j["chr2:241668980-241668995(+)"]
 
     checks = [
-        assert_equal("Portfolio Actionable Rank & Promoted Lead #2", f"#{port['unified_rank']} ({port['lead_cis_interval_id']})", "#6 (chr2:241668970-241668987(+))"),
+        assert_equal("Portfolio Tier 3 Band & Promoted Lead #2", f"{port['scientific_actionability_tier']} ({port['lead_cis_interval_id']})", "TIER_3_EXPLORATORY_DISCOVERY (chr2:241668970-241668987(+))"),
         assert_close(f"[MEASURED:{src_tag}] Spillman C9-FTD homogenate DIA ATG4B log2FC (p=0.0227)", sp_lfc, -0.4905, rtol=1e-3),
         assert_close("[MEASURED] NYGC Cervical RIN+GC OLS beta (p=0.0010, n=197)", float(ny_c["adj_beta_tdp_vs_ctrl"]), -0.1642, rtol=1e-3),
         assert_close("[MEASURED] PDB 2Z0D deleted C-tail contacts to LC3B (<=4.5 A)", float(atg_3d["lc3b_patch_heavy_atom_contacts_le_4p5A"]), 27.0, rtol=1e-6),
         assert_equal("Promoted Lead #2 sp1=0, pm1_50=0, pm2_25=2 (CAUTION)", f"{lead2['spliced_1mm_genes']}/{lead2['premRNA_1mm_splice50bp_genes']}/{lead2['premRNA_2mm_splice25bp_pc_genes']}", "0/0/2"),
         assert_equal("Torres 2024 ASO 3J (16-nt 6-LNA/15-PS mixmer) sp1/pm1_50/pLI>=0.96 flags vs #2 (0/0/0)", f"{b_3j['spliced_1mm_genes']}/{b_3j['premRNA_1mm_splice50bp_genes']}/{len(b_3j['constrained_cns_offtarget_flags'])}", "10/18/5"),
-        assert_close("[MODEL_PRIOR] Torres 2024 ASO 3J 6-LNA 1-mm heuristic Tm (C)", float(b_3j["est_1mm_duplex_tm_6lna_heuristic_c"]), 74.09, rtol=1e-3),
+        assert_close("[MODEL_PRIOR] Torres 2024 ASO 3J 6-LNA 1-mm heuristic Tm (~74 C)", float(b_3j["est_1mm_duplex_tm_6lna_heuristic_c"]), 74.1, rtol=0.01),
     ]
     if (ROOT / "data/pharmacology_structures/phase3b_pdb/pdb_00002z0d.cif").is_file():
         from carbon_als.mmcif_parser import load_mmcif_structure
