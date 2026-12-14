@@ -254,7 +254,7 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.12.3'};
+    const outObj = {version:'2.12.4'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
     downloadBlob('exploreals_v2_12_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;

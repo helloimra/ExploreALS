@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (125 rows, 35 releases).
+"""Clean display projection for Living Research Log entries (129 rows, 36 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.4",
+        "dt": "2026-12-14",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "v2.12.4 Guardrails · 129 Log",
+        "digest": "Added primary assay-hygiene firewalls (Guise mmc7, Ruf nuclear retention, Ryan Halo inversion), species-divergent HDAC6-cGAS and SARM1-BAX bounds, TDP-43 7PY2/8CG3 strain flip, KCNQ2 Guo 2026 perturbation contrast, live NO-ALS completion and IMSB301 tracking, and an sGC GC-2 Living Watch (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov synchronization, and targeted monograph and card updates across four evidence firewalls (RUN-P4-033, UPD-2026-12-14-10..13; 1,067 PMIDs, 937 DOIs, 256 ClinicalTrials.gov records / 281 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): installed three primary assay-hygiene firewalls barring unadjusted Guise 2024 mmc7 rank-mining (2,237/2,238 = 99.96% Col A misalignment, 80.97% negative Spearman drift, 37.50% CTL-to-NON median detection drop, +15.8 yr Table 1 age gap, and null unimputed WithinALS slopes), flagging Ruf 2026 FANS_1..FANS_12 paired-sort nuclear elevation on UNC13A (+0.2014, p=0.0106) and SYT7 (+0.2146, p=0.0127) consistent with pre-NMD retention or compensation rather than cytoplasmic protein preservation, and documenting Ryan 2025 Table S1 11/14 (78.6%) Halo-TDP-43 Up inversion on endogenous immunofluorescence (EALS-001 and EALS-034 synced); documented species-divergent mouse TRIM56 K110 HDAC6-cGAS signaling (Zeng 2025; human T110 non-acetylatable, human glial polarity unproven despite Yadav 2023 spinal HDAC6 Ast 4.49x & Mic 2.02x, CGAS Mic 17.02x, and Tian 2021 null HDAC6 survival with lower CellRox ROS -6.491), PPIA-vs-PPIF paralog selectivity (Warne 2016 JW47; Tian PPIF +AO -3.027), downstream SARM1-MCL1-BAX bounds (Pan 2025 eHAP + axon; Lin 2020 N-Bak; Gould 2006 SOD1-G93A soma sparing/delayed onset without preventing eventual NMJ denervation; Yu 2020 Bax/Bak-independent cytokines; Shi 2026 CBI-3 human ALS iPSC-MN protection without CNS PK), live NO-ALS completion (NCT04562831, N=394 actual, Oct 19, 2026, 0 posted results as of Dec 2026), and Phase 1b direct cGAS inhibitor IMSB301 (NCT07364513, last updated Jan 23, 2026, 0 CSF endpoints) plus KU Leuven/IOCB WO2026175940A1 (EALS-030 and EALS-053 synced); quantified the exact 180-degree interior-rung sidechain flip between cryo-EM TDP-43 Type B (PDB 7PY2, 4.845 A) and Type A (PDB 8CG3, 5.016 A), mouse STUB1 PDB 2C2L +1 numbering offset, and Guo 2026 total KCNQ2 shRNA perturbation hypoexcitability vs Joseph 2025 KCNQ2-DeltaE5 cortical and spinal hyperexcitability plus Wang 2018 four-subunit VSD cooperativity (EALS-006 synced); and placed spinal motor-neuron sGC GC-2 (GUCY1A2 5.15x > GUCY1A1) competitive activator antagonism by runcaciguat without blocking NO (Stomberg 2025), non-ALS comparators PRIZM (sGC stimulator; non-safety efficacy OLE termination) and NEON-NPDR (sGC activator), and cardiac/cerebellar vs spinal PRKG1/PDE9A mismatch on off-portfolio Living Watch.",
+        "bullets": [
+            "Primary assay-hygiene firewalls (UPD-2026-12-14-10; EALS-001/034 synced): Bars unadjusted Guise 2024 mmc7 rank-mining (2,237/2,238 Col A misalignment, 80.97% negative drift, 37.50% detection drop, +15.8 yr age gap), documents Ruf 2026 nuclear elevation on UNC13A (+0.2014) and SYT7 (+0.2146), and logs Ryan 2025 11/14 (78.6%) Halo-vs-IF polarity inversion.",
+            "Species-divergent HDAC6-TRIM56-cGAS, PPIA/PPIF, SARM1-BAX & NO-ALS (UPD-2026-12-14-11; EALS-030/053 synced): Clarifies Zeng 2025 mouse-only TRIM56 K110 vs non-acetylatable human T110 (human glial polarity unproven), logs PPIA-vs-PPIF bounds (Warne 2016 JW47), SARM1-BAX soma-vs-NMJ boundaries (Pan 2025; Gould 2006; Shi 2026 CBI-3), live NO-ALS completion (NCT04562831, N=394 actual), and Phase 1b IMSB301 (NCT07364513) plus WO2026175940A1.",
+            "TDP-43 7PY2/8CG3 180-degree strain flip, 2C2L offset & KCNQ2 polarity (UPD-2026-12-14-12; EALS-006 synced): Quantifies exact interior-rung 342-347 sidechain inversion between PDB 7PY2 (Type B) and PDB 8CG3 (Type A), logs mouse STUB1 2C2L +1 numbering offset, and reconciles Guo 2026 total shRNA hypoexcitability with Joseph 2025 cortical/spinal KCNQ2-DeltaE5 hyperexcitability and Wang 2018 four-subunit VSD cooperativity.",
+            "Off-portfolio sGC GC-2 & PKG1-STUB1-PDE9A Living Watch (UPD-2026-12-14-13; 281 total trials): Maps spinal MN GUCY1A2 dominance (5.15x > GUCY1A1) against runcaciguat GC-2 competitive activator antagonism (sparing NO; Stomberg 2025), separates sGC stimulator PRIZM from activator NEON-NPDR, contrasts cardiac/cerebellar vs spinal PRKG1/PDE9A, and locks 1,067 PMIDs, 937 DOIs, and 256 CT.gov records (0 frozen-CSV changes).",
+        ],
+    },
     {
         "tag": "v2.12.3",
         "dt": "2026-12-14",
@@ -387,6 +401,54 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-14-13": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Off-Portfolio sGC GC-2 Isoform Pharmacology & PKG1-STUB1-PDE9A Lineage Mismatch Watch",
+        "dlt": ["GC-2 Activator Comp.", "PRIZM / NEON-NPDR", "PRKG1/PDE9A Non-MN"],
+        "htk": "Held sGC GC-2 and PKG1-STUB1-PDE9A off-portfolio after documenting runcaciguat GC-2 activator competition (sparing NO), PRIZM/NEON-NPDR comparators, and cardiac/cerebellar vs spinal PRKG1/PDE9A skew.",
+        "tk": "Maps spinal MN GUCY1A2 dominance (5.15x > GUCY1A1) against Stomberg 2025 runcaciguat GC-2 competitive activator antagonism (sparing NO), separates sGC stimulator PRIZM from activator NEON-NPDR, contrasts cardiac/cerebellar vs spinal PRKG1/PDE9A, and holds off-portfolio.",
+        "plbl": "Prior Unevaluated sGC Activator Isoform Polarity & cGMP Proteostasis Axis",
+        "sv": [
+            "Motor-Neuron GC-2 Dominance vs. Runcaciguat Competition & Clinical Comparators",
+            "Cardiac/Cerebellar vs. Adult Human Spinal MN Lineage Mismatch (Off-Portfolio Watch)",
+        ],
+    },
+    "UPD-2026-12-14-12": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "TDP-43 7PY2/8CG3 180-Degree Strain Flip, 2C2L Offset & KCNQ2 Perturbation Polarity",
+        "dlt": ["7PY2 vs 8CG3 Flip", "2C2L +1 Offset", "KCNQ2 Guo vs Joseph"],
+        "htk": "Quantified the 180-degree TDP-43 Type B vs Type A fibril flip (7PY2/8CG3), mouse STUB1 2C2L +1 offset, and Guo 2026 KCNQ2 shRNA perturbation contrast.",
+        "tk": "Quantifies interior-rung 342-347 sidechain SASA inversion between PDB 7PY2 (Type B) and PDB 8CG3 (Type A), logs mouse STUB1 2C2L +1 numbering offset, and syncs EALS-006 (KCNQ2) with Guo 2026 shRNA hypoexcitability vs Joseph 2025 cortical/spinal KCNQ2-DeltaE5 and Wang 2018 four-subunit VSD cooperativity.",
+        "plbl": "Prior Unreconciled Fibril Strain Polarity, 2C2L Numbering & KCNQ2 Perturbation Readout",
+        "sv": [
+            "Cryo-EM TDP-43 Interior-Rung Register Flip (7PY2 vs. 8CG3) & 2C2L Offset",
+            "KCNQ2 Perturbation Excitability Polarity & Four-Subunit VSD Cooperativity",
+        ],
+    },
+    "UPD-2026-12-14-11": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Species-Divergent HDAC6-TRIM56-cGAS, PPIA/PPIF Bounds, SARM1-BAX & NO-ALS Completion",
+        "dlt": ["HDAC6-cGAS Mouse-Only", "NO-ALS Done N=394", "IMSB301 NCT07364513"],
+        "htk": "Clarified mouse-only TRIM56 K110 species divergence in HDAC6-cGAS signaling, logged PPIA/PPIF and SARM1-BAX boundaries, refreshed NO-ALS completion (N=394), and added Phase 1b IMSB301.",
+        "tk": "Syncs EALS-053 (CGAS) with mouse-only Zeng 2025 TRIM56 K110 vs non-acetylatable human T110, PPIA-vs-PPIF bounds (Warne 2016 JW47), IMSB301 (NCT07364513), and WO2026175940A1, and syncs EALS-030 (SARM1) with live NO-ALS completion (N=394 actual) and SARM1-BAX bounds.",
+        "plbl": "Prior Unreconciled Species Crosstalk, Paralog Selectivity, SARM1-BAX & NO-ALS Status",
+        "sv": [
+            "Species-Divergent HDAC6-TRIM56-cGAS, IMSB301 Tracking & PPIA/PPIF Paralog Firewall",
+            "SARM1-MCL1-BAX Soma-vs-NMJ Boundaries & Live NO-ALS Completion (NCT04562831)",
+        ],
+    },
+    "UPD-2026-12-14-10": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Primary Assay Firewalls: Guise mmc7 Alignment, Ruf Nuclear Retention & Ryan Halo Inversion",
+        "dlt": ["mmc7 2,237/2,238 Mis", "Ruf UNC13A/SYT7 +", "Ryan 11/14 Invert"],
+        "htk": "Barred unadjusted Guise 2024 mmc7 rank-mining (99.96% Col A misalignment, +15.8 yr age gap), flagged Ruf 2026 nuclear retention inversion, and bounded Ryan 2025 Halo Up screens.",
+        "tk": "Documents Guise 2024 mmc7 2,237/2,238 Col A misalignment, 80.97% negative drift, 37.50% detection drop, and +15.8 yr age gap, Ruf 2026 FANS_1..FANS_12 paired-sort UNC13A (+0.2014) and SYT7 (+0.2146) nuclear elevation, and Ryan 2025 Table S1 11/14 Halo-vs-IF inversion.",
+        "plbl": "Prior Unbounded Guise mmc7 Ranks, Ruf Nuclear Signs & Ryan Halo Up Hits",
+        "sv": [
+            "Guise 2024 mmc7 Alignment Error, Age Gap & Unimputed Within-ALS Collapse",
+            "Ruf 2026 Nuclear Pre-mRNA Retention Firewall & Ryan 2025 Halo Inversion",
+        ],
+    },
     "UPD-2026-12-14-09": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Human ALS Motor-Neuron Phosphoproteomics Review: STMN2 S62, SARM1 S548 & Assay Gaps",

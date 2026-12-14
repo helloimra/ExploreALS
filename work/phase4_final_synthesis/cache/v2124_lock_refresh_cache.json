@@ -1,0 +1,267 @@
+{
+  "PMID:16307917": {
+    "pmid": "16307917",
+    "doi": "10.1016/j.molcel.2005.09.023",
+    "pmcid": "",
+    "title": "Chaperoned ubiquitylation--crystal structures of the CHIP U box E3 ubiquitin ligase and a CHIP-Ubc13-Uev1a complex.",
+    "first_author": "Zhang M",
+    "senior_author": "Pearl LH",
+    "journal": "Mol Cell",
+    "pubdate": "2005 Nov 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:16928866": {
+    "pmid": "16928866",
+    "doi": "10.1523/JNEUROSCI.2315-06.2006",
+    "pmcid": "PMC6674380",
+    "title": "Complete dissociation of motor neuron death from motor dysfunction by Bax deletion in a mouse model of ALS.",
+    "first_author": "Gould TW",
+    "senior_author": "Oppenheim RW",
+    "journal": "J Neurosci",
+    "pubdate": "2006 Aug 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:25799991": {
+    "pmid": "25799991",
+    "doi": "10.1038/nature14332",
+    "pmcid": "PMC4376609",
+    "title": "Phosphodiesterase 9A controls nitric-oxide-independent cGMP and hypertrophic heart disease.",
+    "first_author": "Lee DI",
+    "senior_author": "Kass DA",
+    "journal": "Nature",
+    "pubdate": "2015 Mar 26",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26679998": {
+    "pmid": "26679998",
+    "doi": "10.1074/jbc.M115.700385",
+    "pmcid": "PMC4813465",
+    "title": "Selective Inhibition of the Mitochondrial Permeability Transition Pore Protects against Neurodegeneration in Experimental Multiple Sclerosis.",
+    "first_author": "Warne J",
+    "senior_author": "Selwood DL",
+    "journal": "J Biol Chem",
+    "pubdate": "2016 Feb 26",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30166313": {
+    "pmid": "30166313",
+    "doi": "10.1085/jgp.201812014",
+    "pmcid": "PMC6168237",
+    "title": "Four drug-sensitive subunits are required for maximal effect of a voltage sensor-targeted KCNQ opener.",
+    "first_author": "Wang AW",
+    "senior_author": "Kurata HT",
+    "journal": "J Gen Physiol",
+    "pubdate": "2018 Oct 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32710818": {
+    "pmid": "32710818",
+    "doi": "10.1016/j.neuron.2020.06.036",
+    "pmcid": "PMC7529960",
+    "title": "Developmental Attenuation of Neuronal Apoptosis by Neural-Specific Splicing of Bak1 Microexon.",
+    "first_author": "Lin L",
+    "senior_author": "Zheng S",
+    "journal": "Neuron",
+    "pubdate": "2020 Sep 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33082318": {
+    "pmid": "33082318",
+    "doi": "10.1038/s41467-020-18980-x",
+    "pmcid": "PMC7575552",
+    "title": "CHIP phosphorylation by protein kinase G enhances protein quality control and attenuates cardiac ischemic injury.",
+    "first_author": "Ranek MJ",
+    "senior_author": "Kass DA",
+    "journal": "Nat Commun",
+    "pubdate": "2020 Oct 20",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33872507": {
+    "pmid": "33872507",
+    "doi": "10.1021/acs.jmedchem.0c02154",
+    "pmcid": "",
+    "title": "Discovery of the Soluble Guanylate Cyclase Activator Runcaciguat (BAY 1101042).",
+    "first_author": "Hahn MG",
+    "senior_author": "Stasch JP",
+    "journal": "J Med Chem",
+    "pubdate": "2021 May 13",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37532939": {
+    "pmid": "37532939",
+    "doi": "10.1038/s41586-023-06405-w",
+    "pmcid": "PMC10447236",
+    "title": "TDP-43 forms amyloid filaments with a distinct fold in type A FTLD-TDP.",
+    "first_author": "Arseni D",
+    "senior_author": "Ryskeldi-Falcon B",
+    "journal": "Nature",
+    "pubdate": "2023 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39747662": {
+    "pmid": "39747662",
+    "doi": "10.1038/s44319-024-00358-5",
+    "pmcid": "PMC11811133",
+    "title": "HDAC6 deacetylates TRIM56 to negatively regulate cGAS-STING-mediated type I interferon responses.",
+    "first_author": "Zeng Q",
+    "senior_author": "Wang Y",
+    "journal": "EMBO Rep",
+    "pubdate": "2025 Feb",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39806097": {
+    "pmid": "39806097",
+    "doi": "10.1038/s44318-024-00351-7",
+    "pmcid": "PMC11833080",
+    "title": "E3 ubiquitin ligase CHIP facilitates cAMP and cGMP signalling cross-talk by polyubiquitinating PDE9A.",
+    "first_author": "Hao X",
+    "senior_author": "Shi C",
+    "journal": "EMBO J",
+    "pubdate": "2025 Feb",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40147578": {
+    "pmid": "40147578",
+    "doi": "10.1016/j.ejphar.2025.177557",
+    "pmcid": "",
+    "title": "Discovery of the first isoform-specific sGC activator: Selective activation of GC-1 by runcaciguat.",
+    "first_author": "Stomberg S",
+    "senior_author": "Behrends S",
+    "journal": "Eur J Pharmacol",
+    "pubdate": "2025 Jun 05",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41364765": {
+    "pmid": "41364765",
+    "doi": "10.1073/pnas.2522444122",
+    "pmcid": "PMC12718333",
+    "title": "A metabolic cell death program downstream of SARM1 couples NAD+ depletion to BAX activation and APAF1 degradation.",
+    "first_author": "Pan W",
+    "senior_author": "Wang X",
+    "journal": "Proc Natl Acad Sci U S A",
+    "pubdate": "2025 Dec 16",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42665659": {
+    "pmid": "42665659",
+    "doi": "10.1038/s41589-026-02297-9",
+    "pmcid": "",
+    "title": "An enantioselective covalent inhibitor of BAX confers cytoprotection in vivo.",
+    "first_author": "Shi P",
+    "senior_author": "Walensky LD",
+    "journal": "Nat Chem Biol",
+    "pubdate": "2026 Aug 28",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

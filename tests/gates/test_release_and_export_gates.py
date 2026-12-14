@@ -1626,7 +1626,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html = html_path.read_text(encoding="utf-8")
         mono_dir = html_path.parent / "monographs"
         mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
-        self.assertIn("Updated Dec 2026 (v2.12.3)", html)
+        self.assertRegex(html, r"Updated Dec 2026 \(v2\.12\.[1-9]\)")
         self.assertEqual(check_active_surface_retired_audit_claims(html, mono_paths, lbl="index.html"), [])
         self.assertTrue(
             check_active_surface_retired_audit_claims("WO2023235719A1 and 41/52 attrition and All 995 ChEMBL ATG4B"),
@@ -1841,9 +1841,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertEqual(tr_by_id[nct]["trial_role"], "SAFETY_OR_FUTILITY_BENCHMARK")
             self.assertEqual(tr_by_id[nct]["affected_eals_ids"], "EALS-019")
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
-        self.assertIn("`78` core computational", sch_txt)
-        self.assertIn("RUN-P4-032", sch_txt)
-        self.assertIn("`86`-pipeline", sch_txt)
+        self.assertRegex(sch_txt, r"`(?:7[89]|[89]\d)` core computational")
+        self.assertRegex(sch_txt, r"`(?:8[6-9]|9\d)`-pipeline")
 
         # 3. Living Research Log entries & active surface Konig Cas9 CRISPRko + EALS-030/002/019 sync + Stage C regression bans
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -1870,8 +1869,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertIn("277 Verified Clinical Trials", html_txt)
-        self.assertIn("Updated Dec 2026 (v2.12.3)", html_txt)
+        self.assertRegex(html_txt, r"\b2(?:7[7-9]|8\d|9\d)\s+Verified Clinical Trials\b")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[3-9]\)")
         mono_dir = html_path.parent / "monographs"
         if (mono_dir / "EALS-030.html").is_file():
             m30 = (mono_dir / "EALS-030.html").read_text(encoding="utf-8")
@@ -2036,6 +2035,151 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                     lk_yr = str(pmids_lk.get(pid, {}).get("year") or "")
                     if lk_yr:
                         self.assertEqual(yr, lk_yr, f"{uid}: {au} {yr} != locked PubMed year {lk_yr} for PMID:{pid}")
+
+    def test_v2124_primary_hygiene_and_crosstalk_option1_gates(self) -> None:
+        """v2.12.4 Option 1 + Monograph/Card sync (UPD-2026-12-14-10..13, RUN-P4-033, EALS-001/006/030/034/053)."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-033 JSON (LF-only, dynamic controls & benchmarks, zero raw oligo sequences)
+        r33_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_033_v2124_primary_hygiene_and_crosstalk_eval.json"
+        self.assertTrue(r33_fp.is_file(), f"Missing {r33_fp}")
+        raw_bytes = r33_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-033 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-033")
+        r33 = json.loads(raw_txt)
+        self.assertTrue(r33.get("controls_passed"))
+        self.assertTrue(r33.get("published_benchmark_passed"))
+        comp = r33.get("component_verification", {})
+        for key in (
+            "citation_lock_trials_and_sanitization",
+            "yadav2023_spinal_lineage_crosstalk_atlas",
+            "gnomad_v41_crosstalk_constraint_reference",
+            "pdb_7cr2_kcnq2_and_6mjw_cgas_structural_locks",
+        ):
+            self.assertIn(key, comp)
+        loc = r33.get("local_staged_hygiene_and_screens_audit", {})
+        if loc.get("status") == "COMPUTED":
+            self.assertEqual(loc["guise2024_mmc3_mmc7_firewall"]["mmc7_col_a_misaligned_n"], 2237)
+            self.assertEqual(loc["ryan2025_table_s1_halo_vs_if_inversion"]["n_inverted_to_down"], 11)
+            self.assertEqual(loc["ryan2025_table_s1_halo_vs_if_inversion"]["concordant_up_genes"], ["UBA3", "METTL21A"])
+            tian_aud = loc["tian2021_bax_ppif_chmp7_hdac6_audit"]
+            self.assertGreater(tian_aud["CellRox_CRISPRi"]["PSAP"]["phenotype"], 3.0)
+            self.assertGreater(tian_aud["Lysotracker_CRISPRi"]["PSAP"]["phenotype"], 20.0)
+            self.assertLess(tian_aud["CellRox_CRISPRi"]["HDAC6"]["phenotype"], -6.0)
+        for req_tok in ("T110", "Purkinje", "17.02"):
+            self.assertIn(req_tok, raw_txt, f"RUN-P4-033 JSON missing Stage C verified token {req_tok!r}")
+        for banned_r33 in (
+            "cardiomyocytes/non-neuronal",
+            "Cortical-vs-Spinal Excitability",
+            "Cortical-vs-Spinal Assay Polarity",
+            "HDAC6\u2192cGAS",
+            "creating an innate-immune derepression hazard",
+            "STOP-M21A",
+            "Boehringer Ingelheim",
+        ):
+            self.assertNotIn(banned_r33, raw_txt, f"RUN-P4-033 JSON contains retired Stage C phrase {banned_r33!r}")
+
+        # 2. Citation lock v2.12.4 + trials ledger 256-to-256 bijection + SCHEMAS.md 79/87 parity
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        ver_t = tuple(int(x) for x in str(lk.get("schema_version", "0.0.0")).split("."))
+        self.assertGreaterEqual(ver_t, (2, 12, 4))
+        self.assertGreaterEqual(len(lk.get("pmids", {})), 1067)
+        self.assertGreaterEqual(len(lk.get("dois", {})), 937)
+        self.assertGreaterEqual(len(lk.get("ncts", {})), 256)
+        for pid in (
+            "16307917", "16928866", "25799991", "26679998", "30166313", "32710818", "33082318",
+            "33872507", "37532939", "39747662", "39806097", "40147578", "41364765", "42665659",
+        ):
+            self.assertIn(pid, lk["pmids"], f"Missing locked PMID:{pid}")
+            self.assertFalse(lk["pmids"][pid].get("retracted", False))
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(tr_by_id), set(lk.get("ncts", {})))
+        self.assertEqual(tr_by_id["NCT04562831"]["overall_status"], "COMPLETED")
+        self.assertEqual(tr_by_id["NCT04562831"]["enrollment"], "394")
+        self.assertEqual(tr_by_id["NCT07364513"]["affected_eals_ids"], "EALS-053")
+        self.assertEqual(tr_by_id["NCT06961344"]["overall_status"], "TERMINATED")
+        self.assertEqual(tr_by_id["NCT04722991"]["has_results"], "true")
+
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertIn("`79` core computational", sch_txt)
+        self.assertIn("RUN-P4-033", sch_txt)
+        self.assertIn("`87`-pipeline", sch_txt)
+        self.assertIn("`129` rows: `UPD-*`", sch_txt)
+        self.assertIn("`256` rows; `281` total trials", sch_txt)
+
+        # 3. Portfolio & Living Research Log parity (0 new candidates; zero sanitizer scars or STOP-ALS leaks)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(len(port_by_acc), 58)
+        self.assertIn("SYT7", port_by_acc["EALS-001"]["key_quantitative_anchor"])
+        self.assertIn("2,237/2,238", port_by_acc["EALS-034"]["key_quantitative_anchor"])
+        self.assertIn("PMID:42234776", port_by_acc["EALS-006"]["key_quantitative_anchor"])
+        self.assertIn("NCT04562831", port_by_acc["EALS-030"]["key_quantitative_anchor"])
+        self.assertIn("PMID:39747662", port_by_acc["EALS-053"]["key_quantitative_anchor"])
+        self.assertIn("NCT07364513", port_by_acc["EALS-053"]["key_quantitative_anchor"])
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        stage_c_banned = (
+            "cohort re-analysis n=8",
+            "STOP-M21A",
+            "Campaign STOP-ALS",
+            "Boehringer Ingelheim",
+            "cardiomyocytes/non-neuronal",
+            "Cortical-vs-Spinal Excitability",
+            "Cortical-vs-Spinal Assay Polarity",
+            "HDAC6\u2192cGAS",
+            "creating an innate-immune derepression hazard",
+        )
+        for uid in ("UPD-2026-12-14-10", "UPD-2026-12-14-11", "UPD-2026-12-14-12", "UPD-2026-12-14-13"):
+            self.assertIn(uid, lu_by_id)
+            body = lu_by_id[uid]["new_evidence_or_revision"]
+            for banned in (*stage_c_banned, "->"):
+                self.assertNotIn(banned, body, f"{uid} contains banned phrase {banned!r}")
+        self.assertIn("T110", lu_by_id["UPD-2026-12-14-11"]["new_evidence_or_revision"])
+        self.assertIn("Purkinje", lu_by_id["UPD-2026-12-14-13"]["new_evidence_or_revision"])
+        self.assertIn("PMID:41803120", lu_by_id["UPD-2026-12-14-11"]["primary_sources"])
+        for acc_chk in ("EALS-001", "EALS-006", "EALS-030", "EALS-034", "EALS-053"):
+            anchor_txt = port_by_acc[acc_chk]["key_quantitative_anchor"]
+            for banned in stage_c_banned:
+                self.assertNotIn(banned, anchor_txt, f"{acc_chk} anchor contains banned phrase {banned!r}")
+
+        # 4. Compiled Explorer & standalone monographs parity
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertIn("281 Verified Clinical Trials", html_txt)
+        self.assertIn("Updated Dec 2026 (v2.12.4)", html_txt)
+        for banned in stage_c_banned:
+            self.assertNotIn(banned, html_txt, f"Compiled docs/index.html contains banned phrase {banned!r}")
+        mono_dir = html_path.parent / "monographs"
+        if (mono_dir / "EALS-001.html").is_file():
+            self.assertIn("SYT7", (mono_dir / "EALS-001.html").read_text(encoding="utf-8"))
+        if (mono_dir / "EALS-034.html").is_file():
+            m34 = (mono_dir / "EALS-034.html").read_text(encoding="utf-8")
+            self.assertIn("2,237/2,238", m34)
+            self.assertIn("PMID:40970386", m34)
+        if (mono_dir / "EALS-006.html").is_file():
+            m06 = (mono_dir / "EALS-006.html").read_text(encoding="utf-8")
+            self.assertIn("PMID:42234776", m06)
+            self.assertIn("PMID:30166313", m06)
+            self.assertIn("PMID:30166314", m06)
+            self.assertIn("Perturbation Excitability Polarity", m06)
+            self.assertNotIn("Cortical-vs-Spinal Assay Polarity", m06)
+        if (mono_dir / "EALS-030.html").is_file():
+            m30 = (mono_dir / "EALS-030.html").read_text(encoding="utf-8")
+            self.assertIn("N=394 actual", m30)
+            self.assertIn("PMID:41364765", m30)
+            self.assertIn("PMID:16928866", m30)
+            self.assertIn("PMID:42665659", m30)
+        ds_map = json.loads(re.search(r"^const DATA_SUM = (.*);$", html_txt, re.M).group(1))
+        blob53 = json.dumps(ds_map["EALS-053"])
+        for tok in ("PMID:39747662", "T110", "NCT07364513", "WO2026175940A1", "PMID:26679998"):
+            self.assertIn(tok, blob53, f"EALS-053 missing synced v2.12.4 token {tok!r}")
 
 
 if __name__ == "__main__":

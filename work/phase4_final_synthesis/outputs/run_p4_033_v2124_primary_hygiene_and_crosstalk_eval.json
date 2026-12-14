@@ -1,0 +1,665 @@
+{
+  "analysis_run_id": "RUN-P4-033",
+  "release_version": "2.12.4",
+  "generated_utc": "2026-12-14T20:50:59Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "n_components_computed": 4,
+  "n_components_total": 4,
+  "component_verification": {
+    "citation_lock_trials_and_sanitization": {
+      "status": "COMPUTED",
+      "schema_version": "2.12.4",
+      "n_pmids_locked": 1067,
+      "n_dois_locked": 937,
+      "n_ncts_locked": 256,
+      "v2124_14_pmids_and_5_ncts_verified": true,
+      "trials_ledger_256_bijection_ok": true,
+      "ctgov_live_verified_trial_facts": {
+        "NCT04562831_NO_ALS": {
+          "status": "COMPLETED",
+          "enrollment_actual": 394,
+          "pcd": "2026-10-19",
+          "has_results": false
+        },
+        "NCT04722991_NEON_NPDR_runcaciguat_sGC_activator": {
+          "status": "COMPLETED",
+          "enrollment_actual": 109,
+          "has_results": true,
+          "primary_drss_2step_diff": -0.015,
+          "primary_95ci": [
+            -0.08,
+            0.029
+          ],
+          "ae_withdrawals_active_vs_placebo": "12/56 vs 4/53",
+          "deaths_active_vs_placebo": "2/56 vs 0/53"
+        },
+        "NCT06402123_PRIZM_zagociguat_sGC_stimulator": {
+          "status": "COMPLETED",
+          "enrollment_actual": 43,
+          "has_results": false
+        },
+        "NCT06961344_PRIZM_OLE": {
+          "status": "TERMINATED",
+          "enrollment_actual": 37,
+          "why_stopped": "Parent study did not meet primary or secondary efficacy endpoints; not related to safety"
+        },
+        "NCT07364513_IMSB301_cGAS": {
+          "status": "RECRUITING",
+          "enrollment_estimated": 6,
+          "last_update_post_date": "2026-01-23",
+          "estimated_completion": "2026-07-30",
+          "n_csf_endpoints": 0
+        }
+      },
+      "sanitization_selftest_passed": true,
+      "assertions_passed": true
+    },
+    "yadav2023_spinal_lineage_crosstalk_atlas": {
+      "status": "COMPUTED",
+      "source_mode": "verified_DS_GSE190442_YADAV_plus_summary_npz",
+      "motoneuron_nuclei_n": 1331,
+      "mean_umi_per_nucleus_by_lineage": {
+        "HDAC6": {
+          "Astrocytes": 0.1957,
+          "Endothelial": 0.0968,
+          "Microglia": 0.0881,
+          "Motoneurons": 0.0436,
+          "Oligodendrocytes": 0.1608
+        },
+        "CGAS": {
+          "Astrocytes": 0.0392,
+          "Endothelial": 0.1116,
+          "Microglia": 0.1413,
+          "Motoneurons": 0.0083,
+          "Oligodendrocytes": 0.0486
+        },
+        "GUCY1A2": {
+          "Astrocytes": 0.2701,
+          "Endothelial": 0.1032,
+          "Microglia": 0.0408,
+          "Motoneurons": 0.414,
+          "Oligodendrocytes": 0.1025
+        },
+        "GUCY1A1": {
+          "Astrocytes": 0.1817,
+          "Endothelial": 0.3284,
+          "Microglia": 0.2331,
+          "Motoneurons": 0.0804,
+          "Oligodendrocytes": 0.0128
+        },
+        "GUCY1B1": {
+          "Astrocytes": 0.0711,
+          "Endothelial": 0.0632,
+          "Microglia": 0.0223,
+          "Motoneurons": 0.272,
+          "Oligodendrocytes": 0.0482
+        },
+        "PRKG1": {
+          "Astrocytes": 6.6607,
+          "Endothelial": 0.4884,
+          "Microglia": 0.228,
+          "Motoneurons": 0.6739,
+          "Oligodendrocytes": 0.2927
+        },
+        "PDE9A": {
+          "Astrocytes": 0.3054,
+          "Endothelial": 0.4842,
+          "Microglia": 0.1556,
+          "Motoneurons": 0.0466,
+          "Oligodendrocytes": 0.2217
+        },
+        "PPIA": {
+          "Astrocytes": 0.1998,
+          "Endothelial": 0.8716,
+          "Microglia": 0.1977,
+          "Motoneurons": 1.3434,
+          "Oligodendrocytes": 0.2824
+        },
+        "PPIF": {
+          "Astrocytes": 0.0468,
+          "Endothelial": 0.0358,
+          "Microglia": 0.0609,
+          "Motoneurons": 0.1352,
+          "Oligodendrocytes": 0.0328
+        },
+        "BAX": {
+          "Astrocytes": 0.0661,
+          "Endothelial": 0.1516,
+          "Microglia": 0.1133,
+          "Motoneurons": 0.0391,
+          "Oligodendrocytes": 0.0624
+        },
+        "BAK1": {
+          "Astrocytes": 0.0106,
+          "Endothelial": 0.0189,
+          "Microglia": 0.009,
+          "Motoneurons": 0.0075,
+          "Oligodendrocytes": 0.0086
+        },
+        "KCNQ2": {
+          "Astrocytes": 0.0132,
+          "Endothelial": 0.0021,
+          "Microglia": 0.0049,
+          "Motoneurons": 0.0834,
+          "Oligodendrocytes": 0.006
+        },
+        "KCNQ3": {
+          "Astrocytes": 0.1609,
+          "Endothelial": 0.2842,
+          "Microglia": 7.1542,
+          "Motoneurons": 0.444,
+          "Oligodendrocytes": 0.204
+        }
+      },
+      "same_gene_lineage_ratios": {
+        "hdac6_ast_over_mn": 4.49,
+        "hdac6_mic_over_mn": 2.02,
+        "cgas_mic_over_mn": 17.02,
+        "gucy1a2_over_gucy1a1_mn": 5.15,
+        "gucy1a2_mn_over_endo": 4.01,
+        "prkg1_ast_over_mn": 9.88,
+        "pde9a_endo_over_mn": 10.39,
+        "ppia_over_ppif_mn": 9.94,
+        "bax_over_bak1_mn": 5.21
+      },
+      "input_dir_sha256": "c0e5d0a99f1bd88a7af3b73f547f44ef9e1cbbf14bfe5eb4ec4afe02a5595fc6",
+      "assertions_passed": true
+    },
+    "gnomad_v41_crosstalk_constraint_reference": {
+      "status": "COMPUTED",
+      "note": "Reference gnomAD v4.1.0 Apr-2024 flat TSV check (active portfolio cards use live v4.1.1 snapshot where tracked).",
+      "n_genes_verified": 9,
+      "genes": {
+        "BAK1": {
+          "pLI": 3.494e-06,
+          "loeuf_v410_tsv": 1.197
+        },
+        "BAX": {
+          "pLI": 4.511e-07,
+          "loeuf_v410_tsv": 1.245
+        },
+        "GUCY1A2": {
+          "pLI": 0.02077,
+          "loeuf_v410_tsv": 0.704
+        },
+        "KCNQ2": {
+          "pLI": 1.0,
+          "loeuf_v410_tsv": 0.295
+        },
+        "PDE9A": {
+          "pLI": 6.314e-10,
+          "loeuf_v410_tsv": 1.092
+        },
+        "PPIA": {
+          "pLI": 0.9847,
+          "loeuf_v410_tsv": 0.429
+        },
+        "PPIF": {
+          "pLI": 7.071e-10,
+          "loeuf_v410_tsv": 1.725
+        },
+        "PRKG1": {
+          "pLI": 0.663,
+          "loeuf_v410_tsv": 0.534
+        },
+        "STUB1": {
+          "pLI": 5.209e-13,
+          "loeuf_v410_tsv": 1.294
+        }
+      },
+      "input_sha256": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+      "assertions_passed": true
+    },
+    "pdb_7cr2_kcnq2_and_6mjw_cgas_structural_locks": {
+      "status": "COMPUTED",
+      "pdb_7cr2_kcnq2_trp236_chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "pdb_7cr2_ligands": [
+        "FBX"
+      ],
+      "pdb_6mjw_cgas_ligands": [
+        "JUJ"
+      ],
+      "pdb_7cr2_sha256": "9ac19791ebf3638191c9cc799f7e2a012f72a3717f78f4d81984cde3c95ec8f5",
+      "pdb_cgas_dir_sha256": "b7f788046c9f22992d5be0951ecb9aea4d7a3094b959b734be43d93a9fddbd9e",
+      "assertions_passed": true
+    }
+  },
+  "local_staged_hygiene_and_screens_audit": {
+    "status": "COMPUTED",
+    "guise2024_mmc3_mmc7_firewall": {
+      "n_proteins_mmc3": 3368,
+      "n_single_mns": 100,
+      "stage_counts": {
+        "CTL": 25,
+        "NON": 15,
+        "MLD": 29,
+        "MOD": 13,
+        "SEV": 18
+      },
+      "median_detection_ctl": 0.64,
+      "median_detection_non": 0.4,
+      "median_detection_rel_drop_pct": 37.5,
+      "mmc7_n_rows": 2238,
+      "mmc7_col_a_misaligned_n": 2237,
+      "mmc7_col_a_misaligned_pct": 99.96,
+      "mmc7_sole_matched_rows": [
+        "Q1KMD3=HNRNPUL2"
+      ],
+      "mmc7_negative_r_n": 1812,
+      "mmc7_negative_r_pct": 80.97,
+      "mmc7_median_r": -0.3297,
+      "unimputed_mmc3_within_als_collapse": {
+        "PSMC4": {
+          "n_all": 50,
+          "all_r": -0.6395,
+          "all_p": 5.749e-07,
+          "n_within_als": 31,
+          "within_als_r": -0.3075,
+          "within_als_p": 0.09245
+        },
+        "STUB1": {
+          "n_all": 60,
+          "all_r": -0.5559,
+          "all_p": 4.005e-06,
+          "n_within_als": 40,
+          "within_als_r": -0.008,
+          "within_als_p": 0.9609
+        },
+        "USP14": {
+          "n_all": 88,
+          "all_r": -0.5462,
+          "all_p": 3.693e-08,
+          "n_within_als": 65,
+          "within_als_r": 0.0666,
+          "within_als_p": 0.598
+        },
+        "HSP90AA1": {
+          "n_all": 100,
+          "all_r": -0.5727,
+          "all_p": 4.808e-10,
+          "n_within_als": 75,
+          "within_als_r": -0.1023,
+          "within_als_p": 0.3826
+        }
+      },
+      "pmc10926001_table1_age_and_pmi": {
+        "als_age_mean": 71.3,
+        "als_age_sd": 8.01,
+        "ctl_age_mean": 55.5,
+        "ctl_age_sd": 6.38,
+        "age_diff_yr": 15.8,
+        "age_p_value": 0.00192,
+        "als_pmi_mean_h": 15.3,
+        "ctl_pmi_mean_h": 15.7,
+        "pmi_p_value": 0.937
+      }
+    },
+    "ruf2026_batch2_nuclear_retention_audit": {
+      "exact_cellid_join": "12225/12225",
+      "batch2_paired_exc_donors_n": 8,
+      "estimator_note": "FANS_1..FANS_12 Batch==2 paired Exc donors (>=50 nuclei/arm, +0.5 CPM pseudocount); KCNQ2 -0.2392 (p=0.005345) is concordant with earlier all-batch pooled Exc estimate -0.2419 (p=0.00746) on EALS-006.",
+      "genes": {
+        "STMN2": {
+          "mean_log2fc": -0.597,
+          "p_value": 0.000407,
+          "n_up": 0,
+          "n_donors": 8
+        },
+        "TARDBP": {
+          "mean_log2fc": -0.3442,
+          "p_value": 0.002853,
+          "n_up": 0,
+          "n_donors": 8
+        },
+        "KCNQ2": {
+          "mean_log2fc": -0.2392,
+          "p_value": 0.005345,
+          "n_up": 0,
+          "n_donors": 8
+        },
+        "UNC13A": {
+          "mean_log2fc": 0.2014,
+          "p_value": 0.0106,
+          "n_up": 7,
+          "n_donors": 8
+        },
+        "SYT7": {
+          "mean_log2fc": 0.2146,
+          "p_value": 0.01269,
+          "n_up": 7,
+          "n_donors": 8
+        },
+        "PPIA": {
+          "mean_log2fc": -0.2465,
+          "p_value": 0.02553,
+          "n_up": 2,
+          "n_donors": 8
+        },
+        "PPIF": {
+          "mean_log2fc": -0.399,
+          "p_value": 0.1045,
+          "n_up": 2,
+          "n_donors": 8
+        },
+        "BAX": {
+          "mean_log2fc": -0.1176,
+          "p_value": 0.712,
+          "n_up": 5,
+          "n_donors": 8
+        },
+        "GUCY1A2": {
+          "mean_log2fc": 0.38,
+          "p_value": 0.0008618,
+          "n_up": 8,
+          "n_donors": 8
+        },
+        "PRKG1": {
+          "mean_log2fc": -0.3686,
+          "p_value": 0.005066,
+          "n_up": 1,
+          "n_donors": 8
+        },
+        "PDE9A": {
+          "mean_log2fc": -1.2339,
+          "p_value": 0.01422,
+          "n_up": 1,
+          "n_donors": 8
+        }
+      }
+    },
+    "tian2021_bax_ppif_chmp7_hdac6_audit": {
+      "sign_orientation": "Positive CellRox/Lysotracker phenotype = HIGHER fluorescence (e.g. ROS/lysosome-accumulating positive controls PSAP +3.264/+24.045, GPX4 +1.231, PPIF +1.915); negative HDAC6 CellRox (-6.491) and Lysotracker (-2.727) indicate LOWER staining alongside NULL survival (+AO +0.773 p=0.7923, -AO +2.463 p=0.135) in human NGN2 i3Neurons.",
+      "Survival_plusAO_CRISPRi": {
+        "BAX": {
+          "phenotype": 2.237,
+          "p_value": 0.0104,
+          "gene_score": 4.436,
+          "hit_class": 1
+        },
+        "BAK1": {
+          "phenotype": 0.371,
+          "p_value": 0.4549,
+          "gene_score": 0.127,
+          "hit_class": 0
+        },
+        "HDAC6": {
+          "phenotype": 0.773,
+          "p_value": 0.7923,
+          "gene_score": 0.078,
+          "hit_class": 0
+        },
+        "PSAP": {
+          "phenotype": 0.343,
+          "p_value": 0.7842,
+          "gene_score": 0.036,
+          "hit_class": 0
+        },
+        "GPX4": {
+          "phenotype": -1.134,
+          "p_value": 0.1809,
+          "gene_score": -0.842,
+          "hit_class": 0
+        },
+        "VDAC1": {
+          "phenotype": -1.462,
+          "p_value": 0.04949,
+          "gene_score": -1.908,
+          "hit_class": 0
+        },
+        "PPIF": {
+          "phenotype": -3.027,
+          "p_value": 0.01861,
+          "gene_score": -5.238,
+          "hit_class": -1
+        },
+        "CHMP7": {
+          "phenotype": -3.562,
+          "p_value": 0.004997,
+          "gene_score": -8.198,
+          "hit_class": -1
+        }
+      },
+      "Survival_noAO_CRISPRi": {
+        "BAX": {
+          "phenotype": 1.761,
+          "p_value": 0.009775,
+          "gene_score": 3.54,
+          "hit_class": 0
+        },
+        "HDAC6": {
+          "phenotype": 2.463,
+          "p_value": 0.135,
+          "gene_score": 2.142,
+          "hit_class": 0
+        },
+        "PSAP": {
+          "phenotype": 0.396,
+          "p_value": 0.06499,
+          "gene_score": 0.47,
+          "hit_class": 0
+        },
+        "BAK1": {
+          "phenotype": -0.211,
+          "p_value": 0.1445,
+          "gene_score": -0.177,
+          "hit_class": 0
+        },
+        "PPIF": {
+          "phenotype": -0.699,
+          "p_value": 0.02204,
+          "gene_score": -1.158,
+          "hit_class": 0
+        },
+        "VDAC1": {
+          "phenotype": -1.322,
+          "p_value": 0.03244,
+          "gene_score": -1.968,
+          "hit_class": 0
+        },
+        "CHMP7": {
+          "phenotype": -4.291,
+          "p_value": 0.007734,
+          "gene_score": -9.061,
+          "hit_class": -1
+        },
+        "GPX4": {
+          "phenotype": -16.936,
+          "p_value": 0.002928,
+          "gene_score": -42.905,
+          "hit_class": -1
+        }
+      },
+      "CellRox_CRISPRi": {
+        "PSAP": {
+          "phenotype": 3.264,
+          "p_value": 0.003373,
+          "gene_score": 8.068,
+          "hit_class": 1
+        },
+        "PPIF": {
+          "phenotype": 1.915,
+          "p_value": 0.007154,
+          "gene_score": 4.108,
+          "hit_class": 1
+        },
+        "GPX4": {
+          "phenotype": 1.231,
+          "p_value": 0.03118,
+          "gene_score": 1.854,
+          "hit_class": 0
+        },
+        "CHMP7": {
+          "phenotype": 0.145,
+          "p_value": 0.03208,
+          "gene_score": 0.216,
+          "hit_class": 0
+        },
+        "BAK1": {
+          "phenotype": 0.418,
+          "p_value": 0.406,
+          "gene_score": 0.163,
+          "hit_class": 0
+        },
+        "BAX": {
+          "phenotype": -0.911,
+          "p_value": 0.4101,
+          "gene_score": -0.353,
+          "hit_class": 0
+        },
+        "VDAC1": {
+          "phenotype": -2.112,
+          "p_value": 0.02684,
+          "gene_score": -3.319,
+          "hit_class": -1
+        },
+        "HDAC6": {
+          "phenotype": -6.491,
+          "p_value": 0.009301,
+          "gene_score": -13.186,
+          "hit_class": -1
+        }
+      },
+      "Lysotracker_CRISPRi": {
+        "PSAP": {
+          "phenotype": 24.045,
+          "p_value": 0.003368,
+          "gene_score": 59.452,
+          "hit_class": 1
+        },
+        "PPIF": {
+          "phenotype": 1.732,
+          "p_value": 0.09358,
+          "gene_score": 1.782,
+          "hit_class": 0
+        },
+        "HDAC6": {
+          "phenotype": -2.727,
+          "p_value": 0.01718,
+          "gene_score": -4.813,
+          "hit_class": -1
+        }
+      }
+    },
+    "ryan2025_table_s1_halo_vs_if_inversion": {
+      "n_halo_up_tested_by_endogenous_if": 14,
+      "n_inverted_to_down": 11,
+      "inverted_pct": 78.6,
+      "inverted_genes": [
+        "MAEA",
+        "NAE1",
+        "UBC",
+        "SKP2",
+        "CNOT3",
+        "METTL14",
+        "METTL4",
+        "METTL3",
+        "KIAA1429",
+        "YTHDF1",
+        "ZC3H13"
+      ],
+      "concordant_up_genes": [
+        "UBA3",
+        "METTL21A"
+      ],
+      "not_significant_genes": [
+        "MFN2"
+      ],
+      "halo_down_tested_excl_tdp43_n": 6,
+      "halo_down_inverted_to_up_n": 0
+    },
+    "tdp43_7py2_8cg3_and_2c2l_rcsb_verified_metrics": {
+      "pdb_7py2_type_b_pmid34880495": {
+        "z_ordered_chains": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ],
+        "adjacent_ca344_repeat_a": 4.845,
+        "interior_rungs_d_a_even_exposed_sasa_a2": {
+          "SER342": [
+            36.19,
+            36.8
+          ],
+          "GLN344": [
+            36.28,
+            36.35
+          ],
+          "GLN346": [
+            63.81,
+            63.76
+          ]
+        },
+        "interior_rungs_d_a_odd_buried_sasa_a2": {
+          "GLN343": [
+            0.54,
+            0.54
+          ],
+          "ASN345": [
+            3.88,
+            4.43
+          ],
+          "SER347": [
+            0.54,
+            1.07
+          ]
+        }
+      },
+      "pdb_8cg3_type_a_pmid37532939": {
+        "z_ordered_chains": [
+          "A",
+          "U",
+          "B",
+          "C",
+          "D"
+        ],
+        "adjacent_ca344_repeat_a": 5.016,
+        "interior_rungs_b_c_even_buried_sasa_a2": {
+          "SER342": [
+            0.0,
+            0.0
+          ],
+          "GLN344": [
+            0.0,
+            0.0
+          ],
+          "GLN346": [
+            0.0,
+            0.0
+          ]
+        },
+        "interior_rungs_b_c_odd_exposed_sasa_a2": {
+          "GLN343": [
+            65.72,
+            66.26
+          ],
+          "ASN345": [
+            38.35,
+            38.35
+          ],
+          "SER347": [
+            55.89,
+            56.42
+          ]
+        }
+      },
+      "pdb_2c2l_mouse_stub1_pmid16307917": {
+        "mouse_arg176_glu173_min_salt_bridge_a": 2.733,
+        "human_stub1_numbering_offset": "+1 (mouse R176/E173 = human R175/E172)"
+      }
+    },
+    "assertions_passed": true
+  },
+  "contradictions_and_exclusions": [
+    "Guise 2024 single-motor-neuron proteomics (PMID:38183652) mmc7.xlsx Col A (Uniprot Acc. No.) is misaligned against Col B (Gene Name) in 2,237/2,238 rows (99.96%; lone match Q1KMD3=HNRNPUL2), shows global negative drift (1,812/2,238 = 80.97% r<0, median -0.3297), a 37.50% median CTL-to-NON detection drop, a +15.8 yr Table 1 age gap (71.3 vs 55.5 yr, p=0.00192; PMI matched 15.3 vs 15.7 h), and null unimputed WithinALS Spearman slopes on PSMC4/STUB1/USP14/HSP90AA1 (p=0.092-0.961), barring unadjusted mmc7 rank-mining.",
+    "Ruf 2026 TDP-43-low M1 excitatory nuclei (PMID:41803120, FANS_1..FANS_12 Batch==2 n=8 paired donors, +0.5 CPM) show nuclear elevation of UNC13A (+0.2014, p=0.0106, 7/8 up) and SYT7 (+0.2146, p=0.0127, 7/8 up) consistent with pre-NMD nuclear pre-mRNA retention (or transcriptional compensation) rather than cytoplasmic protein preservation (KCNQ2 -0.2392 p=0.00535, concordant with all-batch -0.2419 p=0.00746), while Ryan 2025 Table S1 (PMID:40970386) shows 11/14 (78.6%) Halo-TDP-43 Up boosters invert to Down on endogenous untagged IF microscopy (only UBA3 and METTL21A remain Up/Up).",
+    "Zeng 2025 (PMID:39747662) HDAC6 deacetylation of TRIM56 K110 to restrain cGAS-STING is strictly mouse-specific (human hTRIM56 carries non-acetylatable T110), leaving human glial HDAC6-cGAS polarity species-divergent and unproven despite Yadav 2023 spinal glial enrichment (HDAC6 Ast 4.49x & Mic 2.02x, CGAS Mic 17.02x vs MN) and Tian 2021 human NGN2 i3Neuron HDAC6 CRISPRi showing null survival (+AO +0.773 p=0.792, -AO +2.463 p=0.135) with lower CellRox ROS (-6.491, opposite to PSAP +3.264) and lower Lysotracker (-2.727). BAX inhibition (Pan 2025 PMID:41364765 eHAP discovery + axon validation; Shi 2026 CBI-3 PMID:42665659 human ALS iPSC-MN protection without human CNS PK) is bounded by SOD1-G93A mouse Bax-/- soma sparing and delayed onset without preventing eventual NMJ denervation (Gould 2006 PMID:16928866) and Bax/Bak-independent TDP-43 cytokines (Yu 2020 PMID:33031745). Runcaciguat (sGC activator) selectively activates GC-1 while acting as a competitive antagonist to other heme-independent activators at motor-neuron-dominant GC-2 (GUCY1A2 5.15x > GUCY1A1) without interfering with endogenous NO (Stomberg 2025 PMID:40147578; dual activators BAY 60-2770/BI 703704 exist), holding sGC/PKG1-STUB1-PDE9A off-portfolio across sGC stimulator PRIZM (non-safety efficacy OLE termination) and activator NEON-NPDR comparators alongside cardiomyocyte (Ranek 2020, Lee 2015) and rodent cerebellar Purkinje (Hao 2025) vs human spinal MN lineage mismatch.",
+    "Cryo-EM TDP-43 fibril structures PDB 7PY2 (Type B, Arseni 2022 PMID:34880495) and PDB 8CG3 (Type A, Arseni 2023 PMID:37532939) invert sidechain solvent exposure by 180 degrees across residues 342-347, prohibiting cross-strain ligand extrapolation, while Guo 2026 (PMID:42234776) total KCNQ2 shRNA knockdown hypoexcitability in NGN2 cortical iNeurons diverges by perturbation/assay from Joseph 2025 (PMID:41174170) dominant-negative KCNQ2-DeltaE5 hyperexcitability in cortical and spinal iPSC neurons."
+  ]
+}
