@@ -1,0 +1,363 @@
+{
+  "PMID:16618812": {
+    "pmid": "16618812",
+    "doi": "10.1083/jcb.200511055",
+    "pmcid": "PMC2063817",
+    "title": "JNK1 phosphorylation of SCG10 determines microtubule dynamics and axodendritic length.",
+    "first_author": "Tararuk T",
+    "senior_author": "Coffey ET",
+    "journal": "J Cell Biol",
+    "pubdate": "2006 Apr 24",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "J Cell Biol. 2006 Jun 5;173(5):821"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:23188802": {
+    "pmid": "23188802",
+    "doi": "10.1073/pnas.1216204109",
+    "pmcid": "PMC3535671",
+    "title": "SCG10 is a JNK target in the axonal degeneration pathway.",
+    "first_author": "Shin JE",
+    "senior_author": "DiAntonio A",
+    "journal": "Proc Natl Acad Sci U S A",
+    "pubdate": "2012 Dec 26",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:28334607": {
+    "pmid": "28334607",
+    "doi": "10.1016/j.neuron.2017.02.022",
+    "pmcid": "PMC6284238",
+    "title": "The SARM1 Toll/Interleukin-1 Receptor Domain Possesses Intrinsic NAD+ Cleavage Activity that Promotes Pathological Axonal Degeneration.",
+    "first_author": "Essuman K",
+    "senior_author": "Milbrandt J",
+    "journal": "Neuron",
+    "pubdate": "2017 Mar 22",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29191878": {
+    "pmid": "29191878",
+    "doi": "10.1126/science.aan4368",
+    "pmcid": "PMC6542668",
+    "title": "The target landscape of clinical kinase drugs.",
+    "first_author": "Klaeger S",
+    "senior_author": "Kuster B",
+    "journal": "Science",
+    "pubdate": "2017 Dec 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30333228": {
+    "pmid": "30333228",
+    "doi": "10.1074/jbc.RA118.004578",
+    "pmcid": "PMC6295714",
+    "title": "c-Jun N-terminal kinase (JNK)-mediated phosphorylation of SARM1 regulates NAD+ cleavage activity to inhibit mitochondrial respiration.",
+    "first_author": "Murata H",
+    "senior_author": "Sakaguchi M",
+    "journal": "J Biol Chem",
+    "pubdate": "2018 Dec 07",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31104773": {
+    "pmid": "31104773",
+    "doi": "10.1016/j.ajhg.2019.04.001",
+    "pmcid": "PMC6556875",
+    "title": "A Recurrent Missense Variant in AP2M1 Impairs Clathrin-Mediated Endocytosis and Causes Developmental and Epileptic Encephalopathy.",
+    "first_author": "Helbig I",
+    "senior_author": "Weber YG",
+    "journal": "Am J Hum Genet",
+    "pubdate": "2019 Jun 06",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31439792": {
+    "pmid": "31439792",
+    "doi": "10.1126/science.aax1911",
+    "pmcid": "",
+    "title": "NAD+ cleavage activity by animal and plant TIR domains in cell death pathways.",
+    "first_author": "Horsefield S",
+    "senior_author": "Kobe B",
+    "journal": "Science",
+    "pubdate": "2019 Aug 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32473600": {
+    "pmid": "32473600",
+    "doi": "10.15252/emmm.202012697",
+    "pmcid": "PMC7300657",
+    "title": "Mechanism of baricitinib supports artificial intelligence-predicted testing in COVID-19 patients.",
+    "first_author": "Stebbing J",
+    "senior_author": "Corbellino M",
+    "journal": "EMBO Mol Med",
+    "pubdate": "2020 Aug 07",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34468012": {
+    "pmid": "34468012",
+    "doi": "10.3892/ijmm.2021.5028",
+    "pmcid": "PMC8416139",
+    "title": "Targeted disruption of GAK stagnates autophagic flux by disturbing lysosomal dynamics.",
+    "first_author": "Miyazaki M",
+    "senior_author": "Miyazawa K",
+    "journal": "Int J Mol Med",
+    "pubdate": "2021 Oct",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34671015": {
+    "pmid": "34671015",
+    "doi": "10.1038/s41467-021-26331-7",
+    "pmcid": "PMC8528926",
+    "title": "GAK and PRKCD are positive regulators of PRKN-independent mitophagy.",
+    "first_author": "Munson MJ",
+    "senior_author": "Simonsen A",
+    "journal": "Nat Commun",
+    "pubdate": "2021 Oct 20",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37187216": {
+    "pmid": "37187216",
+    "doi": "10.1016/j.cellsig.2023.110717",
+    "pmcid": "",
+    "title": "STAT1/3 signaling suppresses axon degeneration and neuronal cell death through regulation of NAD+-biosynthetic and consuming enzymes.",
+    "first_author": "Murata H",
+    "senior_author": "Sakaguchi M",
+    "journal": "Cell Signal",
+    "pubdate": "2023 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38314348": {
+    "pmid": "38314348",
+    "doi": "10.3389/fncel.2023.1327361",
+    "pmcid": "PMC10834640",
+    "title": "Analyzing the ER stress response in ALS patient derived motor neurons identifies druggable neuroprotective targets.",
+    "first_author": "Watts ME",
+    "senior_author": "Rubin LL",
+    "journal": "Front Cell Neurosci",
+    "pubdate": "2023",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38340717": {
+    "pmid": "38340717",
+    "doi": "10.1016/j.molcel.2024.01.016",
+    "pmcid": "PMC11062084",
+    "title": "The HRI branch of the integrated stress response selectively triggers mitophagy.",
+    "first_author": "Chakrabarty Y",
+    "senior_author": "Chan DC",
+    "journal": "Mol Cell",
+    "pubdate": "2024 Mar 21",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40140908": {
+    "pmid": "40140908",
+    "doi": "10.1186/s40478-025-01977-2",
+    "pmcid": "PMC11948778",
+    "title": "C9ORF72 poly-PR disrupts expression of ALS/FTD-implicated STMN2 through SRSF7.",
+    "first_author": "Wang KS",
+    "senior_author": "Mordes DA",
+    "journal": "Acta Neuropathol Commun",
+    "pubdate": "2025 Mar 26",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40344059": {
+    "pmid": "40344059",
+    "doi": "10.1126/sciadv.adn2528",
+    "pmcid": "PMC12063660",
+    "title": "Kinome screening identifies integrated stress response kinase EIF2AK1/HRI as a negative regulator of PINK1 mitophagy signaling.",
+    "first_author": "Singh PK",
+    "senior_author": "Muqit MMK",
+    "journal": "Sci Adv",
+    "pubdate": "2025 May 09",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41980068": {
+    "pmid": "41980068",
+    "doi": "10.1126/scisignal.adx6752",
+    "pmcid": "PMC7619598",
+    "title": "Brain-derived neurotrophic factor coordinates neuron-intrinsic programs to enhance axonal regeneration in human motor neurons.",
+    "first_author": "Vargas JNS",
+    "senior_author": "Schiavo G",
+    "journal": "Sci Signal",
+    "pubdate": "2026 Apr 14",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42149668": {
+    "pmid": "42149668",
+    "doi": "10.1681/ASN.0000001130",
+    "pmcid": "PMC13742993",
+    "title": "Loss of Cyclin G-Associated Kinase Leads to Lysosome Dysfunction and Immune Modulation in Podocytes.",
+    "first_author": "Bunda P",
+    "senior_author": "Ishibe S",
+    "journal": "J Am Soc Nephrol",
+    "pubdate": "2026 Nov 01",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:43138301": {
+    "pmid": "43138301",
+    "doi": "10.1126/sciadv.aej0510",
+    "pmcid": "PMC13837835",
+    "title": "Subcellularly compartmentalized tau tubulin kinase signaling at the axon initial segment.",
+    "first_author": "Anderson AP",
+    "senior_author": "Gao Y",
+    "journal": "Sci Adv",
+    "pubdate": "2026 Dec 04",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26853940": {
+    "pmid": "26853940",
+    "doi": "10.1016/j.str.2015.12.015",
+    "pmcid": "PMC4780864",
+    "title": "Family-wide Structural Analysis of Human Numb-Associated Protein Kinases.",
+    "first_author": "Sorrell FJ",
+    "senior_author": "Knapp S",
+    "journal": "Structure",
+    "pubdate": "2016 Mar 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

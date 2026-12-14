@@ -19,7 +19,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Pan-Essentiality & Three-Way Locus Impasse", "SCFD1 is pan-essential in DepMap (Chronos=-1.26) and post-mitotic i3Neurons (-10.26), while Wingo pQTLs, Bryois G2E3 (PP.H4=0.91), and Hop ARHGAP5 (p=0.0011) keep the causal gene unresolved."),
-            ("G2E3 Alu Off-Targets, ALE Boundaries & Proteomics Ceiling", "G2E3 cryptic windows map inside an Alu/SINE repeat (375 spliced 0-mm hits), bulk NYGC detection is 0.54%, and protein is undetected across 6 shotgun proteomes. Terminal-ALE CE152 escapes NMD (Sinha 2025 preprint 38.3% to 30.6%), so isoform-blind aggregate RNA (+0.282, adjusted p=0.0193) and low-depth Ribo-seq (baseMean=9.67, adjusted p=0.818) leave full-length loss unproven."),
+            ("G2E3 Alu Off-Targets, ALE Boundaries & Proteomics Ceiling", "G2E3 cryptic windows map inside an Alu/SINE repeat (375 spliced 0-mm hits), bulk NYGC detection is 0.54%, and protein is undetected across 6 shotgun proteomes. Zero full-length GENCODE v46 G2E3 coding transcripts bypass Intron 1, yet inclusion drops from 38.3% to 3.2% under TDP-43+XRN1+UPF1 triple knockdown versus 30.6% under UPF1/SMG6 (preprints PMID:40667039; PMID:40672339). Isoform-blind bulk RNA (+0.282, adj. p=0.0193), 1.94x-2.02x TARDBP knockdown-depth confounding under NMD inhibition, and low-depth Ribo-seq (baseMean=9.67, adj. p=0.818) leave full-length G2E3 loss unproven."),
         ],
         "next_short": "Run bidirectional CRISPRi/CRISPRa and allele-specific prime-editing dissection of SCFD1 versus G2E3 across paired EUR/AFR-phased human iPSC-MNs and iMGLs before any chemistry or non-Alu SSO work.",
     },
@@ -40,7 +40,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Recessive Ciliopathy & p.V58L Hyper-Stabilization", "Biallelic CFAP410 loss causes retinal/skeletal ciliopathies (PMID:39516462), while p.V58L shows SCF-FBXO3-resistant NEK1 hyper-stabilization risk (PMID:32891887) requiring graded overexpression titration."),
-            ("Unproven Sporadic Single-MN Protein Loss", "Bulk NYGC RNA loss may reflect neuronal attrition, and acute TDP-43 CRISPRi readouts are null (p=0.18-0.82; PMID:40970386), leaving sporadic single-MN protein stoichiometry unconfirmed."),
+            ("Unproven Sporadic Single-MN Protein & Phosphosite Bounds", "Bulk NYGC RNA loss may reflect neuronal attrition, and acute TDP-43 CRISPRi readouts are null (p=0.18-0.82; PMID:40970386). Vargas 2026 detects basal CFAP410 S177 in human i3 LMNs (PMID:41980068), Agarwal 2026 NEK1 S14A/T156A/S418A mutants retain the CFAP410 shift (PMID:42947405), and flat basal Smeyers RB1CC1 S222 leaves TBK1 S201 unproven (PMID:41171761)."),
         ],
         "next_short": "Run a graded ssAAV-CFAP410 titration (0.5x to 5x) across p.V58L, pLoF, and sporadic human iPSC-MNs measuring cilia, gamma-H2AX repair, NEK1 levels, and single-MN spinal protein.",
     },
@@ -62,7 +62,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Glial IFN-I Hazard, IFNAR Loss & HIMALAYA RIPK1i Futility", "Uncontrolled TBK1 risks lethal cGAS-STING/IRF3/IFN-I inflammation amid glial induction (NYGC bulk +0.20 to +0.43 log2FC; GSE287257 8 ALS vs 4 Ctrl astrocytes beta=+0.351, p=0.00156). ALS spinal MNs also downregulate IFNAR (Sakai 2026 PMID:42834122; PDB 6NT9 human TBK1 D135N + chicken STING), colliding with EALS-019 and EALS-053. Downstream oral RIPK1 inhibition (SAR443820) failed unstratified Phase 2 HIMALAYA (NCT05237284, PMID:42716044, N=305, p=0.529) with serious liver toxicity (5/202 vs 0/102 placebo)."),
-            ("Unproven Sporadic Motor-Neuron Protein & ssAAV Sizing", "Direct sporadic non-C9 ALS motor-neuron TBK1 protein is unmeasured or undetected across Guise single-MN nanoPOTS, Trautwig CSF DIA/TMT, and PXD062419 native CSF peptidomics. Non-sALS FTD proteomics are also weak (Spillman C9-FTD synaptosomes padj=0.212; Miedema FTLD-TDP-C not differentially abundant), and the 2,187-bp coding sequence exceeds scAAV limits."),
+            ("Unproven Sporadic Protein, Basal Phospho & Multiome Bounds", "Direct sporadic ALS motor-neuron TBK1 protein and open human postmortem ALS phosphoproteomes remain unmeasured, and the 2,187-bp CDS exceeds scAAV limits. Basal Smeyers TBK1-KO iNeurons show flat RB1CC1 S222 (-0.08) and sub-FDR AMPK RIPK1 pS416 (murine pS415; q=0.418; PMID:41171761; PMID:37384704). Watts 2023 detects RB1CC1 S222 (PMID:38314348), Vargas 2026 detects PRKD2 S710 (PMID:41980068), and bank-confounded Barretto preprint lumbar multiomes yield 0 FDR regulons (Fisher p=0.0045)."),
         ],
         "next_short": "Run graded neuron-restricted ssAAV-TBK1 titration (0.5x to 2x, excluding glia) in TBK1-LoF and sporadic TDP-43-stressed human iPSC-MNs with and without IFNAR blockade, and directly measure sporadic ALS spinal motor-neuron TBK1 protein.",
     },
@@ -83,7 +83,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Essentiality & Membrane-Repair Liability", "CHMP7 is strongly constrained (DepMap Chronos -0.66; human neuron CRISPRi -3.56 to -4.29) and required for cortical SATB2-LEMD2 transcription (PMID:41744617) and telomere maintenance. Poch 2026 (MBoC, PMID:42418712) HeLa KO shows -47.3% relative cell count (3.75th pct; marginal Plate Z'=0.39) vs SUN1 (+21.8% above baseline)."),
-            ("CHMP2B Autophagy & Bulk Null Boundaries", "Wild-type CHMP2B is essential for autophagosome maturation and ANXA11-dependent membrane repair (PMID:42349418), while flat bulk/DIA abundance reflects subcellular mislocalization rather than total levels."),
+            ("CHMP2B Autophagy, Bulk Nulls & GSE254209 Quarantine", "Wild-type CHMP2B is essential for autophagosome maturation and ANXA11-dependent membrane repair (PMID:42349418), while flat bulk/DIA abundance reflects subcellular mislocalization rather than total levels. Separately, public GSE254209 CHMP7 eCLIP Control IPs contain 83.8-87.0% 45S rDNA with a lineage-sex mismatch (PMID:39486415), quarantining 11/11 public ALS-minus-Control intron comparisons."),
         ],
         "next_short": "Run a chronic (>=8-week) head-to-head test in mature sALS/C9 iPSC-MNs comparing selective SUN1-CHMP7 import blockade against <=35-50% 3'-UTR partial knockdown on NUP rescue, autophagy, and SATB2-LEMD2.",
     },
@@ -355,11 +355,11 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "proves_bullets": [
             ("Spinal Glial Elevation, LoF Tolerance & Structures", "Covariate-adjusted NYGC spinal ALS-Glia elevates CGAS (+0.478, adj. p=1.69e-6) on a LoF-tolerant gene (gnomAD v4.1.1 LOEUF 1.231, 0 common pocket SNPs) with 1.25-2.41 Å crystal structures (PDB 9MDC, 9C8T, 6MJW)."),
-            ("Preclinical TDP-43/C9 Rescue Precedents", "TDP-43 mtDNA-cGAS-STING signaling (PMID:33031745) and mouse-active brain-penetrant tool TDI-6570 (PMID:41809005, preprint) rescued TDP-43 Q331K splicing and microglia-MN co-cultures."),
+            ("Preclinical TDP-43/C9 Rescue Precedents", "TDP-43 mtDNA-cGAS-STING signaling (PMID:33031745) pairs with species-split cGAS tools: mouse-selective TDI-6570 rescued TDP-43 Q331K mice and human-selective SS-1386 rescued human iPSC microglia-MN co-cultures (Liu 2026 preprint, PMID:41809005)."),
         ],
         "disproves_bullets": [
             ("Microgliosis Confounding & C9-Negative Attenuation", "C9orf72-negative sporadic ALS cord attenuates to adj. p=0.091 while TDP-43-negative SOD1 cord rises raw (+0.363), showing bulk mRNA tracks microgliosis without proving 2'3'-cGAMP synthesis; IFI16 stays elevated."),
-            ("Pocket Divergence, Poor CNS Medchem & Antiviral Risk", "4/15 human-mouse pocket residues diverge (G150 drops 192x in cells), VENT-03 and XL-3156 fail CNS medchem, Cpd 36 carries an indole-alkyl PAINS alert and 0 brain Kp,uu, and cGAS loss raises HSV-1 vulnerability."),
+            ("Pocket Divergence, Assay-Stratified SAR & Medchem Bounds", "Four of 15 human-mouse pocket residues diverge (PMID:40121343), VENT-03 and XL-3156 fail CNS medchem, and Cpd 36 (32 nM biochemical vs 60 nM THP-1; PMID:39691514) carries a PAINS alert with zero brain Kp,uu. Assay-stratified SAR aligns G140 (14 nM) with G150 (10.2 nM, 1.37x enzymatic ratio; PMID:31113940) and Lilly WO2024137752A1 (2-8 nM, 0 THP-1 IC50s; editorial Patent Highlight PMID:39291029). Modeled dosing requires <=1-2 nM potency and CYP1A2 Ki,u >20 uM for riluzole."),
         ],
         "next_short": "Measure endogenous 2'3'-cGAMP by LC-MS/MS in C9-negative sALS cords and compare human-active cGAS inhibition against IFI16 knockdown on neuronal TBK1-PSMB8 TDP-43 turnover and NHP Kp,uu >= 0.30.",
     },
@@ -506,7 +506,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Platform Discordance & Canonical NEFL Failure", "Overlapping Emory MS2-TMTpro (p=0.575/0.724), Dellar Oxford DIA (p=0.806/0.689), and Dergai SomaScan (adj. p=0.47-0.88) are null, while Emory DIA fails canonical NEFL and drops in non-TDP-43 SOD1."),
-            ("Non-Catalytic Scaffold, Cardiac Risk & Permutation Drift", "PDB 1XFD lacks a catalytic serine (Asp712), cardiac Purkinje idiopathic ventricular fibrillation risk bars targeting (PMID:23532596), and NEALS longitudinal slope attenuates in full n=54 permutation (p=0.094)."),
+            ("Non-Catalytic Scaffold, Cardiac Risk & Fluid Confounders", "PDB 1XFD lacks a catalytic serine (Asp712), cardiac Purkinje idiopathic ventricular fibrillation risk bars targeting (PMID:23532596), and NEALS longitudinal slope attenuates in full n=54 permutation (p=0.094). Native CSF peptidomics is null (p=0.803; PMID:40681694), and plasma bridging faces APOE e4 genotype confounding (AUC 0.98; PMID:43159808) plus Olink neuromuscular-mimic and low-prevalence precision limits (PMID:40830661)."),
         ],
         "next_short": "Run heavy-isotope AQUA PRM-MS bridging on 8 non-glycosylated ectodomain peptides to resolve Emory DIA vs. TMT discordance; demote from Candidate Biomarker if sporadic ALS fails separation.",
     },
@@ -527,7 +527,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Zero UK Replication, Missing NEALS & Null TMT/SomaScan", "DPP10 is 0 of 3 across UK AMBRoSIA/Oxford CSF cohorts (p=0.12-0.90), undetected in NEALS PXD035026, null in overlapping Emory TMTpro (p=0.649/0.991), and null in Dergai SomaScan (adj. p=0.94-0.99)."),
-            ("Non-Catalytic Sequence & Tight LoF Constraint", "Canonical Q8N608 substitutes Ser with Gly651 (non-catalytic) and carries strict LoF intolerance (pLI 1.000, LOEUF 0.365), confining DPP10 to a companion biomarker stop-rule watch."),
+            ("Non-Catalytic Sequence, LoF Constraint & Fluid Confounders", "Canonical Q8N608 substitutes Ser with Gly651 (non-catalytic) and carries strict LoF intolerance (pLI 1.000, LOEUF 0.365), confining DPP10 to a companion biomarker stop-rule watch. Native CSF peptidomics is null (p=0.210; PMID:40681694), and any plasma bridging requires APOE e4 genotype sensitivity checks (PMID:43159808) alongside Olink neuromuscular-mimic and low-prevalence precision guards (PMID:40830661)."),
         ],
         "next_short": "Co-quantify CSF DPP10 with DPP6 via heavy-isotope AQUA PRM-MS in balanced longitudinal ALS versus mimic cohorts; demote from Candidate Biomarker if sporadic ALS fails separation.",
     },
@@ -548,7 +548,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Pan-Essentiality & Failed Upstream ROCK Trials", "DepMap Chronos (-1.35) and LoF constraint (gnomAD v4.1.1 pLI 0.993, LOEUF 0.387) bar CFL1 inhibition, while upstream ROCK inhibitor fasudil failed Phase 2a ROCK-ALS (PMID:39424560)."),
-            ("Lysis Sensitivity, PD Plasma EV Overlap & Platform Discordance", "Dergai SomaScan CSF (adj. p=0.19-0.77) and NEALS PXD035026 (p=0.322) are null, Bellvitge 1-peptide inverts (-3.35), and Oxford Dellar 2024 paralog-ambiguous CFL1;CFL2 tracks cytosolic lysis (rho=+0.685). Chandran 2026 (Ann Neurol, PMID:42677823) reported plasma EV (L1CAM+-enriched) CFL1 elevates specifically in Parkinson's disease (AUC 0.87 vs controls, 0.914 vs PSP; distinct matrix from total CSF PRM-MS), mandating a PD/synucleinopathy counter-screen."),
+            ("Lysis Sensitivity, PD Plasma EV Overlap & Fluid Confounders", "Dergai SomaScan CSF (adj. p=0.19-0.77) and NEALS PXD035026 (p=0.322) are null, Bellvitge 1-peptide inverts (-3.35), and Oxford Dellar 2024 paralog-ambiguous CFL1;CFL2 tracks cytosolic lysis (rho=+0.685). Chandran 2026 (Ann Neurol, PMID:42677823) reported total plasma EV-CFL1 elevates specifically in Parkinson's disease (AUC 0.87 vs controls, 0.914 vs PSP; with L1CAM+ EV enrichment reported separately; distinct matrix from CSF PRM-MS), mandating a PD/synucleinopathy counter-screen. Native CSF peptidomics is null (p=0.695; PMID:40681694), and plasma bridging additionally requires APOE e4 genotype checks (PMID:43159808) plus Olink mimic and base-rate precision guards (PMID:40830661)."),
         ],
         "next_short": "Enforce atraumatic-LP erythrocyte/platelet QC (HBB/CA1/PRDX2/PF4) and run phosphatase-stabilized pSer3-CFL1 versus total CFL1 AQUA PRM-MS with a Parkinson's/synucleinopathy counter-screen (PMID:42677823) testing incremental variance beyond NfL and pNfH.",
     },

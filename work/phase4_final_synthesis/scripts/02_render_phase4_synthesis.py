@@ -329,16 +329,19 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.2 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.3 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.2 ALS kinome CRISPR/drug/exome bounds, KCNQ2 Exon-17 "
-            f"APA/CK2 AIS guardrails, and unbiased Smeyers 2025 phosphoproteome calibration with a Section 4 AlphaFold "
-            f"Kinome CC BY-NC 4.0 notice in LICENSE-DATA.md (UPD-2026-12-14-05/06, RUN-P4-031) alongside v2.12.1 EU "
-            f"CTIS UNITE-ALS hepatic halt tracking, clinical/genetic/assay attribution precision, dynamic RUN-P4-029/030 "
-            f"verification, JS/Python biophysical model parity, and Dec 2026 plasma proteomics Living Watch. Integrates "
+            f"Living Research Log entries, incorporating v2.12.3 SARM1 17q11.2 cortical pQTL paradox dissection, "
+            f"Baricitinib 2,500 nM polypharmacology decoupling with pilavapadin CNS safety bounds, and 5-cohort human "
+            f"ALS/MN phosphoproteome auditing (UPD-2026-12-14-07/08/09, RUN-P4-032; synced EALS-030, EALS-002, and "
+            f"EALS-019) alongside v2.12.2 ALS kinome CRISPR/drug/exome bounds, KCNQ2 Exon-17 APA/CK2 AIS guardrails, "
+            f"and unbiased Smeyers 2025 phosphoproteome calibration with a Section 4 AlphaFold Kinome CC BY-NC 4.0 "
+            f"notice in LICENSE-DATA.md (UPD-2026-12-14-05/06, RUN-P4-031) and v2.12.1 EU CTIS UNITE-ALS hepatic halt "
+            f"tracking, clinical/genetic/assay attribution precision, dynamic verification, JS/Python biophysical parity, "
+            f"and Dec 2026 plasma proteomics Living Watch. Integrates "
             f"{_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 unexpected "
             f"retractions; 1 flagged historical comparator PMID:28388050; {len(trials_rows) + len(js_intl_trials)} total "
             f"studies including {len(js_intl_trials)} international trials), {len(stat_rows)}/{len(stat_rows)} 64-character "
@@ -450,17 +453,25 @@ def main() -> None:
     assert sum(ds_tier_counts) == len(ds_rows) and all(c > 0 for c in ds_tier_counts), (
         f"Unexpected redistribution_tier counts {ds_tier_counts} vs {len(ds_rows)} datasets!"
     )
+    upd_counts = {
+        r["id"]: sum(
+            1
+            for u in js_updates
+            if r["id"] in u["ids"] or any(x.startswith(r["id"] + ".") for x in u["ids"])
+        )
+        for r in js_port
+    }
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
-            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
-            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_living=len(js_updates))
+            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts)
+            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
     html_fp.write_text(html_text, encoding="utf-8", newline="\n")
-    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts)
-    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_living=len(js_updates))
+    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts)
+    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=run_cols, lineterminator="\r\n")

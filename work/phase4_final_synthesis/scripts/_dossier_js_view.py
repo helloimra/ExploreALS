@@ -1321,10 +1321,11 @@ function renderDossierMain(){
   const w = DATA_MONOGRAPHS[r.id];
   const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
   const candUpds = (isFullExplorer && typeof DATA_UPDATES !== 'undefined') ? DATA_UPDATES.filter(u => u.ids.includes(r.id) || u.ids.some(x => x.startsWith(r.id + '.'))) : [];
+  const standUpdCnt = (!isFullExplorer && typeof DATA_UPDATES_COUNT !== 'undefined' && DATA_UPDATES_COUNT[r.id]) ? Number(DATA_UPDATES_COUNT[r.id]) : 0;
   const updPill = candUpds.length
     ? `<button type="button" data-jump-updates="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs cursor-pointer" title="View living research updates and revisions for ${esc(r.id)}">&#8634; ${candUpds.length} Update${candUpds.length>1?'s':''} &rarr;</button>`
     : ((!isFullExplorer && typeof location !== 'undefined' && location.protocol !== 'about:')
-      ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#updates/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs" title="View living research updates for ${esc(r.id)}">&#8634; Living Log &nearr;</a>`
+      ? `<a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#updates/${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs" title="View living research updates for ${esc(r.id)}">${standUpdCnt > 0 ? `&#8634; ${standUpdCnt} Update${standUpdCnt>1?'s':''} &nearr;` : '&#8634; Living Log &nearr;'}</a>`
       : '');
   const candTrials = (isFullExplorer && typeof getAllTrials === 'function') ? getAllTrials().filter(t => t.eals && t.eals !== 'NONE' && t.eals.split(';').includes(r.id)) : [];
   const trialsPill = candTrials.length

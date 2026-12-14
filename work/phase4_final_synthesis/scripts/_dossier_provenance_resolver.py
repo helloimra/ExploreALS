@@ -46,7 +46,7 @@ DS_LABELS: dict[str, tuple[str, list[str]]] = {
     "DS_PDB_TBK1": ("RCSB PDB TBK1 Structures (PDB 5EOA, PDB 6NT9, PDB 6RSU)", ["PMID:27620379", "PMID:30842653", "PMID:31859507"]),
     "DS_ZENODO_17467446": ("Zenodo 17467446 Brain 3D Hi-C Loops", ["DOI:10.5281/zenodo.17467446"]),
     "DS_ZENODO_22701437": ("Zenodo 22701437 C9orf72 R-Loop DRIP-seq", ["DOI:10.5281/zenodo.22701437"]),
-    "DS_PXD043641_KONIG": ("Konig et al. 2026 CRISPRi / Proteomics", ["PMID:41832177", "PXD043641"]),
+    "DS_PXD043641_KONIG": ("Konig et al. 2026 Cas9 CRISPRko / Proteomics", ["PMID:41832177", "PXD043641"]),
     "DS_PXD058981_SCIALO": ("Scialo et al. 2025 Seeded TDP-43 DIA", ["PMID:40157355", "PXD058981"]),
     "DS_PXD061429_COX": ("Cox et al. 2025 BA9 Aggregate Pulldown", ["PMID:40985163", "PXD061429"]),
     "DS_PXD054548_NEURITE": ("Neurite tSILAC/QUANCAT Proteomics", ["PMID:40737092", "PXD054548"]),

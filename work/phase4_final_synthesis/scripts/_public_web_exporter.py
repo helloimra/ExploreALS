@@ -24,7 +24,7 @@ TAILWIND_LIKE_RE = re.compile(
     r")$"
 )
 
-def _build_theme_head_init(n_port: int = 58, n_cis: int = 35, n_trials_total: int = 274, description: str | None = None) -> str:
+def _build_theme_head_init(n_port: int = 58, n_cis: int = 35, n_trials_total: int = 277, description: str | None = None) -> str:
     desc_val = _html.escape(
         description
         if description
@@ -413,7 +413,7 @@ GITHUB_README_MD = """# ExploreALS v2.12: Unified ALS Therapeutic & Genetic Targ
 - **58 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-058`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
 - **18 subunit and selectivity dissections** (`EALS-014.1`–`EALS-023.6`) decomposing 5 multi-gene loci and protein complexes (`EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`).
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
-- **249 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 249-NCT ClinicalTrials.gov ledger, 274 verified studies total).
+- **252 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 252-NCT ClinicalTrials.gov ledger, 277 verified studies total).
 
 **Evidence base:** `65` SHA-256-locked core replication datasets and reference maps (`63` external accessions plus `2` bundled reference maps: `44` open/redistributable Tier A, `19` direct publisher/GEO/PRIDE Tier B, and `2` registered-access Synapse Tier C), spanning `37` human tissue/CSF/iPSC/in-vitro cohort and assay files, `21` 3D structure entries, and `7` genome/feature/constraint references from published tables and counts with zero new wet-lab data. These are supplemented by external 2025–2026 validation cohorts cross-checked in the `120`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)), resolving into **`19` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
 - **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022, Bryce-Smith 2025, 9-Region QTL Zenodo 2026, `GSE315972` BA46 Iso-Seq, `GSE116622` Conlon cerebellum, Zhou 2026 `PMID:41986690`, `GSE313918` spatial, and `GSE308462` CSF/CNS RNA reconciliation) · Pineda 2024 BA4/BA9 snRNA-seq (+ Liao 2026 cortical reanalysis) · Edinburgh `GSE290359` snRNA-seq & `GSE313918` BA44/BA46 Visium spatial (incl. Zenodo 18370646 multi-center M1 multiome link) · NIH cervical spinal cord snRNA (`GSE287257` Zelic 2025 + Liao 2026 spinal reanalysis) · Barretto lumbar spinal cord and motor cortex multiome plus spatial Visium (`GSE330130` & `GSE330224`, 22 shared donors) · Yadav 2023 healthy adult spinal cord snRNA atlas (`GSE190442`) & Black 2023 lumbar cord TMT proteomics (`PXD031964`) · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
@@ -493,12 +493,25 @@ def collect_all_utility_tokens(blobs: list[str]) -> set[str]:
 from _public_taxonomy import MONOGRAPH_SHORT_LABELS
 
 
-def render_github_readme(port_rows: list[dict[str, str]] | None = None, n_living: int | None = None) -> str:
+def render_github_readme(
+    port_rows: list[dict[str, str]] | None = None,
+    n_living: int | None = None,
+    n_trials_ctgov: int | None = None,
+    n_trials_total: int | None = None,
+) -> str:
     base_readme = (
         re.sub(r"`\d+`-entry Living Research Log", f"`{n_living}`-entry Living Research Log", GITHUB_README_MD, count=1)
         if n_living is not None
         else GITHUB_README_MD
     )
+    if n_trials_ctgov is not None and n_trials_total is not None:
+        n_intl = n_trials_total - n_trials_ctgov
+        base_readme = re.sub(
+            r"\*\*\d+ verified ClinicalTrials\.gov records\*\* \(\[`clinical_trials_ledger\.csv`\]\(registries/clinical_trials_ledger\.csv\)\) synchronized to ClinicalTrials\.gov v2 as of Dec 2026 \(plus \d+ international trials tracked outside the \d+-NCT ClinicalTrials\.gov ledger, \d+ verified studies total\)\.",
+            f"**{n_trials_ctgov} verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus {n_intl} international trials tracked outside the {n_trials_ctgov}-NCT ClinicalTrials.gov ledger, {n_trials_total} verified studies total).",
+            base_readme,
+            count=1,
+        )
     if not port_rows:
         return base_readme
     by_tier: dict[str, list[dict[str, str]]] = {}
@@ -561,7 +574,8 @@ def export_public_web_bundle(
     sha_stamp: str = "",
     port_rows: list[dict[str, str]] | None = None,
     n_cis: int = 35,
-    n_trials_total: int = 274,
+    n_trials_total: int = 277,
+    n_trials_ctgov: int | None = None,
     n_living: int | None = None,
 ) -> list[Path]:
     docs_dir = repo_dir / "docs"
@@ -609,7 +623,12 @@ def export_public_web_bundle(
     assert "gstatic.com" not in pub_index and "onclick=" not in pub_index.lower() and "wiki" not in pub_index.lower()
     emdash_re = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
     assert not emdash_re.search(pub_index), "Em-dash leaked in public docs/index.html"
-    readme_txt = render_github_readme(port_rows, n_living=n_living)
+    readme_txt = render_github_readme(
+        port_rows,
+        n_living=n_living,
+        n_trials_ctgov=n_trials_ctgov,
+        n_trials_total=n_trials_total,
+    )
     assert not emdash_re.search(readme_txt), "Em-dash leaked in public README.md"
     idx_fp = docs_dir / "index.html"
     idx_fp.write_text(pub_index, encoding="utf-8", newline="\n")
@@ -627,10 +646,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.12.2 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.12.3 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.12.2 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.12.3 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

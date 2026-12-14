@@ -1,0 +1,166 @@
+{
+  "analysis_run_id": "RUN-P4-032",
+  "release_version": "2.12.3",
+  "generated_utc": "2026-12-14T19:30:10Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "n_components_computed": 5,
+  "n_components_total": 5,
+  "component_verification": {
+    "citation_lock_trials_and_sanitization": {
+      "status": "COMPUTED",
+      "schema_version": "2.12.3",
+      "n_pmids_locked": 1054,
+      "n_dois_locked": 924,
+      "n_ncts_locked": 252,
+      "v2123_19_pmids_and_3_ncts_verified": true,
+      "pilavapadin_trials_ledger_252_bijection_ok": true,
+      "sanitization_selftest_passed": true,
+      "assertions_passed": true
+    },
+    "sarm1_gencode_v46_k641_e642_and_17q11_lock": {
+      "status": "COMPUTED",
+      "mane_transcript": "ENST00000585482.6",
+      "strand": "+",
+      "n_exons": 9,
+      "exon7_1based_closed": "chr17:28388350-28388539(+)",
+      "exon8_1based_closed": "chr17:28395905-28396026(+)",
+      "intron7_1based_closed": "chr17:28388540-28395904(+)",
+      "cds_bp_through_exon7": 1923,
+      "codon_phase_exon7_end": 0,
+      "aa_boundary_exon7_exon8": "K641|E642",
+      "total_cds_bp": 2172,
+      "protein_aa_len": 724,
+      "retained_intron_ENST00000585453_n_exons": 6,
+      "retained_intron_ENST00000585453_cds_bp": 0,
+      "chr17q11_2_gene_spans_verified": 7,
+      "sarm1_slc46a1_3utr_antisense_overlap_bp": 9408,
+      "input_sha256": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+      "assertions_passed": true
+    },
+    "bye2026_table3_table9_table12_censoring_audit": {
+      "status": "COMPUTED",
+      "baricitinib_rank_107": 2,
+      "baricitinib_mean_paired_days": 3.7742,
+      "baricitinib_q_bh_107": 6.852e-06,
+      "riluzole_mean_paired_days": 3.9591,
+      "table3_stage4_has_cntf_igf1_bdnf": true,
+      "table3_stage5_withdraws_cntf_igf1_bdnf": true,
+      "table4_panel_degs_n": 0,
+      "table9_il6st_deg": {
+        "log2fc": 0.2914,
+        "p_value": 0.0001407,
+        "adj_p": 0.02128
+      },
+      "baricitinib_donors_at_exact_donor_max": 14,
+      "baricitinib_nonresponder_donors": [
+        "SALS 8",
+        "SALS 12"
+      ],
+      "leave_two_out_ceiling_degenerate": true,
+      "n_other_drugs_partial_bh_q_lt_0_10": 0,
+      "synthetic_oldham_null_1000draws": {
+        "median_naive_paired_r": 0.5293,
+        "median_dmso_partial_r": -0.024
+      },
+      "input_sha256": "364e4368a1c560b83ebf6acc93822f4d704ba74fb0d68293ac097be1f0d7d71d",
+      "assertions_passed": true
+    },
+    "pdb_6vn8_jak2_baricitinib_hbond_water_audit": {
+      "status": "COMPUTED",
+      "pdb_id": "6VN8",
+      "ligand_comp_id": "3JW",
+      "n_ligand_heavy_atoms": 26,
+      "n_contact_residues_4p0A": 19,
+      "classical_hbond_residues_3p5A": [
+        "A:GLU930",
+        "A:LEU932",
+        "A:LYS857"
+      ],
+      "oo_acceptor_proximity_only_residues_3p5A": [
+        "A:GLY856"
+      ],
+      "n_direct_ligand_waters_3p5A": 3,
+      "n_bridging_waters_3p5A": 0,
+      "input_sha256": "ac8ed2afb98de45e7744894de33a47d6dfeab77cb02ef4e3f32a30ff05e429de",
+      "assertions_passed": true
+    },
+    "konig2026_cas9_crisprko_alias_rank_audit": {
+      "status": "COMPUTED",
+      "modality_confirmed": "Cas9_Brunello_CRISPRko (PMC13133158)",
+      "n_genes_ranked": 19363,
+      "benchmark_genes": {
+        "IFNAR2": {
+          "rank": 1,
+          "raw_symbol": "IFNAR2",
+          "lfc": 2.2825
+        },
+        "TYK2": {
+          "rank": 3,
+          "raw_symbol": "TYK2",
+          "lfc": 1.95
+        },
+        "JAK1": {
+          "rank": 1953,
+          "raw_symbol": "JAK1",
+          "lfc": 0.6375
+        },
+        "SEPTIN9": {
+          "rank": 2743,
+          "raw_symbol": "SEPT9",
+          "lfc": 0.5425
+        },
+        "BMP2K": {
+          "rank": 5197,
+          "raw_symbol": "BMP2K",
+          "lfc": 0.335
+        },
+        "AAK1": {
+          "rank": 7366,
+          "raw_symbol": "AAK1",
+          "lfc": 0.1925
+        },
+        "EIF2AK1": {
+          "rank": 18262,
+          "raw_symbol": "EIF2AK1",
+          "lfc": -0.6175
+        }
+      },
+      "input_sha256": "d2a7f80e54657681ba05fd63d2e8f6cda63556a1a10d6c33d3f3ee4e897222a0",
+      "assertions_passed": true
+    }
+  },
+  "exploratory_phase21_summary_non_rehosted": {
+    "status": "SUMMARIZED_FROM_LOCAL_PHASE21_OUTPUTS",
+    "ws1_sarm1_summary": {
+      "h2_coding_proxies_266": 0,
+      "gtex_v10_sig_tissues": 9,
+      "rs35714695_avi_phred": 15.86,
+      "snaptron_gtex_cryptic_pct": 0.0225,
+      "rs2239910_brain_cortex_mane_txqtl_beta_risk_C": 0.5301,
+      "rs2239910_brain_cortex_mane_txqtl_p": 8.524e-14,
+      "rs35714695_cerebellum_ri_txqtl_beta_prot_A": 0.6203
+    },
+    "ws2_baricitinib_summary": {
+      "prereg_direct_binding_targets": 27,
+      "pdb_4w9x_classical_hbond_residues": 5,
+      "pdb_4w9x_oo_proximity_residues": 1,
+      "pdb_4w9x_bridging_waters": 4,
+      "n_panel_genes": 31,
+      "n_liability_genes_100pct_cov": 11,
+      "governance_verdict": "UNATTRIBUTABLE_HIGH_DOSE_POLYPHARMACOLOGY"
+    },
+    "ws3_human_phospho_summary": {
+      "n_human_cohorts_verified": 5,
+      "n_mouse_cohorts_quarantined": 2,
+      "watts_focal_sites_extracted": 162,
+      "vargas_1h_sites": 6057
+    }
+  },
+  "contradictions_and_exclusions": [
+    "Wingo 2025 cortical pQTL paradox is narrowed without falsifying EALS-030 (SARM1): common EUR coding proxies are falsified (0/266), GTEx v10 BA9 is the sole negative significant tissue (-1/+8), rs2239910 Brain_Cortex coding MANE ENST00000585482 txQTL is positive for ALS risk C (+0.5301, p=8.524e-14), yet cortical protein-vs-MANE-txQTL sign inversion and H4 cis-pleiotropy (POLDIP2/TMEM199/SLC46A1) remain open.",
+    "Snaptron bulk RNA-seq confirms exact-coordinate existence of the rs35714695 60-bp K641|E642 cryptic exon at very low bulk ratio (0.0180-0.0254%, 8.2% Brain; 58 upstream / 65 downstream GTEx samples), 6.2x-8.7x lower than the rival E642-deleting alt-3'SS chr17:28388540-28395907(+).",
+    "Bye 2026 #2/107 (Baricitinib 2,500 nM = 657x NADALS CSF 3.804 nM) is decoupled from EALS-019 Arm B as unattributable high-dose polypharmacology: Klaeger Kinobeads Kd_apps are ATP-depleted diluted-lysate affinities (intact-cell 1-5 mM ATP IC50 unmeasured; non-kinase SEPTIN9 may reflect lysate co-elution), GAK is refuted at 4,862 nM, and Table 9 IL6ST (+0.2914, adj. p=0.0213) leaves tonic IL6ST-JAK1 untested.",
+    "Watts 2023 thapsigargin ER-stress Day 1/Day 2 vs DMSO STMN2 S62 drop (author protein-normalized -0.93 log2FC, Perseus SAM s0>0 q=0.0332/0.0472, failing author significance gate; +MAP4K4i null q=1.0) opposes canonical JNK1 S62/S73 inhibition of SCG10 MT-depolymerizing activity (Tararuk 2006 PMID:16618812) and JNK-driven SCG10 degradation (Shin 2012 PMID:23188802) alongside unengaged JUN S63; zero open-access human postmortem ALS CNS or TARDBP-KD neuronal phosphoproteomes exist as of Dec 2026."
+  ]
+}

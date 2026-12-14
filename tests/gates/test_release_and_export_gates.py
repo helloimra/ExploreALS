@@ -1460,8 +1460,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
 
         # 5. SCHEMAS.md parity (>=v2.12.0, exact governance counts, evidence-first sort key)
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
-        for req_s in ("v2.12.", "`3 KEEP_CORE`", "`33 KEEP_EXPLORATORY_UNPROVEN`", "`15 DROP`", "249", "(tier, decision_is_not_core, primary_evidence_basis_order, unsolved_hurdle_count, accession_id)"):
+        for req_s in ("v2.12.", "`3 KEEP_CORE`", "`33 KEEP_EXPLORATORY_UNPROVEN`", "`15 DROP`", "(tier, decision_is_not_core, primary_evidence_basis_order, unsolved_hurdle_count, accession_id)"):
             self.assertIn(req_s, sch_txt, f"SCHEMAS.md missing v2.12.x anchor {req_s!r}")
+        m_tr = re.search(r"ClinicalTrials\.gov v2 registry ledger \(`(\d+)` rows", sch_txt)
+        self.assertIsNotNone(m_tr, "SCHEMAS.md missing ClinicalTrials.gov ledger row count")
+        self.assertGreaterEqual(int(m_tr.group(1)), 249)
 
         # 6. Explorer HTML active surfaces, monographs & Chat KB hygiene
         html_path = ROOT / "docs" / "index.html"
@@ -1469,7 +1472,9 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html = html_path.read_text(encoding="utf-8")
         self.assertRegex(html, r"Updated Dec 2026 \(v2\.12\.\d+\)")
-        self.assertIn("274 Verified Clinical Trials", html)
+        m_vct = re.search(r"(\d+) Verified Clinical Trials", html)
+        self.assertIsNotNone(m_vct, "Missing Verified Clinical Trials banner")
+        self.assertGreaterEqual(int(m_vct.group(1)), 274)
         self.assertNotIn("263 Verified Clinical Trials", html)
         self.assertIn("Drop \u00b7 Excluded", html)
         self.assertNotIn("Drop \u00b7 Falsified", html)
@@ -1621,7 +1626,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html = html_path.read_text(encoding="utf-8")
         mono_dir = html_path.parent / "monographs"
         mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
-        self.assertIn("Updated Dec 2026 (v2.12.2)", html)
+        self.assertIn("Updated Dec 2026 (v2.12.3)", html)
         self.assertEqual(check_active_surface_retired_audit_claims(html, mono_paths, lbl="index.html"), [])
         self.assertTrue(
             check_active_surface_retired_audit_claims("WO2023235719A1 and 41/52 attrition and All 995 ChEMBL ATG4B"),
@@ -1767,9 +1772,10 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         for d_name, d_rec in comp.get("bye2026_107drug_kinome_audit", {}).get("key_drugs", {}).items():
             self.assertGreater(float(d_rec.get("q_bh_107_ttest_2s", 0.0)), 0.0, f"{d_name} q rounded to 0.0")
 
-        # 3. Citation lock v2.12.2 + net-new mechanistic PMIDs/DOIs (Xu 2015 & Zhang 2023)
+        # 3. Citation lock >= v2.12.2 + net-new mechanistic PMIDs/DOIs (Xu 2015 & Zhang 2023)
         lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
-        self.assertEqual(lk.get("schema_version"), "2.12.2")
+        ver_t = tuple(int(x) for x in str(lk.get("schema_version", "0.0.0")).split("."))
+        self.assertGreaterEqual(ver_t, (2, 12, 2))
         self.assertGreaterEqual(len(lk.get("pmids", {})), 1035)
         self.assertGreaterEqual(len(lk.get("dois", {})), 905)
         self.assertIn("25998125", lk["pmids"])
@@ -1792,6 +1798,244 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             body = lu_by_id[uid]["new_evidence_or_revision"]
             for banned in ("at/below", "at or below", "404-as-zero", "404s as zero", "PRKAA1/2 T172", "AMPK-inhibitory", "q_W="):
                 self.assertNotIn(banned, body, f"{uid} regressed banned phrase {banned!r}")
+
+    def test_v2123_sarm1_baricitinib_phospho_gates(self) -> None:
+        """v2.12.3 Option 1 + Monograph/Card sync (UPD-2026-12-14-07/08/09, RUN-P4-032, EALS-030/002/019)."""
+        import csv
+        import json
+
+        # 1. RUN-P4-032 JSON (LF-only, dynamic controls & benchmarks, non-zero q formatting)
+        r32_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_032_v2123_sarm1_baricitinib_phospho_eval.json"
+        self.assertTrue(r32_fp.is_file(), f"Missing {r32_fp}")
+        raw_bytes = r32_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-032 JSON must be LF-only")
+        r32 = json.loads(raw_bytes.decode("utf-8"))
+        self.assertTrue(r32.get("controls_passed"))
+        self.assertTrue(r32.get("published_benchmark_passed"))
+        comp = r32.get("component_verification", {})
+        self.assertIn("sarm1_gencode_v46_k641_e642_and_17q11_lock", comp)
+        self.assertIn("bye2026_table3_table9_table12_censoring_audit", comp)
+        self.assertIn("pdb_6vn8_jak2_baricitinib_hbond_water_audit", comp)
+        self.assertIn("konig2026_cas9_crisprko_alias_rank_audit", comp)
+        bye_c = comp["bye2026_table3_table9_table12_censoring_audit"]
+        if bye_c.get("status") == "COMPUTED":
+            self.assertGreater(float(bye_c["baricitinib_q_bh_107"]), 0.0)
+            self.assertEqual(bye_c["baricitinib_donors_at_exact_donor_max"], 14)
+
+        # 2. Citation lock v2.12.3 + pilavapadin trials ledger 252-to-252 bijection + SCHEMAS.md 78/86 parity
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8-sig"))
+        ver_t = tuple(int(x) for x in str(lk.get("schema_version", "0.0.0")).split("."))
+        self.assertGreaterEqual(ver_t, (2, 12, 3))
+        self.assertGreaterEqual(len(lk.get("pmids", {})), 1054)
+        self.assertGreaterEqual(len(lk.get("dois", {})), 924)
+        self.assertGreaterEqual(len(lk.get("ncts", {})), 252)
+        for pid in ("16618812", "23188802", "26853940", "28334607", "29191878", "31439792", "32473600", "33570945", "38314348", "41980068"):
+            self.assertIn(pid, lk["pmids"], f"Missing locked PMID:{pid}")
+            self.assertFalse(lk["pmids"][pid].get("retracted", False))
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(tr_by_id), set(lk.get("ncts", {})))
+        for nct in ("NCT04455633", "NCT04662281", "NCT06203002"):
+            self.assertIn(nct, tr_by_id)
+            self.assertEqual(tr_by_id[nct]["indication_scope"], "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR")
+            self.assertEqual(tr_by_id[nct]["trial_role"], "SAFETY_OR_FUTILITY_BENCHMARK")
+            self.assertEqual(tr_by_id[nct]["affected_eals_ids"], "EALS-019")
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertIn("`78` core computational", sch_txt)
+        self.assertIn("RUN-P4-032", sch_txt)
+        self.assertIn("`86`-pipeline", sch_txt)
+
+        # 3. Living Research Log entries & active surface Konig Cas9 CRISPRko + EALS-030/002/019 sync + Stage C regression bans
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(len(port_by_acc), 58)
+        self.assertIn("Konig 2026 Cas9 CRISPRko", port_by_acc["EALS-019"]["key_quantitative_anchor"])
+        self.assertNotIn("Konig 2026 CRISPRi", port_by_acc["EALS-019"]["key_quantitative_anchor"])
+        self.assertIn("unattributable high-dose polypharmacology", port_by_acc["EALS-019"]["key_quantitative_anchor"])
+        self.assertIn("PMID:26853940", port_by_acc["EALS-019"]["key_quantitative_anchor"])
+        self.assertIn("ENST00000585482", port_by_acc["EALS-030"]["key_quantitative_anchor"])
+        self.assertIn("PMID:38314348", port_by_acc["EALS-002"]["key_quantitative_anchor"])
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        for uid in ("UPD-2026-12-14-07", "UPD-2026-12-14-08", "UPD-2026-12-14-09"):
+            self.assertIn(uid, lu_by_id)
+            body = lu_by_id[uid]["new_evidence_or_revision"]
+            self.assertNotIn("/100", body)
+            for banned in ("CFAP410 S14A", "TDP-43^Q331K (Anderson", "4W9X vs 6VN8 hinge parity PMID:32473600", "gene-ownership inspecting", "ceiling inspecting", "UNATTRIBUTABLE_HIGH_DOSE_POLYPHARMACOLOGY"):
+                self.assertNotIn(banned, body, f"{uid} regressed banned Stage-C phrase {banned!r}")
+        self.assertIn("NEK1 S14A/T156A/S418A", lu_by_id["UPD-2026-12-14-09"]["new_evidence_or_revision"])
+        self.assertIn("TTBK1/TTBK2-KO", lu_by_id["UPD-2026-12-14-09"]["new_evidence_or_revision"])
+        self.assertIn("PMID:26853940", lu_by_id["UPD-2026-12-14-08"]["new_evidence_or_revision"])
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertIn("277 Verified Clinical Trials", html_txt)
+        self.assertIn("Updated Dec 2026 (v2.12.3)", html_txt)
+        mono_dir = html_path.parent / "monographs"
+        if (mono_dir / "EALS-030.html").is_file():
+            m30 = (mono_dir / "EALS-030.html").read_text(encoding="utf-8")
+            self.assertIn("ENST00000585482", m30)
+            self.assertIn("PMID:38314348", m30)
+            self.assertIn("pS373", m30)
+            self.assertIn("PMID:43106601", m30)
+        if (mono_dir / "EALS-002.html").is_file():
+            m02 = (mono_dir / "EALS-002.html").read_text(encoding="utf-8")
+            self.assertIn("PMID:38314348", m02)
+            self.assertIn("PMID:16618812", m02)
+            self.assertIn("PMID:43159808", m02)
+        if (mono_dir / "EALS-006.html").is_file():
+            m06 = (mono_dir / "EALS-006.html").read_text(encoding="utf-8")
+            self.assertIn("PMID:25998125", m06)
+            self.assertIn("EFR3A", m06)
+        if (mono_dir / "EALS-001.html").is_file():
+            m01 = (mono_dir / "EALS-001.html").read_text(encoding="utf-8")
+            self.assertIn("NCT04768972", m01)
+            self.assertIn("PMID:36731429", m01)
+        # Verify all 8 standalone monographs embed exact non-zero DATA_UPDATES_COUNT parity
+        import re as _re
+        upd_list = json.loads(_re.search(r"^const DATA_UPDATES = (.*);$", html_txt, _re.M).group(1))
+        for mcid in ("EALS-001", "EALS-030", "EALS-002", "EALS-006", "EALS-031", "EALS-007", "EALS-034", "EALS-037"):
+            mfp = mono_dir / f"{mcid}.html"
+            if mfp.is_file():
+                m_txt = mfp.read_text(encoding="utf-8")
+                m_cnt = _re.search(r"^const DATA_UPDATES_COUNT = (.*);$", m_txt, _re.M)
+                self.assertIsNotNone(m_cnt, f"{mcid}.html missing DATA_UPDATES_COUNT")
+                cnt_obj = json.loads(m_cnt.group(1))
+                exp_cnt = sum(1 for u in upd_list if mcid in u["ids"] or any(x.startswith(mcid + ".") for x in u["ids"]))
+                self.assertEqual(cnt_obj.get(mcid), exp_cnt, f"{mcid}.html DATA_UPDATES_COUNT mismatch")
+                self.assertGreater(exp_cnt, 0)
+        # Verify catch-up triage/biomarker syncs in DATA_SUM
+        ds_map = json.loads(_re.search(r"^const DATA_SUM = (.*);$", html_txt, _re.M).group(1))
+        for cid, req_toks in (
+            ("EALS-014", ("GSE254209", "PMID:39486415")),
+            ("EALS-015", ("PMID:40672339", "3.2%")),
+            ("EALS-053", ("PMID:39291029", "CYP1A2", "SS-1386", "1.37x")),
+            ("EALS-057", ("PMID:42947405", "S177", "PMID:41171761")),
+            ("EALS-058", ("PMID:37384704", "RB1CC1", "Fisher p=0.0045", "PMID:38314348", "PRKD2 S710")),
+            ("EALS-043", ("PMID:43159808", "PMID:40830661", "PMID:40681694")),
+            ("EALS-044", ("PMID:43159808", "PMID:40830661", "PMID:40681694")),
+            ("EALS-045", ("PMID:43159808", "PMID:40830661", "PMID:40681694", "total plasma EV-CFL1")),
+            ("EALS-050", ("FAAH2", "rs324420", "PMID:15254019", "4 studies")),
+        ):
+            blob_c = json.dumps(ds_map[cid])
+            for tk in req_toks:
+                self.assertIn(tk, blob_c, f"{cid} missing synced token {tk!r} in DATA_SUM")
+        # Stage C catch-up regression bans across compiled DATA_SUM / DATA_SUB / DATA_EV
+        for banned_pub in (
+            "is >90-95% ecto-CD38/BST1-generated",
+            "uncontrolled 41/52 (21.2% attrition)",
+            "plasma EV (L1CAM+-enriched) CFL1",
+            "plasma extracellular vesicle (L1CAM+-enriched) CFL1",
+            "tool mouse-selective TDI-6570",
+            "(22/29.8 LoF) (10/11.2 LoF",
+            "38.2% (2:2) to 61.8% (4:0)",
+            "Watts 2024",
+            "Watts et al. 2024",
+        ):
+            self.assertNotIn(banned_pub, html_txt, f"Stage C remediated defect regressed in index.html: {banned_pub!r}")
+
+    def test_cross_surface_parity_truncation_sync_claims_and_year_lock(self) -> None:
+        """Layer-1 v2.12.3+ hardenings: zero mid-token accession truncation, 100% HTML PMID lock,
+        8/8 standalone monograph parity, whole-surface retired-claim ban, UPD-* sync-claim parity,
+        and forward-looking author-year lock parity."""
+        import csv
+        import json
+        import re
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        self.assertTrue(html_path.is_file(), f"Missing Explorer HTML at {html_path}")
+        html_txt = html_path.read_text(encoding="utf-8")
+        mono_dir = html_path.parent / "monographs"
+        lk = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        pmids_lk = lk.get("pmids", {})
+
+        def _js(src: str, name: str):
+            m = re.search(rf"^const {name} = (.*);$", src, re.M)
+            self.assertIsNotNone(m, f"Missing JS payload {name}")
+            return json.loads(m.group(1))
+
+        dm_idx = _js(html_txt, "DATA_MONOGRAPHS")
+        ds_idx = _js(html_txt, "DATA_SUM")
+        ev_idx = _js(html_txt, "DATA_EV")
+        upd_idx = _js(html_txt, "DATA_UPDATES")
+
+        # 1. Zero mid-token accession truncation & 100% HTML PMID lock across index.html + all 8 monographs
+        mono_ids = ("EALS-001", "EALS-030", "EALS-002", "EALS-006", "EALS-031", "EALS-007", "EALS-034", "EALS-037")
+        surfaces: list[tuple[str, str]] = [("docs/index.html", html_txt)]
+        for mcid in mono_ids:
+            mfp = mono_dir / f"{mcid}.html"
+            self.assertTrue(mfp.is_file(), f"Missing standalone monograph {mfp}")
+            mtxt = mfp.read_text(encoding="utf-8")
+            surfaces.append((f"docs/monographs/{mcid}.html", mtxt))
+            # 2. Standalone monograph parity (DATA_MONOGRAPHS, DATA_EV, DATA_UPDATES_COUNT, clean hrefs)
+            self.assertNotIn("CARBON_ALS_INTERACTIVE_EXPLORER.html", mtxt, f"{mcid}.html has unrewritten Explorer link")
+            self.assertEqual(_js(mtxt, "DATA_MONOGRAPHS")[mcid], dm_idx[mcid], f"{mcid}.html DATA_MONOGRAPHS drift")
+            self.assertEqual(_js(mtxt, "DATA_EV")[mcid], ev_idx[mcid], f"{mcid}.html DATA_EV drift")
+            exp_cnt = sum(1 for u in upd_idx if mcid in u["ids"] or any(x.startswith(mcid + ".") for x in u["ids"]))
+            self.assertEqual(_js(mtxt, "DATA_UPDATES_COUNT"), {mcid: exp_cnt}, f"{mcid}.html DATA_UPDATES_COUNT drift")
+
+        for sname, stxt in surfaces:
+            short_p = re.findall(r"PMID:\d{1,5}(?!\d)", stxt)
+            short_n = re.findall(r"\bNCT\d{1,7}(?!\d)", stxt)
+            self.assertEqual(short_p, [], f"Truncated PMID token(s) in {sname}: {short_p}")
+            self.assertEqual(short_n, [], f"Truncated NCT token(s) in {sname}: {short_n}")
+            miss_p = sorted({p for p in re.findall(r"PMID:(\d+)", stxt) if p not in pmids_lk})
+            self.assertEqual(miss_p, [], f"Unlocked PMID(s) in {sname}: {miss_p}")
+
+        # 3. Whole-surface retired-claim ban across all HTMLs, active CSVs, and run_p4_032 JSON
+        r32_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_032_v2123_sarm1_baricitinib_phospho_eval.json"
+        extra_surfaces = [
+            *surfaces,
+            ("living_evidence_updates.csv", (ROOT / "registries" / "living_evidence_updates.csv").read_text(encoding="utf-8")),
+            ("phase4_unified_portfolio.csv", (ROOT / "registries" / "phase4_unified_portfolio.csv").read_text(encoding="utf-8")),
+            ("run_p4_032.json", r32_fp.read_text(encoding="utf-8")),
+        ]
+        retired_claims = (
+            "is >90-95% ecto-CD38/BST1-generated",
+            "uncontrolled 41/52 (21.2% attrition)",
+            "plasma EV (L1CAM+-enriched) CFL1",
+            "plasma extracellular vesicle (L1CAM+-enriched) CFL1",
+            "tool mouse-selective TDI-6570",
+            "(22/29.8 LoF) (10/11.2 LoF",
+            "38.2% (2:2) to 61.8% (4:0)",
+            "Watts 2024",
+            "Watts et al. 2024",
+        )
+        for sname, stxt in extra_surfaces:
+            for claim in retired_claims:
+                self.assertNotIn(claim, stxt, f"Retired claim {claim!r} resurfaced in {sname}")
+
+        # 4 & 5. Forward-looking (v2.12.3+) UPD-* sync-claim parity & author-year lock parity
+        def _ver_tuple(tag: str) -> tuple[int, int, int]:
+            m = re.match(r"^v(\d+)\.(\d+)(?:\.(\d+))?$", (tag or "").strip())
+            return tuple(int(x or 0) for x in m.groups()) if m else (0, 0, 0)
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            for row in csv.DictReader(fh):
+                if _ver_tuple(row.get("release_tag", "")) < (2, 12, 3):
+                    continue
+                uid = row["update_id"]
+                conseq = row["portfolio_and_gate_consequence"]
+                if re.search(r"\b(?:Syncs|Updates)\b", conseq):
+                    sync_clause = conseq.split(".")[0]
+                    cids = sorted(set(re.findall(r"EALS-\d{3}", sync_clause)))
+                    srcs = sorted(set(re.findall(r"(?:PMID:\d+|NCT\d{8})", row["primary_sources"])))
+                    for cid in cids:
+                        blob = json.dumps(dm_idx.get(cid, {})) + "\n" + json.dumps(ds_idx.get(cid, {}))
+                        matched = [s for s in srcs if s in blob]
+                        self.assertTrue(
+                            matched,
+                            f"{uid} claims to sync {cid} in consequence, but 0/{len(srcs)} primary_sources appear on {cid} card/monograph",
+                        )
+                txt = row["new_evidence_or_revision"] + " " + conseq
+                for m in re.finditer(r"([A-Z][A-Za-z\-]+)(?:\s+et\s+al\.)?\s+(19\d\d|20\d\d)\s*\((?:[^();]{0,35})?PMID:(\d+)", txt):
+                    au, yr, pid = m.group(1), m.group(2), m.group(3)
+                    lk_yr = str(pmids_lk.get(pid, {}).get("year") or "")
+                    if lk_yr:
+                        self.assertEqual(yr, lk_yr, f"{uid}: {au} {yr} != locked PubMed year {lk_yr} for PMID:{pid}")
 
 
 if __name__ == "__main__":

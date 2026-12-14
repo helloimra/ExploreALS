@@ -545,7 +545,9 @@ def build_summary_dossiers(
                     "and unquantified healthy cortical sorted-nuclei (FANS) Iso-Seq (10.5281/zenodo.20301473, 8 tracks: 5 OFC + 3 DLPFC) "
                     "detects SCFD1 in 8 of 8 populations, G2E3 in 4 of 4 glial versus 1 of 4 neuronal populations, and ARHGAP5 in 3 of 8, "
                     "leaving chr14q12 in Tier 3 with non-Alu 67-bp G2E3 SSO chr14:30564019-30564085 deferred pending targeted PRM-MS or "
-                    "IP-immunoblot plus paired CRISPRi/CRISPRa dissection."
+                    "IP-immunoblot plus paired CRISPRi/CRISPRa dissection. "
+                    "Zero full-length GENCODE v46 G2E3 coding transcripts bypass the Intron-1 cryptic exon, yet inclusion paradoxically drops from 38.3% to 3.2% under TDP-43+XRN1+UPF1 triple knockdown versus 30.6% under UPF1/SMG6 double knockdown (Sinha 2025 PMID:40667039; Zeng 2025 PMID:40672339). "
+                    "Both NMD-inhibition preprints also trigger a 1.94x-2.02x TARDBP knockdown-depth parity alert alongside nominal Hop 2026 G2E3 exome burden (P=0.0127, URV OR=1.695; PMID:41917433)."
                 )
         else:
             pb = p3b_map[pid]
@@ -556,7 +558,7 @@ def build_summary_dossiers(
                 proves, _ = _split_top_level_dn(just)
                 disproves = (
                     "- Essentiality & Phospho-Inactivation: Cellularly pan-essential across dividing human lines (DepMap p10 Chronos = -1.3534; gnomAD v4.1.1 MANE ENST00000308162 LOEUF = 0.387, pLI = 0.993, mis_z = 4.02), while postmortem sporadic ALS spinal motor neurons show LIMK1-associated Ser3-cofilin hyperphosphorylation/inactivation and experimental models link CFL1 loss/inactivation to TDP-43 aggregation (Jagaraj et al. 2026 Brain PMID:41804798; opposite in phosphorylation state to dephosphorylated cofilin rods).\n"
-                    "- Clinical ROCK1/2 Comparator, PD Plasma EV Overlap & Assay Requirements: Upstream ROCK1/2 blockade (Fasudil, which de-represses CFL1) showed no clinical separation in Phase 2a ROCK-ALS (NCT03792490, N = 120, PMID:39424560) or Bye 2025 (p = 0.209). Across the UK AMBRoSIA/Oxford CSF network, unpooling PXD051859 mutation-negative healthy controls (n=39) shifts CFL1 from 0 of 2 to 1 of 2 UK cohorts (+0.1724, p=0.00860, BH-FDR=0.0358; null in Sheffield Pham 2025 PMID:40624572 p=0.733), whereas Oxford Dellar 2024 (PMID:38087504, paralog-ambiguous CFL1;CFL2, cytosolic lysis rho=+0.6854) and Phase 3 VALOR tofersen CSF (PMID:41850233, +41.83%, BH-FDR=0.0949) track leukocyte/cytosolic lysis. Separately, Chandran et al. 2026 (Ann Neurol, PMID:42677823) reported plasma extracellular vesicle (L1CAM+-enriched) CFL1 is elevated specifically in Parkinson's disease versus healthy controls (AUC=0.87) and progressive supranuclear palsy (AUC=0.914) with specificity tested against ALS; although plasma EV-CFL1 is analytically distinct from total CSF AQUA PRM-MS, a Parkinson's/synucleinopathy specificity counter-screen is required alongside atraumatic-LP hemolysis/platelet QC (PMID:31566909), phosphatase-stabilized pSer3-CFL1:total CFL1 assays, and incremental prognostic value beyond NfL and pNfH."
+                    "- Clinical ROCK1/2 Comparator, PD Plasma EV Overlap & Assay Requirements: Upstream ROCK1/2 blockade (Fasudil, which de-represses CFL1) showed no clinical separation in Phase 2a ROCK-ALS (NCT03792490, N = 120, PMID:39424560) or Bye 2025 (p = 0.209). Across the UK AMBRoSIA/Oxford CSF network, unpooling PXD051859 mutation-negative healthy controls (n=39) shifts CFL1 from 0 of 2 to 1 of 2 UK cohorts (+0.1724, p=0.00860, BH-FDR=0.0358; null in Sheffield Pham 2025 PMID:40624572 p=0.733), whereas Oxford Dellar 2024 (PMID:38087504, paralog-ambiguous CFL1;CFL2, cytosolic lysis rho=+0.6854) and Phase 3 VALOR tofersen CSF (PMID:41850233, +41.83%, BH-FDR=0.0949) track leukocyte/cytosolic lysis. Separately, Chandran et al. 2026 (Ann Neurol, PMID:42677823) reported total plasma EV-CFL1 is elevated in Parkinson's disease versus healthy controls (AUC=0.87) and progressive supranuclear palsy (AUC=0.914, with ALS specificity testing) while separately reporting CFL1 enrichment in L1CAM+ EVs; although plasma EV-CFL1 is analytically distinct from total CSF AQUA PRM-MS, a Parkinson's/synucleinopathy specificity counter-screen is required alongside atraumatic-LP hemolysis/platelet QC (PMID:31566909), phosphatase-stabilized pSer3-CFL1:total CFL1 assays, and incremental prognostic value beyond NfL and pNfH."
                 )
             elif pid == "DN-15":
                 proves = "Bye 2025 iPSC-MN screen Rank #13/107 at 2.5 uM (+0.8992d across 16 sALS lines, nominal p=0.0143, sub-FDR=0.0695) and presynaptic Na+ channel hyperexcitability rationale."
@@ -847,13 +849,24 @@ def build_summary_dossiers(
                 "places oral baricitinib 4 mg daily at 90.0% peripheral TPO-JAK2 occupancy (binomial p=0.087 for k=1 or "
                 "p=0.0035 for k=2 NADALS thrombotic events) alongside null Dellar 2025 CSF CXCL10 (plate-adjusted p=0.643), "
                 "null Ruf 2026 TDP-43-low neuronal ISGs, and GSE234297 whole-blood SIGLEC1 collapse after 5-lineage leukocyte "
-                "deconvolution (p=0.526). Although TYK2 ranks #3 in Konig et al. 2026 CRISPRi (PMID:41832177, PXD043641; "
+                "deconvolution (p=0.526). Although TYK2 ranks #3 in Konig et al. 2026 Cas9 CRISPRko (PMID:41832177, PXD043641; "
                 "Alzheimer's disease with TDP-43 pathology, extrapolated to ALS), NYGC bulk TYK2 is downregulated across "
-                "motor cortex (-0.391), cervical spinal cord (-0.277), and lumbar spinal cord (-0.270). TYK2-JH2 inhibitor "
+                "motor cortex (-0.391), cervical spinal cord (-0.277), and lumbar spinal cord (-0.270). Bye 2026 #2/107 "
+                "(Baricitinib 2,500 nM = 657x NADALS CSF 3.804 nM) is decoupled from Arm B as unattributable high-dose "
+                "polypharmacology (22 non-JAK diluted-lysate Kinobeads hits in Klaeger 2017 PMID:29191878, non-kinase "
+                "SEPTIN9 lysate co-elution unseparated, GAK refuted at 4,862 nM, PDB 4W9X Sorrell 2016 PMID:26853940 vs "
+                "PDB 6VN8 Davis 2021 PMID:33570945 hinge parity, 14/16 assay ceiling plus Table 9 IL6ST +0.2914, EIF2AK1 "
+                "downgraded at Konig #18,262), while loading-dose pilavapadin (LX9211) triggers CNS AE withdrawals in "
+                "NCT04455633 (16.0% at 100/10 mg, 26.4% at 200/20 mg vs 3.7% placebo; dizziness 15.1%/27.4% vs 1.9%) and "
+                "NCT04662281 (34.2% vs 9.8% at 200/20 mg) whereas non-loading Phase 2b NCT06203002 has 0 posted CT.gov "
+                "results as of Dec 2026 and AAK1 substrate AP2M1 causes DEE (PMID:31104773). TYK2-JH2 inhibitor "
                 "A-005 (NCT07442149, N=135 healthy volunteers, completed with no posted ClinicalTrials.gov results as of Dec 2026 "
                 "and 0 peer-reviewed CSF PK) leaves the class parked alongside Drager et al. 2022 nominal TYK2-KD microglial "
-                "activation/phagocytosis shifts (p=0.039/0.027; PMID:35953545); both JAK1-selective and TYK2-JH2 inhibitors "
-                "disrupt tofacitinib-sensitive neuronal IFNAR-PSMB8 monomeric TDP-43 clearance (PMID:42834122), Hobson 2026 "
+                "activation/phagocytosis shifts (p=0.039/0.027; PMID:35953545) and homozygous TYK2 P1104A mycobacterial risk; "
+                "both JAK1-selective and TYK2-JH2 inhibitors "
+                "disrupt tofacitinib-sensitive neuronal IFNAR-PSMB8 monomeric TDP-43 clearance (PMID:42834122) while "
+                "protective IFN-gamma/STAT1-3 vincristine axon survival (Murata 2023 PMID:37187216) adds a JAK1/STAT1-3 "
+                "inhibition liability, Hobson 2026 "
                 "meningeal CD45+ differential expression yields 0/10 FDR hits with depleted GZMB (p=0.016), and JAK1 also "
                 "hits IL-2R/Treg and IL-10R (PMID:41034581)."
             )
@@ -1035,8 +1048,60 @@ def build_summary_dossiers(
                 "zero completed randomized ALS efficacy trials",
                 "zero completed randomized ALS efficacy trials as of Dec 2026",
             )
+        elif acc_id == "EALS-014":
+            disproves = (
+                f"{disproves}\n- GSE254209 CHMP7 eCLIP Control IP Quarantine (Al-Azzam 2024, PMID:39486415): "
+                "Public GEO Control IPs contain 83.76% and 87.0% 45S rDNA and exhibit an epithelial/female lineage-sex mismatch against male XY Control Input. "
+                "This quarantines all 11/11 public ALS-minus-Control intron comparisons while matched within-group fALS/sALS pairs preserve RNU6 enrichment (+0.7537 and +0.5541), keeping CHMP7 RNA-binding safety unproven pending donor-matched controls."
+            )
+        elif acc_id == "EALS-043":
+            disproves = (
+                f"{disproves}\n- Native CSF Peptidomics & Plasma Biomarker Confounders: "
+                "Muqaku et al. 2025 native CSF peptidomics (PXD062419, PMID:40681694) is null for DPP6 (Simes p=0.803). "
+                "For any plasma bridging, Shvetcov et al. 2026 (PMID:43159808, Answer ALS) identify a 44-protein immune-enriched plasma signature classifying APOE e4 genotype (AUC 0.98 in ALS, 0.86 in non-ALS MND) absent in iPSC motor-neuron multi-omics. "
+                "Chia et al. 2025 Olink plasma panels (PMID:40830661) also enrich 19/33 skeletal-muscle proteins with 0 neuromuscular mimics in discovery/replication OND controls and UK Biobank random-forest precision 0.0126 at 0.055% prevalence."
+            )
+        elif acc_id == "EALS-044":
+            disproves = (
+                f"{disproves}\n- Native CSF Peptidomics & Plasma Biomarker Confounders: "
+                "Muqaku et al. 2025 native CSF peptidomics (PXD062419, PMID:40681694) is null for DPP10 (p=0.210). "
+                "Any plasma bridging requires APOE e4 genotype sensitivity checks after Shvetcov et al. 2026 (PMID:43159808; 44-protein APOE e4 plasma signature, AUC 0.98 in ALS) alongside Chia et al. 2025 Olink neuromuscular-mimic and low-prevalence precision guards (PMID:40830661; 0.0126 precision at 0.055% prevalence)."
+            )
+        elif acc_id == "EALS-045":
+            disproves = (
+                f"{disproves}\n- Native CSF Peptidomics & Plasma Biomarker Confounders: "
+                "Muqaku et al. 2025 native CSF peptidomics (PXD062419, PMID:40681694) is null for CFL1 (p=0.695). "
+                "Any plasma bridging also requires APOE e4 genotype checks (Shvetcov 2026 PMID:43159808; 44-protein APOE e4 plasma signature, AUC 0.98 in ALS) plus Chia 2025 Olink neuromuscular-mimic and low-prevalence precision guards (PMID:40830661)."
+            )
+        elif acc_id == "EALS-050":
+            disproves = (
+                f"{disproves}\n- Human ALS Prodrug Hydrolase Atlas (FAAH, FAAH2 & rs324420): "
+                "Across 5 human CNS snRNA datasets from 4 studies, GTEx v10 spinal FAAH (66.86 TPM, 1.92x liver) is predominantly oligodendrocytic (Barretto preprint Oligo 43.80 vs Ctrl MN 2.09 CPM; NIH Oligo 35.13 vs MN 3.63 CPM). "
+                "Adjusting NYGC ALS cord for oligodendrocyte markers (MOG/PLP1/MBP) collapses raw FAAH depletion (-0.506) to null cervical (+0.045, q=0.812) and lumbar (+0.180, q=0.100), while Barretto MN elevation tracks myelin ambient soup (MOG 7.6x). "
+                "Human FAAH2 is 5.4x liver-skewed and absent in rodents (Wei 2006 PMID:17015445), ER-luminal ABHD12 (Joshi 2018 PMID:30237167) and extracellular ACHE (L-cysteine NMDA excitotoxicity, Olney 1990 PMID:2185543) constrain cytosolic release, and common FAAH rs324420 (p.Pro129Thr, global AF 21.52%, AFR 36.40%; Chiang 2004 PMID:15254019; Boileau 2015 PMID:26036940) modulates brain activity. "
+                "Next-generation CNS cysteine prodrugs therefore require human S9/hepatocyte clearance, FAAH2-silence, P129T bridging, serine-hydrolase ABPP (van Esbroeck 2017 PMID:28596366), and glia-to-MN GSH transfer assays."
+            )
         elif acc_id == "EALS-053":
-            pass
+            disproves = (
+                f"{disproves}\n- Assay-Stratified Human cGAS SAR & ICH M12 Riluzole CYP1A2 Bounds: "
+                "Stratifying ChEMBL binding assays aligns primary Lama 2019 (PMID:31113940) G140 (14.0 nM biochemical vs 1,700 nM cellular; via Zhao 2022 review PMID:35635952 regioisomer CHEMBL5174318) with G150 (10.2 nM primary biochemical vs 1,960 nM cellular; 1.37x G140-to-G150 biochemical ratio, 192x cellular shift). "
+                "Ventus Compound 36 (PDB 9MDC, Cyr 2024 PMID:39691514) measures 32.0 nM Kinase-Glo versus 60.0 nM THP-1 LC-MS (1.88x cellular ratio), while Eli Lilly WO2024137752A1 (Sabnis 2024 editorial Patent Highlight PMID:39291029) reaches 2.0-8.0 nM biochemical with 0 THP-1 IC50s (CHEMBL5620249 cyanogenic -OCH2CN and 2-fluoroethoxy alerts vs clean CHEMBL5620136). "
+                "Modeled 100 mg BID dosing (fu,p=0.10, CL/F=12 L/h) requires <=1-2 nM biochemical potency and ICH M12 riluzole CYP1A2 R1 Ki,u >20.0 uM (AUCR<1.25 >4.65-7.23 uM across fm 0.65-0.90)."
+            )
+        elif acc_id == "EALS-057":
+            disproves = (
+                f"{disproves}\n- Human Motor-Neuron Phosphosite Observability & NEK1 Mutants: "
+                "Basal WT human i3 LMNs (Vargas 2026 PMID:41980068, 6,057 sites) directly detect CFAP410 S177, while Agarwal 2026 (PMID:42947405) shows NEK1 autophosphorylation mutants (NEK1 S14A/T156A/S418A) retain the kinase-dependent CFAP410 shift with exact site unmapped. "
+                "In Smeyers 2025 basal TBK1-KO cortical iNeurons (PMID:41171761), flat canonical RB1CC1 pS222 (-0.08) with intact IKBKE leaves predicted TBK1-CFAP410 S201 phosphorylation unproven."
+            )
+        elif acc_id == "EALS-058":
+            disproves = (
+                f"{disproves}\n- Basal TBK1-KO Phosphoproteome Sensitivity, MN Observability & Bank-Stratified Lumbar Multiomes: "
+                "Zero open human postmortem ALS CNS, TARDBP-KD neuronal, or inducible-mitophagy phosphoproteomes exist as of Dec 2026. "
+                "In Smeyers 2025 basal cortical TBK1-KO iNeurons (PMID:41171761), canonical RB1CC1 pS222 reads flat (-0.08) under intact IKBKE, leaving null basal substrate readouts unproven, while Watts 2023 ALS iPSC-MNs (PMID:38314348) detect RB1CC1 S222 and Vargas 2026 WT i3 LMNs (PMID:41980068) detect PRKD2 S710. "
+                "AMPK-mediated inhibitory RIPK1 pS416 (human pS416 / murine pS415, Zhang 2023 PMID:37384704; distinct from unmeasured TBK1 target T189, Xu 2018 PMID:30146158) dips only nominally (Welch q=0.418 across 647 watch sites). "
+                "Separately, adult spinal atlas Yadav 2023 (PMID:36731429, GSE190442) anchors healthy lineage specificity, whereas Barretto preprint GSE330130 lumbar multiomes suffer brain-bank confounding (Fisher p=0.0045, 0 FDR regulons; nominal within-bank microglial enrichment p=0.0152 includes TBK1)."
+            )
         elif acc_id == "EALS-055":
             disproves = (
                 f"{disproves} Miedema et al. 2025 semantic dementia proteomics (PMID:40713859) carries a wording erratum "

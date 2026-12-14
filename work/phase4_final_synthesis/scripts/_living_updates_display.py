@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (122 rows, 34 releases).
+"""Clean display projection for Living Research Log entries (125 rows, 35 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.3",
+        "dt": "2026-12-14",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "v2.12.3 Deep-Dive · 125 Log",
+        "digest": "Dissected the SARM1 17q11.2 cortical pQTL paradox, decoupled 2,500 nM Baricitinib polypharmacology from EALS-019 Arm B with pilavapadin CNS safety comparators, reviewed 5 human ALS/MN phosphoproteomes, and synced 14 monographs and triage cards plus standalone monograph update-count pills (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion and targeted monograph/card synchronization across three mechanistic follow-ups plus a 13-target catch-up refresh of previously log-only guardrails (RUN-P4-032, UPD-2026-12-14-07/08/09; 1,054 PMIDs, 924 DOIs, 252 ClinicalTrials.gov records / 277 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): dissected and narrowed the Wingo 2025 SARM1 cortical pQTL paradox on EALS-030 without falsifying the target (0/266 common EUR coding/canonical-splice proxies; GTEx v10 BA9 sole -1/+8 significant tissue outlier; Open Targets v4 rs2239910 Brain_Cortex coding MANE ENST00000585482 txQTL beta=+0.5301 p=8.524e-14 vs rs35714695 non-coding retained-intron ENST00000585453 beta=+0.6203; Snaptron-calibrated K641|E642 60-bp cryptic exon at 0.0180-0.0254% bulk ratio vs 6.2x-8.7x larger rival E642-deleting alt-3'SS; cortical protein-vs-MANE-txQTL sign inversion and 17q11.2 pleiotropy open); decoupled Bye 2026 #2/107 Baricitinib (2,500 nM = 657x NADALS CSF 3.804 nM) from EALS-019 Arm B as unattributable high-dose polypharmacology (22 non-JAK diluted-lysate Kinobeads hits, non-kinase SEPTIN9 co-elution unseparated, GAK refuted at 4,862 nM, PDB 4W9X Sorrell 2016 vs PDB 6VN8 Davis 2021 hinge parity, 14/16 ceiling + Table 9 IL6ST rival, Konig 2026 corrected to Cas9 CRISPRko, EIF2AK1 downgraded, loading-dose pilavapadin NCT04455633/NCT04662281 CNS AEs vs non-loading NCT06203002 with 0 posted results, and heuristic 11-gene liabilities); reviewed 5 CC BY 4.0 human phosphoproteomics cohorts against canonical UniProt Isoform-1 (0 open human postmortem ALS CNS or TARDBP-KD neuronal phosphoproteomes; Watts 2023 thapsigargin ER-stress Day 1/Day 2 vs DMSO STMN2 S62 drop opposing canonical JNK1/JNK polarity plus flat SARM1 S548; Aly 2023 fALS IMAC AAK1 + PMI confound; Vargas 2026 WT i3 LMN AP2M1 T156/PRKD2 S710/CFAP410 S177/STMN2 S50,S62/SARM1 S54,S572; Wang 2025 protein-level global phosphoproteomics SRSF7; Agarwal 2026 NEK1 S14A/T156A/S418A mutants retaining CFAP410 shift; mouse TTBK1/2-KO and mouse phosphoproteomics arms quarantined); and synchronized previously log-only guardrails into flagship monographs (EALS-006 Exon-17 CK2 AIS & EFR3B/EFR3A flip; EALS-030 57-structure/Ro 2026/Smeyers pS373; EALS-001 FUSION/Yadav/Iso-Seq; EALS-002 Yadav/Iso-Seq/APOE e4) and triage cards (EALS-014 GSE254209 quarantine, EALS-015 G2E3 triple-KD paradox, EALS-053 human cGAS SAR & CYP1A2 bounds, EALS-057/058 Smeyers/Watts/Vargas/Agarwal/Barretto bounds, EALS-043/044/045 native peptidomics & APOE e4/Olink confounders, EALS-050 FAAH/FAAH2/rs324420 atlas) while adding exact per-target update-count pills to all 8 standalone monographs.",
+        "bullets": [
+            "SARM1 17q11.2 pQTL paradox & isoform txQTL (UPD-2026-12-14-07; EALS-030 monograph synced): Falsifies common coding-epitope proxies (0/266 EUR), shows GTEx v10 BA9 is the sole negative significant tissue (-1/+8), resolves a positive coding MANE ENST00000585482 Brain_Cortex txQTL at rs2239910 (+0.5301, p=8.524e-14) vs non-coding retained-intron ENST00000585453, and calibrates the rs35714695 K641|E642 cryptic exon via Snaptron (0.0180-0.0254%) while leaving cortical protein-vs-txQTL sign inversion and 17q11.2 pleiotropy open.",
+            "Baricitinib polypharmacology & pilavapadin safety (UPD-2026-12-14-08; EALS-019 card synced): Decouples Bye 2026 #2/107 (2,500 nM = 657x CSF) from EALS-019 Arm B (22 non-JAK diluted-lysate Kinobeads hits, GAK refuted at 4,862 nM, PDB 4W9X Sorrell 2016 vs 6VN8 Davis 2021 hinge parity, 14/16 ceiling + IL6ST DEG), corrects Konig 2026 to Cas9 CRISPRko, separates pro-TYK2 support from JAK1/STAT1-3 risks (Leng 2022; Murata 2023), downgrades EIF2AK1, and adds 3 pilavapadin safety comparator NCTs (loading-dose NCT04455633 16.0%/26.4% vs 3.7% AE withdrawals vs non-loading NCT06203002 with 0 posted results).",
+            "Human ALS motor-neuron phosphoproteomics (UPD-2026-12-14-09; EALS-002/030/057/058 synced): Confirms 0 open human postmortem ALS CNS or TARDBP-KD neuronal phosphoproteomes (mouse TTBK1/2-KO Anderson 2026 and Caldi Gomes 2024 mouse phospho arm quarantined), logs Watts 2023 thapsigargin Day 1/Day 2 vs DMSO STMN2 S62 (-0.93 author protein-normalized, opposing Tararuk 2006 / Shin 2012 JNK polarity), flat SARM1 S548, and RB1CC1 S222, Aly 2023 fALS AAK1, Vargas 2026 AP2M1 T156/PRKD2 S710/CFAP410 S177, Wang 2025 SRSF7, and Agarwal 2026 NEK1 S14A/T156A/S418A retaining CFAP410 shift.",
+            "Monograph & triage-card catch-up sync + standalone update pills: Woven high-signal log-only guardrails into EALS-006 (CK2 AIS & EFR3B/EFR3A flip), EALS-030 (57-structure/Ro 2026/pS373), EALS-001 (FUSION/Yadav/Iso-Seq), EALS-002 (Yadav/Iso-Seq/APOE e4), EALS-014 (GSE254209 quarantine), EALS-015 (G2E3 triple-KD), EALS-053 (cGAS SAR/CYP1A2), EALS-057/058, EALS-043/044/045 (peptidomics/APOE e4/Olink), and EALS-050 (FAAH/FAAH2/rs324420), and added exact per-target update-count pills to all 8 standalone monograph HTMLs (1,054 PMIDs, 924 DOIs, 252 CT.gov / 277 total trials; 0 frozen-CSV changes).",
+        ],
+    },
     {
         "tag": "v2.12.2",
         "dt": "2026-12-14",
@@ -373,6 +387,42 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-14-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Human ALS Motor-Neuron Phosphoproteomics Review: STMN2 S62, SARM1 S548 & Assay Gaps",
+        "dlt": ["5 Human Cohorts Verified", "STMN2 S62 Opp. JNK", "0 Postmortem ALS Phos"],
+        "htk": "Reviewed 5 CC BY 4.0 human phosphoproteomes against UniProt Isoform-1, logged human MN STMN2 S62 and SARM1 S548, and confirmed zero open postmortem ALS CNS phosphoproteomes.",
+        "tk": "Verifies 5 CC BY 4.0 human phosphoproteomes against UniProt Isoform-1 (0 open human postmortem ALS CNS phosphoproteomes; 2 mouse arms quarantined), logging Watts 2023 thapsigargin Day 1/2 STMN2 S62 (-0.93, opposing JNK polarity) and SARM1 S548, Aly 2023 AAK1, Vargas 2026 AP2M1 T156, and NEK1-mutant CFAP410 shift.",
+        "plbl": "Prior Unchecked Human MN Phosphosite Observability & Species Mixing",
+        "sv": [
+            "Human ALS iPSC-MN & fALS Phosphoproteomics (Canonical Isoform-1 Verified)",
+            "fALS IMAC, Basal WT i3 LMN & Poly-PR/NEK1 Boundaries (0 Verdict Shifts)",
+        ],
+    },
+    "UPD-2026-12-14-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Baricitinib 2,500 nM Polypharmacology Decoupled From EALS-019 Arm B & Pilavapadin Safety",
+        "dlt": ["Bye #2 Decoupled", "GAK Refuted (4,862 nM)", "Pilavapadin 200/20 AE Drop"],
+        "htk": "Decoupled 2,500 nM Baricitinib polypharmacology from EALS-019 Arm B, corrected Konig 2026 to Cas9 CRISPRko, and logged loading-dose pilavapadin CNS AEs vs non-loading NCT06203002.",
+        "tk": "Decouples Bye 2026 #2/107 Baricitinib (2,500 nM = 657x CSF) from EALS-019 Arm B (22 non-JAK lysate hits, GAK refuted at 4,862 nM, PDB 4W9X Sorrell 2016 vs 6VN8 Davis 2021 parity, 14/16 ceiling), corrects Konig 2026 to Cas9 CRISPRko, and adds 3 pilavapadin comparator NCTs.",
+        "plbl": "Prior Unresolved 2,500 nM Baricitinib Attribution & Legacy Konig CRISPRi Label",
+        "sv": [
+            "Diluted-Lysate Polypharmacology, PDB 4W9X Parity & Bye 2026 Ceiling Review",
+            "Arm B Polarity, Pilavapadin Loading-Dose Safety & Heuristic 11-Gene Liabilities",
+        ],
+    },
+    "UPD-2026-12-14-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SARM1 17q11.2 Cortical pQTL Paradox Dissection, Isoform txQTL & Cryptic Exon Calibration",
+        "dlt": ["0/266 Coding Proxies", "BA9 Sole -1/+8 Outlier", "MANE txQTL +0.530"],
+        "htk": "Dissected and narrowed the Wingo cortical SARM1 pQTL paradox across coding proxies, 54 GTEx v10 tissues, Open Targets v4 txQTLs, and Snaptron calibration without falsifying EALS-030.",
+        "tk": "Dissects and narrows Wingo 2025 negative cortical SARM1 pQTL (PMID:40921788) without falsifying EALS-030: falsifies coding proxies (0/266 EUR), shows GTEx v10 BA9 sole -1/+8 outlier, finds positive coding MANE txQTL (+0.530, p=8.52e-14), calibrates rs35714695 cryptic exon (0.018-0.025%), and leaves protein-vs-txQTL inversion open.",
+        "plbl": "Prior Unresolved Wingo 2025 Negative Cortical SARM1 pQTL Paradox",
+        "sv": [
+            "Coding-Proxy Falsification, GTEx v10 Tissue Split & Coding-vs-Noncoding txQTL",
+            "Snaptron Cryptic-Exon Calibration & Open Protein-vs-txQTL Paradox",
+        ],
+    },
     "UPD-2026-12-14-06": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Smeyers 2025 iNeuron Phosphoproteome Calibration & Non-Commercial Kinome Notice",

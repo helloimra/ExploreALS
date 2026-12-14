@@ -416,6 +416,19 @@ def sanitize_public_prose(txt: str) -> str:
         ("WO2023235719A1", "WO2023235719A2"),
         ("41/52 attrition", "52 MAD and 41 OLE participants"),
         (
+            "uncontrolled 41/52 (21.2% attrition) OLE survivorship without a Day-421 placebo arm",
+            "uncontrolled OLE survivorship across 52 MAD and 41 OLE participants without a Day-421 placebo arm (overall dropout cannot be derived from MAD/OLE totals alone)",
+        ),
+        ("[-31% vs pbo p=0.07]", "and -31% vs placebo p=0.069"),
+        (
+            "healthy-volunteer circulating plasma cADPR (ASCO #12148) is >90-95% ecto-CD38/BST1-generated (PMID:32087251; PMID:16750163)",
+            "human plasma cADPR source shares remain unmeasured in ASCO #12148 (stylized 5-10% SARM1 prior assigns 90-95% to non-SARM1 sources such as CD38/BST1 based on mouse tissue KOs, PMID:32087251; PMID:16750163)",
+        ),
+        (
+            "conditional RNA-based binomial scenarios: 38.2% (2:2) to 61.8% (4:0) at LSV 1 dPSI=0.2139 (sensitivity 31.1% to 52.5% at LSV 2 dPSI=0.1697)",
+            "Joseph 2025-calibrated partial-penetrance heteromer interpolation: 18.7-20.8% pooled (3-recording span 12.8-31.0%) at LSV 1 dPSI=0.2139 and 14.9-16.7% at LSV 2 dPSI=0.1697 (retired uncalibrated complete-poisoning upper bound 38.2-61.8% contradicted measured 43.8%)",
+        ),
+        (
             "CHEMBL1741221 (995 inhibitors, 0 activators)",
             "CHEMBL1741221 (995 activity records across 665 unique molecules, incl. 42 inactive and 9 undetermined; 0 validated activators)",
         ),
@@ -430,8 +443,12 @@ def sanitize_public_prose(txt: str) -> str:
         ("Open Targets v2.1.1 LOEUF=0.430, pLI=0.9996", "gnomAD v4.1.1 / Open Targets GraphQL LOEUF=0.430, pLI=0.9996"),
         ("Open Targets v2.1.1 LOEUF=1.054", "gnomAD v4.1.1 / Open Targets GraphQL LOEUF=1.054"),
         (
+            "mouse-active micromolar brain-penetrant cGAS tool TDI-6570 CID:137943015 rescuing TDP-43 Q331K mouse splicing & iPSC microglia-MN co-cultures in Liu et al. 2026 PMID:41809005 (preprint), PMC12970331)",
+            "species-split cGAS tools mouse-selective TDI-6570 CID:137943015 rescuing TDP-43 Q331K mice and human-selective SS-1386 rescuing human iPSC microglia-MN co-cultures in Liu et al. 2026 preprint PMID:41809005, PMC12970331)",
+        ),
+        (
             "TDI-6570 CID:137943015 rescuing TDP-43 Q331K mouse splicing & iPSC microglia-MN co-cultures",
-            "mouse-selective TDI-6570 (CID:137943015) rescuing TDP-43 Q331K mice and human-selective SS-1386 rescuing human iPSC microglia-MN co-cultures",
+            "mouse-selective TDI-6570 CID:137943015 rescuing TDP-43 Q331K mice and human-selective SS-1386 rescuing human iPSC microglia-MN co-cultures",
         ),
         ("Suppl. Data 6 gene P=0.00334", "Supplementary Data 3 (file MOESM6) gene omnibus P=0.00334"),
         ("Suppl. Data 6 P=0.00334", "Supplementary Data 3 (file MOESM6) P=0.00334"),

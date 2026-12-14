@@ -234,7 +234,7 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-053", "proves"): [
         ("Covariate-adjusted NYGC spinal cord", "- Postmortem Spinal Cord ALS-Glia Upregulation: Covariate-adjusted NYGC spinal cord"),
         ("PMID:36482247), convergent preclinical ALS", "PMID:36482247).\n- Preclinical ALS & Microglial Rescue Benchmarks: Convergent preclinical ALS"),
-        ("PMID:41809005 (preprint), PMC12970331), 2.41A human CGAS", "PMID:41809005 (preprint), PMC12970331).\n- Active-Site Crystal Structure & Low Genetic Constraint: 2.41A human CGAS"),
+        ("preprint PMID:41809005, PMC12970331), 2.41A human CGAS", "preprint PMID:41809005, PMC12970331).\n- Active-Site Crystal Structure & Low Genetic Constraint: 2.41A human CGAS"),
     ],
     ("EALS-053", "disproves"): [
         ("Genotype-stratified NYGC spinal cord", "- Sporadic C9-Negative Attenuation & Microgliosis Confounding: Genotype-stratified NYGC spinal cord"),

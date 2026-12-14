@@ -952,6 +952,14 @@
       "title": "A mutation in VPS35, encoding a subunit of the retromer complex, causes late-onset Parkinson disease.",
       "type": "journal-article"
     },
+    "10.1016/j.ajhg.2019.04.001": {
+      "doi": "10.1016/j.ajhg.2019.04.001",
+      "pmid": "31104773",
+      "title": "A Recurrent Missense Variant in AP2M1 Impairs Clathrin-Mediated Endocytosis and Causes Developmental and Epileptic Encephalopathy.",
+      "first_author": "Helbig I",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.1016/j.apsb.2025.02.027": {
       "doi": "10.1016/j.apsb.2025.02.027",
       "first_author": "Li F",
@@ -1163,6 +1171,14 @@
       "pmid": "42551425",
       "title": "Distinct cellular phenotypes of language and executive decline in amyotrophic lateral sclerosis.",
       "year": "2026"
+    },
+    "10.1016/j.cellsig.2023.110717": {
+      "doi": "10.1016/j.cellsig.2023.110717",
+      "pmid": "37187216",
+      "title": "STAT1/3 signaling suppresses axon degeneration and neuronal cell death through regulation of NAD+-biosynthetic and consuming enzymes.",
+      "first_author": "Murata H",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1016/j.celrep.2019.01.019": {
       "doi": "10.1016/j.celrep.2019.01.019",
@@ -1604,6 +1620,14 @@
       "title": "Lysosomal LAMP proteins regulate lysosomal pH by direct inhibition of the TMEM175 channel.",
       "year": 2023
     },
+    "10.1016/j.molcel.2024.01.016": {
+      "doi": "10.1016/j.molcel.2024.01.016",
+      "pmid": "38340717",
+      "title": "The HRI branch of the integrated stress response selectively triggers mitophagy.",
+      "first_author": "Chakrabarty Y",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.1016/j.molcel.2025.05.022": {
       "doi": "10.1016/j.molcel.2025.05.022",
       "first_author": "Zu Y",
@@ -1709,6 +1733,14 @@
       "pmid": "27321923",
       "title": "Activation of HIPK2 Promotes ER Stress-Mediated Neurodegeneration in Amyotrophic Lateral Sclerosis.",
       "year": 2016
+    },
+    "10.1016/j.neuron.2017.02.022": {
+      "doi": "10.1016/j.neuron.2017.02.022",
+      "pmid": "28334607",
+      "title": "The SARM1 Toll/Interleukin-1 Receptor Domain Possesses Intrinsic NAD+ Cleavage Activity that Promotes Pathological Axonal Degeneration.",
+      "first_author": "Essuman K",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1016/j.neuron.2018.02.027": {
       "doi": "10.1016/j.neuron.2018.02.027",
@@ -1931,6 +1963,14 @@
     "10.1016/j.str.2010.06.018": {
       "title": "Structural Insights into RNA Recognition by the Alternate-Splicing Regulator CUG-Binding Protein 1",
       "type": "journal-article"
+    },
+    "10.1016/j.str.2015.12.015": {
+      "doi": "10.1016/j.str.2015.12.015",
+      "pmid": "26853940",
+      "title": "Family-wide Structural Analysis of Human Numb-Associated Protein Kinases.",
+      "first_author": "Sorrell FJ",
+      "year": 2016,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1016/j.str.2019.09.011": {
       "doi": "10.1016/j.str.2019.09.011",
@@ -2504,6 +2544,14 @@
     "10.1038/s41467-020-17524-7": {
       "title": "Retromer stabilization results in neuroprotection in a model of Amyotrophic Lateral Sclerosis.",
       "type": "journal-article"
+    },
+    "10.1038/s41467-021-26331-7": {
+      "doi": "10.1038/s41467-021-26331-7",
+      "pmid": "34671015",
+      "title": "GAK and PRKCD are positive regulators of PRKN-independent mitophagy.",
+      "first_author": "Munson MJ",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1038/s41467-022-31031-x": {
       "doi": "10.1038/s41467-022-31031-x",
@@ -3387,6 +3435,14 @@
       "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
       "type": "journal-article"
     },
+    "10.1073/pnas.1216204109": {
+      "doi": "10.1073/pnas.1216204109",
+      "pmid": "23188802",
+      "title": "SCG10 is a JNK target in the axonal degeneration pathway.",
+      "first_author": "Shin JE",
+      "year": 2012,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.1073/pnas.1218528110": {
       "doi": "10.1073/pnas.1218528110",
       "first_author": "Donovan J",
@@ -3529,6 +3585,14 @@
       "first_author": "Lee SG",
       "year": 2008,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1074/jbc.RA118.004578": {
+      "doi": "10.1074/jbc.RA118.004578",
+      "pmid": "30333228",
+      "title": "c-Jun N-terminal kinase (JNK)-mediated phosphorylation of SARM1 regulates NAD+ cleavage activity to inhibit mitochondrial respiration.",
+      "first_author": "Murata H",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1074/jbc.RA118.005640": {
       "doi": "10.1074/jbc.RA118.005640",
@@ -3700,6 +3764,14 @@
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "title": "Neuronal pentraxin 2 is reduced in the cerebrospinal fluid of patients with amyotrophic lateral sclerosis.",
       "year": 2026
+    },
+    "10.1083/jcb.200511055": {
+      "doi": "10.1083/jcb.200511055",
+      "pmid": "16618812",
+      "title": "JNK1 phosphorylation of SCG10 determines microtubule dynamics and axodendritic length.",
+      "first_author": "Tararuk T",
+      "year": 2006,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1084/jem.20252645": {
       "doi": "10.1084/jem.20252645",
@@ -4421,6 +4493,14 @@
       "title": "BBB opening with focused ultrasound in nonhuman primates and Parkinson's disease patients: Targeted AAV vector delivery and PET imaging.",
       "year": 2023
     },
+    "10.1126/sciadv.adn2528": {
+      "doi": "10.1126/sciadv.adn2528",
+      "pmid": "40344059",
+      "title": "Kinome screening identifies integrated stress response kinase EIF2AK1/HRI as a negative regulator of PINK1 mitophagy signaling.",
+      "first_author": "Singh PK",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.1126/sciadv.ads0505": {
       "first_author": "Cheemala A",
       "journal": "Sci Adv",
@@ -4433,6 +4513,14 @@
       "journal": "Sci Adv",
       "title": "An alternative cytoplasmic SFPQ isoform with reduced phase separation potential is up-regulated in ALS.",
       "year": "2025"
+    },
+    "10.1126/sciadv.aej0510": {
+      "doi": "10.1126/sciadv.aej0510",
+      "pmid": "43138301",
+      "title": "Subcellularly compartmentalized tau tubulin kinase signaling at the axon initial segment.",
+      "first_author": "Anderson AP",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1126/science.1066901": {
       "doi": "10.1126/science.1066901",
@@ -4487,6 +4575,22 @@
       "verified_via": "ncbi_efetch_v291",
       "year": 2017
     },
+    "10.1126/science.aan4368": {
+      "doi": "10.1126/science.aan4368",
+      "pmid": "29191878",
+      "title": "The target landscape of clinical kinase drugs.",
+      "first_author": "Klaeger S",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2123"
+    },
+    "10.1126/science.aax1911": {
+      "doi": "10.1126/science.aax1911",
+      "pmid": "31439792",
+      "title": "NAD+ cleavage activity by animal and plant TIR domains in cell death pathways.",
+      "first_author": "Horsefield S",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.1126/science.aay8826": {
       "doi": "10.1126/science.aay8826",
       "journal": "Science",
@@ -4521,6 +4625,14 @@
       "first_author": "Copley KE",
       "year": 2026,
       "verified_via": "ncbi_efetch_v2110"
+    },
+    "10.1126/scisignal.adx6752": {
+      "doi": "10.1126/scisignal.adx6752",
+      "pmid": "41980068",
+      "title": "Brain-derived neurotrophic factor coordinates neuron-intrinsic programs to enhance axonal regeneration in human motor neurons.",
+      "first_author": "Vargas JNS",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1126/scitranslmed.aad9157": {
       "doi": "10.1126/scitranslmed.aad9157",
@@ -4810,6 +4922,14 @@
       "pmid": "39709457",
       "title": "CHMP2B promotes CHMP7 mediated nuclear pore complex injury in sporadic ALS.",
       "year": "2024"
+    },
+    "10.1186/s40478-025-01977-2": {
+      "doi": "10.1186/s40478-025-01977-2",
+      "pmid": "40140908",
+      "title": "C9ORF72 poly-PR disrupts expression of ALS/FTD-implicated STMN2 through SRSF7.",
+      "first_author": "Wang KS",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.1186/s40478-025-02077-x": {
       "title": "Proteomics of the temporal cortex in semantic dementia reveals brain-region specific molecular pathology and regulation of the TDP-43-ANXA11 interactome.",
@@ -5114,6 +5234,14 @@
       "title": "ALS-linked KIF5A ΔExon27 mutant causes neuronal toxicity through gain-of-function.",
       "year": 2022
     },
+    "10.15252/emmm.202012697": {
+      "doi": "10.15252/emmm.202012697",
+      "pmid": "32473600",
+      "title": "Mechanism of baricitinib supports artificial intelligence-predicted testing in COVID-19 patients.",
+      "first_author": "Stebbing J",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "10.15302/vita.2026.05.0032": {
       "doi": "10.15302/vita.2026.05.0032",
       "first_author": "Wang Y",
@@ -5121,6 +5249,14 @@
       "not_indexed_in_pubmed": true,
       "title": "Structural basis for heteromeric assembly and subthreshold activation of human M-channel",
       "year": 2026
+    },
+    "10.1681/ASN.0000001130": {
+      "doi": "10.1681/ASN.0000001130",
+      "pmid": "42149668",
+      "title": "Loss of Cyclin G-Associated Kinase Leads to Lysosome Dysfunction and Immune Modulation in Podocytes.",
+      "first_author": "Bunda P",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.17632/rd8kt4brt5.2": {
       "first_author": "Costa, Marcos",
@@ -5297,6 +5433,14 @@
       "title": "Sarm1 deficiency impairs synaptic function and leads to behavioral deficits, which can be ameliorated by an mGluR allosteric modulator.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2014
+    },
+    "10.3389/fncel.2023.1327361": {
+      "doi": "10.3389/fncel.2023.1327361",
+      "pmid": "38314348",
+      "title": "Analyzing the ER stress response in ALS patient derived motor neurons identifies druggable neuroprotective targets.",
+      "first_author": "Watts ME",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.3389/fneur.2022.1009113": {
       "journal": "Front Neurol",
@@ -5483,6 +5627,14 @@
       "journal": "J Vis Exp",
       "title": "Convection Enhanced Delivery of Optogenetic Adeno-associated Viral Vector to the Cortex of Rhesus Macaque Under Guidance of Online MRI Images.",
       "year": 2019
+    },
+    "10.3892/ijmm.2021.5028": {
+      "doi": "10.3892/ijmm.2021.5028",
+      "pmid": "34468012",
+      "title": "Targeted disruption of GAK stagnates autophagic flux by disturbing lysosomal dynamics.",
+      "first_author": "Miyazaki M",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "10.3988/jcn.2022.0213": {
       "doi": "10.3988/jcn.2022.0213",
@@ -7305,6 +7457,22 @@
       "status": "COMPLETED",
       "title": "HEALEY ALS Platform Trial - Regimen B Verdiperstat"
     },
+    "NCT04455633": {
+      "brief_title": "Efficacy, Safety, and PK of LX9211 in Participants With Diabetic Peripheral Neuropathic Pain",
+      "official_title": "A Phase 2, Randomized, Double-blind, Placebo-controlled, Parallel-group, Multicenter Study to Evaluate the Efficacy, Safety, and Pharmacokinetics of LX9211 in the Treatment of Diabetic Peripheral Neuropathic Pain",
+      "title": "Efficacy, Safety, and PK of LX9211 in Participants With Diabetic Peripheral Neuropathic Pain",
+      "sponsor": "Lexicon Pharmaceuticals",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 319,
+      "has_results": true,
+      "primary_completion_date": "2022-05-23",
+      "completion_date": "2022-06-28",
+      "last_update_post_date": "2025-06-25"
+    },
     "NCT04494256": {
       "brief_title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation",
       "completion_date": "2024-08-13",
@@ -7434,6 +7602,22 @@
       "sponsor": "Helixmith Co., Ltd.",
       "status": "COMPLETED",
       "title": "Safety of Engensis in Participants With Amyotrophic Lateral Sclerosis"
+    },
+    "NCT04662281": {
+      "brief_title": "Efficacy and Safety of LX9211 in Participants With Postherpetic Neuralgia",
+      "official_title": "A Phase 2, Double-blind, Randomized, Placebo-controlled, Parallel-group Study to Evaluate the Efficacy and Safety of LX9211 in the Treatment of Postherpetic Neuralgia (RELIEF-PHN1)",
+      "title": "Efficacy and Safety of LX9211 in Participants With Postherpetic Neuralgia",
+      "sponsor": "Lexicon Pharmaceuticals",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 79,
+      "has_results": true,
+      "primary_completion_date": "2022-11-18",
+      "completion_date": "2022-12-28",
+      "last_update_post_date": "2026-02-13"
     },
     "NCT04731324": {
       "brief_title": "Clinical Study to Evaluate the Safety, Tolerability and Pharmacokinetics and Pharmacodynamics of ZYIL1 Following Oral Administration in Healthy Volunteers",
@@ -8562,6 +8746,22 @@
       "sponsor": "Neurizon Therapeutics Limited",
       "status": "COMPLETED",
       "title": "An Open Label Extension Study of Monepantel in Individuals With Motor Neurone Disease"
+    },
+    "NCT06203002": {
+      "brief_title": "A Dose-ranging Study in Patients With Diabetic Peripheral Neuropathic Pain (DPNP)",
+      "official_title": "A Phase 2b, Dose-ranging, Randomized, Double-blind, PlacebO-controlled, Parallel-GRoup, MulticEnter Study in PatientS With Diabetic Peripheral Neuropathic Pain (PROGRESS)",
+      "title": "A Dose-ranging Study in Patients With Diabetic Peripheral Neuropathic Pain (DPNP)",
+      "sponsor": "Lexicon Pharmaceuticals",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 496,
+      "has_results": false,
+      "primary_completion_date": "2025-01-14",
+      "completion_date": "2025-02-24",
+      "last_update_post_date": "2025-10-10"
     },
     "NCT06205121": {
       "brief_title": "Efficacy and Safety Study of OATD-01 in Patients With Active Pulmonary Sarcoidosis",
@@ -10139,6 +10339,18 @@
       "pubdate": "2005 Dec 13",
       "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS."
     },
+    "16618812": {
+      "pmid": "16618812",
+      "title": "JNK1 phosphorylation of SCG10 determines microtubule dynamics and axodendritic length.",
+      "first_author": "Tararuk T",
+      "year": 2006,
+      "pubdate": "2006 Apr 24",
+      "journal": "J Cell Biol",
+      "doi": "10.1083/jcb.200511055",
+      "pmcid": "PMC2063817",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "16750163": {
       "first_author": "Young GS",
       "journal": "Biochem Biophys Res Commun",
@@ -10611,6 +10823,18 @@
       "pubdate": "2012 Sep",
       "title": "EPHA4 is a disease modifier of amyotrophic lateral sclerosis in animal models and in humans."
     },
+    "23188802": {
+      "pmid": "23188802",
+      "title": "SCG10 is a JNK target in the axonal degeneration pathway.",
+      "first_author": "Shin JE",
+      "year": 2012,
+      "pubdate": "2012 Dec 26",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1216204109",
+      "pmcid": "PMC3535671",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "23319625": {
       "doi": "10.1073/pnas.1218528110",
       "first_author": "Donovan J",
@@ -11068,6 +11292,18 @@
       "pubdate": "2015 Dec",
       "title": "Flecainide in Amyotrophic Lateral Sclerosis as a Neuroprotective Strategy (FANS): A Randomized Placebo-Controlled Trial."
     },
+    "26853940": {
+      "pmid": "26853940",
+      "title": "Family-wide Structural Analysis of Human Numb-Associated Protein Kinases.",
+      "first_author": "Sorrell FJ",
+      "year": 2016,
+      "pubdate": "2016 Mar 01",
+      "journal": "Structure",
+      "doi": "10.1016/j.str.2015.12.015",
+      "pmcid": "PMC4780864",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "26911633": {
       "doi": "10.1212/WNL.0000000000002507",
       "first_author": "Weiss MD",
@@ -11274,6 +11510,18 @@
       "pubdate": "2017 May 4",
       "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8."
     },
+    "28334607": {
+      "pmid": "28334607",
+      "title": "The SARM1 Toll/Interleukin-1 Receptor Domain Possesses Intrinsic NAD+ Cleavage Activity that Promotes Pathological Axonal Degeneration.",
+      "first_author": "Essuman K",
+      "year": 2017,
+      "pubdate": "2017 Mar 22",
+      "journal": "Neuron",
+      "doi": "10.1016/j.neuron.2017.02.022",
+      "pmcid": "PMC6284238",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "28388050": {
       "doi": "10.1021/acs.jmedchem.6b01469",
       "first_author": "Rankovic Z",
@@ -11418,6 +11666,18 @@
       "journal": "Autophagy",
       "pubdate": "2018",
       "title": "AKT-mediated phosphorylation of ATG4B impairs mitochondrial activity and enhances the Warburg effect in hepatocellular carcinoma cells."
+    },
+    "29191878": {
+      "pmid": "29191878",
+      "title": "The target landscape of clinical kinase drugs.",
+      "first_author": "Klaeger S",
+      "year": 2017,
+      "pubdate": "2017 Dec 01",
+      "journal": "Science",
+      "doi": "10.1126/science.aan4368",
+      "pmcid": "PMC6542668",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "29216042": {
       "pmid": "29216042",
@@ -11716,6 +11976,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
     },
+    "30333228": {
+      "pmid": "30333228",
+      "title": "c-Jun N-terminal kinase (JNK)-mediated phosphorylation of SARM1 regulates NAD+ cleavage activity to inhibit mitochondrial respiration.",
+      "first_author": "Murata H",
+      "year": 2018,
+      "pubdate": "2018 Dec 07",
+      "journal": "J Biol Chem",
+      "doi": "10.1074/jbc.RA118.004578",
+      "pmcid": "PMC6295714",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "30406192": {
       "pmid": "30406192",
       "title": "Role of the K+-Cl- Cotransporter KCC2a Isoform in Mammalian Respiration at Birth.",
@@ -11930,6 +12202,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
     },
+    "31104773": {
+      "pmid": "31104773",
+      "title": "A Recurrent Missense Variant in AP2M1 Impairs Clathrin-Mediated Endocytosis and Causes Developmental and Epileptic Encephalopathy.",
+      "first_author": "Helbig I",
+      "year": 2019,
+      "pubdate": "2019 Jun 06",
+      "journal": "Am J Hum Genet",
+      "doi": "10.1016/j.ajhg.2019.04.001",
+      "pmcid": "PMC6556875",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "31113940": {
       "pmid": "31113940",
       "title": "Development of human cGAS-specific small-molecule inhibitors for repression of dsDNA-triggered interferon expression.",
@@ -12040,6 +12324,18 @@
       "pmcid": "PMC6706914",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "31439792": {
+      "pmid": "31439792",
+      "title": "NAD+ cleavage activity by animal and plant TIR domains in cell death pathways.",
+      "first_author": "Horsefield S",
+      "year": 2019,
+      "pubdate": "2019 Aug 23",
+      "journal": "Science",
+      "doi": "10.1126/science.aax1911",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "31471201": {
       "pmid": "31471201",
@@ -12328,6 +12624,18 @@
       "journal": "J Chem Inf Model",
       "pubdate": "2020 Jun 22",
       "title": "In Silico Screening-Based Discovery of Novel Inhibitors of Human Cyclic GMP-AMP Synthase: A Cross-Validation Study of Molecular Docking and Experimental Testing."
+    },
+    "32473600": {
+      "pmid": "32473600",
+      "title": "Mechanism of baricitinib supports artificial intelligence-predicted testing in COVID-19 patients.",
+      "first_author": "Stebbing J",
+      "year": 2020,
+      "pubdate": "2020 Aug 07",
+      "journal": "EMBO Mol Med",
+      "doi": "10.15252/emmm.202012697",
+      "pmcid": "PMC7300657",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "32481440": {
       "doi": "10.1097/MD.0000000000020423",
@@ -12810,6 +13118,18 @@
       "pubdate": "2021 Oct 1",
       "title": "Association of Variants in the SPTLC1 Gene With Juvenile Amyotrophic Lateral Sclerosis."
     },
+    "34468012": {
+      "pmid": "34468012",
+      "title": "Targeted disruption of GAK stagnates autophagic flux by disturbing lysosomal dynamics.",
+      "first_author": "Miyazaki M",
+      "year": 2021,
+      "pubdate": "2021 Oct",
+      "journal": "Int J Mol Med",
+      "doi": "10.3892/ijmm.2021.5028",
+      "pmcid": "PMC8416139",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "34471993": {
       "doi": "10.1007/s13555-021-00596-8",
       "first_author": "Chimalakonda A",
@@ -12835,6 +13155,18 @@
       "journal": "PLoS Genet",
       "pubdate": "2021 Sep",
       "title": "A more accurate method for colocalisation analysis allowing for multiple causal variants."
+    },
+    "34671015": {
+      "pmid": "34671015",
+      "title": "GAK and PRKCD are positive regulators of PRKN-independent mitophagy.",
+      "first_author": "Munson MJ",
+      "year": 2021,
+      "pubdate": "2021 Oct 20",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-021-26331-7",
+      "pmcid": "PMC8528926",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "34678870": {
       "first_author": "Henderson RD",
@@ -13603,6 +13935,18 @@
       "pubdate": "2023",
       "title": "Cox regression and survival analysis from the tauro-urso-deoxycholic trial in amyotrophic lateral sclerosis."
     },
+    "37187216": {
+      "pmid": "37187216",
+      "title": "STAT1/3 signaling suppresses axon degeneration and neuronal cell death through regulation of NAD+-biosynthetic and consuming enzymes.",
+      "first_author": "Murata H",
+      "year": 2023,
+      "pubdate": "2023 Aug",
+      "journal": "Cell Signal",
+      "doi": "10.1016/j.cellsig.2023.110717",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "37188479": {
       "doi": "10.26508/lsa.202201740",
       "first_author": "Gregorczyk M",
@@ -14015,6 +14359,18 @@
       "pubdate": "2024",
       "title": "An Exploratory, Randomized, Double-Blind Clinical Trial of Dipraglurant for Blepharospasm."
     },
+    "38314348": {
+      "pmid": "38314348",
+      "title": "Analyzing the ER stress response in ALS patient derived motor neurons identifies druggable neuroprotective targets.",
+      "first_author": "Watts ME",
+      "year": 2023,
+      "pubdate": "2023",
+      "journal": "Front Cell Neurosci",
+      "doi": "10.3389/fncel.2023.1327361",
+      "pmcid": "PMC10834640",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "38315730": {
       "doi": "10.1371/journal.pgen.1011138",
       "first_author": "Sweeney KM",
@@ -14029,6 +14385,18 @@
       "pmcid": "PMC11021611",
       "pubdate": "2024 Apr",
       "title": "SPTLC2 variants are associated with early-onset ALS and FTD due to aberrant sphingolipid synthesis."
+    },
+    "38340717": {
+      "pmid": "38340717",
+      "title": "The HRI branch of the integrated stress response selectively triggers mitophagy.",
+      "first_author": "Chakrabarty Y",
+      "year": 2024,
+      "pubdate": "2024 Mar 21",
+      "journal": "Mol Cell",
+      "doi": "10.1016/j.molcel.2024.01.016",
+      "pmcid": "PMC11062084",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "38352833": {
       "doi": "10.1021/acsmedchemlett.3c00391",
@@ -14876,6 +15244,18 @@
       "pubdate": "2025 Apr 8",
       "title": "Single-cell transcriptomic and functional studies identify glial state changes and a role for inflammatory RIPK1 signaling in ALS pathogenesis."
     },
+    "40140908": {
+      "pmid": "40140908",
+      "title": "C9ORF72 poly-PR disrupts expression of ALS/FTD-implicated STMN2 through SRSF7.",
+      "first_author": "Wang KS",
+      "year": 2025,
+      "pubdate": "2025 Mar 26",
+      "journal": "Acta Neuropathol Commun",
+      "doi": "10.1186/s40478-025-01977-2",
+      "pmcid": "PMC11948778",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "40143847": {
       "first_author": "Meyer J",
       "journal": "Front Neurosci",
@@ -14951,6 +15331,18 @@
       "journal": "J Neurol Sci",
       "pubdate": "2025 Jun 15",
       "title": "Characterization of human healthy i(3) lower motor neurons exposed to CSF from ALS patients stratified by UNC13A and C9ORF72 genotype."
+    },
+    "40344059": {
+      "pmid": "40344059",
+      "title": "Kinome screening identifies integrated stress response kinase EIF2AK1/HRI as a negative regulator of PINK1 mitophagy signaling.",
+      "first_author": "Singh PK",
+      "year": 2025,
+      "pubdate": "2025 May 09",
+      "journal": "Sci Adv",
+      "doi": "10.1126/sciadv.adn2528",
+      "pmcid": "PMC12063660",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "40349338": {
       "doi": "10.1016/j.celrep.2025.115695",
@@ -16109,6 +16501,18 @@
       "pubdate": "2026 Apr 23",
       "title": "Structure-Based Discovery of Imidazo[4,5-c]pyridine SARM1 Modulators Showing Paradoxical Activation."
     },
+    "41980068": {
+      "pmid": "41980068",
+      "title": "Brain-derived neurotrophic factor coordinates neuron-intrinsic programs to enhance axonal regeneration in human motor neurons.",
+      "first_author": "Vargas JNS",
+      "year": 2026,
+      "pubdate": "2026 Apr 14",
+      "journal": "Sci Signal",
+      "doi": "10.1126/scisignal.adx6752",
+      "pmcid": "PMC7619598",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "41981045": {
       "doi": "10.1038/s41598-026-48100-6",
       "first_author": "Neumann M",
@@ -16297,6 +16701,18 @@
       "pmcid": "PMC13346301",
       "pubdate": "2026 May 16",
       "title": "Pharmacological Characterization of GLPG3667, a Tyrosine Kinase 2-Selective Inhibitor, for the Treatment of Inflammatory and Autoimmune Diseases."
+    },
+    "42149668": {
+      "pmid": "42149668",
+      "title": "Loss of Cyclin G-Associated Kinase Leads to Lysosome Dysfunction and Immune Modulation in Podocytes.",
+      "first_author": "Bunda P",
+      "year": 2026,
+      "pubdate": "2026 Nov 01",
+      "journal": "J Am Soc Nephrol",
+      "doi": "10.1681/ASN.0000001130",
+      "pmcid": "PMC13742993",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
     },
     "42150581": {
       "first_author": "Papi A",
@@ -17557,6 +17973,18 @@
       "pubdate": "2026",
       "title": "ALS- and FTD-associated C9orf72 G4C2 repeats interact with expansion segment ES9S to promote ribosome aggregation."
     },
+    "43138301": {
+      "pmid": "43138301",
+      "title": "Subcellularly compartmentalized tau tubulin kinase signaling at the axon initial segment.",
+      "first_author": "Anderson AP",
+      "year": 2026,
+      "pubdate": "2026 Dec 04",
+      "journal": "Sci Adv",
+      "doi": "10.1126/sciadv.aej0510",
+      "pmcid": "PMC13837835",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2123"
+    },
     "43138521": {
       "doi": "10.1212/CPJ.0000000000200689",
       "first_author": "Dubin J",
@@ -17749,5 +18177,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.2"
+  "schema_version": "2.12.3"
 }
