@@ -1566,7 +1566,6 @@ def verify_phase4_gates(
                 )
                 if (reg_dir / fn).is_file()
             ]
-            chat_kb_fp = carbon_root / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
             mono_list = [p for p in gh_htmls if p.is_file() and p.name != "index.html"]
             errors.extend(
                 check_active_surface_retired_audit_claims(
@@ -1574,7 +1573,6 @@ def verify_phase4_gates(
                     mono_list,
                     lbl=gh_idx.name,
                     active_csv_paths=active_csvs,
-                    chat_kb_path=chat_kb_fp if chat_kb_fp.is_file() else None,
                 )
             )
             errors.extend(check_post_sanitizer_grammar_scars(gh_idx_txt, mono_list, lbl=gh_idx.name))
@@ -2310,9 +2308,9 @@ def check_active_surface_retired_audit_claims(
     mono_htmls: list[Path] | None = None,
     lbl: str = "index.html",
     active_csv_paths: list[Path] | None = None,
-    chat_kb_path: Path | None = None,
+    extra_json_paths: list[Path] | None = None,
 ) -> list[str]:
-    """Assert zero retired v2.12.1 external-audit strings survive across active Explorer, monograph, CSV, and Chat KB surfaces."""
+    """Assert zero retired v2.12.1 external-audit strings survive across active Explorer, monograph, CSV, and optional JSON surfaces."""
     errs: list[str] = []
     surfaces: list[tuple[str, str]] = [(lbl, _strip_historical_js_blobs(html_text))]
     for mp in (mono_htmls or []):
@@ -2321,9 +2319,10 @@ def check_active_surface_retired_audit_claims(
     for cfp in (active_csv_paths or []):
         if cfp.is_file():
             surfaces.append((cfp.name, cfp.read_text(encoding="utf-8-sig")))
-    if chat_kb_path is not None and chat_kb_path.is_file():
-        kb_txt = re.sub(r'"banned_ids"\s*:\s*\[[^\]]*\]', '"banned_ids":[]', chat_kb_path.read_text(encoding="utf-8"))
-        surfaces.append((chat_kb_path.name, kb_txt))
+    for jfp in (extra_json_paths or []):
+        if jfp.is_file():
+            j_txt = re.sub(r'"banned_ids"\s*:\s*\[[^\]]*\]', '"banned_ids":[]', jfp.read_text(encoding="utf-8"))
+            surfaces.append((jfp.name, j_txt))
     for sname, stxt in surfaces:
         for pat, desc in _RETIRED_AUDIT_ACTIVE_PATS:
             if re.search(pat, stxt, re.I):

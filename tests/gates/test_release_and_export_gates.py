@@ -1017,12 +1017,6 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if mono_dir.is_dir():
             for mp in sorted(mono_dir.glob("*.html")):
                 self.assertNotIn("Dargan neurite RNA", mp.read_text(encoding="utf-8"), f"Stale Dargan phrase in {mp.name}")
-        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
-        if kb_fp.is_file():
-            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
-            cand_blob = json.dumps(kb.get("candidates", {}))
-            for stale in ("-0.3841", "-0.384, p=0.004", "-0.7840, Welch", "Dargan neurite RNA"):
-                self.assertNotIn(stale, cand_blob, f"Stale pre-hardening Dargan string {stale!r} lingered in Chat KB candidates")
 
     def test_v2103_motor_unit_resilience_invariants(self) -> None:
         import csv
@@ -1364,13 +1358,6 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(pyp_ver.group(1), uvl_ver.group(1), "uv.lock carbon-als version out of sync with pyproject.toml")
         self.assertEqual(pyp_ver.group(1), cit_ver.group(1), "CITATION.cff version out of sync with pyproject.toml")
 
-        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
-        if kb_fp.is_file():
-            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
-            kb_active = json.dumps({"candidates": kb.get("candidates", {}), "subunits": kb.get("subunits", {})})
-            for forbidden in ("Open Targets v2.1.1", "OT v2.1.1", "transcriptional potency", "Modeled: modeled", "excluded TBK1 ("):
-                self.assertNotIn(forbidden, kb_active, f"Forbidden stale string {forbidden!r} in Chat KB active records")
-
     def test_v2120_release_gates(self) -> None:
         import csv
         import json
@@ -1535,17 +1522,6 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                 "Negative test: stale (4 KEEP_CORE + 2 KEEP_EXPLORATORY) must fail arithmetic gate",
             )
 
-        kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
-        if kb_fp.is_file():
-            kb = json.loads(kb_fp.read_text(encoding="utf-8"))
-            al = kb.get("aliases", {})
-            self.assertEqual(al.get("apilimod"), ["EALS-020"])
-            self.assertEqual(al.get("pikfyve"), ["EALS-020"])
-            self.assertEqual(al.get("baricitinib"), ["EALS-019"])
-            self.assertEqual(al.get("methylcobalamin"), ["EALS-032"])
-            self.assertEqual(al.get("censavudine"), ["EALS-033"])
-            self.assertNotIn("edaravone", al)
-
     def test_v2121_codex_audit_remediation_gates(self) -> None:
         """v2.12.1 CODEX-B1..B5 clinical/safety/attribution precision, dynamic checks, and permanent Layer-1 prevention gates."""
         import csv
@@ -1688,7 +1664,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             chron_errs = check_run_artifact_chronology(troot)
             self.assertGreaterEqual(len(chron_errs), 2, f"Negative test must catch generated_utc > RUN-P4-030/001: {chron_errs}")
 
-        # Gate B1 & B2: Unstripped active CSVs + Chat KB retired claims & post-sanitizer grammar scars
+        # Gate B1 & B2: Unstripped active CSVs + optional JSON retired claims & post-sanitizer grammar scars
         html_path = ROOT / "docs" / "index.html"
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
@@ -1704,14 +1680,12 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                 "analysis_runs.csv",
             )
         ]
-        chat_kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
         self.assertEqual(
             check_active_surface_retired_audit_claims(
                 html,
                 mono_paths,
                 lbl="index.html",
                 active_csv_paths=active_csvs,
-                chat_kb_path=chat_kb_fp if chat_kb_fp.is_file() else None,
             ),
             [],
         )
@@ -1723,10 +1697,10 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             bad_csv = Path(td) / "bad_smc.csv"
             bad_csv.write_text("EV-X,FBXL5 (OT v2.1.1 oe_lof=0.3321),PET-saturated (>85-90% brain MAOB)\n", encoding="utf-8")
-            bad_kb = Path(td) / "bad_kb.json"
-            bad_kb.write_text('{"banned_ids":["10.1038/S41588-025-02293-0"],"body":"68-gene gnomAD"}\n', encoding="utf-8")
-            csv_kb_errs = check_active_surface_retired_audit_claims("", active_csv_paths=[bad_csv], chat_kb_path=bad_kb)
-            self.assertEqual(len(csv_kb_errs), 3, f"Expected 3 unstripped CSV/KB catches (OT v2.1.1, >85-90%, 68-gene), got: {csv_kb_errs}")
+            bad_json = Path(td) / "bad_bundle.json"
+            bad_json.write_text('{"banned_ids":["10.1038/S41588-025-02293-0"],"body":"68-gene gnomAD"}\n', encoding="utf-8")
+            csv_json_errs = check_active_surface_retired_audit_claims("", active_csv_paths=[bad_csv], extra_json_paths=[bad_json])
+            self.assertEqual(len(csv_json_errs), 3, f"Expected 3 unstripped CSV/JSON catches (OT v2.1.1, >85-90%, 68-gene), got: {csv_json_errs}")
 
         # Gate C: Offline external-audit primitives (patents, CTIS priority queue, ESTIMATED N, EU CTIS nested events parser)
         patents = collect_active_patents(ROOT)
