@@ -454,7 +454,7 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
             ".cq-3",
             ".cq-4",
             ".cq-date-3",
-            '<details id="contrasts-drawer"',
+            'id="home-contrasts-strip"',
             '<select id="tr-filter" aria-hidden="true" tabindex="-1" class="hidden">',
             '<select id="rep-filter" aria-hidden="true" tabindex="-1" class="hidden">',
             "Side-by-Side Subunit Comparison Matrix",
@@ -462,7 +462,7 @@ const DATA_SUM = {"EALS-001":{"verdict":"Sun 2023 UKB-PPP plasma Olink; Flecaini
             'font-size="13.5"',
         ):
             self.assertIn(tok, html, f"Missing site-wide UX token {tok!r} in Explorer HTML")
-        self.assertNotIn('<details id="contrasts-drawer" open', html, "#contrasts-drawer must default to collapsed (F-014)")
+        self.assertNotIn('id="contrasts-drawer"', html, "Tab 1 #contrasts-drawer must remain removed (consolidated onto Home)")
 
         ds = json.loads(re.search(r"^const DATA_SUM = (.*);$", html, re.M).group(1))
         dm = json.loads(re.search(r"^const DATA_MONOGRAPHS = (.*);$", html, re.M).group(1))
@@ -1017,16 +1017,6 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if mono_dir.is_dir():
             for mp in sorted(mono_dir.glob("*.html")):
                 self.assertNotIn("Dargan neurite RNA", mp.read_text(encoding="utf-8"), f"Stale Dargan phrase in {mp.name}")
-        # Packaging version parity: pyproject.toml == uv.lock (carbon-als) == CITATION.cff
-        pyp_ver = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
-        cit_ver = re.search(r'^version:\s*"?([^"\r\n]+)"?', (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M)
-        uvl_ver = re.search(r'name\s*=\s*"carbon-als"\s*\nversion\s*=\s*"([^"]+)"', (ROOT / "uv.lock").read_text(encoding="utf-8"))
-        self.assertIsNotNone(pyp_ver, "Missing version in pyproject.toml")
-        self.assertIsNotNone(cit_ver, "Missing version in CITATION.cff")
-        self.assertIsNotNone(uvl_ver, "Missing carbon-als version in uv.lock")
-        self.assertEqual(pyp_ver.group(1), uvl_ver.group(1), "uv.lock carbon-als version out of sync with pyproject.toml")
-        self.assertEqual(pyp_ver.group(1), cit_ver.group(1), "CITATION.cff version out of sync with pyproject.toml")
-
         kb_fp = ROOT / "chat_worker" / "src" / "generated" / "chat_kb_index.json"
         if kb_fp.is_file():
             kb = json.loads(kb_fp.read_text(encoding="utf-8"))
@@ -1309,6 +1299,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             ">10 uM ChEMBL EAAT2 potency",
             ">10 uM ChEMBL EC50",
             "CHMP7 LOEUF 0.496",
+            'id="home-top-leads"',
         ):
             self.assertNotIn(forbidden, html, f"Forbidden stale string {forbidden!r} in Explorer HTML")
         # Active portfolio/summary/monograph cards must have 0 stale Tier-2 ATG4B retention language
@@ -1329,7 +1320,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             for forbidden in ("Open Targets v2.1.1", "OT v2.1.1", "transcriptional potency", "Modeled: modeled", "excluded TBK1 ("):
                 self.assertNotIn(forbidden, blob, f"Forbidden stale string {forbidden!r} in {var_name}")
         for required in (
-            'id="home-top-leads"',
+            'id="home-contrasts-strip"',
+            'id="home-upd-digest"',
+            '"naive_short"',
+            '"finding_short"',
+            '"digest"',
             'id="glossary-tip"',
             'role="dialog"',
             "<kbd>",
@@ -1351,6 +1346,14 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                 self.assertNotIn(forbidden, eals034_mono, f"Forbidden stale string {forbidden!r} in EALS-034.html")
             max_sz = max(p.stat().st_size for p in mono_files)
             self.assertLess(max_sz, 650_000, f"Standalone monograph bloat regression: max {max_sz} bytes >= 650 KB")
+
+        # Anti-mid-sentence-truncation gate on Tab 1 Triage preview cards & hurdles (zero '...' or '…' slicing)
+        m_fgs = re.search(r"function firstGateSummary\([\s\S]*?\n\}", html)
+        self.assertIsNotNone(m_fgs, "Missing firstGateSummary in Explorer HTML")
+        self.assertNotIn("\\u2026", m_fgs.group(0), "firstGateSummary must never chop sentences with ellipsis")
+        self.assertNotIn("\u2026", m_fgs.group(0), "firstGateSummary must never chop sentences with ellipsis")
+        self.assertNotIn("full.slice(0, 49)", html, "compactHurdleLabel must never chop hurdle pills mid-phrase")
+        self.assertNotIn("rawBsum.slice(0, 260)", html, "Trial summary preview must break on full sentences, not mid-word")
 
         # Packaging version parity: pyproject.toml == uv.lock (carbon-als) == CITATION.cff
         pyp_ver = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)

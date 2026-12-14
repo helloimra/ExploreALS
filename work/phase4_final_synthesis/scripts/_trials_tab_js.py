@@ -206,7 +206,8 @@ function renderTrialInspector(isEmpty=false){
   const bsumParas = rawBsum
     ? rawBsum.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="leading-relaxed text-[var(--foreground)]">${esc(p)}</p>`).join('')
     : '<p class="text-[var(--muted-foreground)] italic">No summary available in snapshot.</p>';
-  const bsumPreview = rawBsum.length > 360 ? (rawBsum.slice(0, 260).replace(/[,;:\s]+\S*$/, '') + '...') : '';
+  const bsumFirst = (typeof firstGateSummary === 'function') ? firstGateSummary(rawBsum) : rawBsum;
+  const bsumPreview = (rawBsum.length > 360 && bsumFirst && bsumFirst.length < rawBsum.length) ? bsumFirst : '';
   const bsumCardHtml = bsumPreview
     ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
         <div class="text-[var(--muted-foreground)] font-mono">${esc(bsumLbl)}</div>

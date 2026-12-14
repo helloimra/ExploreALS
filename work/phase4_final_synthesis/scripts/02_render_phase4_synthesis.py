@@ -289,6 +289,7 @@ def main() -> None:
                 "shdr": disp["shdr"],
                 "dlt": disp["dlt"],
                 "tk": disp["tk"],
+                "htk": disp.get("htk", ""),
                 "plbl": disp["plbl"],
                 "sv": disp["sv"],
                 "ids": [legacy_to_accession(x.strip()) for x in u["affected_ids"].split(";") if x.strip()],

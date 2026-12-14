@@ -25,12 +25,12 @@ initDefaultExpandedReleases();
 
 function updScopeBadge(sc, compact=false){
   if(sc === 'PORTFOLIO_CHANGE'){
-    return `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-mono font-semibold text-xs whitespace-nowrap" title="Adds a candidate, shifts a priority tier, or revises a candidate's scope">&#9733; ${compact ? 'Portfolio' : 'Portfolio Update'}</span>`;
+    return `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-mono font-semibold text-xs whitespace-nowrap" title="Adds a candidate, shifts a priority tier, or revises a candidate's scope">&#9733; ${compact ? 'Portfolio' : 'Portfolio Update'}</span>`;
   }
   if(sc === 'REGISTRY_GATE'){
-    return `<span class="px-1.5 py-0.5 rounded border border-[var(--muted-foreground)] bg-[var(--background)] text-[var(--foreground)] font-mono font-semibold text-xs whitespace-nowrap" title="Updates ASO splice-target windows, off-target safety rules, or record corrections">&#9672; ${compact ? 'Splice/Data' : 'Splice &amp; Data Update'}</span>`;
+    return `<span class="px-1.5 py-0.5 rounded border border-[var(--muted-foreground)] bg-[var(--card)] text-[var(--foreground)] font-mono font-semibold text-xs whitespace-nowrap" title="Updates ASO splice-target windows, off-target safety rules, or record corrections">&#9672; ${compact ? 'Splice/Data' : 'Splice &amp; Data Update'}</span>`;
   }
-  return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="New studies or trials reviewed; all candidate verdicts unchanged">&#9675; ${compact ? 'Review' : 'Evidence Review &middot; Verdicts Held'}</span>`;
+  return `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="New studies or trials reviewed; all candidate verdicts unchanged">&#9675; ${compact ? 'Review' : 'Evidence Review &middot; Verdicts Held'}</span>`;
 }
 function humanizeUpdateProse(raw){
   return String(raw || '')
@@ -94,9 +94,9 @@ function humanizeUpdateProse(raw){
     .replace(/\bPre-Docking\b/gi, 'Pre-Screening');
 }
 function updCatChip(cat){
-  if(cat === 'CLINICAL_TRIAL') return '<span class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Clinical Trial</span>';
-  if(cat === 'LITERATURE_INGESTION') return '<span class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Literature / Cohort</span>';
-  return '<span class="font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Model / Re-Analysis</span>';
+  if(cat === 'CLINICAL_TRIAL') return '<span class="upd-entry-meta font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Clinical Trial</span>';
+  if(cat === 'LITERATURE_INGESTION') return '<span class="upd-entry-meta font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Literature / Cohort</span>';
+  return '<span class="upd-entry-meta font-mono text-xs text-[var(--muted-foreground)] whitespace-nowrap">Model / Re-Analysis</span>';
 }
 function updShortCandLabel(aid){
   if(aid === 'PORTFOLIO_WIDE') return `All ${DATA_PORT.length}`;
@@ -455,11 +455,17 @@ function renderHomeReleaseDigest(){
       });
       const picks = sortedRows.slice(0, hiLimit);
       const restPicks = sortedRows.slice(hiLimit);
-      const mkHiBtn = u => `
-        <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-start justify-between gap-2 text-xs cursor-pointer">
-          <span class="min-w-0 line-clamp-2 leading-snug text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr)), true)}</span>
+      const mkHiBtn = u => {
+        const tkShort = u.htk ? String(u.htk).trim() : (u.tk ? String(u.tk).split(/(?<=[.!?])\s+/)[0] : '');
+        return `
+        <button type="button" data-open-upd-id="${esc(u.id)}" class="w-full text-left px-2.5 py-2 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-start justify-between gap-2 text-xs cursor-pointer transition">
+          <span class="min-w-0 space-y-0.5">
+            <span class="block font-medium text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${u.sc === 'PORTFOLIO_CHANGE' ? '&#9733;' : (u.sc === 'REGISTRY_GATE' ? '&#9672;' : '&#9675;')}</span>${annotateAcronyms(esc(u.shdr || humanizeUpdateProse(u.hdr)), true)}</span>
+            ${tkShort ? `<span class="block text-xs text-[var(--muted-foreground)] leading-snug">${annotateAcronyms(esc(tkShort), true)}</span>` : ''}
+          </span>
           <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
         </button>`;
+      };
       const hiLinks = picks.map(mkHiBtn).join('');
       const moreLinksHtml = restPicks.length
         ? `<details class="pt-0.5"><summary class="cursor-pointer select-none font-mono text-xs text-[var(--link)] hover:underline">+${restPicks.length} more ${esc(rm.tag)} Research Log ${restPicks.length === 1 ? 'entry' : 'entries'}</summary><div class="space-y-1 mt-1.5">${restPicks.map(mkHiBtn).join('')}</div></details>`
@@ -485,13 +491,16 @@ function renderHomeReleaseDigest(){
         const s = String(txt || '');
         const cIdx = s.indexOf(': ');
         if(cIdx > 0 && cIdx <= 64){
-          return `<strong class="font-medium text-[var(--foreground)]">${linkifyRelText(s.slice(0, cIdx + 1))}</strong>${linkifyRelText(s.slice(cIdx + 1))}`;
+          return `<strong class="font-semibold text-[var(--foreground)]">${linkifyRelText(s.slice(0, cIdx + 1))}</strong>${linkifyRelText(s.slice(cIdx + 1))}`;
         }
         return linkifyRelText(s);
       };
-      const summaryHtml = (rm.bullets && rm.bullets.length)
-        ? `<ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">${rm.bullets.map(b => `<li>${formatRelBullet(b)}</li>`).join('')}</ul>`
-        : `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${linkifyRelText(rm.summary)}</p>`;
+      const fallbackBrief = (!picks.length && (rm.digest || rm.summary))
+        ? `<p class="text-xs text-[var(--muted-foreground)] leading-snug">${linkifyRelText(rm.digest || String(rm.summary || '').split(/(?<=[.!?])\s+/)[0])}</p>`
+        : '';
+      const notesHtml = (rm.bullets && rm.bullets.length)
+        ? `<details class="pt-0.5"><summary class="cursor-pointer select-none font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--link)]">Release notes (${rm.bullets.length})</summary><ul class="list-disc pl-4 mt-2 pt-2 border-t border-[var(--card-border)] space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">${rm.bullets.map(b => `<li>${formatRelBullet(b)}</li>`).join('')}</ul></details>`
+        : '';
       return `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -501,8 +510,9 @@ function renderHomeReleaseDigest(){
           </div>
           <button type="button" data-open-upd-rel="${esc(rm.tag)}" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">${relRows.length} ${relRows.length === 1 ? 'entry' : 'entries'} &rarr;</button>
         </div>
-        ${summaryHtml}
-        <div class="space-y-1">${hiLinks}${moreLinksHtml}</div>
+        ${fallbackBrief}
+        <div class="space-y-1.5">${hiLinks}${moreLinksHtml}</div>
+        ${notesHtml}
       </div>`;
     }).join('');
     bodyContent = `<div class="space-y-2">${relCards}</div>`;
@@ -558,7 +568,7 @@ function renderHomeReleaseDigest(){
           <h2 class="text-sm font-semibold text-[var(--foreground)]">What&apos;s New &middot; Release Digest</h2>
           <span role="status" aria-live="polite" aria-label="${esc(liveMsg)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">${DATA_UPDATES.length} Entries &middot; ${DATA_RELEASE_META.length} Releases</span>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">Click a category below to filter updates here, or open the full Research Log.</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">Latest releases at a glance. Pick a category to filter, or click any Research Log entry to inspect details.</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" data-dl-reg="updates" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; CSV</button>
@@ -811,32 +821,29 @@ function renderUpdatesWorkbench(){
   });
   const relMetaMap = new Map((typeof DATA_RELEASE_META !== 'undefined' ? DATA_RELEASE_META : []).map(r => [r.tag, r]));
   let html = retSlot ? '' : updRetBar;
-  let relIdx = 0;
   byRel.forEach((relRows, tag) => {
     const rm = relMetaMap.get(tag) || {tag, dt: relRows[0].dt, badge: `${relRows.length} entries`, scope: 'CONFIRMED_AUDIT'};
     const open = isFiltered ? (expandedUpdReleases[tag] !== false) : Boolean(expandedUpdReleases[tag]);
-    const topBdr = (relIdx > 0 || updRetBar) ? 'border-t ' : '';
-    relIdx++;
-    html += `<div class="mb-2">
-      <button type="button" data-toggle-upd-rel="${esc(tag)}" aria-expanded="${open ? 'true' : 'false'}" class="sticky top-0 z-10 w-full text-left px-3 py-2 bg-[var(--card)] ${topBdr}border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-[var(--content)]">
-        <span class="min-w-0 flex items-center gap-1.5 font-mono"><span class="text-[var(--muted-foreground)] shrink-0">${open ? '&#9662;' : '&#9656;'}</span><strong class="text-[var(--foreground)] shrink-0 whitespace-nowrap">${esc(tag)}</strong><span class="text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">&middot; ${esc(rm.dt)}</span><span class="hidden sm:inline truncate text-[var(--muted-foreground)]">&middot; ${esc(rm.badge)}</span></span>
-        <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">(${relRows.length})</span>
+    html += `<div class="upd-rel-grp">
+      <button type="button" data-toggle-upd-rel="${esc(tag)}" aria-expanded="${open ? 'true' : 'false'}" class="upd-rel-hdr sticky top-0 z-10 w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer">
+        <span class="min-w-0 flex items-center gap-1.5 font-mono"><span class="upd-rel-tri shrink-0">${open ? '&#9662;' : '&#9656;'}</span><strong class="upd-rel-ver shrink-0 whitespace-nowrap">${esc(tag)}</strong><span class="shrink-0 whitespace-nowrap">&middot; ${esc(rm.dt)}</span><span class="hidden sm:inline truncate">&middot; ${esc(rm.badge)}</span></span>
+        <span class="upd-rel-cnt font-mono text-xs tabular-nums shrink-0">${relRows.length}</span>
       </button>`;
     if(open){
-      html += '<div class="divide-y divide-[var(--card-border)]">' + relRows.map(u => {
+      html += '<div class="upd-entry-list">' + relRows.map(u => {
         const on = u.id === selectedUpdId;
         const nonWide = u.ids.filter(x => x !== 'PORTFOLIO_WIDE');
         const syms = u.ids.includes('PORTFOLIO_WIDE')
           ? (nonWide.length ? `All ${DATA_PORT.length} (focus: ${updShortSymOnly(nonWide[0])}${nonWide.length > 1 ? ' +' + (nonWide.length - 1) : ''})` : `All ${DATA_PORT.length} Candidates`)
           : (u.ids.slice(0, 2).map(updShortSymOnly).join(', ') + (u.ids.length > 2 ? ` +${u.ids.length - 2}` : ''));
         const subN = parseUpdateSubFindings(u.post, u.sv || []).items.length || 1;
-        return `<button type="button" aria-current="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="w-full text-left block px-3 py-2.5 cursor-pointer border-l-2 ${on ? 'bg-[var(--content)] border-l-[var(--primary)]' : 'bg-[var(--background)] border-l-transparent hover:bg-[var(--content)]'} space-y-1.5">
+        return `<button type="button" aria-current="${on ? 'true' : 'false'}" data-select-upd="${esc(u.id)}" class="upd-entry-btn w-full text-left block pl-3.5 pr-3 py-2.5 cursor-pointer space-y-1.5">
           <span class="flex items-center justify-between gap-1.5">
             <span class="flex items-center gap-1.5 min-w-0">${updScopeBadge(u.sc, true)} ${updCatChip(u.cat)}</span>
-            <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">${esc(u.dt.slice(5))}</span>
+            <span class="upd-entry-meta font-mono text-xs text-[var(--muted-foreground)] shrink-0">${esc(u.dt.slice(5))}</span>
           </span>
           <span class="block text-xs font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${esc(u.shdr || humanizeUpdateProse(u.hdr))}</span>
-          <span class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
+          <span class="upd-entry-meta flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted-foreground)]">
             <span class="truncate">${esc(syms)}</span>
             <span class="shrink-0">${subN} ${subN === 1 ? 'finding' : 'findings'} &middot; ${u.srcs.length} ${u.srcs.length === 1 ? 'source' : 'sources'}</span>
           </span>

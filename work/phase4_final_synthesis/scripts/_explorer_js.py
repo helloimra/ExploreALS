@@ -119,7 +119,6 @@ function defaultHashForCurrentState(){
 }
 
 function buildHistorySnapshot(targetHash){
-  const dr = document.getElementById('contrasts-drawer');
   const ivL = document.getElementById('iv-leads');
   return {
     tab: activeTab, selectedId: selectedId,
@@ -129,7 +128,8 @@ function buildHistorySnapshot(targetHash){
     dossierLens: (typeof dossierLens !== 'undefined' ? dossierLens : 'ALL'),
     activeQuick: activeQuick, activeEpi: activeEpi, activeLens: activeLens,
     pSearch: valOf('p-search'), pOrigin: valOf('p-origin','ALL'), pDec: valOf('p-dec','ALL'), pTier: valOf('p-tier','ALL'), pSort: valOf('p-sort','rank'),
-    contrastsOpen: Boolean(dr && dr.open),
+    homeContrastPage: homeContrastPage,
+    homeContrastOpenIdx: homeContrastOpenIdx,
     homeDigestFilter: (typeof homeDigestFilter !== 'undefined' ? homeDigestFilter : 'ALL'),
     activeUpdCat: activeUpdCat,
     activeUpdScope: (typeof activeUpdScope !== 'undefined' ? activeUpdScope : 'ALL'),
@@ -269,48 +269,8 @@ function shortMod(s){
   return fm;
 }
 
-function renderHomeTopLeads(){
-  const box = document.getElementById('home-top-leads');
-  if(!box || typeof DATA_PORT === 'undefined') return;
-  const t1 = DATA_PORT.filter(r => r.tier === 'TIER_1_ACTIONABLE_NOW');
-  const leads = DATA_PORT.filter(r => isTopPriorityTier(r.tier));
-  const nCore = leads.filter(r => r.dec === 'KEEP_CORE').length;
-  const nExpl = leads.length - nCore;
-  const cards = leads.map(r => {
-    const s = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
-    const shortBlurb = (s && s.triage_v2 && s.triage_v2.bluf)
-      ? s.triage_v2.bluf
-      : ((s && (s.edge_text || s.verdict)) ? String(s.edge_text || s.verdict).split(/(?<=[.!?])\\s+/)[0] : '');
-    const clipped = shortBlurb.length > 145 ? shortBlurb.slice(0, 142).replace(/[,;:\\s]+$/, '') + '...' : shortBlurb;
-    return `<article class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex flex-col justify-between gap-2 text-xs">
-      <div class="space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-1">
-          <span class="font-mono font-bold text-[var(--primary)]">#${r.rk} &middot; ${esc(r.id)}</span>
-          ${decBadge(r.dec, r.id, r.epi)}
-        </div>
-        <h3 class="font-semibold text-[var(--foreground)] leading-snug">${esc(r.name)}</h3>
-        <div class="font-mono text-xs text-[var(--muted-foreground)] leading-snug">${esc(shortMod(r.mod))}</div>
-        <div class="text-xs text-[var(--muted-foreground)] leading-snug">${esc(humanizeEnum(r.basis))} &middot; ${r.hcnt} gate${r.hcnt===1?'':'s'}</div>
-        ${clipped ? `<p class="text-xs text-[var(--foreground)] leading-snug pt-1 border-t border-[var(--card-border)]">${esc(clipped)}</p>` : ''}
-      </div>
-      <div class="pt-1 flex items-center justify-between gap-1.5">
-        <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(shortTrl(r.trl))}</span>
-        <button type="button" data-open-dossier="${esc(r.id)}" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer whitespace-nowrap">Monograph &rarr;</button>
-      </div>
-    </article>`;
-  }).join('');
-  box.innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)] font-mono font-semibold text-xs shrink-0">TOP ${leads.length} VALIDATION LEADS</span>
-        <h2 class="text-sm font-semibold text-[var(--foreground)]">${t1.length} Tier 1 Translational Leads &middot; ${leads.length} Tier 2 Preclinical / PD Validation Programs (${nCore} Keep &middot; Core + ${nExpl} Biomarker-Gated Trial)</h2>
-      </div>
-      <button type="button" data-switch-tab="portfolio" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Open ${DATA_PORT.length}-Hypothesis Triage Table &rarr;</button>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">${cards}</div>`;
-}
-
 let homeContrastPage = 0;
+let homeContrastOpenIdx = -1;
 function renderHomeContrastsPreview(){
   const box = document.getElementById('home-contrasts-strip');
   if(!box || typeof DATA_CONTRASTS === 'undefined' || !DATA_CONTRASTS.length) return;
@@ -331,29 +291,91 @@ function renderHomeContrastsPreview(){
       : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--foreground)]';
     return `<button type="button" data-home-contrast-page="${val}" aria-pressed="${on ? 'true' : 'false'}" class="px-2 py-0.5 rounded border font-mono text-xs cursor-pointer transition whitespace-nowrap">${lbl}</button>`.replace('class="', 'class="' + cls + ' ');
   }).join('');
-  const cardsHtml = slice.map((row, i) => {
-    const num = startIdx + i + 1;
-    const ctx = row.ids[0] || 'EALS-030';
-    const pills = row.ids.map(cid => {
-      const cp = DATA_PORT.find(x => x.id === cid);
-      const sLbl = cp ? (cp.sym || cp.name).split(/[\\s(/]/)[0] : '';
-      return `<button type="button" data-open-dossier="${esc(cid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cid + ')') : esc(cid)}" class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-[var(--link)] text-xs cursor-pointer whitespace-nowrap">${sLbl ? esc(sLbl) + ' &middot; ' : ''}${esc(cid)} &rarr;</button>`;
-    }).join(' ');
-    const naiveCls = showAll ? 'leading-relaxed' : 'leading-snug';
-    const findCls = showAll ? 'leading-relaxed' : 'leading-snug line-clamp-3';
-    const gateHtml = showAll
-      ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1.5 border-t border-[var(--card-border)]"><strong class="font-mono text-[var(--success)]">Validation Rule:</strong> ${escLink(row.gate, ctx)}</p>`
-      : '';
-    return `<article class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex flex-col gap-1.5 text-xs">
-      <div class="flex flex-wrap items-center justify-between gap-1.5">
-        <h3 class="font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] mr-1">#${num}</span>${esc(row.domain)}</h3>
-        <div class="flex flex-wrap gap-1">${pills}</div>
-      </div>
-      <p class="text-xs text-[var(--muted-foreground)] ${naiveCls}"><strong class="font-mono text-[var(--muted-foreground)]">Assumed:</strong> ${esc(row.naive)}</p>
-      <p class="text-xs text-[var(--foreground)] ${findCls}"><strong class="font-mono text-[var(--primary)]">Verified:</strong> ${escLink(row.finding, ctx)}</p>
-      ${gateHtml}
-    </article>`;
-  }).join('');
+  const splitSents = raw => {
+    const s = String(raw || '').trim();
+    if(!s) return [];
+    const out = [];
+    let depth = 0, start = 0;
+    for(let j = 0; j < s.length - 1; j++){
+      const ch = s[j];
+      if(ch === '(' || ch === '[') depth++;
+      else if((ch === ')' || ch === ']') && depth > 0) depth--;
+      else if(depth === 0 && (ch === '.' || ch === '!' || ch === '?') && s[j + 1] === ' ' && (j - start) >= 22){
+        const pre = s.slice(Math.max(0, j - 6), j + 1);
+        if(!/(?:et al|vs|cf|Fig|Figs|Suppl|Dr|No|e\\.g|i\\.e)\\.$/.test(pre) && /[A-Z0-9]/.test(s[j + 2] || '')){
+          out.push(s.slice(start, j + 1).trim());
+          start = j + 2;
+        }
+      }
+    }
+    const tail = s.slice(start).trim();
+    if(tail) out.push(tail);
+    return out;
+  };
+  const renderBulletOrPara = (raw, ctx, txtCls) => {
+    const sents = splitSents(raw);
+    if(sents.length <= 1) return `<p class="${txtCls} leading-relaxed">${escLink(raw, ctx)}</p>`;
+    return `<ul class="list-disc pl-4 space-y-1.5 ${txtCls} leading-relaxed">${sents.map(st => `<li>${escLink(st, ctx)}</li>`).join('')}</ul>`;
+  };
+  const mkPills = row => row.ids.map(cid => {
+    const cp = DATA_PORT.find(x => x.id === cid);
+    const sLbl = cp ? (cp.sym || cp.name).split(/[\\s(/]/)[0] : '';
+    return `<button type="button" data-open-dossier="${esc(cid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cid + ')') : esc(cid)}" class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-[var(--link)] text-xs cursor-pointer whitespace-nowrap">${sLbl ? esc(sLbl) + ' &middot; ' : ''}${esc(cid)} &rarr;</button>`;
+  }).join(' ');
+  const rowsHtml = [];
+  for(let rOff = 0; rOff < slice.length; rOff += 3){
+    const chunk = slice.slice(rOff, rOff + 3);
+    let trayHtml = '';
+    const cardsHtml = chunk.map((row, ci) => {
+      const gIdx = startIdx + rOff + ci;
+      const num = gIdx + 1;
+      const isOpen = (homeContrastOpenIdx === gIdx);
+      const pills = mkPills(row);
+      const naiveTxt = row.naive_short || row.naive;
+      const findingTxt = row.finding_short || row.finding;
+      const cardSurface = isOpen
+        ? 'bg-[var(--content)] border-[var(--primary)]'
+        : 'bg-[var(--background)] border-[var(--card-border)]';
+      if(isOpen){
+        const ctx = row.ids[0] || 'EALS-030';
+        trayHtml = `<div id="home-contrast-tray" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--primary)] space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="font-mono font-bold text-[var(--primary)]">#${num}</span>
+              <span class="font-semibold text-[var(--foreground)]">${esc(row.domain)}</span>
+              <span class="flex flex-wrap gap-1">${pills}</span>
+            </div>
+            <button type="button" data-home-contrast-close="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer whitespace-nowrap shrink-0">Close &times;</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--muted-foreground)]">Field assumption:</strong> ${escLink(row.naive, ctx)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="space-y-1.5">
+              <div class="font-mono font-semibold text-[var(--primary)]">Verified evidence</div>
+              ${renderBulletOrPara(row.finding, ctx, 'text-[var(--foreground)]')}
+            </div>
+            <div class="space-y-1.5 md:pl-3 md:border-l md:border-[var(--card-border)]">
+              <div class="font-mono font-semibold text-[var(--success)]">Validation rule</div>
+              ${renderBulletOrPara(row.gate, ctx, 'text-[var(--muted-foreground)]')}
+            </div>
+          </div>
+        </div>`;
+      }
+      return `<article class="p-2.5 rounded-lg border ${cardSurface} flex flex-col justify-between gap-2 text-xs transition">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <h3 class="font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] mr-1">#${num}</span>${esc(row.domain)}</h3>
+            <div class="flex flex-wrap gap-1">${pills}</div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-snug"><strong class="font-mono text-[var(--muted-foreground)]">Assumed:</strong> ${esc(naiveTxt)}</p>
+          <p class="text-xs text-[var(--foreground)] leading-snug"><strong class="font-mono text-[var(--primary)]">Verified:</strong> ${esc(findingTxt)}</p>
+        </div>
+        <div class="pt-1">
+          <button type="button" data-home-contrast-toggle="${gIdx}" aria-expanded="${isOpen ? 'true' : 'false'}" class="font-mono text-xs ${isOpen ? 'text-[var(--primary)] font-semibold' : 'text-[var(--link)]'} hover:underline cursor-pointer">${isOpen ? '&#9662; Hide details' : '&#9656; Details &amp; validation rule'}</button>
+        </div>
+      </article>`;
+    }).join('');
+    rowsHtml.push(`<div class="space-y-2.5"><div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cardsHtml}</div>${trayHtml}</div>`);
+  }
   box.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2 min-w-0">
@@ -365,27 +387,7 @@ function renderHomeContrastsPreview(){
         <button type="button" data-switch-tab="portfolio" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer whitespace-nowrap">Triage Table &rarr;</button>
       </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cardsHtml}</div>`;
-}
-
-function renderContrastsTable(){
-  const tb = document.getElementById('contrasts-tbody');
-  if(!tb || typeof DATA_CONTRASTS === 'undefined') return;
-  tb.innerHTML = DATA_CONTRASTS.map(row => {
-    const ctx = row.ids[0] || 'EALS-030';
-    const idBtns = row.ids.map(cid => {
-      const cp = DATA_PORT.find(x => x.id === cid);
-      const sLbl = cp ? (cp.sym || cp.name).split(/[\\s(/]/)[0] : '';
-      return `<button type="button" data-open-dossier="${esc(cid)}" title="${cp ? esc('#' + cp.rk + ' ' + cp.name + ' (' + cid + ')') : esc(cid)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono font-semibold text-[var(--link)] text-xs cursor-pointer whitespace-nowrap">${sLbl ? esc(sLbl) + ' &middot; ' : ''}${esc(cid)} &rarr;</button>`;
-    }).join(' ');
-    return `<tr class="align-top hover:bg-[var(--content)]">
-      <td class="py-2 px-2"><div class="flex flex-wrap gap-1">${idBtns}</div></td>
-      <td class="py-2 px-2 font-semibold whitespace-nowrap">${esc(row.domain)}</td>
-      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed prose-body">${escLink(row.naive, ctx)}</td>
-      <td class="py-2 px-2 leading-relaxed prose-body">${escLink(row.finding, ctx)}</td>
-      <td class="py-2 px-2 text-[var(--muted-foreground)] leading-relaxed prose-body">${escLink(row.gate, ctx)}</td>
-    </tr>`;
-  }).join('');
+    <div class="space-y-2.5">${rowsHtml.join('')}</div>`;
 }
 
 function renderPortfolio(){
@@ -565,15 +567,12 @@ function renderDetail(selHidden=false){
     ? '<span class="px-1 rounded border border-[var(--warning)] text-[var(--warning)] font-mono">&#9671; Modeled Estimate</span>'
     : '<span class="px-1 rounded border border-[var(--success)] text-[var(--success)] font-mono">&#9679; Empirical Data</span>';
   const hList = (r.hurdles && r.hurdles !== 'NONE') ? r.hurdles.split(';').filter(Boolean) : [];
-  const compactHurdleLabel = h => {
-    const full = formatHurdle(h);
-    return full.length > 52 ? (full.slice(0, 49).replace(/[,;:\\s]+$/, '') + '...') : full;
-  };
+  const compactHurdleLabel = h => formatHurdle(h);
   const hurdles = hList.length
     ? `<div class="flex flex-wrap gap-1 mt-1">${hList.slice(0, 2).map(h => `<span title="${esc(formatHurdle(h))}" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-xs leading-snug">${esc(compactHurdleLabel(h))}</span>`).join('')}${hList.length > 2 ? `<button type="button" data-open-dossier="${esc(r.id)}" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">+${hList.length - 2} more in Report &rarr;</button>` : ''}</div>`
     : '<span class="text-[var(--muted-foreground)] text-xs ml-1">None (Calibration / Biomarker)</span>';
   const previewGateBox = (hdrHtml, bdrCls, txt) => {
-    const snip = firstGateSummary(txt, 175);
+    const snip = firstGateSummary(txt);
     if(!snip) return '';
     return `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] ${bdrCls} space-y-1">
       <div class="leading-snug">${hdrHtml}</div>
@@ -582,7 +581,10 @@ function renderDetail(selHidden=false){
   };
   let gateSnap = '';
   if(isDrop){
-    gateSnap = previewGateBox(`<strong class="font-mono text-[var(--error)]">&#10005; ${esc(humanizeEnum(r.epi))}</strong>`, 'border-l-4 border-l-[var(--error)]', (s && s.disproves) ? s.disproves : humanizeEnum(r.epi));
+    const dropTxt = (s && s.triage_v2 && s.triage_v2.disproves_bullets && s.triage_v2.disproves_bullets.length)
+      ? (s.triage_v2.disproves_bullets[0][0] + ': ' + s.triage_v2.disproves_bullets[0][1])
+      : ((s && s.disproves) ? s.disproves : humanizeEnum(r.epi));
+    gateSnap = previewGateBox(`<strong class="font-mono text-[var(--error)]">&#10005; ${esc(humanizeEnum(r.epi))}</strong>`, 'border-l-4 border-l-[var(--error)]', dropTxt);
   } else if(w){
     const goSrc = (w.verdict_box && w.verdict_box.pass_short && w.verdict_box.pass_short.length) ? (w.verdict_box.pass_short[0][0] + ': ' + w.verdict_box.pass_short[0][1]) : w.verdict_box.pass_gate;
     const killSrc = (w.verdict_box && w.verdict_box.kill_short && w.verdict_box.kill_short.length) ? (w.verdict_box.kill_short[0][0] + ': ' + w.verdict_box.kill_short[0][1]) : w.verdict_box.kill_gate;
@@ -1106,12 +1108,10 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
   }
   if(!fromBeforeMatch){
     if(tab==='home'){
-      renderHomeTopLeads();
       renderHomeContrastsPreview();
       if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
     }
     if(tab==='portfolio'){
-      if(!contrastsReady){ contrastsReady = true; renderContrastsTable(); }
       renderPortfolio();
       scrollRowInPane('p-tbody', 'tr[data-select-cand="'+selectedId+'"]');
     }
@@ -1179,8 +1179,8 @@ function restoreHistorySnapshot(snap){
   setValOf('p-dec', snap.pDec || 'ALL');
   setValOf('p-tier', snap.pTier || 'ALL');
   setValOf('p-sort', snap.pSort || 'rank');
-  const dr = document.getElementById('contrasts-drawer');
-  if(dr) dr.open = Boolean(snap.contrastsOpen);
+  if(typeof snap.homeContrastPage !== 'undefined') homeContrastPage = snap.homeContrastPage;
+  if(typeof snap.homeContrastOpenIdx === 'number') homeContrastOpenIdx = snap.homeContrastOpenIdx;
   if(typeof homeDigestFilter !== 'undefined'){
     homeDigestFilter = snap.homeDigestFilter || 'ALL';
     if(typeof renderHomeReleaseDigest === 'function') renderHomeReleaseDigest();
@@ -1469,11 +1469,42 @@ document.addEventListener('click', e => {
     e.preventDefault();
     const rawP = hcpBtn.getAttribute('data-home-contrast-page') || '0';
     homeContrastPage = (rawP === 'ALL') ? 'ALL' : (parseInt(rawP, 10) || 0);
+    homeContrastOpenIdx = -1;
     renderHomeContrastsPreview();
     return;
   }
+  const hctBtn = tgt.closest('[data-home-contrast-toggle]');
+  if(hctBtn){
+    e.preventDefault();
+    const gIdx = parseInt(hctBtn.getAttribute('data-home-contrast-toggle') || '-1', 10);
+    homeContrastOpenIdx = (homeContrastOpenIdx === gIdx) ? -1 : gIdx;
+    renderHomeContrastsPreview();
+    const nf = document.querySelector('[data-home-contrast-toggle="' + gIdx + '"]');
+    if(nf && nf.focus) nf.focus();
+    return;
+  }
+  const hcxBtn = tgt.closest('[data-home-contrast-close]');
+  if(hcxBtn){
+    e.preventDefault();
+    const prevIdx = homeContrastOpenIdx;
+    homeContrastOpenIdx = -1;
+    renderHomeContrastsPreview();
+    if(prevIdx >= 0){
+      const nf = document.querySelector('[data-home-contrast-toggle="' + prevIdx + '"]');
+      if(nf && nf.focus) nf.focus();
+    }
+    return;
+  }
   const hcBtn = tgt.closest('[data-home-contrasts]');
-  if(hcBtn){ e.preventDefault(); pendingScrollId = 'contrasts-drawer'; switchTab('portfolio', 'push'); const dr = document.getElementById('contrasts-drawer'); if(dr) dr.open = true; return; }
+  if(hcBtn){
+    e.preventDefault();
+    homeContrastPage = 'ALL';
+    if(activeTab !== 'home') switchTab('home', 'push');
+    else renderHomeContrastsPreview();
+    const strip = document.getElementById('home-contrasts-strip');
+    if(strip && strip.scrollIntoView) strip.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   const curRepFrom = () => activeTab==='dossiers' ? dossierId : (activeTab==='portfolio' ? selectedId : (activeTab==='intervals' ? ((DATA_CIS.find(x => x.ord === selectedIvOrd) || {}).pid || '') : (activeTab==='updates' ? 'Updates' : '')));
   const reBtn = tgt.closest('[data-open-rep-ev]');
   if(reBtn){ e.preventDefault(); e.stopPropagation(); openReplicationTarget('ev', reBtn.getAttribute('data-open-rep-ev'), curRepFrom(), activeTab); return; }
@@ -1857,7 +1888,6 @@ document.addEventListener('focusin', e => {
   const btn = cl.parentElement ? cl.parentElement.querySelector('[data-toggle-detail-gate]') : null;
   if(btn) btn.click();
 });
-let contrastsReady = false;
 let repInitReady = false;
 let clampRaf = 0;
 window.addEventListener('resize', () => {

@@ -21,6 +21,22 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root {
   --error: #b91c1c;
   --hit-bg: #fef08a;
   --tw-ring-color: var(--primary);
+  --upd-rel-bg: #f8fafc;
+  --upd-rel-open: #f8fafc;
+  --upd-rel-hover: #eef2f6;
+  --upd-rel-border: #e2e8f0;
+  --upd-rel-open-border: #cbd5e1;
+  --upd-rel-muted: #475569;
+  --upd-rel-chip-bg: #ffffff;
+  --upd-rel-open-chip-bg: #ffffff;
+  --upd-rel-open-chip-fg: #0f172a;
+  --upd-rel-open-chip-border: #64748b;
+  --upd-entry-bg: #ffffff;
+  --upd-entry-hover: #f3f8ff;
+  --upd-entry-hover-bar: #60a5fa;
+  --upd-entry-active: #e3efff;
+  --upd-entry-active-hover: #d7e7ff;
+  --upd-entry-divider: #e2e8f0;
 }
 [data-theme="light"] {
   color-scheme: light;
@@ -43,6 +59,22 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root {
     --error: #f87171;
     --hit-bg: #713f12;
     --tw-ring-color: var(--primary);
+    --upd-rel-bg: #1c2432;
+    --upd-rel-open: #263142;
+    --upd-rel-hover: #324056;
+    --upd-rel-border: #364357;
+    --upd-rel-open-border: #52637d;
+    --upd-rel-muted: #cbd5e1;
+    --upd-rel-chip-bg: #0f172a;
+    --upd-rel-open-chip-bg: #e2e8f0;
+    --upd-rel-open-chip-fg: #0f172a;
+    --upd-rel-open-chip-border: #e2e8f0;
+    --upd-entry-bg: #0b1120;
+    --upd-entry-hover: #14233d;
+    --upd-entry-hover-bar: #93c5fd;
+    --upd-entry-active: #19355e;
+    --upd-entry-active-hover: #1f4070;
+    --upd-entry-divider: #243044;
   }
 }
 [data-theme="dark"] {
@@ -62,6 +94,22 @@ PUBLIC_PREFLIGHT_AND_THEME_CSS = """:root {
   --error: #f87171;
   --hit-bg: #713f12;
   --tw-ring-color: var(--primary);
+  --upd-rel-bg: #1c2432;
+  --upd-rel-open: #263142;
+  --upd-rel-hover: #324056;
+  --upd-rel-border: #364357;
+  --upd-rel-open-border: #52637d;
+  --upd-rel-muted: #cbd5e1;
+  --upd-rel-chip-bg: #0f172a;
+  --upd-rel-open-chip-bg: #e2e8f0;
+  --upd-rel-open-chip-fg: #0f172a;
+  --upd-rel-open-chip-border: #e2e8f0;
+  --upd-entry-bg: #0b1120;
+  --upd-entry-hover: #14233d;
+  --upd-entry-hover-bar: #93c5fd;
+  --upd-entry-active: #19355e;
+  --upd-entry-active-hover: #1f4070;
+  --upd-entry-divider: #243044;
 }
 *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
 html { scrollbar-gutter: stable; container-type: scroll-state; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -207,7 +255,24 @@ details:is(.audit-drawer, .r5-audit)::details-content { interpolate-size: allow-
 details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 0; }
 @media (prefers-reduced-motion: no-preference) {
   details:is(.audit-drawer, .r5-audit)::details-content { transition: block-size 220ms ease, content-visibility 220ms ease allow-discrete; }
-}"""
+}
+.upd-rel-hdr { background-color: var(--upd-rel-bg); color: var(--upd-rel-muted); border-top: 1px solid var(--upd-rel-border); border-bottom: 1px solid var(--upd-rel-border); transition: background-color 140ms ease, border-color 140ms ease; }
+.upd-rel-grp:first-child > .upd-rel-hdr { border-top-width: 0; }
+.upd-rel-grp + .upd-rel-grp > .upd-rel-hdr { margin-top: -1px; }
+.upd-rel-hdr[aria-expanded="true"] { background-color: var(--upd-rel-open); border-bottom-color: var(--upd-rel-open-border); }
+.upd-rel-hdr:hover { background-color: var(--upd-rel-hover); }
+.upd-rel-tri { color: var(--upd-rel-muted); }
+.upd-rel-hdr[aria-expanded="true"] .upd-rel-tri { color: var(--foreground); }
+.upd-rel-ver { background-color: var(--upd-rel-chip-bg); color: var(--foreground); border: 1px solid var(--upd-rel-border); border-radius: 0.25rem; padding: 0.05rem 0.35rem; font-weight: 700; }
+.upd-rel-hdr[aria-expanded="true"] .upd-rel-ver { background-color: var(--upd-rel-open-chip-bg); color: var(--upd-rel-open-chip-fg); border-color: var(--upd-rel-open-chip-border); }
+.upd-rel-cnt { background-color: var(--upd-rel-chip-bg); color: var(--upd-rel-muted); border: 1px solid var(--upd-rel-border); border-radius: 9999px; padding: 0.05rem 0.42rem; font-weight: 600; }
+.upd-entry-list { background-color: var(--upd-entry-bg); }
+.upd-entry-list > .upd-entry-btn + .upd-entry-btn { border-top: 1px solid var(--upd-entry-divider); }
+.upd-entry-btn { background-color: var(--upd-entry-bg); border-left: 4px solid transparent; transition: background-color 140ms ease, border-left-color 140ms ease; }
+.upd-entry-btn:hover { background-color: var(--upd-entry-hover); border-left-color: var(--upd-entry-hover-bar); }
+.upd-entry-btn[aria-current="true"] { background-color: var(--upd-entry-active); border-left-color: var(--primary); }
+.upd-entry-btn[aria-current="true"]:hover { background-color: var(--upd-entry-active-hover); border-left-color: var(--primary); }
+.upd-entry-btn[aria-current="true"] .upd-entry-meta { color: var(--upd-rel-muted); }"""
 
 SPACE_REM = {
     "0": "0px", "px": "1px", "0.5": "0.125rem", "1": "0.25rem", "1.5": "0.375rem", "2": "0.5rem",
@@ -224,6 +289,7 @@ def _rule_for_base(b: str) -> tuple[int, str, str]:
     """Return (priority_order, suffix_selector, declarations) or raise ValueError."""
     static_map: dict[str, tuple[int, str]] = {
         "kpi-btn": (1, ""), "tab-btn": (1, ""), "rep-mode-btn": (1, ""), "gate-clamp": (1, ""), "p-workbench": (1, ""), "iv-table-cap": (1, ""), "iv-detail-cap": (1, ""), "tr-table-cap": (1, ""), "tr-detail-cap": (1, ""), "upd-hit": (1, ""), "sr-only": (1, ""), "sr-skip": (1, ""),
+        "upd-rel-grp": (1, ""), "upd-rel-hdr": (1, ""), "upd-rel-tri": (1, ""), "upd-rel-ver": (1, ""), "upd-rel-cnt": (1, ""), "upd-entry-list": (1, ""), "upd-entry-btn": (1, ""), "upd-entry-meta": (1, ""),
         "sec-toc": (1, ""), "auto-hide-bar": (1, ""), "sl-trunc": (1, ""), "tbl-region": (1, ""), "mwg-tip": (1, ""), "mwg-tip-inner": (1, ""), "mwg-hc": (1, ""), "mwg-pop": (1, ""), "target-current": (1, ""), "truncated": (1, ""), "r5-prose": (1, ""), "r5-audit": (1, ""), "r5-sum": (1, ""), "r5-tri": (1, ""), "r5-card": (1, ""), "r5-kpi-val": (1, ""), "prose-body": (1, ""), "kpi-val": (1, ""), "audit-drawer": (1, ""), "audit-sum": (1, ""), "audit-tri": (1, ""), "cq-pane": (1, ""), "cq-2": (1, ""), "cq-2-wide": (1, ""), "cq-3": (1, ""), "cq-4": (1, ""), "cq-6": (1, ""), "cq-date-3": (1, ""),
         "antialiased": (5, "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale"),
         "block": (10, "display:block"), "inline": (10, "display:inline"), "inline-block": (10, "display:inline-block"),

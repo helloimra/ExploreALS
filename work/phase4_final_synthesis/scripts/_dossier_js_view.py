@@ -885,7 +885,7 @@ function setDossierLens(lk){
   dossierLens = lk || 'ALL';
   renderDossierSidebar();
 }
-function firstGateSummary(txt, maxLen=195){
+function firstGateSummary(txt){
   const raw = String(txt || '').trim();
   if(!raw) return '';
   const s = raw.split(/\\n+/).map(x => x.trim()).filter(Boolean)[0].replace(/^-\\s*/, '').trim();
@@ -895,25 +895,15 @@ function firstGateSummary(txt, maxLen=195){
     const ch = s[i];
     if(ch === '(' || ch === '[') depth++;
     else if((ch === ')' || ch === ']') && depth > 0) depth--;
-    else if(depth === 0 && ch === '.' && s[i + 1] === ' ' && i >= 35){
+    else if(depth === 0 && (ch === '.' || ch === '!' || ch === '?') && s[i + 1] === ' ' && i >= 25){
       const pre = s.slice(Math.max(0, i - 6), i + 1);
-      if(!/(?:et al|vs|cf|Fig|Figs|Suppl|Dr|No)\\.$/.test(pre) && /[A-Z]/.test(s[i + 2] || '')){
+      if(!/(?:et al|vs|cf|Fig|Figs|Suppl|Dr|No|e\\.g|i\\.e)\\.$/.test(pre) && /[A-Z0-9]/.test(s[i + 2] || '')){
         cut = i + 1;
         break;
       }
     }
   }
-  if(cut > 0 && cut <= maxLen + 55) return s.slice(0, cut);
-  if(s.length <= maxLen) return s;
-  let end = s.lastIndexOf(' ', maxLen);
-  if(end < 40) end = maxLen;
-  let sub = s.slice(0, end).replace(/[,;:]+$/, '');
-  const openP = (sub.match(/\\(/g)||[]).length - (sub.match(/\\)/g)||[]).length;
-  if(openP > 0){
-    const lp = sub.lastIndexOf('(');
-    if(lp > 30) sub = sub.slice(0, lp).trim().replace(/[,;:]+$/, '');
-  }
-  return sub + '\u2026';
+  return cut > 0 ? s.slice(0, cut) : s;
 }
 function renderEdgeRibbon(s, cid, compact=false){
   if(!s || !s.edge_text) return '';
@@ -925,7 +915,7 @@ function renderEdgeRibbon(s, cid, compact=false){
       : (k === 'HIGH_HURDLE_WATCHLIST'
         ? 'text-[var(--warning)] border-[var(--warning)]'
         : 'text-[var(--primary)] border-[var(--primary)]'));
-  const rawTxt = compact ? firstGateSummary(s.edge_text, 210) : s.edge_text;
+  const rawTxt = compact ? firstGateSummary(s.edge_text) : s.edge_text;
   return `<div class="${compact?'p-2.5':'p-3.5'} rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5 text-xs">
     <div><span class="inline-block px-1.5 py-0.5 rounded border font-mono font-semibold ${pillCls}">${esc(s.edge_label)}</span></div>
     <div class="leading-relaxed text-[var(--foreground)]">${escLink(rawTxt, cid)}</div>
