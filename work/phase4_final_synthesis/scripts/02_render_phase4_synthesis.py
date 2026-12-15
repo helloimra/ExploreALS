@@ -329,12 +329,14 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.6 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.7 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.6 Barretto cross-biobank donor overlaps (SD004/16 Edinburgh "
+            f"Living Research Log entries, incorporating v2.12.7 whole-surface Barretto GSE330224/GSE330130 attribution "
+            f"cleanup (12 echoes) and EALS-055/056 Visium OVL_BARRETTO_LSC_MTC overlap alignment (UPD-2026-12-15-05, RUN-P4-036), "
+            f"v2.12.6 Barretto cross-biobank donor overlaps (SD004/16 Edinburgh "
             f"and NEUDM397JGD NYGC synced across {len(ovl_rows)} cohort-overlap clusters), four Tier-A multi-omics QC "
             f"firewalls (Yadav pooled-MN 30.96% AIF1 soup & 11-lineage Pericyte denominator, Dargan HNRNPA1 Boyden "
             f"leakage, Pineda BA4 Oligo UMI/SoupScore drift, and NYGC spinal HC3 +AIF1+HBB+SNAP25 STMN2 & +CLDN5/COL1A2 "

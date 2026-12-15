@@ -1,4 +1,4 @@
-"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 59 ExploreALS candidates (216 evidence rows)."""
+"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 58 ExploreALS candidates (214 evidence rows)."""
 from __future__ import annotations
 
 import re
@@ -232,6 +232,9 @@ def _clean_v0_text(txt: str) -> str:
         ("max_AVI=", "max AVI="), ("wob_only=", "wobble-only="), ("sp0=", "spliced 0mm="), ("sp1=", "spliced 1mm="),
         ("pm0=", "pre-mRNA 0mm="), ("pm1_50=", "50bp-SS 1mm="), ("pm2_25=", "25bp-SS 2mm="),
         ("ese=0", "0 disrupted ESEs"), ("sub18_core_nonconstr", "18nt-subcore(non-constrained)"), ("bulge_1nt", "1nt-bulge"),
+        ("NYGC Visium lumbar ventral horn", "Barretto Visium lumbar ventral horn"),
+        ("NYGC lumbar Visium ventral horn", "Barretto lumbar Visium ventral horn"),
+        ("NYGC GSE330224 lumbar spinal cord Visium", "Barretto GSE330224 lumbar spinal cord Visium"),
     ):
         txt = txt.replace(k, v)
     return re.sub(r"\s{2,}", " ", txt).strip()
@@ -356,6 +359,14 @@ def resolve_evidence_row(
         src_title = "van Rheenen 2021 ALS GWAS SuSiE + AlphaGenome v1"
     elif row.get("evidence_id") == "EV-P4-007":
         src_title = "Pérez-Alcántara et al. 2026 (Nat Genet)"
+    elif row.get("evidence_id") == "EV-LIV-005":
+        src_title = "Barretto et al. 2026 (preprint) + Brown & Ma 2022"
+        bar_lead = ["GSE330224", "DOI:10.64898/2026.07.24.740361"]
+        accs = bar_lead + [a for a in accs if a not in bar_lead]
+    elif row.get("evidence_id") == "EV-LIV-008":
+        src_title = "Barretto et al. 2026 (preprint) + NYGC ALS Consortium"
+        bar_lead = ["GSE330224", "DOI:10.64898/2026.07.24.740361"]
+        accs = bar_lead + [a for a in accs if a not in bar_lead]
     basis, cert, role = classify_basis_and_tier(row)
     coh = _clean_v0_text(row.get("cohort_and_stratum", ""))
     con = _clean_v0_text(row.get("assay_and_contrast", ""))

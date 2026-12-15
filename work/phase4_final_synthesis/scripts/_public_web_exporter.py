@@ -646,10 +646,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.12.6 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.12.7 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.12.6 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.12.7 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

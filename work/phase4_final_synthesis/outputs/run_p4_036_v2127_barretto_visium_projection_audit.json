@@ -1,0 +1,121 @@
+{
+  "_meta": {
+    "script": "37b_v2127_barretto_visium_projection_audit.py",
+    "generated_utc": "2026-12-15T09:14:25Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_ge_v2126": true,
+      "required_barretto_edinburgh_nygc_citations_locked": true,
+      "clinical_trials_ledger_bijection": true,
+      "cohort_overlap_map_19_clusters_barretto_synced": true,
+      "tier_a_edinburgh_and_nygc_opened_sha256": true,
+      "projection_sanitizers_and_true_nygc_preservation_passed": true,
+      "sanitization_selftest_clean": true
+    },
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-036",
+  "release_tag": "v2.12.7",
+  "generated_utc": "2026-12-15T09:14:25Z",
+  "controls_passed": true,
+  "controls_summary": {
+    "citation_lock_ge_v2126": true,
+    "required_barretto_edinburgh_nygc_citations_locked": true,
+    "clinical_trials_ledger_bijection": true,
+    "cohort_overlap_map_19_clusters_barretto_synced": true,
+    "tier_a_edinburgh_and_nygc_opened_sha256": true,
+    "projection_sanitizers_and_true_nygc_preservation_passed": true,
+    "sanitization_selftest_clean": true
+  },
+  "published_benchmark_passed": true,
+  "published_benchmark_summary": {
+    "edinburgh_SD004_16_and_nygc_NEUDM397JGD_reproduced": true,
+    "barretto_vs_nygc_projection_discrimination_exact": true
+  },
+  "citation_and_registry_snapshot": {
+    "lock_schema_version": "2.12.6",
+    "total_pmids": 1091,
+    "total_dois": 961,
+    "total_ncts": 267,
+    "clinical_trials_ledger_rows": 267,
+    "cohort_overlap_clusters": 19
+  },
+  "tier_a_cross_biobank_anchors": {
+    "edinburgh_ds_id": "DS_EDIN_PB",
+    "edinburgh_meta_sha256": "9d7454359387ee4e120a20cc709abf47fbfafd100c486ffb476903030c32845e",
+    "edinburgh_SD004_16_verified": true,
+    "edinburgh_SD004_16_record": {
+      "library": "CGND-HRA-02749_BA44",
+      "donor": "SD004/16",
+      "region": "BA44",
+      "sex": "Female",
+      "age": "63"
+    },
+    "nygc_ds_id": "DS001_META",
+    "nygc_meta_sha256": "c05a4864b37c1a2f0963a6a8ebc321212f243b7136b50d9e604ff11c7583b238",
+    "nygc_NEUDM397JGD_verified": true,
+    "nygc_NEUDM397JGD_library_count": 7
+  },
+  "projection_sanitizer_verification": {
+    "public_prose_sanitizer_passed": 7,
+    "public_prose_sanitizer_total": 7,
+    "evidence_resolver_sanitizer_passed": 3,
+    "evidence_resolver_sanitizer_total": 3,
+    "true_nygc_preservation_passed": 4,
+    "true_nygc_preservation_total": 4,
+    "frozen_ev_liv_005_projected_clean": true,
+    "frozen_cand_l02_projected_clean": true,
+    "all_sanitizer_checks_passed": true
+  },
+  "barretto_attribution_sweep_inventory": {
+    "total_echoes_swept": 12,
+    "closed_partition_by_surface": {
+      "data_ev_eals055_projected_from_frozen_csv": 2,
+      "data_sum_eals055_verdict_rationale": 1,
+      "portfolio_and_data_sum_eals054_anchor": 1,
+      "statistical_models_and_contrasts_ev_liv_005_contrast": 1,
+      "living_evidence_updates_5_historical_rows": 7
+    },
+    "living_evidence_updates_rows_swept": [
+      "UPD-2026-12-01-04 (1 echo)",
+      "UPD-2026-12-01-03 (2 echoes)",
+      "UPD-2026-11-28-03 (1 echo)",
+      "UPD-2026-11-28-01 (2 echoes)",
+      "UPD-2026-11-27-02 (1 echo)"
+    ],
+    "evidence_card_barretto_headers_upgraded": [
+      "EV-LIV-005 (EALS-055)",
+      "EV-LIV-008 (EALS-056)"
+    ]
+  },
+  "target_overlap_realignments": {
+    "EV-LIV-005": {
+      "accession_id": "EALS-055",
+      "dataset": "Barretto GSE330224 lumbar ventral-horn Visium (n=32)",
+      "overlap_group_id_target": "OVL_BARRETTO_LSC_MTC"
+    },
+    "EV-LIV-008": {
+      "accession_id": "EALS-056",
+      "dataset": "Barretto GSE330224 motor-cortex Layer-5 Visium (n=41)",
+      "overlap_group_id_target": "OVL_BARRETTO_LSC_MTC"
+    }
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Barretto GSE330224 lumbar ventral-horn Visium NADSYN1 (EALS-054) remains null (raw -0.088, p=0.437) across updated Barretto attribution labels, and CYFIP2 (EALS-055) neuronal-mass-adjusted Visium attenuation remains unchanged."
+    ],
+    "opposite_or_companion_arms": [
+      "Genuine NYGC GSE153960 bulk RNA-seq (PMID:36482247) and Petrescu GSE313918 spatial Visium (19 NYGC donors, PMID:42551425) attributions are preserved untouched across all compiled surfaces (4/4 positive preservation controls passed)."
+    ],
+    "unmeasured_denominators": [
+      "All 12 frozen historical stage CSV ledgers (including living_evidence_candidates.csv and living_evidence_candidate_evidence.csv) remain strictly zero-diff; historical echoes are projected cleanly at compile time via _public_taxonomy.py and _dossier_provenance_resolver.py."
+    ],
+    "status_downgrades": [
+      "0 candidate additions, 0 tier/rank shifts, and 0 verdict changes across all 58 ExploreALS hypotheses."
+    ],
+    "confounding_notes": [
+      "Barretto GSE330130/GSE330224 mixes NEU* (Target ALS / NYGC ALS Consortium), NY7* medical-examiner controls, and Edinburgh SD004/16 (PMI=93.0 h), so labeling GSE330224 Visium or GSE330130 lumbar multiomes simply as NYGC conflates distinct cohorts and obscures bank/~3x median PMI confounding."
+    ]
+  }
+}

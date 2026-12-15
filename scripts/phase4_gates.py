@@ -2302,6 +2302,37 @@ _POST_SANITIZER_SCAR_PATS = (
     (r"(?<=[.!?]\s)[a-z]+\s+combination-contribution\b", "sentence-initial lowercase substitution scar"),
 )
 
+_BARRETTO_VISIUM_MISATTR_PATS = (
+    (r"\bNYGC\s+Visium\s+lumbar\s+ventral\s+horn\b", "Barretto GSE330224 lumbar Visium mislabeled as NYGC"),
+    (r"\bNYGC\s+lumbar\s+Visium\s+ventral\s+horn\b", "Barretto GSE330224 lumbar Visium mislabeled as NYGC"),
+    (r"\bNYGC\s+GSE330224\b", "Barretto GSE330224 prefixed with NYGC"),
+    (r"\bnon-overlapping\s+NYGC\s+Visium\s+motor-cortex\s+donors\b", "Barretto GSE330224 motor-cortex Visium mislabeled as NYGC"),
+    (r"\bin\s+NYGC\s+lumbar\s+spinal\s+microglia\b", "Barretto GSE330130 lumbar microglia mislabeled as NYGC"),
+    (r"\bBarretto\s+2026\s+NYGC\s+lumbar\b", "Barretto GSE330130 multi-biobank lumbar cohort labeled NYGC"),
+)
+
+
+def check_barretto_visium_attribution_parity(
+    html_text: str,
+    mono_htmls: list[Path] | None = None,
+    lbl: str = "index.html",
+    active_csv_paths: list[Path] | None = None,
+) -> list[str]:
+    """Assert zero residual Barretto GSE330224/GSE330130 NYGC misattributions across full compiled HTML, monographs, and active CSVs."""
+    errs: list[str] = []
+    surfaces: list[tuple[str, str]] = [(lbl, html_text)]
+    for mp in (mono_htmls or []):
+        if mp.is_file():
+            surfaces.append((mp.name, mp.read_text(encoding="utf-8")))
+    for cfp in (active_csv_paths or []):
+        if cfp.is_file():
+            surfaces.append((cfp.name, cfp.read_text(encoding="utf-8-sig")))
+    for sname, stxt in surfaces:
+        for pat, desc in _BARRETTO_VISIUM_MISATTR_PATS:
+            if re.search(pat, stxt, re.I):
+                errs.append(f"BARRETTO_NYGC_MISATTRIBUTION[{sname}]: found {desc} ({pat})")
+    return errs
+
 
 def check_active_surface_retired_audit_claims(
     html_text: str,

@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (133 rows, 38 releases).
+"""Clean display projection for Living Research Log entries (134 rows, 39 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.7",
+        "dt": "2026-12-15",
+        "scope": "REGISTRY_GATE",
+        "badge": "v2.12.7 Provenance · 134 Log",
+        "digest": "Swept all 12 residual Barretto GSE330224 spatial Visium and GSE330130 lumbar multiome NYGC attribution echoes across active Explorer dossiers, evidence tables, and Research Log records, aligned EALS-055 and EALS-056 Visium contrasts to the Barretto LSC/MTC overlap group with explicit Barretto evidence-card headers, and locked a permanent Layer-1 gate (0 frozen-CSV diffs).",
+        "summary": "Completed whole-surface Barretto GSE330224 spatial Visium and GSE330130 lumbar multiome provenance cleanup and active statistical overlap alignment (RUN-P4-036, UPD-2026-12-15-05; 1,091 PMIDs, 961 DOIs, 267 ClinicalTrials.gov records / 292 total studies; 0 candidate additions, 0 tier/rank shifts, and 0 frozen-CSV changes across all 58 hypotheses): verified Tier-A DS_EDIN_PB (SD004/16 CGND-HRA-02749_BA44, BA44) and DS001_META (NEUDM397JGD, 7 libraries) alongside the 19-cluster Barretto cross-biobank overlap map; replaced all 12 residual Barretto GSE330224 Visium (lumbar ventral horn and non-overlapping motor cortex) and GSE330130 lumbar spinal multiome echoes previously labeled as NYGC (2 EALS-055 primary evidence projections, 1 EALS-055 rationale, 1 EALS-054 portfolio/summary anchor, 1 CYFIP2 Visium contrast label, and 7 echoes across 5 historical Research Log rows) while leaving genuine NYGC GSE153960 bulk RNA-seq and Petrescu GSE313918 spatial Visium attributions untouched; aligned the EALS-055 CYFIP2 lumbar ventral-horn Visium contrast (n=32) and EALS-056 DNAJC7 motor-cortex Layer-5 Visium contrast (n=41) in statistical_models_and_contrasts.csv from the NYGC postmortem cluster to the Barretto LSC/MTC overlap group, surfaced Barretto et al. 2026 (preprint) plus GSE330224 and DOI:10.64898/2026.07.24.740361 directly on both Explorer evidence cards, and installed a permanent whole-surface Layer-1 attribution gate across compiled Explorer HTML, all 8 standalone monographs, and active CSV ledgers.",
+        "bullets": [
+            "Whole-surface Barretto GSE330224/GSE330130 attribution sweep (UPD-2026-12-15-05; EALS-054/055/056): Replaces all 12 residual Barretto Visium and lumbar multiome echoes previously labeled as NYGC across active dossiers, evidence tables, contrast rows, and 5 historical Research Log entries with 0 diffs on all 12 frozen historical stage CSVs while preserving genuine NYGC GSE153960 and Petrescu GSE313918 citations.",
+            "Overlap alignment, evidence-card headers & Layer-1 gate (RUN-P4-036): Re-maps the EALS-055 CYFIP2 (n=32) and EALS-056 DNAJC7 (n=41) Visium contrasts to the Barretto LSC/MTC overlap group in statistical_models_and_contrasts.csv, surfaces Barretto et al. 2026 (preprint) + GSE330224 + DOI:10.64898/2026.07.24.740361 on both evidence cards, and locks a permanent whole-surface attribution regression gate across compiled HTML, monographs, and active CSVs.",
+        ],
+    },
     {
         "tag": "v2.12.6",
         "dt": "2026-12-15",
@@ -427,6 +439,18 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-15-05": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Barretto GSE330224/GSE330130 Whole-Surface Attribution Sweep & Overlap Alignment",
+        "dlt": ["12 Echoes Swept", "EALS-055/056 Barretto Cluster", "0 Frozen-CSV Diffs"],
+        "htk": "Swept all 12 residual Barretto GSE330224/GSE330130 attribution echoes across EALS-054, EALS-055, evidence tables, and five Research Log entries, aligned EALS-055 and EALS-056 Visium contrasts to the Barretto LSC/MTC overlap group with Barretto evidence headers, and locked a permanent Layer-1 gate.",
+        "tk": "Replaces 12 residual Barretto GSE330224 spatial Visium and GSE330130 lumbar multiome echoes previously labeled as NYGC while keeping all 12 frozen historical CSVs untouched and preserving true NYGC GSE153960 and Petrescu GSE313918 attributions; re-maps EALS-055 and EALS-056 Visium contrasts to the Barretto LSC/MTC overlap group.",
+        "plbl": "Prior Residual Barretto GSE330224/GSE330130 NYGC Echoes & Overlap Mapping",
+        "sv": [
+            "Whole-Surface Barretto Spatial Visium & Multiome Attribution Sweep (12 Echoes)",
+            "Overlap Alignment (EALS-055/056), Evidence Headers & Permanent Layer-1 Gate",
+        ],
+    },
     "UPD-2026-12-15-04": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Peripheral NMJ/Muscle Benchmark (0/5 Programs, 7 RCTs) & IGFBP7 Living Watch",

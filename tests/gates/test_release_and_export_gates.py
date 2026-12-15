@@ -2432,11 +2432,14 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(tr_by_id["NCT05794139"]["indication_scope"], "NON_ALS_MECHANISM_OR_SAFETY_COMPARATOR")
 
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
-        self.assertIn("`81` core computational", sch_txt)
-        self.assertIn("RUN-P4-035", sch_txt)
-        self.assertIn("`89`-pipeline", sch_txt)
-        self.assertIn("`133` rows: `UPD-*`", sch_txt)
-        self.assertIn("`267` rows; `292` total trials", sch_txt)
+        self.assertRegex(sch_txt, r"`(?:8[1-9]|9\d)` core computational")
+        self.assertRegex(sch_txt, r"RUN-P4-03[5-9]")
+        self.assertRegex(sch_txt, r"`(?:89|9\d)`-pipeline")
+        self.assertRegex(sch_txt, r"`(?:13[3-9]|1[4-9]\d)` rows: `UPD-\*`")
+        m_tr = re.search(r"`(\d+)` rows; `(\d+)` total trials", sch_txt)
+        self.assertIsNotNone(m_tr, "SCHEMAS.md missing ClinicalTrials.gov ledger count")
+        self.assertGreaterEqual(int(m_tr.group(1)), 267)
+        self.assertGreaterEqual(int(m_tr.group(2)), 292)
 
         # 4. Portfolio & Living Research Log parity (0 new candidates; zero banned tokens)
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -2472,8 +2475,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertIn("292 Verified Clinical Trials", html_txt)
-        self.assertIn("Updated Dec 2026 (v2.12.6)", html_txt)
+        self.assertRegex(html_txt, r"\b(?:29[2-9]|[3-9]\d\d) Verified Clinical Trials")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[6-9]\)")
         for bad in v2126_banned:
             self.assertNotIn(bad, html_txt, f"Compiled docs/index.html contains banned token {bad!r}")
         mono_dir = html_path.parent / "monographs"
@@ -2499,6 +2502,127 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         ):
             blob = json.dumps(ds_map[acc_id])
             self.assertIn(tok, blob, f"{acc_id} DATA_SUM missing synced v2.12.6 token {tok!r}")
+
+    def test_v2127_barretto_visium_attribution_sweep_gates(self) -> None:
+        """v2.12.7 whole-surface Barretto GSE330224/GSE330130 attribution sweep & EV-LIV-005/008 OVL alignment."""
+        import csv
+        import json
+        import re
+
+        from phase4_gates import check_barretto_visium_attribution_parity
+
+        # 1. RUN-P4-036 JSON (LF-only, dynamic flags, zero raw oligo sequences, Tier-A verified)
+        r36_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_036_v2127_barretto_visium_projection_audit.json"
+        self.assertTrue(r36_fp.is_file(), f"Missing {r36_fp}")
+        raw_bytes = r36_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-036 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-036")
+        r36 = json.loads(raw_txt)
+        self.assertTrue(r36.get("controls_passed"))
+        self.assertTrue(r36.get("published_benchmark_passed"))
+        ta = r36.get("tier_a_cross_biobank_anchors", {})
+        self.assertTrue(ta.get("edinburgh_SD004_16_verified"))
+        self.assertEqual(ta.get("edinburgh_SD004_16_record", {}).get("region"), "BA44")
+        self.assertTrue(ta.get("nygc_NEUDM397JGD_verified"))
+        self.assertEqual(ta.get("nygc_NEUDM397JGD_library_count"), 7)
+        inv = r36.get("barretto_attribution_sweep_inventory", {})
+        self.assertEqual(inv.get("total_echoes_swept"), 12)
+        self.assertEqual(sum(inv.get("closed_partition_by_surface", {}).values()), 12)
+        san = r36.get("projection_sanitizer_verification", {})
+        self.assertTrue(san.get("all_sanitizer_checks_passed"))
+        self.assertTrue(san.get("frozen_ev_liv_005_projected_clean"))
+        self.assertTrue(san.get("frozen_cand_l02_projected_clean"))
+        self.assertEqual(san.get("public_prose_sanitizer_passed"), 7)
+        self.assertEqual(san.get("evidence_resolver_sanitizer_passed"), 3)
+        self.assertEqual(san.get("true_nygc_preservation_passed"), 4)
+
+        # 2. Active registries: statistical_models_and_contrasts (EV-LIV-005 & EV-LIV-008), portfolio (EALS-054), updates, SCHEMAS
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            st_by_id = {r["evidence_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(st_by_id["EV-LIV-005"]["overlap_group_id"], "OVL_BARRETTO_LSC_MTC")
+        self.assertEqual(st_by_id["EV-LIV-008"]["overlap_group_id"], "OVL_BARRETTO_LSC_MTC")
+        self.assertTrue(
+            st_by_id["EV-LIV-005"]["exact_contrast"].startswith("Barretto GSE330224 lumbar spinal cord Visium ventral horn CYFIP2"),
+            f"EV-LIV-005 exact_contrast not aligned: {st_by_id['EV-LIV-005']['exact_contrast']!r}",
+        )
+
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("Barretto Visium lumbar ventral horn (GSE330224, -0.088, p=0.437)", port_by_acc["EALS-054"]["key_quantitative_anchor"])
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("UPD-2026-12-15-05", lu_by_id)
+        self.assertEqual(lu_by_id["UPD-2026-12-15-05"]["release_tag"], "v2.12.7")
+        self.assertIn("OVL_BARRETTO_LSC_MTC", lu_by_id["UPD-2026-12-15-05"]["new_evidence_or_revision"])
+
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:8[2-9]|9\d)` core computational")
+        self.assertRegex(sch_txt, r"RUN-P4-03[6-9]")
+        self.assertRegex(sch_txt, r"`(?:9\d)`-pipeline")
+        self.assertRegex(sch_txt, r"`(?:13[4-9]|1[4-9]\d)` rows: `UPD-\*`")
+
+        # 3. Whole-surface compiled HTML, monographs & active CSV Layer-1 gate (+ negative break-tests)
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[7-9]\)")
+        mono_dir = html_path.parent / "monographs"
+        mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
+        active_csvs = [
+            ROOT / "registries" / "phase4_unified_portfolio.csv",
+            ROOT / "registries" / "statistical_models_and_contrasts.csv",
+            ROOT / "registries" / "living_evidence_updates.csv",
+        ]
+        self.assertEqual(
+            check_barretto_visium_attribution_parity(html_txt, mono_paths, lbl="index.html", active_csv_paths=active_csvs),
+            [],
+        )
+        # Negative break-tests: every retired Barretto-as-NYGC pattern must fail; true NYGC/Petrescu must pass
+        for bad_sample in (
+            "NYGC Visium lumbar ventral horn (n=24 ALS vs 8 Ctrl)",
+            "NYGC lumbar Visium ventral horn (-0.719, q=0.0083)",
+            "NYGC GSE330224 lumbar spinal cord Visium",
+            "in non-overlapping NYGC Visium motor-cortex donors",
+            "in NYGC lumbar spinal microglia (n=18 complete covariates / n=20 total)",
+            "Barretto 2026 NYGC lumbar motor neurons (GSE330130)",
+        ):
+            self.assertTrue(
+                check_barretto_visium_attribution_parity(bad_sample, lbl="synthetic_bad"),
+                f"Negative test failed to flag {bad_sample!r}",
+            )
+        for good_sample in (
+            "NYGC lumbar cord, ventral-horn Visium, sorted TDP-43-low L2/3 nuclei",
+            "NYGC & Barretto Visium",
+            "Petrescu 2026 spatial Visium (GSE313918, 19 NYGC donors including 13 also in Edinburgh)",
+        ):
+            self.assertEqual(
+                check_barretto_visium_attribution_parity(good_sample, lbl="synthetic_good"),
+                [],
+                f"False positive on valid sample {good_sample!r}",
+            )
+
+        # 4. Direct parsed-JSON spot checks on EALS-055/056 DATA_EV, EALS-054/055 DATA_SUM, and UPD-2026-12-15-05 grammar
+        dev_map = json.loads(re.search(r"^const DATA_EV = (.*);$", html_txt, re.M).group(1))
+        dsum_map = json.loads(re.search(r"^const DATA_SUM = (.*);$", html_txt, re.M).group(1))
+        dupd_list = json.loads(re.search(r"^const DATA_UPDATES = (\[.*\]);$", html_txt, re.M).group(1))
+        ev55_blob = json.dumps(dev_map["EALS-055"])
+        ev56_blob = json.dumps(dev_map["EALS-056"])
+        self.assertIn("Barretto et al. 2026 (preprint) + Brown & Ma 2022", ev55_blob)
+        self.assertIn("GSE330224", ev55_blob)
+        self.assertIn("DOI:10.64898/2026.07.24.740361", ev55_blob)
+        self.assertIn("Barretto Visium lumbar ventral horn", ev55_blob)
+        self.assertNotIn("NYGC Visium", ev55_blob)
+        self.assertIn("Barretto et al. 2026 (preprint) + NYGC ALS Consortium", ev56_blob)
+        self.assertIn("DOI:10.64898/2026.07.24.740361", ev56_blob)
+        self.assertIn("Barretto lumbar Visium ventral horn (GSE330224;", dsum_map["EALS-055"]["verdict"])
+        self.assertIn("Barretto Visium lumbar ventral horn (GSE330224, -0.088, p=0.437)", json.dumps(dsum_map["EALS-054"]))
+        upd05 = next(u for u in dupd_list if u["id"] == "UPD-2026-12-15-05")
+        upd05_blob = json.dumps(upd05)
+        for scar in ("aligns and", "with and", ",'s", " () "):
+            self.assertNotIn(scar, upd05_blob, f"UPD-2026-12-15-05 rendered HTML contains grammar scar {scar!r}")
 
 
 if __name__ == "__main__":

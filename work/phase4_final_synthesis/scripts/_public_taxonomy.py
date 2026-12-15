@@ -452,6 +452,24 @@ def sanitize_public_prose(txt: str) -> str:
         ),
         ("Suppl. Data 6 gene P=0.00334", "Supplementary Data 3 (file MOESM6) gene omnibus P=0.00334"),
         ("Suppl. Data 6 P=0.00334", "Supplementary Data 3 (file MOESM6) P=0.00334"),
+        # Prospective v2.12.7 active-projection sanitizers for Barretto GSE330224/GSE330130 attribution echoes (0 diffs on frozen CSVs)
+        (
+            "NYGC Visium lumbar ventral horn (-0.088, p=0.437)",
+            "Barretto Visium lumbar ventral horn (GSE330224, -0.088, p=0.437)",
+        ),
+        ("NYGC Visium lumbar ventral horn", "Barretto Visium lumbar ventral horn"),
+        ("NYGC lumbar Visium ventral horn", "Barretto lumbar Visium ventral horn"),
+        ("NYGC GSE330224 lumbar spinal cord Visium", "Barretto GSE330224 lumbar spinal cord Visium"),
+        (
+            "in non-overlapping NYGC Visium motor-cortex donors",
+            "in non-overlapping Barretto GSE330224 Visium motor-cortex donors",
+        ),
+        (
+            "in NYGC lumbar spinal microglia (n=18 complete covariates / n=20 total)",
+            "in Barretto lumbar spinal microglia (n=18 complete covariates / n=20 total)",
+        ),
+        ("Barretto 2026 NYGC lumbar motor neurons", "Barretto 2026 lumbar motor neurons"),
+        ("Barretto 2026 NYGC lumbar pure microglia", "Barretto 2026 lumbar pure microglia"),
     ):
         s = s.replace(old_em, new_em)
     assert "\u2014" not in s and "&mdash;" not in s, f"Unhandled em-dash in sanitize_public_prose: {s!r}"
