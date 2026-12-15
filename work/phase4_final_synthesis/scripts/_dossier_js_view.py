@@ -670,6 +670,10 @@ const SHARED_PLATFORM_PRIORS = {
       [
         "Postmortem Intrathecal ASO Endolysosomal Monitoring",
         "In postmortem human spinal cord proteomics following intrathecal DNA-gapmer treatment (BIIB078, PXD055796), 0/9,073 proteins cleared Benjamini-Hochberg FDR < 0.05, with a nominal trend in endolysosomal RNASET2 (+0.5082, HC3 p=0.0567) and DNASE2. Routine CSF endolysosomal and inflammatory surveillance remains warranted during Phase 1b dose escalation."
+      ],
+      [
+        "Two-Axis Human IT PS-ASO CSF Sentinel (Axis A Shared Remodeling vs. Axis B IgM/JCHAIN)",
+        "Cross-disease CSF proteomics across 34 non-overlapping adult SMA patients on 12 mg steric 2'-MOE nusinersen (PMID:40085221; PMID:37543540) replicates Axis A non-blood macrophage module remodeling from VALOR tofersen (PMID:41850233). Axis A is therefore not a steric-SSO kill-switch, whereas Axis B selective VALOR IGHM (11.66x, t_pred=+4.136, leverage 0.7215, p=1.45e-4) and JCHAIN (3.28x) track 3-year gapmer neuroinflammation. Because chemistry is confounded with 8.3x mass dose (100 vs 12 mg) and disease, Phase 1b trials must track CSF IGHM, JCHAIN, WBC, and total protein prospectively."
       ]
     ]
   }

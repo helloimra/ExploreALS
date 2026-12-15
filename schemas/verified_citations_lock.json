@@ -174,7 +174,10 @@
     "10.1001/jamaneurol.2025.4946": {
       "journal": "JAMA Neurol",
       "title": "Long-Term Tofersen in SOD1 Amyotrophic Lateral Sclerosis.",
-      "year": 2026
+      "year": 2026,
+      "pmid": "41661214",
+      "doi": "10.1001/jamaneurol.2025.4946",
+      "first_author": "Miller TM"
     },
     "10.1001/jamaneurol.2026.0230": {
       "first_author": "Cudkowicz M",
@@ -646,6 +649,14 @@
       "verified_via": "ncbi_efetch_v291_erratum",
       "year": 2023
     },
+    "10.1007/s00018-023-04885-7": {
+      "doi": "10.1007/s00018-023-04885-7",
+      "pmid": "37543540",
+      "title": "Multi-omics profiling of CSF from spinal muscular atrophy type 3 patients after nusinersen treatment: a 2-year follow-up multicenter retrospective study.",
+      "first_author": "Faravelli I",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "10.1007/s00259-026-07853-y": {
       "doi": "10.1007/s00259-026-07853-y",
       "first_author": "Croteau E",
@@ -749,6 +760,14 @@
       "journal": "Journal of neurology",
       "title": "Randomized phase 2 study of perampanel for sporadic amyotrophic lateral sclerosis.",
       "year": "2022"
+    },
+    "10.1007/s00415-025-12984-7": {
+      "doi": "10.1007/s00415-025-12984-7",
+      "pmid": "40085221",
+      "title": "Long-term CSF responses in adult patients with spinal muscular atrophy type 2 or 3 on treatment with nusinersen.",
+      "first_author": "Cebulla G",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "10.1007/s00415-025-13361-0": {
       "first_author": "Zhu J",
@@ -1420,6 +1439,14 @@
       "journal": "EClinicalMedicine",
       "title": "Effect of tauroursodeoxycholic acid on survival and safety in amyotrophic lateral sclerosis: a retrospective population-based cohort study.",
       "year": 2023
+    },
+    "10.1016/j.eclinm.2026.104008": {
+      "doi": "10.1016/j.eclinm.2026.104008",
+      "pmid": "42534524",
+      "title": "Motor function score changes in severe 5q spinal muscular atrophy during risdiplam treatment: an observational longitudinal nationwide cohort study.",
+      "first_author": "Vermeer LM",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "10.1016/j.eclinm.2026.104272": {
       "journal": "EClinicalMedicine",
@@ -2660,6 +2687,14 @@
       "title": "Randomized, double-blind, placebo-controlled trial of rapamycin in amyotrophic lateral sclerosis.",
       "year": 2023
     },
+    "10.1038/s41467-024-48195-3": {
+      "doi": "10.1038/s41467-024-48195-3",
+      "pmid": "38750052",
+      "title": "Cell-mediated cytotoxicity within CSF and brain parenchyma in spinal muscular atrophy unaltered by nusinersen treatment.",
+      "first_author": "Lu IN",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "10.1038/s41467-024-48365-3": {
       "first_author": "Wu S",
       "journal": "Nat Commun",
@@ -3276,6 +3311,14 @@
       "verified_via": "ncbi_efetch_v291",
       "year": 2022
     },
+    "10.1038/s41598-023-30871-x": {
+      "doi": "10.1038/s41598-023-30871-x",
+      "pmid": "36894607",
+      "title": "Motor unit number index (MUNIX) loss of 50% occurs in half the time of 50% functional loss according to the D50 disease progression model of ALS.",
+      "first_author": "Ebersbach T",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "10.1038/s41598-024-55832-w": {
       "title": "Evidence for disrupted copper availability in human spinal cord supports Cu(II)(atsm) as a treatment option for sporadic cases of ALS.",
       "type": "journal-article"
@@ -3513,7 +3556,11 @@
     },
     "10.1056/nejmoa2204705": {
       "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "36129998",
+      "doi": "10.1056/nejmoa2204705",
+      "first_author": "Miller TM",
+      "year": 2022
     },
     "10.1073/pnas.1216204109": {
       "doi": "10.1073/pnas.1216204109",
@@ -4450,6 +4497,22 @@
       "title": "Real-World Clinical Experience With Sodium Phenylbutyrate and Taurursodiol at a Single Amyotrophic Lateral Sclerosis Center in the United States.",
       "year": 2025
     },
+    "10.1111/ene.70405": {
+      "doi": "10.1111/ene.70405",
+      "pmid": "41174958",
+      "title": "Compound Muscle Action Potential (CMAP) Amplitude Trajectories and Pattern in Adults with 5q-Spinal Muscular Atrophy Receiving Nusinersen Therapy: A Multicenter, Binational Observational Study.",
+      "first_author": "Bjelica B",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2125"
+    },
+    "10.1111/ene.70416": {
+      "doi": "10.1111/ene.70416",
+      "pmid": "41369146",
+      "title": "Motor Unit Patterns Correlate With Severity in Symptomatic Patients With Spinal Muscular Atrophy.",
+      "first_author": "Ros LAA",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "10.1111/ene.70741": {
       "title": "Protein Biomarkers in Risk and Prognosis of Amyotrophic Lateral Sclerosis.",
       "type": "journal-article"
@@ -4494,6 +4557,14 @@
     "10.1111/j.1471-4159.2011.07208.x": {
       "title": "Quantitative targeted absolute proteomics of human blood-brain barrier transporters and receptors.",
       "type": "journal-article"
+    },
+    "10.1111/jnc.14953": {
+      "doi": "10.1111/jnc.14953",
+      "pmid": "31903607",
+      "title": "Cerebrospinal fluid proteomic profiling in nusinersen-treated patients with spinal muscular atrophy.",
+      "first_author": "Kessler T",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "10.1111/jnc.16030": {
       "doi": "10.1111/jnc.16030",
@@ -4819,6 +4890,14 @@
       "pmid": "30636701",
       "title": "Ultra-high-dose methylcobalamin in amyotrophic lateral sclerosis: a long-term phase II/III randomised controlled study.",
       "year": "2019"
+    },
+    "10.1136/jnnp-2020-324254": {
+      "doi": "10.1136/jnnp-2020-324254",
+      "pmid": "33106369",
+      "title": "Motor unit changes in children with symptomatic spinal muscular atrophy treated with nusinersen.",
+      "first_author": "Kariyawasam D",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "10.1136/jnnp-2024-333399": {
       "title": "Venous thromboembolism risk in amyotrophic lateral sclerosis: a hospital record-linkage study.",
@@ -6479,6 +6558,22 @@
       "status": "COMPLETED",
       "title": "Tamoxifen Treatment in Patients With Motor Neuron Disease"
     },
+    "NCT02193074": {
+      "brief_title": "A Study to Assess the Efficacy and Safety of Nusinersen (ISIS 396443) in Infants With Spinal Muscular Atrophy",
+      "official_title": "A Phase 3, Randomized, Double-Blind, Sham-Procedure Controlled Study to Assess the Clinical Efficacy and Safety of ISIS 396443 Administered Intrathecally in Patients With Infantile-onset Spinal Muscular Atrophy",
+      "title": "A Study to Assess the Efficacy and Safety of Nusinersen (ISIS 396443) in Infants With Spinal Muscular Atrophy",
+      "sponsor": "Biogen",
+      "status": "TERMINATED",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 122,
+      "has_results": true,
+      "primary_completion_date": "2016-11-21",
+      "completion_date": "2016-11-21",
+      "last_update_post_date": "2021-02-17"
+    },
     "NCT02223598": {
       "brief_title": "A Phase 1 Study Evaluating CB-5083 in Subjects With Lymphoid Hematological Malignancies",
       "completion_date": "2017-07-26",
@@ -6526,6 +6621,22 @@
       "sponsor": "Massachusetts General Hospital",
       "status": "COMPLETED",
       "title": "A Pilot Study of Inosine in Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT02292537": {
+      "brief_title": "A Study to Assess the Efficacy and Safety of Nusinersen (ISIS 396443) in Participants With Later-onset Spinal Muscular Atrophy (SMA)",
+      "official_title": "A Phase 3, Randomized, Double-blind, Sham-Procedure Controlled Study to Assess the Clinical Efficacy and Safety of ISIS 396443 Administered Intrathecally in Patients With Later-onset Spinal Muscular Atrophy",
+      "title": "A Study to Assess the Efficacy and Safety of Nusinersen (ISIS 396443) in Participants With Later-onset Spinal Muscular Atrophy (SMA)",
+      "sponsor": "Biogen",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 126,
+      "has_results": true,
+      "primary_completion_date": "2017-02-20",
+      "completion_date": "2017-02-20",
+      "last_update_post_date": "2021-02-17"
     },
     "NCT02327845": {
       "brief_title": "Phenotype, Genotype & Biomarkers in ALS and Related Disorders",
@@ -6624,19 +6735,19 @@
     },
     "NCT02623699": {
       "brief_title": "An Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics Study of BIIB067 (Tofersen) in Adults With Inherited Amyotrophic Lateral Sclerosis (ALS)",
-      "completion_date": "2021-07-16",
-      "enrollment": 176,
-      "has_results": true,
-      "last_update_post_date": "2023-07-28",
       "official_title": "A Study to Evaluate the Efficacy, Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of BIIB067 Administered to Adult Subjects With Amyotrophic Lateral Sclerosis and Confirmed Superoxide Dismutase 1 Mutation",
+      "title": "An Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics Study of BIIB067 (Tofersen) in Adults With Inherited Amyotrophic Lateral Sclerosis (ALS)",
+      "sponsor": "Biogen",
+      "status": "COMPLETED",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
       ],
+      "enrollment": 176,
+      "has_results": true,
       "primary_completion_date": "2021-07-16",
-      "sponsor": "Biogen",
-      "status": "COMPLETED",
-      "title": "An Efficacy, Safety, Tolerability, Pharmacokinetics and Pharmacodynamics Study of BIIB067 (Tofersen) in Adults With Inherited Amyotrophic Lateral Sclerosis (ALS)"
+      "completion_date": "2021-07-16",
+      "last_update_post_date": "2023-07-28"
     },
     "NCT02655315": {
       "brief_title": "Conservative Iron Chelation as a Disease-modifying Strategy in Parkinson's Disease",
@@ -6753,19 +6864,19 @@
     },
     "NCT03070119": {
       "brief_title": "Long-Term Evaluation of BIIB067 (Tofersen)",
-      "completion_date": "2024-08-12",
-      "enrollment": 139,
-      "has_results": true,
-      "last_update_post_date": "2025-08-29",
       "official_title": "An Extension Study to Assess the Long-Term Safety, Tolerability, Pharmacokinetics, and Effect on Disease Progression of BIIB067 Administered to Previously Treated Adults With Amyotrophic Lateral Sclerosis Caused by Superoxide Dismutase 1 Mutation",
+      "title": "Long-Term Evaluation of BIIB067 (Tofersen)",
+      "sponsor": "Biogen",
+      "status": "COMPLETED",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
       ],
+      "enrollment": 139,
+      "has_results": true,
       "primary_completion_date": "2024-08-12",
-      "sponsor": "Biogen",
-      "status": "COMPLETED",
-      "title": "Long-Term Evaluation of BIIB067 (Tofersen)"
+      "completion_date": "2024-08-12",
+      "last_update_post_date": "2025-08-29"
     },
     "NCT03127267": {
       "brief_title": "Efficacy and Safety of Masitinib Versus Placebo in the Treatment of ALS Patients",
@@ -12701,6 +12812,18 @@
       "pubdate": "2019 Dec 31",
       "title": "CSF biomarkers of neuroinflammation in distinct forms and subtypes of neurodegenerative dementia."
     },
+    "31903607": {
+      "pmid": "31903607",
+      "title": "Cerebrospinal fluid proteomic profiling in nusinersen-treated patients with spinal muscular atrophy.",
+      "first_author": "Kessler T",
+      "year": 2020,
+      "pubdate": "2020 Jun",
+      "journal": "J Neurochem",
+      "doi": "10.1111/jnc.14953",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "31911602": {
       "first_author": "Chuenchor W",
       "journal": "Nat Commun",
@@ -13032,6 +13155,18 @@
       "journal": "Mol Cell",
       "pubdate": "2020 Nov 19",
       "title": "Insights into Lysosomal PI(3,5)P(2) Homeostasis from a Structural-Biochemical Analysis of the PIKfyve Lipid Kinase Complex."
+    },
+    "33106369": {
+      "pmid": "33106369",
+      "title": "Motor unit changes in children with symptomatic spinal muscular atrophy treated with nusinersen.",
+      "first_author": "Kariyawasam D",
+      "year": 2020,
+      "pubdate": "2020 Oct 26",
+      "journal": "J Neurol Neurosurg Psychiatry",
+      "doi": "10.1136/jnnp-2020-324254",
+      "pmcid": "PMC7803907",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "33139401": {
       "doi": "10.1523/JNEUROSCI.1922-20.2020",
@@ -13833,10 +13968,16 @@
       "title": "Uncompetitive, adduct-forming SARM1 inhibitors are neuroprotective in preclinical models of nerve injury and disease."
     },
     "36129998": {
+      "pmid": "36129998",
+      "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
       "first_author": "Miller TM",
-      "journal": "N Engl J Med",
+      "year": 2022,
       "pubdate": "2022 Sep 22",
-      "title": "Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS."
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMoa2204705",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "36237618": {
       "doi": "10.3389/fneur.2022.1009113",
@@ -14087,6 +14228,18 @@
       "pmcid": "PMC10040380",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "36894607": {
+      "pmid": "36894607",
+      "title": "Motor unit number index (MUNIX) loss of 50% occurs in half the time of 50% functional loss according to the D50 disease progression model of ALS.",
+      "first_author": "Ebersbach T",
+      "year": 2023,
+      "pubdate": "2023 Mar 09",
+      "journal": "Sci Rep",
+      "doi": "10.1038/s41598-023-30871-x",
+      "pmcid": "PMC9998642",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "36920087": {
       "first_author": "Russell WE",
@@ -14344,6 +14497,18 @@
       "pmcid": "PMC10394623",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "37543540": {
+      "pmid": "37543540",
+      "title": "Multi-omics profiling of CSF from spinal muscular atrophy type 3 patients after nusinersen treatment: a 2-year follow-up multicenter retrospective study.",
+      "first_author": "Faravelli I",
+      "year": 2023,
+      "pubdate": "2023 Aug 05",
+      "journal": "Cell Mol Life Sci",
+      "doi": "10.1007/s00018-023-04885-7",
+      "pmcid": "PMC10404194",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "37566177": {
       "first_author": "Meyer M",
@@ -14843,6 +15008,18 @@
       "pmcid": "PMC11091121",
       "pubdate": "2024 May 13",
       "title": "The structural basis for 2'-5'/3'-5'-cGAMP synthesis by cGAS."
+    },
+    "38750052": {
+      "pmid": "38750052",
+      "title": "Cell-mediated cytotoxicity within CSF and brain parenchyma in spinal muscular atrophy unaltered by nusinersen treatment.",
+      "first_author": "Lu IN",
+      "year": 2024,
+      "pubdate": "2024 May 15",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-024-48195-3",
+      "pmcid": "PMC11096380",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "38767908": {
       "pmid": "38767908",
@@ -15498,6 +15675,18 @@
       "pmcid": "PMC12011103",
       "pubdate": "2025 Mar 25",
       "title": "ALS molecular subtypes are a combination of cellular and pathological features learned by deep multiomics classifiers."
+    },
+    "40085221": {
+      "pmid": "40085221",
+      "title": "Long-term CSF responses in adult patients with spinal muscular atrophy type 2 or 3 on treatment with nusinersen.",
+      "first_author": "Cebulla G",
+      "year": 2025,
+      "pubdate": "2025 Mar 14",
+      "journal": "J Neurol",
+      "doi": "10.1007/s00415-025-12984-7",
+      "pmcid": "PMC11909034",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "40087396": {
       "first_author": "Omar OMF",
@@ -16220,6 +16409,18 @@
       "pubdate": "2025 Dec",
       "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD."
     },
+    "41174958": {
+      "pmid": "41174958",
+      "title": "Compound Muscle Action Potential (CMAP) Amplitude Trajectories and Pattern in Adults with 5q-Spinal Muscular Atrophy Receiving Nusinersen Therapy: A Multicenter, Binational Observational Study.",
+      "first_author": "Bjelica B",
+      "year": 2025,
+      "pubdate": "2025 Nov",
+      "journal": "Eur J Neurol",
+      "doi": "10.1111/ene.70405",
+      "pmcid": "PMC12579276",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
+    },
     "41187061": {
       "doi": "10.1016/j.celrep.2025.116485",
       "first_author": "Xie H",
@@ -16339,6 +16540,18 @@
       "pmcid": "PMC12718333",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2124"
+    },
+    "41369146": {
+      "pmid": "41369146",
+      "title": "Motor Unit Patterns Correlate With Severity in Symptomatic Patients With Spinal Muscular Atrophy.",
+      "first_author": "Ros LAA",
+      "year": 2025,
+      "pubdate": "2025 Dec",
+      "journal": "Eur J Neurol",
+      "doi": "10.1111/ene.70416",
+      "pmcid": "PMC12690616",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "41380476": {
       "first_author": "Gu Y",
@@ -16525,10 +16738,16 @@
       "title": "Current and emerging therapeutic strategies for amyotrophic lateral sclerosis: from pharmacological approaches to gene and stem cell therapies."
     },
     "41661214": {
+      "pmid": "41661214",
+      "title": "Long-Term Tofersen in SOD1 Amyotrophic Lateral Sclerosis.",
       "first_author": "Miller TM",
+      "year": 2026,
+      "pubdate": "2026 Feb 01",
       "journal": "JAMA Neurol",
-      "pubdate": "2026 Feb 1",
-      "title": "Long-Term Tofersen in SOD1 Amyotrophic Lateral Sclerosis."
+      "doi": "10.1001/jamaneurol.2025.4946",
+      "pmcid": "PMC12723595",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "41665049": {
       "pmid": "41665049",
@@ -17401,6 +17620,18 @@
       "journal": "Behav Sci (Basel)",
       "pubdate": "2026 Jul 5",
       "title": "\"I Didn't Realise I Knew That!\" Higher Education Students' Experiences of Incidental Learning Through OpenWorld Role-Playing Games."
+    },
+    "42534524": {
+      "pmid": "42534524",
+      "title": "Motor function score changes in severe 5q spinal muscular atrophy during risdiplam treatment: an observational longitudinal nationwide cohort study.",
+      "first_author": "Vermeer LM",
+      "year": 2026,
+      "pubdate": "2026 Jul",
+      "journal": "EClinicalMedicine",
+      "doi": "10.1016/j.eclinm.2026.104008",
+      "pmcid": "PMC13420608",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2125"
     },
     "42551425": {
       "doi": "10.1016/j.cell.2026.07.008",
@@ -18506,5 +18737,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.4"
+  "schema_version": "2.12.5"
 }

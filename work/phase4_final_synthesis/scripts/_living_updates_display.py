@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (129 rows, 36 releases).
+"""Clean display projection for Living Research Log entries (131 rows, 37 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.5",
+        "dt": "2026-12-15",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "v2.12.5 Sentinel · 131 Log",
+        "digest": "Installed the 2-Axis Intrathecal PS-ASO CSF Sentinel (shared Axis A macrophage module remodeling across 34 adult SMA nusinersen patients vs Axis B selective VALOR IgM/JCHAIN tracking 3-year neuroinflammation), clarified undepleted Trautwig TMT/DIA non-Ig concordance, and calibrated >=18-36-month motor-unit trial horizons (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov synchronization, and targeted monograph and card updates across two translational calibration pillars (RUN-P4-034, UPD-2026-12-15-01..02; 1,076 PMIDs, 946 DOIs, 258 ClinicalTrials.gov records / 283 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): joined undepleted DS045_TRAUT (PMID:40375307; 50 uL neat TMT and site-imbalanced DIA) to VALOR Day-113 CSF proteomics (PMID:41850233, NCT02623699; intrathecal vehicle-LP placebo; 1,106 proteins, 51 padj<0.05, 56 padj<0.10) by UniProt accession to show unstratified TMT Sporadic-Control collapses (r=+0.0978, p=0.495) solely because treatment-induced VALOR IGHM (+3.5435) and JCHAIN (+1.7155) contrast with flat/negative untreated sALS baseline levels (-0.2044, -0.0814), while excluding IGHM and JCHAIN (n=49 TMT, n=48 DIA) restores strong same-direction concordance with untreated ALS remodeling in both undepleted TMT (Sporadic r=+0.7369 p=1.58e-9, C9orf72 r=+0.6997 p=2.22e-8) and site-imbalanced undepleted DIA (ALS r=+0.8216 p=8.36e-13; UMilan 0 Controls, MGH 0 symptomatic ALS); installed the 2-Axis IT PS-ASO CSF Sentinel across EALS-001, EALS-002, EALS-006, EALS-017, and shared 2'-MOE platform priors showing Axis A non-blood macrophage/endolysosomal module remodeling (incl. VALOR GPNMB 4.62x MS / 3.03x ELISA) replicates across N=34 non-overlapping adult SMA patients on 12 mg steric 2'-MOE nusinersen (Heidelberg Cebulla 2025 n=24 [n=11 at 42 mo], 46/49 to 49/49; Milan Faravelli 2023 n=10; Kessler 2020 Heidelberg overlap separated; Essen Lu 2024 Cohort 2 n=10 unaltered at 6 mo; pediatric efficacy ENDEAR NCT02193074 [stopped early for efficacy] and CHERISH NCT02292537) and is not a steric-SSO kill-switch, whereas Axis B selective VALOR IGHM (11.66x, externally studentized t_pred=+4.136, leverage 0.7215, p=1.45e-4) and JCHAIN (3.28x) track 3-year VALOR+OLE safety (Miller 2026 PMID:41661214, NCT03070119: 79.8% CSF WBC>10 [83/104], 88.2% baseline-normal high protein shift [60/68; 26.9% protein-increased TEAE], 8.7% serious neuro AEs [9/104]) under chemistry, 8.3x dose, disease, and equal-volume vs equal-mass prep confounding; and calibrated >=18-36-month pivotal functional horizons across EALS-001, EALS-002, EALS-006, and EALS-030 using 3-year VALOR+OLE HHD (27.3% early-start >=0 at 148 wk vs 0% simulated probability across 1M 1-yr EMPOWER untreated trials, p<0.001; randomized ALSFRS-R p=0.14), Vermeer 2026 36-month adult SMA risdiplam low-floor ATEND (median 24 to 25, p=0.0023; post-hoc +1-pt 33/55 uncontrolled; 10/11 persistent RULM=0 completers vs 16/72 baseline), Bjelica 2025 4.5-year adult SMA CMAP (no net gain: peroneal p=0.056, median p=0.059, ulnar p=0.366), Kariyawasam 2020 pediatric MScanFit MUNE vs flat sprouting LSMUP, Ros 2025 cross-sectional pre-DMT SMA (>=12 yr) 38% overall / 51% non-sitter >=5% RNS decrement (reversibility untested), Ebersbach 2023 cross-sectional D50-model MUNIX M50 13.8-month lead in 83.8% (186/222, reported 84%), and Wolff 2026 ROCK-ALS fasudil/placebo-pooled MUNIX-10 informative dropout (p=0.002; age/sex/fasudil-adjusted log(NfL/MUNIX-10) AUC=0.80 [0.70-0.91] vs NfL 0.74 [0.62-0.86], 5-fold CV 0.73 [0.45-0.98]).",
+        "bullets": [
+            "Two-Axis IT PS-ASO CSF Sentinel (UPD-2026-12-15-01; EALS-001/002/006/017 synced): Shows non-Ig VALOR treatment shifts move in the same direction as untreated ALS remodeling across undepleted Trautwig TMT (r=+0.7369/+0.6997, n=49) and site-imbalanced DIA (r=+0.8216, n=48), separates non-lethal Axis A macrophage module remodeling across N=34 adult SMA 12 mg nusinersen patients (plus Essen Lu 2024 n=10 unaltered 6-mo comparator) from Axis B selective VALOR IGHM (11.66x, t_pred=+4.136, leverage 0.7215) and JCHAIN (3.28x) tracking 3-year VALOR+OLE safety (83/104 WBC>10, 60/68 high protein shift), and adds pediatric ENDEAR/CHERISH comparators.",
+            "Post-arrest motor-unit recovery & >=18-36-month trial calibration (UPD-2026-12-15-02; EALS-001/002/006/030 synced): Integrates 3-year VALOR+OLE HHD (27.3% vs 0% 1M-trial 1-yr EMPOWER simulation, p<0.001), Vermeer 2026 36-month low-floor ATEND (median 24 to 25, p=0.0023), Bjelica 2025 4.5-year CMAP (peroneal p=0.056, median p=0.059, ulnar p=0.366), Kariyawasam 2020 MUNE vs flat LSMUP, Ros 2025 baseline RNS decrement (38% overall / 51% non-sitters), Ebersbach 2023 cross-sectional M50 13.8-month lead (83.8%), and Wolff 2026 ROCK-ALS fasudil-pooled MUNIX-10 dropout and adjusted AUC=0.80 (vs NfL 0.74).",
+            "Primary citation lock & trials ledger parity: Locked 9 net-new peer-reviewed PMIDs plus 2 PMID-record DOI backfills and 2 net-new plus 2 refreshed ClinicalTrials.gov records to 1,076 PMIDs, 946 DOIs, and 258 CT.gov records (283 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses).",
+        ],
+    },
     {
         "tag": "v2.12.4",
         "dt": "2026-12-14",
@@ -401,6 +414,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-15-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Human Post-Arrest Motor-Unit Recovery Envelopes & >=18-36-Month Neurophysiology Trial Calibration",
+        "dlt": ["VALOR 3-Yr HHD 27.3%", "MUNIX M50 -13.8 mo", "ROCK-ALS Adj AUC 0.80"],
+        "htk": "Calibrated pivotal functional horizons on EALS-001, EALS-002, EALS-006, and EALS-030 to >=18-36 months paired with MScanFit MUNE/MUNIX-10 and NfL stratification.",
+        "tk": "Integrates 3-yr VALOR+OLE HHD (27.3%; 0% 1M-trial 1-yr EMPOWER simulation, p<0.001), Vermeer 2026 36-mo ATEND (24 to 25, p=0.0023), Bjelica 2025 4.5-yr CMAP (p=0.056-0.366), Kariyawasam 2020 MUNE vs LSMUP, Ros 2025 baseline RNS (38% overall/51% non-sitters), Ebersbach 2023 M50 (83.8%), and Wolff 2026 fasudil-pooled MUNIX-10.",
+        "plbl": "Prior Uncalibrated Functional Horizon & Neurophysiology Attrition Bounds",
+        "sv": [
+            "Multi-Year Human Post-Arrest Motor-Unit Recovery Envelopes (ALS & SMA)",
+            "ALS MUNIX Lead Time & ROCK-ALS Informative Dropout Calibration",
+        ],
+    },
+    "UPD-2026-12-15-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Two-Axis Intrathecal PS-ASO CSF Sentinel: Shared Macrophage Remodeling vs. Selective IgM/JCHAIN",
+        "dlt": ["TMT Non-Ig r=+0.74", "SMA Axis A N=34", "VALOR IGHM t=+4.14"],
+        "htk": "Installed a 2-Axis IT PS-ASO CSF Sentinel: shared Axis A macrophage module remodeling across 34 adult SMA nusinersen patients is not a steric-SSO kill-switch, while Axis B IgM/JCHAIN tracks 3-year VALOR neuroinflammation.",
+        "tk": "Shows non-Ig VALOR shifts align with untreated ALS remodeling across undepleted Trautwig TMT (r=+0.7369/+0.6997) and site-imbalanced DIA (r=+0.8216), replicates Axis A remodeling across N=34 adult SMA 12 mg nusinersen patients (Lu 2024 n=10 unaltered 6 mo), and separates Axis B VALOR IGHM (11.66x, t_pred=+4.136) and JCHAIN (3.28x).",
+        "plbl": "Prior Unpartitioned IT PS-ASO CSF Remodeling & Unstratified Trautwig TMT Contrast",
+        "sv": [
+            "Axis A Shared Non-Blood Module & Undepleted Trautwig TMT/DIA Concordance",
+            "Axis B Selective IgM/JCHAIN Safety Sentinel & Chemistry-Dose-Disease Boundary",
+        ],
+    },
     "UPD-2026-12-14-13": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Off-Portfolio sGC GC-2 Isoform Pharmacology & PKG1-STUB1-PDE9A Lineage Mismatch Watch",

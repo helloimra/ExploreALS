@@ -1,0 +1,656 @@
+{
+  "_meta": {
+    "script": "35b_v2125_it_aso_csf_and_mune_calibration_eval.py",
+    "generated_utc": "2026-12-15T00:56:30Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-034",
+  "release_version": "2.12.5",
+  "generated_utc": "2026-12-15T00:56:29Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "n_components_computed": 2,
+  "n_components_total": 2,
+  "component_verification": {
+    "citation_lock_trials_and_sanitization": {
+      "status": "COMPUTED",
+      "schema_version": "2.12.5",
+      "n_pmids_locked": 1076,
+      "n_dois_locked": 946,
+      "n_ncts_locked": 258,
+      "v2125_9_new_pmids_5_anchor_pmids_and_4_ncts_verified": true,
+      "trials_ledger_258_bijection_ok": true,
+      "ctgov_live_verified_trial_facts": {
+        "NCT02193074_ENDEAR_nusinersen_pediatric_SMA": {
+          "status": "TERMINATED",
+          "why_stopped": "Early termination after positive interim efficacy analysis to allow open-label enrollment",
+          "enrollment_actual": 122,
+          "has_results": true,
+          "role": "PORTFOLIO_BENCHMARK_OR_HISTORY"
+        },
+        "NCT02292537_CHERISH_nusinersen_pediatric_SMA": {
+          "status": "COMPLETED",
+          "enrollment_actual": 126,
+          "has_results": true,
+          "role": "PORTFOLIO_BENCHMARK_OR_HISTORY"
+        },
+        "NCT02623699_VALOR_tofersen_SOD1_ALS": {
+          "status": "COMPLETED",
+          "placebo_arm": "Intrathecal vehicle-LP bolus (aCSF; no non-targeting ASO control)",
+          "enrollment_actual": 176,
+          "has_results": true
+        },
+        "NCT03070119_VALOR_OLE_tofersen_SOD1_ALS": {
+          "status": "COMPLETED",
+          "enrollment_actual": 139,
+          "has_results": true
+        }
+      },
+      "sanitization_selftest_passed": true,
+      "assertions_passed": true
+    },
+    "ds045_trautwig2025_csf_canonical_and_site_audit": {
+      "status": "COMPUTED",
+      "dataset_id": "DS045_TRAUT",
+      "pmid": "PMID:40375307",
+      "pmcid": "PMC12082929",
+      "prep_method_verified": "Both TMT-MS (50 uL neat CSF) and DIA-MS are explicitly UNDEPLETED per PMC12082929 Methods.",
+      "input_sha256": "e2ec5fc1f6415fc3147fb391d171611fb53a49ee410c66ea762eecf20c62f586",
+      "cohort1_tmt_single_center_n": 101,
+      "cohort1_tmt_disease_counts": {
+        "C9-Asymptomatic": 6,
+        "C9orf72": 10,
+        "Control": 44,
+        "SOD1": 6,
+        "Sporadic": 35
+      },
+      "cohort1_tmt_unique_uniprots": 2105,
+      "cohort2_dia_multicenter_n": 259,
+      "cohort2_dia_site_totals": {
+        "Emory": 118,
+        "MGH": 78,
+        "UMilan": 31,
+        "WashU": 32
+      },
+      "cohort2_dia_site_by_diagnosis": {
+        "Emory": {
+          "C9orf72": 10,
+          "C9orf72-Asymptomatic": 6,
+          "Control": 54,
+          "SOD1": 6,
+          "sALS": 42
+        },
+        "MGH": {
+          "C9orf72-Asymptomatic": 50,
+          "Control": 16,
+          "SOD1-Asymptomatic": 12
+        },
+        "UMilan": {
+          "C9orf72": 18,
+          "SOD1": 13
+        },
+        "WashU": {
+          "C9orf72": 15,
+          "C9orf72-Asymptomatic": 3,
+          "Control": 2,
+          "SOD1": 3,
+          "SOD1-Asymptomatic": 1,
+          "sALS": 8
+        }
+      },
+      "cohort2_dia_unique_uniprots": 2330,
+      "canonical_csf_positive_controls_tmt": {
+        "NEFL": {
+          "uniprot": "P07196",
+          "sporadic_vs_ctrl_log2fc": 0.9823,
+          "sporadic_vs_ctrl_p": 2.36e-08,
+          "c9_vs_ctrl_log2fc": 2.2507,
+          "c9_vs_ctrl_p": 7.26e-07
+        },
+        "CHIT1": {
+          "uniprot": "Q13231",
+          "sporadic_vs_ctrl_log2fc": 0.8716,
+          "sporadic_vs_ctrl_p": 6.89e-05,
+          "c9_vs_ctrl_log2fc": 1.3699,
+          "c9_vs_ctrl_p": 7.64e-06
+        },
+        "CHI3L1": {
+          "uniprot": "P36222",
+          "sporadic_vs_ctrl_log2fc": 0.3579,
+          "sporadic_vs_ctrl_p": 5.15e-05,
+          "c9_vs_ctrl_log2fc": 0.6287,
+          "c9_vs_ctrl_p": 3.16e-07
+        },
+        "GFAP": {
+          "uniprot": "P14136",
+          "sporadic_vs_ctrl_log2fc": 0.021,
+          "sporadic_vs_ctrl_p": 0.8558,
+          "c9_vs_ctrl_log2fc": 0.1124,
+          "c9_vs_ctrl_p": 0.5553
+        },
+        "GPNMB": {
+          "uniprot": "Q14956",
+          "sporadic_vs_ctrl_log2fc": 0.1814,
+          "sporadic_vs_ctrl_p": 0.01418,
+          "c9_vs_ctrl_log2fc": 0.4866,
+          "c9_vs_ctrl_p": 2.78e-06
+        },
+        "IGHM": {
+          "uniprot": "P01871",
+          "sporadic_vs_ctrl_log2fc": -0.2044,
+          "sporadic_vs_ctrl_p": 0.2167,
+          "c9_vs_ctrl_log2fc": 0.6429,
+          "c9_vs_ctrl_p": 0.03498
+        },
+        "JCHAIN": {
+          "uniprot": "P01591",
+          "sporadic_vs_ctrl_log2fc": -0.0814,
+          "sporadic_vs_ctrl_p": 0.5515,
+          "c9_vs_ctrl_log2fc": 0.4739,
+          "c9_vs_ctrl_p": 0.03645
+        }
+      },
+      "canonical_csf_positive_controls_dia": {
+        "NEFL": {
+          "uniprot": "P07196",
+          "als_vs_ctrl_log2fc": 0.3038,
+          "als_vs_ctrl_p": 0.02316,
+          "sals_vs_ctrl_log2fc": 0.2374,
+          "sals_vs_ctrl_p": 0.09293
+        },
+        "CHIT1": {
+          "uniprot": "Q13231",
+          "als_vs_ctrl_log2fc": 2.2202,
+          "als_vs_ctrl_p": 5.173e-17,
+          "sals_vs_ctrl_log2fc": 2.006,
+          "sals_vs_ctrl_p": 2.779e-12
+        },
+        "CHI3L1": {
+          "uniprot": "P36222",
+          "als_vs_ctrl_log2fc": 0.7612,
+          "als_vs_ctrl_p": 1.77e-09,
+          "sals_vs_ctrl_log2fc": 0.6488,
+          "sals_vs_ctrl_p": 2.416e-06
+        },
+        "GFAP": {
+          "uniprot": "P14136",
+          "als_vs_ctrl_log2fc": 0.626,
+          "als_vs_ctrl_p": 0.0006566,
+          "sals_vs_ctrl_log2fc": 0.0548,
+          "sals_vs_ctrl_p": 0.7422
+        },
+        "GPNMB": {
+          "uniprot": "Q14956",
+          "als_vs_ctrl_log2fc": 0.4341,
+          "als_vs_ctrl_p": 1.236e-06,
+          "sals_vs_ctrl_log2fc": 0.402,
+          "sals_vs_ctrl_p": 6.243e-06
+        },
+        "IGHM": {
+          "uniprot": "P01871",
+          "als_vs_ctrl_log2fc": 0.5616,
+          "als_vs_ctrl_p": 0.002872,
+          "sals_vs_ctrl_log2fc": 0.2166,
+          "sals_vs_ctrl_p": 0.2872
+        },
+        "JCHAIN": {
+          "uniprot": "P01591",
+          "als_vs_ctrl_log2fc": 0.3852,
+          "als_vs_ctrl_p": 0.005753,
+          "sals_vs_ctrl_log2fc": 0.1131,
+          "sals_vs_ctrl_p": 0.4568
+        }
+      },
+      "canonical_compartment_positive_controls_passed": true,
+      "multicenter_site_imbalance_verified": true,
+      "assertions_passed": true
+    }
+  },
+  "local_valor_mmc2_x_trautwig_bifurcation_audit": {
+    "status": "COMPUTED",
+    "source_file_note": "Local staged open-access Guise 2026 VALOR mmc2.xlsx (PMID:41850233; not rehosted in public repo).",
+    "sign_polarity_note": "Positive r between VALOR (Tofersen vs intrathecal vehicle-LP placebo) and Trautwig (untreated ALS vs Control) indicates non-Ig Axis A treatment shifts move in the SAME direction as untreated ALS myeloid/endolysosomal/synaptic CSF remodeling, not normalization toward healthy controls.",
+    "input_sha256": "636059c85a4e2eea8b7b5085b4d73c7d46159b9823001c0505abf55232b1689a",
+    "valor_day113_n_proteins": 1106,
+    "valor_day113_n_padj_lt_0_05": 51,
+    "valor_day113_n_padj_lt_0_10": 56,
+    "valor_day113_n_non_ig_padj_lt_0_05": 49,
+    "valor_day113_key_markers": {
+      "IGHM": {
+        "uniprot": "P01871",
+        "valor_gene_col": "IGHM",
+        "gmr": 11.66,
+        "log2_gmr": 3.5435,
+        "padj": 4.678e-06
+      },
+      "JCHAIN": {
+        "uniprot": "P01591",
+        "valor_gene_col": "IGJ",
+        "gmr": 3.2842,
+        "log2_gmr": 1.7155,
+        "padj": 0.01633
+      },
+      "GPNMB": {
+        "uniprot": "Q14956",
+        "valor_gene_col": "GPNMB",
+        "gmr": 4.6198,
+        "log2_gmr": 2.2078,
+        "padj": 0.0001411
+      },
+      "FSTL4": {
+        "uniprot": "Q6MZW2",
+        "valor_gene_col": "FSTL4",
+        "gmr": 0.488,
+        "log2_gmr": -1.035,
+        "padj": 2.487e-10
+      },
+      "IGHA1": {
+        "uniprot": "P01876",
+        "valor_gene_col": "IGHA1",
+        "gmr": 1.4411,
+        "log2_gmr": 0.5272,
+        "padj": 1.0
+      },
+      "IGHA2": {
+        "uniprot": "P01877",
+        "valor_gene_col": "IGHA2",
+        "gmr": 1.4378,
+        "log2_gmr": 0.5239,
+        "padj": 1.0
+      },
+      "IGHG1": {
+        "uniprot": "P01857",
+        "valor_gene_col": "IGHG1",
+        "gmr": 1.1302,
+        "log2_gmr": 0.1766,
+        "padj": 1.0
+      },
+      "IGHG2": {
+        "uniprot": "P01859",
+        "valor_gene_col": "IGHG2",
+        "gmr": 1.1735,
+        "log2_gmr": 0.2308,
+        "padj": 1.0
+      },
+      "IGHG3": {
+        "uniprot": "P01860",
+        "valor_gene_col": "IGHG3",
+        "gmr": 1.1629,
+        "log2_gmr": 0.2177,
+        "padj": 1.0
+      },
+      "IGHG4": {
+        "uniprot": "P01861",
+        "valor_gene_col": "IGHG4",
+        "gmr": 1.0871,
+        "log2_gmr": 0.1205,
+        "padj": 1.0
+      },
+      "ALB": {
+        "uniprot": "P02768",
+        "valor_gene_col": "ALBU_contaminant",
+        "gmr": 1.1324,
+        "log2_gmr": 0.1794,
+        "padj": 1.0
+      },
+      "CHIT1": {
+        "uniprot": "Q13231",
+        "valor_gene_col": "CHIT1",
+        "gmr": 1.3122,
+        "log2_gmr": 0.392,
+        "padj": 1.0
+      },
+      "CHI3L1": {
+        "uniprot": "P36222",
+        "valor_gene_col": "CH3L1",
+        "gmr": 0.8725,
+        "log2_gmr": -0.1968,
+        "padj": 1.0
+      }
+    },
+    "valor_x_trautwig_uniprot_correlations": {
+      "valor_all51_vs_tmt_sporadic_ctrl": {
+        "n_matched": 51,
+        "same_sign_n": 39,
+        "pearson_r": 0.0978,
+        "pearson_p": 0.4947,
+        "spearman_rho": 0.4042,
+        "spearman_p": 0.003268
+      },
+      "valor_all51_vs_tmt_c9_ctrl": {
+        "n_matched": 51,
+        "same_sign_n": 41,
+        "pearson_r": 0.825,
+        "pearson_p": 9.741e-14,
+        "spearman_rho": 0.4981,
+        "spearman_p": 0.0001997
+      },
+      "valor_all51_vs_dia_als_ctrl": {
+        "n_matched": 50,
+        "same_sign_n": 46,
+        "pearson_r": 0.8797,
+        "pearson_p": 4.135e-17,
+        "spearman_rho": 0.6091,
+        "spearman_p": 2.678e-06
+      },
+      "valor_non_ig49_vs_tmt_sporadic_ctrl": {
+        "n_matched": 49,
+        "same_sign_n": 39,
+        "pearson_r": 0.7369,
+        "pearson_p": 1.576e-09,
+        "spearman_rho": 0.5734,
+        "spearman_p": 1.661e-05
+      },
+      "valor_non_ig49_vs_tmt_c9_ctrl": {
+        "n_matched": 49,
+        "same_sign_n": 39,
+        "pearson_r": 0.6997,
+        "pearson_p": 2.218e-08,
+        "spearman_rho": 0.4341,
+        "spearman_p": 0.001832
+      },
+      "valor_non_ig49_vs_dia_als_ctrl": {
+        "n_matched": 48,
+        "same_sign_n": 44,
+        "pearson_r": 0.8216,
+        "pearson_p": 8.356e-13,
+        "spearman_rho": 0.5582,
+        "spearman_p": 3.75e-05
+      },
+      "valor_non_ig49_vs_dia_sals_ctrl": {
+        "n_matched": 48,
+        "same_sign_n": 37,
+        "pearson_r": 0.7761,
+        "pearson_p": 9.161e-11,
+        "spearman_rho": 0.5416,
+        "spearman_p": 7.034e-05
+      },
+      "valor_proteome_wide_vs_tmt_sporadic_ctrl": {
+        "n_matched": 1081,
+        "same_sign_n": 596,
+        "pearson_r": 0.0187,
+        "pearson_p": 0.5394,
+        "spearman_rho": 0.0702,
+        "spearman_p": 0.0209
+      },
+      "valor_proteome_wide_vs_tmt_c9_ctrl": {
+        "n_matched": 1081,
+        "same_sign_n": 725,
+        "pearson_r": 0.3706,
+        "pearson_p": 1.551e-36,
+        "spearman_rho": 0.4182,
+        "spearman_p": 5.198e-47
+      },
+      "valor_proteome_wide_vs_dia_als_ctrl": {
+        "n_matched": 1053,
+        "same_sign_n": 744,
+        "pearson_r": 0.4413,
+        "pearson_p": 2.061e-51,
+        "spearman_rho": 0.5148,
+        "spearman_p": 2.507e-72
+      },
+      "valor_proteome_wide_vs_dia_sals_ctrl": {
+        "n_matched": 1053,
+        "same_sign_n": 702,
+        "pearson_r": 0.3211,
+        "pearson_p": 1.12e-26,
+        "spearman_rho": 0.4274,
+        "spearman_p": 5.43e-48
+      }
+    },
+    "assertions_passed": true
+  },
+  "external_peer_reviewed_calibration_lock": {
+    "published_primary_paper_metrics": {
+      "source_type": "published_primary_paper_metrics_pmc_verified",
+      "note": "Primary-source metrics verified verbatim against NCBI PMC full-text XMLs and ClinicalTrials.gov API v2.",
+      "adult_sma_csf_proteomics_cohorts": {
+        "non_overlapping_total_n_3_centers": 44,
+        "quantitative_axis_a_replication_n_2_centers": 34,
+        "cohorts": [
+          {
+            "study": "Cebulla 2025",
+            "pmid": "PMID:40085221",
+            "pmcid": "PMC11909034",
+            "site": "Heidelberg",
+            "n_baseline_patients": 24,
+            "longitudinal_n_by_month": {
+              "0_2_10_mo": 24,
+              "18_mo": 20,
+              "26_mo": 17,
+              "34_mo": 14,
+              "42_mo": 11
+            },
+            "prep": "Equal-mass (200-400 ug); 12 mg IT steric 2'-MOE nusinersen; CSF macrophages increased with intracellular inclusions; GPNMB not reported in main text"
+          },
+          {
+            "study": "Faravelli 2023",
+            "pmid": "PMID:37543540",
+            "pmcid": "PMC10404194",
+            "site": "Milan",
+            "n_baseline_patients": 10,
+            "prep": "Equal-mass prep; 12 mg IT nusinersen (22 mo adult SMA3)"
+          },
+          {
+            "study": "Lu 2024 (6-mo unaltered comparator; zero quantified Axis A correlation)",
+            "pmid": "PMID:38750052",
+            "pmcid": "PMC11096380",
+            "site": "Essen (clinical center; proteomics core Muenster)",
+            "n_cohort2_paired_proteomics": 10,
+            "n_total_living_sma_with_cohort1_scrna": 19,
+            "prep": "Equal-volume (10 uL CSF) Cohort 2 HDMS/Olink (SMA_baseline N=10, SMA_6mo N=10, IIH Control N=10); nusinersen did not modulate baseline cytotoxic/monocyte CSF abnormalities"
+          },
+          {
+            "study": "Kessler 2020 (Heidelberg overlap separated from Cebulla 2025)",
+            "pmid": "PMID:31903607",
+            "pmcid": null,
+            "site": "Heidelberg",
+            "n_baseline_patients": 10,
+            "prep": "10 mo adult SMA nusinersen; excluded from non-overlapping center sum due to Heidelberg overlap with Cebulla 2025"
+          }
+        ]
+      },
+      "miller2026_valor_ole_3yr": {
+        "pmid": "PMID:41661214",
+        "pmcid": "PMC12723595",
+        "n_safety": 104,
+        "patient_years": 305.35,
+        "csf_wbc_gt_10_pct": 79.8,
+        "csf_wbc_gt_10_n": "83/104",
+        "high_csf_protein_shift_baseline_normal_pct": 88.2,
+        "high_csf_protein_shift_baseline_normal_n": "60/68",
+        "csf_protein_increased_teae_pct": 26.9,
+        "csf_protein_increased_teae_n": "28/104",
+        "serious_neuro_ae_pct": 8.7,
+        "serious_neuro_ae_n": "9/104 (10 events)",
+        "itt_n": 108,
+        "early_start_hhd_ge_0_148wk_pct": 27.3,
+        "early_vs_delayed_hhd_megascore_148wk": "-0.38 vs -0.43 (LSM diff +0.06, 95% CI -0.124 to 0.234)",
+        "early_vs_delayed_alsfrs_r_148wk": "-9.9 vs -13.5 (ANCOVA+MI p=0.14)",
+        "empower_1yr_simulated_trial_prob_ge_27_3_pct": 0.0,
+        "empower_sim_trials_n": 1000000,
+        "empower_sim_n_per_trial": 72,
+        "empower_horizon_yr": 1,
+        "empower_sim_p_lt": 0.001
+      },
+      "vermeer2026_adult_sma_36mo_risdiplam": {
+        "pmid": "PMID:42534524",
+        "pmcid": "PMC13420608",
+        "atend_scale_note": "Low-floor 0-46 upper-limb scale (reduced floor vs RULM, not floor-free)",
+        "atend_median_shift": "24 to 25 (IQR 20-33; peaked 27 p<0.0001)",
+        "atend_median_shift_p": 0.0023,
+        "post_hoc_plus1_mcid_proportion": "33/55 (60.0%; uncontrolled; distinct from median-shift p=0.0023)",
+        "baseline_rulm_zero_n": "16/72 (22%)",
+        "persistent_rulm_zero_36mo_atend_gainers": "10/11 (among 11/60 [18%] remaining RULM=0 baseline through 36 mo; 1 decreased -1 pt)"
+      },
+      "bjelica2025_adult_sma_4_5yr_nusinersen": {
+        "pmid": "PMID:41174958",
+        "pmcid": "PMC12579276",
+        "peroneal_cmap_p": 0.056,
+        "median_cmap_p": 0.059,
+        "ulnar_cmap_p": 0.366,
+        "median_cmap_trajectory_mv": "7.8 (baseline) to 8.4 (18 mo) then decline at late follow-up (n=78)",
+        "interpretation": "No statistically significant net distal CMAP gain over 4.5 years across peroneal (n=26), median (n=78), or ulnar (n=73) nerves."
+      },
+      "kariyawasam2020_pediatric_sma_nusinersen": {
+        "pmid": "PMID:33106369",
+        "pmcid": "PMC7803907",
+        "mscanfit_mune_p": 0.001,
+        "cmap_p": 0.005,
+        "lsmup_p": 0.99,
+        "a50_p": 0.77,
+        "interpretation": "Pediatric recovery driven by dormant motor-unit reactivation rather than collateral sprouting hypertrophy."
+      },
+      "ros2025_sma_baseline_rns_decrement": {
+        "pmid": "PMID:41369146",
+        "pmcid": "PMC12690616",
+        "population": "Cross-sectional baseline pre-DMT symptomatic SMA aged >=12 yr (types 1c-4; N=102 with RNS)",
+        "rns_decrement_ge5_total_pct": 38.0,
+        "rns_decrement_ge5_total_n": "39/102",
+        "rns_decrement_ge5_nonsitters_pct": 51.0,
+        "rns_decrement_ge5_nonsitters_n": "27/53",
+        "rns_decrement_ge10_total_pct": 13.0,
+        "rns_decrement_ge10_total_n": "13/102",
+        "reversibility_tested": false
+      },
+      "ebersbach2023_als_munix_d50_model": {
+        "pmid": "PMID:36894607",
+        "pmcid": "PMC9998642",
+        "design_note": "Cross-sectional initial-visit MUNIX embedded in sigmoidal D50 model (N=222)",
+        "m50_months": 14.9,
+        "d50_months": 28.4,
+        "lead_months": 13.8,
+        "lead_fraction_exact_pct": 83.8,
+        "lead_fraction_n": "186/222 (paper integer-rounded 84%; 36/222 [16.2%] had D50 precede M50)"
+      },
+      "wolff2026_rock_als_munix10": {
+        "pmid": "PMID:42235092",
+        "pmcid": "PMC13255067",
+        "munix10_trajectory_fasudil_pooled": [
+          831,
+          705,
+          637
+        ],
+        "fasudil_confounding_note": "Pools fasudil and placebo arms; post-hoc analysis showed fasudil attenuated MUNIX decline vs placebo",
+        "informative_dropout_p": 0.002,
+        "adjusted_model_covariates": "age, sex, and fasudil treatment",
+        "log_nfl_over_munix10_auc": 0.8,
+        "log_nfl_over_munix10_auc_95ci": [
+          0.7,
+          0.91
+        ],
+        "nfl_alone_auc": 0.74,
+        "nfl_alone_auc_95ci": [
+          0.62,
+          0.86
+        ],
+        "munix10_alone_auc": 0.69,
+        "munix10_alone_auc_95ci": [
+          0.57,
+          0.82
+        ],
+        "five_fold_cv_auc": 0.73,
+        "five_fold_cv_auc_95ci": [
+          0.45,
+          0.98
+        ],
+        "five_fold_cv_p": 0.03
+      }
+    },
+    "secondary_cross_study_reanalysis_not_rehosted": {
+      "source_type": "secondary_cross_study_reanalysis_not_rehosted",
+      "note": "Secondary cross-study comparisons computed on external published adult SMA supplementary tables (not rehosted in ExploreALS).",
+      "axis_a_shared_non_blood_module_replication": {
+        "cebulla_tmt_vs_valor_non_blood_49": {
+          "10_mo_n24": {
+            "same_sign": "46/49",
+            "pearson_r": 0.8403
+          },
+          "34_mo_n14": {
+            "same_sign": "48/49",
+            "pearson_r": 0.8763
+          },
+          "42_mo_n11": {
+            "same_sign": "49/49",
+            "pearson_r": 0.8418
+          },
+          "proteome_wide_n886_r": 0.49,
+          "lodo_r_range": [
+            0.452,
+            0.508
+          ]
+        },
+        "cebulla_lfq_vs_valor_non_blood": {
+          "same_sign": "27/27",
+          "pearson_r": 0.8229
+        },
+        "faravelli_22mo_n10_vs_valor": {
+          "donor_collapsed": {
+            "pearson_r": 0.3549,
+            "p": 0.0543,
+            "same_sign": "26/30",
+            "fisher_p": 0.0219,
+            "fstl4_padj": 0.0057
+          },
+          "moesm10_table": {
+            "pearson_r": 0.382,
+            "p": 0.0372,
+            "same_sign": "25/30",
+            "fisher_p": 0.0112,
+            "fstl4_adj_p": 0.1466
+          }
+        },
+        "zero_blood_leak_donor_check": {
+          "criterion": "Donors with zero 16-protein plasma-leak signature",
+          "tmt_n5_sig_r": 0.7139,
+          "tmt_n5_same_sign": "39/43",
+          "lfq_n7_sig_r": 0.9038,
+          "lfq_n7_same_sign": "15/15"
+        },
+        "unnormalized_raw_ratio_r": {
+          "tmt": 0.824,
+          "lfq": 0.839
+        },
+        "prep_and_placebo_caveat": "VALOR used intrathecal vehicle-LP placebo (aCSF; no non-targeting ASO control) and 250 uL equal-volume prep (matching Lu 2024 10 uL equal-volume prep), whereas Cebulla 2025 (200-400 ug) and Faravelli 2023 used equal-mass prep; pediatric ENDEAR/CHERISH establish clinical efficacy while proteomics cohorts are observational adult SMA."
+      },
+      "axis_b_selective_igm_jchain_sentinel": {
+        "regression_specification": "OLS regressing VALOR Day-113 log2(GMR) on Cebulla 2025 TMT log2FC across n=49 non-Ig proteins, testing out-of-sample IGHM prediction residual (high extrapolation leverage h0=0.7215 explicitly noted).",
+        "valor_day113_ighm_gmr": 11.66,
+        "valor_day113_jchain_gmr": 3.284,
+        "cebulla_ighm_gmr": {
+          "tmt": 1.18,
+          "lfq": 1.3,
+          "slope_compression_factor_range": [
+            1.317,
+            1.626
+          ]
+        },
+        "faravelli_ighm_gmr": 0.86,
+        "kessler_ighm_gmr": 0.96,
+        "externally_studentized_t_pred": 4.136,
+        "leverage_h0": 0.7215,
+        "df": 47,
+        "two_sided_p": 0.000145,
+        "confounding_boundary": "Chemistry (RNase-H1 gapmer vs steric 2'-MOE) is strictly confounded with an 8.3x mass dose difference (100 mg vs 12 mg) and underlying disease (SOD1-ALS vs 5q-SMA); Phase 1b steric-SSO trials must monitor CSF IGHM, JCHAIN, WBC, and total protein directly."
+      }
+    }
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [],
+    "opposite_or_companion_arms": [
+      "Axis A non-blood myeloid/endolysosomal/synaptic module shifts (moving in the same direction as untreated ALS remodeling and including VALOR CSF GPNMB 4.62x MS / 3.03x ELISA, though GPNMB is not reported in Cebulla 2025 text) replicate across N=34 non-overlapping adult SMA patients on 12 mg steric 2'-MOE nusinersen (Heidelberg Cebulla 2025 n=24 dropping to n=11 at 42 mo [Kessler 2020 n=10 Heidelberg overlap separated] + Milan Faravelli 2023 n=10; Essen Lu 2024 Cohort 2 n=10 unaltered at 6 mo with zero quantified Axis A correlation), whereas Axis B selective VALOR IGHM (11.66x; externally studentized t_pred=+4.136 with high extrapolation leverage 0.7215, df=47, p=1.45e-4) and JCHAIN (3.28x) track 3-year VALOR+OLE safety (Miller 2026 PMID:41661214: 83/104 = 79.8% CSF WBC>10, 60/68 = 88.2% baseline-normal shift to high CSF protein vs 28/104 = 26.9% protein-increased TEAE, 9/104 = 8.7% serious neuro AEs).",
+      "Kariyawasam 2020 (PMID:33106369) pediatric SMA nusinersen shows rising MScanFit MUNE (p=0.001) and CMAP (p=0.005) with flat sprouting-size LSMUP (p=0.99) and A50 (p=0.77), while Bjelica 2025 (PMID:41174958) shows no statistically significant net distal CMAP gain over 4.5 yr in adult SMA (peroneal p=0.056, median p=0.059 [7.8 to 8.4 mV at 18 mo then decline], ulnar p=0.366)."
+    ],
+    "unmeasured_denominators": [
+      "Miller 2026 (PMID:41661214) EMPOWER 0% (p<0.001) is a Monte Carlo probability across 1,000,000 simulated 72-patient 1-year untreated trials of observing >=27.3% HHD improvement (not a 0.0% patient-level rate; EMPOWER HHD ran only to 1 year; randomized 148-wk early- vs delayed-start ANCOVA+MI ALSFRS-R p=0.14). Vermeer 2026 (PMID:42534524) median ATEND shift (24 to 25, p=0.0023) is distinct from uncontrolled post-hoc +1-pt 33/55 (60.0%), and 10/11 gainers come from 11/60 persistent RULM=0 completers (vs 16/72 baseline RULM=0). Ros 2025 (PMID:41369146) is cross-sectional pre-DMT (aged >=12 yr; reversibility untested) with 38% (39/102) >=5% RNS decrement overall vs 51% (27/53) in non-sitters. Ebersbach 2023 (PMID:36894607) is cross-sectional D50-model M50 with 186/222 = 83.8% (reported 84%; 36/222 had D50 precede M50)."
+    ],
+    "status_downgrades": [],
+    "confounding_notes": [
+      "Both Trautwig 2025 TMT-MS (50 uL neat CSF) and DIA-MS (DS045_TRAUT, PMID:40375307, PMC12082929) are explicitly UNDEPLETED: unstratified all-51 VALOR concordance collapses in TMT Sporadic-Control (r=+0.0978, p=0.495) solely because high-leverage treatment-induced VALOR IGHM (+3.5435) and JCHAIN (+1.7155) contrast with flat/negative untreated sALS baseline levels (-0.2044, -0.0814; unlike elevated C9orf72 IGHM +0.6429); excluding IGHM and JCHAIN (n=49 TMT, n=48 DIA) restores strong same-direction concordance with untreated ALS-vs-Control CSF remodeling across both undepleted TMT (Sporadic r=+0.7369 p=1.58e-9, C9orf72 r=+0.6997 p=2.22e-8) and site-imbalanced undepleted DIA (ALS r=+0.8216 p=8.36e-13; UMilan 18 C9 + 13 SOD1 + 0 Controls; MGH 50 C9-Asym + 12 SOD1-Asym + 16 Controls + 0 symptomatic ALS).",
+      "In cross-disease intrathecal PS-ASO CSF comparisons, chemistry (RNase-H1 gapmer tofersen vs steric 2'-MOE nusinersen) is strictly confounded with an 8.3x mass dose difference (100 mg vs 12 mg), disease biology (SOD1-ALS vs 5q-SMA), pediatric-RCT vs adult-observational cohorts, and prep normalization (250 uL equal-volume in VALOR and 10 uL equal-volume in Lu 2024 vs equal-mass in Cebulla 2025 and Faravelli 2023); VALOR used intrathecal vehicle-LP placebo (aCSF; no non-targeting ASO control).",
+      "Wolff 2026 (PMID:42235092) ROCK-ALS MUNIX-10 trajectory (831 to 705 to 637) pools fasudil and placebo arms (fasudil attenuated 90-day MUNIX decline vs placebo) with informative dropout (p=0.002), and the age-, sex-, and fasudil-adjusted log(NfL/MUNIX-10) AUC=0.80 (95% CI 0.70-0.91; 5-fold CV AUC=0.73, 95% CI 0.45-0.98) overlaps heavily with NfL alone (AUC=0.74, 95% CI 0.62-0.86)."
+    ]
+  }
+}
