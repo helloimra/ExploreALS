@@ -674,6 +674,10 @@ const SHARED_PLATFORM_PRIORS = {
       [
         "Two-Axis Human IT PS-ASO CSF Sentinel (Axis A Shared Remodeling vs. Axis B IgM/JCHAIN)",
         "Cross-disease CSF proteomics across 34 non-overlapping adult SMA patients on 12 mg steric 2'-MOE nusinersen (PMID:40085221; PMID:37543540) replicates Axis A non-blood macrophage module remodeling from VALOR tofersen (PMID:41850233). Axis A is therefore not a steric-SSO kill-switch, whereas Axis B selective VALOR IGHM (11.66x, t_pred=+4.136, leverage 0.7215, p=1.45e-4) and JCHAIN (3.28x) track 3-year gapmer neuroinflammation. Because chemistry is confounded with 8.3x mass dose (100 vs 12 mg) and disease, Phase 1b trials must track CSF IGHM, JCHAIN, WBC, and total protein prospectively."
+      ],
+      [
+        "13-Trial Interventional IT-ASO Spacing, DEVOTE Steric Bounds & Composite Sentinel",
+        "Across 13 interventional clinical trials and 8 drugs (4 diseases), GENERATION HD1 (NCT03761849; PMID:38055260) bolus- and Q8W-IT-placebo-LP-controlled 120 mg Q8W vs Q16W increases CSF protein OAEs 13/263 vs 1/264 (RR=13.05, p=0.000838), all SAEs 50/263 vs 28/264 (p=0.00699), and Wk-21 CSF NfL (+31.89% vs +5.41%), though Q8W remains confounded with 2x annual load and wtHTT lowering. Universal cross-molecule lumbar CSF ng/mL trough caps are rejected on first principles (BIIB080 NCT03186989 PMID:37095250 115 mg Q12W harmonized 498.3 mg/yr reaches 7.82 ng/mL; n=14 UB=23.16% with 2/10 CSF protein OAEs). DEVOTE 50/28 mg steric 2'-MOE (NCT04089566 PMID:41634391; erratum PMID:42026265 Part B NfL-only) gives 0/263 strict-RCT neuro-SAEs (UB=1.39%; 0/309 incl. 46 open-label), 0/24 pre-tolerant adults (UB=14.25%), and 3/56 (5.36%) non-infantile CSF/ICP pressure OAEs (Part B 1/16, Part C 2/40). Because BIIB078 (PMID:39059407; PMID:40865525) raised CSF NfL (+32%/+31%, p=0.01), CSF CCL26, and CNS RNASET2 without clinically meaningful group routine WBC/protein changes, Phase 1b monitoring must pair routine labs with CSF NfL, CCL26, IGHM/GPNMB (PMID:41850233), and ventricular MRI."
       ]
     ]
   }

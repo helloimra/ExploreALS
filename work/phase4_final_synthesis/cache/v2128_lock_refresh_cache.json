@@ -1,0 +1,325 @@
+{
+  "PMID:29091570": {
+    "pmid": "29091570",
+    "doi": "10.1056/NEJMoa1702752",
+    "pmcid": "",
+    "title": "Nusinersen versus Sham Control in Infantile-Onset Spinal Muscular Atrophy.",
+    "first_author": "Finkel RS",
+    "senior_author": "De Vivo DC",
+    "journal": "N Engl J Med",
+    "pubdate": "2017 Nov 02",
+    "publication_types": [
+      "Clinical Trial, Phase III",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29443664": {
+    "pmid": "29443664",
+    "doi": "10.1056/NEJMoa1710504",
+    "pmcid": "",
+    "title": "Nusinersen versus Sham Control in Later-Onset Spinal Muscular Atrophy.",
+    "first_author": "Mercuri E",
+    "senior_author": "Finkel RS",
+    "journal": "N Engl J Med",
+    "pubdate": "2018 Feb 15",
+    "publication_types": [
+      "Clinical Trial, Phase III",
+      "Comparative Study",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32640130": {
+    "pmid": "32640130",
+    "doi": "10.1056/NEJMoa2003715",
+    "pmcid": "",
+    "title": "Phase 1-2 Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
+    "first_author": "Miller T",
+    "senior_author": "Ferguson TA",
+    "journal": "N Engl J Med",
+    "pubdate": "2020 Jul 09",
+    "publication_types": [
+      "Clinical Trial, Phase I",
+      "Clinical Trial, Phase II",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35197626": {
+    "pmid": "35197626",
+    "doi": "10.1038/s41586-022-04424-7",
+    "pmcid": "PMC8891019",
+    "title": "TDP-43 represses cryptic exon inclusion in the FTD-ALS gene UNC13A.",
+    "first_author": "Ma XR",
+    "senior_author": "Gitler AD",
+    "journal": "Nature",
+    "pubdate": "2022 Mar",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35289316": {
+    "pmid": "35289316",
+    "doi": "10.1172/JCI128808",
+    "pmcid": "PMC8920334",
+    "title": "Genetically programmed alternative splicing of NEMO mediates an autoinflammatory disease phenotype.",
+    "first_author": "Lee Y",
+    "senior_author": "Hanson EP",
+    "journal": "J Clin Invest",
+    "pubdate": "2022 Mar 15",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Intramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37095250": {
+    "pmid": "37095250",
+    "doi": "10.1038/s41591-023-02326-3",
+    "pmcid": "PMC10287562",
+    "title": "Tau-targeting antisense oligonucleotide MAPTRx in mild Alzheimer's disease: a phase 1b, randomized, placebo-controlled trial.",
+    "first_author": "Mummery CJ",
+    "senior_author": "Lane RM",
+    "journal": "Nat Med",
+    "pubdate": "2023 Jun",
+    "publication_types": [
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase I",
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "37845513"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38055260": {
+    "pmid": "38055260",
+    "doi": "10.1056/NEJMc2300400",
+    "pmcid": "",
+    "title": "Tominersen in Adults with Manifest Huntington's Disease.",
+    "first_author": "McColgan P",
+    "senior_author": "Doody R",
+    "journal": "N Engl J Med",
+    "pubdate": "2023 Dec 07",
+    "publication_types": [
+      "Letter"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38277467": {
+    "pmid": "38277467",
+    "doi": "10.1126/scitranslmed.adg7162",
+    "pmcid": "PMC11325748",
+    "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD.",
+    "first_author": "Seddighi S",
+    "senior_author": "Ward ME",
+    "journal": "Sci Transl Med",
+    "pubdate": "2024 Feb 14",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38278991": {
+    "pmid": "38278991",
+    "doi": "10.1038/s41591-023-02788-5",
+    "pmcid": "PMC10878965",
+    "title": "A fluid biomarker reveals loss of TDP-43 splicing repression in presymptomatic ALS-FTD.",
+    "first_author": "Irwin KE",
+    "senior_author": "Wong PC",
+    "journal": "Nat Med",
+    "pubdate": "2024 Feb",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Intramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "38580817"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39059407": {
+    "pmid": "39059407",
+    "doi": "10.1016/S1474-4422(24)00216-3",
+    "pmcid": "",
+    "title": "Safety, tolerability, and pharmacokinetics of antisense oligonucleotide BIIB078 in adults with C9orf72-associated amyotrophic lateral sclerosis: a phase 1, randomised, double blinded, placebo-controlled, multiple ascending dose study.",
+    "first_author": "van den Berg LH",
+    "senior_author": "Fradette S",
+    "journal": "Lancet Neurol",
+    "pubdate": "2024 Sep",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase I",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40865525": {
+    "pmid": "40865525",
+    "doi": "10.1016/j.cell.2025.07.045",
+    "pmcid": "PMC13054592",
+    "title": "Molecular impact of antisense oligonucleotide therapy in C9orf72-associated ALS.",
+    "first_author": "McEachin ZT",
+    "senior_author": "Glass JD",
+    "journal": "Cell",
+    "pubdate": "2025 Nov 13",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41174170": {
+    "pmid": "41174170",
+    "doi": "10.1038/s41593-025-02096-w",
+    "pmcid": "PMC12672377",
+    "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD.",
+    "first_author": "Joseph BJ",
+    "senior_author": "Kiskinis E",
+    "journal": "Nat Neurosci",
+    "pubdate": "2025 Dec",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41287980": {
+    "pmid": "41287980",
+    "doi": "10.1002/bcp.70367",
+    "pmcid": "",
+    "title": "Quantitative relationship between tominersen concentrations in cerebrospinal fluid and biomarker changes in Huntington's disease patients.",
+    "first_author": "Yamamoto Y",
+    "senior_author": "Sanwald Ducray P",
+    "journal": "Br J Clin Pharmacol",
+    "pubdate": "2026 Apr",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41634391": {
+    "pmid": "41634391",
+    "doi": "10.1038/s41591-025-04193-6",
+    "pmcid": "PMC13004686",
+    "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
+    "first_author": "Finkel RS",
+    "senior_author": "Fradette S",
+    "journal": "Nat Med",
+    "pubdate": "2026 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase III",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "42026265"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41720774": {
+    "pmid": "41720774",
+    "doi": "10.1038/s41467-026-68916-0",
+    "pmcid": "PMC13035944",
+    "title": "A neurotoxic cryptic peptide arising from TDP-43-dependent cryptic splicing of PKN1.",
+    "first_author": "Yang M",
+    "senior_author": "Wang X",
+    "journal": "Nat Commun",
+    "pubdate": "2026 Feb 20",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42026265": {
+    "pmid": "42026265",
+    "doi": "10.1038/s41591-026-04415-5",
+    "pmcid": "PMC13190256",
+    "title": "Author Correction: High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
+    "first_author": "Finkel RS",
+    "senior_author": "Fradette S",
+    "journal": "Nat Med",
+    "pubdate": "2026 May",
+    "publication_types": [
+      "Published Erratum"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

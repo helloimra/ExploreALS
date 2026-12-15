@@ -486,7 +486,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Human CHIT1 Nulls, Protective GPNMB & Pseudochitinases", "CHIT1 null homozygosity causes 5-10% false-negative CSF reads without modifying ALS, GPNMB is neuroprotective in SOD1/TDP-43 models, and CHI3L1/CHI3L2 are catalytically inactive."),
-            ("Pre-Symptomatic Flatness & Unvalidated Fixed Panel", "Pre-symptomatic C9orf72/SOD1 carriers stay flat (p=0.29-0.97), native peptidomics detects 0 CHIT1 peptides, and VALOR elevated CSF GPNMB (3.03x ELISA; 4.62x MS, padj=1.41e-4; PMID:41850233) opposite to plasma NfL. Axis A module remodeling across 34 adult SMA nusinersen patients (PMID:40085221; PMID:37543540) and undepleted Trautwig non-Ig TMT/DIA (r=+0.7369/+0.8216) confirms shared non-lethal IT PS-ASO class biology."),
+            ("Pre-Symptomatic Flatness & Unvalidated Fixed Panel", "Pre-symptomatic C9orf72/SOD1 carriers stay flat (p=0.29-0.97), native peptidomics detects 0 CHIT1 peptides, and VALOR elevated CSF GPNMB (3.03x ELISA; 4.62x MS, padj=1.41e-4; PMID:41850233) opposite to plasma NfL. Axis A module remodeling across 34 adult SMA nusinersen patients (PMID:40085221; PMID:37543540) and undepleted Trautwig non-Ig TMT/DIA (r=+0.7369/+0.8216) confirms shared non-lethal IT PS-ASO class biology. BIIB078 (PMID:40865525) adds CSF CCL26 alongside NfL and MRI, while uncontrolled Steffke 2025 (PMID:40781905) EAP NPTX2 remains unproven."),
         ],
         "next_short": "Prospectively calibrate rs3831317-genotyped CSF Simoa/Ella/ELISA CHIT1, GPNMB, CHI3L1, and CHI3L2 against neurological mimics alongside NfL/pNfH for staging and glial PD contexts.",
     },

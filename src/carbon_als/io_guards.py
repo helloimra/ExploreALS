@@ -1138,7 +1138,7 @@ def write_safe_cache_json(
             f"BIOSECURITY_GUARD_CACHE_TRIGGERED: raw >=15-nt nucleotide sequence detected before writing cache {out_fp.name}!"
         )
     out_fp.parent.mkdir(parents=True, exist_ok=True)
-    out_fp.write_text(txt, encoding="utf-8")
+    out_fp.write_text(txt + "\n", encoding="utf-8", newline="\n")
     return out_fp
 
 
@@ -1798,7 +1798,7 @@ def write_work_json(
     if SEQ_GUARD_RE.search(txt):
         raise AssertionError(f"BIOSECURITY_GUARD_TRIGGERED: raw >=15-nt sequence detected before writing {out_fp.name}!")
     out_fp.parent.mkdir(parents=True, exist_ok=True)
-    out_fp.write_text(txt, encoding="utf-8")
+    out_fp.write_text(txt + "\n", encoding="utf-8", newline="\n")
     return out_fp
 
 

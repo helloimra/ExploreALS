@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (134 rows, 39 releases).
+"""Clean display projection for Living Research Log entries (136 rows, 40 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.8",
+        "dt": "2026-12-15",
+        "scope": "REGISTRY_GATE",
+        "badge": "v2.12.8 IT-ASO & QC · 136 Log",
+        "digest": "Extended intrathecal ASO dosing and composite CSF safety calibration across 13 interventional clinical trials and 8 drugs (rejecting universal lumbar CSF trough caps, bounding DEVOTE steric adult precision at 0/24 and 5.36% non-infantile pressure OAEs), and locked Brown 2022 6,423/6,423 +1 exon-length, IKBKG pseudogene, and NYGC Iso-Seq positive-control firewalls (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov v2 synchronization, and primary splicing-QC verification (RUN-P4-037, UPD-2026-12-15-06..07; 1,098 PMIDs, 968 DOIs, 273 ClinicalTrials.gov records / 298 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): extended the 2-Axis IT PS-ASO CSF Sentinel across 13 interventional clinical trials and 8 drugs in 4 diseases (GENERATION HD1 NCT03761849 bolus- and Q8W-IT-placebo-LP-controlled 120 mg Q8W vs Q16W raising CSF protein OAEs 13/263 vs 1/264 [RR=13.05, p=0.000838], all SAEs 50/263 vs 28/264 [p=0.00699], Wk-21 CSF NfL +31.89% vs +5.41%, and OLE 15-mo ventricular BSI 46.09% vs 18.77% [p=0.00149], explicitly noting confounding with 2x annual load and non-allele-selective wtHTT lowering; rejecting universal lumbar CSF ng/mL trough caps on first principles with BIIB080 NCT03186989 115 mg Q12W harmonized 498.3 mg/yr reaching 7.82 ng/mL in n=14 [UB=23.16%, 2/10 CSF protein OAEs]; bounding DEVOTE 50/28 mg steric 2'-MOE NCT04089566 to 0/263 strict-RCT neuro-SAEs [UB=1.39%; 0/309 incl. 46 open-label], 0/24 pre-tolerant open-label adults [UB=14.25%], 3/56 [5.36%] non-infantile CSF/ICP pressure OAEs [Part B 1/16, Part C 2/40], and Finkel 2026 erratum PMID:42026265 verified Part B NfL-only; pairing BIIB078 PMID:40865525 CSF NfL/CCL26/RNASET2 with randomized VALOR Guise 2026 PMID:41850233 IGHM/GPNMB and MRI while holding single-arm Steffke 2025 EAP NPTX2 unproven; and logging ALSpire NCT04494256 CSF protein 11/48 [p=0.00542], HR=4.29 [0.433-42.587 NS], WVE-003 NCT05032196 2/8 WBC/protein, and FOCUS-C9 NCT04931862 N=35 without posted tabular results); recomputed from SHA-256-locked Brown 2022 MOESM11 and GENCODE v46 the 6,423/6,423 (100%) off-by-1 exon-length firewall, minus-strand split-codon FBN3 PTC quarantine vs stop-free unproven PXDN (87 nt), IKBKG/IKBKGP1 100% 30-mer pseudogene quarantine, KCNQ2 PDB 7CR2 (2.96 A) and dispersed GRCh38 Intron-4 UG patch (17-19 TG per 50 nt), and GSE315972 bulk Iso-Seq canonical positive-control failure (0 novel Bambu transcripts on STMN2, UNC13A, KCNQ2, HDGFL2, and PKN1 leaving patient-CNS PDE9A Intron-11 retention unproven); framed orthosteric small-molecule exclusion strictly to truncated/skipped isoforms; and locked native LF-only output in carbon_als.io_guards.write_work_json.",
+        "bullets": [
+            "13-trial / 8-drug interventional IT-ASO calibration (UPD-2026-12-15-06; EALS-001/002/006/017 & shared 2'-MOE priors synced): Integrates GENERATION HD1 bolus- and LP-controlled 120 mg Q8W vs Q16W (confounded with 2x annual load and wtHTT lowering), rejects universal lumbar CSF trough caps (BIIB080 498.3 mg/yr, n=14, 2/10 CSF protein OAEs), bounds DEVOTE 50/28 mg steric precision (0/263 strict RCT, 0/24 pre-tolerant adults UB=14.25%, 3/56 non-infantile pressure OAEs; erratum NfL-only), and pairs BIIB078 NfL/CCL26 with randomized VALOR IGHM/GPNMB and MRI.",
+            "TDP-43 cryptic-exon coordinate, pseudogene & Iso-Seq QC firewalls (UPD-2026-12-15-07; EALS-001/002/006 synced): Proves 6,423/6,423 (100%) Brown 2022 off-by-1 exon lengths directly from locked supplements, quarantines FBN3 split-codon PTCs and IKBKG/IKBKGP1 100% 30-mer homology, confirms KCNQ2 dispersed Intron-4 UG binding, logs GSE315972 bulk Iso-Seq canonical positive-control failure (0 novel Bambu transcripts on STMN2/UNC13A/KCNQ2), and preserves non-orthosteric small-molecule modalities.",
+            "Primary citation lock, trials ledger & LF-only writer parity: Locked 7 net-new peer-reviewed PMIDs plus 9 DOI backfills and 6 net-new plus 3 refreshed ClinicalTrials.gov records to 1,098 PMIDs, 968 DOIs, and 273 CT.gov records (298 total studies; 0 candidate additions, 0 frozen-CSV diffs) with native LF-only work JSON output.",
+        ],
+    },
     {
         "tag": "v2.12.7",
         "dt": "2026-12-15",
@@ -439,6 +452,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-15-07": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "TDP-43 Cryptic-Exon Coordinate, Split-Codon, Pseudogene & Iso-Seq QC Firewalls",
+        "dlt": ["Brown 6,423/6,423 +1", "IKBKG 100% Pseudogene", "GSE315972 0/5 Ctrls"],
+        "htk": "Locked deterministic Brown 2022 +1 exon-length, FBN3 split-codon, IKBKG/IKBKGP1 100% pseudogene, and NYGC bulk Iso-Seq canonical positive-control firewalls across EALS-001, EALS-002, and EALS-006 while scoping small-molecule exclusion strictly to orthosteric sites on truncated isoforms.",
+        "tk": "Recomputes 6,423/6,423 (100%) Brown 2022 off-by-1 exon lengths from locked supplements, quarantines FBN3 split-codon PTCs and IKBKG/IKBKGP1 100% 30-mer identity, verifies KCNQ2 dispersed Intron-4 UG motifs, and shows NYGC bulk Iso-Seq (GSE315972) detects 0 novel Bambu transcripts on STMN2, UNC13A, KCNQ2, HDGFL2, and PKN1.",
+        "plbl": "Prior Unaudited Cryptic-Exon Lengths, Split-Codons, Pseudogene Homology & Bulk Iso-Seq Ceilings",
+        "sv": [
+            "Brown 2022 Off-by-1 Exon Length, Split-Codon PTC & IKBKG Pseudogene Firewalls",
+            "KCNQ2 7CR2/UG Calibration, PDE9A Iso-Seq Positive-Control Ceiling & Modality Precision",
+        ],
+    },
+    "UPD-2026-12-15-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Interventional 13-Trial IT-ASO Exposure, Spacing & Composite CSF Sentinel Calibration",
+        "dlt": ["GHD1 Protein RR=13.05", "DEVOTE Adults 0/24", "BIIB078+VALOR Sentinel"],
+        "htk": "Extended intrathecal ASO safety calibration across 13 trials and 8 drugs: GENERATION HD1 spacing favors lower exposure, universal lumbar CSF trough caps fail, DEVOTE adult precision is 0/24 (UB 14.25%) with 5.36% pressure OAEs, and composite CSF NfL/CCL26/IgM/MRI monitoring is required.",
+        "tk": "Pairs GENERATION HD1 bolus-controlled 120 mg Q8W vs Q16W (CSF protein 13/263 vs 1/264, p=0.000838; confounded with 2x annual load and wtHTT) with BIIB080 trough-cap rejection (498.3 mg/yr, n=14), DEVOTE steric bounds (0/263 RCT, 0/24 adults, 3/56 pressure OAEs; erratum NfL-only), BIIB078 CCL26/NfL, VALOR IGHM/GPNMB, ALSpire, and WVE-003.",
+        "plbl": "Prior Two-Drug Nusinersen vs. VALOR IT-ASO Confounded Comparison",
+        "sv": [
+            "Bolus-Controlled Spacing (GHD1), Lumbar Trough-Cap Retraction (BIIB080) & DEVOTE Bounds",
+            "Composite ALS CSF Sentinel (BIIB078, VALOR Guise 2026, ALSpire, WVE-003 & Steffke Caveat)",
+        ],
+    },
     "UPD-2026-12-15-05": {
         "sc": "REGISTRY_GATE",
         "shdr": "Barretto GSE330224/GSE330130 Whole-Surface Attribution Sweep & Overlap Alignment",

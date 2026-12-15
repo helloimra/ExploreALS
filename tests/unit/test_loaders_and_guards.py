@@ -537,7 +537,10 @@ class TestCitationAndIOGuards(unittest.TestCase):
             neg0_fp = root / "neg_zero.json"
             led = build_adversarial_ledger(adjusted_nulls=["MND adj p=0.114"])
             write_work_json(neg0_fp, {"z_yates": -0.0, "nested": [-0.0, 1.5]}, script="test.py", controls_passed=True, contradictions_and_exclusions=led)
-            raw = neg0_fp.read_text(encoding="utf-8")
+            raw_bytes = neg0_fp.read_bytes()
+            self.assertNotIn(b"\r\n", raw_bytes)
+            self.assertTrue(raw_bytes.endswith(b"\n"))
+            raw = raw_bytes.decode("utf-8")
             self.assertNotIn("-0.0", raw)
             self.assertTrue(json.loads(raw)["_meta"]["has_adversarial_ledger"])
 
@@ -549,6 +552,7 @@ class TestCitationAndIOGuards(unittest.TestCase):
             self.assertFalse(bad_cache.exists())
             ok_cache = write_safe_cache_json(root / "ok_cache.json", {"headers": ["Gene", "log2FC"]})
             self.assertTrue(ok_cache.is_file())
+            self.assertNotIn(b"\r\n", ok_cache.read_bytes())
 
     def test_verify_pmcid_fetch_study_design_and_xml_substrings(self) -> None:
         from carbon_als.io_guards import fetch_study_design_context, intersect_paper_cohort_and_accession_overlaps, verify_pmcid_metadata, verify_xml_substrings

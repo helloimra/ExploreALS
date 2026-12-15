@@ -1,0 +1,460 @@
+{
+  "_meta": {
+    "script": "38b_v2128_it_aso_factorial_and_splicing_qc_eval.py",
+    "generated_utc": "2026-12-15T10:25:08Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_v2128_complete": true,
+      "trials_ledger_bijection_exact": true,
+      "brown2022_offby1_100pct_recomputed": true,
+      "gencode_v46_7_focal_mane_and_pde9a_exons_verified": true,
+      "it_aso_exact_fisher_and_clopper_pearson_verified": true,
+      "sanitization_selftest_passed": true
+    },
+    "analysis_run_id": "RUN-P4-037",
+    "release_tag": "v2.12.8",
+    "published_benchmark_passed": true,
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-037",
+  "release_tag": "v2.12.8",
+  "generated_utc": "2026-12-15T10:25:08Z",
+  "controls_passed": true,
+  "controls_summary": {
+    "citation_lock_v2128_complete": true,
+    "trials_ledger_bijection_exact": true,
+    "brown2022_offby1_100pct_recomputed": true,
+    "gencode_v46_7_focal_mane_and_pde9a_exons_verified": true,
+    "it_aso_exact_fisher_and_clopper_pearson_verified": true,
+    "sanitization_selftest_passed": true
+  },
+  "published_benchmark_passed": true,
+  "published_benchmark_checks": {
+    "ghd1_q8w_vs_q16w_protein_rr_gt_10": true,
+    "alspire_csf_protein_sig_and_wbc_ns": true,
+    "brown2022_focal_genes_present": true
+  },
+  "citation_lock_audit": {
+    "schema_version": "2.12.8",
+    "total_pmids": 1098,
+    "total_dois": 968,
+    "total_ncts": 273,
+    "trials_ledger_rows": 273,
+    "trials_bijection_exact": true,
+    "new_pmids_locked": [
+      "29091570",
+      "29443664",
+      "32640130",
+      "35289316",
+      "37095250",
+      "38055260",
+      "41287980"
+    ],
+    "new_ncts_locked": [
+      "NCT02519036",
+      "NCT03186989",
+      "NCT03342053",
+      "NCT03761849",
+      "NCT04089566",
+      "NCT05032196"
+    ],
+    "refreshed_ncts": [
+      "NCT04494256",
+      "NCT04931862",
+      "NCT05683860"
+    ],
+    "unexpected_retractions": [],
+    "published_errata_live_scoped": {
+      "PMID:42026265_on_41634391": "Finkel 2026 (DEVOTE): Part B NfL figures only; safety, PY, and n=24 adult counts unaffected.",
+      "PMID:37845513_on_37095250": "Mummery 2023 (BIIB080): author affiliation correction only (Daniel Blackburn); PK/safety unaffected.",
+      "PMID:38580817_on_38278991": "Irwin 2024 (HDGFL2): RT-PCR primer HDG F typo only; CSF assay data unaffected.",
+      "PMID:38890465_on_35197628": "Brown 2022 (UNC13A): cell line SK-N-DZ corrected to SK-N-BE(2); MOESM11 exon coords unaffected."
+    }
+  },
+  "brown2022_offby1_and_focal_events": {
+    "dataset_id": "DS_CRYPTIC",
+    "file_relpath": "data/genomics_splicing/tdp43_cryptic_sources/Brown2022_41586_2022_4436_MOESM11_ESM.csv",
+    "file_sha256": "d7978f426d8d131d89e2fe576d21e2a0fc0af658ff3c4b342a5fab60247d4962",
+    "total_rows": 7033,
+    "n_rows_with_exon_coords": 6423,
+    "n_rows_missing_plus1": 6423,
+    "pct_missing_plus1": 100.0,
+    "focal_genes": {
+      "KCNQ2": {
+        "n_rows_moesm11": 9,
+        "max_abs_deltaPSI": 0.381,
+        "inclusive_exon_lengths_nt_sample": [
+          62,
+          122,
+          126,
+          164,
+          176,
+          193,
+          510
+        ]
+      },
+      "HDGFL2": {
+        "n_rows_moesm11": 9,
+        "max_abs_deltaPSI": 0.4334,
+        "inclusive_exon_lengths_nt_sample": [
+          72,
+          140,
+          160
+        ]
+      },
+      "FBN3": {
+        "n_rows_moesm11": 9,
+        "max_abs_deltaPSI": 0.7296,
+        "inclusive_exon_lengths_nt_sample": [
+          102,
+          126,
+          135,
+          177
+        ]
+      },
+      "PXDN": {
+        "n_rows_moesm11": 7,
+        "max_abs_deltaPSI": 0.605,
+        "inclusive_exon_lengths_nt_sample": [
+          87,
+          710,
+          1504
+        ]
+      },
+      "IKBKG": {
+        "n_rows_moesm11": 6,
+        "max_abs_deltaPSI": 0.3602,
+        "inclusive_exon_lengths_nt_sample": [
+          97,
+          119,
+          153
+        ]
+      },
+      "PDE9A": {
+        "n_rows_moesm11": 4,
+        "max_abs_deltaPSI": 0.4845,
+        "inclusive_exon_lengths_nt_sample": [
+          105,
+          126,
+          192,
+          2311
+        ]
+      },
+      "UNC13A": {
+        "n_rows_moesm11": 9,
+        "max_abs_deltaPSI": 0.5868,
+        "inclusive_exon_lengths_nt_sample": [
+          84,
+          116,
+          164,
+          178,
+          475
+        ]
+      },
+      "STMN2": {
+        "n_rows_moesm11": 4,
+        "max_abs_deltaPSI": 0.482,
+        "inclusive_exon_lengths_nt_sample": [
+          96,
+          115,
+          620
+        ]
+      }
+    }
+  },
+  "gencode_v46_focal_coordinates": {
+    "dataset_id": "DS_GENCODE_V46_GTF",
+    "file_relpath": "data/genomics_splicing/gencode_v46/gencode.v46.basic.annotation.gtf.gz",
+    "file_sha256": "d620d548ad23dad6c2d67486b7679d12f00f02f66dd5787183d8e6678dceb9b4",
+    "mane_select_genes_verified": 7,
+    "mane_select_coords": {
+      "PXDN": {
+        "transcript_id": "ENST00000252804.9",
+        "chrom": "chr2",
+        "start": 1631887,
+        "end": 1744515,
+        "strand": "-"
+      },
+      "STMN2": {
+        "transcript_id": "ENST00000220876.12",
+        "chrom": "chr8",
+        "start": 79611117,
+        "end": 79666158,
+        "strand": "+"
+      },
+      "FBN3": {
+        "transcript_id": "ENST00000600128.6",
+        "chrom": "chr19",
+        "start": 8065402,
+        "end": 8149592,
+        "strand": "-"
+      },
+      "UNC13A": {
+        "transcript_id": "ENST00000519716.7",
+        "chrom": "chr19",
+        "start": 17601336,
+        "end": 17688354,
+        "strand": "-"
+      },
+      "KCNQ2": {
+        "transcript_id": "ENST00000359125.7",
+        "chrom": "chr20",
+        "start": 63400208,
+        "end": 63472655,
+        "strand": "-"
+      },
+      "PDE9A": {
+        "transcript_id": "ENST00000291539.11",
+        "chrom": "chr21",
+        "start": 42653621,
+        "end": 42775509,
+        "strand": "+"
+      },
+      "IKBKG": {
+        "transcript_id": "ENST00000594239.6",
+        "chrom": "chrX",
+        "start": 154547620,
+        "end": 154565033,
+        "strand": "+"
+      }
+    },
+    "pde9a_catalytic_enst00000335512_8_exons": 19
+  },
+  "interventional_it_aso_calibration": {
+    "trial_matrix_scope": {
+      "n_ctgov_tabular_trials": 12,
+      "n_total_trials_incl_biib078_ph1": 13,
+      "n_distinct_drugs": 8,
+      "drugs": [
+        "nusinersen",
+        "tofersen",
+        "tominersen",
+        "biib078",
+        "biib080",
+        "biib105",
+        "wve003",
+        "wve004"
+      ],
+      "n_diseases": 4,
+      "diseases": [
+        "SMA",
+        "ALS",
+        "HD",
+        "AD"
+      ],
+      "parent_focus_c9_nct04931862": {
+        "status": "TERMINATED",
+        "enrollment_actual": 35,
+        "has_ctgov_tabular_results": false
+      }
+    },
+    "anchor_1_ghd1_bolus_lp_controlled_split": {
+      "nct_id": "NCT03761849",
+      "pmids": [
+        "PMID:38055260",
+        "PMID:41287980"
+      ],
+      "identical_bolus_mg": 120.0,
+      "it_placebo_lp_cadence": "Q8W IT placebo across all arms",
+      "q8w_ann_mg_yr": 780.0,
+      "q16w_ann_mg_yr": 390.0,
+      "csf_protein_oae_q8w_vs_q16w": {
+        "arm1": "13/263",
+        "arm2": "1/264",
+        "rate1_pct": 4.94,
+        "rate2_pct": 0.38,
+        "rr": 13.0494,
+        "fisher_two_sided_p": 0.0008377
+      },
+      "all_sae_q8w_vs_q16w": {
+        "arm1": "50/263",
+        "arm2": "28/264",
+        "rate1_pct": 19.01,
+        "rate2_pct": 10.61,
+        "rr": 1.7925,
+        "fisher_two_sided_p": 0.006992
+      },
+      "expanded_neuro_sae_term_sum_ub": {
+        "q8w": "5/263",
+        "q16w": "0/264",
+        "qualifier": "MedDRA term-sum upper bound"
+      },
+      "wk21_csf_nfl_pct_change": {
+        "q8w": 31.89,
+        "q16w": 5.41
+      },
+      "ole_15mo_ventricle_bsi_pct": {
+        "q4w": 46.09,
+        "q8w": 18.77,
+        "welch_p": 0.00149
+      },
+      "causal_boundary": "Controls single-bolus mass (120 mg) and LP trauma, proving neither alone explains Q8W toxicity; however Q8W vs Q16W remains confounded with 2x cumulative annual load (780 vs 390 mg/yr) and non-allele-selective wtHTT lowering depth (~46-54% vs ~29%)."
+    },
+    "anchor_2_devote_steric_floor_non_extrapolated": {
+      "nct_id": "NCT04089566",
+      "pmid": "PMID:41634391",
+      "erratum_pmid": "PMID:42026265",
+      "erratum_scope_verified": "Author Correction amends Part B NfL figures only (infantile 30%->32%, P=0.0050->0.0075; later-onset P=0.0495->0.0047); all safety, PY, and adult counts unaffected.",
+      "regimen": "50 mg x 2 loading doses (14 d apart) + 28 mg Q4M maintenance (Part B 156 mg Yr1; Part C single 50 mg load 106 mg Yr1; 84.0 mg/yr maintenance)",
+      "maint_ann_mg_yr": 84.0,
+      "strict_rct_steric_neuro_sae": {
+        "count": "0/263",
+        "clopper_pearson_95_ub": 0.01393,
+        "trials": "ENDEAR 80 + CHERISH 84 + DEVOTE Part B 99"
+      },
+      "pooled_incl_open_label_steric_neuro_sae": {
+        "count": "0/309",
+        "open_label_n": 46,
+        "clopper_pearson_95_ub": 0.01187
+      },
+      "pre_tolerant_open_label_adults_neuro_sae": {
+        "count": "0/24",
+        "clopper_pearson_95_ub": 0.14247
+      },
+      "non_serious_csf_icp_pressure_oae": {
+        "part_b_later_onset_50_28": "1/16 (6.25%, Intracranial pressure increased)",
+        "part_c_50_28": "2/40 (5.00%, CSF pressure increased)",
+        "combined_non_infantile_50_28": "3/56 (5.36%)",
+        "overall_50_28": "3/106 (2.83%)"
+      },
+      "ctgov_oae_freq_threshold_pct": 0,
+      "other_11_trials_oae_freq_threshold_pct": 5,
+      "non_extrapolation_boundary": "Adult gapmers also show 0 strict neuro-SAEs at <=500 mg/yr; DEVOTE (84 mg/yr maint, 100% PS) does not separate steric chemistry from low annual dose and provides low adult precision (0/24, 95% CI UB 14.25%)."
+    },
+    "anchor_3_trough_cap_retraction_and_composite_sentinel": {
+      "biib080_nct": "NCT03186989",
+      "biib080_pmid": "PMID:37095250",
+      "biib080_115mg_q12w_harmonized_ann_mg_yr": 498.3,
+      "harmonized_gapmer_band_mg_yr": "<=500 vs >=780",
+      "biib080_part2_115mg_q12w": {
+        "n_patients": 14,
+        "est_py": 17.22,
+        "neuro_sae_count": "0/14",
+        "clopper_pearson_95_ub": 0.23164,
+        "early_start_csf_protein_albumin_oae": "2/10 (20.0%)",
+        "steady_trough_ng_ml": 7.82,
+        "vs_tominersen_q8w_trough_ng_ml": 1.74,
+        "ratio_vs_tominersen": 4.49
+      },
+      "trough_cap_verdict": "Universal cross-molecule lumbar CSF ng/mL trough cap rejected on first principles (lumbar efflux != parenchymal residence/PS-CpG innate load; BIIB080 n=14 underpowered to assert neuro-SAE safety).",
+      "biib078_silent_toxicity": {
+        "pmids": [
+          "PMID:39059407",
+          "PMID:40865525"
+        ],
+        "csf_nfl_pct_increase": "+32% / +31% (p=0.01)",
+        "markers": [
+          "CSF NfL",
+          "CSF CCL26",
+          "postmortem CNS RNASET2"
+        ],
+        "routine_csf_boundary": "No clinically meaningful group-level routine CSF WBC/protein changes (C9orf72 myeloid/lysosomal confounding noted)."
+      },
+      "alspire_biib105": {
+        "nct_id": "NCT04494256",
+        "csf_protein_oae": {
+          "arm1": "11/48",
+          "arm2": "0/28",
+          "rate1_pct": 22.92,
+          "rate2_pct": 0.0,
+          "rr": null,
+          "fisher_two_sided_p": 0.005419
+        },
+        "csf_wbc_oae": {
+          "arm1": "6/48",
+          "arm2": "0/28",
+          "rate1_pct": 12.5,
+          "rate2_pct": 0.0,
+          "rr": null,
+          "fisher_two_sided_p": 0.07943
+        },
+        "plasma_nfl_ratios_120_vs_plb": {
+          "D29": [
+            1.15,
+            1.03
+          ],
+          "D85": [
+            0.99,
+            0.99
+          ],
+          "D113": [
+            1.01,
+            1.06
+          ]
+        },
+        "death_or_pav_hr": {
+          "hr": 4.29,
+          "ci95": [
+            0.433,
+            42.587
+          ],
+          "p": 0.1003
+        }
+      },
+      "steffke_2025_vs_guise_2026": {
+        "steffke_pmid": "PMID:40781905",
+        "steffke_status": "UNPROVEN_UNTESTED (uncontrolled single-arm German EAP, n=9 responder-selected at 3 mo, n=26 at 12 mo; NPTX2 r=-0.64 correlated with linearly extrapolated ALSFRS-R where CSF NfL p=0.06 NS, NfH NS, IL-15 NS, and baseline NPTXR was lower than controls).",
+        "guise_pmid": "PMID:41850233",
+        "guise_role": "Primary randomized placebo-controlled VALOR Day-113 CSF proteomics anchor for CSF IGHM (11.66x) and GPNMB (4.62x MS)."
+      },
+      "wve003_pn_backbone": {
+        "nct_id": "NCT05032196",
+        "sad_90mg_wbc": "2/8",
+        "sad_90mg_prot": "2/8",
+        "exact_95_ci_pct": [
+          3.2,
+          65.1
+        ],
+        "interpretation": "Qualitative non-zero proof that stereopure PN linkages do not eliminate CSF pleocytosis or protein elevations."
+      }
+    }
+  },
+  "tdp43_splicing_and_structural_qc_firewalls": {
+    "ikbkg_ikbkgp1_pseudogene_firewall": {
+      "pmid_context": "PMID:35289316",
+      "exons_4_to_6_30mer_identity_pct": 100.0,
+      "isoseq_noaza_cpm": "0.000 -> 0.000",
+      "nygc_isoseq_enst00000689906": "constitutive in 5/6 ALS + 2/2 CTL (Fisher p=1.0)",
+      "verdict": "Quarantine short-read IKBKG cryptic-skip calls unless resolved by long-read flanking haplotypes."
+    },
+    "split_codon_and_neoepitope_gates": {
+      "fbn3_177nt": "Minus-strand split-codon translation (1+177+2 = 180 nt = 60 codons) reveals 3 in-frame PTCs starting at codon 13 (quarantined as stop-free internal insertion; late 84% CDS position noted).",
+      "pxdn_87nt": "Minus-strand split-codon translation (1+87+2 = 90 nt = 30 codons) has 0 stops; held UNPROVEN_UNTESTED with 0 human ALS/FTD CNS RNA or proteomic evidence (AF-Q92626 linker pLDDT=45.82).",
+      "kcnq2_126nt": "Exon-5 skip (aa 231-272; PMID:41174170) removes retigabine binding pocket on PDB 7CR2 (2.97 A FBX / 2.96 A interchain); GRCh38 Intron 4 (chr20:63442532-63443032(-)) uses a dispersed UG-rich TDP-43 patch (n_UG_ge3=0; 17-19 TG per 50 nt)."
+    },
+    "pde9a_invitro_caveat_and_gse315972_positive_control_ceiling": {
+      "pdb_structures": [
+        "4GH6",
+        "2HD1"
+      ],
+      "sifts_offset": "+60 (catalytic pocket residues His312-Phe516 lost upon Intron-11 retention after aa 299 in i3N BambuTx8882)",
+      "invitro_mechanistic_caveat": "Canonical catalytic ENST00000335512.8 stays flat in i3N (11.975 -> 12.014 CPM) and NYGC (6.65 vs 7.25 CPM) while whole-gene Brown RNA (+1.3848) and Ribo-seq (+1.5544 log2FC) increase under TDP-43 KD.",
+      "patient_cns_status": "UNPROVEN_UNTESTED (GSE315972 NYGC bulk PacBio Iso-Seq, n=6 ALS vs 2 CTL, fails the Canonical Compartment Positive-Control Panel with 0 novel Bambu transcripts on STMN2, UNC13A, KCNQ2, HDGFL2, and PKN1; BambuTx3695 p=0.4286 terminates upstream at chr21:42700628-42701192)."
+    },
+    "modality_nuance_firewall": "Direct orthosteric active-site or pore ligands fail on truncated/skipped isoforms (PKN1-N207 PMID:41720774 AD GOF peptide; KCNQ2-dE5 PMID:41174170), favoring splice correction without categorically ruling out oral splice-switching small molecules, post-translational STMN2 stabilization (JNK inhibition, Klim 2019 PMID:30643292), or residual-WT Kv7.2/7.3 potentiation."
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "ALSpire (NCT04494256) CSF WBC OAE is non-significant (6/48 vs 0/28, Fisher p=0.07943) and death/PAV HR=4.29 spans a 100-fold 95% CI [0.433, 42.587] (p=0.1003 NS).",
+      "Cross-trial strict-naive IT-ASO RCT neuro-SAE dose-rate Spearman is null (2 non-zero arms); anti-conservative G<=7 drug-clustered Wald GLM p-values (8.14e-16) and RCT+OLE rollover double-counting are excluded."
+    ],
+    "opposite_or_companion_arms": [
+      "DEVOTE (NCT04089566) Part B Later-Onset 50/28 mg reported 1/16 (6.25%) non-serious Intracranial pressure increased alongside Part C 2/40 (5.00%) CSF pressure increased (combined non-infantile 3/56 = 5.36%); only 24 pre-tolerant open-label adults received 50/28 mg (0/24 exact 95% CI UB=14.25%), while adult gapmers also show 0 strict neuro-SAEs at <=500 mg/yr.",
+      "BIIB080 (NCT03186989) Part 2 115 mg Q12W has only n=14 patients (17.22 PY, 0/14 exact 95% CI UB=23.16%) with 2/10 (20.0%) Early Start CSF protein/albumin OAEs; insufficient to label BIIB080 neuro-SAE safe despite refuting a universal lumbar CSF ng/mL trough cap."
+    ],
+    "unmeasured_denominators": [
+      "Parent WVE-004 trial FOCUS-C9 (NCT04931862, TERMINATED, N=35 ACTUAL) has no posted ClinicalTrials.gov tabular results.",
+      "GSE315972 (n=6 ALS vs 2 CTL NYGC bulk PacBio Iso-Seq) detects 0 novel Bambu transcripts on canonical positive controls STMN2, UNC13A, KCNQ2, HDGFL2, and PKN1 -> PDE9A Intron-11 IR in patient CNS remains UNPROVEN_UNTESTED.",
+      "PXDN 87 nt stop-free cryptic exon has 0 human ALS/FTD CNS RNA or proteomic confirmation (UNPROVEN_UNTESTED)."
+    ],
+    "status_downgrades": [
+      "Steffke 2025 (PMID:40781905) NPTX2 protective synaptic-homeostasis polarity downgraded to UNPROVEN_UNTESTED (uncontrolled single-arm extrapolated-slope EAP where CSF NfL p=0.06 NS, NfH NS, IL-15 NS, and baseline NPTXR was lower than controls).",
+      "Cryptic-exon small-molecule exclusion narrowed from universal 'SSO-mandatory' to orthosteric active-site/pore exclusion on truncated/skipped isoforms (retaining Klim 2019 JNK STMN2 stabilization, oral splice modulators, and residual-WT Kv7.2/7.3 potentiation)."
+    ],
+    "confounding_notes": [
+      "GENERATION HD1 (NCT03761849) Q8W vs Q16W controls bolus mass (120 mg) and LP trauma but remains confounded with 2x annual load (780 vs 390 mg/yr) and non-allele-selective wtHTT lowering.",
+      "DEVOTE uses CT.gov frequencyThreshold=0% whereas the other 11 trials use 5% (preventing raw cross-trial OAE pooling); BIIB078 RNASET2/CCL26 toxicity is partly confounded with on-target C9orf72 myeloid/lysosomal loss."
+    ]
+  }
+}

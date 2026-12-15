@@ -401,6 +401,14 @@
       "title": "From Retigabine to Azetukalner: Reviving Voltage-Gated Potassium Channels for Epilepsy Therapy.",
       "year": 2026
     },
+    "10.1002/bcp.70367": {
+      "doi": "10.1002/bcp.70367",
+      "pmid": "41287980",
+      "title": "Quantitative relationship between tominersen concentrations in cerebrospinal fluid and biomarker changes in Huntington's disease patients.",
+      "first_author": "Yamamoto Y",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "10.1002/bies.70200": {
       "title": "STMN2: Membrane-Binding Microtubule Regulator or Tubulin Effector?",
       "type": "journal-article"
@@ -1197,7 +1205,10 @@
     "10.1016/j.cell.2025.07.045": {
       "journal": "Cell",
       "title": "Molecular impact of antisense oligonucleotide therapy in C9orf72-associated ALS.",
-      "year": 2025
+      "year": 2025,
+      "pmid": "40865525",
+      "doi": "10.1016/j.cell.2025.07.045",
+      "first_author": "McEachin ZT"
     },
     "10.1016/j.cell.2025.09.026": {
       "title": "SARM1 senses dsDNA to promote NAD(+) degradation and cell death.",
@@ -2790,7 +2801,9 @@
       "first_author": "Yang M",
       "journal": "Nat Commun",
       "title": "A neurotoxic cryptic peptide arising from TDP-43-dependent cryptic splicing of PKN1.",
-      "year": 2026
+      "year": 2026,
+      "pmid": "41720774",
+      "doi": "10.1038/s41467-026-68916-0"
     },
     "10.1038/s41467-026-69944-6": {
       "title": "Multi-modal dissection of cell-type specific TDP-43 pathology in the motor cortex.",
@@ -2902,7 +2915,11 @@
     },
     "10.1038/s41586-022-04424-7": {
       "title": "TDP-43 represses cryptic exon inclusion in the FTD–ALS gene UNC13A",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "35197626",
+      "doi": "10.1038/s41586-022-04424-7",
+      "first_author": "Ma XR",
+      "year": 2022
     },
     "10.1038/s41586-022-04434-5": {
       "doi": "10.1038/s41586-022-04434-5",
@@ -3113,9 +3130,21 @@
       "title": "Antisense oligonucleotide silencing of FUS expression as a therapeutic approach in amyotrophic lateral sclerosis.",
       "year": 2022
     },
+    "10.1038/s41591-023-02326-3": {
+      "doi": "10.1038/s41591-023-02326-3",
+      "pmid": "37095250",
+      "title": "Tau-targeting antisense oligonucleotide MAPTRx in mild Alzheimer's disease: a phase 1b, randomized, placebo-controlled trial.",
+      "first_author": "Mummery CJ",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "10.1038/s41591-023-02788-5": {
       "title": "A fluid biomarker reveals loss of TDP-43 splicing repression in presymptomatic ALS-FTD.",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "38278991",
+      "doi": "10.1038/s41591-023-02788-5",
+      "first_author": "Irwin KE",
+      "year": 2024
     },
     "10.1038/s41591-025-03822-4": {
       "first_author": "Eichler F",
@@ -3140,7 +3169,9 @@
       "first_author": "Finkel RS",
       "journal": "Nat Med",
       "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
-      "year": 2026
+      "year": 2026,
+      "pmid": "41634391",
+      "doi": "10.1038/s41591-025-04193-6"
     },
     "10.1038/s41591-026-04341-6": {
       "doi": "10.1038/s41591-026-04341-6",
@@ -3154,7 +3185,9 @@
       "first_author": "Finkel RS",
       "journal": "Nat Med",
       "title": "Author Correction: High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
-      "year": 2026
+      "year": 2026,
+      "pmid": "42026265",
+      "doi": "10.1038/s41591-026-04415-5"
     },
     "10.1038/s41591-026-04491-7": {
       "doi": "10.1038/s41591-026-04491-7",
@@ -3270,7 +3303,11 @@
     },
     "10.1038/s41593-025-02096-w": {
       "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "41174170",
+      "doi": "10.1038/s41593-025-02096-w",
+      "first_author": "Joseph BJ",
+      "year": 2025
     },
     "10.1038/s41593-025-02101-2": {
       "first_author": "Piol D",
@@ -3586,10 +3623,42 @@
       "title": "A controlled trial of riluzole in amyotrophic lateral sclerosis. ALS/Riluzole Study Group.",
       "year": "1994"
     },
+    "10.1056/NEJMc2300400": {
+      "doi": "10.1056/NEJMc2300400",
+      "pmid": "38055260",
+      "title": "Tominersen in Adults with Manifest Huntington's Disease.",
+      "first_author": "McColgan P",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2128"
+    },
+    "10.1056/NEJMoa1702752": {
+      "doi": "10.1056/NEJMoa1702752",
+      "pmid": "29091570",
+      "title": "Nusinersen versus Sham Control in Infantile-Onset Spinal Muscular Atrophy.",
+      "first_author": "Finkel RS",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2128"
+    },
+    "10.1056/NEJMoa1710504": {
+      "doi": "10.1056/NEJMoa1710504",
+      "pmid": "29443664",
+      "title": "Nusinersen versus Sham Control in Later-Onset Spinal Muscular Atrophy.",
+      "first_author": "Mercuri E",
+      "year": 2018,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "10.1056/NEJMoa1916945": {
       "journal": "N Engl J Med",
       "title": "Trial of Sodium Phenylbutyrate-Taurursodiol for Amyotrophic Lateral Sclerosis.",
       "year": 2020
+    },
+    "10.1056/NEJMoa2003715": {
+      "doi": "10.1056/NEJMoa2003715",
+      "pmid": "32640130",
+      "title": "Phase 1-2 Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
+      "first_author": "Miller T",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "10.1056/NEJMoa2204705": {
       "journal": "N Engl J Med",
@@ -4922,7 +4991,11 @@
     },
     "10.1126/scitranslmed.adg7162": {
       "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "38277467",
+      "doi": "10.1126/scitranslmed.adg7162",
+      "first_author": "Seddighi S",
+      "year": 2024
     },
     "10.1126/scitranslmed.adk9109": {
       "doi": "10.1126/scitranslmed.adk9109",
@@ -5030,6 +5103,14 @@
       "first_author": "Vemula S",
       "year": 2024,
       "verified_via": "ncbi_efetch_v2103"
+    },
+    "10.1172/JCI128808": {
+      "doi": "10.1172/JCI128808",
+      "pmid": "35289316",
+      "title": "Genetically programmed alternative splicing of NEMO mediates an autoinflammatory disease phenotype.",
+      "first_author": "Lee Y",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "10.1172/JCI191508": {
       "first_author": "Michels S",
@@ -6908,6 +6989,23 @@
       "completion_date": "2017-09-27",
       "last_update_post_date": "2020-09-09"
     },
+    "NCT02519036": {
+      "brief_title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ISIS 443139 in Participants With Early Manifest Huntington's Disease",
+      "official_title": "A Randomized, Double-blind, Placebo-controlled Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Multiple Ascending Doses of Intrathecally Administered ISIS 443139 in Patients With Early Manifest Huntington's Disease",
+      "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ISIS 443139 in Participants With Early Manifest Huntington's Disease",
+      "sponsor": "Ionis Pharmaceuticals, Inc.",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "enrollment": 46,
+      "has_results": true,
+      "primary_completion_date": "2017-11-08",
+      "completion_date": "2017-11-08",
+      "last_update_post_date": "2019-05-31"
+    },
     "NCT02588677": {
       "brief_title": "Masitinib in Combination With Riluzole for the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2018-03",
@@ -7134,6 +7232,22 @@
       "status": "RECRUITING",
       "title": "The Swedish BioFINDER 2 Study"
     },
+    "NCT03186989": {
+      "brief_title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of IONIS-MAPTRx in Patients With Mild Alzheimer's Disease",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled Study, Followed by an Open-Label Extension, to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of Multiple Ascending Doses of Intrathecally Administered ISIS 814907 in Patients With Mild Alzheimer's Disease",
+      "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of IONIS-MAPTRx in Patients With Mild Alzheimer's Disease",
+      "sponsor": "Ionis Pharmaceuticals, Inc.",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "enrollment": 46,
+      "has_results": true,
+      "primary_completion_date": "2022-05-12",
+      "completion_date": "2022-05-12",
+      "last_update_post_date": "2025-04-08"
+    },
     "NCT03241784": {
       "brief_title": "Ph1 T-Regulatory Cells in Amyotrophic Lateral Sclerosis",
       "completion_date": "2018-04-10",
@@ -7198,6 +7312,22 @@
       "sponsor": "University Hospital, Lille",
       "status": "COMPLETED",
       "title": "Conservative Iron Chelation as a Disease-modifying Strategy in Amyotrophic Lateral Sclerosis"
+    },
+    "NCT03342053": {
+      "brief_title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7234292 (ISIS 443139) in Huntington's Disease Patients Who Participated in Prior Investigational Studies of RO7234292 (ISIS 443139)",
+      "official_title": "An Open-Label Extension Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7234292 (ISIS 443139) in Huntington's Disease Patients Who Participated in Prior Investigational Studies of RO7234292 (ISIS 443139)",
+      "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7234292 (ISIS 443139) in Huntington's Disease Patients Who Participated in Prior Investigational Studies of RO7234292 (ISIS 443139)",
+      "sponsor": "Hoffmann-La Roche",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 46,
+      "has_results": true,
+      "primary_completion_date": "2019-10-08",
+      "completion_date": "2019-10-08",
+      "last_update_post_date": "2022-03-24"
     },
     "NCT03359538": {
       "brief_title": "Rapamycin Treatment for ALS",
@@ -7408,6 +7538,22 @@
       "status": "SUSPENDED",
       "title": "A Follow up Study to Protocol 101/2 - Continued Treatment by IPL344 IV"
     },
+    "NCT03761849": {
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of Intrathecally Administered RO7234292 (RG6042) in Participants With Manifest Huntington's Disease",
+      "official_title": "A Randomized, Multicenter, Double-Blind, Placebo-Controlled, Phase III Clinical Study to Evaluate the Efficacy and Safety of Intrathecally Administered RO7234292 (RG6042) in Patients With Manifest Huntington's Disease",
+      "title": "A Study to Evaluate the Efficacy and Safety of Intrathecally Administered RO7234292 (RG6042) in Participants With Manifest Huntington's Disease",
+      "sponsor": "Hoffmann-La Roche",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 899,
+      "has_results": true,
+      "primary_completion_date": "2022-03-24",
+      "completion_date": "2022-03-24",
+      "last_update_post_date": "2024-03-01"
+    },
     "NCT03792490": {
       "brief_title": "Inhibition of Rho Kinase (ROCK) With Fasudil as Disease-modifying Treatment for ALS",
       "completion_date": "2023-11-01",
@@ -7583,6 +7729,22 @@
       "sponsor": "Collaborative Medicinal Development Pty Limited",
       "status": "UNKNOWN",
       "title": "CuATSM Compared With Placebo for Treatment of ALS/MND"
+    },
+    "NCT04089566": {
+      "brief_title": "Study of Nusinersen (BIIB058) in Participants With Spinal Muscular Atrophy",
+      "official_title": "Escalating Dose and Randomized, Controlled Study of Nusinersen (BIIB058) in Participants With Spinal Muscular Atrophy",
+      "title": "Study of Nusinersen (BIIB058) in Participants With Spinal Muscular Atrophy",
+      "sponsor": "Biogen",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 145,
+      "has_results": true,
+      "primary_completion_date": "2024-02-21",
+      "completion_date": "2024-05-30",
+      "last_update_post_date": "2025-06-05"
     },
     "NCT04090684": {
       "brief_title": "Ciprofloxacin/Celecoxib Combination in Patients With ALS",
@@ -7898,20 +8060,20 @@
     },
     "NCT04494256": {
       "brief_title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation",
-      "completion_date": "2024-08-13",
-      "enrollment": 99,
-      "has_results": true,
-      "last_update_post_date": "2025-10-09",
       "official_title": "A Phase 1/2 Multiple-Ascending-Dose Study With a Long-Term Open-Label Extension to Assess the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Effect on Disease Progression of BIIB105 Administered Intrathecally to Adults With Amyotrophic Lateral Sclerosis With or Without Poly-CAG Expansion in the ATXN2 Gene",
+      "title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation",
+      "sponsor": "Biogen",
+      "status": "TERMINATED",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
         "PHASE2"
       ],
+      "enrollment": 99,
+      "has_results": true,
       "primary_completion_date": "2024-08-13",
-      "sponsor": "Biogen",
-      "status": "TERMINATED",
-      "title": "A Study to Assess the Safety, Tolerability, and Effect on Disease Progression of BIIB105 in Participants With Amyotrophic Lateral Sclerosis (ALS) and Participants With the ALS Ataxin-2 (ATXN2) Genetic Mutation"
+      "completion_date": "2024-08-13",
+      "last_update_post_date": "2025-10-09"
     },
     "NCT04514367": {
       "brief_title": "An Open Label Study of ANX005 in Participants With, or at Risk for, Manifest Huntington's Disease",
@@ -8239,20 +8401,20 @@
     },
     "NCT04931862": {
       "brief_title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
-      "completion_date": "2023-06-27",
-      "enrollment": 35,
-      "has_results": false,
-      "last_update_post_date": "2023-10-23",
       "official_title": "A Multicenter, Randomized, Double-blind, Placebo-controlled, Phase 1b/2a Study of WVE-004 Administered Intrathecally to Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
+      "title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
+      "sponsor": "Wave Life Sciences USA, Inc.",
+      "status": "TERMINATED",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE1",
         "PHASE2"
       ],
+      "enrollment": 35,
+      "has_results": false,
       "primary_completion_date": "2023-06-27",
-      "sponsor": "Wave Life Sciences USA, Inc.",
-      "status": "TERMINATED",
-      "title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)"
+      "completion_date": "2023-06-27",
+      "last_update_post_date": "2023-10-23"
     },
     "NCT04944784": {
       "brief_title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
@@ -8365,6 +8527,23 @@
       "sponsor": "Amylyx Pharmaceuticals Inc.",
       "status": "UNKNOWN",
       "title": "Phase III Trial of AMX0035 for Amyotrophic Lateral Sclerosis Treatment"
+    },
+    "NCT05032196": {
+      "brief_title": "Study of WVE-003 in Patients With Huntington's Disease",
+      "official_title": "A Multicenter, Randomized, Double-blind, Placebo Controlled, Phase 1b/2a Study of WVE-003 Administered Intrathecally in Patients With Huntington's Disease (SELECT-HD)",
+      "title": "Study of WVE-003 in Patients With Huntington's Disease",
+      "sponsor": "Wave Life Sciences USA, Inc.",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "enrollment": 47,
+      "has_results": true,
+      "primary_completion_date": "2024-05-24",
+      "completion_date": "2024-05-24",
+      "last_update_post_date": "2025-08-12"
     },
     "NCT05037929": {
       "brief_title": "A Study to Evaluate the Efficacy and Safety of Astegolimab in Participants With Chronic Obstructive Pulmonary Disease",
@@ -12337,6 +12516,18 @@
       "pubdate": "2018 Apr",
       "title": "Comparison of elevated phosphorylated neurofilament heavy chains in serum and cerebrospinal fluid of patients with amyotrophic lateral sclerosis."
     },
+    "29091570": {
+      "pmid": "29091570",
+      "title": "Nusinersen versus Sham Control in Infantile-Onset Spinal Muscular Atrophy.",
+      "first_author": "Finkel RS",
+      "year": 2017,
+      "pubdate": "2017 Nov 02",
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMoa1702752",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "29142138": {
       "first_author": "Steinacker P",
       "journal": "J Neurol Neurosurg Psychiatry",
@@ -12418,6 +12609,18 @@
       "journal": "Nat Med",
       "pubdate": "2018 Mar",
       "title": "Haploinsufficiency leads to neurodegeneration in C9ORF72 ALS/FTD human induced motor neurons."
+    },
+    "29443664": {
+      "pmid": "29443664",
+      "title": "Nusinersen versus Sham Control in Later-Onset Spinal Muscular Atrophy.",
+      "first_author": "Mercuri E",
+      "year": 2018,
+      "pubdate": "2018 Feb 15",
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMoa1710504",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "29458288": {
       "doi": "10.1080/15548627.2018.1437341",
@@ -13362,6 +13565,18 @@
       "pubdate": "2020 Nov",
       "title": "AICA-ribosiduria due to ATIC deficiency: Delineation of the phenotype with three novel cases, and long-term update on the first case."
     },
+    "32640130": {
+      "pmid": "32640130",
+      "title": "Phase 1-2 Trial of Antisense Oligonucleotide Tofersen for SOD1 ALS.",
+      "first_author": "Miller T",
+      "year": 2020,
+      "pubdate": "2020 Jul 09",
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMoa2003715",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "32651161": {
       "doi": "10.1016/j.ebiom.2020.102844",
       "first_author": "Camu W",
@@ -14063,10 +14278,16 @@
       "title": "Acute Neurotoxicity of Antisense Oligonucleotides After Intracerebroventricular Injection Into Mouse Brain Can Be Predicted from Sequence Features."
     },
     "35197626": {
+      "pmid": "35197626",
+      "title": "TDP-43 represses cryptic exon inclusion in the FTD-ALS gene UNC13A.",
       "first_author": "Ma XR",
-      "journal": "Nature",
+      "year": 2022,
       "pubdate": "2022 Mar",
-      "title": "TDP-43 represses cryptic exon inclusion in the FTD-ALS gene UNC13A."
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-04424-7",
+      "pmcid": "PMC8891019",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "35197628": {
       "pmid": "35197628",
@@ -14079,6 +14300,18 @@
       "pmcid": "PMC8891020",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2104"
+    },
+    "35289316": {
+      "pmid": "35289316",
+      "title": "Genetically programmed alternative splicing of NEMO mediates an autoinflammatory disease phenotype.",
+      "first_author": "Lee Y",
+      "year": 2022,
+      "pubdate": "2022 Mar 15",
+      "journal": "J Clin Invest",
+      "doi": "10.1172/JCI128808",
+      "pmcid": "PMC8920334",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "35294901": {
       "first_author": "Guerra San Juan I",
@@ -14688,6 +14921,18 @@
       "pubdate": "2023 Apr 21",
       "title": "BBB opening with focused ultrasound in nonhuman primates and Parkinson's disease patients: Targeted AAV vector delivery and PET imaging."
     },
+    "37095250": {
+      "pmid": "37095250",
+      "title": "Tau-targeting antisense oligonucleotide MAPTRx in mild Alzheimer's disease: a phase 1b, randomized, placebo-controlled trial.",
+      "first_author": "Mummery CJ",
+      "year": 2023,
+      "pubdate": "2023 Jun",
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-023-02326-3",
+      "pmcid": "PMC10287562",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "37095396": {
       "doi": "10.1038/s41593-023-01315-6",
       "first_author": "Udeochu JC",
@@ -15053,6 +15298,18 @@
       "pubdate": "2023 Dec 5",
       "title": "A randomized double-blind clinical trial on safety and efficacy of tauroursodeoxycholic acid (TUDCA) as add-on treatment in patients affected by amyotrophic lateral sclerosis (ALS): the statistical analysis plan of TUDCA-ALS trial."
     },
+    "38055260": {
+      "pmid": "38055260",
+      "title": "Tominersen in Adults with Manifest Huntington's Disease.",
+      "first_author": "McColgan P",
+      "year": 2023,
+      "pubdate": "2023 Dec 07",
+      "journal": "N Engl J Med",
+      "doi": "10.1056/NEJMc2300400",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
+    },
     "38086800": {
       "first_author": "Wei J",
       "journal": "Signal Transduct Target Ther",
@@ -15144,16 +15401,28 @@
       "verified_via": "ncbi_efetch_v2103"
     },
     "38277467": {
+      "pmid": "38277467",
+      "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD.",
       "first_author": "Seddighi S",
-      "journal": "Sci Transl Med",
+      "year": 2024,
       "pubdate": "2024 Feb 14",
-      "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD."
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adg7162",
+      "pmcid": "PMC11325748",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "38278991": {
+      "pmid": "38278991",
+      "title": "A fluid biomarker reveals loss of TDP-43 splicing repression in presymptomatic ALS-FTD.",
       "first_author": "Irwin KE",
-      "journal": "Nat Med",
+      "year": 2024,
       "pubdate": "2024 Feb",
-      "title": "A fluid biomarker reveals loss of TDP-43 splicing repression in presymptomatic ALS-FTD."
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-023-02788-5",
+      "pmcid": "PMC10878965",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "38283150": {
       "doi": "10.3389/fgene.2023.1308116",
@@ -15513,10 +15782,16 @@
       "title": "Synaptotagmin 13 Could Drive the Progression of Esophageal Squamous Cell Carcinoma Through Upregulating ACRV1."
     },
     "39059407": {
+      "pmid": "39059407",
+      "title": "Safety, tolerability, and pharmacokinetics of antisense oligonucleotide BIIB078 in adults with C9orf72-associated amyotrophic lateral sclerosis: a phase 1, randomised, double blinded, placebo-controlled, multiple ascending dose study.",
       "first_author": "van den Berg LH",
-      "journal": "Lancet Neurol",
+      "year": 2024,
       "pubdate": "2024 Sep",
-      "title": "Safety, tolerability, and pharmacokinetics of antisense oligonucleotide BIIB078 in adults with C9orf72-associated amyotrophic lateral sclerosis: a phase 1, randomised, double blinded, placebo-controlled, multiple ascending dose study."
+      "journal": "Lancet Neurol",
+      "doi": "10.1016/S1474-4422(24)00216-3",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "39074525": {
       "first_author": "Chatterjee A",
@@ -16650,10 +16925,16 @@
       "title": "Characterization of novel and recurrent SPTLC2 variants in childhood-onset amyotrophic lateral sclerosis: Insights into sphingolipid dysregulation."
     },
     "40865525": {
+      "pmid": "40865525",
+      "title": "Molecular impact of antisense oligonucleotide therapy in C9orf72-associated ALS.",
       "first_author": "McEachin ZT",
-      "journal": "Cell",
+      "year": 2025,
       "pubdate": "2025 Nov 13",
-      "title": "Molecular impact of antisense oligonucleotide therapy in C9orf72-associated ALS."
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2025.07.045",
+      "pmcid": "PMC13054592",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "40865534": {
       "first_author": "Zhu X",
@@ -16856,10 +17137,16 @@
       "title": "TDP-43 skein-like inclusions are formed by BAG3- and HSP70-guided co-aggregation with actin-binding proteins."
     },
     "41174170": {
+      "pmid": "41174170",
+      "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD.",
       "first_author": "Joseph BJ",
-      "journal": "Nat Neurosci",
+      "year": 2025,
       "pubdate": "2025 Dec",
-      "title": "TDP-43-dependent mis-splicing of KCNQ2 triggers intrinsic neuronal hyperexcitability in ALS/FTD."
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-025-02096-w",
+      "pmcid": "PMC12672377",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "41174958": {
       "pmid": "41174958",
@@ -16967,6 +17254,18 @@
       "journal": "Nat Neurosci",
       "pubdate": "2026 Jan",
       "title": "Large-scale drug screening in iPSC-derived motor neurons from sporadic ALS patients identifies a potential combinatorial therapy."
+    },
+    "41287980": {
+      "pmid": "41287980",
+      "title": "Quantitative relationship between tominersen concentrations in cerebrospinal fluid and biomarker changes in Huntington's disease patients.",
+      "first_author": "Yamamoto Y",
+      "year": 2026,
+      "pubdate": "2026 Apr",
+      "journal": "Br J Clin Pharmacol",
+      "doi": "10.1002/bcp.70367",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "41293411": {
       "first_author": "Yang D",
@@ -17166,10 +17465,16 @@
       "title": "Transient acute neuronal activation response caused by high concentrations of oligonucleotides in the cerebral spinal fluid."
     },
     "41634391": {
+      "pmid": "41634391",
+      "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
       "first_author": "Finkel RS",
-      "journal": "Nat Med",
+      "year": 2026,
       "pubdate": "2026 Mar",
-      "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial."
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-025-04193-6",
+      "pmcid": "PMC13004686",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "41635251": {
       "first_author": "Li X",
@@ -17239,10 +17544,16 @@
       "title": "Serum soluble ST2: An effective prognostic biomarker for mortality in patients with severe acute exacerbation of chronic obstructive pulmonary disease requiring invasive mechanical ventilation."
     },
     "41720774": {
+      "pmid": "41720774",
+      "title": "A neurotoxic cryptic peptide arising from TDP-43-dependent cryptic splicing of PKN1.",
       "first_author": "Yang M",
-      "journal": "Nat Commun",
+      "year": 2026,
       "pubdate": "2026 Feb 20",
-      "title": "A neurotoxic cryptic peptide arising from TDP-43-dependent cryptic splicing of PKN1."
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-68916-0",
+      "pmcid": "PMC13035944",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "41728998": {
       "first_author": "Chiang TS",
@@ -17558,10 +17869,16 @@
       "verified_via": "ncbi_efetch_v2102"
     },
     "42026265": {
+      "pmid": "42026265",
+      "title": "Author Correction: High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
       "first_author": "Finkel RS",
-      "journal": "Nat Med",
+      "year": 2026,
       "pubdate": "2026 May",
-      "title": "Author Correction: High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial."
+      "journal": "Nat Med",
+      "doi": "10.1038/s41591-026-04415-5",
+      "pmcid": "PMC13190256",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2128"
     },
     "42036719": {
       "doi": "10.1186/s13578-026-01574-3",
@@ -19201,5 +19518,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.6"
+  "schema_version": "2.12.8"
 }
