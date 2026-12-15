@@ -1,0 +1,348 @@
+{
+  "PMID:11090982": {
+    "pmid": "11090982",
+    "doi": "10.1016/s0304-3940(00)01598-6",
+    "pmcid": "",
+    "title": "The expression of ion channel mRNAs in skeletal muscles from patients with myotonic muscular dystrophy.",
+    "first_author": "Kimura T",
+    "senior_author": "Sakoda S",
+    "journal": "Neurosci Lett",
+    "pubdate": "2000 Dec 08",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:1271053": {
+    "pmid": "1271053",
+    "doi": "10.1002/neu.480070305",
+    "pmcid": "",
+    "title": "Effects of denervation and colchicine treatment on the chloride conductance of rat skeletal muscle fibers.",
+    "first_author": "Camerino D",
+    "senior_author": "Bryant SH",
+    "journal": "J Neurobiol",
+    "pubdate": "1976 May",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, U.S. Gov't, P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:16478798": {
+    "pmid": "16478798",
+    "doi": "10.1093/brain/awl023",
+    "pmcid": "",
+    "title": "Nuclear envelope dystrophies show a transcriptional fingerprint suggesting disruption of Rb-MyoD pathways in muscle regeneration.",
+    "first_author": "Bakay M",
+    "senior_author": "Hoffman EP",
+    "journal": "Brain",
+    "pubdate": "2006 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:19029516": {
+    "pmid": "19029516",
+    "doi": "10.1212/01.wnl.0000335970.78664.36",
+    "pmcid": "PMC2617770",
+    "title": "Subcutaneous IGF-1 is not beneficial in 2-year ALS trial.",
+    "first_author": "Sorenson EJ",
+    "senior_author": "Thornton CA",
+    "journal": "Neurology",
+    "pubdate": "2008 Nov 25",
+    "publication_types": [
+      "Clinical Trial, Phase III",
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:23469062": {
+    "pmid": "23469062",
+    "doi": "10.1371/journal.pone.0057739",
+    "pmcid": "PMC3585165",
+    "title": "Mitochondrial network genes in the skeletal muscle of amyotrophic lateral sclerosis patients.",
+    "first_author": "Bernardini C",
+    "senior_author": "Michetti F",
+    "journal": "PLoS One",
+    "pubdate": "2013",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26982815": {
+    "pmid": "26982815",
+    "doi": "10.3109/21678421.2016.1148169",
+    "pmcid": "",
+    "title": "A randomized, placebo-controlled, double-blind phase IIb trial evaluating the safety and efficacy of tirasemtiv in patients with amyotrophic lateral sclerosis.",
+    "first_author": "Shefner JM",
+    "senior_author": "Andrews JA",
+    "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+    "pubdate": "2016",
+    "publication_types": [
+      "Clinical Trial, Phase II",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:28139349": {
+    "pmid": "28139349",
+    "doi": "10.1016/S1474-4422(16)30399-4",
+    "pmcid": "",
+    "title": "Safety and efficacy of ozanezumab in patients with amyotrophic lateral sclerosis: a randomised, double-blind, placebo-controlled, phase 2 trial.",
+    "first_author": "Meininger V",
+    "senior_author": "Lavrov A",
+    "journal": "Lancet Neurol",
+    "pubdate": "2017 Mar",
+    "publication_types": [
+      "Clinical Trial, Phase II",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31081694": {
+    "pmid": "31081694",
+    "doi": "10.1080/21678421.2019.1612922",
+    "pmcid": "",
+    "title": "A phase III trial of tirasemtiv as a potential treatment for amyotrophic lateral sclerosis.",
+    "first_author": "Shefner JM",
+    "senior_author": "Andrews JA",
+    "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+    "pubdate": "2019",
+    "publication_types": [
+      "Clinical Trial, Phase III",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "31304791"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32969758": {
+    "pmid": "32969758",
+    "doi": "10.1080/21678421.2020.1822410",
+    "pmcid": "PMC8117790",
+    "title": "A Phase 2, Double-Blind, Randomized, Dose-Ranging Trial Of Reldesemtiv In Patients With ALS.",
+    "first_author": "Shefner JM",
+    "senior_author": "Rudnicki SA",
+    "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+    "pubdate": "2021 May",
+    "publication_types": [
+      "Clinical Trial, Phase II",
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38507469": {
+    "pmid": "38507469",
+    "doi": "10.1126/scitranslmed.adk9109",
+    "pmcid": "",
+    "title": "The ClC-1 chloride channel inhibitor NMD670 improves skeletal muscle function in rat models and patients with myasthenia gravis.",
+    "first_author": "Skov M",
+    "senior_author": "Pedersen TH",
+    "journal": "Sci Transl Med",
+    "pubdate": "2024 Mar 20",
+    "publication_types": [
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase I",
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38521060": {
+    "pmid": "38521060",
+    "doi": "10.1016/j.cell.2024.02.031",
+    "pmcid": "PMC11086986",
+    "title": "Single-cell dissection of the human motor and prefrontal cortices in ALS and FTLD.",
+    "first_author": "Pineda SS",
+    "senior_author": "Kellis M",
+    "journal": "Cell",
+    "pubdate": "2024 Apr 11",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39079071": {
+    "pmid": "39079071",
+    "doi": "10.1212/WNL.0000000000209696",
+    "pmcid": "PMC11286288",
+    "title": "Genetic Associations With an Amyotrophic Lateral Sclerosis Reversal Phenotype.",
+    "first_author": "Crayle JI",
+    "senior_author": "Bedlack RS",
+    "journal": "Neurology",
+    "pubdate": "2024 Aug 27",
+    "publication_types": [
+      "Journal Article",
+      "Observational Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39651850": {
+    "pmid": "39651850",
+    "doi": "10.1002/cpt.3516",
+    "pmcid": "PMC11835425",
+    "title": "Safety, Pharmacokinetics, and Pharmacodynamics of a First-in-Class ClC-1 Inhibitor to Enhance Muscle Excitability: Phase I Randomized Controlled Trial.",
+    "first_author": "Ruijs TQ",
+    "senior_author": "Groeneveld GJ",
+    "journal": "Clin Pharmacol Ther",
+    "pubdate": "2025 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase I",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40044663": {
+    "pmid": "40044663",
+    "doi": "10.1038/s41467-025-57144-7",
+    "pmcid": "PMC11882981",
+    "title": "Phosphorylated tau 181 and 217 are elevated in serum and muscle of patients with amyotrophic lateral sclerosis.",
+    "first_author": "Abu-Rumeileh S",
+    "senior_author": "Otto M",
+    "journal": "Nat Commun",
+    "pubdate": "2025 Mar 05",
+    "publication_types": [
+      "Journal Article",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40818473": {
+    "pmid": "40818473",
+    "doi": "10.1016/S1474-4422(25)00225-X",
+    "pmcid": "",
+    "title": "Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial.",
+    "first_author": "Crawford TO",
+    "senior_author": "Darras BT",
+    "journal": "Lancet Neurol",
+    "pubdate": "2025 Sep",
+    "publication_types": [
+      "Journal Article",
+      "Clinical Trial, Phase III",
+      "Randomized Controlled Trial",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40944442": {
+    "pmid": "40944442",
+    "doi": "10.1080/21678421.2025.2559441",
+    "pmcid": "",
+    "title": "Examining IGFBP7 as a potential therapeutic target in people with ALS.",
+    "first_author": "Brown A",
+    "senior_author": "Bedlack R",
+    "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+    "pubdate": "2026 May",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42153453": {
+    "pmid": "42153453",
+    "doi": "10.1002/jcph.70208",
+    "pmcid": "PMC13185087",
+    "title": "First-in-Human Dose Selection and Safety, Tolerability, Pharmacokinetics, and Immunogenicity of the Muscle-Specific Kinase Agonist Adimanebart (ARGX-119).",
+    "first_author": "Bragt TV",
+    "senior_author": "Vanhauwaert R",
+    "journal": "J Clin Pharmacol",
+    "pubdate": "2026 May",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase I"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

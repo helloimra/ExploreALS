@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (131 rows, 37 releases).
+"""Clean display projection for Living Research Log entries (133 rows, 38 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.6",
+        "dt": "2026-12-15",
+        "scope": "CONFIRMED_AUDIT",
+        "badge": "v2.12.6 QC & NMJ · 133 Log",
+        "digest": "Synced Barretto cross-biobank overlaps (SD004/16 Edinburgh; NEUDM397JGD NYGC) into cohort_overlap_map.csv, added four Tier-A multi-omics QC firewalls across 3 monographs and 4 cards (EALS-001/002/007/018/022/053/055), and installed the peripheral NMJ/muscle realism benchmark (0/5 programs across 7 un-arrested ALS RCTs) plus IGFBP7 Living Watch (0 additions).",
+        "summary": "Completed cross-biobank donor-overlap synchronization, Tier-A multi-omics QC firewall installation, live ClinicalTrials.gov v2 refresh, and peripheral NMJ/muscle trial realism calibration (RUN-P4-035, UPD-2026-12-15-03..04; 1,091 PMIDs, 961 DOIs, 267 ClinicalTrials.gov records / 292 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): verified verbatim shared ALS donors SD004/16 (Edinburgh DS_EDIN_PB CGND-HRA-02749_BA44, PMI=93.0 h) and NEUDM397JGD (NYGC DS001_META, 7 libraries, PMI=6.0 h) inside Barretto GSE330130 LSC snRNA (11 ALS: 10 NEU* [6-22 h] + 1 SD004/16 vs 9 Ctrl: 7 NY7* [21-56 h] + 2 NEU* [8, 20 h], ~3x median PMI confounding; within-ALS Oligo APOE soup r=+0.838/+0.862; 4-cohort normal-Z DL Oligo meta 207 FDR genes collapsing to 0/8,153 under truncated HKSJ t[df=3]) and updated cohort_overlap_map.csv across all 19 clusters; verified Tier-A Yadav 2023 (DS_GSE190442_YADAV, 55,289 nuclei, 12 lineages) 30.96% microglial AIF1 soup inside pooled Motoneurons (CD74 58.83, HLA-DRA 35.59 vs CHAT 6.17 CPM) and full 11-lineage non-MN denominators including Pericytes (145 nuclei), Dargan 2025 PXD054548 6/6 HNRNPA1-Neurite-KD Boyden soma-leakage quarantine (WT_NS rho=-0.566, LMNB1=+0.504; FUS-Soma-KD_5 4,437 vs 5,472-5,654 proteins), Pineda 2024 BA4 Oligo UMI/nuc drop (p=0.0219) anti-correlated with SoupScore (rho=-0.8369), and donor-level NYGC spinal HC3 OLS (cervical n=193, lumbar n=177: +AIF1+HBB+SNAP25 restores STMN2 p=3.51e-5 / 1.40e-8; endothelial CLDN5 loss -0.889/-0.745 collapses spinal BSG under +CLDN5_only p=0.3836/0.9709 vs +PLP1_only p=0.00157/0.0178 while amplifying IGFBP7 via regression suppression against fibrotic COL1A2 lumbar r=+0.6031, cervical r=+0.4627), syncing 3 monographs (EALS-001, EALS-002, EALS-007) and 4 candidate cards (EALS-018, EALS-022, EALS-053, EALS-055); and installed the portfolio-wide peripheral NMJ/muscle realism benchmark (0/5 program efficacy across 7 un-arrested ALS RCTs incl. TERMINATED ARGX-119 ReALiSe NCT06441682 N=60, FORTITUDE-ALS/COURAGE-ALS reldesemtiv, BENEFIT-ALS/VITALITY-ALS tirasemtiv, ozanezumab, and Sorenson SC rhIGF-1 vs post-arrest SMA SAPPHIRE apitegromab N=188 total / n=156 pediatric age 2-12 primary pooled 10+20 mg/kg +1.8 HFMSE p=0.019; NMD670 0 ALS trials, non-ALS SYNAPSE-SMA/CMT/MG, rat surgical-denervation -81.4% G_Cl myotonia risk, and underpowered HKSJ-NS CLCN1 g=-1.257 p=0.086 after GSE41414/GSE3307 QC) plus off-portfolio Crayle/Bedlack 2024 & Brown 2026 IGFBP7 Living Watch (blood protein + spinal/iPSC-MN mRNA & IGFBP7-AS1, live GTEx v10 3 negative brain eQTLs + Nerve_Tibial 1,073.45 TPM).",
+        "bullets": [
+            "Barretto cross-biobank overlaps & multi-omics QC firewalls (UPD-2026-12-15-03; EALS-001/002/007/018/022/053/055 synced): Syncs verbatim shared donors SD004/16 (Edinburgh, PMI=93.0 h) and NEUDM397JGD (NYGC, PMI=6.0 h) plus bank/~3x median PMI confounding into cohort_overlap_map.csv (19 clusters), and adds Yadav 30.96% MN AIF1 soup / Pericytes denominator, Dargan 6/6 HNRNPA1 Boyden leakage, Pineda BA4 Oligo UMI/SoupScore drift, and NYGC spinal HC3 +AHS STMN2 & +CLDN5/COL1A2 suppression firewalls.",
+            "Peripheral NMJ/muscle realism benchmark & IGFBP7 Living Watch (UPD-2026-12-15-04; PORTFOLIO_WIDE): Contrasts 0/5 un-arrested ALS program failures across 7 RCTs (incl. TERMINATED ARGX-119 ReALiSe NCT06441682 N=60, COURAGE-ALS, VITALITY-ALS, ozanezumab, rhIGF-1) with pediatric post-arrest SMA SAPPHIRE (n=156 age 2-12 primary +1.8 HFMSE, p=0.019), logs NMD670 0 ALS trials and rat-denervation -81.4% G_Cl myotonia risk (underpowered HKSJ-NS CLCN1), and holds Crayle/Bedlack 2024 & Brown 2026 IGFBP7 off-portfolio.",
+            "Primary citation lock & trials ledger parity: Locked 15 net-new peer-reviewed PMIDs plus 2 DOI backfills and 9 net-new plus 3 refreshed ClinicalTrials.gov records to 1,091 PMIDs, 961 DOIs, and 267 CT.gov records (292 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses).",
+        ],
+    },
     {
         "tag": "v2.12.5",
         "dt": "2026-12-15",
@@ -414,6 +427,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-15-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Peripheral NMJ/Muscle Benchmark (0/5 Programs, 7 RCTs) & IGFBP7 Living Watch",
+        "dlt": ["0/5 Programs (7 RCTs)", "ARGX-119 Term. N=60", "NMD670 0 ALS Trials"],
+        "htk": "Installed a peripheral NMJ/muscle realism benchmark (0/5 program efficacy across 7 un-arrested ALS RCTs vs pediatric post-arrest SMA +1.8 HFMSE) and logged Crayle/Bedlack 2024 & Brown 2026 IGFBP7 on Living Watch.",
+        "tk": "Documents TERMINATED ARGX-119 ReALiSe (NCT06441682 N=60) alongside failed reldesemtiv, tirasemtiv, ozanezumab, and rhIGF-1 trials versus pediatric post-arrest SAPPHIRE SMA (n=156 age 2-12 primary +1.8 HFMSE, p=0.019), logs NMD670 0 ALS trials and rat-denervation -81.4% G_Cl risk (underpowered HKSJ-NS CLCN1), and holds IGFBP7 off-portfolio.",
+        "plbl": "Prior Unbenchmarked Peripheral NMJ/Muscle ALS Futility & Unlogged IGFBP7 Watch",
+        "sv": [
+            "Peripheral Un-Arrested ALS Graveyard (0/5 Programs, 7 RCTs) vs. Pediatric SMA & NMD670",
+            "Off-Portfolio IGFBP7 Living Watch (Crayle/Bedlack 2024, Brown 2026 & GTEx v10)",
+        ],
+    },
+    "UPD-2026-12-15-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Barretto Cross-Biobank Donor Overlaps & Four Human ALS Multi-Omics QC Firewalls",
+        "dlt": ["SD004/16 & NEUDM397JGD", "Yadav 31.0% MN Soup", "NYGC +CLDN5/COL1A2"],
+        "htk": "Synced verbatim Barretto-Edinburgh (SD004/16) and Barretto-NYGC (NEUDM397JGD) donor overlaps into cohort_overlap_map.csv and installed four Tier-A multi-omics QC firewalls across 3 monographs and 4 candidate cards (EALS-001/002/007/018/022/053/055).",
+        "tk": "Quarantines unstratified Barretto LSC snRNA for bank/~3x PMI confounding and APOE soup (HKSJ 0/8,153 Oligo meta), logs Yadav 30.96% MN AIF1 soup and 11-lineage Pericyte denominator, Dargan 6/6 HNRNPA1 Boyden leakage, Pineda BA4 Oligo UMI/soup drift, and NYGC spinal HC3 +AHS STMN2 & +CLDN5/COL1A2 suppression.",
+        "plbl": "Prior Unlinked Barretto Cross-Biobank Overlaps & Uncodified Multi-Omics QC Firewalls",
+        "sv": [
+            "Cross-Biobank Overlaps & Barretto/Pineda/Dargan QC Firewalls",
+            "Yadav Pooled-MN Microglial Soup & NYGC Spinal HC3 Firewalls",
+        ],
+    },
     "UPD-2026-12-15-02": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Human Post-Arrest Motor-Unit Recovery Envelopes & >=18-36-Month Neurophysiology Trial Calibration",

@@ -303,7 +303,10 @@ def _apply_v280_dossier_updates(acc_id: str, proves: str, disproves: str) -> tup
     """Synchronize polarity-sorted structural, multiome, CRISPR, eCLIP, trial, FAERS, and PheWAS updates."""
     p_add: dict[str, str] = {
         "EALS-002": (
-            "Open Targets v4 PheWAS (PMID:39657122) resolves a harmonized beneficial schizophrenia sign-chain (H4=0.965)."
+            "Open Targets v4 PheWAS (PMID:39657122) resolves a harmonized beneficial schizophrenia sign-chain "
+            "(H4=0.965), and donor-level NYGC spinal HC3 OLS (cervical n=193, lumbar n=177) confirms +AIF1+HBB+SNAP25 "
+            "adjustment unmasks bulk spinal STMN2 loss (cervical -0.4182 p=3.51e-5 vs base p=0.271; lumbar -0.6424 "
+            "p=1.40e-8 vs base p=0.943)."
         ),
         "EALS-006": (
             "Tian 2021 human i3Neuron CRISPRa (PMID:34031600) protects against ferroptosis (+3.5683), and 3:1 KCNQ2/KCNQ3 "
@@ -320,9 +323,11 @@ def _apply_v280_dossier_updates(acc_id: str, proves: str, disproves: str) -> tup
             "Astrocyte -0.4269, q=0.0667)."
         ),
         "EALS-018": (
-            "Donor-level Barretto GSE330130 lumbar spinal cord snRNA (22 donors shared with GSE330224 Visium) confirms "
-            "intrinsic Microglia C1QB (+1.1735, p=0.00321, q=0.0718) and C1QC (+1.0957, p=0.00451, q=0.0721) elevation "
-            "surviving PMI adjustment."
+            "Unstratified donor-level Barretto GSE330130 lumbar spinal cord snRNA (n=20 unique LSC donors; "
+            "22 shared across GSE330130 LSC+MTC multiomes and GSE330224 Visium) shows nominal Microglia "
+            "C1QB (+1.1735, p=0.00321, q=0.0718) and C1QC (+1.0957, p=0.00451, q=0.0721) elevation (q>0.05), "
+            "quarantined from independent replication credit due to near-complete bank and ~3x median PMI "
+            "confounding plus verbatim SD004/16 (Edinburgh) and NEUDM397JGD (NYGC) donor overlaps."
         ),
         "EALS-019": (
             "Human iPSC-microglia CRISPRi knockdown of TYK2 suppresses IFIT1 (McQuade 2026 PMID:42694111, log2FC=-0.9255, "
@@ -333,7 +338,8 @@ def _apply_v280_dossier_updates(acc_id: str, proves: str, disproves: str) -> tup
         ),
         "EALS-022": (
             "Barretto GSE330130 motor-cortex snATAC identifies DNAJB2 as an open-lineage OPC survivor (-0.2696, "
-            "p=0.00162, q=0.0826) across brain-bank ATAC/RNA SNR and PMI adjustment."
+            "p=0.00162, q=0.0826) across brain-bank ATAC/RNA SNR and PMI adjustment (noting GSE330130 shares "
+            "verbatim ALS donors SD004/16 with Edinburgh and NEUDM397JGD with NYGC)."
         ),
         "EALS-023": (
             "Takeuchi 2026 spinal nuclei (PMID:41218062) confirm leave-one-donor-out robust Microglia SEC22B depletion."
@@ -803,9 +809,13 @@ def build_summary_dossiers(
                 f"{disproves}\n- Independent Null Postmortem Endothelial Cohorts, Unimodal CSF Continuum & Fluid cis-pQTL Polarity: Omar et al. "
                 "2025 BA10 cortical vascular nuclei show null Capillary (+1.071, p=0.194, q=0.765; PMID:40087396), "
                 "Barretto et al. 2026 lumbar spinal cord multiome shows null Endothelial IL1RL1 (-0.999, p=0.494, "
-                "GSE330130, preprint), Liao 2026 vascular profiling reports 0 IL1RL1 mentions in main text (untested/not highlighted, "
+                "GSE330130, preprint; shares verbatim ALS donors SD004/16 with Edinburgh and NEUDM397JGD with NYGC "
+                "under bank and ~3x median PMI confounding plus within-ALS Oligo APOE soup r=+0.838/+0.862), "
+                "Pineda 2024 BA4 Oligo shows UMI/nucleus drop (p=0.0219) anti-correlated with SoupScore (rho=-0.8369), "
+                "Liao 2026 vascular profiling reports 0 IL1RL1 mentions in main text (untested/not highlighted, "
                 "not a confirmed null DE; PMID:42864685), complete-covariate NYGC spinal endothelial/agonal OLS is null (cervical cord "
-                "p=0.851, lumbar cord p=0.092), and ALS CSF proteomics forms a unimodal blood-CSF barrier continuum (Hartigan dip "
+                "p=0.851, lumbar cord p=0.092; amid endothelial CLDN5 loss -0.889/-0.745 collapsing spinal BSG under "
+                "+CLDN5_only p=0.3836/0.9709 and amplifying IGFBP7 against fibrotic COL1A2 lumbar r=+0.6031), and ALS CSF proteomics forms a unimodal blood-CSF barrier continuum (Hartigan dip "
                 "p=0.292-0.859). Separately, CD98hc shuttle reference PMID:39979268 carries a micrograph scale-bar erratum "
                 "(PMID:41986322). Multi-platform cis-pQTL Wald MR shows concordant nominal protective fluid polarity "
                 "across four tables (Western CSF -0.023 p=0.026, Sun Plasma -0.040 p=0.017, sub-FDR), flagging an "
@@ -873,7 +883,7 @@ def build_summary_dossiers(
         elif acc_id == "EALS-022":
             disproves = disproves.replace(
                 "lacks mapped ISS/intronic-polyadenylation (IPA) cis-elements",
-                "lacks experimentally validated intronic splicing silencer (ISS) or intronic polyadenylation (IPA) cis-elements; in silico Window #1 maps two candidate hnRNP A1/A2 and PTBP1 ISS motifs pending wet-lab verification. Three additional bounds apply: CpG-free single-stranded AAV is favored over self-complementary AAV to avoid TLR9/snapback immunogenicity; Bolger i3Neuron Iso-Seq DNAJB2a/2b reads are too sparse for isoform ratio calls (6-14/arm, CPM-discordant); and Wingo 2025 (PMID:40921788) maps shared chr2q35 associations across CYP27A1, DNAJB2, ATG9A, and TUBA4A",
+                "lacks experimentally validated intronic splicing silencer (ISS) or intronic polyadenylation (IPA) cis-elements; in silico Window #1 maps two candidate hnRNP A1/A2 and PTBP1 ISS motifs pending wet-lab verification. Three additional bounds apply: CpG-free single-stranded AAV is favored over self-complementary AAV to avoid TLR9/snapback immunogenicity; Bolger i3Neuron Iso-Seq DNAJB2a/2b reads are too sparse for isoform ratio calls (6-14/arm, CPM-discordant); and Wingo 2025 (PMID:40921788) maps shared chr2q35 associations across CYP27A1, DNAJB2, ATG9A, and TUBA4A. Separately, Pineda 2024 BA4 oligodendrocytes (PMID:38521060) show a UMI/nucleus drop (p=0.0219) anti-correlated with SoupScore (rho=-0.8369), requiring UMI and soup adjustment on BA4 oligo depletion",
             )
         if acc_id == "EALS-006":
             verdict = verdict.replace("NCT=0 active KCNQ2 ASO trials", "0 active KCNQ2 ASO clinical trials as of Dec 2026")
@@ -1086,7 +1096,8 @@ def build_summary_dossiers(
                 f"{disproves}\n- Assay-Stratified Human cGAS SAR & ICH M12 Riluzole CYP1A2 Bounds: "
                 "Stratifying ChEMBL binding assays aligns primary Lama 2019 (PMID:31113940) G140 (14.0 nM biochemical vs 1,700 nM cellular; via Zhao 2022 review PMID:35635952 regioisomer CHEMBL5174318) with G150 (10.2 nM primary biochemical vs 1,960 nM cellular; 1.37x G140-to-G150 biochemical ratio, 192x cellular shift). "
                 "Ventus Compound 36 (PDB 9MDC, Cyr 2024 PMID:39691514) measures 32.0 nM Kinase-Glo versus 60.0 nM THP-1 LC-MS (1.88x cellular ratio), while Eli Lilly WO2024137752A1 (Sabnis 2024 editorial Patent Highlight PMID:39291029) reaches 2.0-8.0 nM biochemical with 0 THP-1 IC50s (CHEMBL5620249 cyanogenic -OCH2CN and 2-fluoroethoxy alerts vs clean CHEMBL5620136). "
-                "Modeled 100 mg BID dosing (fu,p=0.10, CL/F=12 L/h) requires <=1-2 nM biochemical potency and ICH M12 riluzole CYP1A2 R1 Ki,u >20.0 uM (AUCR<1.25 >4.65-7.23 uM across fm 0.65-0.90)."
+                "Modeled 100 mg BID dosing (fu,p=0.10, CL/F=12 L/h) requires <=1-2 nM biochemical potency and ICH M12 riluzole CYP1A2 R1 Ki,u >20.0 uM (AUCR<1.25 >4.65-7.23 uM across fm 0.65-0.90). "
+                "Separately, Yadav 2023 GSE190442 (PMID:36731429) pooled spinal Motoneurons carry 30.96% microglial AIF1 ambient soup (CD74 58.83, HLA-DRA 35.59 vs CHAT 6.17 CPM), reinforcing glial rather than intrinsic MN innate-immune attribution."
             )
         elif acc_id == "EALS-057":
             disproves = (
@@ -1103,9 +1114,18 @@ def build_summary_dossiers(
                 "Separately, adult spinal atlas Yadav 2023 (PMID:36731429, GSE190442) anchors healthy lineage specificity, whereas Barretto preprint GSE330130 lumbar multiomes suffer brain-bank confounding (Fisher p=0.0045, 0 FDR regulons; nominal within-bank microglial enrichment p=0.0152 includes TBK1)."
             )
         elif acc_id == "EALS-055":
+            proves = proves.replace(
+                "NYGC Visium lumbar ventral horn (GSE330224",
+                "Barretto Visium lumbar ventral horn (GSE330224",
+            ).replace(
+                "and NYGC lumbar spinal microglia (GSE330130 n=11 vs 9: -0.7796, Welch p=0.00510, OLS adj p=0.0290; ambient neuronal RNA caveat)",
+                "and unstratified Barretto lumbar spinal microglia (GSE330130 n=11 vs 9: -0.7796, Welch p=0.00510, OLS adj p=0.0290; ambient neuronal RNA caveat; quarantined for near-complete bank and ~3x median PMI confounding plus SD004/16 Edinburgh and NEUDM397JGD NYGC overlaps)",
+            )
             disproves = (
                 f"{disproves} Miedema et al. 2025 semantic dementia proteomics (PMID:40713859) carries a wording erratum "
-                "(PMID:41137098) with 0 data changes."
+                "(PMID:41137098) with 0 data changes. Separately, Dargan 2025 PXD054548 (PMID:40737092) quarantines "
+                "6/6 HNRNPA1-Neurite-KD proteomics runs for Boyden soma leakage (WT_NS rho=-0.566, LMNB1=+0.504; "
+                "FUS-Soma-KD_5 4,437 vs 5,472-5,654 proteins), independent of CYFIP2's GSE299341 TDP-43-KD RNA loss."
             )
         proves, disproves = _apply_v280_dossier_updates(acc_id, proves, disproves)
         item = {

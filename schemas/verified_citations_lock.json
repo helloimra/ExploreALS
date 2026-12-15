@@ -440,6 +440,14 @@
       "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ZY-IL1 in Three Patients with Cryopyrin-Associated Periodic Syndromes.",
       "year": 2024
     },
+    "10.1002/cpt.3516": {
+      "doi": "10.1002/cpt.3516",
+      "pmid": "39651850",
+      "title": "Safety, Pharmacokinetics, and Pharmacodynamics of a First-in-Class ClC-1 Inhibitor to Enhance Muscle Excitability: Phase I Randomized Controlled Trial.",
+      "first_author": "Ruijs TQ",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1002/dad2.70391": {
       "first_author": "Gomes BF",
       "journal": "Alzheimers Dement (Amst)",
@@ -477,6 +485,14 @@
       "year": 2014,
       "pubdate": "2014-10-18",
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1002/jcph.70208": {
+      "doi": "10.1002/jcph.70208",
+      "pmid": "42153453",
+      "title": "First-in-Human Dose Selection and Safety, Tolerability, Pharmacokinetics, and Immunogenicity of the Muscle-Specific Kinase Agonist Adimanebart (ARGX-119).",
+      "first_author": "Bragt TV",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1002/jcsm.70433": {
       "doi": "10.1002/jcsm.70433",
@@ -589,6 +605,14 @@
       "first_author": "Maselli RA",
       "year": 1993,
       "verified_via": "ncbi_efetch_v2101"
+    },
+    "10.1002/neu.480070305": {
+      "doi": "10.1002/neu.480070305",
+      "pmid": "1271053",
+      "title": "Effects of denervation and colchicine treatment on the chloride conductance of rat skeletal muscle fibers.",
+      "first_author": "Camerino D",
+      "year": 1976,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1002/path.5846": {
       "doi": "10.1002/path.5846",
@@ -904,6 +928,14 @@
       "title": "Safety and efficacy of ceftriaxone for amyotrophic lateral sclerosis: a multi-stage, randomised, double-blind, placebo-controlled trial.",
       "year": "2014"
     },
+    "10.1016/S1474-4422(16)30399-4": {
+      "doi": "10.1016/S1474-4422(16)30399-4",
+      "pmid": "28139349",
+      "title": "Safety and efficacy of ozanezumab in patients with amyotrophic lateral sclerosis: a randomised, double-blind, placebo-controlled, phase 2 trial.",
+      "first_author": "Meininger V",
+      "year": 2017,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1016/S1474-4422(18)30176-5": {
       "doi": "10.1016/S1474-4422(18)30176-5",
       "first_author": "Ludolph AC",
@@ -950,6 +982,14 @@
       "journal": "Lancet Neurol",
       "title": "Safety and efficacy of trehalose in amyotrophic lateral sclerosis (HEALEY ALS Platform Trial): an adaptive, phase 2/3, double-blind, randomised, placebo-controlled trial.",
       "year": 2025
+    },
+    "10.1016/S1474-4422(25)00225-X": {
+      "doi": "10.1016/S1474-4422(25)00225-X",
+      "pmid": "40818473",
+      "title": "Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial.",
+      "first_author": "Crawford TO",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1016/S1474-4422(26)00277-2": {
       "first_author": "Cudkowicz M",
@@ -1144,7 +1184,11 @@
     },
     "10.1016/j.cell.2024.02.031": {
       "title": "Single-cell dissection of the human motor and prefrontal cortices in ALS and FTLD",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "38521060",
+      "doi": "10.1016/j.cell.2024.02.031",
+      "first_author": "Pineda SS",
+      "year": 2024
     },
     "10.1016/j.cell.2024.05.058": {
       "title": "Microglial-derived C1q integrates into neuronal ribonucleoprotein complexes and impacts protein homeostasis in the aging brain",
@@ -2077,6 +2121,14 @@
       "title": "Dose-ranging study of riluzole in amyotrophic lateral sclerosis. Amyotrophic Lateral Sclerosis/Riluzole Study Group II.",
       "year": "1996"
     },
+    "10.1016/s0304-3940(00)01598-6": {
+      "doi": "10.1016/s0304-3940(00)01598-6",
+      "pmid": "11090982",
+      "title": "The expression of ion channel mRNAs in skeletal muscles from patients with myotonic muscular dystrophy.",
+      "first_author": "Kimura T",
+      "year": 2000,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1016/s0304-419x(03)00031-3": {
       "title": "Theanine and glutamate transporter inhibitors enhance the antitumor efficacy of chemotherapeutic agents.",
       "type": "journal-article"
@@ -2707,7 +2759,11 @@
     },
     "10.1038/s41467-025-57144-7": {
       "title": "Phosphorylated tau 181 and 217 are elevated in serum and muscle of patients with amyotrophic lateral sclerosis.",
-      "type": "journal-article"
+      "type": "journal-article",
+      "pmid": "40044663",
+      "doi": "10.1038/s41467-025-57144-7",
+      "first_author": "Abu-Rumeileh S",
+      "year": 2025
     },
     "10.1038/s41467-025-60297-0": {
       "doi": "10.1038/s41467-025-60297-0",
@@ -3840,6 +3896,14 @@
       "title": "An open label study of a novel immunosuppression intervention for the treatment of amyotrophic lateral sclerosis.",
       "year": 2018
     },
+    "10.1080/21678421.2019.1612922": {
+      "doi": "10.1080/21678421.2019.1612922",
+      "pmid": "31081694",
+      "title": "A phase III trial of tirasemtiv as a potential treatment for amyotrophic lateral sclerosis.",
+      "first_author": "Shefner JM",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1080/21678421.2019.1632899": {
       "journal": "Amyotrophic lateral sclerosis & frontotemporal degeneration",
       "pmid": "31284774",
@@ -3855,10 +3919,26 @@
       "title": "Selection design phase II trial of high dosages of tamoxifen and creatine in amyotrophic lateral sclerosis.",
       "year": "2020"
     },
+    "10.1080/21678421.2020.1822410": {
+      "doi": "10.1080/21678421.2020.1822410",
+      "pmid": "32969758",
+      "title": "A Phase 2, Double-Blind, Randomized, Dose-Ranging Trial Of Reldesemtiv In Patients With ALS.",
+      "first_author": "Shefner JM",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1080/21678421.2025.2515900": {
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "title": "A phase 2, proof-of-concept, placebo-controlled, randomized, multicenter, double-blind study to evaluate the efficacy, safety, tolerability, pharmacokinetics, and pharmacodynamics of Usnoflast (ZYIL1) in patients with amyotrophic lateral sclerosis.",
       "year": 2025
+    },
+    "10.1080/21678421.2025.2559441": {
+      "doi": "10.1080/21678421.2025.2559441",
+      "pmid": "40944442",
+      "title": "Examining IGFBP7 as a potential therapeutic target in people with ALS.",
+      "first_author": "Brown A",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1080/21678421.2025.2597935": {
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
@@ -4115,6 +4195,14 @@
       "journal": "Brain",
       "title": "Motor neuron disease due to a novel PIK3R1 mutation.",
       "year": 2026
+    },
+    "10.1093/brain/awl023": {
+      "doi": "10.1093/brain/awl023",
+      "pmid": "16478798",
+      "title": "Nuclear envelope dystrophies show a transcriptional fingerprint suggesting disruption of Rb-MyoD pathways in muscle regeneration.",
+      "first_author": "Bakay M",
+      "year": 2006,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1093/brain/aww028": {
       "doi": "10.1093/brain/aww028",
@@ -4836,6 +4924,14 @@
       "title": "Mis-spliced transcripts generate de novo proteins in TDP-43-related ALS/FTD",
       "type": "journal-article"
     },
+    "10.1126/scitranslmed.adk9109": {
+      "doi": "10.1126/scitranslmed.adk9109",
+      "pmid": "38507469",
+      "title": "The ClC-1 chloride channel inhibitor NMD670 improves skeletal muscle function in rat models and patients with myasthenia gravis.",
+      "first_author": "Skov M",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1126/scitranslmed.adx3674": {
       "doi": "10.1126/scitranslmed.adx3674",
       "pmid": "43159451",
@@ -5166,6 +5262,14 @@
       "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS.",
       "year": "2005"
     },
+    "10.1212/01.wnl.0000335970.78664.36": {
+      "doi": "10.1212/01.wnl.0000335970.78664.36",
+      "pmid": "19029516",
+      "title": "Subcutaneous IGF-1 is not beneficial in 2-year ALS trial.",
+      "first_author": "Sorenson EJ",
+      "year": 2008,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "10.1212/CPJ.0000000000200689": {
       "doi": "10.1212/CPJ.0000000000200689",
       "first_author": "Dubin J",
@@ -5185,6 +5289,14 @@
       "pmid": "26911633",
       "title": "A randomized trial of mexiletine in ALS: Safety and effects on muscle cramps and progression.",
       "year": "2016"
+    },
+    "10.1212/WNL.0000000000209696": {
+      "doi": "10.1212/WNL.0000000000209696",
+      "pmid": "39079071",
+      "title": "Genetic Associations With an Amyotrophic Lateral Sclerosis Reversal Phenotype.",
+      "first_author": "Crayle JI",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1212/WNL.0000000000218712": {
       "first_author": "Manini A",
@@ -5288,6 +5400,14 @@
       "first_author": "Liu JX",
       "year": 2013,
       "verified_via": "ncbi_efetch_v2103"
+    },
+    "10.1371/journal.pone.0057739": {
+      "doi": "10.1371/journal.pone.0057739",
+      "pmid": "23469062",
+      "title": "Mitochondrial network genes in the skeletal muscle of amyotrophic lateral sclerosis patients.",
+      "first_author": "Bernardini C",
+      "year": 2013,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.1371/journal.pone.0061177": {
       "title": "Design and Initial Results of a Multi-Phase Randomized Trial of Ceftriaxone in Amyotrophic Lateral Sclerosis",
@@ -5560,6 +5680,14 @@
       "first_author": "Berry JD",
       "year": 2013,
       "verified_via": "ncbi_efetch_v2104"
+    },
+    "10.3109/21678421.2016.1148169": {
+      "doi": "10.3109/21678421.2016.1148169",
+      "pmid": "26982815",
+      "title": "A randomized, placebo-controlled, double-blind phase IIb trial evaluating the safety and efficacy of tirasemtiv in patients with amyotrophic lateral sclerosis.",
+      "first_author": "Shefner JM",
+      "year": 2016,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "10.3389/fcell.2018.00148": {
       "doi": "10.3389/fcell.2018.00148",
@@ -6281,6 +6409,22 @@
       "status": "COMPLETED",
       "title": "Tipifarnib in Treating Patients With Recurrent or Progressive Malignant Glioma"
     },
+    "NCT00035815": {
+      "brief_title": "Insulin-like Growth Factor-1 in Amyotrophic Lateral Sclerosis (ALS) Trial",
+      "official_title": "Insulin-like Growth Factor-1 in Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "Insulin-like Growth Factor-1 in Amyotrophic Lateral Sclerosis (ALS) Trial",
+      "sponsor": "Mayo Clinic",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 330,
+      "has_results": true,
+      "primary_completion_date": "2007-08",
+      "completion_date": "2007-12",
+      "last_update_post_date": "2013-02-15"
+    },
     "NCT00214110": {
       "brief_title": "Tamoxifen Therapy in Amyotrophic Lateral Sclerosis [ALS]",
       "completion_date": "2005-01",
@@ -6426,6 +6570,38 @@
       "sponsor": "Shionogi",
       "status": "COMPLETED",
       "title": "Phase 3 Study of MCI-186 for Treatment of Amyotrophic Lateral Sclerosis"
+    },
+    "NCT01709149": {
+      "brief_title": "Study of Safety, Tolerability & Efficacy of CK-2017357 in Amyotrophic Lateral Sclerosis (ALS)",
+      "official_title": "A Phase IIb, Multi-National, Double-Blind, Randomized, Placebo-Controlled Study to Evaluate the Safety, Tolerability and Efficacy of CK-2017357 in Patients With Amyotrophic Lateral Sclerosis (ALS) (BENEFIT-ALS)",
+      "title": "Study of Safety, Tolerability & Efficacy of CK-2017357 in Amyotrophic Lateral Sclerosis (ALS)",
+      "sponsor": "Cytokinetics",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 711,
+      "has_results": true,
+      "primary_completion_date": "2014-03",
+      "completion_date": "2014-03",
+      "last_update_post_date": "2020-03-31"
+    },
+    "NCT01753076": {
+      "brief_title": "Study of Ozanezumab (GSK1223249) Versus Placebo in the Treatment of Amyotrophic Lateral Sclerosis",
+      "official_title": "Study NOG112264, a Phase II Study of Ozanezumab (GSK1223249) Versus Placebo in the Treatment of Amyotrophic Lateral Sclerosis",
+      "title": "Study of Ozanezumab (GSK1223249) Versus Placebo in the Treatment of Amyotrophic Lateral Sclerosis",
+      "sponsor": "GlaxoSmithKline",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 304,
+      "has_results": true,
+      "primary_completion_date": "2015-01-22",
+      "completion_date": "2015-01-22",
+      "last_update_post_date": "2017-12-21"
     },
     "NCT01786603": {
       "brief_title": "Rasagiline in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
@@ -6716,6 +6892,22 @@
       "status": "COMPLETED",
       "title": "A Trial of Tocilizumab in ALS Subjects"
     },
+    "NCT02496767": {
+      "brief_title": "Ventilatory Investigation of Tirasemtiv and Assessment of Longitudinal Indices After Treatment for a Year",
+      "official_title": "A Phase 3, Multi-National, Double-Blind, Randomized, Placebo-Controlled, Stratified, Parallel Group, Study to Evaluate the Safety, Tolerability and Efficacy of Tirasemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "Ventilatory Investigation of Tirasemtiv and Assessment of Longitudinal Indices After Treatment for a Year",
+      "sponsor": "Cytokinetics",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "enrollment": 744,
+      "has_results": true,
+      "primary_completion_date": "2017-03-09",
+      "completion_date": "2017-09-27",
+      "last_update_post_date": "2020-09-09"
+    },
     "NCT02588677": {
       "brief_title": "Masitinib in Combination With Riluzole for the Treatment of Patients Suffering From Amyotrophic Lateral Sclerosis (ALS)",
       "completion_date": "2018-03",
@@ -6909,6 +7101,22 @@
       "sponsor": "Amylyx Pharmaceuticals Inc.",
       "status": "COMPLETED",
       "title": "AMX0035 in Patients With Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT03160898": {
+      "brief_title": "A Study to Evaluate Efficacy, Safety and Tolerability of CK-2127107 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "official_title": "A Phase 2, Multi-Center, Double-Blind, Randomized, Dose-Ranging, Placebo-Controlled Study to Evaluate the Efficacy, Safety and Tolerability of CK-2127107 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "A Study to Evaluate Efficacy, Safety and Tolerability of CK-2127107 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "sponsor": "Cytokinetics",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 458,
+      "has_results": true,
+      "primary_completion_date": "2019-03-07",
+      "completion_date": "2019-03-07",
+      "last_update_post_date": "2020-09-11"
     },
     "NCT03174938": {
       "brief_title": "The Swedish BioFINDER 2 Study",
@@ -8048,19 +8256,19 @@
     },
     "NCT04944784": {
       "brief_title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
-      "completion_date": "2023-07-18",
-      "enrollment": 489,
-      "has_results": true,
-      "last_update_post_date": "2024-12-05",
       "official_title": "A Phase 3, Multi-Center, Double-Blind, Randomized, Placebo-Controlled Trial to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "sponsor": "Cytokinetics",
+      "status": "TERMINATED",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE3"
       ],
+      "enrollment": 489,
+      "has_results": true,
       "primary_completion_date": "2023-07-18",
-      "sponsor": "Cytokinetics",
-      "status": "TERMINATED",
-      "title": "A Study to Evaluate the Efficacy and Safety of Reldesemtiv in Patients With Amyotrophic Lateral Sclerosis (ALS)"
+      "completion_date": "2023-07-18",
+      "last_update_post_date": "2024-12-05"
     },
     "NCT04952155": {
       "brief_title": "Low Dose IL-2 in the Treatment of Immune-associated ALS Syndrome",
@@ -8255,19 +8463,19 @@
     },
     "NCT05156320": {
       "brief_title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam",
-      "completion_date": "2024-12-18",
-      "enrollment": 188,
-      "has_results": false,
-      "last_update_post_date": "2026-01-22",
       "official_title": "Phase 3, Double-Blind, Placebo-Controlled Trial to Evaluate the Efficacy and Safety of Apitegromab (SRK-015) in Patients With Later-Onset Spinal Muscular Atrophy Receiving Background Nusinersen or Risdiplam Therapy",
+      "title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam",
+      "sponsor": "Scholar Rock, Inc.",
+      "status": "COMPLETED",
       "overall_status": "COMPLETED",
       "phases": [
         "PHASE3"
       ],
+      "enrollment": 188,
+      "has_results": false,
       "primary_completion_date": "2024-12-18",
-      "sponsor": "Scholar Rock, Inc.",
-      "status": "COMPLETED",
-      "title": "Efficacy and Safety of Apitegromab in Patients With Later-Onset Spinal Muscular Atrophy Treated With Nusinersen or Risdiplam"
+      "completion_date": "2024-12-18",
+      "last_update_post_date": "2026-01-22"
     },
     "NCT05163886": {
       "brief_title": "Study of Safety, Tolerability, and Biological Activity of LAM-002A in C9ORF72-Associated Amyotrophic Lateral Sclerosis",
@@ -8784,6 +8992,22 @@
       "status": "COMPLETED",
       "title": "HEALEY ALS Platform Trial - Regimen F ABBV-CLS-7262"
     },
+    "NCT05794139": {
+      "brief_title": "Safety and Efficacy of NMD670 in Ambulatory Adult Patients With Type 3 Spinal Muscular Atrophy",
+      "official_title": "A Phase 2, Randomised, Double-blind, Placebo-controlled, 2-way Crossover Study to Evaluate the Efficacy, Safety, and Tolerability of NMD670 in Ambulatory Adults With Type 3 Spinal Muscular Atrophy",
+      "title": "Safety and Efficacy of NMD670 in Ambulatory Adult Patients With Type 3 Spinal Muscular Atrophy",
+      "sponsor": "NMD Pharma A/S",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 52,
+      "has_results": false,
+      "primary_completion_date": "2026-05-11",
+      "completion_date": "2026-05-18",
+      "last_update_post_date": "2026-06-03"
+    },
     "NCT05842941": {
       "brief_title": "HEALEY ALS Platform Trial - Regimen G DNL343",
       "completion_date": "2024-10-29",
@@ -9219,6 +9443,22 @@
       "status": "TEMPORARILY_NOT_AVAILABLE",
       "title": "Intermediate Expanded Access Protocol CNMAu8.EAP04"
     },
+    "NCT06414954": {
+      "brief_title": "Safety and Efficacy of 3 Dose Levels of NMD670 in Adult Patients With Myasthenia Gravis",
+      "official_title": "A Phase 2b, Randomised, Double-Blind, Placebo-Controlled Study to Evaluate the Efficacy, Safety, and Tolerability of 3 Dose Levels of NMD670 Over 21 Days in Adult Patients With AChR/MuSK-Ab+ Myasthenia Gravis",
+      "title": "Safety and Efficacy of 3 Dose Levels of NMD670 in Adult Patients With Myasthenia Gravis",
+      "sponsor": "NMD Pharma A/S",
+      "status": "RECRUITING",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 84,
+      "has_results": false,
+      "primary_completion_date": "2026-12",
+      "completion_date": "2026-12",
+      "last_update_post_date": "2026-08-21"
+    },
     "NCT06419582": {
       "brief_title": "BHV-7000 Acute Treatment of Bipolar Mania",
       "completion_date": "2025-01-30",
@@ -9270,19 +9510,19 @@
     },
     "NCT06441682": {
       "brief_title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
-      "completion_date": "2026-08-12",
-      "enrollment": 60,
-      "has_results": false,
-      "last_update_post_date": "2026-09-15",
       "official_title": "A Phase 2a, Double-Blinded, Randomized, Placebo-Controlled, and Active-Treatment Extension Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of ARGX-119 in Participants With Amyotrophic Lateral Sclerosis",
+      "title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "sponsor": "argenx",
+      "status": "TERMINATED",
       "overall_status": "TERMINATED",
       "phases": [
         "PHASE2"
       ],
+      "enrollment": 60,
+      "has_results": false,
       "primary_completion_date": "2026-08-12",
-      "sponsor": "argenx",
-      "status": "TERMINATED",
-      "title": "A Safety and Efficacy Study of ARGX-119 in Adult Patients With Amyotrophic Lateral Sclerosis (ALS)"
+      "completion_date": "2026-08-12",
+      "last_update_post_date": "2026-09-15"
     },
     "NCT06453668": {
       "brief_title": "A Study of TCD601 (Siplizumab) in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients",
@@ -9299,6 +9539,22 @@
       "sponsor": "ITB-Med LLC",
       "status": "TERMINATED",
       "title": "A Study of TCD601 (Siplizumab) in Newly Diagnosed Adult Amyotrophic Lateral Sclerosis (ALS) Patients"
+    },
+    "NCT06482437": {
+      "brief_title": "Safety and Efficacy of NMD670 in Adult Patients With Type 1 and Type 2 Charcot-Marie-Tooth Disease",
+      "official_title": "A Phase 2a, Randomised, Double-Blind, Placebo-Controlled Study to Evaluate the Efficacy, Safety, and Tolerability of NMD670 Over 21 Days in Ambulatory Adult Patients With Type 1 and Type 2 Charcot-Marie-Tooth Disease",
+      "title": "Safety and Efficacy of NMD670 in Adult Patients With Type 1 and Type 2 Charcot-Marie-Tooth Disease",
+      "sponsor": "NMD Pharma A/S",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 81,
+      "has_results": false,
+      "primary_completion_date": "2025-10-28",
+      "completion_date": "2025-11-04",
+      "last_update_post_date": "2025-11-12"
     },
     "NCT06510816": {
       "brief_title": "A Study Investigating the Efficacy and Safety of Intravitreal (IVT) Injections of Vonaprument (Formerly ANX007) in Participants With Dry Age-Related Macular Degeneration (AMD) With Geographic Atrophy (GA)",
@@ -9958,6 +10214,22 @@
       "status": "RECRUITING",
       "title": "Study is to Assess the Safety and Tolerability of VTx-002 in Participants With ALS"
     },
+    "NCT07287982": {
+      "brief_title": "A Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of Intravenous Administration of ARGX-119 in Pediatric Participants Aged 5 to Less Than 18 Years With Spinal Muscular Atrophy",
+      "official_title": "A Phase 2 Double-Blinded, Randomized, Placebo-Controlled Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of Intravenous Administration of ARGX-119 in Pediatric Participants Aged 5 to Less Than 18 Years With Spinal Muscular Atrophy",
+      "title": "A Study to Assess the Safety, Tolerability, Efficacy, Pharmacokinetics, and Immunogenicity of Intravenous Administration of ARGX-119 in Pediatric Participants Aged 5 to Less Than 18 Years With Spinal Muscular Atrophy",
+      "sponsor": "argenx",
+      "status": "RECRUITING",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "enrollment": 60,
+      "has_results": false,
+      "primary_completion_date": "2029-05-28",
+      "completion_date": "2029-05-28",
+      "last_update_post_date": "2026-11-18"
+    },
     "NCT07290062": {
       "brief_title": "Safety and Pharmacodynamics of INS1202 Gene Therapy in Patients With Amyotrophic Lateral Sclerosis",
       "official_title": "A Phase 1, Multicenter, Open-label, Dose-Finding Study to Investigate the Safety and Pharmacodynamics of a Single Intrathecal Injection of INS1202 in Patients With Amyotrophic Lateral Sclerosis",
@@ -10429,6 +10701,18 @@
       "pubdate": "2000",
       "title": "CD147 is tightly associated with lactate transporters MCT1 and MCT4 and facilitates their cell surface expression."
     },
+    "11090982": {
+      "pmid": "11090982",
+      "title": "The expression of ion channel mRNAs in skeletal muscles from patients with myotonic muscular dystrophy.",
+      "first_author": "Kimura T",
+      "year": 2000,
+      "pubdate": "2000 Dec 08",
+      "journal": "Neurosci Lett",
+      "doi": "10.1016/s0304-3940(00)01598-6",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "11175792": {
       "first_author": "LaVaute T",
       "journal": "Nat Genet",
@@ -10506,6 +10790,18 @@
       "source": "ncbi_efetch_2026_12_12",
       "title": "PIP(2) activates KCNQ channels, and its hydrolysis underlies receptor-mediated inhibition of M currents.",
       "year": "2003"
+    },
+    "1271053": {
+      "pmid": "1271053",
+      "title": "Effects of denervation and colchicine treatment on the chloride conductance of rat skeletal muscle fibers.",
+      "first_author": "Camerino D",
+      "year": 1976,
+      "pubdate": "1976 May",
+      "journal": "J Neurobiol",
+      "doi": "10.1002/neu.480070305",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "12807386": {
       "doi": "10.1034/j.1600-0404.2003.00111.x",
@@ -10629,6 +10925,18 @@
       "journal": "Neurology",
       "pubdate": "2005 Dec 13",
       "title": "Tolerance of high-dose (3,000 mg/day) coenzyme Q10 in ALS."
+    },
+    "16478798": {
+      "pmid": "16478798",
+      "title": "Nuclear envelope dystrophies show a transcriptional fingerprint suggesting disruption of Rb-MyoD pathways in muscle regeneration.",
+      "first_author": "Bakay M",
+      "year": 2006,
+      "pubdate": "2006 Apr",
+      "journal": "Brain",
+      "doi": "10.1093/brain/awl023",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "16618812": {
       "pmid": "16618812",
@@ -10772,6 +11080,18 @@
       "journal": "Chem Biol",
       "pubdate": "2008 Oct 20",
       "title": "Covalent and noncovalent intermediates of an NAD utilizing enzyme, human CD38."
+    },
+    "19029516": {
+      "pmid": "19029516",
+      "title": "Subcutaneous IGF-1 is not beneficial in 2-year ALS trial.",
+      "first_author": "Sorenson EJ",
+      "year": 2008,
+      "pubdate": "2008 Nov 25",
+      "journal": "Neurology",
+      "doi": "10.1212/01.wnl.0000335970.78664.36",
+      "pmcid": "PMC2617770",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "19118816": {
       "doi": "10.1016/j.ajhg.2008.12.010",
@@ -11174,6 +11494,18 @@
       "pmcid": "PMC3582511",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
+    },
+    "23469062": {
+      "pmid": "23469062",
+      "title": "Mitochondrial network genes in the skeletal muscle of amyotrophic lateral sclerosis patients.",
+      "first_author": "Bernardini C",
+      "year": 2013,
+      "pubdate": "2013",
+      "journal": "PLoS One",
+      "doi": "10.1371/journal.pone.0057739",
+      "pmcid": "PMC3585165",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "23524983": {
       "doi": "10.1038/nchembio.1223",
@@ -11645,6 +11977,18 @@
       "pubdate": "2016 May",
       "title": "The heat shock response plays an important role in TDP-43 clearance: evidence for dysfunction in amyotrophic lateral sclerosis."
     },
+    "26982815": {
+      "pmid": "26982815",
+      "title": "A randomized, placebo-controlled, double-blind phase IIb trial evaluating the safety and efficacy of tirasemtiv in patients with amyotrophic lateral sclerosis.",
+      "first_author": "Shefner JM",
+      "year": 2016,
+      "pubdate": "2016",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.3109/21678421.2016.1148169",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "26988030": {
       "first_author": "Ono Y",
       "journal": "Sci Rep",
@@ -11823,6 +12167,18 @@
       "journal": "Br J Pharmacol",
       "pubdate": "2017 Apr",
       "title": "Pharmacological inhibition of complement C5a-C5a(1) receptor signalling ameliorates disease pathology in the hSOD1(G93A) mouse model of amyotrophic lateral sclerosis."
+    },
+    "28139349": {
+      "pmid": "28139349",
+      "title": "Safety and efficacy of ozanezumab in patients with amyotrophic lateral sclerosis: a randomised, double-blind, placebo-controlled, phase 2 trial.",
+      "first_author": "Meininger V",
+      "year": 2017,
+      "pubdate": "2017 Mar",
+      "journal": "Lancet Neurol",
+      "doi": "10.1016/S1474-4422(16)30399-4",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "28280971": {
       "first_author": "Tolcher AW",
@@ -12534,6 +12890,18 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2103"
     },
+    "31081694": {
+      "pmid": "31081694",
+      "title": "A phase III trial of tirasemtiv as a potential treatment for amyotrophic lateral sclerosis.",
+      "first_author": "Shefner JM",
+      "year": 2019,
+      "pubdate": "2019",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.1080/21678421.2019.1612922",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "31104773": {
       "pmid": "31104773",
       "title": "A Recurrent Missense Variant in AP2M1 Impairs Clathrin-Mediated Endocytosis and Causes Developmental and Epileptic Encephalopathy.",
@@ -13077,6 +13445,18 @@
       "journal": "Cancer Chemother Pharmacol",
       "pubdate": "2020 Nov",
       "title": "A preliminary assessment of oral monepantel's tolerability and pharmacokinetics in individuals with treatment-refractory solid tumors."
+    },
+    "32969758": {
+      "pmid": "32969758",
+      "title": "A Phase 2, Double-Blind, Randomized, Dose-Ranging Trial Of Reldesemtiv In Patients With ALS.",
+      "first_author": "Shefner JM",
+      "year": 2021,
+      "pubdate": "2021 May",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.1080/21678421.2020.1822410",
+      "pmcid": "PMC8117790",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "32973290": {
       "doi": "10.1038/s41598-020-72723-y",
@@ -14914,6 +15294,18 @@
       "pubdate": "2024 Dec",
       "title": "Stabilization of the retromer complex: Analysis of novel binding sites of bis-1,3-phenyl guanylhydrazone 2a to the VPS29/VPS35 interface."
     },
+    "38507469": {
+      "pmid": "38507469",
+      "title": "The ClC-1 chloride channel inhibitor NMD670 improves skeletal muscle function in rat models and patients with myasthenia gravis.",
+      "first_author": "Skov M",
+      "year": 2024,
+      "pubdate": "2024 Mar 20",
+      "journal": "Sci Transl Med",
+      "doi": "10.1126/scitranslmed.adk9109",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "38511649": {
       "first_author": "Craig RA 2nd",
       "journal": "J Med Chem",
@@ -14921,10 +15313,16 @@
       "title": "Discovery of DNL343: A Potent, Selective, and Brain-Penetrant eIF2B Activator Designed for the Treatment of Neurodegenerative Diseases."
     },
     "38521060": {
+      "pmid": "38521060",
+      "title": "Single-cell dissection of the human motor and prefrontal cortices in ALS and FTLD.",
       "first_author": "Pineda SS",
-      "journal": "Cell",
+      "year": 2024,
       "pubdate": "2024 Apr 11",
-      "title": "Single-cell dissection of the human motor and prefrontal cortices in ALS and FTLD."
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2024.02.031",
+      "pmcid": "PMC11086986",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "38522068": {
       "first_author": "Ma M",
@@ -15125,6 +15523,18 @@
       "journal": "Brain Res",
       "pubdate": "2024 Nov 1",
       "title": "A novel selective NLRP3 inhibitor shows disease-modifying potential in animal models of Parkinson's disease."
+    },
+    "39079071": {
+      "pmid": "39079071",
+      "title": "Genetic Associations With an Amyotrophic Lateral Sclerosis Reversal Phenotype.",
+      "first_author": "Crayle JI",
+      "year": 2024,
+      "pubdate": "2024 Aug 27",
+      "journal": "Neurology",
+      "doi": "10.1212/WNL.0000000000209696",
+      "pmcid": "PMC11286288",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "39097602": {
       "first_author": "Lehmann J",
@@ -15417,6 +15827,18 @@
       "pubdate": "2024 Dec 1",
       "title": "The ALS-associated co-chaperone DNAJC7 mediates neuroprotection against proteotoxic stress by modulating HSF1 activity."
     },
+    "39651850": {
+      "pmid": "39651850",
+      "title": "Safety, Pharmacokinetics, and Pharmacodynamics of a First-in-Class ClC-1 Inhibitor to Enhance Muscle Excitability: Phase I Randomized Controlled Trial.",
+      "first_author": "Ruijs TQ",
+      "year": 2025,
+      "pubdate": "2025 Mar",
+      "journal": "Clin Pharmacol Ther",
+      "doi": "10.1002/cpt.3516",
+      "pmcid": "PMC11835425",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "39657122": {
       "doi": "10.1093/nar/gkae1128",
       "first_author": "Buniello A",
@@ -15638,10 +16060,16 @@
       "title": "2024 VCP International Conference: Exploring multi-disciplinary approaches from basic science of valosin containing protein, an AAA+ ATPase protein, to the therapeutic advancement for VCP-associated multisystem proteinopathy."
     },
     "40044663": {
+      "pmid": "40044663",
+      "title": "Phosphorylated tau 181 and 217 are elevated in serum and muscle of patients with amyotrophic lateral sclerosis.",
       "first_author": "Abu-Rumeileh S",
+      "year": 2025,
+      "pubdate": "2025 Mar 05",
       "journal": "Nat Commun",
-      "pubdate": "2025 Mar 5",
-      "title": "Phosphorylated tau 181 and 217 are elevated in serum and muscle of patients with amyotrophic lateral sclerosis."
+      "doi": "10.1038/s41467-025-57144-7",
+      "pmcid": "PMC11882981",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "40050409": {
       "first_author": "de Santiago PR",
@@ -16141,6 +16569,18 @@
       "pubdate": "2025 Sep",
       "title": "Dual-vector rAAVrh8 gene therapy for GM2 gangliosidosis: a phase 1/2 trial."
     },
+    "40818473": {
+      "pmid": "40818473",
+      "title": "Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial.",
+      "first_author": "Crawford TO",
+      "year": 2025,
+      "pubdate": "2025 Sep",
+      "journal": "Lancet Neurol",
+      "doi": "10.1016/S1474-4422(25)00225-X",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
+    },
     "40824324": {
       "doi": "10.1007/s12017-025-08871-z",
       "first_author": "Jagaraj CJ",
@@ -16259,6 +16699,18 @@
       "journal": "iScience",
       "pubdate": "2025 Sep 19",
       "title": "Functional variants of CFAP410 affect the DNA damage response leading to motor neuron degeneration - Implications for ALS."
+    },
+    "40944442": {
+      "pmid": "40944442",
+      "title": "Examining IGFBP7 as a potential therapeutic target in people with ALS.",
+      "first_author": "Brown A",
+      "year": 2026,
+      "pubdate": "2026 May",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "doi": "10.1080/21678421.2025.2559441",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "40946250": {
       "first_author": "Zhu J",
@@ -17255,6 +17707,18 @@
       "journal": "Lancet",
       "pubdate": "2026 May 23",
       "title": "Safety and efficacy of astegolimab for COPD with frequent exacerbations regardless of baseline blood eosinophil counts (ALIENTO and ARNASA): randomised, double-blind, placebo-controlled, phase 2b and 3 trials."
+    },
+    "42153453": {
+      "pmid": "42153453",
+      "title": "First-in-Human Dose Selection and Safety, Tolerability, Pharmacokinetics, and Immunogenicity of the Muscle-Specific Kinase Agonist Adimanebart (ARGX-119).",
+      "first_author": "Bragt TV",
+      "year": 2026,
+      "pubdate": "2026 May",
+      "journal": "J Clin Pharmacol",
+      "doi": "10.1002/jcph.70208",
+      "pmcid": "PMC13185087",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2126"
     },
     "42156967": {
       "first_author": "Lundbäck T",
@@ -18737,5 +19201,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.12.5"
+  "schema_version": "2.12.6"
 }

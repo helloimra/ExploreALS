@@ -121,7 +121,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Unmodified IT Fab PK", "Clears ~4x/day (<0.001 nM Day 28)"),
         ],
         "proves_bullets": [
-            ("Focal Spinal Niche & Intrinsic Microglial Rise", "Cervical anterior-horn Visium spots elevate C1QA/B/C (+1.49 to +2.37 log2FC), corroborated by donor-level Barretto lumbar microglia snRNA surviving PMI adjustment (C1QB p=0.0032, C1QC p=0.0045)."),
+            ("Focal Spinal Niche & Intrinsic Microglial Rise", "Cervical anterior-horn Visium spots elevate C1QA/B/C (+1.49 to +2.37 log2FC), paired with unstratified Barretto lumbar microglia snRNA (n=20 LSC; C1QB q=0.072, C1QC q=0.072). However, Barretto LSC shares SD004/16 (Edinburgh) and NEUDM397JGD (NYGC) under bank and ~3x median PMI confounding, quarantining independent replication credit."),
             ("C3-Independent Neuronal RNP Uptake Mechanism", "Scott-Hewitt 2024 (PMID:38942014) proved C1q undergoes collagen-stalk-dependent neuronal endocytosis into RNP/polysomes independently of C3, separating CNS C1q from failed systemic C3/C5 trials."),
         ],
         "disproves_bullets": [
@@ -146,7 +146,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Multi-Omic CNS Depletion & Clean Window #1", "Human ALS/FTD shows GC-adjusted oligodendrocyte (-0.745), cervical cord (-0.293), C9-FTD homogenate protein (-0.447, FDR=0.018), and OPC snATAC loss (-0.270), paired with Pass-Clean Intron-9 Window #1."),
         ],
         "disproves_bullets": [
-            ("Isoform-Blind Proteomics & Unmapped Cis-Elements", "C9-FTD synaptosomal DIA misses multiplicity (FDR=0.224), DIA peptides cannot separate DNAJB2a from DNAJB2b, and candidate hnRNP A1/PTBP1 silencer motifs in Intron 9 await wet-lab confirmation."),
+            ("Isoform-Blind Proteomics & Unmapped Cis-Elements", "C9-FTD synaptosomal DIA misses multiplicity (FDR=0.224), DIA peptides cannot separate DNAJB2a from DNAJB2b, and candidate hnRNP A1/PTBP1 silencer motifs in Intron 9 await wet-lab confirmation. Pineda 2024 BA4 oligodendrocytes also show a UMI/nucleus drop (p=0.0219) anti-correlated with SoupScore (rho=-0.8369), requiring UMI and soup adjustment on BA4 oligo hits."),
             ("ER-Prenylated DNAJB2b 3'-UTR Safety Hazard", "Internal Intron-9 windows sit inside the mature 3'-UTR of ERAD-essential DNAJB2b mRNA, risking unintended ER stress if shifted or destabilized."),
         ],
         "next_short": "Quantify spinal cord DNAJB2a/2b precursor ratios by targeted PRM/ddPCR and benchmark CpG-free ssAAV-DNAJB2a against Intron-9 Window #1 with BiP/CHOP ER-stress counter-screens.",
@@ -334,11 +334,11 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "proves_bullets": [
             ("Multi-Cohort Translational & Protein Depletion", "Severe Brown Ribo-seq loss (-1.374; PMID:35197628) replicates in Kozareva iNeurons (-0.468, adj. p=0.020) and Miedema FTLD-TDP-C cortex (-0.360, q=3.02e-8), alongside uniform Dargan whole-cell RNA depletion (Soma -0.787, Neurite -0.685)."),
-            ("Spinal Ventral-Horn Spatial & Bulk Cord Loss", "NYGC lumbar ventral-horn Visium (-0.719, q=0.0083; neuron-adjusted -0.345, p=0.018) and bulk spinal OLS (-0.128, adj. p=0.0022) confirm human cord depletion, with zero chemical-SSO patents."),
+            ("Spinal Ventral-Horn Spatial & Bulk Cord Loss", "Barretto lumbar ventral-horn Visium (-0.719, q=0.0083; neuron-adjusted -0.345, p=0.018) and NYGC bulk spinal OLS (-0.128, adj. p=0.0022) confirm human cord depletion, with zero chemical-SSO patents."),
         ],
         "disproves_bullets": [
             ("Reciprocal CYFIP1 Buffering & DEE65 Dosage Bounds", "Paralog CYFIP1 rises reciprocally across iNeurons (+0.929), FTLD-TDP cortex (+0.264), and C9-FTD homogenates (+0.274), leaving functional non-redundancy and DEE65 gain-of-function dosage limits untested."),
-            ("Modest Steady-State Splicing & Bulk Proteome Nulls", "Unblocked Brown MAJIQ shows modest Intron-19 retention (dPSI +0.078), while Munich BA6 premotor bulk (p=0.619), Spillman C9-FTD DIA (p=0.11-0.76), and Trautwig CSF (0% detected) are null."),
+            ("Modest Steady-State Splicing & Bulk Proteome Nulls", "Unblocked Brown MAJIQ shows modest Intron-19 retention (dPSI +0.078), while Munich BA6 bulk (p=0.619), Spillman C9-FTD DIA (p=0.11-0.76), and Trautwig CSF (0%) are null. Unstratified Barretto GSE330130 microglia is quarantined for bank and ~3x median PMI confounding (SD004/16 and NEUDM397JGD overlaps). Dargan 2025 PXD054548 (PMID:40737092) also quarantines 6/6 HNRNPA1-Neurite-KD proteomics runs for Boyden leakage (FUS-Soma-KD_5 4,437 proteins), distinct from CYFIP2 GSE299341 RNA loss."),
         ],
         "next_short": "Map NMD-inhibited Intron-19 cryptic coordinates by Oxford Nanopore sequencing in TDP-43-KD human iPSC-MNs and test isoform rescue holding STMN2/UNC13A constant against CYFIP1 paralog buffering.",
     },
@@ -360,7 +360,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "disproves_bullets": [
             ("Microgliosis Confounding & C9-Negative Attenuation", "C9orf72-negative sporadic ALS cord attenuates to adj. p=0.091 while TDP-43-negative SOD1 cord rises raw (+0.363), showing bulk mRNA tracks microgliosis without proving 2'3'-cGAMP synthesis; IFI16 stays elevated."),
             ("Pocket Divergence, Assay-Stratified SAR & Medchem Bounds", "Four of 15 human-mouse pocket residues diverge (PMID:40121343), VENT-03 and XL-3156 fail CNS medchem, and Cpd 36 (32 nM biochemical vs 60 nM THP-1; PMID:39691514) carries a PAINS alert with zero brain Kp,uu. Assay-stratified SAR aligns G140 (14 nM) with G150 (10.2 nM, 1.37x enzymatic ratio; PMID:31113940) and Lilly WO2024137752A1 (2-8 nM, 0 THP-1 IC50s; editorial Patent Highlight PMID:39291029). Modeled dosing requires <=1-2 nM potency and CYP1A2 Ki,u >20 uM for riluzole."),
-            ("Species-Divergent HDAC6 Crosstalk, Paralog Bounds & Clinical Comparators", "Zeng 2025 (PMID:39747662) showed HDAC6 restrains cGAS via mouse TRIM56 K110, whereas human T110 is non-acetylatable, leaving human glial polarity unproven despite spinal enrichment (Yadav 2023, PMID:36731429). Separately, Bax/Bak loss preserves TDP-43 cytokines (PMID:33031745). Clinical tracking adds Phase 1b IMSB301 (NCT07364513, recruiting as of Dec 2026; Jan 2026 update, 0 CSF endpoints), KU Leuven/IOCB WO2026175940A1, and PPIA-vs-PPIF bounds (Warne 2016, PMID:26679998)."),
+            ("Species-Divergent HDAC6 Crosstalk, Paralog Bounds & Clinical Comparators", "Zeng 2025 (PMID:39747662) showed HDAC6 restrains cGAS via mouse TRIM56 K110, whereas human T110 is non-acetylatable, leaving human glial polarity unproven despite spinal enrichment (Yadav 2023, PMID:36731429). In Yadav 2023, pooled MNs carry 30.96% microglial AIF1 soup (CD74 58.83, HLA-DRA 35.59 vs CHAT 6.17 CPM), reinforcing glial attribution. Separately, Bax/Bak loss preserves TDP-43 cytokines (PMID:33031745). Clinical tracking adds Phase 1b IMSB301 (NCT07364513, recruiting as of Dec 2026; Jan 2026 update, 0 CSF endpoints), KU Leuven/IOCB WO2026175940A1, and PPIA-vs-PPIF bounds (Warne 2016, PMID:26679998)."),
         ],
         "next_short": "Measure endogenous 2'3'-cGAMP by LC-MS/MS in C9-negative sALS cords and compare human-active cGAS inhibition against IFI16 knockdown on neuronal TBK1-PSMB8 TDP-43 turnover and NHP Kp,uu >= 0.30.",
     },

@@ -1,0 +1,451 @@
+{
+  "_meta": {
+    "script": "36b_v2126_donor_overlap_qc_and_target_a_eval.py",
+    "generated_utc": "2026-12-15T08:07:55Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_v2126_present": true,
+      "all_required_v2126_pmids_locked": true,
+      "all_required_v2126_ncts_locked": true,
+      "clinical_trials_ledger_bijection": true,
+      "cohort_overlap_map_19_clusters_barretto_synced": true,
+      "sanitization_selftest_clean": true,
+      "tier_a_datasets_sha256_opened": true
+    },
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-035",
+  "release_tag": "v2.12.6",
+  "generated_utc": "2026-12-15T08:07:55Z",
+  "controls_passed": true,
+  "controls_summary": {
+    "citation_lock_v2126_present": true,
+    "all_required_v2126_pmids_locked": true,
+    "all_required_v2126_ncts_locked": true,
+    "clinical_trials_ledger_bijection": true,
+    "cohort_overlap_map_19_clusters_barretto_synced": true,
+    "sanitization_selftest_clean": true,
+    "tier_a_datasets_sha256_opened": true
+  },
+  "published_benchmark_passed": true,
+  "published_benchmark_summary": {
+    "yadav_pooled_mn_soup_and_all12_pericytes_verified": true,
+    "edinburgh_SD004_16_and_nygc_NEUDM397JGD_and_hc3_firewalls_verified": true,
+    "argx119_reALiSe_NCT06441682_terminated": true,
+    "courage_als_NCT04944784_terminated_with_results": true,
+    "sapphire_NCT05156320_completed": true
+  },
+  "citation_and_registry_audit": {
+    "lock_schema_version": "2.12.6",
+    "total_pmids": 1091,
+    "total_dois": 961,
+    "total_ncts": 267,
+    "clinical_trials_ledger_rows": 267,
+    "cohort_overlap_clusters": 19,
+    "v2126_new_pmids": [
+      "1271053",
+      "11090982",
+      "16478798",
+      "19029516",
+      "23469062",
+      "26982815",
+      "28139349",
+      "31081694",
+      "32969758",
+      "38507469",
+      "39079071",
+      "39651850",
+      "40818473",
+      "40944442",
+      "42153453"
+    ],
+    "v2126_required_ncts_status": {
+      "NCT07287982": {
+        "overall_status": "RECRUITING",
+        "enrollment": 60,
+        "has_results": false,
+        "sponsor": "argenx"
+      },
+      "NCT05794139": {
+        "overall_status": "COMPLETED",
+        "enrollment": 52,
+        "has_results": false,
+        "sponsor": "NMD Pharma A/S"
+      },
+      "NCT06482437": {
+        "overall_status": "COMPLETED",
+        "enrollment": 81,
+        "has_results": false,
+        "sponsor": "NMD Pharma A/S"
+      },
+      "NCT06414954": {
+        "overall_status": "RECRUITING",
+        "enrollment": 84,
+        "has_results": false,
+        "sponsor": "NMD Pharma A/S"
+      },
+      "NCT03160898": {
+        "overall_status": "COMPLETED",
+        "enrollment": 458,
+        "has_results": true,
+        "sponsor": "Cytokinetics"
+      },
+      "NCT01709149": {
+        "overall_status": "COMPLETED",
+        "enrollment": 711,
+        "has_results": true,
+        "sponsor": "Cytokinetics"
+      },
+      "NCT02496767": {
+        "overall_status": "COMPLETED",
+        "enrollment": 744,
+        "has_results": true,
+        "sponsor": "Cytokinetics"
+      },
+      "NCT01753076": {
+        "overall_status": "COMPLETED",
+        "enrollment": 304,
+        "has_results": true,
+        "sponsor": "GlaxoSmithKline"
+      },
+      "NCT00035815": {
+        "overall_status": "COMPLETED",
+        "enrollment": 330,
+        "has_results": true,
+        "sponsor": "Mayo Clinic"
+      },
+      "NCT06441682": {
+        "overall_status": "TERMINATED",
+        "enrollment": 60,
+        "has_results": false,
+        "sponsor": "argenx"
+      },
+      "NCT05156320": {
+        "overall_status": "COMPLETED",
+        "enrollment": 188,
+        "has_results": false,
+        "sponsor": "Scholar Rock, Inc."
+      },
+      "NCT04944784": {
+        "overall_status": "TERMINATED",
+        "enrollment": 489,
+        "has_results": true,
+        "sponsor": "Cytokinetics"
+      }
+    }
+  },
+  "tier_a_yadav_2023_verification": {
+    "dataset_id": "DS_GSE190442_YADAV",
+    "sha256_verified": true,
+    "counts_sha256": "b07965c72c97f8388ae0356bd059db89d37a0382bac854bd820ce0ceabe20ed3",
+    "meta_sha256": "82ecd6fef6ab3067eec2586a9c343cf60955b8f0f3a1fde36119f7b52969c3b2",
+    "n_nuclei": 55289,
+    "n_lineages": 12,
+    "motoneurons_n": 1331,
+    "pericytes_n": 145,
+    "pooled_mn_microglial_soup_firewall": {
+      "mn_AIF1_cpm": 10.53,
+      "microglia_AIF1_cpm": 34.01,
+      "mn_to_microglia_AIF1_pct": 30.96,
+      "mn_CD74_cpm": 58.83,
+      "mn_HLA_DRA_cpm": 35.59,
+      "mn_CHAT_cpm": 6.17
+    },
+    "igfbp7_all12_umi_share_pct": {
+      "Astrocytes": 47.47,
+      "Endothelial": 17.03,
+      "Meninges": 15.77,
+      "Pericytes": 4.05,
+      "Motoneurons": 1.09,
+      "core_astro_endo_meninges_pct": 80.27,
+      "incl_pericytes_pct": 84.32
+    },
+    "igfbp7_all11_non_mn_umi_share_pct": {
+      "Astrocytes": 47.99,
+      "Endothelial": 17.22,
+      "Meninges": 15.94,
+      "Pericytes": 4.1,
+      "core_plus_pericytes_pct": 85.25
+    },
+    "slc16a1_baseline_calibration": {
+      "oligo_cpm": 25.86,
+      "endo_cpm": 97.88,
+      "endo_to_oligo_per_cell_ratio": 3.79,
+      "oligo_tissue_umi_share_pct": 56.49,
+      "endo_tissue_umi_share_pct": 4.58
+    }
+  },
+  "tier_a_edinburgh_and_nygc_verification": {
+    "edinburgh_ds_id": "DS_EDIN_PB",
+    "edinburgh_meta_sha256": "9d7454359387ee4e120a20cc709abf47fbfafd100c486ffb476903030c32845e",
+    "edinburgh_SD004_16_verified": true,
+    "edinburgh_SD004_16_library": "CGND-HRA-02749_BA44",
+    "nygc_ds_ids": [
+      "DS001_META",
+      "DS001_FEAT",
+      "DS001_COUNTS"
+    ],
+    "nygc_meta_sha256": "c05a4864b37c1a2f0963a6a8ebc321212f243b7136b50d9e604ff11c7583b238",
+    "nygc_feat_sha256": "c9e3dfba8ed6eaf418aa1075d2bc6c314300c48e1bd77bd08c6d0d2b9f52df13",
+    "nygc_counts_sha256": "458e332c859832f586676a0502357191b6dc39404ae298ab0299f3420282b805",
+    "nygc_NEUDM397JGD_verified": true,
+    "nygc_NEUDM397JGD_library_count": 7,
+    "nygc_spinal_hc3_firewalls": {
+      "Spinal_Cord_Cervical": {
+        "n_donors": 195,
+        "n_als_tdp": 154,
+        "n_ctrl": 41,
+        "STMN2_base_hc3": {
+          "n": 193,
+          "df_resid": 187,
+          "beta": -0.3183,
+          "se_hc3": 0.2883,
+          "t_hc3": -1.104,
+          "p_hc3": 0.271
+        },
+        "STMN2_plus_AHS_hc3": {
+          "n": 193,
+          "df_resid": 184,
+          "beta": -0.4182,
+          "se_hc3": 0.0986,
+          "t_hc3": -4.242,
+          "p_hc3": 3.512e-05
+        },
+        "BSG_plus_AHS_hc3": {
+          "n": 193,
+          "df_resid": 184,
+          "beta": -0.1856,
+          "se_hc3": 0.0731,
+          "t_hc3": -2.538,
+          "p_hc3": 0.01199
+        },
+        "BSG_plus_AHS_CLDN5_only_hc3": {
+          "n": 193,
+          "df_resid": 183,
+          "beta": -0.0451,
+          "se_hc3": 0.0517,
+          "t_hc3": -0.873,
+          "p_hc3": 0.3836
+        },
+        "BSG_plus_AHS_PLP1_only_hc3": {
+          "n": 193,
+          "df_resid": 183,
+          "beta": -0.2354,
+          "se_hc3": 0.0733,
+          "t_hc3": -3.21,
+          "p_hc3": 0.001569
+        },
+        "CLDN5_base_hc3": {
+          "n": 193,
+          "df_resid": 187,
+          "beta": -0.8891,
+          "se_hc3": 0.192,
+          "t_hc3": -4.631,
+          "p_hc3": 6.809e-06
+        },
+        "COL1A2_base_hc3": {
+          "n": 193,
+          "df_resid": 187,
+          "beta": 0.33,
+          "se_hc3": 0.1995,
+          "t_hc3": 1.655,
+          "p_hc3": 0.0997
+        },
+        "IGFBP7_base_hc3": {
+          "n": 193,
+          "df_resid": 187,
+          "beta": 0.6269,
+          "se_hc3": 0.0952,
+          "t_hc3": 6.583,
+          "p_hc3": 4.513e-10
+        },
+        "IGFBP7_plus_CLDN5_hc3": {
+          "n": 193,
+          "df_resid": 186,
+          "beta": 0.7831,
+          "se_hc3": 0.0883,
+          "t_hc3": 8.863,
+          "p_hc3": 6.242e-16
+        },
+        "IGFBP7_plus_AllGV_hc3": {
+          "n": 193,
+          "df_resid": 181,
+          "beta": 0.4483,
+          "se_hc3": 0.1012,
+          "t_hc3": 4.431,
+          "p_hc3": 1.623e-05
+        },
+        "pearson_r_IGFBP7_COL1A2": 0.4627
+      },
+      "Spinal_Cord_Lumbar": {
+        "n_donors": 180,
+        "n_als_tdp": 137,
+        "n_ctrl": 43,
+        "STMN2_base_hc3": {
+          "n": 177,
+          "df_resid": 171,
+          "beta": -0.0226,
+          "se_hc3": 0.3125,
+          "t_hc3": -0.072,
+          "p_hc3": 0.9425
+        },
+        "STMN2_plus_AHS_hc3": {
+          "n": 177,
+          "df_resid": 168,
+          "beta": -0.6424,
+          "se_hc3": 0.1077,
+          "t_hc3": -5.965,
+          "p_hc3": 1.404e-08
+        },
+        "BSG_plus_AHS_hc3": {
+          "n": 177,
+          "df_resid": 168,
+          "beta": -0.1215,
+          "se_hc3": 0.0851,
+          "t_hc3": -1.428,
+          "p_hc3": 0.1552
+        },
+        "BSG_plus_AHS_CLDN5_only_hc3": {
+          "n": 177,
+          "df_resid": 167,
+          "beta": -0.0024,
+          "se_hc3": 0.066,
+          "t_hc3": -0.037,
+          "p_hc3": 0.9709
+        },
+        "BSG_plus_AHS_PLP1_only_hc3": {
+          "n": 177,
+          "df_resid": 167,
+          "beta": -0.2006,
+          "se_hc3": 0.0838,
+          "t_hc3": -2.393,
+          "p_hc3": 0.01781
+        },
+        "CLDN5_base_hc3": {
+          "n": 177,
+          "df_resid": 171,
+          "beta": -0.7452,
+          "se_hc3": 0.1966,
+          "t_hc3": -3.791,
+          "p_hc3": 0.000208
+        },
+        "COL1A2_base_hc3": {
+          "n": 177,
+          "df_resid": 171,
+          "beta": 0.7634,
+          "se_hc3": 0.1998,
+          "t_hc3": 3.82,
+          "p_hc3": 0.0001865
+        },
+        "IGFBP7_base_hc3": {
+          "n": 177,
+          "df_resid": 171,
+          "beta": 0.5549,
+          "se_hc3": 0.1064,
+          "t_hc3": 5.212,
+          "p_hc3": 5.323e-07
+        },
+        "IGFBP7_plus_CLDN5_hc3": {
+          "n": 177,
+          "df_resid": 170,
+          "beta": 0.7206,
+          "se_hc3": 0.0945,
+          "t_hc3": 7.622,
+          "p_hc3": 1.68e-12
+        },
+        "IGFBP7_plus_AllGV_hc3": {
+          "n": 177,
+          "df_resid": 165,
+          "beta": 0.2838,
+          "se_hc3": 0.0937,
+          "t_hc3": 3.029,
+          "p_hc3": 0.002847
+        },
+        "pearson_r_IGFBP7_COL1A2": 0.6031
+      }
+    }
+  },
+  "optional_local_expansion_verification": {
+    "barretto_gse330130_lsc_local": {
+      "status": "VERIFIED_LOCAL",
+      "n_unique_donors": 20,
+      "n_als": 11,
+      "n_ctrl": 9,
+      "als_neu_count": 10,
+      "ctrl_ny7_count": 7,
+      "ctrl_neu_count": 2,
+      "SD004_16_present": true,
+      "SD004_16_pmi_h": 93.0,
+      "NEUDM397JGD_present": true,
+      "NEUDM397JGD_pmi_h": 6.0,
+      "ny7_ctrl_pmi_range_h": [
+        21.0,
+        56.0
+      ],
+      "neu_als_pmi_range_h": [
+        6.0,
+        22.0
+      ],
+      "neu_ctrl_pmi_values_h": [
+        8.0,
+        20.0
+      ]
+    }
+  },
+  "published_primary_paper_metrics": {
+    "peripheral_un_arrested_als_trial_graveyard_0_of_5_programs_7_rcts": {
+      "ARGX_119_ReALiSe_NCT06441682": "TERMINATED at N=60 ACTUAL for interim futility (van Bragt 2026 PMID:42153453 FIH, MABEL dosing without MuSK-dimerization PD marker; active non-ALS SMA Sparkle NCT07287982 & CMS NCT06436742)",
+      "reldesemtiv_FORTITUDE_COURAGE": "FORTITUDE-ALS NCT03160898 PMID:32969758 missed primary SVC; COURAGE-ALS NCT04944784 (CT.gov N=489 ACTUAL, hasResults=True; JAMA Neurol PMID:40126464 n=486 randomized) TERMINATED futility (nominal ALSFRS-R -1.1 pts P=0.04 favoring placebo, CAFS P=0.11)",
+      "tirasemtiv_BENEFIT_VITALITY": "BENEFIT-ALS NCT01709149 PMID:26982815 (n=711/596) missed ALSFRS-R p=0.114; VITALITY-ALS NCT02496767 PMID:31081694 (linked published erratum; n=744/565) failed SVC/ALSFRS-R with 34.2% vs 12.2% discontinuations",
+      "ozanezumab_NCT01753076": "PMID:28139349 Lancet Neurol 2017 (CT.gov N=304 enrolled; paper n=303 randomized/treated) failed primary joint-rank ALSFRS-R/survival",
+      "sc_rhIGF1_NCT00035815": "Sorenson 2008 Neurology PMID:19029516 (n=330) negative 2-yr Phase 3 resolving earlier discordant Phase 3 pair"
+    },
+    "post_arrest_sma_comparator": {
+      "SAPPHIRE_apitegromab_NCT05156320_PMID40818473": "Nonambulatory SMA Type 2/3 (N=188 total; n=156 pediatric age 2-12 primary pooled 10+20 mg/kg on >=6-10 mo SMN therapy): +1.8 HFMSE (+0.6 vs -1.2 placebo, p=0.019; 10 mg/kg alone +2.2, p=0.0121; 20 mg/kg alone +1.4, p=0.11 NS; n=32 age 13-21 exploratory)"
+    },
+    "nmd670_non_als_scope_and_denervation_physics": {
+      "ctgov_als_trials_count": 0,
+      "non_als_trials": [
+        "NCT05794139 (SYNAPSE-SMA COMPLETED N=52)",
+        "NCT06482437 (SYNAPSE-CMT COMPLETED N=81)",
+        "NCT06414954 (SYNAPSE-MG RECRUITING N=84)"
+      ],
+      "Skov_2024_PMID38507469": "ClC-1 inhibitor MG proof-of-concept in intact-axon postsynaptic transmission failure",
+      "Ruijs_2025_PMID39651850": "Reversible on-target myotonia at supratherapeutic 1,200-1,600 mg single doses vs clinical MAD 200-600 mg QD / 400 mg BID",
+      "Camerino_Bryant_1976_PMID1271053": "Rat EDL surgical denervation (15-18 d) collapses resting skeletal-muscle Cl- conductance by 81.4% (3,196 to 596 umho/cm2; leftward excitability/myotonia shift risk extrapolated to actively denervating human ALS muscle)",
+      "Kimura_2000_PMID11090982": "Human ALS/DM1/polymyositis skeletal-muscle semiquantitative RT-PCR CLCN1 mRNA null"
+    },
+    "igfbp7_living_watch": {
+      "Crayle_Bedlack_2024_PMID39079071": "PCA-EUR n=22 ALS reversals vs n=243 controls (OR=12.0, 95% CI 4.1-34.6; 0/3 PMA among rs4242007 CC homozygotes); unreplicated tiny discovery n=22",
+      "Brown_2026_PMID40944442": "ALS blood IGFBP7 protein plus spinal-cord and iPSC-MN IGFBP7 mRNA elevation alongside IGFBP7-AS1 ALS-resistance association (distinct from flat untreated CSF compartment; independent replication pending)",
+      "gtex_v10_and_muscle_cohorts": "Live GTEx v10 shows 3 negative-direction brain rs4242007 eQTLs concordant with Crayle/Bedlack protective IGFBP7 lowering (BA9 -0.2360 p=1.01e-5, Brain_Cortex -0.2789 p=1.69e-5, Nucleus accumbens -0.3038 p=5.40e-6; 0 in muscle/nerve/SC) plus high Nerve_Tibial IGFBP7 (1,073.45 TPM); GSE41414 (Bernardini 2013 PMID:23469062) requires deltoid-only site-matching (4v7) and GSE3307 (Bakay 2006 PMID:16478798) requires 9-to-5 donor collapse, purging 5 MALHYP/exercise controls, and standardized Hedges g + HKSJ (CLCN1 underpowered HKSJ-NS g=-1.257, p=0.086)"
+    }
+  },
+  "secondary_cross_study_reanalysis_not_rehosted": {
+    "pineda_ba4_oligo_soup_firewall": "Pineda 2024 BA4 Oligo (DS003_PB, n=14 SALS vs 15 PN): UMI/nucleus drop 4,012.3 vs 5,594.0 (MWU p=0.0219) anti-correlated with SoupScore (rho=-0.8369, p=1.53e-8; collider-free Soup4 + HC3 verified)",
+    "dargan_boyden_leakage_firewall": "Dargan 2025 (PXD054548): 6/6 HNRNPA1-Neurite-KD proteomics runs fail Boyden soma-leakage QC (WT_NS rho=-0.5658, LMNB1=+0.504) and FUS-Soma-KD_5 detects 4,437 proteins vs 5,472-5,654",
+    "barretto_within_als_apoe_soup": "Barretto GSE330130 within-ALS (n=11) Oligo APOE soup r(AQP4)=+0.8377 (p=0.00129), r(AIF1)=+0.8619 (p=0.000646); 4-cohort normal-Z DL Oligo meta (207 FDR genes) collapses to 0/8,153 under truncated HKSJ t(df=3)"
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "In NYGC bulk spinal cord, adding endothelial +CLDN5_only collapses spinal BSG to null while amplifying spinal IGFBP7 via regression suppression against fibrotic COL1A2 (lumbar r=+0.6031; cervical r=+0.4627), whereas IGFBP7 retains residual elevation under +AllGV (cervical p=1.62e-5, lumbar p=0.00285) and cortical BSG remains significant across adjustments.",
+      "4-cohort normal-Z DL oligodendrocyte meta (207 FDR genes) collapses to 0/8,153 under truncated HKSJ t(df=3); human skeletal-muscle CLCN1 is underpowered HKSJ-NS (g=-1.257, p=0.086 across 2 cohorts)."
+    ],
+    "opposite_or_companion_arms": [
+      "Peripheral muscle/NMJ enhancers achieved 0/5 program efficacy across 7 cited un-arrested ALS RCTs (5/5 agents failed: ARGX-119 ReALiSe TERMINATED N=60, COURAGE-ALS/FORTITUDE-ALS reldesemtiv, BENEFIT-ALS/VITALITY-ALS tirasemtiv, ozanezumab, Sorenson SC rhIGF-1), contrasting with post-arrest SAPPHIRE pediatric SMA apitegromab (N=188 total; n=156 age 2-12 primary pooled 10+20 mg/kg +1.8 HFMSE, p=0.019; 10 mg/kg +2.2, p=0.0121; 20 mg/kg +1.4, p=0.11 NS).",
+      "NMD670 holds 0 ALS clinical trials (non-ALS SYNAPSE-SMA/CMT/MG only) and faces -81.4% resting skeletal-muscle Cl- conductance loss observed in rat EDL surgical denervation (3,196 to 596 umho/cm2; Camerino & Bryant 1976 PMID:1271053), creating an extrapolated myotonia hazard in actively denervating human ALS muscle."
+    ],
+    "unmeasured_denominators": [
+      "Crayle & Bedlack 2024 rs4242007/IGFBP7 rests on unreplicated n=22 ALS reversals (0/3 PMA among CC homozygotes) and requires independent replication plus human spinal MN profiling decontaminated of AIF1/CD74/HLA-DRA microglial soup.",
+      "Non-interventional observational congenital-myasthenia natural-history study (0 therapeutic interventions) is excluded from interventional clinical_trials_ledger.csv."
+    ],
+    "status_downgrades": [
+      "0 portfolio additions and 0 edits to frozen historical ledgers; underpowered external screens (Li 2023 0/18 FDR, GSE239403 FUS OPCs, Hok-A-Hin 6/147 Olink ceiling, Campisi 3v3 SETX ALS4) excluded from ExploreALS intake."
+    ],
+    "confounding_notes": [
+      "Barretto GSE330130 LSC snRNA diagnosis is nearly 100% confounded with brain bank and ~3x median PMI (NEU* ALS vs NY7* Ctrl; 10 NEU* [6-22 h] + 1 Edinburgh SD004/16 [93.0 h] ALS vs 7 NY7* [21-56 h] + 2 NEU* [8, 20 h] Controls), shares verbatim donors SD004/16 (Edinburgh) and NEUDM397JGD (NYGC), and carries within-ALS APOE glial soup (r=+0.838/+0.862).",
+      "Yadav 2023 GSE190442 pooled Motoneurons carry 30.96% microglial AIF1 soup (CD74/HLA-DRA >> CHAT); Dargan 2025 PXD054548 6/6 HNRNPA1-Neurite-KD runs fail Boyden soma-leakage QC; Pineda 2024 BA4 Oligo shows UMI/nuc drop (p=0.0219) anti-correlated with SoupScore (rho=-0.8369)."
+    ]
+  }
+}
