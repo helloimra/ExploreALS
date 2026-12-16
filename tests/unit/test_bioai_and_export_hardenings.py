@@ -303,6 +303,95 @@ class TestBioAIAndExportHardenings(unittest.TestCase):
         self.assertIn("AF3_UNSUPPORTED_WEB_LIGAND", joined)
         self.assertIn("AF3_UNSUPPORTED_SMILES_ON_WEB", joined)
 
+    def test_h9_collective_name_pubmed_xml_fallback(self) -> None:
+        from carbon_als.public_apis import resolve_live_citations
+
+        gtex_xml = (
+            "<PubmedArticleSet><PubmedArticle><MedlineCitation><Article>"
+            "<ArticleTitle>The GTEx Consortium atlas of genetic regulatory effects across human tissues.</ArticleTitle>"
+            "<Journal><Title>Science</Title><JournalIssue><PubDate><Year>2020</Year></PubDate></JournalIssue></Journal>"
+            "<AuthorList><Author><CollectiveName>GTEx Consortium</CollectiveName></Author></AuthorList>"
+            "</Article></MedlineCitation><PubmedData><ArticleIdList>"
+            "<ArticleId IdType='pubmed'>32913098</ArticleId>"
+            "<ArticleId IdType='doi'>10.1126/science.aaz1776</ArticleId>"
+            "</ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"
+        )
+        authorless_erratum_xml = (
+            "<PubmedArticleSet><PubmedArticle><MedlineCitation><Article>"
+            "<ArticleTitle>Correction to 'Pharos 2023'.</ArticleTitle>"
+            "<Journal><Title>Nucleic Acids Res</Title><JournalIssue><PubDate><Year>2023</Year></PubDate></JournalIssue></Journal>"
+            "<AuthorList></AuthorList>"
+            "</Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"
+        )
+        resolved = resolve_live_citations(["PMID:32913098"], _http_get_text=lambda _u: gtex_xml)
+        rec = resolved["PMID:32913098"]
+        self.assertEqual(rec["first_author"], "GTEx Consortium")
+        self.assertEqual(rec["doi"], "10.1126/science.aaz1776")
+
+        with self.assertRaisesRegex(LookupError, "first_author_36744505"):
+            resolve_live_citations(["PMID:36744505"], _http_get_text=lambda _u: authorless_erratum_xml)
+
+    def test_h10_named_version_pmid_drift_gate(self) -> None:
+        scripts_dir = str(ROOT / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from phase4_gates import check_named_version_pmid_drift  # noqa: E402
+
+        mock_lock = {
+            "pmids": {
+                "33973408": {"title": "hu.MAP 2.0: integration of over 15,000 proteomic experiments builds a global compendium of human multiprotein assemblies."},
+                "40425816": {"title": "hu.map3.0: atlas of human protein complexes by integration of >25,000 proteomic experiments."},
+                "24297251": {"title": "starBase v2.0: decoding miRNA-ceRNA, miRNA-ncRNA and protein-RNA interaction networks from large-scale CLIP-Seq data."},
+            }
+        }
+        with tempfile.TemporaryDirectory() as td:
+            lk = Path(td) / "lock.json"
+            lk.write_text(json.dumps(mock_lock), encoding="utf-8")
+
+            bad_errs = check_named_version_pmid_drift([("test", "Complex verified in hu.MAP 3.0 (PMID:33973408).")], lk)
+            self.assertTrue(any("NAMED_VERSION_PMID_DRIFT" in e and "33973408" in e for e in bad_errs), bad_errs)
+
+            ok_errs = check_named_version_pmid_drift(
+                [
+                    ("test", "Complex verified in hu.MAP 3.0 (PMID:40425816)."),
+                    ("test2", "ENCORI CLIP-seq (starBase 2.0 lineage, PMID:24297251) confirms occupancy."),
+                    ("test3", "hu.MAP 3.0 supersedes hu.MAP 2.0 (PMID:33973408)."),
+                ],
+                lk,
+            )
+            self.assertEqual(ok_errs, [])
+
+    def test_h11_release_bullet_bold_and_dynamic_workbench_gate(self) -> None:
+        scripts_dir = str(ROOT / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from phase4_gates import check_release_bullet_bold_and_dynamic_workbench  # noqa: E402
+
+        ok_html = 'const DATA_RELEASE_META = [{"tag":"v2.12.11","bullets":["Short Boldable Prefix: body text."]}];'
+        self.assertEqual(check_release_bullet_bold_and_dynamic_workbench(ok_html, ROOT), [])
+
+        long_prefix = "A" * 68 + ": body text that would silently fail to bold."
+        bad_html = f'const DATA_RELEASE_META = [{{"tag":"v2.12.11","bullets":[{json.dumps(long_prefix)}]}}];'
+        bad_errs = check_release_bullet_bold_and_dynamic_workbench(bad_html, ROOT)
+        self.assertTrue(any("RELEASE_BULLET_UNBOLDED" in e for e in bad_errs), bad_errs)
+
+    def test_h12_evaluate_binary_classifier_small_n(self) -> None:
+        from carbon_als.io_guards import evaluate_binary_classifier_small_n
+
+        # Exact SwissADME matched A-L n=17 benchmark (10 CNS+, 7 CNS-; TP=6, TN=7, FP=0, FN=4)
+        y_true = [1] * 10 + [0] * 7
+        y_pred = [1] * 6 + [0] * 4 + [0] * 7
+        y_ord = [3, 3, 3, 3, 2, 2, 1, 1, 1, 0] + [1, 0, 0, 0, 0, 0, 0]
+        res = evaluate_binary_classifier_small_n(y_true, y_pred, y_score=y_ord)
+        self.assertEqual((res["tp"], res["tn"], res["fp"], res["fn"]), (6, 7, 0, 4))
+        self.assertAlmostEqual(res["sensitivity"], 0.6, places=4)
+        self.assertAlmostEqual(res["specificity"], 1.0, places=4)
+        self.assertEqual(res["specificity_ci95_clopper_pearson"], [0.5904, 1.0])
+        self.assertAlmostEqual(res["native_binary_auroc"], 0.8, places=4)
+        self.assertAlmostEqual(res["custom_score_auroc"], 0.9214, places=4)
+        with self.assertRaises(ValueError):
+            evaluate_binary_classifier_small_n([1, 1, 1], [1, 0, 1])
+
 
 if __name__ == "__main__":
     unittest.main()

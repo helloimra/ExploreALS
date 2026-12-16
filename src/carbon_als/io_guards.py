@@ -19,7 +19,7 @@ import json
 import math
 from pathlib import Path
 import re
-from typing import Any, Callable, TypeVar
+from typing import Any, Callable, Sequence, TypeVar
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -1845,3 +1845,78 @@ def check_prose_notes_cohort_concordance(
                     )
                     break
     return errs
+
+
+def _clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Exact two-sided Clopper-Pearson binomial confidence interval for k/n."""
+    if n <= 0:
+        raise ValueError(f"Clopper-Pearson requires n > 0, got {n}")
+    if not (0 <= k <= n):
+        raise ValueError(f"Clopper-Pearson requires 0 <= k <= n, got {k}/{n}")
+    from scipy.stats import beta as _beta  # lazy import keeps core io_guards startup fast
+
+    lo = 0.0 if k == 0 else float(_beta.ppf(alpha / 2.0, k, n - k + 1))
+    hi = 1.0 if k == n else float(_beta.ppf(1.0 - alpha / 2.0, k + 1, n - k))
+    return (round(lo, 4), round(hi, 4))
+
+
+def evaluate_binary_classifier_small_n(
+    y_true: Sequence[int | bool],
+    y_pred_binary: Sequence[int | bool],
+    *,
+    y_score: Sequence[float] | None = None,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Audit a small-N binary classifier with sensitivity, specificity, exact Clopper-Pearson CIs, and native AUROC.
+
+    Prevents selective reporting of custom ordinal/composite scores or zero-FP specificity without
+    paired sensitivity, exact small-N confidence bounds, and the tool's native binary AUROC.
+    """
+    from scipy.stats import mannwhitneyu as _mwu
+
+    yt = [int(bool(v)) for v in y_true]
+    yp = [int(bool(v)) for v in y_pred_binary]
+    if len(yt) != len(yp) or not yt:
+        raise ValueError("y_true and y_pred_binary must be non-empty sequences of equal length")
+    n_pos = sum(yt)
+    n_neg = len(yt) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        raise ValueError(f"Both positive and negative labels are required (got n_pos={n_pos}, n_neg={n_neg})")
+
+    tp = sum(1 for a, b in zip(yt, yp) if a == 1 and b == 1)
+    fn = sum(1 for a, b in zip(yt, yp) if a == 1 and b == 0)
+    tn = sum(1 for a, b in zip(yt, yp) if a == 0 and b == 0)
+    fp = sum(1 for a, b in zip(yt, yp) if a == 0 and b == 1)
+    sens = tp / n_pos
+    spec = tn / n_neg
+
+    pos_bin = [b for a, b in zip(yt, yp) if a == 1]
+    neg_bin = [b for a, b in zip(yt, yp) if a == 0]
+    mwu_bin = _mwu(pos_bin, neg_bin, alternative="two-sided", method="asymptotic")
+    native_auroc = float(mwu_bin.statistic) / (n_pos * n_neg)
+
+    out: dict[str, Any] = {
+        "n": len(yt),
+        "n_pos": n_pos,
+        "n_neg": n_neg,
+        "tp": tp,
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "sensitivity": round(sens, 4),
+        "sensitivity_ci95_clopper_pearson": list(_clopper_pearson_ci(tp, n_pos, alpha=alpha)),
+        "specificity": round(spec, 4),
+        "specificity_ci95_clopper_pearson": list(_clopper_pearson_ci(tn, n_neg, alpha=alpha)),
+        "native_binary_auroc": round(native_auroc, 4),
+        "native_binary_mwu_p_asymptotic": float(f"{float(mwu_bin.pvalue):.6g}"),
+    }
+    if y_score is not None:
+        ys = [float(v) for v in y_score]
+        if len(ys) != len(yt):
+            raise ValueError("y_score length must match y_true")
+        pos_sc = [s for a, s in zip(yt, ys) if a == 1]
+        neg_sc = [s for a, s in zip(yt, ys) if a == 0]
+        mwu_sc = _mwu(pos_sc, neg_sc, alternative="two-sided", method="asymptotic")
+        out["custom_score_auroc"] = round(float(mwu_sc.statistic) / (n_pos * n_neg), 4)
+        out["custom_score_mwu_p_asymptotic"] = float(f"{float(mwu_sc.pvalue):.6g}")
+    return out

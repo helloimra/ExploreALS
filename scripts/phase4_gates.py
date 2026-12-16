@@ -1577,8 +1577,15 @@ def verify_phase4_gates(
             )
             errors.extend(check_unproven_model_polarity_in_dossiers(gh_idx_txt, lbl=gh_idx.name))
             errors.extend(check_post_sanitizer_grammar_scars(gh_idx_txt, mono_list, lbl=gh_idx.name))
+            errors.extend(check_release_bullet_bold_and_dynamic_workbench(gh_idx_txt, carbon_root, lbl=gh_idx.name))
+            errors.extend(
+                check_named_version_pmid_drift(
+                    [(gh_idx.name, _strip_historical_js_blobs(gh_idx_txt)), *[(mp.name, _strip_historical_js_blobs(mp.read_text(encoding="utf-8"))) for mp in mono_list if mp.is_file()]],
+                    carbon_root / "schemas" / "verified_citations_lock.json",
+                )
+            )
         errors.extend(check_citation_lock_doi_hygiene(carbon_root / "schemas" / "verified_citations_lock.json"))
-        eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("3[0-9]b_*.py"))
+        eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("[3-9][0-9]b_*.py"))
         errors.extend(check_evaluator_no_hardcoded_benchmark_pass(eval_scripts))
         errors.extend(check_run_artifact_chronology(carbon_root))
         if synth_md.is_file():
@@ -2477,4 +2484,80 @@ def check_run_artifact_chronology(carbon_root: Path) -> list[str]:
                 errs.append(f"RUN_ARTIFACT_ASOF_AFTER_REG[{rid}]: {jp.name} release_as_of_utc ({rel_ts}) must be <= analysis_runs ({ts})")
             if rid == latest_rid and gen_ts and ts and not (gen_ts <= ts):
                 errs.append(f"RUN_ARTIFACT_LATEST_GEN_AFTER_REG[{rid}]: {jp.name} generated_utc ({gen_ts}) must be <= analysis_runs ({ts})")
+    return errs
+
+
+_NAMED_VERSION_PMID_RE = re.compile(
+    r"\b(?P<db>hu\.MAP|starBase|MobiDB|Pharos|AlphaGenome|gnomAD|GTEx|GENCODE|FinnGen|ChEMBL)\s+"
+    r"(?:v|r)?(?P<maj>\d+)(?:\.\d+)?\b"
+    r"(?P<between>[^.;\n]{0,40}?)\bPMID:(?P<pmid>\d{7,8})\b",
+    re.I,
+)
+
+
+def check_named_version_pmid_drift(
+    surfaces: list[tuple[str, str]],
+    lock_path: Path,
+) -> list[str]:
+    """Flag prose citing '<Database> <Major>.<Minor> ... PMID:<id>' when the locked PubMed title names a different major version."""
+    if not lock_path.is_file():
+        return []
+    lock = json.loads(lock_path.read_text(encoding="utf-8-sig"))
+    pmids_map = lock.get("pmids", {})
+    errs: list[str] = []
+    seen: set[tuple[str, str, str, str]] = set()
+    for sname, stxt in surfaces:
+        for m in _NAMED_VERSION_PMID_RE.finditer(stxt):
+            db = m.group("db")
+            cited_maj = m.group("maj")
+            between = m.group("between") or ""
+            pmid = m.group("pmid")
+            if re.search(r"\b(?:lineage|vs\.?|versus|prev|prior|supersed|legacy)\b", between, re.I):
+                continue
+            rec = pmids_map.get(pmid)
+            if not isinstance(rec, dict):
+                continue
+            title = str(rec.get("title") or "")
+            if not title:
+                continue
+            # Match same DB stem with explicit major version in PubMed title (allowing 'hu.map3.0' or 'hu.MAP 2.0' or 'starBase v2.0')
+            db_pat = re.escape(db).replace(r"\.", r"\.?")
+            tm = re.search(rf"\b{db_pat}\s*(?:v|r)?(?P<tmaj>\d+)(?:\.\d+)?\b", title, re.I)
+            if tm and tm.group("tmaj") != cited_maj:
+                key = (sname, db.lower(), cited_maj, pmid)
+                if key not in seen:
+                    seen.add(key)
+                    errs.append(
+                        f"NAMED_VERSION_PMID_DRIFT[{sname}]: cites '{db} {cited_maj}' with PMID:{pmid}, "
+                        f"whose locked PubMed title specifies major version '{tm.group('tmaj')}' ({title[:90]!r})"
+                    )
+    return errs
+
+
+def check_release_bullet_bold_and_dynamic_workbench(
+    html_text: str,
+    carbon_root: Path,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Assert latest RELEASE_META bullets satisfy formatRelBullet <=64-char bolding and Replication Workbench avoids hardcoded RUN-P4 tooltips."""
+    errs: list[str] = []
+    rel_meta = _extract_inline_json(html_text, "DATA_RELEASE_META")
+    if isinstance(rel_meta, list) and rel_meta:
+        top = rel_meta[0]
+        tag = str(top.get("tag", ""))
+        for idx, b in enumerate(top.get("bullets") or [], start=1):
+            bs = str(b)
+            col_i = bs.find(": ")
+            if col_i <= 0 or col_i > 64:
+                errs.append(
+                    f"RELEASE_BULLET_UNBOLDED[{lbl}@{tag}#{idx}]: ': ' index={col_i} exceeds formatRelBullet 64-char bold limit ({bs[:75]!r})"
+                )
+    wb_js_fp = carbon_root / "work" / "phase4_final_synthesis" / "scripts" / "_replication_sandboxes_js.py"
+    if wb_js_fp.is_file():
+        wb_txt = wb_js_fp.read_text(encoding="utf-8")
+        m_hard = re.search(r"see\s+RUN-P4-002\s+and\s+RUN-P4-\d+", wb_txt)
+        if m_hard:
+            errs.append(
+                f"HARDCODED_WORKBENCH_RUN_TOOLTIP[{wb_js_fp.name}]: found {m_hard.group(0)!r}; derive dynamically from DATA_UPDATES[0].ancs"
+            )
     return errs
