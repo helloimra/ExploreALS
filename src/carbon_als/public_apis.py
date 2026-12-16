@@ -648,9 +648,12 @@ def resolve_live_citations(
         title_el = require_hit(art.find(".//ArticleTitle"), f"ArticleTitle_{pid}")
         title = _re.sub(r"\s+", " ", "".join(title_el.itertext())).strip()
         aus = [
-            f"{a.findtext('LastName') or ''} {a.findtext('Initials') or ''}".strip()
+            (
+                f"{a.findtext('LastName') or ''} {a.findtext('Initials') or ''}".strip()
+                or (a.findtext("CollectiveName") or "").strip()
+            )
             for a in art.findall(".//AuthorList/Author")
-            if a.findtext("LastName")
+            if a.findtext("LastName") or a.findtext("CollectiveName")
         ]
         journal = (art.findtext(".//Journal/ISOAbbreviation") or art.findtext(".//Journal/Title") or "").strip()
         y = (art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or "").strip()

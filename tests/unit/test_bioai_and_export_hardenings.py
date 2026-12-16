@@ -265,9 +265,15 @@ class TestBioAIAndExportHardenings(unittest.TestCase):
 
     def test_h7_bioai_registry_and_af3_web_job_validator(self) -> None:
         self.assertEqual(get_bioai_tool_status("synapse_fujita_wingo_qtls")["status"], "VALIDATED_EMPIRICAL")
+        self.assertEqual(get_bioai_tool_status("humap3_omnipath_complexes")["status"], "VALIDATED_EMPIRICAL")
+        self.assertEqual(get_bioai_tool_status("spliceai_gtex_v10_encori_opencravat")["status"], "VALIDATED_EMPIRICAL")
+        self.assertEqual(get_bioai_tool_status("swissadme_boiled_egg_pgp")["status"], "DOMAIN_BOUNDED_OPT_IN")
         self.assertEqual(get_bioai_tool_status("alphafold3_web_multimers")["status"], "EXPLORATORY_UNPROVEN")
         self.assertEqual(get_bioai_tool_status("rigid_autodock_vina")["status"], "QUARANTINED_FAILED_CALIBRATION")
-        self.assertGreaterEqual(len(BIOAI_TOOL_CALIBRATION_REGISTRY), 10)
+        self.assertEqual(get_bioai_tool_status("c2s_scale_gemma2_2b")["status"], "QUARANTINED_FAILED_CALIBRATION")
+        self.assertEqual(get_bioai_tool_status("bindingdb_compound_targets")["status"], "QUARANTINED_FAILED_CALIBRATION")
+        self.assertEqual(get_bioai_tool_status("esmfold_api_and_admetai_and_phobius")["status"], "UNAVAILABLE_UPSTREAM")
+        self.assertGreaterEqual(len(BIOAI_TOOL_CALIBRATION_REGISTRY), 25)
         with self.assertRaises(KeyError):
             get_bioai_tool_status("nonexistent_engine")
 

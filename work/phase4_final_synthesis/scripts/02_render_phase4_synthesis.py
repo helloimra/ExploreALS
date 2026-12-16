@@ -329,12 +329,21 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.10 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.11 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.10 paralog/species selectivity boundaries (KCNQ2 PDB 7CR2 11 "
+            f"Living Research Log entries, incorporating v2.12.11 25-tool empirical calibration across 24 scorecard rows "
+            f"(hu.MAP 3.0 PMID:40425816 and curated OmniPath grounding CFAP410-NEK1, YKT6-STX17-SNAP29, DNAJC7-HSPA8, "
+            f"STMN2 S62, and YKT6 S174 while filtering REACH/ProtMapper NLP errors; AlphaFill 4-metric apo-rotamer QC, "
+            f"MobiDB STMN2 coiled-coil IDP blind spot, and 3D-Beacons; SpliceAI CFL1 0.690 vs sub-threshold IL1RL1 0.075 "
+            f"< 0.20, OpenCRAVAT dual SARM1/SLC46A1 3'UTR rs739439, gene-level GTEx v10 PMID:32913098 cervical-cord MOBP "
+            f">=100 and cortical CFL1/CHI3L1/GPNMB sQTLs, and 10/10 gene-wide ENCORI TARDBP CLIP-seq targets incl. KCNQ2 "
+            f"in human motor neurons; FinnGen r12, GenCC/ClinGen, homozygous IMPC, and Genebass genetic safety bounds; "
+            f"C2S-Scale-2B Q8_0 GGUF 4-kill-switch and BindingDB REST [0 affinities on 5/8 tested ALS drugs] quarantines; "
+            f"and SwissADME n=17/11 0/7 FP [59-100%], 6/10 sens, native BBB 0.800 / custom ordinal 0.9214, Pharos "
+            f"polypharmacology, and L1000FWD cancer-line bounds; UPD-2026-12-16-08..10, RUN-P4-040), alongside v2.12.10 paralog/species selectivity boundaries (KCNQ2 PDB 7CR2 11 "
             f"retigabine contacts vs XEN1101 heteromer 22BF and 7CR1 VSD escape; SYK/ZAP70 Kd+Ki 4.55% vs IC50 21.88% 4.81x; "
             f"rodent CAPN1/SCD5; CB-5083 D2 vs PDE6), decoupled 62-node NPC essentiality (20/62 hard-closed; DepMap/IMPC "
             f"quarantining SEC13/RANGAP1; NUP214 5DIS aa 1917-2026; human KPNA2 7N9H; KPT-276 20 nM K181E organoids), KIF5A "

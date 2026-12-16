@@ -1,0 +1,536 @@
+{
+  "_meta": {
+    "script": "41b_v21211_exploratory_tools_calibration_eval.py",
+    "generated_utc": "2026-12-16T08:34:33Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_and_ledger_bijection_pass": true,
+      "tier_a_datasets_sha256_and_recomputation_pass": true,
+      "swissadme_mwu_and_registry_math_pass": true,
+      "sanitization_selftest_pass": true
+    },
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-040",
+  "release_version": "v2.12.11",
+  "generated_utc": "2026-12-16T08:34:33Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "study_design_context": {
+    "source_coverage": "Clean-clone verification of ExploreALS v2.12.11 multi-tool empirical calibration across 4 SHA-256-locked Tier-A datasets (DS_GENCODE_V46_COMP_GTF, DS_PDB_CFAP410, DS_PDB_NADSYN1_CYFIP2, DS_AFDB), citation lock v2.12.11 (1,152 PMIDs [+16 net-new incl. hu.MAP 3.0 PMID:40425816 & GTEx PMID:32913098], 1,024 DOIs [+18: 16 PMID DOIs + 1 preprint DOI + 1 Babu 2024 backfill DOI], 277 ClinicalTrials.gov records / 302 total studies), BIOAI_TOOL_CALIBRATION_REGISTRY (27 cumulative entries vs 25 tools / 24 v2.12.11 scorecard rows), and exact 3-way matched CNS ADME & C2S-Scale-2B (Q8_0 GGUF) quarantine statistics.",
+    "cohort_arm_reconciliation": "Matches SwissADME (native binary BBB and custom ordinal BBB+non-Pgp), Wager CNS MPO, and TxGemma-2B on the identical alphabetical A-L pre-quota n=17 curated human/preclinical CNS Kp,uu panel (and non-TDC BBB_Martins n=11 subset, SwissADME training overlap unchecked), verifies exact GRCh38 distances between GWAS/biomarker leads and GTEx v10 gene-level sQTLs, and pairs empirical positive/negative anchors across all 25 tools (24 scorecard rows).",
+    "preanalytical_and_demographic_asymmetries": "Preserves upstream limits verbatim: 90s Genebass timeouts on 3/10 genes (unmeasured), ~17-call SwissADME quota (A-L truncation; Icerguastat rodent proxy only), 100/page GTEx v10 cap on MOBP cervical cord (2-tissue query), WT/precomputed SpliceAI ceilings, L1000FWD 978-gene cancer-line & inverted-z-score caveats, and MobiDB STMN2 coiled-coil IDP blind spot.",
+    "published_benchmark_target": "All 4 Tier-A SHA-256 dataset verifications, 277-to-277 trials bijection, exact 3-way matched SwissADME/Wager/TxGemma AUROC & CI parity, and >=27 cumulative calibrated registry entries pass with 0 raw sequence leaks and 0 retractions."
+  },
+  "calibration_gate": {
+    "synthetic_self_test_passed": true,
+    "synthetic_self_test_summary": {
+      "citation_lock_and_bijection_ok": true,
+      "sanitization_selftest_ok": true,
+      "zero_raw_oligo_seq_leaks": true,
+      "tool_registry_count": 27
+    },
+    "published_benchmark_passed": true,
+    "published_benchmark_summary": {
+      "tier_a_datasets_verified": 4,
+      "swissadme_n17_native_binary_bbb_auroc": 0.8,
+      "swissadme_n17_custom_ordinal_auroc": 0.9214,
+      "swissadme_n11_non_tdc_custom_ordinal_auroc": 1.0,
+      "swissadme_specificity": 1.0,
+      "swissadme_sensitivity": 0.6,
+      "cfl1_sqtl_distance_bp": 28558,
+      "mobp_sqtl_distance_bp": 1388
+    }
+  },
+  "sanity_checks": {
+    "citation_lock_v21211_ok": true,
+    "tier_a_primary_datasets_ok": true,
+    "closed_form_and_mwu_math_ok": true,
+    "sanitization_selftest_ok": true
+  },
+  "citations_verified": {
+    "PMID:24297251": {
+      "pmid": "24297251",
+      "title": "starBase v2.0: decoding miRNA-ceRNA, miRNA-ncRNA and protein-RNA interaction networks from large-scale CLIP-Seq data.",
+      "doi": "10.1093/nar/gkt1248",
+      "retracted": false
+    },
+    "PMID:26014595": {
+      "pmid": "26014595",
+      "title": "ClinGen--the Clinical Genome Resource.",
+      "doi": "10.1056/NEJMsr1406261",
+      "retracted": false
+    },
+    "PMID:28256516": {
+      "pmid": "28256516",
+      "title": "SwissADME: a free web tool to evaluate pharmacokinetics, drug-likeness and medicinal chemistry friendliness of small molecules.",
+      "doi": "10.1038/srep42717",
+      "retracted": false
+    },
+    "PMID:29420694": {
+      "pmid": "29420694",
+      "title": "L1000FWD: fireworks visualization of drug-induced transcriptomic signatures.",
+      "doi": "10.1093/bioinformatics/bty060",
+      "retracted": false
+    },
+    "PMID:30661751": {
+      "pmid": "30661751",
+      "title": "Predicting Splicing from Primary Sequence with Deep Learning.",
+      "doi": "10.1016/j.cell.2018.12.015",
+      "retracted": false
+    },
+    "PMID:32228266": {
+      "pmid": "32228266",
+      "title": "Integrated Informatics Analysis of Cancer-Related Variants.",
+      "doi": "10.1200/CCI.19.00132",
+      "retracted": false
+    },
+    "PMID:32913098": {
+      "pmid": "32913098",
+      "title": "The GTEx Consortium atlas of genetic regulatory effects across human tissues.",
+      "doi": "10.1126/science.aaz1776",
+      "retracted": false
+    },
+    "PMID:33749993": {
+      "pmid": "33749993",
+      "title": "Integrated intra- and intercellular signaling knowledge for multicellular omics analysis.",
+      "doi": "10.15252/msb.20209923",
+      "retracted": false
+    },
+    "PMID:35507016": {
+      "pmid": "35507016",
+      "title": "The Gene Curation Coalition: A global effort to harmonize gene-disease evidence resources.",
+      "doi": "10.1016/j.gim.2022.04.017",
+      "retracted": false
+    },
+    "PMID:36305825": {
+      "pmid": "36305825",
+      "title": "The International Mouse Phenotyping Consortium: comprehensive knockout phenotyping underpinning the study of human disease.",
+      "doi": "10.1093/nar/gkac972",
+      "retracted": false
+    },
+    "PMID:36424442": {
+      "pmid": "36424442",
+      "title": "AlphaFill: enriching AlphaFold models with ligands and cofactors.",
+      "doi": "10.1038/s41592-022-01685-y",
+      "retracted": false
+    },
+    "PMID:36624666": {
+      "pmid": "36624666",
+      "title": "Pharos 2023: an integrated resource for the understudied human proteome.",
+      "doi": "10.1093/nar/gkac1033",
+      "retracted": false
+    },
+    "PMID:36778668": {
+      "pmid": "36778668",
+      "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841 UK Biobank exomes.",
+      "doi": "10.1016/j.xgen.2022.100168",
+      "retracted": false
+    },
+    "PMID:39470701": {
+      "pmid": "39470701",
+      "title": "MOBIDB in 2025: integrating ensemble properties and function annotations for intrinsically disordered proteins.",
+      "doi": "10.1093/nar/gkae969",
+      "retracted": false
+    },
+    "PMID:40133787": {
+      "pmid": "40133787",
+      "title": "AlphaFold Protein Structure Database and 3D-Beacons: New Data and Capabilities.",
+      "doi": "10.1016/j.jmb.2025.168967",
+      "retracted": false
+    },
+    "PMID:40425816": {
+      "pmid": "40425816",
+      "title": "hu.MAP3.0: atlas of human protein complexes by integration of >25,000 proteomic experiments.",
+      "doi": "10.1038/s44320-025-00121-5",
+      "retracted": false
+    },
+    "DOI:10.1101/2025.04.14.648850": {
+      "doi": "10.1101/2025.04.14.648850",
+      "title": "Scaling Large Language Models for Next-Generation Single-Cell Analysis",
+      "is_preprint": true,
+      "journal": "bioRxiv (preprint)"
+    }
+  },
+  "citation_and_trials_gate": {
+    "schema_version": "2.12.11",
+    "total_pmids": 1152,
+    "total_dois": 1024,
+    "total_ctgov_ncts": 277,
+    "total_clinical_studies_incl_non_nct": 302,
+    "v21211_net_new_pmids_verified": 16,
+    "v21211_preprint_dois_verified": 1,
+    "v21211_net_new_doi_breakdown": "16 net-new PMID DOIs + 1 preprint DOI (C2S-Scale) + 1 anchor backfill DOI (Babu 2024 PMID:38606777) = +18 DOIs (1,006 to 1,024)",
+    "pharos_minor_erratum_verified": true,
+    "missing_pmids": [],
+    "retracted_new_pmids": [],
+    "missing_dois": [],
+    "ctgov_ledger_bijection_ok": true
+  },
+  "primary_dataset_verifications": {
+    "DS_GENCODE_V46_COMP_GTF": {
+      "dataset_id": "DS_GENCODE_V46_COMP_GTF",
+      "file_relpath": "data/genomics_splicing/gencode_v46/gencode.v46.annotation.gtf.gz",
+      "file_sha256": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+      "encori_panel_mane_genes_verified": 11,
+      "qtl_loci_mane_genes_verified": 7,
+      "rs739439_dual_sarm1_slc46a1_overlap": true,
+      "rs739439_pos_grch38": "chr17:28396803",
+      "cfl1_mane_span_bp": 3507,
+      "cfl1_rs1939212_to_gtex_top_rs2308217_bp": 28558,
+      "mobp_rs631312_to_gtex_top_rs1768149_bp": 1388,
+      "spliceai_precomputed_lookup_null_geometry": {
+        "rs858239_gpnmb_bp_upstream_of_mane_tss": 79,
+        "rs10399931_chi3l1_bp_upstream_of_mane_tss": 248,
+        "rs6735355_dpp10_bp_to_nearest_mane_exon": 275865,
+        "note": "rs858239 and rs10399931 lie upstream of MANE TSS; deep-intronic rs6735355 lies inside DPP10's gene body (275,865 bp from nearest MANE exon) and was null due to precomputed lookup/API coverage limits rather than SpliceAI neural-network architecture."
+      },
+      "mane_select_coordinates": {
+        "ATG4B": {
+          "transcript_id": "ENST00000404914",
+          "chrom": "chr2",
+          "start": 241637693,
+          "end": 241673857,
+          "strand": "+"
+        },
+        "CELF5": {
+          "transcript_id": "ENST00000292672",
+          "chrom": "chr19",
+          "start": 3224661,
+          "end": 3297076,
+          "strand": "+"
+        },
+        "CFL1": {
+          "transcript_id": "ENST00000308162",
+          "chrom": "chr11",
+          "start": 65854673,
+          "end": 65858180,
+          "strand": "-"
+        },
+        "CHI3L1": {
+          "transcript_id": "ENST00000255409",
+          "chrom": "chr1",
+          "start": 203178931,
+          "end": 203186704,
+          "strand": "-"
+        },
+        "CYFIP2": {
+          "transcript_id": "ENST00000620254",
+          "chrom": "chr5",
+          "start": 157266123,
+          "end": 157395594,
+          "strand": "+"
+        },
+        "DPP10": {
+          "transcript_id": "ENST00000410059",
+          "chrom": "chr2",
+          "start": 114442641,
+          "end": 115845780,
+          "strand": "+"
+        },
+        "GPNMB": {
+          "transcript_id": "ENST00000258733",
+          "chrom": "chr7",
+          "start": 23246775,
+          "end": 23275108,
+          "strand": "+"
+        },
+        "HBB": {
+          "transcript_id": "ENST00000335295",
+          "chrom": "chr11",
+          "start": 5225464,
+          "end": 5227071,
+          "strand": "-"
+        },
+        "IL1RL1": {
+          "transcript_id": "ENST00000233954",
+          "chrom": "chr2",
+          "start": 102311563,
+          "end": 102352037,
+          "strand": "+"
+        },
+        "KALRN": {
+          "transcript_id": "ENST00000682506",
+          "chrom": "chr3",
+          "start": 124033369,
+          "end": 124726325,
+          "strand": "+"
+        },
+        "KCNQ2": {
+          "transcript_id": "ENST00000359125",
+          "chrom": "chr20",
+          "start": 63400208,
+          "end": 63472655,
+          "strand": "-"
+        },
+        "MOBP": {
+          "transcript_id": "ENST00000684792",
+          "chrom": "chr3",
+          "start": 39467680,
+          "end": 39503027,
+          "strand": "+"
+        },
+        "PFKP": {
+          "transcript_id": "ENST00000381125",
+          "chrom": "chr10",
+          "start": 3067548,
+          "end": 3136802,
+          "strand": "+"
+        },
+        "SARM1": {
+          "transcript_id": "ENST00000585482",
+          "chrom": "chr17",
+          "start": 28371694,
+          "end": 28404049,
+          "strand": "+"
+        },
+        "SLC46A1": {
+          "transcript_id": "ENST00000612814",
+          "chrom": "chr17",
+          "start": 28394642,
+          "end": 28406212,
+          "strand": "-"
+        },
+        "STMN2": {
+          "transcript_id": "ENST00000220876",
+          "chrom": "chr8",
+          "start": 79611117,
+          "end": 79666158,
+          "strand": "+"
+        },
+        "UNC13A": {
+          "transcript_id": "ENST00000519716",
+          "chrom": "chr19",
+          "start": 17601336,
+          "end": 17688354,
+          "strand": "-"
+        },
+        "YKT6": {
+          "transcript_id": "ENST00000223369",
+          "chrom": "chr7",
+          "start": 44200978,
+          "end": 44214294,
+          "strand": "+"
+        }
+      }
+    },
+    "structural_anchors": {
+      "DS_PDB_CFAP410": {
+        "pdb_8axr_relpath": "data/pharmacology_structures/phase10_cfap410/8AXR.cif",
+        "pdb_8axr_sha256": "f0c09d6ad566a2dd66b53d3cf8b66c59af1a5aa4a2f4464f29a06d0681f3d2bb",
+        "pdb_8axr_resolution_A": 1.5,
+        "pdb_8axr_polymer_heavy_atoms": 452,
+        "afdb_cfap410": {
+          "file_relpath": "data/pharmacology_structures/phase10_cfap410/AF-O43822-F1-model_v6.cif",
+          "file_sha256": "1b92bc1bfe576f76f9665719b5c0087f04f1a7b384171dc74a3912548dc90b7a",
+          "n_residues_ca": 256,
+          "mean_plddt_ca": 77.65,
+          "frac_plddt_lt_70": 0.2891,
+          "frac_plddt_lt_50": 0.2422,
+          "watched_residues": {
+            "58": [
+              "VAL",
+              94.0
+            ]
+          }
+        }
+      },
+      "DS_PDB_NADSYN1_CYFIP2": {
+        "pdb_6ofb_relpath": "data/pharmacology_structures/phase5_pdb/pdb_00006ofb.cif",
+        "pdb_6ofb_sha256": "a36dcbeeb4deac7644c0c5bc058df0cbed29b4d76c16a8c5cdcf2c64c1f94791",
+        "pdb_6ofb_resolution_A": 2.84,
+        "pdb_6ofb_ligand_comp_ids": [
+          "AMP",
+          "DND",
+          "POP"
+        ],
+        "pdb_6ofb_has_amp_and_pop": true,
+        "afdb_cyfip2": {
+          "file_relpath": "data/pharmacology_structures/phase5_pdb/AF-Q96F07-F1-model_v6.cif",
+          "file_sha256": "f2a6e872dca862ecbe63205da4fbe84b0262b1819b6d4bb35829680a6f8391d0",
+          "n_residues_ca": 1278,
+          "mean_plddt_ca": 86.81,
+          "frac_plddt_lt_70": 0.0994,
+          "frac_plddt_lt_50": 0.054,
+          "watched_residues": {
+            "87": [
+              "ARG",
+              94.69
+            ]
+          }
+        }
+      },
+      "DS_AFDB_YKT6": {
+        "file_relpath": "data/pharmacology_structures/afdb/AF-O15498-F1-model_v6.cif",
+        "file_sha256": "37603a55469e40c8c6e75b3b93bec26c9981c76ba7f4d388d30ffac8276dde10",
+        "n_residues_ca": 198,
+        "mean_plddt_ca": 90.91,
+        "frac_plddt_lt_70": 0.0606,
+        "frac_plddt_lt_50": 0.0253,
+        "watched_residues": {
+          "64": [
+            "TYR",
+            94.81
+          ],
+          "174": [
+            "SER",
+            91.88
+          ],
+          "194": [
+            "CYS",
+            48.75
+          ],
+          "195": [
+            "CYS",
+            43.56
+          ]
+        }
+      }
+    }
+  },
+  "calibration_and_statistical_verifications": {
+    "swissadme_three_way_matched_n17": {
+      "n": 17,
+      "panel_scope": "Alphabetical A-L pre-quota curated human/preclinical CNS Kp,uu slice (15 human/clinical + 1 preclinical tool DSRM-3716 + 1 rodent proxy Icerguastat where human CSF Kp,uu stays unmeasured).",
+      "swiss_bbb_tp": 6,
+      "swiss_bbb_tn": 7,
+      "swiss_bbb_fp": 0,
+      "swiss_bbb_fn": 4,
+      "swiss_bbb_specificity": 1.0,
+      "swiss_bbb_specificity_ci95_clopper_pearson_pct": [
+        59.04,
+        100.0
+      ],
+      "swiss_bbb_sensitivity": 0.6,
+      "swiss_native_binary_bbb": {
+        "n_pos": 10,
+        "n_neg": 7,
+        "auroc": 0.8,
+        "p_mwu_asymptotic_tie_corrected": 0.01583
+      },
+      "swiss_custom_ordinal_bbb_plus_nonpgp": {
+        "n_pos": 10,
+        "n_neg": 7,
+        "auroc": 0.9214,
+        "p_mwu_asymptotic_tie_corrected": 0.0029404
+      },
+      "wager_mpo": {
+        "n_pos": 10,
+        "n_neg": 7,
+        "auroc": 0.8429,
+        "p_mwu_asymptotic_tie_corrected": 0.018511
+      },
+      "txgemma2b": {
+        "n_pos": 10,
+        "n_neg": 7,
+        "auroc": 0.9071,
+        "p_mwu_asymptotic_tie_corrected": 0.0062215
+      },
+      "spearman_swiss_ordinal_vs_kpuu": {
+        "rho": 0.6476,
+        "p": 0.0049393
+      }
+    },
+    "swissadme_three_way_non_tdc_n11": {
+      "n": 11,
+      "subset_scope": "Non-TDC BBB_Martins subset (held out from TxGemma-2B TDC BBB_Martins training; overlap with SwissADME BOILED-Egg/P-gp training corpora unchecked).",
+      "swiss_bbb_specificity_ci95_clopper_pearson_pct": [
+        39.76,
+        100.0
+      ],
+      "swiss_native_binary_bbb": {
+        "n_pos": 7,
+        "n_neg": 4,
+        "auroc": 0.7857,
+        "p_mwu_asymptotic_tie_corrected": 0.090251
+      },
+      "swiss_custom_ordinal_bbb_plus_nonpgp": {
+        "n_pos": 7,
+        "n_neg": 4,
+        "auroc": 1.0,
+        "p_mwu_asymptotic_tie_corrected": 0.008063
+      },
+      "wager_mpo": {
+        "n_pos": 7,
+        "n_neg": 4,
+        "auroc": 0.9286,
+        "p_mwu_asymptotic_tie_corrected": 0.024242
+      },
+      "txgemma2b": {
+        "n_pos": 7,
+        "n_neg": 4,
+        "auroc": 0.8393,
+        "p_mwu_asymptotic_tie_corrected": 0.088247
+      },
+      "spearman_swiss_ordinal_vs_kpuu": {
+        "rho": 0.8536,
+        "p": 0.00083055
+      }
+    },
+    "c2s_scale_2b_quarantine_proportions": {
+      "model_scope": "C2S-Scale-Gemma-2-2B (Q8_0 GGUF Vulkan; full BF16 and 27B variants untested)",
+      "pbmc_500g_acc_3k_hvg_panel": 0.1333,
+      "pbmc_1000g_acc_3k_hvg_panel": 0.0,
+      "cns_broad_acc": 1.0,
+      "cns_strict_acc": 0.5,
+      "pooled_27_broad_orig": 0.5185,
+      "pooled_27_broad_rev_or_shuf": 0.7407,
+      "cns_exact_unchanged_reverse_of_12": 10,
+      "cns_exact_unchanged_shuffle_of_12": 10,
+      "random_5_endothelial_collapse_of_5": 5
+    },
+    "tool_calibration_registry": {
+      "total_registered_tools_cumulative_v2129_to_v21211": 27,
+      "v21211_scorecard_distinct_tools": 25,
+      "v21211_scorecard_rows_gencc_clingen_paired": 24,
+      "reconciliation_note": "The v2.12.11 exploratory calibration evaluated 25 distinct tools across 24 scorecard rows (GenCC and ClinGen paired in 1 row: 13 empirical promotions, 5 domain-bounded opt-in, 2 quarantined, 4 unavailable/superseded). BIOAI_TOOL_CALIBRATION_REGISTRY holds 27 cumulative machine-readable routing entries across v2.12.9-v2.12.11 (merging related databases and omitting 3 superseded/local-wheel unavailable probes).",
+      "status_counts": {
+        "DOMAIN_BOUNDED_OPT_IN": 5,
+        "EXPLORATORY_UNPROVEN": 4,
+        "QUARANTINED_FAILED_CALIBRATION": 8,
+        "UNAVAILABLE_UPSTREAM": 1,
+        "VALIDATED_EMPIRICAL": 9
+      }
+    }
+  },
+  "sanitization_selftest_passed": true,
+  "status_digest": {
+    "controls_passed": true,
+    "published_benchmark_passed": true,
+    "total_pmids": 1152,
+    "total_dois": 1024,
+    "total_ctgov_ncts": 277,
+    "registered_tools_cumulative": 27,
+    "updates_registered": [
+      "UPD-2026-12-16-08",
+      "UPD-2026-12-16-09",
+      "UPD-2026-12-16-10"
+    ]
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "C2S-Scale-Gemma-2-2B (Q8_0 GGUF; full BF16 and 27B variants untested; DOI:10.1101/2025.04.14.648850 [preprint]) is quarantined for ALS perturbation and zero-shot annotation based decisively on CNS permutation insensitivity (10/12 exact labels unchanged on reverse and 10/12 on shuffle; pooled 27-profile broad accuracy rose 0.5185 to 0.7407 upon reverse/shuffle), 5/5 random-gene collapse to endothelial cell, and ALS motor-neuron myelin hallucination (MBP/MOBP/MOG/PLP1) plus ALS microglia top-20 ribo/MT shift (0.80 vs 0.05; full-rollout >40% in both) while missing STMN2/UNC13A/NEFL on TARDBP-KD (alongside PBMC 3,000-HVG collapse 0.1333 at 500 genes and 0.0 at 1,000 genes, where HVG pre-filtering may partly contribute).",
+      "BindingDB exact-match REST is quarantined for polypharmacology screening after returning 0 affinities on 5/8 tested ALS drugs (Riluzole, Apilimod, Guanabenz, Edaravone, Deucravacitinib; 3/8 returned hits) while ignoring similarity_cutoff; Pharos (PMID:36624666; minor NAR bibliographic erratum verified) and ChEMBL supersede it.",
+      "SpliceAI (PMID:30661751) models WT TDP-43-intact tissue-agnostic splicing: UNC13A rs12608932 scores 0.007 (expected WT ceiling, unproven for TDP-43-depletion potentiation), IL1RL1 rs1420101 scores 0.075 (sub-threshold below SpliceAI's 0.20 high-recall cutoff, consistent with endothelial-specific splicing), and 4/18 variants returned null in precomputed lookup tables (rs2985994 2 kb downstream; rs858239 and rs10399931 upstream of TSS; deep-intronic rs6735355 275,865 bp from nearest DPP10 MANE exon due to precomputed API window limits rather than SpliceAI neural-network limits)."
+    ],
+    "opposite_or_companion_arms": [
+      "Across 25 distinct biomedical tools evaluated in 24 calibration scorecard rows (GenCC and ClinGen paired in 1 row), 13 rows pass empirical promotion, 5 remain domain-bounded opt-in (MobiDB, Genebass, SwissADME, L1000FWD, protein-design preflight harness), 2 are quarantined (C2S-Scale-Gemma-2-2B Q8_0 GGUF and BindingDB exact-match REST), and 4 are unavailable or superseded (ESMFold HTTP 410, ADMETAI missing wheel, EBI Phobius HTTP 400, MGI accession lookup superseded by IMPC).",
+      "Empirical complex and PTM lookup separates recovered CFAP410-NEK1 (hu.MAP 3.0 PMID:40425816 cluster huMAP3_02277.1 tier-1 highest confidence; OmniPath echoes hu.MAP lineage rather than independent CORUM), YKT6-STX17-SNAP29 (OmniPath Compleat + hu.MAP 3.0), and DNAJC7-HSPA8 (independent CORUM + hu.MAP 3.0) from uncaptured transient/membrane complexes (CFAP410-FBXO3, CHMP7-LEMD2, held unproven); AlphaFill (PMID:36424442) contrasts clean fits (YKT6 GER/DPV, PFKP ATP/CO, NADSYN1 AMP/DND) against apo-sidechain steric clashes under our workspace TCS>0.25 heuristic (YKT6 FAR/DPO, TBK1 BX7, NADSYN1 POP \u2014 where POP is experimentally co-crystallized in PDB 6OFB and BX7 is a validated TBK1 inhibitor, proving apo rotamer clash rather than ligand exclusion).",
+      "SwissADME (PMID:28256516) native binary BBB achieves 0/7 FPs (100% specificity, 95% Clopper-Pearson CI 59.0-100.0%) but 6/10 sensitivity (native binary AUROC 0.8000, below Wager 0.8429 and TxGemma 0.9071 on the A-L n=17 slice); only a custom 3-tier ordinal composite (BBB + non-Pgp) reaches 0.9214 (n=17) and 1.0000 (non-TDC BBB_Martins n=11, 0/4 FP CI 39.8-100.0%, SwissADME training overlap unchecked), missing 4 CNS-penetrant drugs at BOILED-Egg TPSA/polarity boundaries or carrier-mediated uptake (Apilimod, Censavudine, Icerguastat rodent proxy, Lamotrigine)."
+    ],
+    "unmeasured_denominators": [
+      "Genebass UKB 394K exomes (PMID:36778668) resolved 7/10 genes and timed out at 90s on 3/10 (SCFD1, CFAP410, SARM1: unmeasured, never zero); IMPC homozygous null (-/-) 0 calls can reflect untested mouse lines (Tbk1, Sod1, Sarm1).",
+      "SwissADME (PMID:28256516) enforces a ~17-call per-session quota (17/36 alphabetical A-L drugs scored; 19 M-V drugs and call #37 external polar control unmeasured HTTP 403); Pharos misses newer/regional approvals (Deucravacitinib, Edaravone=0).",
+      "GTEx v10 (PMID:32913098) MOBP cervical-cord sQTLs hit the 100/page API cap (>=100; exact uncapped count unmeasured; queried across 2 CNS tissues only: cervical cord positive vs brain cortex null), gene-level GTEx v10 sQTLs are not fine-mapped for direct GWAS SNP colocalization or LD (CFL1 rs1939212 lies 28,558 bp from rs2308217 across a 3,507-bp gene; MOBP rs631312 lies 1,388 bp from rs1768149), OpenCRAVAT GERP/PhastCons populated on 1/18 and its SpliceAI module on 2/18 (0.6269 vs direct SpliceAI 0.690 on rs1939212 reflecting masked/raw or window differences), and AlphaFill had no homolog entry for 3/12 targets (ATG4B, CHMP7, CYFIP2)."
+    ],
+    "status_downgrades": [
+      "Option-1 Living Research Log intake only (0 candidate additions across 58 hypotheses; 0 tier or rank changes; 0/12 frozen historical stage CSV diffs; 18/21 registries unchanged; 277 ClinicalTrials.gov records unchanged)."
+    ],
+    "confounding_notes": [
+      "OmniPath enzyme-substrate queries mix curated signaling (SIGNOR/KEA/PhosphoSitePlus) with computational MIMP motif predictions and REACH/ProtMapper NLP text-mining (which produced a false-positive IL1RL1-to-RB1 S807 edge until filtered).",
+      "L1000FWD (PMID:29420694) profiles 978 landmark transcripts (blind to cryptic splicing), returns inverted API z-score signs relative to its docstring (similar < 0, opposite > 0), and all 10 q<=0.05 TARDBP-KD opposite hits occur in immortalized cancer lines (7/10 prostate VCAP/PC3, 2/10 breast MCF7, 1/10 melanoma A375) rather than motor neurons.",
+      "MobiDB-lite misses coupled-folding coiled-coil disorder on monomeric STMN2 (null disorder fraction despite 5 UniProt phosphoserines); because monomeric AlphaFold pLDDT can also over-predict conditional holo helices, cross-check experimental disorder registries (DisProt/NMR/CD) and AlphaFold PAE. ENCORI (starBase v2.0 lineage, PMID:24297251) reflects gene-wide CLIP occupancy across mostly cell lines rather than coordinate-matched cryptic-exon binding. Genebass SPATA2 status epilepticus (p=2.38e-5) and FinnGen GPNMB Parkinson's (p=2.09e-4) are nominal/sub-phenome-wide associations."
+    ]
+  }
+}

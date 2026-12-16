@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (145 rows, 42 releases).
+"""Clean display projection for Living Research Log entries (148 rows, 43 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.11",
+        "dt": "2026-12-16",
+        "scope": "REGISTRY_GATE",
+        "badge": "Tool Calibration · 148 Log",
+        "digest": "Calibrated 25 biomedical tools across 24 scorecard rows pairing GenCC and ClinGen (13 empirical promotions, 5 domain-bounded opt-in, 2 quarantined, 4 unavailable/superseded): grounded CFAP410-NEK1, YKT6-STX17-SNAP29, DNAJC7-HSPA8, STMN2 S62, and YKT6 S174 in curated complex/PTM registries, corroborated CFL1 splicing, 10/10 TARDBP CLIP-seq targets, gene-level GTEx v10 sQTLs, and biobank safety bounds, quarantined C2S-Scale-2B (Q8_0 GGUF) and BindingDB REST, and benchmarked SwissADME, Pharos, and L1000FWD (0 additions).",
+        "summary": "Completed multi-tool empirical calibration, Living Research Log ingestion, and SHA-256-verified Tier-A validation across 25 biomedical tools in 24 scorecard rows pairing GenCC and ClinGen (RUN-P4-040, UPD-2026-12-16-08..10; 148 log entries; 1,152 PMIDs, 1,024 DOIs, 277 ClinicalTrials.gov records / 302 total studies unchanged; 0 candidate additions; 0 tier/rank shifts; historical archive tables unchanged across all 58 hypotheses). First, empirical complexome and PTM triangulation via hu.MAP 3.0 (PMID:40425816) and OmniPath (PMID:33749993) passes 4/4 positive anchors and 0/2 negative pairs, recovering CFAP410-NEK1 (huMAP3_02277.1 tier-1 highest confidence; OmniPath echoes hu.MAP lineage rather than independent CORUM), YKT6-STX17-SNAP29 (Compleat + hu.MAP), and DNAJC7-HSPA8 (independent CORUM + hu.MAP) while holding transient CFAP410-FBXO3 and membrane CHMP7-LEMD2 unproven; curated OmniPath PTMs confirm LIMK1 on CFL1 S3, TBK1 on OPTN/SQSTM1, MAPK10/MAPK3 (SIGNOR) and MAPK8/GSK3B (KEA) on STMN2 S62 (separating 7 computational MIMP motif predictions), and PRKCI on YKT6 S174 while filtering 1 REACH/ProtMapper NLP false positive (IL1RL1 on RB1 S807). AlphaFill 4-metric QC (PMID:36424442) separates clean cofactor fits (YKT6 GER/DPV, PFKP ATP/CO, NADSYN1 AMP/DND) from apo-sidechain rotamer clashes under a workspace TCS>0.25 heuristic (YKT6 FAR/DPO, TBK1 BX7, NADSYN1 POP co-crystallized in PDB 6OFB; 3/12 targets lack homolog entries); MobiDB (PMID:39470701) maps CFAP410 (28.5%), CHMP7 (15.7%), and NEK1 (11.9%) disorder while exposing a coiled-coil IDP blind spot on monomeric STMN2 (null fraction despite 5 phosphoserines, requiring DisProt/NMR and AlphaFold PAE checks); and 3D-Beacons (PMID:40133787) resolves 10/10 targets while ESMFold (HTTP 410) and EBI Phobius (HTTP 400) remain unavailable. Second, splicing, CLIP-seq, and human genetic safety checks corroborate CFL1 rs1939212 (SpliceAI 0.690 donor loss vs AlphaGenome 2 0.41748; OpenCRAVAT 0.6269), log sub-threshold tissue-agnostic SpliceAI on IL1RL1 rs1420101 (0.075 < 0.20 cutoff vs endothelial AlphaGenome 2 0.13721; 4/18 out-of-window nulls; WT ceiling on UNC13A rs12608932 0.007), confirm dual SARM1/SLC46A1 3'UTR overlap at rs739439 via OpenCRAVAT (PMID:32228266), flag gene-level GTEx v10 sQTLs (PMID:32913098; CFL1 20 cortical sQTLs 28,558 bp away across its 3,507-bp gene; cervical-cord-positive vs cortex null MOBP >=100 at page cap 1,388 bp away; CHI3L1 94; GPNMB 12; direct GWAS colocalization untested), verify 10/10 ALS targets are TARDBP-bound in gene-wide ENCORI CLIP-seq (starBase v2.0 lineage, PMID:24297251; incl. KCNQ2 in human motor neurons; HBB control 0; exon-level overlap untested), and add FinnGen r12 (PMID:36653562: IL1RL1 13 GWS Asthma/COPD p=1.21e-36, CFL1 Height p=1.15e-16, nominal GPNMB PD p=2.09e-4), GenCC/ClinGen (CFAP410 ciliopathy, CYFIP2 DEE65, CLCN3 seizures, NEK1 ALS24), homozygous (-/-) IMPC knockouts (mortality on Cyfip2/Scfd1/Xpot/Gpx3; immune Spata2; multi-system Nek1/G2e3), and Genebass (7/10 resolved, nominal SPATA2 status epilepticus p=2.38e-5; 3/10 90s timeouts unmeasured). Third, C2S-Scale-Gemma-2-2B (Q8_0 GGUF; DOI:10.1101/2025.04.14.648850 [preprint]) is quarantined on 4 kill-switches (PBMC HVG collapse, CNS rank-order insensitivity with 10/12 unchanged on reverse/shuffle, 5/5 random endothelial collapse, ALS MN myelin hallucination and microglia top-20 ribo/MT shift while missing STMN2/UNC13A/NEFL) and BindingDB REST is quarantined (0 affinities on 5/8 tested ALS drugs), while SwissADME (PMID:28256516) achieves 0/7 false positives (95% CI 59.0-100.0%), 6/10 sensitivity, native binary BBB AUROC 0.8000, and custom 3-tier ordinal AUROC 0.9214 (n=17) / 1.0000 (non-TDC BBB_Martins n=11, 0/4 FP 95% CI 39.8-100.0%, p=0.00806; SwissADME training overlap unchecked; ~17-call quota; catching Baricitinib/Deucravacitinib efflux while missing Apilimod/Censavudine/Lamotrigine/Icerguastat across BOILED-Egg TPSA >79 A^2 polarity and carrier-uptake bounds; Icerguastat 0.40 rodent proxy only), Pharos (PMID:36624666) recovers Baricitinib/Apilimod/Riluzole/Guanabenz/Bosutinib targets, and L1000FWD (PMID:29420694) TARDBP-KD hits remain restricted to cancer lines with inverted API zscore signs.",
+        "bullets": [
+            "Empirical Complexes, Curated PTMs, AlphaFill & MobiDB: Syncs EALS-002, EALS-023, EALS-055, and EALS-057 cards/monographs plus 5 portfolio anchors (UPD-2026-12-16-08), grounding CFAP410-NEK1 (hu.MAP 3.0 tier 1), YKT6-STX17-SNAP29, DNAJC7-HSPA8 (CORUM + hu.MAP), STMN2 S62 kinases, and PRKCI on YKT6 S174 while separating REACH/ProtMapper NLP false positives, AlphaFill apo clashes (workspace TCS>0.25), and MobiDB's STMN2 coiled-coil IDP blind spot.",
+            "SpliceAI, GTEx v10 sQTL, ENCORI CLIP & Biobank Safety: Syncs EALS-002, EALS-006, EALS-007, EALS-030, EALS-045, EALS-055, and EALS-057 cards/monographs plus 9 portfolio anchors (UPD-2026-12-16-09), corroborating CFL1 (0.690) vs sub-threshold IL1RL1 (0.075 < 0.20) splicing, dual SARM1/SLC46A1 3'UTR rs739439, 10/10 gene-wide TARDBP CLIP targets (KCNQ2 in human motor neurons), gene-level GTEx v10 sQTLs (cervical-cord MOBP >=100; cortical CFL1/CHI3L1/GPNMB), and FinnGen r12 / GenCC / ClinGen / IMPC / Genebass safety bounds.",
+            "C2S-Scale & BindingDB Quarantines + SwissADME / Pharos: Syncs EALS-019 and EALS-020 triage cards plus 5 portfolio anchors (UPD-2026-12-16-10), quarantining C2S-Scale-2B (Q8_0 GGUF; 4 kill-switches) and BindingDB REST (0 affinities on 5/8 ALS drugs), benchmarking SwissADME (0/7 FP [59-100%], 6/10 sens, native BBB 0.800, custom ordinal 0.9214) and Pharos polypharmacology, and scoping L1000FWD TARDBP-KD hits to cancer lines.",
+        ],
+    },
     {
         "tag": "v2.12.10",
         "dt": "2026-12-16",
@@ -481,6 +494,42 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-16-10": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "C2S-Scale-2B Quarantine, SwissADME CNS Benchmark, Pharos Polypharmacology & L1000FWD Ceiling",
+        "dlt": ["C2S-Scale Quarantined (4 KS)", "SwissADME 0/7 FP · 6/10 Sens", "Pharos > BindingDB REST"],
+        "htk": "Quarantined C2S-Scale-2B (Q8_0 GGUF; 4 kill-switches) and BindingDB REST (0 affinities on 5/8 tested ALS drugs), benchmarked SwissADME CNS efflux (0/7 FP, 6/10 sensitivity, native BBB AUROC 0.800, custom ordinal 0.9214) alongside Pharos targets, and scoped L1000FWD hits to cancer lines.",
+        "tk": "C2S-Scale-2B (Q8_0 GGUF; preprint) fails PBMC HVGs, CNS rank-order (10/12 unchanged), random inputs (5/5 endothelial), and ALS MN myelin hallucination. SwissADME hits 0/7 FP and 6/10 sens (native BBB 0.800; ordinal 0.9214; ~17-call quota), Pharos supersedes BindingDB REST (0 on 5/8 drugs), and L1000FWD stays cancer-line-bound.",
+        "plbl": "Baseline Single-Cell LLMs, BOILED-Egg/P-gp Models & Polypharmacology Tools",
+        "sv": [
+            "C2S-Scale-Gemma-2-2B (Q8_0 GGUF) Four-Kill-Switch Quarantine (Preprint)",
+            "SwissADME Matched CNS PK Benchmark, Pharos vs BindingDB REST & L1000FWD Cancer-Line Ceiling",
+        ],
+    },
+    "UPD-2026-12-16-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "SpliceAI, GTEx v10 sQTL, ENCORI CLIP & Biobank Genetic Safety Calibration",
+        "dlt": ["CFL1 SpliceAI 0.690", "ENCORI 10/10 TARDBP", "FinnGen IL1RL1 13 GWS"],
+        "htk": "Corroborated CFL1 splicing (0.690) vs sub-threshold IL1RL1 (0.075 < 0.20), 10/10 gene-wide TARDBP CLIP-seq targets, dual SARM1/SLC46A1 3'UTR overlap, gene-level GTEx v10 sQTLs, and biobank/knockout safety bounds across FinnGen r12, GenCC/ClinGen, IMPC, and Genebass.",
+        "tk": "SpliceAI confirms CFL1 rs1939212 (0.690) vs sub-threshold IL1RL1 (0.075 < 0.20), OpenCRAVAT flags dual SARM1/SLC46A1 3'UTR rs739439, and ENCORI confirms 10/10 TARDBP targets (KCNQ2 in human motor neurons). GTEx v10 flags cervical-cord MOBP (>=100 at page cap) and cortical CFL1/CHI3L1/GPNMB sQTLs (colocalization untested); FinnGen/GenCC/IMPC map safety.",
+        "plbl": "Baseline AlphaGenome 2 Splicing Hits, Gene-Level sQTLs & Biobank Safety Databases",
+        "sv": [
+            "SpliceAI, OpenCRAVAT, Gene-Level GTEx v10 sQTL & Gene-Wide ENCORI TARDBP CLIP-Seq Triangulation",
+            "FinnGen r12 Pleiotropy, GenCC/ClinGen Monogenic Liabilities, Homozygous IMPC Knockouts & Genebass Timeouts",
+        ],
+    },
+    "UPD-2026-12-16-08": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Empirical Complex, Curated Kinase-PTM, AlphaFill Cofactor & MobiDB Structural Calibration",
+        "dlt": ["CFAP410-NEK1 hu.MAP Tier 1", "AlphaFill 4-Metric QC", "MobiDB STMN2 Gap"],
+        "htk": "Grounded CFAP410-NEK1, YKT6-STX17-SNAP29, DNAJC7-HSPA8, STMN2 S62 kinases, and PRKCI on YKT6 S174 in curated proteomic/PTM registries while separating NLP false positives, AlphaFill apo clashes, and MobiDB coiled-coil IDP blind spots.",
+        "tk": "hu.MAP 3.0 and OmniPath recover CFAP410-NEK1 (tier-1 highest confidence, hu.MAP lineage), YKT6-STX17-SNAP29, and DNAJC7-HSPA8 (CORUM + hu.MAP), holding CFAP410-FBXO3 and CHMP7-LEMD2 unproven. Curated PTMs confirm STMN2 S62 and YKT6 S174 while filtering REACH/ProtMapper NLP errors; AlphaFill flags apo-rotamer clashes (workspace TCS>0.25) and MobiDB misses STMN2 coiled-coil disorder.",
+        "plbl": "Baseline AlphaFold 3 Multimers, Predicted Kinase Sites & Apo Cofactor Transplants",
+        "sv": [
+            "Empirical Complexomes (hu.MAP 3.0 / OmniPath) & Curated Kinase-Substrate PTM Triangulation",
+            "AlphaFill 4-Metric Cofactor QC, MobiDB Disorder Blind Spots & 3D-Beacons Provider Coverage",
+        ],
+    },
     "UPD-2026-12-16-07": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Sortilin-Blockade Compartment Trap & Oral U1 snRNP 5'SS Splice-Glue Ceiling",

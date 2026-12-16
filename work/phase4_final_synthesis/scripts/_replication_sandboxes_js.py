@@ -71,10 +71,12 @@ function renderRepInspector(isEmpty=false){
     if(!r){ box.innerHTML = retBar + '<div class="text-[var(--muted-foreground)]">No matching run.</div>'; return; }
     const sLinks = r.script.split(';').filter(Boolean).map(sp => `<div><a href="https://github.com/helloimra/ExploreALS/blob/main/${esc(sp)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono break-all">${esc(sp)} &nearr;</a></div>`).join('');
     const isLivSynth = Boolean(r.liv) || /^RUN-P4-(?:00[7-9]|0[1-9]\d|[1-9]\d\d)$/.test(r.id);
-    const isHistRun = !r.flag && r.id !== 'RUN-P4-002' && r.id !== 'RUN-P4-029' && /^RUN-(?:P2|P3A|P3B|P4-(?:00[13-9]|01\d|02[0-8]))/.test(r.id);
+    const _latestP4Anc = (typeof DATA_UPDATES !== 'undefined' && DATA_UPDATES.length && Array.isArray(DATA_UPDATES[0].ancs)) ? DATA_UPDATES[0].ancs.find(a => /^RUN-P4-\d+$/.test(a)) : null;
+    const latestSynthId = _latestP4Anc || 'RUN-P4-002';
+    const isHistRun = !r.flag && r.id !== 'RUN-P4-002' && r.id !== latestSynthId && /^RUN-(?:P2|P3A|P3B|P4-(?:00[13-9]|0[1-9]\d|[1-9]\d\d))/.test(r.id);
     const latestRelTag = (typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length) ? DATA_RELEASE_META[0].tag : 'current';
     const histChip = isHistRun
-      ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="Historical stage or prior-release run summary; see RUN-P4-002 and RUN-P4-038 for current ${esc(latestRelTag)} portfolio counts">Historical Stage Run</span>`
+      ? ` <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono text-xs whitespace-nowrap" title="Historical stage or prior-release run summary; see RUN-P4-002 and ${esc(latestSynthId)} for current ${esc(latestRelTag)} portfolio counts">Historical Stage Run</span>`
       : '';
     const scopeChip = isLivSynth
       ? `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs whitespace-nowrap" title="Compiles Living Research Log synthesis rows; external 2025-2026 GEO/CT.gov/PDB cohorts cited in the Living Log sit outside the ${DATA_DATASETS.length} core staged datasets">Living-Log Registry Synthesis</span>${histChip}`
@@ -255,7 +257,7 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.12.10'};
+    const outObj = {version:'2.12.11'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
     downloadBlob('exploreals_v2_12_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;

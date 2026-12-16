@@ -1,0 +1,363 @@
+{
+  "PMID:24297251": {
+    "pmid": "24297251",
+    "doi": "10.1093/nar/gkt1248",
+    "pmcid": "PMC3964941",
+    "title": "starBase v2.0: decoding miRNA-ceRNA, miRNA-ncRNA and protein-RNA interaction networks from large-scale CLIP-Seq data.",
+    "first_author": "Li JH",
+    "senior_author": "Yang JH",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2014 Jan",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26014595": {
+    "pmid": "26014595",
+    "doi": "10.1056/NEJMsr1406261",
+    "pmcid": "PMC4474187",
+    "title": "ClinGen--the Clinical Genome Resource.",
+    "first_author": "Rehm HL",
+    "senior_author": "ClinGen",
+    "journal": "N Engl J Med",
+    "pubdate": "2015 Jun 04",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, N.I.H., Intramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:28256516": {
+    "pmid": "28256516",
+    "doi": "10.1038/srep42717",
+    "pmcid": "PMC5335600",
+    "title": "SwissADME: a free web tool to evaluate pharmacokinetics, drug-likeness and medicinal chemistry friendliness of small molecules.",
+    "first_author": "Daina A",
+    "senior_author": "Zoete V",
+    "journal": "Sci Rep",
+    "pubdate": "2017 Mar 03",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29420694": {
+    "pmid": "29420694",
+    "doi": "10.1093/bioinformatics/bty060",
+    "pmcid": "PMC6454499",
+    "title": "L1000FWD: fireworks visualization of drug-induced transcriptomic signatures.",
+    "first_author": "Wang Z",
+    "senior_author": "Ma'ayan A",
+    "journal": "Bioinformatics",
+    "pubdate": "2018 Jun 15",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30661751": {
+    "pmid": "30661751",
+    "doi": "10.1016/j.cell.2018.12.015",
+    "pmcid": "",
+    "title": "Predicting Splicing from Primary Sequence with Deep Learning.",
+    "first_author": "Jaganathan K",
+    "senior_author": "Farh KK",
+    "journal": "Cell",
+    "pubdate": "2019 Jan 24",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32228266": {
+    "pmid": "32228266",
+    "doi": "10.1200/CCI.19.00132",
+    "pmcid": "PMC7113103",
+    "title": "Integrated Informatics Analysis of Cancer-Related Variants.",
+    "first_author": "Pagel KA",
+    "senior_author": "Karchin R",
+    "journal": "JCO Clin Cancer Inform",
+    "pubdate": "2020 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32913098": {
+    "pmid": "32913098",
+    "doi": "10.1126/science.aaz1776",
+    "pmcid": "PMC7737656",
+    "title": "The GTEx Consortium atlas of genetic regulatory effects across human tissues.",
+    "first_author": "GTEx Consortium",
+    "senior_author": "GTEx Consortium",
+    "journal": "Science",
+    "pubdate": "2020 Sep 11",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33749993": {
+    "pmid": "33749993",
+    "doi": "10.15252/msb.20209923",
+    "pmcid": "PMC7983032",
+    "title": "Integrated intra- and intercellular signaling knowledge for multicellular omics analysis.",
+    "first_author": "T\u00fcrei D",
+    "senior_author": "Saez-Rodriguez J",
+    "journal": "Mol Syst Biol",
+    "pubdate": "2021 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35507016": {
+    "pmid": "35507016",
+    "doi": "10.1016/j.gim.2022.04.017",
+    "pmcid": "PMC7613247",
+    "title": "The Gene Curation Coalition: A global effort to harmonize gene-disease evidence resources.",
+    "first_author": "DiStefano MT",
+    "senior_author": "Rehm HL",
+    "journal": "Genet Med",
+    "pubdate": "2022 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36305825": {
+    "pmid": "36305825",
+    "doi": "10.1093/nar/gkac972",
+    "pmcid": "PMC9825559",
+    "title": "The International Mouse Phenotyping Consortium: comprehensive knockout phenotyping underpinning the study of human disease.",
+    "first_author": "Groza T",
+    "senior_author": "Parkinson H",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2023 Jan 06",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36424442": {
+    "pmid": "36424442",
+    "doi": "10.1038/s41592-022-01685-y",
+    "pmcid": "PMC9911346",
+    "title": "AlphaFill: enriching AlphaFold models with ligands and cofactors.",
+    "first_author": "Hekkelman ML",
+    "senior_author": "Perrakis A",
+    "journal": "Nat Methods",
+    "pubdate": "2023 Feb",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36624666": {
+    "pmid": "36624666",
+    "doi": "10.1093/nar/gkac1033",
+    "pmcid": "PMC9825581",
+    "title": "Pharos 2023: an integrated resource for the understudied human proteome.",
+    "first_author": "Kelleher KJ",
+    "senior_author": "Oprea TI",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2023 Jan 06",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "36744505"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36778668": {
+    "pmid": "36778668",
+    "doi": "10.1016/j.xgen.2022.100168",
+    "pmcid": "PMC9903662",
+    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841 UK Biobank exomes.",
+    "first_author": "Karczewski KJ",
+    "senior_author": "Neale BM",
+    "journal": "Cell Genom",
+    "pubdate": "2022 Sep 14",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38606777": {
+    "pmid": "38606777",
+    "doi": "10.1093/brain/awae109",
+    "pmcid": "",
+    "title": "Apilimod dimesylate in C9orf72 amyotrophic lateral sclerosis: a randomized phase 2a clinical trial.",
+    "first_author": "Babu S",
+    "senior_author": "Young PR",
+    "journal": "Brain",
+    "pubdate": "2024 Sep 03",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase II",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39470701": {
+    "pmid": "39470701",
+    "doi": "10.1093/nar/gkae969",
+    "pmcid": "PMC11701742",
+    "title": "MOBIDB in 2025: integrating ensemble properties and function annotations for intrinsically disordered proteins.",
+    "first_author": "Piovesan D",
+    "senior_author": "Tosatto SCE",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2025 Jan 06",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39731185": {
+    "pmid": "39731185",
+    "doi": "10.1186/s12974-024-03327-w",
+    "pmcid": "PMC11674182",
+    "title": "Th17 and effector CD8 T cells relate to disease progression in amyotrophic lateral sclerosis: a case control study.",
+    "first_author": "Itou T",
+    "senior_author": "Izumi Y",
+    "journal": "J Neuroinflammation",
+    "pubdate": "2024 Dec 27",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40133787": {
+    "pmid": "40133787",
+    "doi": "10.1016/j.jmb.2025.168967",
+    "pmcid": "",
+    "title": "AlphaFold Protein Structure Database and 3D-Beacons: New Data and Capabilities.",
+    "first_author": "Fleming J",
+    "senior_author": "Velankar S",
+    "journal": "J Mol Biol",
+    "pubdate": "2025 Aug 01",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40425816": {
+    "pmid": "40425816",
+    "doi": "10.1038/s44320-025-00121-5",
+    "pmcid": "PMC12222714",
+    "title": "hu.MAP3.0: atlas of human protein complexes by integration of >25,000 proteomic experiments.",
+    "first_author": "Fischer SN",
+    "senior_author": "Drew K",
+    "journal": "Mol Syst Biol",
+    "pubdate": "2025 Jul",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "DOI:10.1101/2025.04.14.648850": {
+    "doi": "10.1101/2025.04.14.648850",
+    "title": "Scaling Large Language Models for Next-Generation Single-Cell Analysis",
+    "first_author": "Rizvi S",
+    "author_source": "Crossref_canonical_author0",
+    "journal": "bioRxiv (preprint)",
+    "year": "2026",
+    "pubdate": "2026-01-01",
+    "v1_date": "2025-04-17",
+    "preprint_version": "v4",
+    "peer_reviewed_journal_doi": null,
+    "is_preprint": true,
+    "source_api": "Crossref_bioRxiv_REST"
+  }
+}

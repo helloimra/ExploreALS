@@ -468,6 +468,103 @@ BIOAI_TOOL_CALIBRATION_REGISTRY: dict[str, dict[str, str]] = {
         "decision_value_boundary": "Skip unless explicitly funded; use free AlphaFold 3 Web Server or experimental PDBs instead.",
         "reopen_criterion": "Local open-weights GPU deployment or explicitly authorized API credits.",
     },
+    # --- Phase 23 Exploratory Tools Pilot Calibrations (25 distinct tools across 24 rows) ---
+    "humap3_omnipath_complexes": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "4/4 positive anchors (C9orf72-SMCR8/WDR41, CYFIP2-WAVE, TBK1-TANK/AZI2); 0/2 negative pairs (CFAP410-SARM1/IL1RL1); recovered CFAP410-NEK1 (huMAP3_02277.1 conf=1), YKT6-STX17-SNAP29, DNAJC7-HSPA8",
+        "decision_value_boundary": "Opt-in empirical cross-check for AF3 multimers; check source provenance inside OmniPath because CFAP410-NEK1 echoes hu.MAP/hu.MAP2/hu.MAP3 (not independent CORUM), and absence of transient E3/membrane pairs is UNPROVEN_UNTESTED.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "omnipath_enzyme_substrate_curated": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "LIMK1->CFL1:S3 & TBK1->OPTN/SQSTM1 recovered; curated SARM1=0 & IL1RL1=0 after catching 1 REACH_ProtMapper NLP false positive (IL1RL1->RB1:S807)",
+        "decision_value_boundary": "Opt-in empirical cross-check for AlphaFold Kinome predictions; MUST exclude REACH_ProtMapper/ProtMapper NLP text-mining rows and separate database-curated (SIGNOR/PhosphoSite/KEA) from *_MIMP motif predictions.",
+        "reopen_criterion": "Maintained active empirical oracle with mandatory curated-source filter.",
+    },
+    "alphafill_cofactor_transplants": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "PFKP (ATP/CO), NADSYN1 (AMP/DND), YKT6 (GER/DPV clean TCS<=0.25 vs clashing FAR/DPO TCS>0.25); 3/12 targets had no homolog record",
+        "decision_value_boundary": "Opt-in cofactor/lipid pocket verification on AlphaFold models; MUST inspect all 4 validation metrics (sequence_identity, best_local_rmsd, global_rmsd, clash_score/TCS) rather than RMSD alone.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "threed_beacons_structure_summary": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "10/10 ALS targets resolved across PDBe, AlphaFold DB, SWISS-MODEL, PED, Bindome, AlphaFill",
+        "decision_value_boundary": "Opt-in target-level inventory separating experimentally determined PDBe vs ab-initio/ensemble coverage.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "finngen_r12_phewas": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "TCF7L2 rs7903146->T2D p=1.05e-282; 11/11 ALS SNPs resolved (IL1RL1 rs1420101 13 GWS asthma/COPD; GPNMB rs858239 top hit PD p=2.09e-04)",
+        "decision_value_boundary": "Opt-in common-variant human pleiotropy & biomarker genetic-confounder scan (FinnGen r12 up to 500,348 Finns); account for Finnish founder LD.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "gencc_clingen_impc_validity_ko": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "TBK1 & SOD1 Definitive ALS validity; OR2T11=0 assertions/0 IMPC; flagged CFAP410 ciliopathy, CYFIP2 DEE65, CLCN3 seizures, NEK1 46 IMPC calls & Cyfip2/Scfd1/Xpot/Gpx3 mortality",
+        "decision_value_boundary": "Opt-in human monogenic safety liability and standardized mouse KO phenotyping; treat 0 IMPC calls as potentially untested line rather than viable null.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "pharos_ligand_targets": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "Baricitinib (7 targets incl. JAK1/2/AAK1/TYK2), Guanabenz (ADRA2A pAct=7.82), Riluzole (8), Apilimod (PIKFYVE 7.85), NONEXISTENT=0",
+        "decision_value_boundary": "Opt-in polypharmacology & off-target lookup (superior to BindingDB); cross-check ChEMBL/FDA for recent/regional approvals absent in TCRD (e.g., Deucravacitinib, Edaravone).",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "spliceai_gtex_v10_encori_opencravat": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "SpliceAI pos ctrl 0.827 & CFL1 rs1939212 0.690 donor loss (matching AG2 0.417); GTEx v10 MOBP >=100 spinal sQTLs (0 cortex) & CHI3L1/GPNMB cortex sQTLs; ENCORI 10/10 TARDBP-bound vs HBB=0; OpenCRAVAT 18/18 consequence+CADD",
+        "decision_value_boundary": "Opt-in splicing/RBP/transcript triangulation; SpliceAI is WT-TDP-43-intact and null outside gene bodies; GTEx v10 gene-level sQTLs require colocalization before assigning to a GWAS SNP (check pagination cap >=100); OpenCRAVAT GERP/PhastCons sparse on non-coding SNPs.",
+        "reopen_criterion": "Maintained active empirical oracle.",
+    },
+    "genebass_ukb_plof_phewas": {
+        "status": "DOMAIN_BOUNDED_OPT_IN",
+        "benchmark_anchor": "PCSK9 pLoF->LDL p=3.58e-132 (n=376,106); resolved 7/10 genes, 3/10 (SCFD1, CFAP410, SARM1) timed out at 90s upstream",
+        "decision_value_boundary": "Opt-in for targeted 1-3 gene systemic pLoF safety checks only (not bulk sweeps; underpowered for rare MND; store timeouts as null/UNMEASURED, never 0).",
+        "reopen_criterion": "Upstream API latency fix or local Hail/summary table staging.",
+    },
+    "swissadme_boiled_egg_pgp": {
+        "status": "DOMAIN_BOUNDED_OPT_IN",
+        "benchmark_anchor": "Matched alphabetical n=17 (A-L) native binary BBB AUROC 0.8000 (0/7 FP [59.0-100.0%], 6/10 sens) & custom 3-tier ordinal AUROC 0.9214 / non-TDC BBB_Martins n=11 1.0000 (0/4 FP [39.8-100.0%], vs Wager 0.9286, TxGemma 0.8393), catching Baricitinib/Colchicine/Deucravacitinib",
+        "decision_value_boundary": "Opt-in secondary efflux/BBB screen for <=10 priority drugs only (hard ~17-call per-session HTTP 403 quota — never bypass; false negatives across BOILED-Egg TPSA >79 A^2 polarity and carrier-mediated uptake bounds like Apilimod/Censavudine/Lamotrigine/Icerguastat).",
+        "reopen_criterion": "Local open implementation or higher sanctioned quota.",
+    },
+    "l1000fwd_connectivity": {
+        "status": "DOMAIN_BOUNDED_OPT_IN",
+        "benchmark_anchor": "TP53 positive control 50/50 q<=0.05 (min_q=1.60e-32); 0/3 random gene draws at q<=0.05; Kozareva TARDBP-KD opposite 10 hits (min_q=0.0041)",
+        "decision_value_boundary": "Exploratory hypothesis generation only (all hits reside in immortalized cancer cell lines VCAP/PC3/MCF7/A375 on 978 landmark genes, not human motor neurons; live API zscore sign is inverted vs docstring: similar<0, opposite>0).",
+        "reopen_criterion": "Human neuronal perturbation connectivity atlas.",
+    },
+    "protein_design_campaign_path_a": {
+        "status": "DOMAIN_BOUNDED_OPT_IN",
+        "benchmark_anchor": "Bundled preflight_submission.py matched 4/4 format/disclosure/prompt-injection fixtures; Path A lacks ESMFold (HTTP 410) & Phobius (HTTP 400)",
+        "decision_value_boundary": "Opt-in zero-key target QC and submission disclosure hygiene only; wet-lab de novo binder design requires Path B GPU engines and remains out of CarbonALS biosecurity scope.",
+        "reopen_criterion": "Authorized Path B campaign if explicitly commissioned.",
+    },
+    "mobidb_disorder_ptms": {
+        "status": "DOMAIN_BOUNDED_OPT_IN",
+        "benchmark_anchor": "CFAP410 (28.5%), CHMP7 (15.7%), NEK1 (11.9%, 15 PTMs), STMN2 (5 UniProt phosphoserines); missed monomeric coiled-coil IDP disorder in STMN2 (null)",
+        "decision_value_boundary": "Opt-in UniProt PTM & linear-disorder lookup; ALWAYS pair with DisProt/NMR and AlphaFold PAE/pLDDT so coupled-folding IDPs (like STMN2) are never misclassified as ordered.",
+        "reopen_criterion": "Pair with structural ensemble/pLDDT metrics.",
+    },
+    "c2s_scale_gemma2_2b": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "Failed 4 kill-switches on RX 9070 XT Vulkan (Q8_0 GGUF): PBMC HVG collapse (0.133/0.0), CNS rank-order insensitivity (10/12 unchanged on reverse/shuffle; pooled broad acc rose 0.5185->0.7407), 5/5 random mode-collapse to 'endothelial cell', ALS MN oligodendrocyte myelin hallucination (MBP/PLP1/MOG/ST18) & ALS microglia top-20 ribo/MT rank shift (0.80 vs 0.05)",
+        "decision_value_boundary": "Default: SKIP. Do not use C2S-Scale-Gemma-2-2B for ALS disease/TDP-43 perturbation or zero-shot cell-type annotation.",
+        "reopen_criterion": "Larger or CNS/perturbation-calibrated release passing rank-order sensitivity, random-input calibration, and human motor-neuron TDP-43 KD controls without lineage hallucination.",
+    },
+    "bindingdb_compound_targets": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "Returned 0 affinities for 5/8 tested ALS drugs (Riluzole, Apilimod, Guanabenz, Edaravone, Deucravacitinib); REST endpoint ignores similarity_cutoff",
+        "decision_value_boundary": "Default: SKIP. Use Pharos_get_ligand_targets and ChEMBL instead.",
+        "reopen_criterion": "Upstream BindingDB REST similarity-filtering fix.",
+    },
+    "esmfold_api_and_admetai_and_phobius": {
+        "status": "UNAVAILABLE_UPSTREAM",
+        "benchmark_anchor": "Phase 23 CP-0 probes: ESMFold HTTP 410 Gone (Meta retired API), ADMETAI missing local admet-ai wheel, EBI Phobius HTTP 400 fair-use block (MGI_get_phenotypes superseded by IMPC)",
+        "decision_value_boundary": "Default: SKIP until upstream availability or local wheels change; substitute AFDB/AF3, SwissADME/Wager MPO, and IMPC.",
+        "reopen_criterion": "Verified live CP-0 probe returning HTTP 200 and passing positive/negative anchor controls.",
+    },
 }
 
 _AF3_WEB_SUPPORTED_LIGAND_CCDS: frozenset[str] = frozenset({
