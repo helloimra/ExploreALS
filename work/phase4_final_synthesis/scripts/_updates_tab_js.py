@@ -66,6 +66,7 @@ function humanizeUpdateProse(raw){
     .replace(/\bactive surfaces\b/gi, 'active reports')
     .replace(/\bzero rank or frozen-ledger edits\b/gi, 'zero rank or historical-record edits')
     .replace(/\bfrozen-ledger\b/gi, 'historical-record')
+    .replace(/\bfrozen-CSV\b/gi, 'historical-archive table')
     .replace(/\bfrozen catalog caution rule\b/gi, 'existing splice-window caution rule')
     .replace(/\bfrozen registries\b/gi, 'existing tables')
     .replace(/\bhistorical registries\b/gi, 'historical tables')

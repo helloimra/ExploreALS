@@ -1302,6 +1302,67 @@ def _audit_phase6_scripts(
                     errors.append(f"POSITIONAL_ILOC_COL_INDEX: {rel_s}:L{node.lineno} (resolve DataFrame columns by header name, never positional .iloc[:, col])")
                 if isinstance(node, ast.ExceptHandler) and len(node.body) == 1 and isinstance(node.body[0], ast.Pass):
                     errors.append(f"SILENT_EXCEPT_PASS: {rel_s}:L{node.lineno} (log or fail loud instead of silent except: pass)")
+
+    # Phase 22+ / 23+ script AST guards (also covers letter-suffixed phase22c_/phase23a_ dirs)
+    p22_scripts: list[Path] = []
+    for pdir in sorted(work_root.glob("phase*")):
+        if scope != "all" and pdir.name in ARCHIVED_WORK_DIRS:
+            continue
+        if not _phase_dir_matches_filter(pdir.name, phases, since_phase, exclude_phases):
+            continue
+        if pdir.is_dir() and re.match(r"^phase(?:2[2-9]|[3-9]\d)[a-z]?_", pdir.name):
+            p22_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
+    for sfp in p22_scripts:
+        rel_s = sfp.relative_to(root).as_posix()
+        pdir_name = sfp.parent.parent.name
+        is_p23_plus = bool(re.match(r"^phase(?:2[3-9]|[3-9]\d)[a-z]?_", pdir_name))
+        src_txt = sfp.read_text(encoding="utf-8")
+        try:
+            tree = ast.parse(src_txt, filename=str(sfp))
+        except SyntaxError:
+            continue
+        # Hardening #3b: unpaginated NCBI esearch.fcgi with retmax= (Phase 22+)
+        if "esearch.fcgi" in src_txt and "retmax" in src_txt:
+            has_pag_guard = any(
+                tok in src_txt
+                for tok in (
+                    "retstart",
+                    "check_paginated_api_completeness",
+                    '["count"]',
+                    "['count']",
+                    '.get("count"',
+                    ".get('count'",
+                )
+            )
+            if not has_pag_guard:
+                errors.append(
+                    f"UNPAGINATED_ESEARCH_RETMAX: {rel_s} calls esearch.fcgi with retmax= without pagination "
+                    f"(retstart) or total count assertion (check_paginated_api_completeness)"
+                )
+        # Hardening #3a: blind Ensembl alleles[1] indexing without GWAS/QTL allele matching (Phase 23+)
+        if is_p23_plus:
+            has_allele_guard = any(
+                tok in src_txt
+                for tok in (
+                    "resolve_biallelic_variant_from_sumstats",
+                    "effect_allele",
+                    "other_allele",
+                    "alleles_verified_biallelic",
+                )
+            )
+            if not has_allele_guard:
+                for node in ast.walk(tree):
+                    if (
+                        isinstance(node, ast.Subscript)
+                        and isinstance(node.slice, ast.Constant)
+                        and node.slice.value == 1
+                    ):
+                        val_expr = ast.unparse(node.value) if hasattr(ast, "unparse") else ""
+                        if "allele" in val_expr.lower():
+                            errors.append(
+                                f"BLIND_ENSEMBL_ALLELES_INDEX1: {rel_s}:L{node.lineno} indexes {val_expr}[1] without "
+                                "GWAS/QTL effect_allele/other_allele resolution (use carbon_als.finemapping.resolve_biallelic_variant_from_sumstats)"
+                            )
     return len(p6_scripts) + len(p7_scripts) + len(p8_plus_scripts)
 
 
@@ -3681,6 +3742,52 @@ def audit_work_outputs(
                         "newer_dep": dep.relative_to(root).as_posix(),
                         "delta_seconds": round(delta, 1),
                     })
+
+    # 4b. Hardening #8 (Bio-AI / docking calibration-triad contract on Phase 22+) & #3c (synthesis freshness vs sibling leaf JSONs on Phase 22c+ / 23+)
+    _bioai_out_re = re.compile(r"(?:vina|docking|af3_returned|txgemma|cellgemma|alphagenome|ag2_|borzoi|boltz)", re.IGNORECASE)
+    _outs_by_pdir: dict[str, list[tuple[Path, str, dict[str, Any]]]] = {}
+    for fp in scoped:
+        pdir_name = fp.parent.parent.name
+        if not re.match(r"^phase(?:2[2-9]|[3-9]\d)[a-z]?_", pdir_name):
+            continue
+        rel = fp.relative_to(root).as_posix()
+        try:
+            data = json.loads(fp.read_text(encoding="utf-8"), parse_constant=_reject_non_rfc8259)
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(data, dict):
+            continue
+        _outs_by_pdir.setdefault(pdir_name, []).append((fp, rel, data))
+        low_n = fp.name.lower()
+        if (
+            _bioai_out_re.search(low_n)
+            and not low_n.startswith("cp0")
+            and "manifest" not in low_n
+            and "synthesis" not in low_n
+            and "conditions" not in low_n
+        ):
+            cg = data.get("calibration_gate")
+            has_pb = ("published_benchmark_passed" in data) or (isinstance(cg, dict) and "published_benchmark_passed" in cg)
+            has_cg = isinstance(cg, dict) and bool(cg)
+            if not (has_pb and has_cg):
+                errors.append(
+                    f"BIOAI_MISSING_CALIBRATION_BENCHMARK: {rel} evaluates a bio-AI/docking model without both "
+                    f"published_benchmark_passed and non-empty calibration_gate"
+                )
+    for pdir_name, items in sorted(_outs_by_pdir.items()):
+        if not re.match(r"^phase(?:22[c-z]|2[3-9]|[3-9]\d)[a-z]?_", pdir_name):
+            continue
+        synths = [(fp, rel, d) for fp, rel, d in items if fp.name.endswith("_synthesis_summary.json")]
+        leaves = [(fp, rel, d) for fp, rel, d in items if not fp.name.endswith("_synthesis_summary.json")]
+        for s_fp, s_rel, s_d in synths:
+            s_ts = str((s_d.get("_meta") or {}).get("generated_utc") or "")
+            for l_fp, l_rel, l_d in leaves:
+                l_ts = str((l_d.get("_meta") or {}).get("generated_utc") or "")
+                if s_ts and l_ts and l_ts > s_ts:
+                    errors.append(
+                        f"STALE_SYNTHESIS_OLDER_THAN_LEAF: {s_rel} (generated_utc={s_ts}) is older than sibling leaf "
+                        f"{l_rel} (generated_utc={l_ts}); re-run the phase synthesis compiler"
+                    )
 
     # 5. Biosecurity check across all scoped work/*/cache/*.json
     for cfp in sorted(work_root.glob("*/cache/*.json")):

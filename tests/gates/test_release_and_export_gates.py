@@ -2722,6 +2722,168 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         dsum_map = json.loads(re.search(r"^const DATA_SUM = (.*);$", html_txt, re.M).group(1))
         self.assertIn("PMID:40865525", json.dumps(dsum_map["EALS-017"]))
 
+    def test_v2129_empirical_qtl_and_audit_guardrails_gates(self) -> None:
+        """v2.12.9 Option 1 Living Log (14q12/17q11.2 QTL/pQTL, Bio-AI calibration firewalls & Section 5 legal triad)."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-038 JSON (LF-only, dynamic flags, zero raw oligo sequences, Tier-A & closed-form verified)
+        r38_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_038_v2129_empirical_qtl_and_audit_guardrails_eval.json"
+        self.assertTrue(r38_fp.is_file(), f"Missing {r38_fp}")
+        raw_bytes = r38_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-038 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-038")
+        r38 = json.loads(raw_txt)
+        self.assertTrue(r38.get("controls_passed"))
+        self.assertTrue(r38.get("published_benchmark_passed"))
+
+        ct = r38.get("citation_and_trials_gate", {})
+        self.assertTrue(ct.get("ctgov_ledger_bijection_ok"))
+        self.assertEqual(ct.get("total_ctgov_ncts"), 273)
+
+        cf = r38.get("closed_form_guardrail_verifications", {})
+        self.assertEqual(cf.get("wingo2025_smr_ratio_exact_reconciliation", {}).get("sarm1_abs_diff"), 0.0)
+        self.assertEqual(cf.get("wingo2025_smr_ratio_exact_reconciliation", {}).get("scfd1_abs_diff"), 0.0)
+        pdb_2z0d = r38.get("tier_a_dataset_verifications", {}).get("DS_PDB_STRUCTURES", {}).get("DS_PDB_2Z0D", {})
+        self.assertEqual(pdb_2z0d.get("atg4b_cterm_ge320_interface_residues"), 3)
+        gencode_v46 = r38.get("tier_a_dataset_verifications", {}).get("DS_GENCODE_V46_COMP_GTF", {})
+        self.assertEqual(gencode_v46.get("nek1_clcn3_bidirectional_boundary", {}).get("gene_span_boundary_bp"), 1)
+        kalrn_blk = gencode_v46.get("kalrn_kalirin7_vs_kalirin12_cryptic_sparing", {})
+        self.assertTrue(kalrn_blk.get("kalirin7_structurally_spared"))
+        self.assertTrue(kalrn_blk.get("kalirin12_spans_cryptic_exon"))
+        self.assertEqual(kalrn_blk.get("kalirin7_upstream_distance_bp"), 181242)
+
+        # 2. Citation lock v2.12.9 & clinical_trials_ledger bijection (273+ CT.gov)
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 12, 9))
+        for pid in ("38514782", "37733863", "38718835", "39779956", "22612593", "21341745", "41120750", "41120751", "41917433", "41986690", "42789089"):
+            self.assertIn(pid, lock["pmids"], f"Missing locked PMID:{pid}")
+
+        # 3. Living updates & retired/banned error strings absent from v2.12.9 updates & rendered HTML
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        v2129_uids = ("UPD-2026-12-15-08", "UPD-2026-12-15-09", "UPD-2026-12-16-01", "UPD-2026-12-16-02")
+        for excluded_uid in ("UPD-2026-12-15-10", "UPD-2026-12-15-11"):
+            self.assertNotIn(excluded_uid, lu_by_id, f"Deferred update {excluded_uid} must not appear in v2.12.9")
+        v2129_banned = (
+            "21 CFR 300.50",
+            "Wave 48",
+            "Wave 49",
+            "Wave 50",
+            "Wave 51",
+            "Wave 52",
+            "Wave 53",
+            "Cycle 6",
+            "Cycle 7",
+            "Kp,uu (0.10)",
+            "CSF metabolomics MR",
+            "reinforcing exclusion of L-Serine",
+        )
+        for uid in v2129_uids:
+            self.assertIn(uid, lu_by_id)
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.12.9")
+            blob = json.dumps(lu_by_id[uid])
+            for bad in v2129_banned:
+                self.assertNotIn(bad, blob, f"Banned string {bad!r} leaked into {uid}")
+
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:8[4-9]|9\d)` core computational")
+        self.assertRegex(sch_txt, r"RUN-P4-03[8-9]")
+        self.assertRegex(sch_txt, r"`(?:14[0-9]|1[5-9]\d)` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:27[3-9]|2[8-9]\d)` rows; `(?:29[8-9]|3\d\d)` total trials")
+
+        # 4. Atomic Section 5 Legal-Notice Triad across LICENSE-DATA.md, CITATION.cff, README.md & HTML footers
+        lic_txt = (ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
+        cff_txt = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertIn("Sections 3 to 5", lic_txt)
+        self.assertIn("## 5. Google DeepMind HAI-DEF", lic_txt)
+        self.assertIn("UPD-2026-12-16-02", lic_txt)
+        self.assertIn(".cif`/PAE", lic_txt)
+        self.assertNotIn("private Phase 22", lic_txt)
+        self.assertIn("Sections 3-5", cff_txt)
+        readme_fp = ROOT / "README.md"
+        if (ROOT / "reports" / "github_pages" / "README.md").is_file():
+            readme_fp = ROOT / "reports" / "github_pages" / "README.md"
+        if readme_fp.is_file():
+            rd_txt = readme_fp.read_text(encoding="utf-8")
+            self.assertIn("Sections 3\u20135", rd_txt)
+            self.assertIn("LICENSE-DATA.md` Section 5", rd_txt)
+            self.assertIn("`140`-entry Living Research Log", rd_txt)
+        # Ensure zero returned AF3 .cif or PAE files are ever exported publicly
+        pub_root = ROOT / "reports" / "github_pages"
+        if pub_root.is_dir():
+            leaked_af3 = [p.as_posix() for p in pub_root.rglob("*") if "af3_returned" in p.as_posix().lower() or "phase22c" in p.as_posix().lower()]
+            self.assertEqual(leaked_af3, [], f"Non-commercial Phase 22C / AF3 files leaked to public export: {leaked_af3}")
+
+        # 5. Synced portfolio anchors, standalone monographs & compiled HTML
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        for acc_id, tok in (
+            ("EALS-002", "pSer62"),
+            ("EALS-006", "1.82 \u00c5"),
+            ("EALS-007", "216.8x"),
+            ("EALS-014", "luminal SUN1"),
+            ("EALS-015", "ARHGAP5"),
+            ("EALS-017", "2.41e-68"),
+            ("EALS-019", "PMID:22612593"),
+            ("EALS-020", "PMID:21341745"),
+            ("EALS-023", "35.12 \u00c5"),
+            ("EALS-030", "2.54e-105"),
+            ("EALS-031", "1.27e-11"),
+            ("EALS-034", "33.3-38.3%"),
+            ("EALS-035", "181.2 kb"),
+            ("EALS-035", "DUET/TRAD"),
+            ("EALS-044", "5.45e-54"),
+            ("EALS-045", "1.41e-37"),
+            ("EALS-053", "cross-docked"),
+            ("EALS-055", "80.24%"),
+            ("EALS-056", "4.08 \u00c5"),
+            ("EALS-057", "88.9%"),
+            ("EALS-058", "PWAS Z=-7.32"),
+        ):
+            self.assertIn(tok, port_by_acc[acc_id]["key_quantitative_anchor"], f"{acc_id} missing synced v2.12.9 token {tok!r}")
+        self.assertNotIn("crystal inhibitor G150", port_by_acc["EALS-053"]["key_quantitative_anchor"])
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.9\)")
+        self.assertIn("LICENSE-DATA.md Section 4", html_txt)
+        self.assertIn("LICENSE-DATA.md Section 5", html_txt)
+        self.assertNotIn("crystal inhibitor G150", html_txt)
+        self.assertNotIn("spared O60229-4", html_txt)
+        self.assertNotIn("O60229-4 1,663 aa", html_txt)
+        mono_dir_chk = html_path.parent / "monographs"
+        if mono_dir_chk.is_dir():
+            for mf in sorted(mono_dir_chk.glob("*.html")):
+                m_txt = mf.read_text(encoding="utf-8")
+                self.assertNotIn("crystal inhibitor G150", m_txt, f"Retired G150 mislabel in {mf.name}")
+                self.assertNotIn("spared O60229-4", m_txt, f"Retired O60229-4 mislabel in {mf.name}")
+                self.assertNotIn("O60229-4 1,663 aa", m_txt, f"Retired O60229-4 mislabel in {mf.name}")
+        for bad in v2129_banned:
+            self.assertNotIn(bad, html_txt, f"Banned string {bad!r} leaked into compiled Explorer HTML")
+        for uid in v2129_uids:
+            self.assertIn(uid, html_txt, f"Missing {uid} in compiled Explorer HTML")
+        self.assertNotIn("UPD-2026-12-15-10", html_txt)
+        self.assertNotIn("UPD-2026-12-15-11", html_txt)
+        mono_dir = html_path.parent / "monographs"
+        if (mono_dir / "EALS-030.html").is_file():
+            m30 = (mono_dir / "EALS-030.html").read_text(encoding="utf-8")
+            self.assertIn("2.54e-105", m30)
+            self.assertIn("LICENSE-DATA.md Section 5", m30)
+            self.assertNotIn("pending Synapse weights", m30)
+        for mid, mtok in (
+            ("EALS-002", "pSer62"),
+            ("EALS-006", "TIGYGD"),
+            ("EALS-007", "216.8x"),
+            ("EALS-031", "1.27e-11"),
+        ):
+            if (mono_dir / f"{mid}.html").is_file():
+                self.assertIn(mtok, (mono_dir / f"{mid}.html").read_text(encoding="utf-8"), f"{mid}.html missing {mtok!r}")
+
 
 if __name__ == "__main__":
     unittest.main()

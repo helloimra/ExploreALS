@@ -1575,6 +1575,7 @@ def verify_phase4_gates(
                     active_csv_paths=active_csvs,
                 )
             )
+            errors.extend(check_unproven_model_polarity_in_dossiers(gh_idx_txt, lbl=gh_idx.name))
             errors.extend(check_post_sanitizer_grammar_scars(gh_idx_txt, mono_list, lbl=gh_idx.name))
         errors.extend(check_citation_lock_doi_hygiene(carbon_root / "schemas" / "verified_citations_lock.json"))
         eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("3[0-9]b_*.py"))
@@ -2293,6 +2294,21 @@ _RETIRED_AUDIT_ACTIVE_PATS = (
     (r"10\.1038/s41588-025-02293-0", "banned orphan Arabidopsis DOI 10.1038/s41588-025-02293-0"),
     (r"(?<!from ')(?<!labeled ')\b(?:Open Targets|OT)\s+v2\.1\.1\b", "retired active 'Open Targets / OT v2.1.1' constraint label"),
     (r"\b68-gene\s+gnomAD\b", "stale '68-gene gnomAD' count (use 72 queried / 69 comparable)"),
+    (r"\bcrystal\s+inhibitor\s+G150\b", "retired PDB 9MDC co-crystal G150 mislabel (G150 is cross-docked from PDB 6MJW; 9MDC co-crystal is Compound 36 A1BJA)"),
+    (r"\bspared\s+O60229-4\b", "retired KALRN UniProt O60229-4 Kalirin-7 mislabel (spared Kalirin-7 is O60229-2; O60229-4 is DUET/TRAD)"),
+    (r"\bO60229-4\s+1,663\s*aa\b", "retired KALRN O60229-4 1,663 aa mislabel (Kalirin-7 1,663 aa is O60229-2)"),
+    (r"\b180\.2\s*kb\s+upstream\b", "stale KALRN Kalirin-7 180.2 kb distance (exact GENCODE v46 is 181.2 kb / 181,242 bp)"),
+    (r"\bSEP\s*62\b", "raw CCD phosphoserine code 'SEP 62' on active surface (use 'pSer62')"),
+    (r"\b1-bp\s+(?:CLCN3/NEK1|NEK1/CLCN3)\s+bidirectional\s+promoter\b", "retired '1-bp bidirectional promoter' shorthand (GENCODE v46 adjacent 0-bp gene spans; MANE TSSs 7,995 bp apart)"),
+)
+
+_ACTIVE_NON_LOG_SUPERSEDED_PATS = (
+    (r"\bunresolved\s+pending\s+Synapse\s+weights\b", "stale active-surface 'unresolved pending Synapse weights' (resolved in v2.12.9 UPD-2026-12-15-08)"),
+)
+
+_UNPROVEN_INSILICO_PROVES_RE = re.compile(
+    r"\b(?:AlphaFold\s*3|AF3|AFDB|AutoDock\s+Vina|TxGemma|CellGemma|Borzoi)\b",
+    re.IGNORECASE,
 )
 
 _POST_SANITIZER_SCAR_PATS = (
@@ -2358,6 +2374,40 @@ def check_active_surface_retired_audit_claims(
         for pat, desc in _RETIRED_AUDIT_ACTIVE_PATS:
             if re.search(pat, stxt, re.I):
                 errs.append(f"RETIRED_AUDIT_CLAIM_ACTIVE[{sname}]: found {desc} ({pat})")
+        if sname != "living_evidence_updates.csv":
+            for pat, desc in _ACTIVE_NON_LOG_SUPERSEDED_PATS:
+                if re.search(pat, stxt, re.I):
+                    errs.append(f"SUPERSEDED_ACTIVE_CLAIM[{sname}]: found {desc} ({pat})")
+    return errs
+
+
+def check_unproven_model_polarity_in_dossiers(
+    html_text: str,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Assert zero unproven exploratory in-silico models (AF3/AFDB/Vina/TxGemma/CellGemma/Borzoi) appear in green proves_bullets."""
+    errs: list[str] = []
+    data_sum = _extract_inline_json(html_text, "DATA_SUM")
+    if not isinstance(data_sum, dict):
+        return errs
+    for eid, entry in sorted(data_sum.items()):
+        if not isinstance(entry, dict):
+            continue
+        tv = entry.get("triage_v2")
+        if not isinstance(tv, dict):
+            continue
+        for item in tv.get("proves_bullets") or []:
+            if isinstance(item, (list, tuple)) and len(item) >= 2:
+                title, body = str(item[0]), str(item[1])
+            else:
+                title, body = "", str(item)
+            combined = f"{title} {body}"
+            m = _UNPROVEN_INSILICO_PROVES_RE.search(combined)
+            if m:
+                errs.append(
+                    f"UNPROVEN_MODEL_IN_GREEN_PROVES[{lbl}@{eid}]: green proves_bullets cites exploratory in-silico engine "
+                    f"{m.group(0)!r} (move unproven model predictions to amber disproves_bullets or technical drawers)"
+                )
     return errs
 
 

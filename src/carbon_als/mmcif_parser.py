@@ -1592,3 +1592,42 @@ def map_chain_auth_to_uniprot(
         "auth_to_uniprot": auth_to_uni,
         "uniprot_to_auth": uniprot_to_auth,
     }
+
+
+def classify_docking_mode(
+    mmcif_path: Path | str,
+    docked_ccd_id: str,
+    *,
+    ignore_solvent_ions: frozenset[str] | set[str] | None = None,
+) -> dict[str, Any]:
+    """Classify whether a docked ligand is a native co-crystal redock or cross-docked into a heterologous/apo structure.
+
+    Prevents mislabeling a cross-docked reference inhibitor (e.g. G150/JUJ from PDB 6MJW) as the native
+    co-crystal ligand of a target receptor structure (e.g. human cGAS PDB 9MDC co-crystallized with A1BJA).
+    """
+    docked_norm = str(docked_ccd_id or "").strip().upper()
+    if not docked_norm:
+        raise ValueError("docked_ccd_id must be a non-empty CCD identifier")
+    ign = set(SOLVENT_AND_IONS) | {"MN", "FE", "CU"} if ignore_solvent_ions is None else {c.upper() for c in ignore_solvent_ions}
+    parsed = load_mmcif_structure(Path(mmcif_path))
+    all_hetatms = sorted({a.comp_id.upper() for a in parsed.ligand_atoms})
+    native_ligands = sorted({cid for cid in all_hetatms if cid not in ign})
+    is_native = docked_norm in native_ligands
+    if is_native:
+        mode = "REDOCKED_NATIVE_COCRYSTAL"
+        prose_guard = f"re-docked native co-crystal ligand {docked_norm}"
+    elif not native_ligands:
+        mode = "APO_STRUCTURE_DOCKING"
+        prose_guard = f"docked {docked_norm} into ligand-free (apo) structure"
+    else:
+        mode = "CROSS_DOCKED_NON_NATIVE"
+        prose_guard = f"cross-docked {docked_norm} into structure co-crystallized with {native_ligands}"
+    return {
+        "mmcif_path": str(mmcif_path),
+        "docked_ccd_id": docked_norm,
+        "docking_mode": mode,
+        "is_native_cocrystal": is_native,
+        "native_cocrystal_ligands": native_ligands,
+        "all_hetatm_comp_ids": all_hetatms,
+        "prose_label_guard": prose_guard,
+    }

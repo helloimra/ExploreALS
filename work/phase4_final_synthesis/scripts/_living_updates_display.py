@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (136 rows, 40 releases).
+"""Clean display projection for Living Research Log entries (140 rows, 41 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.9",
+        "dt": "2026-12-16",
+        "scope": "REGISTRY_GATE",
+        "badge": "QTL, Bio-AI & AF3 · 140 Log",
+        "digest": "Reconciled 14q12/17q11.2 human QTLs, locked CellGemma, TxGemma, and AlphaMissense calibration firewalls, added 15-locus GWAS coloc, symmetric 14-biomarker QTL firewalls, allele-verified AlphaGenome 2, 15 AlphaFold 3 multimers (unproven), rigid-Vina quarantine, and KALRN Kalirin-7 sparing (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion and Tier-A primary-dataset validation (RUN-P4-038, UPD-2026-12-15-08..09 and UPD-2026-12-16-01..02; 140 log entries; 1,111 PMIDs, 981 DOIs, 273 ClinicalTrials.gov records / 298 total studies unchanged; 0 candidate additions; historical archive tables unchanged). At chr14q12 (EALS-015), allele-aligned human cis-eQTLs confirm SCFD1 drops across 4/4 primary brain microglia cohorts (Fujita 2024 ROSMAP PMID:38514782 N=424 b=-0.447 p=2.38e-15 H4=0.936, Bryois, MiGA, Young; plus iMGL) yet rises in neurons and Wingo European/Hispanic brain protein (rs7154847 p=1.61e-56 H4=0.954), keeping G2E3 and Hop 2026 ARHGAP5 (P=0.001045) / G2E3 (P=0.01268) open. At chr17q11.2 (EALS-030), full Wingo pQTLs solve the Table S3 omission: rs739439 drives cortical SARM1 protein (b=-1.1235, p=2.54e-105, H4=0.9995; Hispanic H4=0.9993; matching SMR -0.068714) while neighbor proteins are null/distinct, 0/6 Fujita nuclear cell types show a SARM1 eQTL despite ROSMAP bulk polyA b=-0.274 (H4=0.9924; supporting post-transcriptional 3'UTR decoupling without falsifying axonal NADase inhibition), and spinal LeafCutter quarantines TMEM199 Exon 5-6 readthrough. Empirical bio-AI firewalls bar CellGemma-E4B CNS transfer and memorized TxGemma-2B BBB_Martins (held-out 0.771 < Wager 0.778; Pgp_Broccatelli all-36 0.717), flag AlphaMissense blind spots on IL1RL1/IL33 PDB 4KC3 (p=0.625) vs ATG4B Val319 truncation (33.3-38.3% across 5 AFDB complexes; crystal 2Z0D 3/39 = 7.7%), and add Section 5 non-commercial notices. Stratified 15-locus GWAS coloc.abf surfaces 6 overlapping ROSMAP discovery candidates (CLCN3 0.9696, SPATA2 0.9604, MOBP 0.9598, GPX3 0.8109, XPOT 0.5941, ZDHHC6 0.5908; 0/6 non-ROSMAP SNP coloc; adjacent CLCN3/NEK1 gene boundary with NEK1 Fujita inhibitory eQTL H3=0.9948; Wingo S11 confirming TBK1 PWAS Z=-7.32), audits 14 CSF biomarkers for DLPFC/spinal cis-QTL modulation (GPNMB, DPP10, CFL1, CHI3L1, DPP6, CHIT1, IL1RL1, IL2RA, CHI3L2, NEFL, NEFH, NPTX2; CCL2/IL2RB null spinal FDR), and adds allele-verified AlphaGenome 2 (IL1RL1 216.8x endothelial; MOBP +0.0327; 35 cis-intervals rho=0.3844) plus YKT6 non-cryptic distal 3'UTR lengthening (+0.1417). Fifteen returned non-commercial AlphaFold 3 multimers (raw .cif/PAE never re-hosted; 6LT0 C9orf72 1.30 \u00c5 benchmark) provide unproven structural hypotheses across CFAP410-NEK1/FBXO3 (88.9% overlap, p.Val58Leu 13.93-14.36 \u00c5 away), KCNQ2 DeltaE5 (TIGYGD Thr asymmetry 0.09 to 1.82 \u00c5), CYFIP2 WRC (-80.24% NCKAP1, -69.52% WASF1), STMN2 pSer62 (2.80 \u00c5 backbone-N H-bond), YKT6 SNARE (Tyr64 8.11 \u00c5 to STX17), DNAJC7-HSPA8-ATP (null TDP-43), and null CHMP7-SUN1, alongside rigid-Vina Apilimod decoy (-9.75 vs cross-docked G150 -8.06 kcal/mol in cGAS PDB 9MDC) and grid-pocket quarantines plus GENCODE v46 KALRN Kalirin-7 sparing (181.2 kb upstream).",
+        "bullets": [
+            "14q12 & 17q11.2 Human Microglia, Neuron & Brain pQTLs: Syncs EALS-015 and EALS-030 (UPD-2026-12-15-08), confirming SCFD1 microglia-down vs neuron/Wingo-up polarity across Fujita N=424, Bryois, MiGA, Young, Aygun, NYGC, and Wingo European/Hispanic cohorts (G2E3 open), and solving Wingo SARM1 SMR (-0.068714) to rs739439 (p=2.54e-105, H4=0.9995 vs 0/6 Fujita nuclear cell types and bulk polyA b=-0.274; neighbor proteins null/distinct) without falsifying axonal NADase inhibition.",
+            "Bio-AI Calibration Firewalls & Section 5 License: Syncs EALS-007, EALS-019, EALS-020, and EALS-034 (UPD-2026-12-15-09), blocking CellGemma-E4B CNS transfer and memorized TxGemma-2B BBB_Martins (held-out 0.771 < Wager 0.778; Pgp_Broccatelli all-36 0.717), flagging AlphaMissense blind spots on IL1RL1/IL33 PDB 4KC3 (p=0.625) vs ATG4B Val319 truncation (33.3-38.3%; crystal 2Z0D 3/39 = 7.7%), and locking Section 5 non-commercial notices.",
+            "ALS GWAS Coloc, 14-Biomarker Firewalls & AlphaGenome 2: Syncs EALS-006, EALS-007, EALS-017, EALS-023, EALS-031, EALS-043, EALS-044, EALS-045, and EALS-058 (UPD-2026-12-16-01), surfacing 6 overlapping ROSMAP discovery candidates (0/6 non-ROSMAP coloc; adjacent CLCN3/NEK1 gene boundary; Wingo S11 confirming TBK1 PWAS Z=-7.32), flagging brain/spinal cis-QTL modulation across 14 biomarkers, and adding allele-verified AlphaGenome 2 scores plus YKT6 non-cryptic distal 3'UTR lengthening (+0.1417).",
+            "15 AlphaFold 3 Multimers, Docking Quarantine & KALRN Audit: Syncs EALS-002, EALS-006, EALS-014, EALS-015, EALS-023, EALS-035, EALS-039, EALS-053, EALS-055, EALS-056, and EALS-057 (UPD-2026-12-16-02) with 15 non-commercial AF3 models as strictly unproven hypotheses (6LT0 C9orf72 1.30 \u00c5 benchmark), quarantines rigid Vina (Apilimod -9.75 vs cross-docked G150 -8.06 kcal/mol in cGAS PDB 9MDC) and grid pockets, and verifies KALRN Kalirin-7 sparing (181.2 kb upstream) plus Hop 2026 3-node EALS-015 pleiotropy.",
+        ],
+    },
     {
         "tag": "v2.12.8",
         "dt": "2026-12-15",
@@ -452,6 +466,54 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-16-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "15 AlphaFold 3 Multimers, Rigid-Docking Quarantine & Exon-Truncation / Rare-Burden Audits",
+        "dlt": ["15/15 AF3 Unproven", "Rigid Vina Quarantined", "Kalirin-7 Spared 181 kb"],
+        "htk": "Scored 15 non-commercial AlphaFold 3 multimers as strictly unproven structural hypotheses, quarantined rigid AutoDock Vina (Apilimod decoy failure) and inflated grid pockets, verified GENCODE v46 KALRN Kalirin-7 sparing, and logged Hop 2026 3-node EALS-015 pleiotropy.",
+        "tk": "Fifteen AlphaFold 3 models (6LT0 C9orf72 1.30 \u00c5; raw .cif/PAE excluded) map unproven complexes across CFAP410, KCNQ2 DeltaE5, CYFIP2, STMN2 pSer62, YKT6, DNAJC7, and null CHMP7-SUN1. Rigid Vina fails Apilimod decoy (-9.75 vs cross-docked G150 -8.06 kcal/mol in cGAS 9MDC), and Kalirin-7 ends 181.2 kb upstream.",
+        "plbl": "Prior Unmodeled Portfolio Complexes, Unaudited Rigid Vina & Unverified Isoform Boundaries",
+        "sv": [
+            "15 Returned AlphaFold 3 Multimers (Unproven) & Rigid Vina / Grid-Pocket Quarantine",
+            "9-Gene Cryptic Truncation (KALRN Kalirin-7 Spared) & 22-Gene Hop/Zhou/ClinVar Audits",
+        ],
+    },
+    "UPD-2026-12-16-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ALS GWAS Colocalization, 14-Biomarker QTL Firewall & Allele-Verified AlphaGenome 2",
+        "dlt": ["6 ROSMAP Coloc (0/6 Ext)", "14-Biomarker QTL Guard", "AG2 216.8x Endo"],
+        "htk": "Completed 15-locus ALS GWAS colocalization (6 overlapping ROSMAP discovery candidates; Wingo S11 confirming TBK1), established 14-biomarker brain/spinal cis-QTL firewalls, and added allele-verified AlphaGenome 2 and YKT6 non-cryptic APA ground truth.",
+        "tk": "Coloc.abf surfaces 6 ROSMAP loci (CLCN3, SPATA2, MOBP, GPX3, XPOT, ZDHHC6; 0/6 non-ROSMAP coloc; Wingo S11 confirming TBK1). DLPFC/spinal cis-QTLs strongly modulate GPNMB, DPP10, CFL1, CHI3L1, CHIT1, IL1RL1, and IL2RA (candidate CSF confounders); AlphaGenome 2 verifies IL1RL1 (216.8x) and 35 cis-intervals.",
+        "plbl": "Prior Unstratified Multi-Locus Coloc, Unchecked Biomarker cis-QTLs & AG1-Only Cis Scores",
+        "sv": [
+            "15-Locus GWAS Colocalization, Wingo S11 TBK1 & 14-Biomarker Genetic-Confounder Firewall",
+            "Allele-Verified Single-Cell AlphaGenome 2, 35 Cis-Intervals & YKT6 Non-Cryptic APA",
+        ],
+    },
+    "UPD-2026-12-15-09": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Empirical Bio-AI Calibration Firewalls for CellGemma, TxGemma & AlphaMissense",
+        "dlt": ["CellGemma CNS Fail", "TxGemma 0.771 < Wager", "4KC3 Blind Spot"],
+        "htk": "Calibrated CellGemma-E4B, TxGemma-2B, and AlphaMissense against human ALS ground truth: barred neuronal/microglial CellGemma and memorized BBB predictions from target ranking, flagged AlphaMissense immune-receptor blind spots on PDB 4KC3, and added Section 5 non-commercial notices.",
+        "tk": "CellGemma-E4B fails ALS CNS transfer (Baricitinib ISG sign inversion; Riluzole rho=-0.452) and TxGemma-2B drops from 1.000 memorized to 0.771 held-out (below Wager 0.778; Pgp_Broccatelli 0.717). AlphaMissense misses IL1RL1/IL33 PDB 4KC3 (p=0.625) while ATG4B Val319 truncation severs 33.3-38.3% interface residues.",
+        "plbl": "Prior Uncalibrated Foundation-Model Perturbation, ADMET & Missense Interface Scores",
+        "sv": [
+            "CellGemma-E4B CNS Domain-Shift & TxGemma-2B BBB Memorization / Efflux Bounds",
+            "AlphaMissense IL1RL1/IL33 PDB 4KC3 Blind Spot & ATG4B Val319 Interface Severing",
+        ],
+    },
+    "UPD-2026-12-15-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Empirical Human Microglia, Neuron & Brain pQTL Reconciliation at 14q12 and 17q11.2",
+        "dlt": ["SCFD1 4/4 Mic DOWN", "SARM1 rs739439 p=2.5e-105", "0/6 Nuclear eQTL"],
+        "htk": "Validated opposite-sign SCFD1 microglia-down vs neuron/protein-up polarity at chr14q12 (keeping G2E3 open) and solved the chr17q11.2 Wingo SARM1 cortical pQTL paradox to post-transcriptional 3'UTR rs739439 without falsifying axonal SARM1 NADase inhibition.",
+        "tk": "Allele-aligned risk-allele effects confirm SCFD1 drops in 4/4 primary human brain microglia cohorts (Fujita N=424 p=2.38e-15, Bryois, MiGA, Young) yet rises in neurons and Wingo protein (G2E3 open). Full Wingo pQTLs solve SARM1 SMR (-0.068714) to rs739439 (H4=0.9995) vs 0/6 Fujita nuclear cell types.",
+        "plbl": "Prior Unresolved chr14q12 Cell-Type Polarity & chr17q11.2 Wingo SARM1 Cortical pQTL Paradox",
+        "sv": [
+            "chr14q12 (EALS-015): SCFD1 Microglia-Down vs Neuron/Protein-Up & Open G2E3 Rival",
+            "chr17q11.2 (EALS-030): Wingo rs739439 Post-Transcriptional 3'UTR Decoupling & TMEM199 Quarantine",
+        ],
+    },
     "UPD-2026-12-15-07": {
         "sc": "REGISTRY_GATE",
         "shdr": "TDP-43 Cryptic-Exon Coordinate, Split-Codon, Pseudogene & Iso-Seq QC Firewalls",

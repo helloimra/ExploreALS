@@ -521,3 +521,111 @@ def check_smr_gwas_lower_bound(
         "candidates": per_cand,
         "any_candidate_can_drive_alone": any(v["can_drive_smr_alone"] for v in per_cand.values()),
     }
+
+
+_DNA_COMP = str.maketrans("ACGTacgt", "TGCAtgca")
+
+
+def _revcomp_allele(allele: str) -> str:
+    return allele.translate(_DNA_COMP)[::-1].upper()
+
+
+def resolve_biallelic_variant_from_sumstats(
+    ensembl_allele_string: str,
+    *,
+    effect_allele: str | None = None,
+    other_allele: str | None = None,
+    effect_allele_freq: float | None = None,
+    ref_alt_freq: float | None = None,
+    palindromic_eaf_band: tuple[float, float] = (0.42, 0.58),
+    eaf_tol: float = 0.12,
+) -> dict[str, Any]:
+    """Resolve GRCh38 (ref, alt) safely against GWAS/QTL effect/other alleles instead of blind Ensembl alleles[1].
+
+    Raises ValueError on unresolved multiallelic sites (when no effect_allele/other_allele is provided),
+    on mismatched allele pairs, or on ambiguous palindromic A/T or C/G SNPs near 0.50 EAF.
+    """
+    raw_parts = [p.strip().upper() for p in str(ensembl_allele_string or "").split("/") if p.strip()]
+    if len(raw_parts) < 2:
+        raise ValueError(f"Malformed Ensembl allele_string (need REF/ALT+): {ensembl_allele_string!r}")
+    ref = raw_parts[0]
+    alts = raw_parts[1:]
+    is_multiallelic = len(alts) > 1
+
+    if effect_allele is None or other_allele is None:
+        if is_multiallelic:
+            raise ValueError(
+                f"Multiallelic site {ensembl_allele_string!r} cannot select alleles[1] without explicit "
+                "effect_allele and other_allele from GWAS/QTL summary statistics"
+            )
+        return {
+            "ref": ref,
+            "alt": alts[0],
+            "is_multiallelic_in_ensembl": False,
+            "effect_is_alt": None,
+            "sign_multiplier_to_effect": None,
+            "strand_flipped": False,
+            "is_palindromic": ({ref, alts[0]} in ({"A", "T"}, {"C", "G"})),
+            "resolution_mode": "STRICT_BIALLELIC_NO_SUMSTATS",
+        }
+
+    ea = str(effect_allele).strip().upper()
+    oa = str(other_allele).strip().upper()
+    if not ea or not oa or ea == oa:
+        raise ValueError(f"Invalid effect_allele/other_allele pair: ({effect_allele!r}, {other_allele!r})")
+
+    matched_alt: str | None = None
+    strand_flipped = False
+    for cand in alts:
+        if {ref, cand} == {ea, oa}:
+            matched_alt = cand
+            break
+    if matched_alt is None:
+        ea_rc, oa_rc = _revcomp_allele(ea), _revcomp_allele(oa)
+        for cand in alts:
+            if {ref, cand} == {ea_rc, oa_rc}:
+                matched_alt = cand
+                ea, oa = ea_rc, oa_rc
+                strand_flipped = True
+                break
+    if matched_alt is None:
+        raise ValueError(
+            f"GWAS/QTL alleles ({effect_allele!r}/{other_allele!r}) do not match Ensembl allele_string {ensembl_allele_string!r}"
+        )
+
+    is_palindromic = {ref, matched_alt} in ({"A", "T"}, {"C", "G"})
+    if is_palindromic:
+        lo_b, hi_b = palindromic_eaf_band
+        if effect_allele_freq is None:
+            raise ValueError(
+                f"Palindromic SNP {ref}/{matched_alt} requires effect_allele_freq (and preferably ref_alt_freq) to disambiguate strand"
+            )
+        eaf_f = float(effect_allele_freq)
+        if lo_b <= eaf_f <= hi_b:
+            raise ValueError(
+                f"Ambiguous palindromic SNP {ref}/{matched_alt}: effect_allele_freq={eaf_f:.4f} falls inside [{lo_b}, {hi_b}]"
+            )
+        if ref_alt_freq is not None:
+            raf_f = float(ref_alt_freq)
+            expected_raf = eaf_f if ea == matched_alt else (1.0 - eaf_f)
+            if abs(expected_raf - raf_f) > eaf_tol:
+                flipped_raf = 1.0 - expected_raf
+                if abs(flipped_raf - raf_f) <= eaf_tol:
+                    ea, oa = oa, ea
+                    strand_flipped = not strand_flipped
+                else:
+                    raise ValueError(
+                        f"Palindromic SNP {ref}/{matched_alt} EAF mismatch: sumstat EAF={eaf_f:.4f} vs ref_alt_freq={raf_f:.4f} (tol={eaf_tol})"
+                    )
+
+    effect_is_alt = ea == matched_alt
+    return {
+        "ref": ref,
+        "alt": matched_alt,
+        "is_multiallelic_in_ensembl": is_multiallelic,
+        "effect_is_alt": effect_is_alt,
+        "sign_multiplier_to_effect": 1 if effect_is_alt else -1,
+        "strand_flipped": strand_flipped,
+        "is_palindromic": is_palindromic,
+        "resolution_mode": "SUMSTATS_MATCHED_PALINDROMIC_EAF" if is_palindromic else "SUMSTATS_MATCHED_DIRECT",
+    }

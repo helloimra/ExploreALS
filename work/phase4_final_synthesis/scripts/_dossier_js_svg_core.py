@@ -336,6 +336,16 @@ const GLOSSARY_ABBR = {
   'SPL': 'Structured Product Labeling (official FDA prescription drug label archive)',
   'PheWAS': 'Phenome-wide association study testing a genetic locus or variant across hundreds of clinical phenotypes',
   'FAERS': 'FDA Adverse Event Reporting System (post-marketing spontaneous pharmacovigilance database)',
+  'ipSAE': 'Interaction prediction score from aligned errors (PAE-weighted inter-chain AlphaFold interface confidence metric)',
+  'ipTM': 'Interface predicted template modeling score (0-to-1 AlphaFold multimer inter-chain packing confidence)',
+  'PAE': 'Predicted aligned error (expected inter-residue position error in angstroms from AlphaFold models)',
+  'WRC': 'WAVE regulatory complex (pentameric CYFIP2/NCKAP1/WASF1/ABI/BRK1 actin-nucleation assembly)',
+  'iMGL': 'Induced pluripotent stem cell-derived microglia-like cells',
+  'DILI': 'Drug-induced liver injury (clinical hepatotoxicity endpoint)',
+  'TDC': 'Therapeutics Data Commons (public machine-learning benchmark suite for ADMET and drug-property datasets)',
+  'AUROC': 'Area under the receiver operating characteristic curve (0.50 random to 1.00 perfect discrimination)',
+  'txrev': 'Transcript-usage quantitative trait locus quantification (txrevise exon/promoter/3-prime-end event ratios)',
+  'BF16': 'Brain floating-point 16-bit numeric precision used in foundation-model inference',
 };
 const GLOSSARY_PLURAL_OK = new Set([
   'cis-pQTL','pQTL','eQTL','sQTL','mQTL','ADEV','NDEV','NDE','ASO','SSO','SAE','ISG','PTV','URV','PTC','LSV','PAS','ISE','ISS','ALE','PUFA','i3LMN','NRTI','EEJ','mEPSC','eEPSC','LRR'

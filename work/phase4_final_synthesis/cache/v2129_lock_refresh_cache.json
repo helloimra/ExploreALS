@@ -1,0 +1,331 @@
+{
+  "PMID:21341745": {
+    "pmid": "21341745",
+    "doi": "10.1021/jm101421d",
+    "pmcid": "PMC3069647",
+    "title": "A novel approach for predicting P-glycoprotein (ABCB1) inhibition using molecular interaction fields.",
+    "first_author": "Broccatelli F",
+    "senior_author": "Cruciani G",
+    "journal": "J Med Chem",
+    "pubdate": "2011 Mar 24",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:22612593": {
+    "pmid": "22612593",
+    "doi": "10.1021/ci300124c",
+    "pmcid": "",
+    "title": "A Bayesian approach to in silico blood-brain barrier penetration modeling.",
+    "first_author": "Martins IF",
+    "senior_author": "Falcao AO",
+    "journal": "J Chem Inf Model",
+    "pubdate": "2012 Jun 25",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Validation Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:27668389": {
+    "pmid": "27668389",
+    "doi": "10.1038/nn.4399",
+    "pmcid": "PMC5083142",
+    "title": "Gene expression elucidates functional impact of polygenic risk for schizophrenia.",
+    "first_author": "Fromer M",
+    "senior_author": "Sklar P",
+    "journal": "Nat Neurosci",
+    "pubdate": "2016 Nov",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, N.I.H., Intramural",
+      "Research Support, U.S. Gov't, Non-P.H.S.",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:28869584": {
+    "pmid": "28869584",
+    "doi": "10.1038/nn.4632",
+    "pmcid": "PMC5785926",
+    "title": "An xQTL map integrates the genetic architecture of the human brain's transcriptome and epigenome.",
+    "first_author": "Ng B",
+    "senior_author": "De Jager PL",
+    "journal": "Nat Neurosci",
+    "pubdate": "2017 Oct",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30050107": {
+    "pmid": "30050107",
+    "doi": "10.1038/s41593-018-0197-y",
+    "pmcid": "PMC6438700",
+    "title": "Developmental and genetic regulation of the human cortex transcriptome illuminate schizophrenia pathogenesis.",
+    "first_author": "Jaffe AE",
+    "senior_author": "Weinberger DR",
+    "journal": "Nat Neurosci",
+    "pubdate": "2018 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34083789": {
+    "pmid": "34083789",
+    "doi": "10.1038/s41588-021-00875-2",
+    "pmcid": "PMC7610960",
+    "title": "A map of transcriptional heterogeneity and regulatory variation in human microglia.",
+    "first_author": "Young AMH",
+    "senior_author": "Gaffney DJ",
+    "journal": "Nat Genet",
+    "pubdate": "2021 Jun",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34416157": {
+    "pmid": "34416157",
+    "doi": "10.1016/j.ajhg.2021.07.011",
+    "pmcid": "PMC8456186",
+    "title": "Brain-trait-associated variants impact cell-type-specific gene regulation during neurogenesis.",
+    "first_author": "Ayg\u00fcn N",
+    "senior_author": "Stein JL",
+    "journal": "Am J Hum Genet",
+    "pubdate": "2021 Sep 02",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34493866": {
+    "pmid": "34493866",
+    "doi": "10.1038/s41588-021-00924-w",
+    "pmcid": "PMC8423625",
+    "title": "A compendium of uniformly processed human gene expression and splicing quantitative trait loci.",
+    "first_author": "Kerimov N",
+    "senior_author": "Alasoo K",
+    "journal": "Nat Genet",
+    "pubdate": "2021 Sep",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34992268": {
+    "pmid": "34992268",
+    "doi": "10.1038/s41588-021-00976-y",
+    "pmcid": "PMC9245609",
+    "title": "Genetic analysis of the human microglial transcriptome across brain regions, aging and disease pathologies.",
+    "first_author": "Lopes KP",
+    "senior_author": "Raj T",
+    "journal": "Nat Genet",
+    "pubdate": "2022 Jan",
+    "publication_types": [
+      "Journal Article",
+      "Meta-Analysis",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35915177": {
+    "pmid": "35915177",
+    "doi": "10.1038/s41593-022-01128-z",
+    "pmcid": "",
+    "title": "Cell-type-specific cis-eQTLs in eight human brain cell types identify novel risk genes for psychiatric and neurological disorders.",
+    "first_author": "Bryois J",
+    "senior_author": "Malhotra D",
+    "journal": "Nat Neurosci",
+    "pubdate": "2022 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, U.S. Gov't, Non-P.H.S.",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36482247": {
+    "pmid": "36482247",
+    "doi": "10.1038/s41593-022-01205-3",
+    "pmcid": "",
+    "title": "Integrative transcriptomic analysis of the amyotrophic lateral sclerosis spinal cord implicates glial activation and suggests new risk genes.",
+    "first_author": "Humphrey J",
+    "senior_author": "Raj T",
+    "journal": "Nat Neurosci",
+    "pubdate": "2023 Jan",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37733863": {
+    "pmid": "37733863",
+    "doi": "10.1126/science.adg7492",
+    "pmcid": "",
+    "title": "Accurate proteome-wide missense variant effect prediction with AlphaMissense.",
+    "first_author": "Cheng J",
+    "senior_author": "Avsec \u017d",
+    "journal": "Science",
+    "pubdate": "2023 Sep 22",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38514782": {
+    "pmid": "38514782",
+    "doi": "10.1038/s41588-024-01685-y",
+    "pmcid": "PMC12288883",
+    "title": "Cell subtype-specific effects of genetic variation in the Alzheimer's disease brain.",
+    "first_author": "Fujita M",
+    "senior_author": "De Jager PL",
+    "journal": "Nat Genet",
+    "pubdate": "2024 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38718835": {
+    "pmid": "38718835",
+    "doi": "10.1038/s41586-024-07487-w",
+    "pmcid": "PMC11168924",
+    "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3.",
+    "first_author": "Abramson J",
+    "senior_author": "Jumper JM",
+    "journal": "Nature",
+    "pubdate": "2024 Jun",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39779956": {
+    "pmid": "39779956",
+    "doi": "10.1038/s41588-024-02053-6",
+    "pmcid": "PMC11985352",
+    "title": "Predicting RNA-seq coverage from DNA sequence as a unifying model of gene regulation.",
+    "first_author": "Linder J",
+    "senior_author": "Kelley DR",
+    "journal": "Nat Genet",
+    "pubdate": "2025 Apr",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40921788": {
+    "pmid": "40921788",
+    "doi": "10.1038/s41588-025-02291-2",
+    "pmcid": "PMC12425806",
+    "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions.",
+    "first_author": "Wingo AP",
+    "senior_author": "Wingo TS",
+    "journal": "Nat Genet",
+    "pubdate": "2025 Sep",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:43045849": {
+    "pmid": "43045849",
+    "doi": "10.1038/s41588-026-02843-0",
+    "pmcid": "PMC13851586",
+    "title": "Integrated QTL mapping and CRISPR screening in pooled iPSC-derived microglia reveals genetic drivers of neurodegenerative risk.",
+    "first_author": "Perez-Alcantara M",
+    "senior_author": "Bassett AR",
+    "journal": "Nat Genet",
+    "pubdate": "2026 Dec",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

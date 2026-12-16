@@ -398,3 +398,176 @@ def check_area_subset_conflation(summary_text: str, reference_text: str, surface
                 )
                 break
     return errs
+
+
+# Empirical Phase 22 / 22B / 22C tool-calibration registry (queryable institutional memory; strictly opt-in)
+BIOAI_TOOL_CALIBRATION_REGISTRY: dict[str, dict[str, str]] = {
+    "synapse_fujita_wingo_qtls": {
+        "status": "VALIDATED_EMPIRICAL",
+        "benchmark_anchor": "Wingo 2025 Table S11 SMR exact parity (0.0 error on SARM1 -0.068714 & SCFD1 +0.131454); Fujita 2024 N=424 snRNA eQTLs",
+        "decision_value_boundary": "Use for GWAS locus pleiotropy, cell-type sign inversion, and CSF biomarker genetic confounders; guard ROSMAP donor overlap & DLPFC MS != living-CSF immunoassay.",
+        "reopen_criterion": "Add non-ROSMAP spinal MN single-cell eQTLs or living-CSF immunoassay pQTLs when public.",
+    },
+    "alphafold3_web_multimers": {
+        "status": "EXPLORATORY_UNPROVEN",
+        "benchmark_anchor": "PDB 6LT0 C9orf72 C-alpha RMSD 1.30 A (whole trimer 4.71 A across 1,114 Ca); ipSAE interface scoring",
+        "decision_value_boundary": "Use for domain-bounded PPI competition, isoform/truncation complex loss, or PTM-gated contacts (<=5,000 tokens, supported CCD ions/PTMs only); strictly UNPROVEN_UNTESTED; never export .cif/PAE.",
+        "reopen_criterion": "Wet-lab co-IP, cryo-EM, or mutagenesis validation required to promote beyond UNPROVEN_UNTESTED.",
+    },
+    "afdb_complexes_interpron": {
+        "status": "EXPLORATORY_UNPROVEN",
+        "benchmark_anchor": "ATG4B Val319 truncation across 5 AFDB complexes (33.3-38.3%) vs truncated crystal PDB 2Z0D (7.7%); SOD1 2C9V control",
+        "decision_value_boundary": "Use for NMD-escape-conditional exon-truncation overlays and unannotated domain discovery; keep in amber caveats.",
+        "reopen_criterion": "Experimental full-length protein isoform quantification required.",
+    },
+    "alphagenome2_variant_scoring": {
+        "status": "EXPLORATORY_UNPROVEN",
+        "benchmark_anchor": "IL1RL1 rs1420101 216.8x endothelial ratio & MOBP/CFL1/TNIP1 allele-verified signals; Gate 2.2 allelic sign failed (8/13)",
+        "decision_value_boundary": "Use only with GWAS/QTL-matched REF/ALT alleles to triangulate cis-regulatory/splicing mechanisms; WT TDP-43-intact 1-nt midpoints cannot certify full 18-nt SSO potency.",
+        "reopen_criterion": "TDP-43-depleted conditional models or experimental splicing reporter concordance.",
+    },
+    "borzoi_crosscheck": {
+        "status": "EXPLORATORY_UNPROVEN",
+        "benchmark_anchor": "Independent strand-filtered RNA-seq/CAGE cross-check against AlphaGenome 2",
+        "decision_value_boundary": "Optional independent model-family sanity check on cis-regulatory variant polarity; never standalone tiering evidence.",
+        "reopen_criterion": "Human neuronal perturbation benchmark.",
+    },
+    "alphamissense_immune_receptors": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "Zero interface enrichment on verified IL1RL1/IL33 crystal PDB 4KC3 (0.355 vs 0.365, p=0.625)",
+        "decision_value_boundary": "Do not use AlphaMissense to discount binding interfaces on fast-evolving immune receptors/cytokines.",
+        "reopen_criterion": "Structure-aware non-MSA pathogenicity model passing verified immune-complex positive controls.",
+    },
+    "cellgemma_e4b_cns": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "Failed neuronal/CNS transfer & Treg calibration gates; requires BF16 parity verification",
+        "decision_value_boundary": "Do not use for ALS CNS target prioritization or cross-tissue perturbation scoring.",
+        "reopen_criterion": "CNS-pretrained release passing held-out human motor-neuron perturbation benchmarks.",
+    },
+    "txgemma_2b_bbb_pgp": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "BBB_Martins memorizes 12 in-TDC drugs (AUROC 1.000 -> 0.771 held-out < Wager CNS MPO 0.778); Pgp_Broccatelli models inhibition, not efflux",
+        "decision_value_boundary": "Do not use for CNS BBB/Kp,uu or P-gp efflux ranking; use Wager CNS MPO v1 + primary human/NHP Kp,uu.",
+        "reopen_criterion": "Leakage-free human Kp,uu benchmark beating Wager CNS MPO on held-out CNS drugs.",
+    },
+    "rigid_autodock_vina": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "Mismatched PIKfyve decoy Apilimod (-9.75 kcal/mol) outscored cross-docked G150 (-8.06 kcal/mol) in human cGAS PDB 9MDC",
+        "decision_value_boundary": "Do not rank compounds or targets using unprotonated rigid-receptor AutoDock Vina; pair any future docking with matched mismatched-target decoys & protonation.",
+        "reopen_criterion": "Explicit pH-7.4 protonated induced-fit/MD pipeline passing mismatched-target decoy & congeneric SAR controls.",
+    },
+    "grid_pocket_detect": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "4,087-7,650 A3 exterior-hull inflation; 20-24 A miss on co-crystal centers; YKT6 WT vs Y64C cavities 35.12 A apart (0/10 shared residues)",
+        "decision_value_boundary": "Do not use detect.py exterior grid pockets for druggability or mutant cavity-volume claims.",
+        "reopen_criterion": "Holo-calibrated Voronoi/alpha-sphere cavity detector passing >=4/4 co-crystal recall controls.",
+    },
+    "boltz_cloud_api": {
+        "status": "QUARANTINED_FAILED_CALIBRATION",
+        "benchmark_anchor": "CP-0 live probe returned HTTP 402 payment_required (credit-gated)",
+        "decision_value_boundary": "Skip unless explicitly funded; use free AlphaFold 3 Web Server or experimental PDBs instead.",
+        "reopen_criterion": "Local open-weights GPU deployment or explicitly authorized API credits.",
+    },
+}
+
+_AF3_WEB_SUPPORTED_LIGAND_CCDS: frozenset[str] = frozenset({
+    "ATP", "ADP", "AMP", "GTP", "GDP", "GMP", "FAD", "FMN", "NAD", "NAP", "NDP", "HEM", "HEC",
+    "CIT", "CLA", "CLB", "BGC", "GAL", "MAN", "NAG", "NDG", "FUC", "SIA", "BMA", "GLC", "OLE", "PLM", "MYR",
+})
+_AF3_WEB_SUPPORTED_ION_CCDS: frozenset[str] = frozenset({
+    "MG", "ZN", "CL", "CA", "NA", "MN", "K", "FE", "CU", "CO",
+})
+_AF3_WEB_PTM_EXPECTED_AA: dict[str, str] = {
+    "CCD_SEP": "S",
+    "CCD_TPO": "T",
+    "CCD_PTR": "Y",
+    "CCD_ALY": "K",
+    "CCD_M3L": "K",
+    "CCD_HY3": "P",
+}
+
+
+def get_bioai_tool_status(tool_key: str) -> dict[str, str]:
+    """Return calibrated Phase 22/22C registry status for a bio-AI or empirical tool (raises KeyError if unknown)."""
+    if tool_key not in BIOAI_TOOL_CALIBRATION_REGISTRY:
+        raise KeyError(f"Unknown bio-AI tool key {tool_key!r}; known keys: {sorted(BIOAI_TOOL_CALIBRATION_REGISTRY)}")
+    return dict(BIOAI_TOOL_CALIBRATION_REGISTRY[tool_key])
+
+
+def validate_af3_web_job_spec(
+    jobs: Sequence[dict[str, Any]],
+    *,
+    max_tokens_limit: int = 5000,
+) -> dict[str, Any]:
+    """Validate an alphafoldserver.com batch JSON before manual upload (tokens, supported CCDs, PTM residue anchors)."""
+    errs: list[str] = []
+    if not isinstance(jobs, (list, tuple)) or not jobs:
+        return {"valid": False, "n_jobs": 0, "max_tokens": 0, "errors": ["AF3_JOBPACK_EMPTY: jobs must be a non-empty list"]}
+
+    allowed_entity_keys = {"proteinChain", "dnaSequence", "rnaSequence", "ligand", "ion"}
+    max_tokens = 0
+    for idx, job in enumerate(jobs):
+        if not isinstance(job, dict):
+            errs.append(f"AF3_JOB_NOT_DICT[{idx}]")
+            continue
+        jname = str(job.get("name") or f"job_{idx}")
+        seqs = job.get("sequences")
+        if not isinstance(seqs, list) or not seqs:
+            errs.append(f"AF3_JOB_NO_SEQUENCES[{jname}]")
+            continue
+        job_tokens = 0
+        for s_idx, item in enumerate(seqs):
+            if not isinstance(item, dict) or len(item) != 1:
+                errs.append(f"AF3_ENTITY_MALFORMED[{jname}:{s_idx}]: expected single-key entity dict")
+                continue
+            ekey, edata = next(iter(item.items()))
+            if ekey not in allowed_entity_keys:
+                errs.append(f"AF3_UNSUPPORTED_ENTITY_KEY[{jname}:{s_idx}]: {ekey!r}")
+                continue
+            if not isinstance(edata, dict):
+                errs.append(f"AF3_ENTITY_DATA_NOT_DICT[{jname}:{s_idx}]")
+                continue
+            cnt = int(edata.get("count", 1) or 1)
+            if ekey in ("proteinChain", "dnaSequence", "rnaSequence"):
+                seq = str(edata.get("sequence") or "").strip().upper()
+                if not seq:
+                    errs.append(f"AF3_EMPTY_SEQUENCE[{jname}:{s_idx}]")
+                    continue
+                job_tokens += len(seq) * cnt
+                for mod in edata.get("modifications") or []:
+                    ptm_t = str(mod.get("ptmType") or "").strip().upper()
+                    ptm_pos = int(mod.get("ptmPosition") or 0)
+                    if not (1 <= ptm_pos <= len(seq)):
+                        errs.append(f"AF3_PTM_OUT_OF_RANGE[{jname}:{s_idx}]: {ptm_t} at pos {ptm_pos} (len={len(seq)})")
+                    elif ptm_t in _AF3_WEB_PTM_EXPECTED_AA:
+                        exp_aa = _AF3_WEB_PTM_EXPECTED_AA[ptm_t]
+                        obs_aa = seq[ptm_pos - 1]
+                        if obs_aa != exp_aa:
+                            errs.append(
+                                f"AF3_PTM_RESIDUE_MISMATCH[{jname}:{s_idx}]: {ptm_t} requires {exp_aa} at pos {ptm_pos}, found {obs_aa}"
+                            )
+            elif ekey == "ligand":
+                if "smiles" in edata:
+                    errs.append(f"AF3_UNSUPPORTED_SMILES_ON_WEB[{jname}:{s_idx}]: alphafoldserver.com does not accept custom SMILES")
+                raw_lig = str(edata.get("ligand") or "").strip().upper()
+                ccd = raw_lig.removeprefix("CCD_")
+                if ccd not in _AF3_WEB_SUPPORTED_LIGAND_CCDS:
+                    errs.append(
+                        f"AF3_UNSUPPORTED_WEB_LIGAND[{jname}:{s_idx}]: {raw_lig!r} is not in supported alphafoldserver.com CCD ligand set"
+                    )
+                job_tokens += 20 * cnt
+            elif ekey == "ion":
+                raw_ion = str(edata.get("ion") or "").strip().upper()
+                ccd = raw_ion.removeprefix("CCD_")
+                if ccd not in _AF3_WEB_SUPPORTED_ION_CCDS:
+                    errs.append(f"AF3_UNSUPPORTED_WEB_ION[{jname}:{s_idx}]: {raw_ion!r} is not in supported alphafoldserver.com ion set")
+                job_tokens += cnt
+        max_tokens = max(max_tokens, job_tokens)
+        if job_tokens > max_tokens_limit:
+            errs.append(f"AF3_TOKEN_LIMIT_EXCEEDED[{jname}]: {job_tokens} > {max_tokens_limit} web server token ceiling")
+    return {
+        "valid": len(errs) == 0,
+        "n_jobs": len(jobs),
+        "max_tokens": max_tokens,
+        "errors": errs,
+    }

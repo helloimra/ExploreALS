@@ -1,0 +1,285 @@
+{
+  "_meta": {
+    "script": "39b_v2129_empirical_qtl_and_audit_guardrails_eval.py",
+    "generated_utc": "2026-12-16T01:13:24Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_and_ledger_bijection_pass": true,
+      "tier_a_datasets_sha256_and_coords_pass": true,
+      "closed_form_smr_parity_pass": true,
+      "sanitization_selftest_pass": true
+    },
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-038",
+  "release_version": "v2.12.9",
+  "generated_utc": "2026-12-16T01:13:24Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "citation_and_trials_gate": {
+    "schema_version": "2.12.9",
+    "total_pmids": 1111,
+    "total_dois": 981,
+    "total_ctgov_ncts": 273,
+    "total_clinical_studies_incl_non_nct": 298,
+    "v2129_net_new_pmids_verified": 13,
+    "missing_pmids": [],
+    "retracted_new_pmids": [],
+    "ctgov_ledger_bijection_ok": true
+  },
+  "tier_a_dataset_verifications": {
+    "DS_NYGC_9REG_QTL": {
+      "dataset_id": "DS_NYGC_9REG_QTL",
+      "dir_relpath": "data/expansion_2026_12_p19/nygc_qtl_nominal",
+      "regions_verified": {
+        "motor_BA4_unspec": {
+          "file_sha256": "8a6924ccbaa7c534a75a8c2e9f571adc99d4becb187ea49d15ab2ff44e4c0be9",
+          "rs229143_eqtl": {
+            "SCFD1": {
+              "slope_per_alt_A_risk": 0.22049,
+              "se": 0.0359,
+              "p": 6.298e-09
+            },
+            "G2E3": {
+              "slope_per_alt_A_risk": -0.15235,
+              "se": 0.0338,
+              "p": 1.265e-05
+            }
+          }
+        },
+        "frontal_cortex": {
+          "file_sha256": "75b71791db06a215e10d6f89208c7eab00b8f9c0c4f2bc569c24727fdf766878",
+          "rs229143_eqtl": {
+            "SCFD1": {
+              "slope_per_alt_A_risk": 0.14425,
+              "se": 0.01958,
+              "p": 1.142e-12
+            },
+            "G2E3": {
+              "slope_per_alt_A_risk": -0.11648,
+              "se": 0.01938,
+              "p": 4.436e-09
+            }
+          }
+        },
+        "lumbar_spinal": {
+          "file_sha256": "598e33d0e6b097d9486b7da9304fbfb680eb82b6b46582ee9a8c894fbf363273",
+          "rs229143_eqtl": {
+            "SCFD1": {
+              "slope_per_alt_A_risk": -0.04684,
+              "se": 0.02416,
+              "p": 0.05342
+            },
+            "G2E3": {
+              "slope_per_alt_A_risk": -0.07801,
+              "se": 0.02619,
+              "p": 0.003111
+            }
+          }
+        }
+      }
+    },
+    "DS_GENCODE_V46_COMP_GTF": {
+      "dataset_id": "DS_GENCODE_V46_COMP_GTF",
+      "file_relpath": "data/genomics_splicing/gencode_v46/gencode.v46.annotation.gtf.gz",
+      "file_sha256": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+      "mane_select_genes_verified": 9,
+      "mane_select_models": {
+        "KALRN": {
+          "gene_id": "ENSG00000160145",
+          "transcript_id": "ENST00000682506",
+          "chrom": "chr3",
+          "start": 124033369,
+          "end": 124726325,
+          "strand": "+"
+        },
+        "NEK1": {
+          "gene_id": "ENSG00000137601",
+          "transcript_id": "ENST00000507142",
+          "chrom": "chr4",
+          "start": 169392809,
+          "end": 169612583,
+          "strand": "-"
+        },
+        "CLCN3": {
+          "gene_id": "ENSG00000109572",
+          "transcript_id": "ENST00000513761",
+          "chrom": "chr4",
+          "start": 169620578,
+          "end": 169723673,
+          "strand": "+"
+        },
+        "G2E3": {
+          "gene_id": "ENSG00000092140",
+          "transcript_id": "ENST00000206595",
+          "chrom": "chr14",
+          "start": 30559158,
+          "end": 30620064,
+          "strand": "+"
+        },
+        "SCFD1": {
+          "gene_id": "ENSG00000092108",
+          "transcript_id": "ENST00000458591",
+          "chrom": "chr14",
+          "start": 30622319,
+          "end": 30735850,
+          "strand": "+"
+        },
+        "STRN3": {
+          "gene_id": "ENSG00000196792",
+          "transcript_id": "ENST00000357479",
+          "chrom": "chr14",
+          "start": 30893804,
+          "end": 31026379,
+          "strand": "-"
+        },
+        "TMEM199": {
+          "gene_id": "ENSG00000244045",
+          "transcript_id": "ENST00000292114",
+          "chrom": "chr17",
+          "start": 28357647,
+          "end": 28363683,
+          "strand": "+"
+        },
+        "SARM1": {
+          "gene_id": "ENSG00000004139",
+          "transcript_id": "ENST00000585482",
+          "chrom": "chr17",
+          "start": 28371694,
+          "end": 28404049,
+          "strand": "+"
+        },
+        "SLC46A1": {
+          "gene_id": "ENSG00000076351",
+          "transcript_id": "ENST00000612814",
+          "chrom": "chr17",
+          "start": 28394642,
+          "end": 28406212,
+          "strand": "-"
+        }
+      },
+      "strn3_ensg_verified": "ENSG00000196792",
+      "sarm1_enst00000579593_partial_tx": {
+        "n_exons": 3,
+        "span": [
+          28388270,
+          28396820
+        ],
+        "cds_start_nf": true
+      },
+      "tmem199_canonical_intron_28360847_28361157_verified": true,
+      "sarm1_slc46a1_antisense_overlap_bp": 9408,
+      "nek1_clcn3_bidirectional_boundary": {
+        "nek1_gene_end_minus_tss": 169612632,
+        "clcn3_gene_start_plus_tss": 169612633,
+        "gene_span_boundary_bp": 1,
+        "intervening_bp": 0,
+        "mane_select_tss_spacing_bp": 7995,
+        "boundary_note": "Adjacent 1-based GENCODE v46 gene spans (0 intervening bp; MANE Select TSSs 7,995 bp apart)."
+      },
+      "kalrn_kalirin7_vs_kalirin12_cryptic_sparing": {
+        "cryptic_exon_grch38_start": 124701092,
+        "kalirin7_enst00000240874_end": 124519850,
+        "kalirin7_upstream_distance_bp": 181242,
+        "kalirin7_structurally_spared": true,
+        "kalirin12_enst00000360013_end": 124721188,
+        "kalirin12_spans_cryptic_exon": true
+      }
+    },
+    "DS_PDB_STRUCTURES": {
+      "DS_PDB_4KC3": {
+        "dataset_id": "DS_PDB_4KC3",
+        "file_relpath": "data/pharmacology_structures/phase2_pdb/pdb_00004kc3.cif",
+        "file_sha256": "9efbbb8d669815dabd85ad4fa8718ce99fb28489717652b828d14ac8c9692336",
+        "resolution_A": 3.27,
+        "n_polymer_heavy_atoms": 3288,
+        "polymer_chains": [
+          "A",
+          "B"
+        ],
+        "interface_4p5A": {
+          "chain_a": "A",
+          "chain_b": "B",
+          "n_chain_a_residues": 40,
+          "n_chain_b_residues": 36
+        }
+      },
+      "DS_PDB_2Z0D": {
+        "dataset_id": "DS_PDB_2Z0D",
+        "file_relpath": "data/pharmacology_structures/phase3b_pdb/pdb_00002z0d.cif",
+        "file_sha256": "b84c3e759ce350074ed81086c0425edf9acc096d7e55605dc424f7f1b55b8440",
+        "resolution_A": 1.9,
+        "n_polymer_heavy_atoms": 3363,
+        "polymer_chains": [
+          "A",
+          "B"
+        ],
+        "interface_4p5A": {
+          "chain_a": "A",
+          "chain_b": "B",
+          "n_chain_a_residues": 39,
+          "n_chain_b_residues": 26
+        },
+        "atg4b_cterm_ge320_interface_residues": 3,
+        "atg4b_cterm_ge320_positions": [
+          346,
+          347,
+          350
+        ],
+        "atg4b_cterm_severed_fraction": 0.0769,
+        "crystal_tail_scope_note": "PDB 2Z0D resolves human ATG4B Thr5-Gln354 / rat LC3B, excluding the disordered C-terminal LIR tail (aa 355-393) modeled in AFDB."
+      }
+    }
+  },
+  "closed_form_guardrail_verifications": {
+    "wingo2025_smr_ratio_exact_reconciliation": {
+      "sarm1_rs739439_b_gwas": 0.0772,
+      "sarm1_rs739439_b_pqtl_nhw": -1.123497,
+      "sarm1_rs739439_smr_beta": -0.068714,
+      "sarm1_table_s11_smr_beta": -0.068714,
+      "sarm1_abs_diff": 0.0,
+      "scfd1_rs7154847_b_gwas": 0.0926,
+      "scfd1_rs7154847_b_pqtl_nhw": 0.7044284,
+      "scfd1_rs7154847_smr_beta": 0.131454,
+      "scfd1_table_s11_smr_beta": 0.131454,
+      "scfd1_abs_diff": 0.0
+    }
+  },
+  "sanitization_selftest_passed": true,
+  "status_digest": {
+    "controls_passed": true,
+    "published_benchmark_passed": true,
+    "total_pmids": 1111,
+    "total_dois": 981,
+    "total_ctgov_ncts": 273,
+    "updates_registered": [
+      "UPD-2026-12-15-08",
+      "UPD-2026-12-15-09",
+      "UPD-2026-12-16-01",
+      "UPD-2026-12-16-02"
+    ]
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Verified 0/6 expressed Fujita 2024 ROSMAP N=424 snRNA cell types and 0/8 Bryois lineages show a nuclear SARM1 eQTL at rs739439 despite Wingo NHW brain pQTL p=2.54e-105 (PP.H4=0.9995) and ROSMAP mature bulk polyA b=-0.274 (p=8.54e-6, PP.H4=0.9924), strongly supporting post-transcriptional 3'UTR decoupling rather than nuclear transcription.",
+      "Verified zero AlphaMissense pathogenicity enrichment on the AFDB IL1RL1/IL33 complex anchored to crystal PDB 4KC3 (0.355 vs non-interface surface 0.365, p=0.625), quarantining AlphaMissense from discounting EALS-007 binding interfaces.",
+      "Quarantined rigid-receptor AutoDock Vina (mismatched PIKfyve decoy Apilimod -9.75 kcal/mol outscoring cross-docked human cGAS inhibitor G150 -8.06 kcal/mol [PDB 6MJW] inside human cGAS PDB 9MDC [co-crystallized with Compound 36 A1BJA]) and exterior-hull grid pockets (4,087-7,650 A3; YKT6 WT vs Y64C cavities 35.12 A apart with 0/10 shared residues); AF3 CHMP7-SUN1 (ipTM 0.14-0.18, ipSAE 0.0) and static DNAJC7-TDP43 RRM1-2 (ipSAE 0.0) are null."
+    ],
+    "opposite_or_companion_arms": [
+      "Preserves G2E3 (uniform cortical/spinal downregulation, ROSMAP PP.H4=0.9292; Hop 2026 P=0.01268, Znf_PHD P=0.000938) and ARHGAP5 (Hop 2026 P=0.001045) alongside SCFD1 opposite-sign microglia-DOWN vs neuron/protein-UP polarity at chr14q12.",
+      "Contrasts truncated crystal PDB 2Z0D (3/39 = 7.7% ATG4B interface residues >=320, lacking disordered C-terminal LIR tail aa 355-393) against full-length AFDB complexes (33.3-38.3% across 5 complexes including mouse Gabarapl2), and contrasts spared Kalirin-7 (ENST00000240874, 181.2 kb upstream) against Kalirin-12 C-terminal 10.7% kinase truncation."
+    ],
+    "unmeasured_denominators": [
+      "EBI eQTL Catalogue R7 serves .cc.tsv.gz (SuSiE credible-set traits only; .all.tsv.gz returns HTTP 404) for leafcutter/txrev/exon quantifications; adult human spinal motor-neuron single-cell eQTLs and living-CSF pQTL panels remain unavailable.",
+      "Raw non-commercial Google DeepMind AlphaGenome/HAI-DEF/AlphaMissense/AlphaFold-3 (.cif and PAE) archives and Terms-of-Use Fujita 2024 Synapse files remain strictly excluded from this public clean-clone repository."
+    ],
+    "status_downgrades": [
+      "Option-1 Living Research Log intake only (0 portfolio count changes across 58 hypotheses; 0/12 frozen historical stage CSV diffs, 18/21 registries unchanged; EALS-015 stays KEEP_EXPLORATORY_UNPROVEN; EALS-030 enzymatic NADase inhibition is not falsified by somatic cortical pQTL sign inversion; all 15 returned AlphaFold 3 multimer models stay strictly UNPROVEN_UNTESTED)."
+    ],
+    "confounding_notes": [
+      "ROSMAP DLPFC donors overlap across Bryois 2022, Fujita 2024, EBI ROSMAP, and Wingo 2025 brain proteomics (0/6 Arm 2A GWAS coloc hits have independent non-ROSMAP SNP-level colocalization; multi-causal coloc.susie is required on CLCN3/NEK1, SPATA2/SLC9A8, MOBP/RPSA, GPX3/TNIP1, and TBK1/XPOT).",
+      "TxGemma-2B BBB_Martins memorizes 12 in-TDC drugs (AUROC 1.000 to 0.771 held-out) and Pgp_Broccatelli models P-gp inhibition rather than CNS efflux transport; postmortem DLPFC tryptic MS cannot directly certify living-CSF immunoassays (e.g. pNfH)."
+    ]
+  }
+}

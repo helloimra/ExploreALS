@@ -27,7 +27,23 @@ HOST_PATH_RE = re.compile(
 )
 SECRET_TOKEN_RE = re.compile(
     r"(?:AIza[0-9A-Za-z\-_]{30,}|ghp_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{24,}|"
-    r"sk-[0-9A-Za-z\-_]{24,}|(?:SYNAPSE_AUTH_TOKEN|ALPHAGENOME_API_KEY)\s*=\s*['\"]?[A-Za-z0-9._\-]{16,})"
+    r"sk-[0-9A-Za-z\-_]{24,}|"
+    r"(?:SYNAPSE_AUTH_TOKEN|ALPHAGENOME_API_KEY)\s*=\s*['\"]?[A-Za-z0-9._\-]{16,}|"
+    r"\bauthtoken\s*=\s*['\"]?eyJ[A-Za-z0-9._\-]{20,}|"
+    r"\beyJ0eXAiOiJKV1QiLCJhbGci[A-Za-z0-9._\-]{20,})"
+)
+FORBIDDEN_AF3_PATH_RE = re.compile(
+    r"(?:^|/)(?:af3_returned|alphafold3_returned)/|"
+    r"(?:^|/)fold_af3_.*(?:\.cif|_summary_confidences_\d+\.json|_full_data_\d+\.json)$",
+    re.IGNORECASE,
+)
+FORBIDDEN_SYNAPSE_PATH_RE = re.compile(
+    r"(?:^|/)(?:synapse_wingo_fujita|synapse_22c)/|(?:^|/).*(?:syn52363777|syn64600176).*\.(?:tsv|csv|txt|gz|rds|xlsx|parquet)$",
+    re.IGNORECASE,
+)
+AF3_NONCOMMERCIAL_PAYLOAD_RE = re.compile(
+    r'(?:"token_chain_ids"\s*:\s*\[.*"pae"\s*:\s*\[|data_fold_af3_|_ma_model_list.*AlphaFold\s*3)',
+    re.IGNORECASE | re.DOTALL,
 )
 OLIGO_KEY_RE = re.compile(
     r'"(?:aso_sequence|oligo_sequence|oligomer_sequence|antisense_sequence|spacer_sequence|dna_plus_5to3)"\s*:\s*"[ACGTUacgtu]{15,}"'
@@ -100,6 +116,10 @@ def _scan_text_blob(label: str, text: str, errors: list[str]) -> None:
             errors.append(
                 f"[CC_BY_NC_AF_KINOME_LEAK] {label}: raw non-commercial AlphaFold Kinome payload/URL must not be re-hosted in public export"
             )
+        if AF3_NONCOMMERCIAL_PAYLOAD_RE.search(text):
+            errors.append(
+                f"[NONCOMMERCIAL_AF3_PAYLOAD_LEAK] {label}: raw non-commercial AlphaFold 3 .cif/PAE payload must not be re-hosted in public export"
+            )
 
 
 def _should_scan_archive_member(member_name: str) -> bool:
@@ -120,6 +140,15 @@ def audit_directory(target_dir: Path) -> list[str]:
             continue
         rel = p.relative_to(target_dir).as_posix()
         name_low = p.name.lower()
+        if name_low == ".synapseconfig":
+            errors.append(f"[SECRET_CONFIG_LEAK] {rel}: .synapseConfig credential file must never be exported to public repo")
+            continue
+        if FORBIDDEN_AF3_PATH_RE.search(rel):
+            errors.append(f"[NONCOMMERCIAL_AF3_EXPORT] {rel}: non-commercial AlphaFold 3 returned .cif/PAE archive must not be exported to public repo")
+            continue
+        if FORBIDDEN_SYNAPSE_PATH_RE.search(rel):
+            errors.append(f"[RESTRICTED_SYNAPSE_EXPORT] {rel}: Terms-of-Use Synapse raw dataset file must not be exported to public repo")
+            continue
         if EXPLORATORY_WORK_DIR_RE.match(rel):
             errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: exploratory phase5+ workspace must not be exported to public repo")
             continue
@@ -175,7 +204,16 @@ def _run_selftest() -> None:
     _scan_text_blob("pipelines/flagship/selftest.py", 'URL = "https://alphafold.ebi.ac.uk/api/kinase-annotations/Q9UHD2"', errs)
     _scan_text_blob("LICENSE-DATA.md_backup.json", '{"kinase_accession": "Q9UHD2"}', errs)
     _scan_text_blob("tests/unit/leaked_cache.json", '{"af_kinome_tbk1_score": 0.51}', errs)
-    assert len(errs) == 9, f"Sanitization self-test failed: {errs}"
+    fake_jwt = "eyJ0eXAi" + "OiJKV1Qi" + "LCJhbGci" + "OiJIUzI1NiJ9.payload.sig"
+    _scan_text_blob("selftest_synapse_pat", f"[authentication]\nauthtoken = {fake_jwt}", errs)
+    _scan_text_blob("work/cache/fold_af3_01.cif", ("data_" + "fold_af3_22c_02") + "\n_entry.id FOLD_AF3_22C_02", errs)
+    _scan_text_blob("work/cache/pae.json", '{"token_' + 'chain_ids": ["A", "B"], "pae": [[0.1, 1.2]]}', errs)
+    assert len(errs) == 12, f"Sanitization self-test failed: {errs}"
+    assert FORBIDDEN_AF3_PATH_RE.search("work/phase4_final_synthesis/cache/af3_returned/fold_af3_01_model_0.cif"), "Must block af3_returned/ path"
+    assert FORBIDDEN_AF3_PATH_RE.search("cache/fold_af3_22c_02_summary_confidences_0.json"), "Must block AF3 summary_confidences JSON"
+    assert FORBIDDEN_SYNAPSE_PATH_RE.search("cache/synapse_wingo_fujita/Wingo_NHW.tsv.gz"), "Must block synapse_wingo_fujita path"
+    assert FORBIDDEN_SYNAPSE_PATH_RE.search("data/syn52363777_fujita_mic.tsv.gz"), "Must block raw syn52363777 file"
+    assert not FORBIDDEN_AF3_PATH_RE.search("work/phase4_final_synthesis/cache/nov2026_retrospective/pdb_00004kc3.cif"), "Must allow CC0 RCSB PDB .cif"
     assert _should_scan_archive_member("cache/site_Q9UHD2.json.gz"), "Must scan .json.gz archive members"
     assert EXPLORATORY_WORK_DIR_RE.match("work/.private_cc_by_nc_cache/site.json"), "Must block private CC BY-NC cache"
     assert EXPLORATORY_WORK_DIR_RE.match("work/phase20a_exploratory/cache/x.json"), "Must block letter-suffixed phase5+ dirs"

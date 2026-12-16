@@ -470,6 +470,15 @@ def sanitize_public_prose(txt: str) -> str:
         ),
         ("Barretto 2026 NYGC lumbar motor neurons", "Barretto 2026 lumbar motor neurons"),
         ("Barretto 2026 NYGC lumbar pure microglia", "Barretto 2026 lumbar pure microglia"),
+        # Prospective v2.12.9 active-projection sanitizers for KALRN UniProt O60229-2 (Kalirin-7) vs O60229-4 (DUET/TRAD) (0 diffs on frozen CSVs)
+        (
+            "Kalirin-7 ENST00000240874.7 / O60229-4 1,663 aa ends 180.2 kb upstream",
+            "Kalirin-7 ENST00000240874.7 / O60229-2 1,663 aa ends 181.2 kb upstream",
+        ),
+        (
+            "spared O60229-4 [row 5358, 144 kDa Kalirin-7:",
+            "C-terminal DUET/TRAD isoform O60229-4 [row 5358, 144 kDa:",
+        ),
     ):
         s = s.replace(old_em, new_em)
     assert "\u2014" not in s and "&mdash;" not in s, f"Unhandled em-dash in sanitize_public_prose: {s!r}"
