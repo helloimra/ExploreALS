@@ -103,7 +103,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Vacuolation, CASM Stress & Clinical NfL/SAE Signals", "Preclinical blockade triggers ClC-7 vacuolation and +PI(3)P-LRRK2/CASM stress (PIKFYVE i3Neuron CRISPRi -3.27), AIT-101 showed exploratory NfL rises with flat CSF sGPNMB (0.92x), and VRG50635 halted after 16% SAEs plus NfL/GFAP rises."),
-            ("Sporadic Biomarker Gap & Efflux-Model Calibration", "25% (4/16) of sALS lines worsened at 2.5 uM, Trautwig CSF GDI2 is null (p=0.504), and coupled kinetics narrow pulsed windows. Separately, TxGemma Pgp_Broccatelli (PMID:21341745) scores CNS-penetrant Apilimod (Kp,uu ~0.72 derived from PMID:38606777 CSF + fu,p) at 0.971 because that benchmark measures P-gp inhibition, not efflux."),
+            ("Sporadic Biomarker Gap, Efflux-Model & Trafficking Calibration", "25% (4/16) of sALS lines worsened at 2.5 uM, Trautwig CSF GDI2 is null (p=0.504), and coupled kinetics narrow pulsed windows. Separately, TxGemma Pgp_Broccatelli (PMID:21341745) scores CNS-penetrant Apilimod (Kp,uu ~0.72 derived from PMID:38606777 CSF + fu,p) at 0.971 because that benchmark measures P-gp inhibition, not efflux. Lysosomal Sortilin blockade in INFRONT-3 (NCT04374136, PMID:42934864; IGF2R/LRP1 bypass excluding biosynthetic M6PR PMID:26370502) and equilibrium Kd+Ki selectivity audits (CB-5083 PMID:30591537 vs PDE6 PMID:33931547) further bound lysosomal/selectivity priors."),
         ],
         "next_short": "Run a 14-day postmitotic human C9/sALS iPSC-MN q48h-q72h pulsed apilimod washout gate requiring <5% ClC-7 vacuolation, baseline CASM/pRab10 recovery (<24 h), net intracellular DPR clearance, and zero NfL/GFAP rise.",
     },
@@ -270,7 +270,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Phase 2 MERIDIAN Futility & Worse Exploratory QoL", "NCT04579666 (N=247 mITT) terminated for futility on primary CAFS (p=0.721), ALSFRS-R (p=0.645), %SVC (-6.6%, p=0.095), and HHD (p=0.094), with nominal ALSAQ-40 worsening (+6.5 pts, p=0.0069)."),
-            ("Class-Wide Systemic Failure & Unmeasured CSF Entry", "Phase 3 ravulizumab (PMID:37695623) and HEALEY zilucoplan (PMID:39960672) also failed, CSF C3 misses proteome FDR (q=0.071), and ~43.5 kDa pegcetacoplan has unmeasured CNS penetration."),
+            ("Class-Wide Systemic Failure, Unmeasured CSF Entry & Native C3f Artifact", "Phase 3 ravulizumab (PMID:37695623) and HEALEY zilucoplan (PMID:39960672) also failed, CSF C3 misses proteome FDR (q=0.071), and ~43.5 kDa pegcetacoplan has unmeasured CNS penetration. Raw pre-TIC LFQ reanalysis of PXD062419 native CSF peptidomics (PMID:40681694) refutes within-ALS C3 (CO3) vs NEFL (raw rho=-0.1617, p=0.4502; 97.87% ex-vivo Factor I C3f tracking donor TIC, FIBA2, and ALBU)."),
         ],
         "next_short": "",
     },

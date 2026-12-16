@@ -1626,7 +1626,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html = html_path.read_text(encoding="utf-8")
         mono_dir = html_path.parent / "monographs"
         mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
-        self.assertRegex(html, r"Updated Dec 2026 \(v2\.12\.[1-9]\)")
+        self.assertRegex(html, r"Updated Dec 2026 \(v2\.12\.(?:[1-9]|[1-9]\d)\)")
         self.assertEqual(check_active_surface_retired_audit_claims(html, mono_paths, lbl="index.html"), [])
         self.assertTrue(
             check_active_surface_retired_audit_claims("WO2023235719A1 and 41/52 attrition and All 995 ChEMBL ATG4B"),
@@ -1869,8 +1869,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertRegex(html_txt, r"\b2(?:7[7-9]|8\d|9\d)\s+Verified Clinical Trials\b")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[3-9]\)")
+        self.assertRegex(html_txt, r"\b(?:2(?:7[7-9]|[89]\d)|3\d\d)\s+Verified Clinical Trials\b")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[3-9]|[1-9]\d)\)")
         mono_dir = html_path.parent / "monographs"
         if (mono_dir / "EALS-030.html").is_file():
             m30 = (mono_dir / "EALS-030.html").read_text(encoding="utf-8")
@@ -2161,7 +2161,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:28[1-9]|29\d|[3-9]\d\d) Verified Clinical Trials")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[4-9]\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[4-9]|[1-9]\d)\)")
         for banned in stage_c_banned:
             self.assertNotIn(banned, html_txt, f"Compiled docs/index.html contains banned phrase {banned!r}")
         mono_dir = html_path.parent / "monographs"
@@ -2325,7 +2325,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:28[3-9]|29\d|[3-9]\d\d) Verified Clinical Trials")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[5-9]\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[5-9]|[1-9]\d)\)")
         for bad in v2125_banned:
             self.assertNotIn(bad, html_txt, f"Compiled docs/index.html contains banned phrase {bad!r}")
         mono_dir = html_path.parent / "monographs"
@@ -2476,7 +2476,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:29[2-9]|[3-9]\d\d) Verified Clinical Trials")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[6-9]\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[6-9]|[1-9]\d)\)")
         for bad in v2126_banned:
             self.assertNotIn(bad, html_txt, f"Compiled docs/index.html contains banned token {bad!r}")
         mono_dir = html_path.parent / "monographs"
@@ -2568,7 +2568,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[7-9]\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[7-9]|[1-9]\d)\)")
         mono_dir = html_path.parent / "monographs"
         mono_paths = sorted(mono_dir.glob("*.html")) if mono_dir.is_dir() else []
         active_csvs = [
@@ -2708,7 +2708,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.[8-9]\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:[8-9]|[1-9]\d)\)")
         for bad in v2128_banned:
             self.assertNotIn(bad, html_txt, f"Retired error string {bad!r} leaked into compiled Explorer HTML")
         self.assertIn("13-Trial Interventional IT-ASO Spacing, DEVOTE Steric Bounds & Composite Sentinel", html_txt)
@@ -2810,7 +2810,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             rd_txt = readme_fp.read_text(encoding="utf-8")
             self.assertIn("Sections 3\u20135", rd_txt)
             self.assertIn("LICENSE-DATA.md` Section 5", rd_txt)
-            self.assertIn("`140`-entry Living Research Log", rd_txt)
+            self.assertRegex(rd_txt, r"`14[0-9]`-entry Living Research Log")
         # Ensure zero returned AF3 .cif or PAE files are ever exported publicly
         pub_root = ROOT / "reports" / "github_pages"
         if pub_root.is_dir():
@@ -2850,7 +2850,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.9\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.12\.(?:9|10)\)")
         self.assertIn("LICENSE-DATA.md Section 4", html_txt)
         self.assertIn("LICENSE-DATA.md Section 5", html_txt)
         self.assertNotIn("crystal inhibitor G150", html_txt)
@@ -2883,6 +2883,152 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         ):
             if (mono_dir / f"{mid}.html").is_file():
                 self.assertIn(mtok, (mono_dir / f"{mid}.html").read_text(encoding="utf-8"), f"{mid}.html missing {mtok!r}")
+
+    def test_v21210_paralog_trial_peptidomics_splicing_gates(self) -> None:
+        """v2.12.10 gates: RUN-P4-039 LF-only/dataset parity, 277-NCT bijection, UPD-2026-12-16-03..07 & zero internal leaks."""
+        import csv
+        import json
+        import re
+        # 1. RUN-P4-039 output JSON parity & LF-only biosecurity check
+        r39_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_039_v21210_paralog_trial_peptidomics_splicing_eval.json"
+        self.assertTrue(r39_fp.is_file(), f"Missing RUN-P4-039 JSON: {r39_fp}")
+        raw_bytes = r39_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-039 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-039")
+        r39 = json.loads(raw_txt)
+        self.assertTrue(r39.get("controls_passed"))
+        self.assertTrue(r39.get("published_benchmark_passed"))
+
+        ct = r39.get("citation_and_trials_gate", {})
+        self.assertTrue(ct.get("ctgov_ledger_bijection_ok"))
+        self.assertGreaterEqual(ct.get("total_pmids", 0), 1136)
+        self.assertGreaterEqual(ct.get("total_dois", 0), 1006)
+        self.assertGreaterEqual(ct.get("total_ctgov_ncts", 0), 277)
+
+        ds = r39.get("primary_dataset_verifications", {})
+        self.assertEqual(ds.get("DS_PDB_7CR2", {}).get("fbx_chainA_contacts_4p5A_count"), 11)
+        self.assertTrue(ds.get("DS_PDB_7CR2", {}).get("cross_subunit_B_ILE300_present"))
+        self.assertEqual(ds.get("DS_GENCODE_V46_GTF", {}).get("kif5a_mane_exon27_interval", {}).get("width_bp"), 28)
+        self.assertAlmostEqual(ds.get("DS_GSE190442_YADAV", {}).get("non_mn_neuron_sort1_over_igf2r_plus_lrp1_ratio", 0.0), 0.5774, places=3)
+        self.assertAlmostEqual(ds.get("DS_GSE190442_YADAV", {}).get("oligo_sort1_umi_share_excl_mn_pct", 0.0), 82.90, places=1)
+        self.assertEqual(ds.get("DS_CRYPTIC", {}).get("total_junction_rows"), 7033)
+
+        cf = r39.get("closed_form_guardrail_verifications", {})
+        self.assertEqual(cf.get("npc_62node_decoupled_partition", {}).get("total_nodes"), 62)
+        self.assertAlmostEqual(cf.get("syk_zap70_chembl_pooling", {}).get("ic50_over_kd_ki_inflation_x", 0.0), 4.81, places=2)
+        self.assertAlmostEqual(cf.get("pxd062419_axonal_bond_dedup", {}).get("clopper_pearson_0_of_16_ub_pct", 0.0), 20.59, places=2)
+        self.assertAlmostEqual(cf.get("healey_platform_biostatistics", {}).get("regf_120_vs_240mg_p", 0.0), 0.6604, places=4)
+        self.assertEqual(cf.get("infront3_wk96_attrition_and_cdr", {}).get("cdr_ftld_sb_wk96_diff"), 1.509)
+        self.assertAlmostEqual(cf.get("risdiplam_evrysdi_5mg_qd_unbound_margin", {}).get("c_avg_unbound_nM", 0.0), 23.63, places=2)
+        self.assertAlmostEqual(cf.get("pan2_high_baseline_ceiling_normalization", {}).get("normalized_pct_of_max_rescue", 0.0), 94.85, places=1)
+
+        # 2. Citation lock v2.12.10 & exact 277-to-277 CT.gov bijection
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 12, 10))
+        for pid in (
+            "24240615", "26370502", "26883171", "30728453", "31285604", "31636429",
+            "31767681", "32203494", "33044808", "34115105", "36059459", "36163383",
+            "36651622", "38429943", "38554107", "39389991", "40343270", "41225259",
+            "41486180", "41559416", "41739645", "41787388", "42207242", "42709471",
+            "42904859",
+        ):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.12.10 locked PMID:{pid}")
+        for nct in ("NCT03491462", "NCT03666988", "NCT03945279", "NCT05111249"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.12.10 locked {nct}")
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            ct_ncts = {r["nct_id"] for r in csv.DictReader(fh)}
+        self.assertEqual(ct_ncts, set(lock["ncts"].keys()), "ClinicalTrials ledger/lock bijection mismatch")
+        self.assertGreaterEqual(len(ct_ncts), 277)
+
+        # 3. Living Research Log v2.12.10 entries & zero retired/internal leak strings
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        v21210_uids = (
+            "UPD-2026-12-16-03",
+            "UPD-2026-12-16-04",
+            "UPD-2026-12-16-05",
+            "UPD-2026-12-16-06",
+            "UPD-2026-12-16-07",
+        )
+        v21210_banned = (
+            "Campaign STOP-ALS",
+            "Wave 54",
+            "Wave 55",
+            "Wave 56",
+            "Wave 57",
+            "Wave 58",
+            "Wave 59",
+            "Wave 60",
+            "Wave 61",
+            "Wave 62",
+            "Cycle 8",
+            "Cycle 9",
+            "Cycle 10",
+            "EXT-24",
+            "EXT-25",
+            "PMID:36752105",
+            "PMID:40772748",
+            "74.2% (46/62)",
+            "1917-1982",
+            "0 immutable SMARTS",
+            "ULR_SMN_CY",
+            "Marquez 2023",
+            "W40-QC-1",
+            "21 CFR 300.50",
+        )
+        for uid in v21210_uids:
+            self.assertIn(uid, lu_by_id, f"Missing {uid}")
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.12.10")
+            blob = json.dumps(lu_by_id[uid])
+            for bad in (*v21210_banned, "novel_exon_skip", "donor_TIC", "C_avg,u"):
+                self.assertNotIn(bad, blob, f"Banned string {bad!r} leaked into {uid}")
+
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:8[5-9]|9\d)` core computational")
+        self.assertIn("RUN-P4-039", sch_txt)
+        self.assertRegex(sch_txt, r"`(?:14[5-9]|1[5-9]\d)` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:27[7-9]|2[8-9]\d)` rows; `(?:30[2-9]|3[1-9]\d)` total trials")
+
+        # 4. Synced portfolio anchors, compiled HTML, README & monographs
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        for acc_id, tok in (
+            ("EALS-001", "23.63 nM"),
+            ("EALS-002", "MAP1B:747"),
+            ("EALS-006", "Ile300"),
+            ("EALS-009", "0.6604"),
+            ("EALS-014", "20/62"),
+            ("EALS-017", "PMID:42934864"),
+            ("EALS-020", "4.81x"),
+            ("EALS-021", "NCT03491462"),
+            ("EALS-024", "97.87%"),
+            ("EALS-030", "S209C"),
+            ("EALS-047", "1.685"),
+            ("EALS-053", "6PEN"),
+            ("EALS-056", "4Y00"),
+            ("EALS-057", "57,582,602"),
+            ("EALS-058", "NCT03666988"),
+        ):
+            self.assertIn(tok, port_by_acc[acc_id]["key_quantitative_anchor"], f"{acc_id} missing synced v2.12.10 token {tok!r}")
+
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertIn("Updated Dec 2026 (v2.12.10)", html_txt)
+        for uid in v21210_uids:
+            self.assertIn(uid, html_txt, f"Missing {uid} in compiled Explorer HTML")
+        for bad in v21210_banned:
+            self.assertNotIn(bad, html_txt, f"Banned string {bad!r} leaked into compiled Explorer HTML")
+        readme_fp = ROOT / "reports" / "github_pages" / "README.md"
+        if not readme_fp.is_file():
+            readme_fp = ROOT / "README.md"
+        if readme_fp.is_file():
+            rd_txt = readme_fp.read_text(encoding="utf-8")
+            self.assertIn("`145`-entry Living Research Log", rd_txt)
+            self.assertIn("277 verified ClinicalTrials.gov records", rd_txt)
+            self.assertIn("302 verified studies total", rd_txt)
 
 
 if __name__ == "__main__":

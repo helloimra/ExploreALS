@@ -2300,6 +2300,13 @@ _RETIRED_AUDIT_ACTIVE_PATS = (
     (r"\b180\.2\s*kb\s+upstream\b", "stale KALRN Kalirin-7 180.2 kb distance (exact GENCODE v46 is 181.2 kb / 181,242 bp)"),
     (r"\bSEP\s*62\b", "raw CCD phosphoserine code 'SEP 62' on active surface (use 'pSer62')"),
     (r"\b1-bp\s+(?:CLCN3/NEK1|NEK1/CLCN3)\s+bidirectional\s+promoter\b", "retired '1-bp bidirectional promoter' shorthand (GENCODE v46 adjacent 0-bp gene spans; MANE TSSs 7,995 bp apart)"),
+    (r"\bPMID:36752105\b", "retired off-topic PMID:36752105 (real ANXA11 D40I OPMD1 paper is Marquez 2023 PMID:36651622)"),
+    (r"\bPMID:40772748\b", "retired off-topic PMID:40772748 (real Muqaku 2025 PXD062419 native CSF peptidomics paper is PMID:40681694)"),
+    (r"74\.2%\s*\(46/62\)", "retired bundled '74.2% (46/62)' NPC inhibition closure (use decoupled 20/62 hard-closed vs 26/62 germline-discordant matrix)"),
+    (r"\bNUP214\b[^\n]{0,40}\b1917[\-\u2013]1982\b", "retired truncated 5DIS NUP214 span 1917-1982 (full 45-residue span is 1917-2026)"),
+    (r"\bULR_SMN_CY\b", "internal compound key 'ULR_SMN_CY' (use NMR tool compound SMN-CY, PDB 8CF2)"),
+    (r"\bMarquez\s+2023\b", "misattributed author 'Marquez 2023' on PMID:36651622 (first author is Natera-de Benito D et al. 2023)"),
+    (r"\bW40-QC-1\b", "internal wave label 'W40-QC-1' on active public surface (use RUN-P4-035)"),
 )
 
 _ACTIVE_NON_LOG_SUPERSEDED_PATS = (

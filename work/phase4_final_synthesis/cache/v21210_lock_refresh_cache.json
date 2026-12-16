@@ -1,0 +1,615 @@
+{
+  "PMID:24240615": {
+    "pmid": "24240615",
+    "doi": "10.1038/nsmb.2698",
+    "pmcid": "",
+    "title": "Molecular basis of UG-rich RNA recognition by the human splicing factor TDP-43.",
+    "first_author": "Lukavsky PJ",
+    "senior_author": "Allain FH",
+    "journal": "Nat Struct Mol Biol",
+    "pubdate": "2013 Dec",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26370502": {
+    "pmid": "26370502",
+    "doi": "10.1083/jcb.201502029",
+    "pmcid": "PMC4576858",
+    "title": "Prosaposin facilitates sortilin-independent lysosomal trafficking of progranulin.",
+    "first_author": "Zhou X",
+    "senior_author": "Hu F",
+    "journal": "J Cell Biol",
+    "pubdate": "2015 Sep 14",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26883171": {
+    "pmid": "26883171",
+    "doi": "10.1038/srep21581",
+    "pmcid": "PMC4756693",
+    "title": "Structural analysis of disease-related TDP-43 D169G mutation: linking enhanced stability and caspase cleavage efficiency to protein accumulation.",
+    "first_author": "Chiang CH",
+    "senior_author": "Yuan HS",
+    "journal": "Sci Rep",
+    "pubdate": "2016 Feb 17",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30591537": {
+    "pmid": "30591537",
+    "doi": "10.1124/mol.118.114256",
+    "pmcid": "PMC6355941",
+    "title": "Structural Basis of p97 Inhibition by the Site-Selective Anticancer Compound CB-5083.",
+    "first_author": "Tang WK",
+    "senior_author": "Xia D",
+    "journal": "Mol Pharmacol",
+    "pubdate": "2019 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Intramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30728453": {
+    "pmid": "30728453",
+    "doi": "10.1038/s41422-019-0143-x",
+    "pmcid": "PMC6461851",
+    "title": "Structures of the human spliceosomes before and after release of the ligated exon.",
+    "first_author": "Zhang X",
+    "senior_author": "Shi Y",
+    "journal": "Cell Res",
+    "pubdate": "2019 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31285604": {
+    "pmid": "31285604",
+    "doi": "10.1038/s41594-019-0257-3",
+    "pmcid": "PMC6761829",
+    "title": "An allosteric network in spastin couples multiple activities required for microtubule severing.",
+    "first_author": "Sandate CR",
+    "senior_author": "Roll-Mecak A",
+    "journal": "Nat Struct Mol Biol",
+    "pubdate": "2019 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, N.I.H., Intramural",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, U.S. Gov't, Non-P.H.S.",
+      "Video-Audio Media"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [
+      "32203494"
+    ],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31636429": {
+    "pmid": "31636429",
+    "doi": "10.1038/s41589-019-0384-5",
+    "pmcid": "PMC7617061",
+    "title": "Structural basis of a small molecule targeting RNA for a specific splicing correction.",
+    "first_author": "Campagne S",
+    "senior_author": "Allain FH",
+    "journal": "Nat Chem Biol",
+    "pubdate": "2019 Dec",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31767681": {
+    "pmid": "31767681",
+    "doi": "10.1074/jbc.AC119.009890",
+    "pmcid": "PMC6956536",
+    "title": "Structure of spastin bound to a glutamate-rich peptide implies a hand-over-hand mechanism of substrate translocation.",
+    "first_author": "Han H",
+    "senior_author": "Hill CP",
+    "journal": "J Biol Chem",
+    "pubdate": "2020 Jan 10",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32203494": {
+    "pmid": "32203494",
+    "doi": "10.1038/s41594-020-0414-8",
+    "pmcid": "",
+    "title": "Author Correction: An allosteric network in spastin couples multiple activities required for microtubule severing.",
+    "first_author": "Sandate CR",
+    "senior_author": "Roll-Mecak A",
+    "journal": "Nat Struct Mol Biol",
+    "pubdate": "2020 Apr",
+    "publication_types": [
+      "Published Erratum"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33044808": {
+    "pmid": "33044808",
+    "doi": "10.1021/acschembio.0c00494",
+    "pmcid": "PMC8548910",
+    "title": "An Allosteric Modulator of RNA Binding Targeting the N-Terminal Domain of TDP-43 Yields Neuroprotective Properties.",
+    "first_author": "Mollasalehi N",
+    "senior_author": "Khanna M",
+    "journal": "ACS Chem Biol",
+    "pubdate": "2020 Nov 20",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:33931547": {
+    "pmid": "33931547",
+    "doi": "10.1124/jpet.120.000486",
+    "pmcid": "PMC8456514",
+    "title": "A p97/Valosin-Containing Protein Inhibitor Drug CB-5083 Has a Potent but Reversible Off-Target Effect on Phosphodiesterase-6.",
+    "first_author": "Leinonen H",
+    "senior_author": "Palczewski K",
+    "journal": "J Pharmacol Exp Ther",
+    "pubdate": "2021 Jul",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34115105": {
+    "pmid": "34115105",
+    "doi": "10.1093/brain/awab217",
+    "pmcid": "PMC8677511",
+    "title": "TDP-43 stabilizes G3BP1 mRNA: relevance to amyotrophic lateral sclerosis/frontotemporal dementia.",
+    "first_author": "Sidib\u00e9 H",
+    "senior_author": "Vande Velde C",
+    "journal": "Brain",
+    "pubdate": "2021 Dec 16",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36059459": {
+    "pmid": "36059459",
+    "doi": "10.3389/fimmu.2022.904875",
+    "pmcid": "PMC9436477",
+    "title": "SCD2-mediated cooperative activation of IRF3-IRF9 regulatory circuit controls type I interferon transcriptome in CD4+ T cells.",
+    "first_author": "Kanno T",
+    "senior_author": "Endo Y",
+    "journal": "Front Immunol",
+    "pubdate": "2022",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36163383": {
+    "pmid": "36163383",
+    "doi": "10.1038/s41589-022-01116-1",
+    "pmcid": "PMC9596378",
+    "title": "Discovery and molecular basis of subtype-selective cyclophilin inhibitors.",
+    "first_author": "Peterson AA",
+    "senior_author": "Liu DR",
+    "journal": "Nat Chem Biol",
+    "pubdate": "2022 Nov",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, U.S. Gov't, Non-P.H.S.",
+      "Research Support, Non-U.S. Gov't",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:36651622": {
+    "pmid": "36651622",
+    "doi": "10.1002/acn3.51731",
+    "pmcid": "PMC10014011",
+    "title": "Common pathophysiology for ANXA11 disorders caused by aspartate 40 variants.",
+    "first_author": "Natera-de Benito D",
+    "senior_author": "Hoenicka J",
+    "journal": "Ann Clin Transl Neurol",
+    "pubdate": "2023 Mar",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38429943": {
+    "pmid": "38429943",
+    "doi": "10.1002/prp2.1181",
+    "pmcid": "PMC10907882",
+    "title": "Identification and neuroprotective properties of NA-184, a calpain-2 inhibitor.",
+    "first_author": "Baudry M",
+    "senior_author": "Coulter G",
+    "journal": "Pharmacol Res Perspect",
+    "pubdate": "2024 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38554107": {
+    "pmid": "38554107",
+    "doi": "10.1093/nar/gkae201",
+    "pmcid": "PMC11077090",
+    "title": "The diversity of splicing modifiers acting on A-1 bulged 5'-splice sites reveals rules for rational drug design.",
+    "first_author": "Malard F",
+    "senior_author": "Campagne S",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2024 May 08",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39389991": {
+    "pmid": "39389991",
+    "doi": "10.1038/s41467-024-53124-5",
+    "pmcid": "PMC11467380",
+    "title": "A sequential binding mechanism for 5' splice site recognition and modulation for the human U1 snRNP.",
+    "first_author": "White DS",
+    "senior_author": "Hoskins AA",
+    "journal": "Nat Commun",
+    "pubdate": "2024 Oct 10",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40343270": {
+    "pmid": "40343270",
+    "doi": "10.1016/j.isci.2025.112380",
+    "pmcid": "PMC12059699",
+    "title": "RNA splicing modulator for Huntington's disease treatment induces peripheral neuropathy.",
+    "first_author": "Krach F",
+    "senior_author": "Winner B",
+    "journal": "iScience",
+    "pubdate": "2025 May 16",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40681694": {
+    "pmid": "40681694",
+    "doi": "10.1038/s44321-025-00272-w",
+    "pmcid": "PMC12340150",
+    "title": "Peptidomic analysis of CSF reveals new biomarker candidates for amyotrophic lateral sclerosis.",
+    "first_author": "Muqaku B",
+    "senior_author": "Oeckl P",
+    "journal": "EMBO Mol Med",
+    "pubdate": "2025 Aug",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41225259": {
+    "pmid": "41225259",
+    "doi": "10.1007/s00401-025-02958-4",
+    "pmcid": "PMC12611999",
+    "title": "Expanding the spectrum of annexin A11 proteinopathy in frontotemporal lobar degeneration and motor neuron disease.",
+    "first_author": "Ghayal NB",
+    "senior_author": "Dickson DW",
+    "journal": "Acta Neuropathol",
+    "pubdate": "2025 Nov 12",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41486180": {
+    "pmid": "41486180",
+    "doi": "10.1186/s40478-025-02210-w",
+    "pmcid": "PMC12871015",
+    "title": "Co-aggregation of annexin A11 and TDP-43 in FTLD/MND with primary lateral sclerosis phenotype.",
+    "first_author": "Tarutani A",
+    "senior_author": "Hasegawa M",
+    "journal": "Acta Neuropathol Commun",
+    "pubdate": "2026 Jan 04",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41559416": {
+    "pmid": "41559416",
+    "doi": "10.1038/s41594-025-01738-8",
+    "pmcid": "PMC12999498",
+    "title": "Cereblon induces G3BP2 neosubstrate degradation using molecular surface mimicry.",
+    "first_author": "Annunziato S",
+    "senior_author": "Petzold G",
+    "journal": "Nat Struct Mol Biol",
+    "pubdate": "2026 Mar",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41739645": {
+    "pmid": "41739645",
+    "doi": "10.1016/j.celrep.2026.117036",
+    "pmcid": "PMC13076005",
+    "title": "Modeling spastic paraplegia 4 with corticospinal motor neuron-enriched cortical organoids reveals genotype-phenotype and HDAC6-targetable pathology.",
+    "first_author": "Mohan N",
+    "senior_author": "Qiang L",
+    "journal": "Cell Rep",
+    "pubdate": "2026 Mar 24",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41787388": {
+    "pmid": "41787388",
+    "doi": "10.1186/s12916-026-04727-w",
+    "pmcid": "PMC13077999",
+    "title": "Hypothesis-free evaluation of circulating metabolome provides cell-specific insights regarding the role of energy substrate availability in amyotrophic lateral sclerosis.",
+    "first_author": "Alhathli E",
+    "senior_author": "Shaw PJ",
+    "journal": "BMC Med",
+    "pubdate": "2026 Mar 06",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42207242": {
+    "pmid": "42207242",
+    "doi": "10.1007/s12035-026-05949-y",
+    "pmcid": "PMC13219083",
+    "title": "Anchoring ALS Prognosis: Neurofilament Light Chain Outperforms Inflammatory, Metabolic, and CNS Barrier Biomarkers in the METABALS Cohort.",
+    "first_author": "Alarcan H",
+    "senior_author": "Blasco H",
+    "journal": "Mol Neurobiol",
+    "pubdate": "2026 May 28",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42401536": {
+    "pmid": "42401536",
+    "doi": "10.1038/s41467-026-74594-9",
+    "pmcid": "PMC13473598",
+    "title": "Specificity and exon target space of splicing modifying compounds.",
+    "first_author": "Lenkeit F",
+    "senior_author": "Reyes A",
+    "journal": "Nat Commun",
+    "pubdate": "2026 Jul 04",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42463664": {
+    "pmid": "42463664",
+    "doi": "10.1038/s41467-026-74765-8",
+    "pmcid": "PMC13500670",
+    "title": "The U1 snRNP protein U1C and Helix H of U1 snRNA are critical for small molecule splicing modulator function.",
+    "first_author": "Kuang Z",
+    "senior_author": "Zhao R",
+    "journal": "Nat Commun",
+    "pubdate": "2026 Jul 16",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42709471": {
+    "pmid": "42709471",
+    "doi": "10.7554/eLife.110172",
+    "pmcid": "PMC13553071",
+    "title": "Cellular modifiers of TDP-43 phase transition and cytoplasmic aggregation.",
+    "first_author": "Chin N",
+    "senior_author": "Ye Y",
+    "journal": "Elife",
+    "pubdate": "2026 Sep 08",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42716044": {
+    "pmid": "42716044",
+    "doi": "10.1016/S1474-4422(26)00277-2",
+    "pmcid": "",
+    "title": "Safety, tolerability, and efficacy of RIPK1 inhibitor, SAR443820, in amyotrophic lateral sclerosis (HIMALAYA): a multicentre, randomised, double-blind, placebo-controlled, phase 2 trial.",
+    "first_author": "Cudkowicz ME",
+    "senior_author": "Atassi N",
+    "journal": "Lancet Neurol",
+    "pubdate": "2026 Oct",
+    "publication_types": [
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Clinical Trial, Phase II"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42771346": {
+    "pmid": "42771346",
+    "doi": "10.1001/jamanetworkopen.2026.34809",
+    "pmcid": "PMC13598694",
+    "title": "DNL343 and Disease Progression in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
+    "first_author": "Paganoni S",
+    "senior_author": "Babu S",
+    "journal": "JAMA Netw Open",
+    "pubdate": "2026 Sep 01",
+    "publication_types": [
+      "Clinical Trial, Phase II",
+      "Clinical Trial, Phase III",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42904859": {
+    "pmid": "42904859",
+    "doi": "10.1002/jcsm.70410",
+    "pmcid": "PMC13685669",
+    "title": "Plasma Lipidome Is Dysregulated in Amyotrophic Lateral Sclerosis and Associated With Life-Course Adiposity Polygenic Risk.",
+    "first_author": "Zhang L",
+    "senior_author": "Fan D",
+    "journal": "J Cachexia Sarcopenia Muscle",
+    "pubdate": "2026 Oct",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

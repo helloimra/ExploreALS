@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (140 rows, 41 releases).
+"""Clean display projection for Living Research Log entries (145 rows, 42 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,21 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.12.10",
+        "dt": "2026-12-16",
+        "scope": "REGISTRY_GATE",
+        "badge": "Paralog, Trials & U1 · 145 Log",
+        "digest": "Added paralog/species selectivity boundaries (KCNQ2 7CR2/22BF/7CR1 VSD; SYK/ZAP70 Kd+Ki vs IC50), decoupled 62-node NPC essentiality, KIF5A/SPAST and PXD062419 pre-TIC C3f/MAP1B:747 firewalls, HEALEY A-G and post-ALSpire RBP calibrations, ANXA11 subtype and 0/2 apo pocket-grid bounds, AL001 INFRONT-3 Sortilin compartment trap, and oral U1 snRNP splice-glue ceiling (0 additions).",
+        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov v2 synchronization, and primary-dataset validation across five translational audit pillars (RUN-P4-039, UPD-2026-12-16-03..07; 145 log entries; 1,136 PMIDs, 1,006 DOIs, 277 ClinicalTrials.gov records / 302 total studies; 0 candidate additions; 0 tier/rank shifts; historical archive tables unchanged across all 58 hypotheses). First, structural paralog and species audits verify KCNQ2 retigabine homotetramer PDB 7CR2 (3.2 \u00c5, 11 contacts including chain B Ile300 giving 90.9% KCNQ4 identity) versus XEN1101 heteromer 22BF (2.5 \u00c5) and the orthogonal 7CR1 VSD escape pocket, SYK/ZAP70 equilibrium Kd+Ki (4.55%) versus IC50 (21.88%, 4.81x pooling inflation), rodent Capn1 S209C/M260L/R347K and absent SCD5, CB-5083 D2 versus PDE6 separation, and a 4-axis decoupled 62-node NPC matrix (20/62 hard-closed vs 26/62 germline-discordant including XPO1; DepMap/IMPC quarantining SEC13/RANGAP1; human KPNA2 7N9H; NUP214 5DIS aa 1917-2026; TDP-43 RRM 4BS2 vs Clip34; KPT-276 20 nM K181E organoids; BIIB100 NCT03945279). Second, domain-physics and fluid firewalls lock GENCODE v46 KIF5A Exon 27 (28 nt; SPG10 motor LoF vs tail GoF) and SPAST organoid HDAC6 bounds while proving raw pre-TIC PXD062419 native CSF C3 (CO3) vs NEFL collapses (rho=-0.1617, p=0.4502; 97.87% ex-vivo Factor I C3f tracking donor total-ion current, FIBA2, and ALBU), deduplicating MAP1B:747 (n=16 bonds, 0/6 passing BH-FDR < 0.05), and bounding METABALS (NfL AUC=0.86), plasma lipidome PRS (13 nominal acylcarnitines, 0 FDR), and circulating plasma/serum metabolome MR (7 vs 57 SNPs). Third, trial and RBP calibrations separate naive 3.142x HEALEY A-G placebo summation (N=1,373 unique) from concurrent Cohort 2 borrowing, bound 24-week survival (MDE HR 0.135-0.274), Regimen F 120 vs 240 mg serum NfL (ln-ratio p=0.6604 plateau; zero Regimen G CSF NfL posted), and Regimen D pridopidine erratum (PMID:42799586), segregate ALSpire Part 1 plasma NfL GMR from delayed-start outcomes, and tier post-ALSpire RBP essentiality (noting ATXN2 germline constraint LOEUF 0.319/0.351 alongside adult viability). Fourth, neuropathology and stabilization audits scope ANXA11 fibrils (Type C 9FOF vs pure ALS Type B 1-3%, preserving FTLD-PLS 95% and FTLD-ALS 20% PMID:41225259 and Type A PMID:41486180; Natera-de Benito 2023 D40I OPMD PMID:36651622; partial pan-ANXA11 lowering unproven), separate TDP-43 WT 4Y0F from D169G 4Y00, hold unvalidated 0/2 apo pocket-grid space (including nTRD22) unproven with a Clip34 UNC13A guardrail, and cross-link ORARIALS-01, CARDINALS, and IFB-088. Fifth, compartment and splicing-glue audits log INFRONT-3 AL001 (NCT04374136, PMID:42934864; sustained plasma 2.645x and CSF PGRN vs null CDR-FTLD-SB +1.509 worse, CGI-S n=36; protocol-redesign halt on NCT05053035 and non-efficacy strategic halt on distinct ICM AAV1-GRN PBFT02 NCT04747431; Yadav adult spinal non-MN interneuron mRNA proxy SORT1/(IGF2R+LRP1)=0.5774x excluding biosynthetic M6PR, 82.90% oligo SORT1, spinal alpha-MN and cortical pyramidal stoichiometry unproven) alongside first-generation oral U1 snRNP nGA/GU splice-glue bounds (0/8 flagship ALS loci, 0/78 novel exon-skipping MANE exons, Evrysdi plasma Cavg,u=23.63 nM vs 1.2-3.6 uM nominal cellular exposure, VIBRANT-HD p53/BBC3 neuropathy, PDB 8CF2 tool SMN-CY structural alerts, and Lenkeit 2026 U1 snRNA reprogramming).",
+        "bullets": [
+            "Paralog Selectivity & 62-Node NPC Matrix: Syncs EALS-006, EALS-014, EALS-020, EALS-030, and EALS-058 (UPD-2026-12-16-03), verifying KCNQ2 PDB 7CR2/22BF/7CR1 VSD bounds, SYK/ZAP70 Kd+Ki (4.55%) vs IC50 (21.88%, 4.81x) pooling inflation, rodent CAPN1/SCD5 divergences, CB-5083 D2 vs PDE6 separation, and a 4-axis decoupled 62-node NPC matrix (20/62 hard-closed; DepMap/IMPC quarantining SEC13/RANGAP1; NUP214 5DIS aa 1917-2026; human KPNA2 7N9H; KPT-276 20 nM organoids).",
+            "KIF5A/SPAST Domain Physics & Living CSF / Circulating Metabolome Firewalls: Syncs EALS-001, EALS-002, EALS-024, EALS-030, EALS-053, and EALS-057 (UPD-2026-12-16-04), locking KIF5A Exon 27 (28 nt) and SPAST HDAC6 bounds, refuting raw pre-TIC PXD062419 C3 (CO3) vs NEFL (rho=-0.1617; 97.87% ex-vivo C3f), deduplicating MAP1B:747 (n=16 bonds, 0/6 passing BH-FDR < 0.05), and bounding METABALS, lipidome PRS, and circulating plasma/serum metabolome MR.",
+            "HEALEY A-G Platform & Post-ALSpire RBP Calibration: Syncs EALS-009, EALS-014, EALS-024, EALS-047, and EALS-058 (UPD-2026-12-16-05), separating naive 3.142x HEALEY placebo summation from concurrent Cohort 2 borrowing, bounding 24-week survival, Regimen F/G serum-only NfL (+7-9% plateau, p=0.6604), and Regimen D erratum (PMID:42799586), segregating ALSpire Part 1 from delayed-start outcomes, and tiering post-ALSpire RBP essentiality.",
+            "ANXA11 Subtypes, TDP-43/RBP Pocket Bounds & Proteostasis Trials: Syncs EALS-001, EALS-014, EALS-021, and EALS-056 (UPD-2026-12-16-06), preserving FTLD-PLS (95%) and FTLD-ALS (20%) ANXA11 co-aggregation alongside pure-ALS Type B divergence (Natera-de Benito 2023 D40I OPMD), separating TDP-43 WT 4Y0F from D169G 4Y00, holding 0/2 apo pocket-grid space unproven, and cross-linking ORARIALS-01, CARDINALS, and IFB-088.",
+            "Sortilin Compartment Trap & Oral U1 snRNP Splice-Glue Ceiling: Syncs EALS-001, EALS-002, EALS-006, EALS-017, and EALS-020 (UPD-2026-12-16-07), quantifying INFRONT-3 plasma PGRN 2.645x vs CDR-FTLD-SB +1.509 worse (PMID:42934864; PBFT02 ICM AAV1-GRN strategic halt; Yadav spinal non-MN mRNA proxy 0.5774x, cortical stoichiometry unproven), and closing first-generation oral nGA/GU U1 glues across flagship ALS loci (0/8) under Evrysdi/VIBRANT-HD bounds.",
+        ],
+    },
     {
         "tag": "v2.12.9",
         "dt": "2026-12-16",
@@ -466,6 +481,66 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-16-07": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Sortilin-Blockade Compartment Trap & Oral U1 snRNP 5'SS Splice-Glue Ceiling",
+        "dlt": ["INFRONT-3 PGRN 2.65x / Clin Null", "Spinal SORT1/Bypass 0.58x", "Oral U1 Glues 0/8 ALS"],
+        "htk": "Quantified the AL001 INFRONT-3 Sortilin trap (2.645x plasma PGRN vs null CDR-FTLD-SB; spinal non-MN mRNA proxy 0.5774x, cortical unproven) and closed first-generation oral U1 nGA/GU splice glues on flagship ALS loci (0/8).",
+        "tk": "INFRONT-3 (NCT04374136, FTD-GRN) sustained plasma (2.645x) and CSF PGRN yet failed CDR-FTLD-SB (+1.509 worse; spinal non-MN mRNA proxy 0.5774x, cortical SORT1 stoichiometry unproven). Oral nGA/GU U1 glues hit 0/8 flagship ALS loci (Evrysdi plasma Cavg,u=23.63 nM; VIBRANT-HD neuropathy).",
+        "plbl": "Prior Unquantified Sortilin Trafficking Bypass Stoichiometry & Oral U1 Splice-Glue Feasibility",
+        "sv": [
+            "AL001 INFRONT-3 Sortilin Compartment Trap & Adult Spinal Non-MN mRNA Proxy (Excl. M6PR)",
+            "First-Generation Oral U1 snRNP nGA/GU Splice-Glue Ceiling, Evrysdi/VIBRANT-HD PK & U1 Reprogramming",
+        ],
+    },
+    "UPD-2026-12-16-06": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "ANXA11 Subtype Boundaries, TDP-43/RBP Stabilization Bounds & Failed-Trial Comparators",
+        "dlt": ["FTLD-PLS 95% ANXA11+", "TDP-43 4Y0F vs 4Y00", "0/2 Apo Pockets Unproven"],
+        "htk": "Bounded ANXA11 fibrils across FTLD Type C, FTLD-PLS (95%), FTLD-ALS (20%), and pure ALS (1-3%), held partial ANXA11 lowering and 0/2 apo pocket-grid RBP stabilization unproven, separated TDP-43 4Y0F vs 4Y00, and cross-linked proteostasis trials.",
+        "tk": "Type C ANXA11 filaments (9FOF) diverge from pure-ALS Type B (1-3%), yet Ghayal (95% FTLD-PLS, 20% FTLD-ALS) and Tarutani (Type A) show wider co-aggregation. Partial ANXA11 lowering, TDP-43 WT 4Y0F vs D169G 4Y00, and 0/2 apo pockets stay unproven alongside ORARIALS-01/CARDINALS/IFB-088.",
+        "plbl": "Prior Unscoped Type C ANXA11 Structural Extrapolation, Uncalibrated Apo Pockets & Proteostasis Trials",
+        "sv": [
+            "ANXA11 Fibril Subtypes, TDP-43 WT 4Y0F vs D169G 4Y00 & Unvalidated 0/2 Apo Pocket Bounds",
+            "Proteostasis Clinical Trial Comparators (ORARIALS-01, CARDINALS & Exploratory IFB-088)",
+        ],
+    },
+    "UPD-2026-12-16-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "HEALEY Regimens A-G Calibration, Shared-Placebo Bounds & Post-ALSpire RBP Essentiality",
+        "dlt": ["HEALEY N=1,373 (3.14x Trap)", "Reg F/G +7-9% Serum NfL", "ALSpire Part 1 Split"],
+        "htk": "Calibrated all 7 completed HEALEY regimens (naive 3.142x placebo trap vs concurrent Cohort 2 borrowing; 24-week survival blindness; serum-only eIF2B NfL) and decoupled post-ALSpire RBP modifiers across three essentiality tiers.",
+        "tk": "Across HEALEY A-G (N=1,373 unique; 24-week survival MDE HR 0.135-0.274), Regimen F 120 vs 240 mg serum NfL forms a +7-9% plateau (p=0.6604; zero Regimen G CSF NfL posted). ALSpire Part 1 separates from delayed-start, and upstream RBPs split into three safety tiers.",
+        "plbl": "Prior Ununified HEALEY A-G Shared-Placebo Dynamics, Reg F/G NfL & Bundled RBP Exclusion Lists",
+        "sv": [
+            "HEALEY Regimens A-G Shared-Placebo Bounds, 24-Week Survival & eIF2B Serum-Only NfL",
+            "ALSpire Part 1 vs Delayed-Start Segregation & Decoupled Post-ALSpire RBP Essentiality Tiers",
+        ],
+    },
+    "UPD-2026-12-16-04": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "KIF5A/SPAST Domain Physics & Living CSF Peptidomics / Circulating Metabolome Firewalls",
+        "dlt": ["PXD062419 C3f Ex-Vivo 97.87%", "MAP1B:747 Dedup n=16", "KIF5A Ex27 28 nt"],
+        "htk": "Locked KIF5A Exon-27 and SPAST HDAC6 firewalls, proved raw pre-TIC PXD062419 native CSF C3 (CO3) vs NEFL collapses as a 97.87% ex-vivo C3f artifact, deduplicated axonal bonds (n=16), and bounded METABALS and circulating metabolome MR.",
+        "tk": "GENCODE v46 locks KIF5A Exon 27 (28 nt; SPG10 LoF vs tail GoF) while SPAST organoids reinforce HDAC6 quarantine. Raw pre-TIC PXD062419 LFQ refutes within-ALS C3 (CO3) vs NEFL (97.87% ex-vivo C3f), MAP1B:747 deduplication (n=16, 0/6 BH-FDR < 0.05) leaves cleavage unproven, and METABALS confirms NfL dominance.",
+        "plbl": "Prior Unaudited Axonal Transport Domains & TIC-Normalized Native CSF Peptidomics / Metabolomics",
+        "sv": [
+            "KIF5A Exon-27 / SPG10 Polarity & SPAST 6PEN/6P07 / Organoid HDAC6 Quarantine",
+            "Raw Pre-TIC PXD062419 C3f Refutation, MAP1B:747 Bond Deduplication (n=16) & Circulating Metabolome Bounds",
+        ],
+    },
+    "UPD-2026-12-16-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Paralog Selectivity, Rodent Target Divergences & 62-Node Nuclear-Pore Essentiality Matrix",
+        "dlt": ["SYK Kd+Ki 4.55% (4.8x IC50)", "KCNQ2 7CR2 vs 7CR1 VSD", "NPC 20/62 Hard-Closed"],
+        "htk": "Scoped paralog selectivity to orthosteric pockets with equilibrium Kd/Ki stratification and VSD/exo-site escapes, decoupled 62-node nuclear-pore essentiality, and aligned human KPNA2 7N9H, NUP214 5DIS (aa 1917-2026), TDP-43 4BS2, and KPT-276 organoids.",
+        "tk": "Direct PDB 7CR2 parsing (11 contacts including chain B Ile300) vs 22BF and 7CR1 VSD escape bars blanket KCNQ2/KCNQ4 exclusions; SYK/ZAP70 Kd+Ki (4.55%) drops 4.81x below IC50. Decoupling 62 NPC nodes separates 20/62 hard-closed from 26/62 germline-discordant (SEC13/RANGAP1 quarantined).",
+        "plbl": "Prior Pooled ChEMBL Selectivity, Blanket Orthosteric Exclusions & Bundled Nuclear-Pore Closure",
+        "sv": [
+            "Structural Paralog Denominators (7CR2/22BF/7CR1), Kd+Ki Stratification & Rodent Divergences",
+            "4-Axis Decoupled 62-Node NPC Matrix, Human KPNA2 7N9H / NUP214 5DIS (aa 1917-2026) & KPT-276 Organoids",
+        ],
+    },
     "UPD-2026-12-16-02": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "15 AlphaFold 3 Multimers, Rigid-Docking Quarantine & Exon-Truncation / Rare-Burden Audits",

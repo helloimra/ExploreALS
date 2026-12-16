@@ -1,0 +1,484 @@
+{
+  "_meta": {
+    "script": "40b_v21210_paralog_trial_peptidomics_splicing_eval.py",
+    "generated_utc": "2026-12-16T05:13:18Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "citation_lock_and_ledger_bijection_pass": true,
+      "primary_datasets_sha256_and_recomputation_pass": true,
+      "closed_form_guardrails_pass": true,
+      "sanitization_selftest_pass": true
+    },
+    "has_adversarial_ledger": true
+  },
+  "analysis_run_id": "RUN-P4-039",
+  "release_version": "v2.12.10",
+  "generated_utc": "2026-12-16T05:13:18Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "citation_and_trials_gate": {
+    "schema_version": "2.12.10",
+    "total_pmids": 1136,
+    "total_dois": 1006,
+    "total_ctgov_ncts": 277,
+    "total_clinical_studies_incl_non_nct": 302,
+    "v21210_net_new_pmids_verified": 25,
+    "v21210_net_new_ncts_verified": 4,
+    "v21210_refreshed_ncts_verified": 3,
+    "missing_pmids": [],
+    "retracted_new_pmids": [],
+    "missing_ncts": [],
+    "ctgov_ledger_bijection_ok": true
+  },
+  "primary_dataset_verifications": {
+    "DS_PDB_7CR2": {
+      "dataset_id": "DS_PDB_7CR2",
+      "file_relpath": "data/pharmacology_structures/phase2_pdb/pdb_00007cr2.cif",
+      "file_sha256": "9ac19791ebf3638191c9cc799f7e2a012f72a3717f78f4d81984cde3c95ec8f5",
+      "resolution_A": 3.2,
+      "n_polymer_heavy_atoms": 8188,
+      "n_ligand_heavy_atoms": 88,
+      "ligand_comp_ids": [
+        "FBX"
+      ],
+      "fbx_chainA_contacts_4p5A_count": 11,
+      "fbx_chainA_contacts_by_chain": {
+        "A": [
+          "TRP236",
+          "PHE240",
+          "LEU243",
+          "PHE305",
+          "PRO308",
+          "LEU312"
+        ],
+        "B": [
+          "LEU299",
+          "ILE300",
+          "SER303",
+          "PHE304"
+        ],
+        "D": [
+          "PHE104"
+        ]
+      },
+      "cross_subunit_B_ILE300_present": true,
+      "kcnq2_vs_kcnq4_homotetramer_pore_identity_pct": 90.91
+    },
+    "DS_GENCODE_V46_GTF": {
+      "dataset_id": "DS_GENCODE_V46_GTF",
+      "file_relpath": "data/genomics_splicing/gencode_v46/gencode.v46.basic.annotation.gtf.gz",
+      "file_sha256": "d620d548ad23dad6c2d67486b7679d12f00f02f66dd5787183d8e6678dceb9b4",
+      "mane_select_genes_verified": 12,
+      "mane_select_models": {
+        "SYF2": {
+          "gene_id": "ENSG00000117614",
+          "transcript_id": "ENST00000236273",
+          "chrom": "chr1",
+          "start": 25222276,
+          "end": 25232502,
+          "strand": "-"
+        },
+        "SORT1": {
+          "gene_id": "ENSG00000134243",
+          "transcript_id": "ENST00000256637",
+          "chrom": "chr1",
+          "start": 109309575,
+          "end": 109397918,
+          "strand": "-"
+        },
+        "SRSF7": {
+          "gene_id": "ENSG00000115875",
+          "transcript_id": "ENST00000313117",
+          "chrom": "chr2",
+          "start": 38743599,
+          "end": 38751361,
+          "strand": "-"
+        },
+        "XPO1": {
+          "gene_id": "ENSG00000082898",
+          "transcript_id": "ENST00000401558",
+          "chrom": "chr2",
+          "start": 61477849,
+          "end": 61538356,
+          "strand": "-"
+        },
+        "IGF2R": {
+          "gene_id": "ENSG00000197081",
+          "transcript_id": "ENST00000356956",
+          "chrom": "chr6",
+          "start": 159969082,
+          "end": 160111504,
+          "strand": "+"
+        },
+        "STMN2": {
+          "gene_id": "ENSG00000104435",
+          "transcript_id": "ENST00000220876",
+          "chrom": "chr8",
+          "start": 79611117,
+          "end": 79666158,
+          "strand": "+"
+        },
+        "ANXA11": {
+          "gene_id": "ENSG00000122359",
+          "transcript_id": "ENST00000422982",
+          "chrom": "chr10",
+          "start": 80150889,
+          "end": 80205537,
+          "strand": "-"
+        },
+        "M6PR": {
+          "gene_id": "ENSG00000003056",
+          "transcript_id": "ENST00000000412",
+          "chrom": "chr12",
+          "start": 8940361,
+          "end": 8949645,
+          "strand": "-"
+        },
+        "LRP1": {
+          "gene_id": "ENSG00000123384",
+          "transcript_id": "ENST00000243077",
+          "chrom": "chr12",
+          "start": 57128483,
+          "end": 57213361,
+          "strand": "+"
+        },
+        "KIF5A": {
+          "gene_id": "ENSG00000155980",
+          "transcript_id": "ENST00000455537",
+          "chrom": "chr12",
+          "start": 57550044,
+          "end": 57586633,
+          "strand": "+"
+        },
+        "UNC13A": {
+          "gene_id": "ENSG00000130477",
+          "transcript_id": "ENST00000519716",
+          "chrom": "chr19",
+          "start": 17601336,
+          "end": 17688354,
+          "strand": "-"
+        },
+        "KCNQ2": {
+          "gene_id": "ENSG00000075043",
+          "transcript_id": "ENST00000359125",
+          "chrom": "chr20",
+          "start": 63400208,
+          "end": 63472655,
+          "strand": "-"
+        }
+      },
+      "kif5a_mane_exon27_interval": {
+        "chrom": "chr12",
+        "start": 57582602,
+        "end": 57582629,
+        "strand": "+",
+        "width_bp": 28
+      }
+    },
+    "DS_GNOMAD_V41_CONSTRAINT": {
+      "dataset_id": "DS_GNOMAD_V41_CONSTRAINT",
+      "file_relpath": "data/genomics_splicing/gencode_v46/gnomad.v4.1.constraint_metrics.tsv",
+      "file_sha256": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+      "release_note": "Staged TSV is gnomAD v4.1.0 Ensembl MANE Select (e.g. ANXA11 1.086, ANXA7 1.055, SRSF7 0.545, ATXN2 0.319, SYF2 0.878, G3BP1 1.161); live GraphQL v4.1.1 Ensembl MANE reports ANXA11 1.098, ANXA7 1.061, SRSF7 0.548, ATXN2 0.351, SYF2 0.923, G3BP1 0.792.",
+      "genes_verified": 15,
+      "constraint_metrics": {
+        "ANXA11": {
+          "transcript": "ENST00000422982",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 1.086,
+          "pli": 0.0,
+          "constrained_v41_lt_0p60": false
+        },
+        "ANXA7": {
+          "transcript": "ENST00000372921",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 1.055,
+          "pli": 0.0,
+          "constrained_v41_lt_0p60": false
+        },
+        "ATXN2": {
+          "transcript": "ENST00000673436",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.319,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "CHMP7": {
+          "transcript": "ENST00000397677",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.496,
+          "pli": 0.98433,
+          "constrained_v41_lt_0p60": true
+        },
+        "G3BP1": {
+          "transcript": "ENST00000356245",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 1.161,
+          "pli": 0.000377,
+          "constrained_v41_lt_0p60": false
+        },
+        "G3BP2": {
+          "transcript": "ENST00000359707",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 1.031,
+          "pli": 0.083913,
+          "constrained_v41_lt_0p60": false
+        },
+        "IGF2R": {
+          "transcript": "ENST00000356956",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.421,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "KIF5A": {
+          "transcript": "ENST00000455537",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.315,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "KPNB1": {
+          "transcript": "ENST00000290158",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.119,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "LRP1": {
+          "transcript": "ENST00000243077",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.118,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "SORT1": {
+          "transcript": "ENST00000256637",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.553,
+          "pli": 0.83052,
+          "constrained_v41_lt_0p60": true
+        },
+        "SRSF7": {
+          "transcript": "ENST00000313117",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.545,
+          "pli": 0.88629,
+          "constrained_v41_lt_0p60": true
+        },
+        "SYF2": {
+          "transcript": "ENST00000236273",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.878,
+          "pli": 0.000486,
+          "constrained_v41_lt_0p60": false
+        },
+        "TARDBP": {
+          "transcript": "ENST00000240185",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.229,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        },
+        "XPO1": {
+          "transcript": "ENST00000401558",
+          "mane_select": true,
+          "canonical": true,
+          "loeuf": 0.083,
+          "pli": 1.0,
+          "constrained_v41_lt_0p60": true
+        }
+      }
+    },
+    "DS_GSE190442_YADAV": {
+      "dataset_id": "DS_GSE190442_YADAV",
+      "dir_relpath": "data/expansion_2026_12_p19/gse190442_yadav_spinal",
+      "metadata_sha256": "82ecd6fef6ab3067eec2586a9c343cf60955b8f0f3a1fde36119f7b52969c3b2",
+      "counts_sha256": "b07965c72c97f8388ae0356bd059db89d37a0382bac854bd820ce0ceabe20ed3",
+      "total_nuclei": 55289,
+      "quarantined_motoneurons_excluded_n": 1331,
+      "lineage_cpm": {
+        "NonMN_Neurons": {
+          "n_nuclei": 1822,
+          "cpm": {
+            "GRN": 14.37,
+            "IGF2R": 69.51,
+            "LRP1": 77.69,
+            "M6PR": 52.09,
+            "PSAP": 239.83,
+            "SORT1": 84.99
+          }
+        },
+        "Microglia": {
+          "n_nuclei": 9863,
+          "cpm": {
+            "GRN": 58.37,
+            "IGF2R": 160.54,
+            "LRP1": 209.02,
+            "M6PR": 66.29,
+            "PSAP": 272.67,
+            "SORT1": 212.6
+          }
+        },
+        "Oligodendrocytes": {
+          "n_nuclei": 30907,
+          "cpm": {
+            "GRN": 13.74,
+            "IGF2R": 64.0,
+            "LRP1": 10.05,
+            "M6PR": 30.13,
+            "PSAP": 131.8,
+            "SORT1": 605.2
+          }
+        },
+        "Endothelial": {
+          "n_nuclei": 475,
+          "cpm": {
+            "GRN": 65.36,
+            "IGF2R": 106.01,
+            "LRP1": 15.32,
+            "M6PR": 44.41,
+            "PSAP": 110.39,
+            "SORT1": 242.05
+          }
+        }
+      },
+      "non_mn_neuron_sort1_over_igf2r_plus_lrp1_ratio": 0.5774,
+      "non_mn_neuron_sort1_with_non_endocytic_m6pr_artifact_ratio": 0.4265,
+      "microglia_vs_non_mn_neuron_grn_fold": 4.06,
+      "oligo_sort1_umi_share_excl_mn_pct": 82.9,
+      "oligo_sort1_umi_share_all_nuclei_pct": 82.58,
+      "anatomical_scope_boundary": "Adult human spinal cord non-MN interneurons (mRNA CPM proxy != surface receptor protein stoichiometry or endocytic flux; 55.9% oligodendrocytes in tissue); human spinal alpha-MN and cortical pyramidal neuron SORT1/(IGF2R+LRP1) stoichiometry remain unproven."
+    },
+    "DS_CRYPTIC": {
+      "dataset_id": "DS_CRYPTIC",
+      "file_relpath": "data/genomics_splicing/tdp43_cryptic_sources/Brown2022_41586_2022_4436_MOESM11_ESM.csv",
+      "file_sha256": "d7978f426d8d131d89e2fe576d21e2a0fc0af658ff3c4b342a5fab60247d4962",
+      "total_junction_rows": 7033,
+      "junc_cat_counts": {
+        "ambig_gene": 150,
+        "annotated": 5099,
+        "none": 783,
+        "novel_acceptor": 293,
+        "novel_combo": 68,
+        "novel_donor": 335,
+        "novel_exon_skip": 305
+      }
+    }
+  },
+  "closed_form_guardrail_verifications": {
+    "syk_zap70_chembl_pooling": {
+      "kd_ki_selective_pct": 4.55,
+      "ic50_selective_pct": 21.88,
+      "ic50_over_kd_ki_inflation_x": 4.81
+    },
+    "npc_62node_decoupled_partition": {
+      "strata": {
+        "acute_i3n_fdr_lethal": 12,
+        "ar_mendelian_ablation_liability": 7,
+        "unexpressed_adult_cns_kpna7": 1,
+        "germline_discordant_non_i3n_lethal": 26,
+        "moderate_or_nominal_caution": 7,
+        "residual_dual_tolerated_incl_depmap_sec13_rangap1": 9
+      },
+      "total_nodes": 62,
+      "hard_closed_count": 20,
+      "hard_closed_pct": 32.26,
+      "toxicity_or_ar_count": 19,
+      "toxicity_or_ar_pct": 30.65,
+      "germline_discordant_pct": 41.94
+    },
+    "pxd062419_axonal_bond_dedup": {
+      "unique_physical_bonds_n": 16,
+      "clopper_pearson_0_of_16_ub_pct": 20.59,
+      "clopper_pearson_0_of_17_doublecount_ub_pct": 19.51
+    },
+    "healey_platform_biostatistics": {
+      "naive_shared_placebo_sum": 1081,
+      "unique_placebo_n": 344,
+      "naive_inflation_x": 3.1424,
+      "regf_120_vs_240mg_diff_ln": 0.019,
+      "regf_120_vs_240mg_se": 0.0432,
+      "regf_120_vs_240mg_z": 0.439,
+      "regf_120_vs_240mg_p": 0.6604
+    },
+    "infront3_wk96_attrition_and_cdr": {
+      "al001_attrition_n": 29,
+      "al001_enrolled_symptomatic_n": 63,
+      "al001_attrition_pct": 46.03,
+      "placebo_attrition_n": 11,
+      "placebo_enrolled_symptomatic_n": 39,
+      "placebo_attrition_pct": 28.21,
+      "cdr_ftld_sb_wk96_diff": 1.509
+    },
+    "risdiplam_evrysdi_5mg_qd_unbound_margin": {
+      "auc_0_24h_ng_h_per_mL": 2070.0,
+      "mw_da": 401.47,
+      "human_plasma_fu": 0.11,
+      "c_avg_total_nM": 214.84,
+      "c_avg_unbound_nM": 23.63,
+      "hek293t_1200nM_margin_x": 50.8,
+      "hek293t_3600nM_margin_x": 152.3
+    },
+    "pan2_high_baseline_ceiling_normalization": {
+      "psi_dmso_pct": 81.76,
+      "psi_branaplam_100nM_pct": 99.06,
+      "normalized_pct_of_max_rescue": 94.85
+    }
+  },
+  "sanitization_selftest_passed": true,
+  "status_digest": {
+    "controls_passed": true,
+    "published_benchmark_passed": true,
+    "total_pmids": 1136,
+    "total_dois": 1006,
+    "total_ctgov_ncts": 277,
+    "updates_registered": [
+      "UPD-2026-12-16-03",
+      "UPD-2026-12-16-04",
+      "UPD-2026-12-16-05",
+      "UPD-2026-12-16-06",
+      "UPD-2026-12-16-07"
+    ]
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Within-ALS PXD062419 native CSF CO3 vs NEFL collapses on raw pre-TIC LFQ (rho=-0.1617, p=0.4502; 97.87% of CO3 intensity is ex-vivo Factor I C3f aa 1304-1320 tracking donor total-ion current rho=+0.6478, FIBA2 +0.5791, and ALBU +0.4617), retracting native C3f as an orthogonal biomarker or complement-trial explanation.",
+      "After deduplicating physical scissile bond MAP1B:747 (n=16 unique axonal-tail bonds; 0/16 Clopper-Pearson upper CI=20.59%), 0/6 protease motifs pass BH-FDR < 0.05 against same-protein non-significant sites (AX vs NONSIG P1=K/R FDR=0.062), leaving axonal cleavage mechanisms unproven and subject to lysosomal CTSB/L/S clearance toxicity warnings.",
+      "First-generation oral U1 snRNP 5'SS nGA/GU splice glues (risdiplam, branaplam, votoplam) hit 0/8 flagship ALS rescue/cryptic loci and 0/78 Brown 2022 novel exon-skipping MANE exons; only 1 high-confidence cryptic novel donor (SETD5, 95.1x HTT branaplam EC30) and 1 sub-threshold novel donor (ADGRL1, +3.8%, 14.7x HTT) overlap exact cryptic donors, both well above clinical risdiplam human plasma Cavg,u (23.63 nM)."
+    ],
+    "opposite_or_companion_arms": [
+      "Contrasts KCNQ2 homotetramer pore 7CR2 (retigabine, 3.2 A, 11 contacts incl. cross-subunit chain B Ile300 giving 90.9% KCNQ4 identity) against heteromer 22BF (XEN1101, 2.5 A, 9 KCNQ2 + 4 KCNQ3 contacts) and the orthogonal 7CR1 VSD escape pocket, and contrasts equilibrium Kd+Ki SYK/ZAP70 selectivity (2/44 = 4.55%) against ATP-dependent IC50 (35/160 = 21.88%, 4.81x pooling inflation).",
+      "Decouples FTLD-TDP Type C ANXA11 heteromeric fibrils (9FOF/9FOR) from pure sporadic spinal ALS Type B (7PY2, 1-3% ANXA11+) while preserving FTLD-PLS (38/40 = 95% ANXA11+, 84% Type B/unclassifiable) and FTLD-ALS (8/41 = 20%) co-aggregation (PMID:41225259; Tarutani Type A PMID:41486180), and keeps partial (~50%) pan-ANXA11 lowering unproven rather than falsified."
+    ],
+    "unmeasured_denominators": [
+      "HEALEY Regimen G (NCT05842941, PMID:42771346) Methods describes optional Week-24 CSF NfL Simoa collection, but zero numeric CSF NfL results are posted in main Results or ClinicalTrials.gov (serum NfL only across Regimens F and G).",
+      "INFRONT-3 (NCT04374136, PMID:42934864) lacks brain or CSF processed granulin (GRN1-7) and CSF BMP readouts, and adult human spinal alpha-MN plus cortical pyramidal neuron surface-protein SORT1/(IGF2R+LRP1) stoichiometry remain unproven beyond spinal non-MN interneuron mRNA (Yadav 2023).",
+      "Quarantining a 0/2 positive-control apo pocket grid leaves non-tested RBP/chaperone stabilization pockets across SFPQ-NONO, UPF1, MATR3, DNAJC7, and TDP-43 NTD strictly unproven rather than structurally excluded."
+    ],
+    "status_downgrades": [
+      "Option-1 Living Research Log intake only (0 candidate additions across 58 hypotheses; 0 tier or rank changes; 0/12 frozen historical stage CSV diffs; 17/21 registries unchanged).",
+      "Retracts bundled 46/62 (74.2%) NPC inhibition closure into a 4-axis decoupled matrix (12 acute i3N + 7 AR Mendelian + 1 unexpressed KPNA7 = 20/62 [32.3%] hard-closed; 26/62 [41.9%] germline-discordant incl. selinexor target XPO1; DepMap/IMPC quarantining SEC13 and RANGAP1)."
+    ],
+    "confounding_notes": [
+      "HEALEY Cohort 2 (Regimens F and G) borrowed only concurrent Cohort 2 placebos (90.65% shared-placebo overlap between Regimens F and G); 1,081/344 = 3.1424x is strictly a naive CT.gov summation trap, and Regimen F 120 vs 240 mg serum NfL (ln-ratio +0.086 vs +0.067, Z=0.439, p=0.6604) is a statistically indistinguishable +7-9% plateau.",
+      "ALSpire (NCT04494256) Integrated Part 1+2 Day-281 delayed-start outcomes (ALSFRS-R -0.2 p=0.9203, SVC -0.1 p=0.9924, NfL GMR 1.06 vs 1.06) must stay segregated from Part 1 double-blind Day 169/175 placebo-controlled plasma NfL (GMR 1.06 n=39 vs 1.10 n=24).",
+      "M6PR (CD-M6PR, 46 kDa) is a TGN-to-endosome biosynthetic sorting receptor rather than an extracellular PSAP-PGRN endocytic bypass receptor (IGF2R/CI-M6PR + LRP1 only; PMID:26370502); PBFT02 (NCT04747431, ICM AAV1-GRN) terminated for strategic company resourcing unrelated to safety or efficacy."
+    ]
+  }
+}
