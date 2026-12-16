@@ -131,6 +131,12 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 Public Domain",
         "Experimental human TBK1 structural trio: OPTN E50K + TBK1 CCD2 heterotetramer X-ray (PDB 5EOA, 2.50 A, 25 polar H-bonds, 11 salt bridges, PMID:27620379), human TBK1 D135N + Gallus gallus STING cryo-EM (PDB 6NT9, 3.30 A, 12 polar H-bonds, PMID:30842653), and human TBK1 + compound 35 KJB inhibitor X-ray (PDB 6RSU, 2.75 A, 5 polar residues / 6 pairs, distinct from authentic BAY-985 CID 145925685, PMID:31859507)",
     ),
+    "DS_PDB_KCNMA1": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/9JO3.cif",
+        "CC0 1.0 Public Domain",
+        "Experimental cryo-EM structure of wild-type human BK channel KCNMA1 homotetramer bound to activator compound 10b A1L4E (PDB 9JO3, 2.80 A, chains A-D, +65 offset from UniProt Q12791-1, Chain A SER259 3.33 A steric and TRP203.NE1 3.52 A borderline polar, 0 strong polar H-bonds <=3.5 A, 53.0-59.3 A to nearest tetramer PNKD3 GoF D434/N1053; PMID:39947888)",
+    ),
     "DS_NYGC_9REG_QTL": (
         "TIER_A_OPEN_REDISTRIBUTABLE",
         "https://doi.org/10.5281/zenodo.19636656 ; https://doi.org/10.5281/zenodo.20596585 ; https://doi.org/10.5281/zenodo.20596444",

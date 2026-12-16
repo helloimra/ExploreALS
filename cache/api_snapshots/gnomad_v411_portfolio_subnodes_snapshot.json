@@ -1,8 +1,8 @@
 {
-  "schema_version": "2.12.0",
+  "schema_version": "2.13.0",
   "source": "gnomAD v4.1.1 GraphQL API (https://gnomad.broadinstitute.org/api, reference_genome=GRCh38, MANE_Select)",
   "fetched_at_utc": "2026-12-14T03:45:00Z",
-  "n_genes": 72,
+  "n_genes": 73,
   "genes": {
     "ARHGAP26": {
       "found": true,
@@ -328,6 +328,20 @@
       "mis_z": 3.353,
       "flags": []
     },
+    "DPP10": {
+      "found": true,
+      "gene_id": "ENSG00000175497",
+      "symbol": "DPP10",
+      "mane_select": "ENST00000410059.6",
+      "mane_base": "ENST00000410059",
+      "loeuf": 0.365,
+      "oe_lof": 0.273,
+      "pli": 1.0,
+      "obs_lof": 33,
+      "exp_lof": 120.88,
+      "mis_z": 1.761,
+      "flags": []
+    },
     "DPP6": {
       "found": true,
       "gene_id": "ENSG00000130226",
@@ -371,6 +385,20 @@
       "flags": [
         "no_exp_lof"
       ]
+    },
+    "FBXL5": {
+      "found": true,
+      "gene_id": "ENSG00000118564",
+      "symbol": "FBXL5",
+      "mane_select": "ENST00000341285.8",
+      "mane_base": "ENST00000341285",
+      "loeuf": 0.4608,
+      "oe_lof": 0.3321,
+      "pli": 0.9985,
+      "obs_lof": 26,
+      "exp_lof": 78.3,
+      "mis_z": 1.765,
+      "flags": []
     },
     "FUS": {
       "found": true,
@@ -498,6 +526,20 @@
       "mis_z": 6.72,
       "flags": []
     },
+    "KCNMA1": {
+      "found": true,
+      "gene_id": "ENSG00000156113",
+      "symbol": "KCNMA1",
+      "mane_select": "ENST00000286628.14",
+      "mane_base": "ENST00000286628",
+      "loeuf": 0.2824,
+      "oe_lof": 0.2071,
+      "pli": 1.0,
+      "obs_lof": 29,
+      "exp_lof": 140.04,
+      "mis_z": 7.695,
+      "flags": []
+    },
     "KCNQ2": {
       "found": true,
       "gene_id": "ENSG00000075043",
@@ -524,6 +566,20 @@
       "obs_lof": 30,
       "exp_lof": 92.51,
       "mis_z": 2.871,
+      "flags": []
+    },
+    "MAOB": {
+      "found": true,
+      "gene_id": "ENSG00000069535",
+      "symbol": "MAOB",
+      "mane_select": "ENST00000378069.5",
+      "mane_base": "ENST00000378069",
+      "loeuf": 0.5516,
+      "oe_lof": 0.3583,
+      "pli": 0.8624,
+      "obs_lof": 15,
+      "exp_lof": 41.87,
+      "mis_z": 1.147,
       "flags": []
     },
     "NADSYN1": {
@@ -608,6 +664,20 @@
       "obs_lof": 20,
       "exp_lof": 82.17,
       "mis_z": 3.571,
+      "flags": []
+    },
+    "PFKP": {
+      "found": true,
+      "gene_id": "ENSG00000067057",
+      "symbol": "PFKP",
+      "mane_select": "ENST00000381125.9",
+      "mane_base": "ENST00000381125",
+      "loeuf": 1.2637,
+      "oe_lof": 1.0711,
+      "pli": 0.0,
+      "obs_lof": 101,
+      "exp_lof": 94.29,
+      "mis_z": -0.535,
       "flags": []
     },
     "PGAM5": {
@@ -958,62 +1028,6 @@
       "obs_lof": 12,
       "exp_lof": 29.34,
       "mis_z": 1.524,
-      "flags": []
-    },
-    "DPP10": {
-      "found": true,
-      "gene_id": "ENSG00000175497",
-      "symbol": "DPP10",
-      "mane_select": "ENST00000410059.6",
-      "mane_base": "ENST00000410059",
-      "loeuf": 0.365,
-      "oe_lof": 0.273,
-      "pli": 1.0,
-      "obs_lof": 33,
-      "exp_lof": 120.88,
-      "mis_z": 1.761,
-      "flags": []
-    },
-    "FBXL5": {
-      "found": true,
-      "gene_id": "ENSG00000118564",
-      "symbol": "FBXL5",
-      "mane_select": "ENST00000341285.8",
-      "mane_base": "ENST00000341285",
-      "loeuf": 0.4608,
-      "oe_lof": 0.3321,
-      "pli": 0.9985,
-      "obs_lof": 26,
-      "exp_lof": 78.3,
-      "mis_z": 1.765,
-      "flags": []
-    },
-    "MAOB": {
-      "found": true,
-      "gene_id": "ENSG00000069535",
-      "symbol": "MAOB",
-      "mane_select": "ENST00000378069.5",
-      "mane_base": "ENST00000378069",
-      "loeuf": 0.5516,
-      "oe_lof": 0.3583,
-      "pli": 0.8624,
-      "obs_lof": 15,
-      "exp_lof": 41.87,
-      "mis_z": 1.147,
-      "flags": []
-    },
-    "PFKP": {
-      "found": true,
-      "gene_id": "ENSG00000067057",
-      "symbol": "PFKP",
-      "mane_select": "ENST00000381125.9",
-      "mane_base": "ENST00000381125",
-      "loeuf": 1.2637,
-      "oe_lof": 1.0711,
-      "pli": 0.0,
-      "obs_lof": 101,
-      "exp_lof": 94.29,
-      "mis_z": -0.535,
       "flags": []
     }
   }

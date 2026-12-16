@@ -1,7 +1,7 @@
 {
   "source": "ClinicalTrials.gov REST API v2 (fields=NCTId,BriefSummary)",
-  "fetched_at_utc": "2026-12-16T04:39:45Z",
-  "n_trials": 272,
+  "fetched_at_utc": "2026-12-16T22:58:22Z",
+  "n_trials": 273,
   "summaries": {
     "NCT00005845": "This phase I trial studies the side effects and best dose of tipifarnib in treating patients with myelodysplastic syndromes. Tipifarnib may stop the growth of cancer cells by blocking some of the enzymes needed for cell growth.",
     "NCT00005859": "RATIONALE: Tipifarnib may stop the growth of tumor cells by blocking the enzymes necessary for tumor cell growth.\n\nPURPOSE: Phase II trial to study the effectiveness of tipifarnib in treating patients who have recurrent or progressive malignant glioma.",
@@ -21,6 +21,7 @@
     "NCT01835782": "The purpose of this study is to determine the safety of L-Serine in subjects with Amyotrophic Lateral Sclerosis (ALS) at varied doses.",
     "NCT01879241": "The primary objective of the trial is to investigate the survival time (the time from randomization until death or end of the trial) compared between control group and experimental group.\n\nThis is a prospective, multicenter, randomized, stratified, parallel-group, double-blind trial comparing placebo with 1 mg/d rasagiline as add-on therapy to 100 mg riluzole in amyotrophic lateral sclerosis (ALS) in 250 enrolled patients. For entry, the El Escorial Criteria for the diagnosis of ALS will be used. The patients have to be stable on riluzole at least 4 weeks prior to randomization.",
     "NCT01884571": "This is a multicenter, 15-month study evaluating the effect of immunosuppression treatment on the rate of change on the ALS Functional Rating Scale (Revised) (ALSFRS-R) score in up to 33 subjects with Amyotrophic Lateral Sclerosis (ALS).",
+    "NCT01999803": "This is a phase I, multicentre randomised, double-blind, placebo-controlled trial to assess the safety and tolerability of continuous i.c.v. administration of sNN0029 infusion solution at a dose of 4µg/day in patients with Amyotrophic Lateral Sclerosis (ALS).",
     "NCT02039401": "The purpose of this study is to determine the safety and tolerability of intramuscular injections of VM202 at different injection sites in people with amyotrophic lateral sclerosis.",
     "NCT02059759": "The primary objective is to evaluate in ALS patients the regulatory T cell early response to two low-doses of IL-2 at 1 and 2 MIU per day after one course of 5 consecutive days comparatively to placebo.",
     "NCT02118727": "The purpose of this study is to determine if memantine at up to 20 mg twice a day when used in conjunction with riluzole, can slow down the disease progression of patients with ALS including potentially improving their neuropsychiatric changes, as well as determine if serum biomarkers can be used both as a diagnostic and a prognostic marker in patients with ALS.\n\nFunding Source: FDA - Orphan Products Development (OPD)",

@@ -85,6 +85,9 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
         ("6NT9.cif", "https://files.rcsb.org/download/6NT9.cif"),
         ("6RSU.cif", "https://files.rcsb.org/download/6RSU.cif"),
     ],
+    "DS_PDB_KCNMA1": [
+        ("9JO3.cif", "https://files.rcsb.org/download/9JO3.cif"),
+    ],
     "DS_PDB_EAAT2_KCC2": [
         (f"{pid}.cif.gz", f"https://files.rcsb.org/download/{pid}.cif.gz")
         for pid in (

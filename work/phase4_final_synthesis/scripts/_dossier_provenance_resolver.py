@@ -1,4 +1,4 @@
-"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 58 ExploreALS candidates (214 evidence rows)."""
+"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 59 ExploreALS candidates (216 evidence rows)."""
 from __future__ import annotations
 
 import re
@@ -44,6 +44,7 @@ DS_LABELS: dict[str, tuple[str, list[str]]] = {
     "DS_AF_Q99615": ("AlphaFold DB v6 DNAJC7 (Q99615)", ["PMID:41917433", "PMID:41531269"]),
     "DS_PDB_CFAP410": ("RCSB PDB 8AXR / AlphaFold CFAP410 (O43822)", ["PMID:39255848", "PMID:34873335", "PMID:41917433"]),
     "DS_PDB_TBK1": ("RCSB PDB TBK1 Structures (PDB 5EOA, PDB 6NT9, PDB 6RSU)", ["PMID:27620379", "PMID:30842653", "PMID:31859507"]),
+    "DS_PDB_KCNMA1": ("RCSB PDB KCNMA1 Cryo-EM (PDB 9JO3)", ["PMID:39947888"]),
     "DS_ZENODO_17467446": ("Zenodo 17467446 Brain 3D Hi-C Loops", ["DOI:10.5281/zenodo.17467446"]),
     "DS_ZENODO_22701437": ("Zenodo 22701437 C9orf72 R-Loop DRIP-seq", ["DOI:10.5281/zenodo.22701437"]),
     "DS_PXD043641_KONIG": ("Konig et al. 2026 Cas9 CRISPRko / Proteomics", ["PMID:41832177", "PXD043641"]),
@@ -389,11 +390,19 @@ def resolve_evidence_row(
         n_sub = "Hop 2026 exomes: 17,919 ALS vs 200,703 ctrl"
     elif eid == "EV-LIV-012" and not n_sub:
         n_sub = "HIMALAYA Ph2 RCT (256 Part A ALSFRS-R)"
+    elif eid == "EV-LIV-013" and not n_sub:
+        n_sub = "4 iNeuron KD cohorts + GSE215424 (5 ALS vs 5 ctrl)"
+    elif eid == "EV-LIV-014" and not n_sub:
+        n_sub = "1,767 coloc SNPs + GSE315972 Iso-Seq (6 ALS vs 2 ctrl)"
     srec = (stat_map or {}).get(eid, {})
     if eid == "EV-LIV-011":
         pf = "Hop ACAT p=1e-16 (table floor)"
     elif eid == "EV-LIV-012":
         pf = "HIMALAYA Wk24 p=0.5289"
+    elif eid == "EV-LIV-013":
+        pf = "Bryce-Smith ALE adj. p=4.03e-8"
+    elif eid == "EV-LIV-014":
+        pf = "Bryois Exc p=0.275 · Spillman FDR=0.788"
     elif eid.startswith("EV-LIV-") and srec.get("unadjusted_or_primary_nominal_p") and srec.get("covariate_adjusted_nominal_p"):
         pf = f"p={srec['unadjusted_or_primary_nominal_p']} · cov_adj_p={srec['covariate_adjusted_nominal_p']}"
     else:

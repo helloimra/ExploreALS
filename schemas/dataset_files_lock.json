@@ -2938,5 +2938,18 @@
         "sha256": "124c4b2c2dfd02cf94c589532c2f86ac4454db19c64ae643b92f406bcec9933d"
       }
     ]
+  },
+  "DS_PDB_KCNMA1": {
+    "local_relpath": "data/pharmacology_structures/v2130_kcnma1",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "85da1230313e098f3f54324148deb14af2359b69115de8dd83cf06b55e4a407b",
+    "files": [
+      {
+        "rel": "9JO3.cif",
+        "size_bytes": 3308488,
+        "sha256": "824d8a11f5adb0179aa6b0885ac7daab54d06763160a5da9afbe23495bd09a2b"
+      }
+    ]
   }
 }

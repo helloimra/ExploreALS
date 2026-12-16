@@ -56,6 +56,7 @@ EVIDENCE_COHORT_BY_EALS: dict[str, str] = {
     "EALS-054": "TDP43_SPLICING_APA", "EALS-055": "TDP43_SPLICING_APA",
     "EALS-056": "GENETICS_MENDELIAN_GWAS", "EALS-057": "GENETICS_MENDELIAN_GWAS",
     "EALS-058": "GENETICS_MENDELIAN_GWAS",
+    "EALS-059": "TDP43_SPLICING_APA",
 }
 
 
@@ -115,6 +116,8 @@ def sanitize_public_modality(raw_mod: str) -> str:
             .replace("Brain_Penetrant", "Brain-Penetrant").replace("Low_Dose", "Low-Dose").replace("IL2", "IL-2")
             .replace("TYK2_JAK1", "TYK2/JAK1").replace("Tier4", "Tier 4").replace("Window5", "Window #5")
             .replace("ASO13", "ASO 13").replace("PK_Safety", "PK/Safety")
+            .replace("Beta4_Selective", "Beta4-Selective").replace("Exon1", "Exon-1")
+            .replace("Pre_Selectivity_Gate", "(Pre-Selectivity Gate)")
             .replace("_", " ")
         )
     return sanitize_public_prose(s)
@@ -762,12 +765,13 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio", dated_as_of:
             ("det=36.4%", "detected in 36.4%"),
             ("MPOv1/v2=", "CNS MPO v1/v2="),
             ("MPOv2=", "CNS MPO v2="),
-            ("2 Brenk", "2 Brenk structural alerts"),
-            ("3 Brenk", "3 Brenk structural alerts"),
+            ("2 Brenk alerts", "2 Brenk structural alerts"),
+            ("3 Brenk alerts", "3 Brenk structural alerts"),
             ("disc OR=", "discovery OR="),
             ("rep OR=", "replication OR="),
         ):
             s = s.replace(old, new)
+        s = re.sub(r"\b([23])\s+Brenk\b(?!\s+(?:structural\s+)?alerts?)", r"\1 Brenk structural alerts", s)
         s = re.sub(r"\s*\(RUN-P4-0(?:0[5-9]|1\d)\)", "", s)
         s = re.sub(r"summary metrics locked in RUN-P4-006:", "summary metrics:", s)
         s = re.sub(r"\s+in\s+EV-[A-Z0-9.\-/]+", "", s)

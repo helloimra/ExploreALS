@@ -1,4 +1,4 @@
-"""Evergreen 1-2 sentence biological hypothesis summaries for all 58 ExploreALS portfolio entries."""
+"""Evergreen 1-2 sentence biological hypothesis summaries for all 59 ExploreALS portfolio entries."""
 from __future__ import annotations
 
 CANDIDATE_HYPOTHESES: dict[str, str] = {
@@ -233,5 +233,9 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     "L06": (
         "TBK1 (ENSG00000183735, UniProt Q9UHD2) encodes a 729-amino-acid serine/threonine kinase governing OPTN/p62 mitophagy, RIPK1 T189 necroptosis restraint, and innate interferon signaling, where heterozygous loss-of-function variants cause ALS/FTD and lower brain TBK1 protein causally increases sporadic ALS risk. "
         "Because kinase inhibition is genetically contraindicated and unstratified RIPK1 inhibition failed in Phase 2 HIMALAYA, this exploratory pre-safety-clearance hypothesis tests whether strictly neuron-restricted physiological single-stranded AAV delivery of the 2,187-bp TBK1 coding sequence rescues motor-neuron pathology independently of neuronal IFNAR loss without provoking glial interferon toxicity."
+    ),
+    "L07": (
+        "KCNMA1 (ENSG00000156113, UniProt Q12791-1) encodes the pore-forming alpha subunit of the large-conductance calcium- and voltage-activated potassium (BK) channel that shapes motor-neuron repolarization and undergoes TDP-43-dependent Exon-1 alternative polyadenylation across human neuronal knockdown models (Bryce-Smith 2025 PMID:41120751; experimental cryo-EM PDB 9JO3 PMID:39947888). "
+        "Distinct from crowded Kv7.2/7.3 programs, this exploratory hypothesis tests whether CNS beta4-selective BK modulation (excluding legacy flindokalner and systemic alpha-openers) or selective Exon-1 ALE blockade can safely dampen motor-neuron hyperexcitability without triggering PNKD3 gain-of-function epilepsy or smooth-muscle toxicity."
     ),
 }

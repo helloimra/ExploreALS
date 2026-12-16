@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (148 rows, 43 releases).
+"""Clean display projection for Living Research Log entries (150 rows, 44 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.13.0",
+        "dt": "2026-12-16",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "KCNMA1 Addition · 150 Log",
+        "digest": "Added single-gene KCNMA1 (EALS-059) into Tier 3 Exploratory Discovery (58 to 59 hypotheses; 0 changes to EALS-001 through EALS-058 or frozen historical tables), staged Tier-A cryo-EM PDB 9JO3 (DS_PDB_KCNMA1; 66 datasets), corrected the UPD-2026-12-03-05 SYT7 90-bp error to a 91-nt frameshift PTC, logged an unpooled CSF CNTNAP2/ADAM22/ADAM11 biomarker watch, and bounded peripheral SPRED1/PPARGC1A/DOK7 NMJ axes.",
+        "summary": "Executed a cold-reviewed excitability, splicing, CSF synaptic, and peripheral NMJ synthesis expanding ExploreALS from 58 to 59 hypotheses (RUN-P4-041, UPD-2026-12-16-11..12; 150 Living Research Log entries; 66 datasets including newly staged Tier-A DS_PDB_KCNMA1 [PDB 9JO3, 2.80 \u00c5 cryo-EM wild-type human KCNMA1 + compound 10b A1L4E, PMID:39947888]; 1,165 PMIDs [+13 net-new], 1,037 DOIs [+13], 278 ClinicalTrials.gov records [+1: NCT01999803 sNN0029] / 303 total studies; 216 verified statistical contrasts; 0 changes to EALS-001 through EALS-058 or frozen historical stage tables). First, single-gene KCNMA1 (EALS-059, ENSG00000156113, Tier 3 Exploratory Discovery, 4 hurdles) captures an uncrowded BK potassium-channel excitability and TDP-43 Exon-1 alternative last exon (ALE) axis (Bryce-Smith 2025 PMID:41120751 4/4 human neuronal cohorts, brown_i3_cortical nominal p=5.82e-10, adj. p=4.03e-8 to 5.22e-4; GSE215424 ALS muscle q=0.025; KER-0193 Phase 1 EUCT 2024-511468-94-00, n=56 healthy volunteers; 0 ALS trials; structure and beta4 selectivity undisclosed) while bounding four unresolved hurdles: null spinal eQTL vs ALS GWAS colocalization across 1,767 SNPs (PP.H1=0.875, PP.H4=0.071; Bryois 2022 microglial rs34802013 P=1.40e-23 vs excitatory null P=0.275; Hop 2026 null), tight bidirectional constraint (gnomAD v4.1.1 pLI=1.000, LOEUF=0.282, missense Z=7.70; gnomAD v4.1.0 TSV 0.331; dominant PNKD3 GoF D434G/N1053S 53.0-59.3 \u00c5 from 9JO3 A1L4E) and 11.5-16.6x smooth-muscle enrichment excluding flindokalner (BMS-204352 human covalent plasma binding t1/2=259 h PMID:15502007, CYP ortho-quinone methide PMID:12814959, failed stroke Phase 3 PMID:12481191) and non-selective alpha-openers (NS19504 PMID:24951278; 9JO3 A1L4E Wager v1=3.496, 2 Brenk alerts), high constitutive Exon-1 ALE control baselines (15.6-54.7% short-read controls across 4/4 cohorts; Bolger 2026 GSE315972 20/22 = 90.9% length-biased Iso-Seq controls), and unproven sporadic motor-neuron BK protein and current loss. Second, prospective review corrects UPD-2026-12-03-05 SYT7 from 90-bp in-frame to a 91-nt frameshift cryptic exon (GENCODE v46 ENST00000539008 chr11:61547530-61547620(-), 1-based codon 103 TGA stop in Exon 4, 1,741 nt upstream of last EJC; Guo 2026 PMID:42234776 preemption), logs unpooled Dellar 2025 (29 ALS vs 39 non-C9 controls, PMID:39548852) and Dellar 2024 (PMID:38087504) CSF CNTNAP2/ADAM22/ADAM11 biomarker watches while holding LGI1 off-portfolio (PDB 9KZC R470A PMID:40601686; LGI3-ADAM23 collision PMID:38194969), and holds peripheral muscle/NMJ hypotheses (SPRED1/miR-126-5p Ionescu 2025 PMID:41044342 / US12678517B2 / sNN0029 NCT01999803, PPARGC1A Da Cruz PMID:22560226 / Varghese PMID:32414179 / Eschbach PMID:23669350 / BMD-001S PMID:41596266, and DOK7/COLQ Miyoshi PMID:28490573 / ARGX-119 NCT06441682 / Hop 2026 trans-CMS10 caveat) off-portfolio.",
+        "bullets": [
+            "KCNMA1 (EALS-059) Exploratory Addition & Cryo-EM 9JO3: Admits single-gene KCNMA1 into Tier 3 Exploratory Discovery (58 to 59 hypotheses; 0 changes to EALS-001 through EALS-058), stages Tier-A DS_PDB_KCNMA1 (PDB 9JO3 2.80 \u00c5, PMID:39947888; 66 datasets), and bounds CNS beta4-selective BK modulators and Exon-1 ALE PAS blockade against null GWAS coloc (PP.H4=0.071), 15.6-54.7% baseline control ALE, smooth-muscle/PNKD3 ceilings, and flindokalner covalent binding (UPD-2026-12-16-11).",
+            "SYT7 91-nt Erratum, Unpooled CSF CNTNAP2 & NMJ Bounds: Corrects UPD-2026-12-03-05 SYT7 to a 91-nt frameshift PTC at 1-based codon 103 (GENCODE v46 ENST00000539008; Guo 2026 preemption), logs unpooled Dellar 2025 (29 ALS vs 39 non-C9 controls) and Dellar 2024 CSF CNTNAP2/ADAM22/ADAM11 biomarker watches while holding LGI1 off-portfolio, and documents peripheral SPRED1/miR-126, PPARGC1A, and DOK7/COLQ bounds plus terminated sNN0029 NCT01999803 (UPD-2026-12-16-12).",
+        ],
+    },
     {
         "tag": "v2.12.11",
         "dt": "2026-12-16",
@@ -494,6 +506,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-16-12": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Splicing, CSF Synaptic & NMJ Review: SYT7 91-nt Erratum, CNTNAP2 & Bounds",
+        "dlt": ["SYT7 91-nt PTC Fix", "Unpooled CSF CNTNAP2", "sNN0029 & NMJ Bounds"],
+        "htk": "Corrected UPD-2026-12-03-05 SYT7 from 90-bp in-frame to a 91-nt frameshift PTC (1-based codon 103), logged an unpooled Dellar 2025/2024 CSF CNTNAP2/ADAM22/ADAM11 biomarker watch while holding LGI1 off-portfolio, and bounded peripheral SPRED1/miR-126, PPARGC1A, and DOK7/COLQ hypotheses.",
+        "tk": "Corrects UPD-2026-12-03-05 SYT7 from 90-bp in-frame to a 91-nt frameshift PTC at 1-based codon 103 (GENCODE v46 ENST00000539008), logs unpooled Dellar 2025 (29 ALS vs 39 non-C9 controls) and Dellar 2024 CSF CNTNAP2/ADAM22/ADAM11 biomarker watches (LGI1 off-portfolio), and documents SPRED1/miR-126, PPARGC1A, and DOK7/COLQ peripheral NMJ bounds plus terminated sNN0029 (NCT01999803).",
+        "plbl": "Prior SYT7 90-bp In-Frame Note, Pooled CSF Controls & Unreviewed Peripheral NMJ Axes",
+        "sv": [
+            "SYT7 91-nt Frameshift PTC Erratum (GENCODE v46) & Unpooled CSF CNTNAP2/ADAM22/ADAM11 Watch",
+            "Off-Portfolio Peripheral Muscle & NMJ Bounds (SPRED1/miR-126, PPARGC1A, DOK7/COLQ & sNN0029)",
+        ],
+    },
+    "UPD-2026-12-16-11": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "KCNMA1 (EALS-059) Added in Tier 3: BK Modulators, Exon-1 ALE & Bounds",
+        "dlt": ["Portfolio 58\u219259", "+EALS-059 KCNMA1", "PDB 9JO3 Staged"],
+        "htk": "Admitted single-gene KCNMA1 (EALS-059) into Tier 3 Exploratory Discovery for CNS beta4-selective BK modulation or Exon-1 ALE testing, staged cryo-EM PDB 9JO3 (DS_PDB_KCNMA1), and excluded flindokalner and non-selective alpha-openers on covalent-adduct, smooth-muscle, and PNKD3 safety limits.",
+        "tk": "Admits single-gene KCNMA1 (EALS-059) into Tier 3 (58 to 59 hypotheses) on 4/4 TDP-43 Exon-1 ALE cohorts (PMID:41120751), cryo-EM PDB 9JO3 (PMID:39947888), and KER-0193 Phase 1 precedent, while excluding flindokalner (covalent t1/2=259 h) and systemic alpha-openers on null GWAS coloc, 15.6-54.7% baseline ALE, and PNKD3 safety bounds.",
+        "plbl": "Prior Excitability Scope Limited to Kv7.2/7.3 Without BK Channel KCNMA1",
+        "sv": [
+            "TDP-43 Exon-1 ALE (4/4 Cohorts), 2.80 \u00c5 Cryo-EM PDB 9JO3 & Clinical BK Precedent",
+            "Null ALS GWAS Coloc, High Control ALE Baseline & Flindokalner / Alpha-Opener Exclusions",
+        ],
+    },
     "UPD-2026-12-16-10": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "C2S-Scale-2B Quarantine, SwissADME CNS Benchmark, Pharos Polypharmacology & L1000FWD Ceiling",

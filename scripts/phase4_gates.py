@@ -54,7 +54,7 @@ EXP_CIS_COLS = [
 SITE_WORK_PATH_RE = re.compile(r"work/[A-Za-z0-9_/-]+\.(?:py|json|csv)")
 SITE_EMDASH_RE = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
 SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
-STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57)\b")
+STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57|58)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
     r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L0[1-9])(?![A-Za-z0-9])|"
@@ -1147,7 +1147,7 @@ def verify_phase4_gates(
                 *(ur["update_id"].strip() for ur in upd_rows_cur if ur.get("update_id", "").strip()),
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
                 "Human ALS Genetics: Mendelian &amp; GWAS (8)",
-                "TDP-43 Cryptic Splicing &amp; Polyadenylation (14)",
+                "TDP-43 Cryptic Splicing &amp; Polyadenylation (15)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
                 "Patient iPSC-MN Phenotypic Screen (11)",
                 "CHEMBL1201438", "ENST00000311734.6", "102343270-102346100(+)", "LOEUF = 1.143",
@@ -1163,7 +1163,7 @@ def verify_phase4_gates(
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
                 "PMID:40354799", "PMID:37267913", "'EALS-016':'ENSG00000118564'", "'EALS-053':'ENSG00000164430'",
-                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "'EALS-058':'ENSG00000183735'", "FLAGSHIP-EALS-030",
+                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "'EALS-058':'ENSG00000183735'", "'EALS-059':'ENSG00000156113'", "FLAGSHIP-EALS-030",
                 "resolveCandidateId", "matchCandidateQuery",
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",

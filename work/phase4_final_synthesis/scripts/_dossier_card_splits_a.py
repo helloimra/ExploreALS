@@ -284,6 +284,16 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("EALS-058", "disproves"): [
         ("Four unresolved hurdles make TBK1 strictly a Pre-Safety-Clearance Restoration Hypothesis", "- HIMALAYA RIPK1i Futility & Four Pre-Safety-Clearance Hurdles: TBK1 remains strictly a pre-safety-clearance restoration hypothesis"),
     ],
+    ("EALS-059", "proves"): [
+        ("KCNMA1 represents a clinically uncrowded ALS excitability", "- TDP-43 Exon-1 ALE & Muscle Downregulation: KCNMA1 represents a clinically uncrowded ALS excitability"),
+        ("; (3) experimental 2.80 Å cryo-EM", ".\n- 2.80 Å Cryo-EM 9JO3 & Phase 1 BK Precedent: (3) Experimental 2.80 Å cryo-EM"),
+    ],
+    ("EALS-059", "disproves"): [
+        ("Four unresolved hurdles bar premature advancement and exclude legacy regimens: (1) Common ALS GWAS", "- Null Neuronal ALS Genetics: Four unresolved hurdles bar premature advancement and exclude legacy regimens. (1) Common ALS GWAS"),
+        (" (2) Extreme human constraint", "\n- Bidirectional PNKD3 Safety Ceiling & Legacy Exclusions: (2) Extreme human constraint"),
+        (" (3) The Exon-1 ALE maps", "\n- High Constitutive Control Exon-1 ALE Baseline: (3) The Exon-1 ALE maps"),
+        (" (4) Direct sporadic ALS", "\n- Unproven Sporadic Motor-Neuron BK Protein & Current Loss: (4) Direct sporadic ALS"),
+    ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
         ("p=0.06), and high-dose oral NAC human CSF", "p=0.06).\n- High-Dose Oral Human CSF Penetration: High-dose oral NAC human CSF"),

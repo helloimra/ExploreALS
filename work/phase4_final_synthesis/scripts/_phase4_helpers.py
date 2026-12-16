@@ -1,4 +1,4 @@
-"""Deterministic helpers for Phase 4 unified 58-candidate portfolio & 35-interval cis-regulatory synthesis."""
+"""Deterministic helpers for Phase 4 unified 59-candidate portfolio & 35-interval cis-regulatory synthesis."""
 from __future__ import annotations
 
 import hashlib
@@ -102,6 +102,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L04": "0 Active ALS Trials",
     "L05": "0 Active ALS Trials",
     "L06": "0 Direct ALS Trials (HIMALAYA RIPK1i Terminated)",
+    "L07": "0 ALS Trials (KER-0193 FXS Ph1 Done)",
 }
 
 EXPLORE_BENCHMARK_SPECS: dict[str, tuple[str, str, str, str, int, str]] = {

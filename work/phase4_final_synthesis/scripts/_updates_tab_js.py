@@ -131,6 +131,7 @@ const UPD_BIO_PREFIX_EXTRAS = {
   ALDESLEUKIN: ['IL-2', 'ld-IL-2', 'COYA 302'], 'IL-2': ['ld-IL-2', 'Aldesleukin', 'COYA 302'],
   CENSAVUDINE: ['TPN-101'], NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
   CFAP410: ['C21orf2', 'NEK1', 'FBXO3'], C21ORF2: ['CFAP410', 'NEK1'],
+  KCNMA1: ['BK', 'Slo1', 'KER-0193', 'PNKD3'],
 };
 function getQueryHighlightTerms(q){
   const raw = String(q || '').trim();
@@ -377,7 +378,7 @@ function formatUpdatePriorContext(rawPre, ctx, hlTerms){
 function groupUpdateSources(srcs){
   const pubs = [], trials = [], other = [];
   (srcs || []).forEach(s => {
-    if(/^(?:NCT\d|ACTRN\d|ISRCTN\d|CTR\d|ANZCTR|EUCTR|EudraCT|EUCT\d|jRCT|UMIN|DRKS|ChiCTR)/i.test(s)) trials.push(s);
+    if(/^(?:NCT\d|ACTRN\d|ISRCTN\d|CTR\d|ANZCTR|EUCTR|EudraCT|EUCT(?:[:\-\s]?\d)|jRCT|UMIN|DRKS|ChiCTR)/i.test(s)) trials.push(s);
     else if(/^(?:10\.(?:5281\/zenodo|6084\/m9\.figshare|5061\/dryad|7303\/syn|2210\/pdb)|DOI:10\.(?:5281\/zenodo|6084\/m9\.figshare|5061\/dryad|7303\/syn|2210\/pdb))/i.test(s)) other.push(s);
     else if(/^(?:PMID:|PMC\d|10\.|DOI:|AAN2026-|SfN\d|NEALS|ENCALS|bioRxiv:|medRxiv:)/i.test(s)) pubs.push(s);
     else other.push(s);

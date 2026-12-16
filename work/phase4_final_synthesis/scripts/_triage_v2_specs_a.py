@@ -67,6 +67,28 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "next_short": "Run graded neuron-restricted ssAAV-TBK1 titration (0.5x to 2x, excluding glia) in TBK1-LoF and sporadic TDP-43-stressed human iPSC-MNs with and without IFNAR blockade, and directly measure sporadic ALS spinal motor-neuron TBK1 protein.",
     },
+    "EALS-059": {
+        "status": "Partial · Selectivity & Baseline Gate",
+        "tone": "gate",
+        "mod_short": "CNS beta4-Selective BK Modulator or Exon-1 ALE PAS Block (Pre-Selectivity Gate)",
+        "hyp_short": "BK channel alpha subunit KCNMA1 shapes motor-neuron repolarization and undergoes TDP-43-dependent Exon-1 alternative polyadenylation in human neuronal knockdown models. This clinically uncrowded excitability axis stands apart from Kv7.2/7.3 programs.",
+        "bluf": "KCNMA1 shows TDP-43 Exon-1 polyadenylation across 4/4 human neuronal cohorts (PMID:41120751), cryo-EM PDB 9JO3 (PMID:39947888), and Phase 1 BK precedent (KER-0193; 0 ALS trials as of Dec 2026). Null ALS genetics, 15.6-54.7% baseline control ALE usage, PNKD3 gain-of-function epilepsy risk, and 11.5-16.6x smooth-muscle enrichment exclude flindokalner and non-selective alpha-openers.",
+        "kpis": [
+            ("TDP-43 Exon-1 ALE", "4/4 cohorts (adj. p=4.0e-8..5.2e-4)"),
+            ("Cryo-EM PDB 9JO3", "2.80 Å WT human + A1L4E (53.0 Å to D434)"),
+            ("ALS Genetics / eQTL", "Coloc PP.H4=0.071 · Exc null (p=0.275)"),
+            ("Constraint & Baseline", "LOEUF 0.282 · Ctrl ALE 15.6-54.7%"),
+        ],
+        "proves_bullets": [
+            ("TDP-43 Exon-1 ALE & ALS Muscle Downregulation", "Bryce-Smith 2025 (PMID:41120751, Table S3) reports TDP-43-induced Exon-1 ALE usage near chr10:77,634,110(-) in 4/4 human neuronal cohorts (brown_i3_cortical nominal p=5.82e-10, adj. p=4.03e-8). Human ALS limb muscle also downregulates KCNMA1 (GSE215424 n=5 vs 5, PMID:36585921: sex-adjusted q=0.025; MYH1-adjusted -2.39, p=6.5e-4)."),
+            ("2.80 Å Cryo-EM 9JO3 & Clinical BK Precedent", "Cryo-EM PDB 9JO3 (2.80 Å, PMID:39947888, +65 offset from Q12791-1) maps opener A1L4E (SER259 3.33 Å steric; 53.0-59.3 Å to nearest PNKD3 D434/N1053). Selective oral BK modulator KER-0193 completed Phase 1 (EUCT 2024-511468-94-00, n=56 HVs; structure and subunit selectivity undisclosed)."),
+        ],
+        "disproves_bullets": [
+            ("Null Neuronal Genetics & Bidirectional PNKD3 / Smooth-Muscle Limits", "Spinal eQTL colocalization with ALS GWAS is null across 1,767 SNPs (PP.H4=0.071; PMID:36482247; PMID:34873335), Bryois 2022 confines rs34802013 to microglia (P=1.40e-23 vs excitatory P=0.275), and Hop 2026 is null (PMID:41917433). Tight constraint (gnomAD v4.1.1 LOEUF 0.282, missense Z=7.70; gnomAD v4.1.0 TSV 0.331), dominant PNKD3 GoF epilepsy, and 11.5-16.6x smooth-muscle TPM exclude flindokalner (covalent t1/2=259 h, PMID:15502007) and systemic alpha-openers (NS19504 PMID:24951278; 9JO3 A1L4E)."),
+            ("High Control ALE Baseline & Unproven Motor-Neuron Protein Loss", "Pre-existing GENCODE v46 2-exon ALE isoforms comprise 15.6-54.7% of Bryce-Smith controls across 4/4 cohorts (20/22 length-biased reads in Bolger 2026 GSE315972 controls, PMID:41542389), creating PNKD3 GoF risk under pan-neuronal PAS blockade. Meanwhile, Ruf 2026 TDP-43-low nuclei rise (+0.146, p=0.0234; PMID:41803120) and Spillman C9-FTD synaptosomes are null (adj. p=0.788; PMID:42789089)."),
+        ],
+        "next_short": "Measure length-bias-free full-length vs Exon-1 ALE ratios, BK protein, and patch-clamp current in TDP-43-depleted iPSC-MNs and FANS-sorted sALS motor neurons (gating PAS block on <25% control ALE and <1.5x WT current). Benchmark CNS beta4-selective BK modulators against vascular alpha+beta1 smooth-muscle counter-screens.",
+    },
     "EALS-014": {
         "status": "Partial · Import-Blockade Gate",
         "tone": "gate",

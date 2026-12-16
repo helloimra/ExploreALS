@@ -1,0 +1,248 @@
+{
+  "PMID:12481191": {
+    "pmid": "12481191",
+    "doi": "10.1111/j.1527-3458.2002.tb00233.x",
+    "pmcid": "PMC6741660",
+    "title": "BMS-204352: a potassium channel opener developed for the treatment of stroke.",
+    "first_author": "Jensen BS",
+    "senior_author": "Jensen BS",
+    "journal": "CNS Drug Rev",
+    "pubdate": "2002",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:12814959": {
+    "pmid": "12814959",
+    "doi": "10.1124/dmd.31.7.837",
+    "pmcid": "",
+    "title": "Protein covalent binding of maxipost through a cytochrome P450-mediated ortho-quinone methide intermediate in rats.",
+    "first_author": "Zhang D",
+    "senior_author": "Mitroka J",
+    "journal": "Drug Metab Dispos",
+    "pubdate": "2003 Jul",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:15502007": {
+    "pmid": "15502007",
+    "doi": "10.1124/dmd.104.001412",
+    "pmcid": "",
+    "title": "Metabolism, pharmacokinetics, and protein covalent binding of radiolabeled MaxiPost (BMS-204352) in humans.",
+    "first_author": "Zhang D",
+    "senior_author": "Klunk LJ",
+    "journal": "Drug Metab Dispos",
+    "pubdate": "2005 Jan",
+    "publication_types": [
+      "Comparative Study",
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:22560226": {
+    "pmid": "22560226",
+    "doi": "10.1016/j.cmet.2012.03.019",
+    "pmcid": "PMC3565468",
+    "title": "Elevated PGC-1\u03b1 activity sustains mitochondrial biogenesis and muscle function without extending survival in a mouse model of inherited ALS.",
+    "first_author": "Da Cruz S",
+    "senior_author": "Cleveland DW",
+    "journal": "Cell Metab",
+    "pubdate": "2012 May 02",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:23669350": {
+    "pmid": "23669350",
+    "doi": "10.1093/hmg/ddt202",
+    "pmcid": "",
+    "title": "PGC-1\u03b1 is a male-specific disease modifier of human and experimental amyotrophic lateral sclerosis.",
+    "first_author": "Eschbach J",
+    "senior_author": "Weydt P",
+    "journal": "Hum Mol Genet",
+    "pubdate": "2013 Sep 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:24951278": {
+    "pmid": "24951278",
+    "doi": "10.1124/jpet.113.212662",
+    "pmcid": "PMC4152884",
+    "title": "NS19504: a novel BK channel activator with relaxing effect on bladder smooth muscle spontaneous phasic contractions.",
+    "first_author": "Nausch B",
+    "senior_author": "R\u00f8nn LC",
+    "journal": "J Pharmacol Exp Ther",
+    "pubdate": "2014 Sep",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:28490573": {
+    "pmid": "28490573",
+    "doi": "10.15252/emmm.201607298",
+    "pmcid": "PMC5494517",
+    "title": "DOK7 gene therapy enhances motor activity and life span in ALS model mice.",
+    "first_author": "Miyoshi S",
+    "senior_author": "Yamanashi Y",
+    "journal": "EMBO Mol Med",
+    "pubdate": "2017 Jul",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:29618798": {
+    "pmid": "29618798",
+    "doi": "10.1038/s41598-018-23139-2",
+    "pmcid": "PMC5884852",
+    "title": "Differential expression of microRNAs and other small RNAs in muscle tissue of patients with ALS and healthy age-matched controls.",
+    "first_author": "Kovanda A",
+    "senior_author": "Rogelj B",
+    "journal": "Sci Rep",
+    "pubdate": "2018 Apr 04",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32414179": {
+    "pmid": "32414179",
+    "doi": "10.3390/biom10050760",
+    "pmcid": "PMC7277592",
+    "title": "Peroxisome Proliferator Activator Receptor Gamma Coactivator-1\u03b1 Overexpression in Amyotrophic Lateral Sclerosis: A Tale of Two Transgenics.",
+    "first_author": "Varghese M",
+    "senior_author": "Pasinetti GM",
+    "journal": "Biomolecules",
+    "pubdate": "2020 May 13",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38194969": {
+    "pmid": "38194969",
+    "doi": "10.1016/j.celrep.2023.113634",
+    "pmcid": "PMC10828548",
+    "title": "Oligodendrocyte-derived LGI3 and its receptor ADAM23 organize juxtaparanodal Kv1 channel clustering for short-term synaptic plasticity.",
+    "first_author": "Miyazaki Y",
+    "senior_author": "Fukata M",
+    "journal": "Cell Rep",
+    "pubdate": "2024 Jan 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39947888": {
+    "pmid": "39947888",
+    "doi": "10.1021/acs.jmedchem.4c02008",
+    "pmcid": "",
+    "title": "Discovery of Diphenyl Ether Derivatives as Novel BKCa Channel Activators: Structure-Activity Relationship, Cryo-EM Complex Structures, and In Vivo Animal Studies.",
+    "first_author": "Park SB",
+    "senior_author": "Kim YC",
+    "journal": "J Med Chem",
+    "pubdate": "2025 Feb 27",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40601686": {
+    "pmid": "40601686",
+    "doi": "10.7554/eLife.105918",
+    "pmcid": "PMC12226019",
+    "title": "Structural insights into heterohexameric assembly of epilepsy-related ligand-receptor complex LGI1-ADAM22.",
+    "first_author": "Yamaguchi T",
+    "senior_author": "Fukai S",
+    "journal": "Elife",
+    "pubdate": "2025 Jul 02",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41596266": {
+    "pmid": "41596266",
+    "doi": "10.3390/ijms27020615",
+    "pmcid": "PMC12840692",
+    "title": "Modulation of the miR-485-3p/PGC-1\u03b1 Pathway by ASO-Loaded Nanoparticles Attenuates ALS Pathogenesis.",
+    "first_author": "Ryu IS",
+    "senior_author": "Ryu JH",
+    "journal": "Int J Mol Sci",
+    "pubdate": "2026 Jan 07",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

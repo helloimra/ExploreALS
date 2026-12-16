@@ -329,12 +329,17 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.12.11 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.13.0 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
-            f"{t3_cnt} Tier 3 Discovery including EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
+            f"{t3_cnt} Tier 3 Discovery including EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.12.11 25-tool empirical calibration across 24 scorecard rows "
+            f"Living Research Log entries, incorporating v2.13.0 single-gene KCNMA1 (EALS-059, ENSG00000156113, Tier 3 Discovery, "
+            f"staged Tier-A cryo-EM DS_PDB_KCNMA1 PDB 9JO3 PMID:39947888, Bryce-Smith 4/4 TDP-43 Exon-1 ALE cohorts PMID:41120751, "
+            f"KER-0193 Phase 1 EUCT 2024-511468-94-00, null GWAS coloc PP.H4=0.071, 15.6-54.7% baseline ALE, and flindokalner/alpha-opener "
+            f"exclusions) plus splicing, CSF synaptic, and peripheral NMJ review (SYT7 91-nt frameshift PTC erratum at 1-based codon 103 in GENCODE v46 ENST00000539008, unpooled Dellar 2025/2024 "
+            f"CSF CNTNAP2/ADAM22/ADAM11 biomarker watches with LGI1 off-portfolio, and peripheral SPRED1/miR-126, PPARGC1A, and DOK7/COLQ NMJ "
+            f"bounds plus terminated sNN0029 NCT01999803; UPD-2026-12-16-11..12, RUN-P4-041), alongside v2.12.11 25-tool empirical calibration across 24 scorecard rows "
             f"(hu.MAP 3.0 PMID:40425816 and curated OmniPath grounding CFAP410-NEK1, YKT6-STX17-SNAP29, DNAJC7-HSPA8, "
             f"STMN2 S62, and YKT6 S174 while filtering REACH/ProtMapper NLP errors; AlphaFill 4-metric apo-rotamer QC, "
             f"MobiDB STMN2 coiled-coil IDP blind spot, and 3D-Beacons; SpliceAI CFL1 0.690 vs sub-threshold IL1RL1 0.075 "

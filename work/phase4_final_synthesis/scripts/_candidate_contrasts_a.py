@@ -1,4 +1,4 @@
-"""Role-calibrated mechanistic contrast strips (41 active/benchmark IDs) and non-exclusive pathway lenses for ExploreALS."""
+"""Role-calibrated mechanistic contrast strips (42 active/benchmark IDs) and non-exclusive pathway lenses for ExploreALS."""
 from __future__ import annotations
 
 EDGE_ROLE_LABELS: dict[str, str] = {
@@ -39,6 +39,7 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
     "L04": ("HIGH_HURDLE_WATCHLIST", "Exome-wide ALS loss-of-function genetics anchors DNAJC7 (Hop 2026 P=8.77e-8, OR=2.87; E425K Hsp70 uncoupling PMID:41531269), and its 1,485-bp coding length fits 4.0-4.4 kb CpG-free ssAAV augmentation. With sporadic single-MN proteomics null (Guise q=0.797), non-carrier TDP-43 rescue and J-domain Hsp70/Hsp90 stoichiometry titration are decisive."),
     "L05": ("HIGH_HURDLE_WATCHLIST", "CFAP410, a ciliary and DNA-repair partner of NEK1, combines replicated ALS genetic risk (European GWAS rs75087725 p.V58L, P=2.65e-11; ultra-rare loss-of-function OR=7.17, P=0.00169) with postmortem cord and motor-cortex mRNA depletion, and its 768-bp sequence fits single-stranded AAV delivery. Key gates are recessive ciliopathy dose ceilings, p.V58L protein-stabilization vs. loss-of-function balance, and single-motor-neuron protein loss."),
     "L06": ("HIGH_HURDLE_WATCHLIST", "Across 8 evaluated canonical Mendelian ALS genes, only TBK1 clears both Tier-1 loss-of-function burden (Hop 2026 P=1e-16, singleton OR=38.84) and dual sporadic brain pQTL causality (Wingo 2025 SMR p=0.000930, PMR-Egger FDR=2.81e-8). Unstratified Phase 2 HIMALAYA RIPK1 inhibition failed (p=0.529). Key preclinical hurdles are neuron-restricted IFN-I toxicity ceilings, IFNAR-independent rescue (PMID:42834122), unproven sporadic motor-neuron protein levels, and 2,187-bp ssAAV stoichiometry."),
+    "L07": ("HIGH_HURDLE_WATCHLIST", "Uncrowded BK channel KCNMA1 undergoes TDP-43 Exon-1 polyadenylation (4/4 cohorts, PMID:41120751), yet faces null ALS GWAS colocalization (PP.H4=0.071), 15.6-54.7% baseline control ALE usage, PNKD3 gain-of-function epilepsy risk, and 11.5-16.6x smooth-muscle expression. Cryo-EM PDB 9JO3 (PMID:39947888) and Phase 1 KER-0193 (EUCT 2024-511468-94-00; structure undisclosed) anchor beta4-selective modulation while excluding flindokalner and systemic alpha-openers."),
     "C020": ("TIER4_PARKED_WATCHLIST", "Continuous PIKfyve inhibition triggers ClC-7 osmotic vacuolation and LRRK2-CASM lysosomal stress (PMID:42900584, PMID:42994990), mirroring exploratory NfL elevations in AIT-101 and termination of VRG50635 (NCT06215755). Qualitative PK/PD regimes separate a decoupled osmotic threshold from coupled zero-dead-zone stress kinetics, requiring an empirical 14-day human motor-neuron washout and dipeptide-repeat mass-balance gate."),
     "C021": ("TIER4_PARKED_WATCHLIST", "In exploratory bulbar Phase 2 TRIALS (NCT05508074, N=51; Brain Dec 2026 PMID:43152665), oral icerguastat showed identical overall SAEs (23.5%), baseline imbalance, null ITT ALSFRS-R, and exploratory PD shifts, while human CSF PK/Kp,uu stays unmeasured (61 nM total plasma). Parked rather than falsified, requiring human CSF PK, cardiac monitoring for 2 unexplained sudden deaths, and target validation."),
     "C019": ("TIER4_PARKED_WATCHLIST", "Oral baricitinib (2-4 mg daily) fails CNS exposure (3.80 nM CSF) and thrombosis safety bounds (PE ROR=7.19, DVT ROR=7.28). Human CRISPRi separates microglial TYK2 suppression from JAK1-knockdown VCAM1+ reactive-astrocyte induction (PMID:36303069), focusing parked brain-penetrant leads on TYK2-selective vs. dual TYK2/JAK1 with a mandatory reactive-astrocyte counter-screen and neuronal TDP-43 clearance check."),
@@ -57,9 +58,9 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
 }
 
 LENS_DEFS: list[tuple[str, str]] = [
-    ("ALL", "All Pathways · 58"),
-    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 15"),
-    ("TDP43_RNA", "TDP-43 Splicing & Polyadenylation · 14"),
+    ("ALL", "All Pathways · 59"),
+    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 16"),
+    ("TDP43_RNA", "TDP-43 Splicing & Polyadenylation · 15"),
     ("MULTIPLEX_STAGE", "Multiplex & Excitability Core · 5"),
     ("BIOFLUID_SUBTYPE", "Biofluids, Subtypes & Benchmarks · 10"),
     ("PK_COMPARTMENT", "CNS PK, Selectivity & Compartment · 12"),
@@ -67,8 +68,8 @@ LENS_DEFS: list[tuple[str, str]] = [
 ]
 
 CANDIDATE_LENSES: dict[str, list[str]] = {
-    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03", "L04", "L05", "L06"],
-    "TDP43_RNA": ["C001", "C006", "C002", "DN-01", "DN-02", "DN-03", "DN-04", "DN-05", "DN-06", "DN-07", "DN-08", "DN-09", "L02", "L03"],
+    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03", "L04", "L05", "L06", "L07"],
+    "TDP43_RNA": ["C001", "C006", "C002", "DN-01", "DN-02", "DN-03", "DN-04", "DN-05", "DN-06", "DN-07", "DN-08", "DN-09", "L02", "L03", "L07"],
     "MULTIPLEX_STAGE": ["S06", "C006", "C001", "C002", "C005"],
     "BIOFLUID_SUBTYPE": ["S07", "C013", "S08", "C003", "C017", "C019", "S09", "DN-10", "DN-11", "DN-12"],
     "PK_COMPARTMENT": ["C019", "C021", "S02", "S09", "C014", "C016", "C018", "L01", "C020", "DN-14", "DN-17", "DN-19"],

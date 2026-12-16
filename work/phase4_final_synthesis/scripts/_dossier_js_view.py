@@ -54,7 +54,7 @@ const ENUM_LABELS = {
   MEASURED_HUMAN_PK_AND_SAFETY: 'Human PK / Regulatory Safety',
   MEASURED_HUMAN_PK_AND_IPSC_SCREEN: 'Human PK / Patient iPSC-MN Screen',
   MEASURED_HUMAN_BULK_RNA_AND_PRECLINICAL_RESCUE: 'Human Bulk CNS RNA + Preclinical Rescue',
-  MEASURED_HUMAN_BULK_RNA_AND_IN_VITRO_SPLICING: 'Human Bulk CNS RNA + In Vitro Splicing',
+  MEASURED_HUMAN_BULK_RNA_AND_IN_VITRO_SPLICING: 'Human Bulk Tissue RNA + In Vitro Splicing',
   PROTOCOL_STAGE_GATING_ONLY: 'Clinical Stage-Gating Protocol',
   TARGETED_PRECLINICAL_VALIDATION_GATE: 'Preclinical Cellular / Tissue Validation',
   TRANSLATIONAL_BIOMARKER_OR_PH1B_PKPD_GATE: 'Human Biofluid / Phase 1b PK-PD Study',
@@ -160,6 +160,7 @@ const HURDLE_TOK = {
   TARDBP:'TARDBP', KD:'KD', VCAM1:'VCAM1+', TBK1:'TBK1', IRF3:'IRF3', IFNI:'IFN-I', IFNAR:'IFNAR',
   SSAAV:'ssAAV', '2187BP':'2,187-bp', EALS019:'EALS-019', EALS053:'EALS-053',
   '25MG':'25 mg', NCT05508074:'NCT05508074', PPP1R15A:'PPP1R15A', ITT:'ITT', ALSFRSR:'ALSFRS-R', CMAX:'Cmax',
+  EXON1:'Exon-1', BK:'BK', PNKD3:'PNKD3', KCNMA1:'KCNMA1', KCNMB4:'KCNMB4', BETA4:'beta4',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -1434,7 +1435,7 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
-    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-059':['EALS-006','EALS-003','EALS-005'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rPfx=rp?(_chipTag(rp)+' '):''; const rTip=rp?`${_chipTag(rp)} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${esc(rPfx)}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`
