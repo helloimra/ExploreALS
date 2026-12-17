@@ -132,6 +132,8 @@ const UPD_BIO_PREFIX_EXTRAS = {
   CENSAVUDINE: ['TPN-101'], NADSYN1: ['NAD+'], NAMPT: ['NAD+'],
   CFAP410: ['C21orf2', 'NEK1', 'FBXO3'], C21ORF2: ['CFAP410', 'NEK1'],
   KCNMA1: ['BK', 'Slo1', 'KER-0193', 'PNKD3'],
+  ACTL6B: ['BAF53b', 'nBAF', 'ACTL6A', 'DEE76', 'IDDCA'],
+  INSR: ['INSR-A', 'INSR-B', 'IGF1R', 'IGF-2'],
 };
 function getQueryHighlightTerms(q){
   const raw = String(q || '').trim();

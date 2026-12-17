@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "carbon-als"
-version = "2.13.0"
+version = "2.14.0"
 description = "ExploreALS: Open-Source Computational Replication Package for Causal and Epistemically Calibrated ALS Target Evaluation"
 readme = "README.md"
 requires-python = ">=3.12"

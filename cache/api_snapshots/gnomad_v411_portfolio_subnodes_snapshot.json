@@ -1,9 +1,37 @@
 {
-  "schema_version": "2.13.0",
+  "schema_version": "2.14.0",
   "source": "gnomAD v4.1.1 GraphQL API (https://gnomad.broadinstitute.org/api, reference_genome=GRCh38, MANE_Select)",
-  "fetched_at_utc": "2026-12-14T03:45:00Z",
-  "n_genes": 73,
+  "fetched_at_utc": "2026-12-17T15:41:01Z",
+  "n_genes": 76,
   "genes": {
+    "ACTL6A": {
+      "found": true,
+      "gene_id": "ENSG00000136518",
+      "symbol": "ACTL6A",
+      "mane_select": "ENST00000429709.7",
+      "mane_base": "ENST00000429709",
+      "loeuf": 0.1775,
+      "oe_lof": 0.0844,
+      "pli": 1.0,
+      "obs_lof": 5,
+      "exp_lof": 59.22,
+      "mis_z": 4.495,
+      "flags": []
+    },
+    "ACTL6B": {
+      "found": true,
+      "gene_id": "ENSG00000077080",
+      "symbol": "ACTL6B",
+      "mane_select": "ENST00000160382.10",
+      "mane_base": "ENST00000160382",
+      "loeuf": 0.9642,
+      "oe_lof": 0.7581,
+      "pli": 6.9916e-13,
+      "obs_lof": 48,
+      "exp_lof": 63.32,
+      "mis_z": 3.962,
+      "flags": []
+    },
     "ARHGAP26": {
       "found": true,
       "gene_id": "ENSG00000145819",
@@ -496,6 +524,20 @@
       "obs_lof": 24,
       "exp_lof": 37.83,
       "mis_z": 0.676,
+      "flags": []
+    },
+    "INSR": {
+      "found": true,
+      "gene_id": "ENSG00000171105",
+      "symbol": "INSR",
+      "mane_select": "ENST00000302850.10",
+      "mane_base": "ENST00000302850",
+      "loeuf": 0.5758,
+      "oe_lof": 0.4698,
+      "pli": 8.319e-06,
+      "obs_lof": 67,
+      "exp_lof": 142.6,
+      "mis_z": 5.83,
       "flags": []
     },
     "JAK1": {

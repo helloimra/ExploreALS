@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (150 rows, 44 releases).
+"""Clean display projection for Living Research Log entries (154 rows, 45 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.14.0",
+        "dt": "2026-12-17",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "ACTL6B & INSR · 154 Log",
+        "digest": "Added single-gene ACTL6B (EALS-060) and INSR (EALS-061) into Tier 3 Exploratory Discovery (59 to 61 hypotheses; 0 changes to EALS-001 through EALS-059 or historical archive tables), staged Tier-A 3D structures for ACTL6B/9UXC and INSR-A/8VJB (68 datasets), retired the adult human LCM-seq oculomotor IGF2 RNA enrichment claim as artifact-confounded, and logged non-splicing vulnerability safety limits and CSF biomarker watches.",
+        "summary": "Completed a primary-source oculomotor-versus-spinal TDP-43 splicing, trophic, excitability, and safety synthesis expanding ExploreALS from 59 to 61 hypotheses (RUN-P4-042, UPD-2026-12-17-01..04; 154 Living Research Log entries; 68 datasets; 1,191 PMIDs [+26 net-new], 1,063 DOIs [+26], 284 ClinicalTrials.gov records [+6] / 309 total studies; 220 verified statistical contrasts; 0 tier or verdict changes to EALS-001 through EALS-059 or historical archive tables). First, ACTL6B (EALS-060, ENSG00000077080, Tier 3 Exploratory Discovery, 4 hurdles) captures ultra-CNS-restricted nBAF 69-nt in-frame cryptic splicing (Exons 4-5, +23 aa after Pro123; AF-O94805-F1 + paralog PDB 9UXC 2.74 \u00c5, PMID:41657245; Kozareva 2025 preprint i3N protein -1.702 adj. p=3.22e-7; Scialo 2025 Neuron PXD058981 -0.917 KD; NYGC M1 42.5% vs 15.6% adjOR=4.059; Koide 2026 3.85x) bounded by Roche ASO patent WO2023104693, baseline leakiness, reciprocal ACTL6A +0.882 swap, and essential paralog selectivity (LOEUF 0.178). Second, INSR (EALS-061, ENSG00000171105, Tier 3 Exploratory Discovery, 4 hurdles) captures neuron-dominant INSR-A 112-nt NMD cryptic splicing (Exons 6-7, TGA codon 500, 2,409/2,406 nt upstream of last EJC; PDB 8VJB 3.60 \u00c5 INSR-A + four IGF-2 chains, PMID:38521788; NYGC M1 24.1% vs 3.1% adjOR=11.337; Liu FANS 7/7; Spillman synaptosome -0.389 nominal p=0.0110, adj. p=0.2336) bounded by constitutive healthy lumbar control acceptor background (9/44 = 20.5%, 9.2x spinal INSR-B ratio), ubiquitous metabolic/endothelial safety limits, reciprocal IGF1R upregulation (+0.750 Ribo-seq), and UCL WO2023237638A1 prior art. Third, raw ENA FASTQ and recount3 unmasking retires the adult human LCM-seq oculomotor IGF2 RNA enrichment claim (0/53 coding-exon runs; segregated from paracrine Allodi 2016 IHC protein and failed rhIGF-1 NCT00035815) alongside KCNMB4, KCNQ3, KCNC1, GABRA1, and SYT13 excitability bounds. Fourth, primary human safety and clinical-failure limits hold SEMA3A, NPY2R, CACNA1G, PDK4, PPARGC1A, and HSPB1 off-portfolio while logging CSF SPP1/B2M/NTNG1 biomarker watches and AD-only scoping of Konig 2026 TYK2 data.",
+        "bullets": [
+            "ACTL6B (EALS-060) Exploratory Addition & nBAF Geometry: Admits single-gene ACTL6B into Tier 3 Exploratory Discovery (4 hurdles), stages Tier-A AF-O94805-F1 plus paralog PDB 9UXC (2.74 \u00c5, PMID:41657245), and bounds 69-nt cryptic splicing and neuronal protein collapse (-1.702 preprint; Scialo 2025 -0.917) against Roche WO2023104693 ASO preemption, baseline leakiness, and essential paralog ACTL6A selectivity (UPD-2026-12-17-01).",
+            "INSR (EALS-061) Exploratory Addition & 8VJB Cryo-EM: Admits single-gene INSR into Tier 3 Exploratory Discovery (59 to 61 hypotheses; 4 hurdles), stages Tier-A PDB 8VJB (3.60 \u00c5 INSR-A + four IGF-2 chains, PMID:38521788; 68 datasets), and gates 112-nt NMD splicing on healthy lumbar control acceptor background (9/44 = 20.5%), peripheral safety, reciprocal IGF1R buffering, and UCL WO2023237638A1 (UPD-2026-12-17-02).",
+            "Oculomotor Excitability, Trophic & IGF2 LCM Unmasking: Retires the adult human LCM-seq oculomotor IGF2 RNA enrichment claim (0/53 coding-exon runs across GSE93939/GSE115130; segregated from paracrine Allodi 2016 IHC protein and failed rhIGF-1 NCT00035815) and logs KCNMB4 (PDB 6V22), KCNQ3, KCNC1 (PDB 8QUD), GABRA1, and SYT13 bounds (UPD-2026-12-17-03).",
+            "Human Safety Limits, CSF Watches & TYK2 Scoping: Locks 6 net-new ClinicalTrials.gov safety/futility benchmarks (284 CT.gov / 309 total studies), holds SEMA3A, NPY2R, CACNA1G, PDK4, PPARGC1A, and HSPB1 off-portfolio on primary human toxicity/clinical failures, and logs CSF SPP1/B2M/NTNG1 watches plus Konig 2026 AD scoping (UPD-2026-12-17-04).",
+        ],
+    },
     {
         "tag": "v2.13.0",
         "dt": "2026-12-16",
@@ -506,6 +520,54 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-17-04": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Human Safety Limits Hold 6 Axes Off-Portfolio; CSF Watches & AD-Only TYK2",
+        "dlt": ["+6 CT.gov Benchmarks", "6 Off-Portfolio Axes Held", "CSF SPP1/B2M/NTNG1 Watch"],
+        "htk": "Held SEMA3A, NPY2R, CACNA1G, PDK4, PPARGC1A, and HSPB1 off-portfolio on primary human on-target toxicity and clinical-failure limits, logged CSF SPP1/B2M/NTNG1 biomarker watches, and reinforced AD-only scoping of Konig 2026 TYK2 CRISPR data.",
+        "tk": "Holds SEMA3A (cardiac Kv4.3, bone, podocyte; indirect anti-NRP1/VEGF MNRP1685A NCT00954642), NPY2R (BI 1820237 NCT04903509 39.0% gastrointestinal monotherapy AEs), CACNA1G (pLI=1.0, suvecaltamide NCT05122650), PDK4 (pericyte/dichloroacetate [DCA] NCT00068913), pioglitazone (NCT00690118), and arimoclomol (NCT03491462) off-portfolio, logging CSF watches and AD-only TYK2 scoping.",
+        "plbl": "Prior Unbounded Oculomotor-Spinal Vulnerability Leads & CSF Marker Candidates",
+        "sv": [
+            "Human On-Target Safety & Clinical-Failure Limits (SEMA3A, NPY2R, CACNA1G, PDK4, PPARGC1A & HSPB1)",
+            "CSF SPP1, B2M & NTNG1 Biomarker Watches Plus Bye 2025 & Konig 2026 AD Scoping",
+        ],
+    },
+    "UPD-2026-12-17-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Adult Oculomotor IGF2 LCM-seq RNA Claim Retired (0/53 Runs); Excitability Bounds",
+        "dlt": ["IGF2 LCM RNA Retired", "0/53 Coding-Exon Runs", "KCNMB4/KCNC1/KCNQ3 Bounds"],
+        "htk": "Retired the adult human LCM-seq oculomotor IGF2 RNA enrichment claim as artifact-confounded (0/53 internal CDS runs across GSE93939/GSE115130), segregated it from paracrine Allodi 2016 IHC protein, and logged KCNMB4, KCNQ3, KCNC1, GABRA1, and SYT13 bounds.",
+        "tk": "Unfiltered recount3 and raw ENA FASTQ scans detect 0/53 coding-exon IGF2 runs across GSE93939 and GSE115130, retiring the adult LCM RNA enrichment claim while separating Allodi 2016 paracrine IHC and failed rhIGF-1 (NCT00035815), alongside KCNMB4 (PDB 6V22), KCNC1 (PDB 8QUD), KCNQ3, GABRA1, and SYT13 bounds.",
+        "plbl": "Prior Unmasked Oculomotor IGF2 LCM-seq RNA Claims & Unreviewed Excitability Markers",
+        "sv": [
+            "IGF2 Adult Human LCM-seq Coding-Exon Artifact Closure (0/53 Runs) & Trophic Safety Bounds",
+            "Oculomotor Excitability Bounds Across KCNMB4 (PDB 6V22), KCNQ3, KCNC1 (PDB 8QUD), GABRA1 & SYT13",
+        ],
+    },
+    "UPD-2026-12-17-02": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "INSR (EALS-061) Added in Tier 3: 112-nt NMD Exon, 8VJB & Lumbar Background",
+        "dlt": ["Portfolio 59\u219261", "+EALS-061 INSR", "PDB 8VJB Staged"],
+        "htk": "Admitted single-gene INSR (EALS-061) into Tier 3 Exploratory Discovery on replicated cortical 112-nt NMD cryptic splicing and 3.60 \u00c5 INSR-A/IGF-2 cryo-EM PDB 8VJB, gated on healthy lumbar acceptor background (9/44), peripheral safety, IGF1R buffering, and UCL WO2023237638A1.",
+        "tk": "Admits INSR (EALS-061) in Tier 3 (59 to 61 hypotheses with EALS-060) on 112-nt Ex6-Ex7 NMD splicing (NYGC M1 24.1% vs 3.1%, Liu FANS 7/7) and PDB 8VJB (INSR-A + 4 IGF-2), gated by 9/44 healthy lumbar controls, metabolic safety, IGF1R rise, and UCL WO2023237638A1.",
+        "plbl": "Prior SH-SY5Y SMG1-11j INSR NMD Note Without Structural or Lumbar Control Audit",
+        "sv": [
+            "112-nt Phase-1 NMD Exon (TGA Codon 500), 3.60 \u00c5 Cryo-EM PDB 8VJB & Cortical Replication",
+            "Healthy Lumbar Acceptor Background (9/44, 9.2x INSR-B), Metabolic Safety, IGF1R Buffering & UCL Prior Art",
+        ],
+    },
+    "UPD-2026-12-17-01": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "ACTL6B (EALS-060) Added in Tier 3: 69-nt Exon, Roche FTO & ACTL6A Gate",
+        "dlt": ["+EALS-060 ACTL6B", "AF-O94805 + 9UXC Staged", "Roche ASO Preempted"],
+        "htk": "Admitted single-gene ACTL6B (EALS-060) into Tier 3 Exploratory Discovery on ultra-CNS-restricted 69-nt in-frame cryptic splicing, sharp neuronal protein loss (-1.702 preprint; Scialo 2025 -0.917), and human ALS motor cortex replication, bounded by Roche WO2023104693, baseline leakiness, and ACTL6A selectivity.",
+        "tk": "Admits ACTL6B (EALS-060) in Tier 3 on 69-nt Ex4-Ex5 cryptic splicing (+23 aa after Pro123; paralog PDB 9UXC Trp128 6.92 \u00c5 to ATP), neuronal protein loss (-1.702 preprint; Scialo -0.917), and NYGC M1/Koide replication, bounded by Roche WO2023104693, baseline leakiness, and essential ACTL6A (LOEUF 0.178).",
+        "plbl": "Prior Koide 2026 ACTL6B RT-qPCR Note Without Structural, Paralog or FTO Adjudication",
+        "sv": [
+            "69-nt In-Frame Cryptic Insertion, Neuronal Protein Collapse (Kozareva/Scialo) & nBAF Geometry (AF-O94805 / PDB 9UXC)",
+            "Roche WO2023104693 ASO Preemption, Non-TDP-43 Leakiness, Dual Mendelian Mechanism & ACTL6A Paralog Guard",
+        ],
+    },
     "UPD-2026-12-16-12": {
         "sc": "REGISTRY_GATE",
         "shdr": "Splicing, CSF Synaptic & NMJ Review: SYT7 91-nt Erratum, CNTNAP2 & Bounds",

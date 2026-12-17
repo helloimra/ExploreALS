@@ -89,6 +89,50 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "next_short": "Measure length-bias-free full-length vs Exon-1 ALE ratios, BK protein, and patch-clamp current in TDP-43-depleted iPSC-MNs and FANS-sorted sALS motor neurons (gating PAS block on <25% control ALE and <1.5x WT current). Benchmark CNS beta4-selective BK modulators against vascular alpha+beta1 smooth-muscle counter-screens.",
     },
+    "EALS-060": {
+        "status": "Partial · Mechanism & FTO Gate",
+        "tone": "gate",
+        "mod_short": "FTO-Differentiated ACTL6B 69-nt Cryptic-Exon Splice Rescue (Pre-Mechanism Gate)",
+        "hyp_short": "Neuron-specific nBAF subunit ACTL6B (BAF53b) undergoes TDP-43-dependent 69-nt in-frame cryptic splicing between Exons 4 and 5, driving severe neuronal protein loss in TDP-43 models and ALS cortex.",
+        "bluf": "ACTL6B pairs ultra-CNS-restricted expression (GTEx BA9 66.83 vs Heart 0.00 TPM; Yadav MN 27.24 CPM) with sharp neuronal protein collapse (Kozareva 2025 preprint -1.702, adj. p=3.22e-7; Scialo 2025 -0.917). Human M1 cryptic splicing replicates across NYGC (42.5% vs 15.6%, adjOR=4.059) and Koide 2026 (3.85x), bounded by Roche WO2023104693, baseline leakiness, ACTL6A +0.882 swapping, and essential paralog selectivity.",
+        "kpis": [
+            ("Neuronal Protein Loss", "i3N -1.702 (preprint) · Scialo -0.917"),
+            ("NYGC M1 / Koide", "42.5% vs 15.6% (adjOR=4.06) · 3.85x"),
+            ("3D Structure (nBAF)", "AF-O94805 pLDDT 96.4 · PDB 9UXC 6.9 Å ATP"),
+            ("Constraint & FTO", "LOEUF 0.964 (ACTL6A 0.178) · Roche ASO"),
+        ],
+        "proves_bullets": [
+            ("69-nt Phase-0 Cryptic Exon & nBAF Geometry", "GENCODE v46 ENST00000160382.10 maps 69-nt chr7:100650575-100650643(-) between Exons 4 and 5 after 369-nt CDS (+23 aa after Pro123; Suppl. Data 11 merges a 2.2% minor 3'SS). AF-O94805-F1 (mean pLDDT 91.01, Pro123 96.38, Trp124 95.88; 0 human ACTL6B PDBs) and paralog ACTL6A cryo-EM PDB 9UXC (2.74 Å, PMID:41657245) place Trp128 6.924 Å from ATP."),
+            ("Neuronal Protein Collapse & Human M1 Replication", "Brown 2022 (PMID:35197628) measures Suppl. Data 11 dPSI=+0.395/+0.426 (source MAJIQ 'FDR'=1.47e-20/1.36e-19) and Suppl. Data 12 RNA -0.544 (adj. p=6.18e-27), matched by GSE296716 12h readcount log2FC -0.982. Neuronal ACTL6B protein collapses in Kozareva 2025 (-1.702, adj. p=3.22e-7, preprint, PMID:41256508) and Scialo 2025 Neuron PXD058981 (-0.917 KD, -1.006 seeded, PMID:40157355). Human M1 splicing replicates in NYGC (74/174 vs 5/32, adjOR=4.059 p=0.00946; 0/7 SOD1/FUS; 0/44 lumbar controls) and Koide 2026 RT-qPCR (3.85x, p=0.0303, PMID:41121980)."),
+        ],
+        "disproves_bullets": [
+            ("Roche WO2023104693 Preemption & Non-TDP-43 Leakiness", "Roche patent WO2023104693 (PCT/EP2022/084365) preempts canonical steric-blocking ASO FTO. NYGC Frontal SOD1/FUS (2/5 = 40.0%) and M1 controls (15.6%) exhibit baseline cryptic-exon leakiness. Bulk postmortem C9-FTLD (-0.091 p=0.64), Spillman homogenate (-0.327 adj. p=0.322, PMID:42789089), and Miedema FTLD-TDP-C (0.000 p=1.0, PMID:40713859) proteins remain flat."),
+            ("Depletion vs Dominant-Negative Mechanism & Essential ACTL6A Guard", "Bell 2019 (PMID:31031012) separates recessive LoF DEE76 (gnomAD v4.1.1 LOEUF 0.964, missense Z=3.96, 57 ClinVar P/LP) from dominant-negative missense IDDCA. Why total mRNA drops despite 0 internal PTCs, proteasome depletion versus +23-aa nBAF toxicity, and ACTL6A swapping (+0.882; essential LOEUF 0.178, pLI 1.000) remain unresolved."),
+        ],
+        "next_short": "Distinguish proteasome depletion (DEE76 phenocopy) versus dominant-negative +23-aa nBAF incorporation (IDDCA phenocopy) and reciprocal ACTL6A (+0.882) compensation in TDP-43-depleted human iPSC-MNs, and screen FTO-differentiated rescue modalities sparing essential ACTL6A.",
+    },
+    "EALS-061": {
+        "status": "Partial · Spinal Origin & Buffering Gate",
+        "tone": "gate",
+        "mod_short": "Motor-Neuron-Specific INSR 112-nt Cryptic-Exon Splice Rescue (Pre-Spinal Gate)",
+        "hyp_short": "Neuron-dominant INSR-A (-Exon 11; 3.60 Å cryo-EM PDB 8VJB with four IGF-2 chains) undergoes TDP-43-dependent 112-nt NMD splicing between Exons 6 and 7, linking TDP-43 loss to insulin/IGF-2 disruption.",
+        "bluf": "INSR cryptic splicing replicates across Brown 2022 (dPSI=+0.506, RNA -0.651), NYGC M1 (24.1% vs 3.1%, adjOR=11.337; STMN2 OR=4.17), Liu 2019 FANS (7/7 pairs), and Spillman C9-FTD synaptosomes (-0.389 nominal p=0.0110, adj. p=0.2336). Healthy NYGC lumbar controls show 20.5% (9/44) acceptor-only background with a 9.2x spinal INSR-B ratio, while ubiquitous metabolic expression, reciprocal IGF1R upregulation (+0.750 Ribo-seq), and UCL WO2023237638A1 gate spinal translation.",
+        "kpis": [
+            ("112-nt NMD Exon", "Ex6-Ex7 · TGA codon 500 (2,406 nt EJC)"),
+            ("NYGC M1 / FANS", "24.1% vs 3.1% (adjOR=11.3) · 7/7 FANS"),
+            ("3.60 Å Cryo-EM", "PDB 8VJB INSR-A + 4 IGF-2 (Ser467)"),
+            ("Lumbar Background", "9/44 (20.5%) Ctrl · 9.2x spinal INSR-B"),
+        ],
+        "proves_bullets": [
+            ("112-nt NMD Exon & 3.60 Å INSR-A/IGF-2 Structure", "GENCODE v46 ENST00000302850.10 verifies 112-nt chr19:7169720-7169831(-) between Exons 6 and 7 (pre-CE CDS 1,483 nt, Phase 1; TGA codon 500, 2,409/2,406 nt upstream of last EJC). Neurons express short INSR-A (Brown 0/123 Exon-11-inclusion reads = 100% INSR-A), resolved in PDB 8VJB (PMID:38521788) with four IGF-2 chains (preproreceptor Ser494 maps to Ser467 after 27-aa signal peptide)."),
+            ("Cortical ALS Replication & Synaptosome Signal", "Brown 2022 (PMID:35197628) measures Suppl. Data 11 dPSI=+0.506 (source MAJIQ 'FDR'=1.40e-13), Suppl. Data 12 RNA -0.651 (adj. p=2.89e-23), and Ribo-seq -1.298 (p=0.0077, adj. p=0.211). Additional TDP-43 depletion cohorts concur across GSE296716 12h readcount log2FC (-1.589; 12h NTR saturated 0.970 to 0.955), Klim hMN (-0.482, PMID:30643292), and Dargan Soma (-1.473, PMID:40737092). Human pathology replicates in NYGC M1 (42/174 vs 1/32, adjOR=11.337 p=0.0198; STMN2 OR=4.17), Liu FANS (7/7 pairs p=0.0156, PMID:31042469), and Spillman synaptosomes (-0.389 nominal p=0.0110, adj. p=0.2336, PMID:42789089)."),
+        ],
+        "disproves_bullets": [
+            ("Constitutive Healthy Lumbar Acceptor Background & 9.2x Spinal INSR-B", "Healthy NYGC lumbar spinal cords show 9/44 (20.5%, 0/44 dual acceptor+donor) acceptor-only reads matching ALS (28/181 = 15.5%, p=0.66; decoupled from STMN2 OR=1.25). Spinal cords carry a 9.2x higher INSR-B ratio (0.0644 vs 0.0070 M1, p=2.35e-6), scaling with canonical depth (rho=+0.413), library depth (67.6M vs 25.4M), and lower RIN (4.87 vs 5.66, rho=-0.311)."),
+            ("Ubiquitous Metabolic Ceiling, IGF1R Buffering & UCL Prior Art", "Ubiquitous peripheral and endothelial expression (GTEx Spleen 90.9, Pancreas 43.1 vs BA9 9.0 TPM; Yadav Endothelial 394.7 vs MN 116.9 CPM; LOEUF 0.576, missense Z=5.83, 77 ClinVar P/LP) constrains safety. Postmortem human motor-neuron protein loss also lacks FDR support (Spillman adj. p=0.234; Kozareva C9-FTLD -0.047 p=0.83; Miedema +0.051 p=0.47). Reciprocal IGF1R upregulation (Brown Ribo-seq +0.750 p=0.0026; Dargan Neurite +0.917; Miedema +0.445 reported q=0.0) may buffer signaling loss, and UCL WO2023237638A1 already discloses INSR in U7 snRNA claims."),
+        ],
+        "next_short": "Resolve cellular origin of the lumbar INSR 112-nt cryptic exon (endothelial/glial INSR-B vs motor-neuron INSR-A) via single-MN or spatial long-read splicing, and measure INSR-A protein and insulin/IGF-2 p-IR/p-AKT signaling under TDP-43 depletion alongside IGF1R buffering tests.",
+    },
     "EALS-014": {
         "status": "Partial · Import-Blockade Gate",
         "tone": "gate",

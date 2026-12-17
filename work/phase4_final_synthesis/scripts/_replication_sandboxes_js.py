@@ -126,7 +126,7 @@ function renderRepInspector(isEmpty=false){
       ? `<button type="button" data-open-dossier="${esc(f.cid)}" class="text-[var(--primary)] hover:underline cursor-pointer">${esc(f.cid)} Dossier &rarr;</button>`
       : '<span class="text-[var(--primary)]">Portfolio-Wide Check</span>';
     const portScopeNote = !f.cid
-      ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Scope note:</strong> Portfolio-wide execution-readiness check spanning 17 curated active programs (counted once in the ${DATA_FORMULAS.length} unique statistical contrasts alongside 213 candidate-linked rows; 4 multi-candidate contrasts are cross-referenced across dossier tables).</div>`
+      ? `<div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Scope note:</strong> Portfolio-wide execution-readiness check spanning 17 curated active programs (counted once in the ${DATA_FORMULAS.length} unique statistical contrasts alongside ${DATA_FORMULAS.filter(x => x.cid).length} candidate-linked rows).</div>`
       : '';
     box.innerHTML = `${retBar}
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
@@ -257,9 +257,9 @@ function exportRegistryBlob(which){
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.13.0'};
+    const outObj = {version:'2.14.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_13_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_14_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];

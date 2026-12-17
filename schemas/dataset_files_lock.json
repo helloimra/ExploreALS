@@ -2951,5 +2951,36 @@
         "sha256": "824d8a11f5adb0179aa6b0885ac7daab54d06763160a5da9afbe23495bd09a2b"
       }
     ]
+  },
+  "DS_PDB_ACTL6B_BAF": {
+    "local_relpath": "data/pharmacology_structures/v2140_actl6b_baf",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "e32f1bdb869571c73045cc4e377d597e8f21089b51ec61a3905ea604d2063796",
+    "files": [
+      {
+        "rel": "9UXC.cif",
+        "size_bytes": 761295,
+        "sha256": "0470416c301e86748aa0ef38d4593e4c1f6c1a6fb9566f22b229d0c9c858973c"
+      },
+      {
+        "rel": "AF-O94805-F1-model_v6.cif",
+        "size_bytes": 391734,
+        "sha256": "6d7f2fac35b57d5afc8f35b57a908fb63769e47057e57ecceeaa3a54d920d0cb"
+      }
+    ]
+  },
+  "DS_PDB_INSR_IRA": {
+    "local_relpath": "data/pharmacology_structures/v2140_insr_ira",
+    "is_dir": true,
+    "tier": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "sha256": "30424d7b37572574890c6bc6d3d888943b4f8f3a056627a7b26a8f0979532c62",
+    "files": [
+      {
+        "rel": "8VJB.cif",
+        "size_bytes": 1910691,
+        "sha256": "157159d7da0d229ea1fb6ecbc294e861fbb310fdef8d129406b9eb89a86e6953"
+      }
+    ]
   }
 }

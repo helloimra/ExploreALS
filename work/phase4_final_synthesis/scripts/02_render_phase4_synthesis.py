@@ -329,12 +329,18 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.13.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.14.0 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
-            f"{t3_cnt} Tier 3 Discovery including EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
+            f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.13.0 single-gene KCNMA1 (EALS-059, ENSG00000156113, Tier 3 Discovery, "
+            f"Living Research Log entries, incorporating v2.14.0 single-gene ACTL6B (EALS-060, ENSG00000077080, Tier 3 Discovery, "
+            f"staged Tier-A DS_PDB_ACTL6B_BAF AF-O94805-F1 + paralog PDB 9UXC PMID:41657245, 69-nt Ex4-Ex5 cryptic exon, "
+            f"Kozareva preprint -1.702, NYGC M1 42.5% vs 15.6%, Roche WO2023104693) and INSR (EALS-061, ENSG00000171105, "
+            f"Tier 3 Discovery, staged Tier-A DS_PDB_INSR_IRA PDB 8VJB INSR-A + 4 IGF-2 PMID:38521788, 112-nt Ex6-Ex7 NMD exon, "
+            f"NYGC M1 24.1% vs 3.1%, healthy lumbar 9/44 acceptor background with 9.2x INSR-B, IGF1R buffering, UCL WO2023237638A1) "
+            f"plus oculomotor IGF2 LCM coding-exon unmasking (0/53 runs), excitability bounds, and non-splicing vulnerability "
+            f"safety firewalls (+6 ClinicalTrials.gov benchmarks; UPD-2026-12-17-01..04, RUN-P4-042), alongside v2.13.0 single-gene KCNMA1 (EALS-059, ENSG00000156113, Tier 3 Discovery, "
             f"staged Tier-A cryo-EM DS_PDB_KCNMA1 PDB 9JO3 PMID:39947888, Bryce-Smith 4/4 TDP-43 Exon-1 ALE cohorts PMID:41120751, "
             f"KER-0193 Phase 1 EUCT 2024-511468-94-00, null GWAS coloc PP.H4=0.071, 15.6-54.7% baseline ALE, and flindokalner/alpha-opener "
             f"exclusions) plus splicing, CSF synaptic, and peripheral NMJ review (SYT7 91-nt frameshift PTC erratum at 1-based codon 103 in GENCODE v46 ENST00000539008, unpooled Dellar 2025/2024 "

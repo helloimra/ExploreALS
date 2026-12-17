@@ -1,4 +1,4 @@
-"""Evergreen 1-2 sentence biological hypothesis summaries for all 59 ExploreALS portfolio entries."""
+"""Evergreen 1-2 sentence biological hypothesis summaries for all 61 ExploreALS portfolio entries."""
 from __future__ import annotations
 
 CANDIDATE_HYPOTHESES: dict[str, str] = {
@@ -237,5 +237,13 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     "L07": (
         "KCNMA1 (ENSG00000156113, UniProt Q12791-1) encodes the pore-forming alpha subunit of the large-conductance calcium- and voltage-activated potassium (BK) channel that shapes motor-neuron repolarization and undergoes TDP-43-dependent Exon-1 alternative polyadenylation across human neuronal knockdown models (Bryce-Smith 2025 PMID:41120751; experimental cryo-EM PDB 9JO3 PMID:39947888). "
         "Distinct from crowded Kv7.2/7.3 programs, this exploratory hypothesis tests whether CNS beta4-selective BK modulation (excluding legacy flindokalner and systemic alpha-openers) or selective Exon-1 ALE blockade can safely dampen motor-neuron hyperexcitability without triggering PNKD3 gain-of-function epilepsy or smooth-muscle toxicity."
+    ),
+    "L08": (
+        "ACTL6B (BAF53b, ENSG00000077080, UniProt O94805) encodes a strictly neuron-specific SWI/SNF (nBAF) chromatin-remodeling subunit whose loss of nuclear TDP-43 inserts a 69-nt Phase-0 in-frame cryptic exon between Exons 4 and 5 (+23 aa after Pro123; paralog PDB 9UXC PMID:41657245), triggering severe neuronal BAF53b protein depletion and reciprocal ACTL6A upregulation in TDP-43 knockdown models and human ALS motor cortex. "
+        "This exploratory hypothesis tests whether FTO-differentiated splice rescue (outside Roche WO2023104693 ASO coverage) safely restores nBAF chromatin homeostasis while sparing ubiquitously essential paralog ACTL6A and resolving depletion versus dominant-negative toxicity."
+    ),
+    "L09": (
+        "INSR (ENSG00000171105, UniProt P06213-2) encodes the neuron-dominant short insulin receptor isoform INSR-A (-Exon 11; 3.60 A cryo-EM PDB 8VJB bound to four IGF-2 chains, PMID:38521788) that mediates both insulin and paracrine IGF-2 neurotrophic signaling and undergoes TDP-43-dependent 112-nt NMD cryptic splicing between Exons 6 and 7 in cortical ALS and neuronal knockdown models. "
+        "This exploratory hypothesis tests whether motor-neuron-specific INSR cryptic-exon suppression restores trophic signaling after resolving constitutive healthy lumbar acceptor background, peripheral metabolic/endothelial toxicity ceilings, and reciprocal IGF1R buffering."
     ),
 }

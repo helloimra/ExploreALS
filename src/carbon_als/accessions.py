@@ -1,4 +1,4 @@
-"""Canonical ExploreALS accession mapping (EALS-001..EALS-059 + .k subunits) and collision-safe fuzzy resolver."""
+"""Canonical ExploreALS accession mapping (EALS-001..EALS-061 + .k subunits) and collision-safe fuzzy resolver."""
 from __future__ import annotations
 
 import re
@@ -75,6 +75,8 @@ PRIMARY_SYMBOL_AND_ALIASES: dict[str, tuple[str, list[str]]] = {
     "L05": ("CFAP410", ["cfap410", "c21orf2", "o43822", "smdax", "jeune", "nek1-partner"]),
     "L06": ("TBK1", ["tbk1", "nak", "t2k", "q9uhd2", "ftdals4", "alsftd4", "himalaya", "sar443820"]),
     "L07": ("KCNMA1", ["kcnma1", "bk", "slo1", "maxi-k", "maxik", "q12791", "pnkd3", "ker-0193", "ker0193", "flindokalner", "bms-204352", "ns19504"]),
+    "L08": ("ACTL6B", ["actl6b", "baf53b", "o94805", "dee76", "iddca", "nbaf", "arpn-beta"]),
+    "L09": ("INSR", ["insr", "insr-a", "insra", "p06213", "ir-a", "insulin-receptor"]),
 }
 
 
@@ -97,7 +99,7 @@ def legacy_to_accession(legacy_id: str) -> str:
     m_l = re.fullmatch(r"L0([1-9])", s)
     if m_l:
         return f"EALS-{52 + int(m_l.group(1)):03d}"
-    if re.fullmatch(r"EALS-0(?:0[1-9]|[1-4]\d|5[0-9])(?:\.[1-9])?", s):
+    if re.fullmatch(r"EALS-0(?:0[1-9]|[1-5]\d|6[01])(?:\.[1-9])?", s):
         return s
     raise ValueError(f"Unknown legacy candidate/subnode ID: {legacy_id!r}")
 
@@ -106,7 +108,7 @@ def accession_to_legacy(accession_id: str) -> str:
     s = accession_id.strip()
     if s in {"NONE", "PORTFOLIO_WIDE", ""}:
         return s
-    m = re.fullmatch(r"EALS-0(0[1-9]|[1-4]\d|5[0-9])(?:\.([1-9]))?", s)
+    m = re.fullmatch(r"EALS-0(0[1-9]|[1-5]\d|6[01])(?:\.([1-9]))?", s)
     if not m:
         raise ValueError(f"Invalid ExploreALS accession ID: {accession_id!r}")
     num = int(m.group(1))
@@ -147,14 +149,14 @@ def resolve_candidate_query(
     if not q:
         return None, None
     ql = q.lower()
-    m_rk = re.fullmatch(r"#([1-9]|[1-4]\d|5[0-9])", ql)
+    m_rk = re.fullmatch(r"#([1-9]|[1-5]\d|6[01])", ql)
     if m_rk and rank_to_accession and int(m_rk.group(1)) in rank_to_accession:
         return rank_to_accession[int(m_rk.group(1))], None
-    m_ea = re.fullmatch(r"(?:eals|ea)[-_ ]?0*([1-9]|[1-4]\d|5[0-9])(?:[.-]n?([1-9]))?", ql)
+    m_ea = re.fullmatch(r"(?:eals|ea)[-_ ]?0*([1-9]|[1-5]\d|6[01])(?:[.-]n?([1-9]))?", ql)
     if m_ea:
         par = f"EALS-{int(m_ea.group(1)):03d}"
         return par, (f"{par}.{m_ea.group(2)}" if m_ea.group(2) else None)
-    m_pad = re.fullmatch(r"0(0[1-9]|[1-4]\d|5[0-9])", ql)
+    m_pad = re.fullmatch(r"0(0[1-9]|[1-5]\d|6[01])", ql)
     if m_pad:
         return f"EALS-{int(m_pad.group(1)):03d}", None
     m_c = re.fullmatch(r"c[-_ ]?0*([1-9]|1\d|2[0-4])(?:[-_.]n?([1-9]))?", ql)

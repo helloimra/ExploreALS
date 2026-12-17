@@ -137,6 +137,18 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 Public Domain",
         "Experimental cryo-EM structure of wild-type human BK channel KCNMA1 homotetramer bound to activator compound 10b A1L4E (PDB 9JO3, 2.80 A, chains A-D, +65 offset from UniProt Q12791-1, Chain A SER259 3.33 A steric and TRP203.NE1 3.52 A borderline polar, 0 strong polar H-bonds <=3.5 A, 53.0-59.3 A to nearest tetramer PNKD3 GoF D434/N1053; PMID:39947888)",
     ),
+    "DS_PDB_ACTL6B_BAF": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://alphafold.ebi.ac.uk/files/AF-O94805-F1-model_v6.cif ; https://files.rcsb.org/download/9UXC.cif",
+        "CC BY 4.0 / CC0 1.0 Public Domain",
+        "AlphaFold DB v6 full-length human ACTL6B structure (AF-O94805-F1, UniProt O94805, 426 aa, mean pLDDT 91.01, Pro123/Trp124 pLDDT 96.38/95.88; 0 human ACTL6B PDB entries) paired with paralog ACTL6A 2.74 A cryo-EM human SWI/SNF BCL7B-ARP module (PDB 9UXC, PMID:41657245, conserved Trp128 6.924 A to ATP, 20 SMARCA4 / 23 ACTB / 18 ATP contacts <=4.0 A)",
+    ),
+    "DS_PDB_INSR_IRA": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/8VJB.cif",
+        "CC0 1.0 Public Domain",
+        "Experimental 3.60 A cryo-EM structure of human short neuronal insulin receptor INSR-A (UniProt P06213-2, -Exon 11, chains A/B auth 1..907, 816 resolved CAs, +27 signal-peptide offset mapping preproreceptor Ser494 to auth SER467) symmetrically bound to four IGF-2 chains C/D/E/F (Site-1 chains D/F 10-13 contacts <=4.0 A; PMID:38521788)",
+    ),
     "DS_NYGC_9REG_QTL": (
         "TIER_A_OPEN_REDISTRIBUTABLE",
         "https://doi.org/10.5281/zenodo.19636656 ; https://doi.org/10.5281/zenodo.20596585 ; https://doi.org/10.5281/zenodo.20596444",

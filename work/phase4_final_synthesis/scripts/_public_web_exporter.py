@@ -403,19 +403,19 @@ THEME_BODY_JS = """
 })();
 """
 
-GITHUB_README_MD = """# ExploreALS v2.13: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
+GITHUB_README_MD = """# ExploreALS v2.14: Unified ALS Therapeutic & Genetic Target Portfolio Explorer + Computational Replication Package
 
 **Live Interactive Explorer (7 Views):** [https://helloimra.github.io/ExploreALS/](https://helloimra.github.io/ExploreALS/)
 **Author:** Ricardo Agoga · [ricardo.agoga@proton.me](mailto:ricardo.agoga@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
-`ExploreALS v2.13` (current: `v2.13.0`) is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
-- **59 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-059`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
+`ExploreALS v2.14` (current: `v2.14.0`) is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
+- **61 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-061`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
 - **18 subunit and selectivity dissections** (`EALS-014.1`–`EALS-023.6`) decomposing 5 multi-gene loci and protein complexes (`EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`).
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
-- **278 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 278-NCT ClinicalTrials.gov ledger, 303 verified studies total).
+- **284 verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus 25 international trials tracked outside the 284-NCT ClinicalTrials.gov ledger, 309 verified studies total).
 
-**Evidence base:** `66` SHA-256-locked core replication datasets and reference maps (`64` external accessions plus `2` bundled reference maps: `45` open/redistributable Tier A, `19` direct publisher/GEO/PRIDE Tier B, and `2` registered-access Synapse Tier C), spanning `37` human tissue/CSF/iPSC/in-vitro cohort and assay files, `22` 3D structure entries, and `7` genome/feature/constraint references from published tables and counts with zero new wet-lab data. These are supplemented by external 2025–2026 validation cohorts cross-checked in the `150`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)), resolving into **`19` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
+**Evidence base:** `68` SHA-256-locked core replication datasets and reference maps (`66` external accessions plus `2` bundled reference maps: `47` open/redistributable Tier A, `19` direct publisher/GEO/PRIDE Tier B, and `2` registered-access Synapse Tier C), spanning `37` human tissue/CSF/iPSC/in-vitro cohort and assay files, `24` 3D structure entries, and `7` genome/feature/constraint references from published tables and counts with zero new wet-lab data. These are supplemented by external 2025–2026 validation cohorts cross-checked in the `154`-entry Living Research Log ([`living_evidence_updates.csv`](registries/living_evidence_updates.csv)), resolving into **`19` participant-overlap and donor-accounting groups** ([`cohort_overlap_map.csv`](registries/cohort_overlap_map.csv)):
 - **Postmortem tissue:** NYGC ALS Consortium (`GSE153960`, incl. Tam 2019, O'Neill 2025, Ma 2022, Bryce-Smith 2025, 9-Region QTL Zenodo 2026, `GSE315972` BA46 Iso-Seq, `GSE116622` Conlon cerebellum, Zhou 2026 `PMID:41986690`, `GSE313918` spatial, and `GSE308462` CSF/CNS RNA reconciliation) · Pineda 2024 BA4/BA9 snRNA-seq (+ Liao 2026 cortical reanalysis) · Edinburgh `GSE290359` snRNA-seq & `GSE313918` BA44/BA46 Visium spatial (incl. Zenodo 18370646 multi-center M1 multiome link) · NIH cervical spinal cord snRNA (`GSE287257` Zelic 2025 + Liao 2026 spinal reanalysis) · Barretto lumbar spinal cord and motor cortex multiome plus spatial Visium (`GSE330130` & `GSE330224`, 22 shared donors) · Yadav 2023 healthy adult spinal cord snRNA atlas (`GSE190442`) & Black 2023 lumbar cord TMT proteomics (`PXD031964`) · Prudencio 2015 paired regions + Zhang 2026 spinal-cord spatial · Spillman 2026 C9-FTD subcellular-fraction data-independent acquisition (DIA) proteomics · ROSMAP/Banner DLPFC QTLs · Guise 2024 single-motor-neuron nanoPOTS proteomics
 - **Antemortem biofluids & clinical trials:** Trautwig 2025 multi-center CSF proteomics (+ Oh 2023 independent external CSF cohort, 40/61 discovery-protein overlap) · NEALS CSF biorepository overlap (`PXD035026` longitudinal immunodepleted DIA + Oh 2023 parallel reaction monitoring [PRM]) · UK AMBRoSIA/Oxford CSF network (Sheffield `PXD053927` + Oxford `PXD044274` / `PXD051859`) · CReATe/Pre-fALS, Ulm/DZNE & Nagoya/Bologna/BioFINDER (`NCT03174938`) biomarker pools · MIROCALS `N=220` single-cohort publications · HEALEY platform shared-placebo pool (Regimens A-G, N=1,373 unique; Regimens F/G 126/139 = 90.65% overlap)
 - **Patient-derived and in-vitro models:** Australian ID-MND (`Bye 2025`) sALS iPSC-MN drug screen & Day-49 splicing + US Answer ALS (`N=594` + `GSE255606` organ-chip SuperSeries) · TDP-43 knockdown/eCLIP/SLAM-seq neuron series (Brown 2022, Zeng 2025, Bryce-Smith 2025 `GSE296716`, Sinha 2025, Rhine 2025, `GSE310723`) + Konig 2026 CRISPRko (`PXD043641`), Scialo 2025 seeded DIA (`PXD058981`), Boyden-chamber neurite proteomics (`PXD054548`), cytoplasmic TDP-43 (delta-NLS) fractionation (`PXD063188`), and Zenodo 3D Hi-C/DRIP-seq sets
@@ -425,7 +425,7 @@ Agreement *within* a group is treated as cross-platform or multi-assay validatio
 ## 3-Level Independent Computational Replication Quickstart
 
 ```bash
-# Level 1 (<10s, 0 MB extra data): Verify all 21 CSV schemas, foreign keys, citations, decision rules & 216 recorded 64-char SHA-256s (53 unique source files; 77/216 bundled in clean checkout)
+# Level 1 (<10s, 0 MB extra data): Verify all 21 CSV schemas, foreign keys, citations, decision rules & 220 recorded 64-char SHA-256s (54 unique source files; 81/220 bundled in clean checkout)
 uv sync --frozen
 uv run python scripts/verify_explore_als.py --mode cached
 
@@ -449,7 +449,7 @@ uv run python scripts/build_explorer.py --public-docs-only
 ## Licensing, Disclaimers & Open-Data Provenance
 - **Dual Software & Data License:** Python source code (`src/`, `scripts/`, `pipelines/`, `work/**/*.py`) is licensed under the **MIT License** ([LICENSE](./LICENSE)); original curated registries (`registries/*.csv`), schemas, and monographs are licensed under **CC BY 4.0** ([LICENSE-DATA.md](./LICENSE-DATA.md), subject to third-party non-commercial notices in Sections 3–5). Non-`CC-BY` publisher supplements (`Tier B`) are never re-hosted and are fetched directly from canonical publisher HTTPS endpoints.
 - **Preclinical Research Only (Not Medical Advice):** `ExploreALS` is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing in this repository or explorer constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.
-- **AI-Assisted Workflow Disclosure:** Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 66 SHA-256-locked human ALS and preclinical resources (45 open/redistributable, 19 direct publisher/GEO/PRIDE downloads, 2 registered-access Synapse; published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (`PubMed`, `Europe PMC`, `ClinicalTrials.gov`). Quantitative contrasts (`216/216` 64-char SHA-256 anchored) are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.
+- **AI-Assisted Workflow Disclosure:** Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 68 SHA-256-locked human ALS and preclinical resources (47 open/redistributable, 19 direct publisher/GEO/PRIDE downloads, 2 registered-access Synapse; published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (`PubMed`, `Europe PMC`, `ClinicalTrials.gov`). Quantitative contrasts (`220/220` 64-char SHA-256 anchored) are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.
 - **Data & Tool Attributions:** Google DeepMind AlphaGenome (`v1`/`v2` API & Atlas `AVI`; non-commercial research use only; `LICENSE-DATA.md` Section 3), EMBL-EBI / Google DeepMind AlphaFold Kinome (`CC BY-NC 4.0`; non-commercial research use only, raw payloads never re-hosted; `LICENSE-DATA.md` Section 4), Google DeepMind HAI-DEF (`CellGemma`/`TxGemma`), AlphaMissense (`CC BY-NC 4.0`), and AlphaFold 3 (non-commercial research use only, raw payloads never re-hosted; `LICENSE-DATA.md` Section 5), NIH GTEx (`v8 / v10`), Open Targets (`v4`), gnomAD (`v4.1 / v4.1.1`), Ensembl/GENCODE (`v46`), ChEMBL (`v34`), UniProt, RCSB PDB, ClinicalTrials.gov, and open empirical databases (`hu.MAP 3.0`, `OmniPath`, `AlphaFill`, `MobiDB`, `3D-Beacons`, `SpliceAI`, `OpenCRAVAT`, `ENCORI`, `FinnGen r12`, `GenCC`/`ClinGen`, `IMPC`, `Genebass`, `SwissADME`, `Pharos`, `L1000FWD`).
 """
 
@@ -574,7 +574,7 @@ def export_public_web_bundle(
     sha_stamp: str = "",
     port_rows: list[dict[str, str]] | None = None,
     n_cis: int = 35,
-    n_trials_total: int = 303,
+    n_trials_total: int = 309,
     n_trials_ctgov: int | None = None,
     n_living: int | None = None,
 ) -> list[Path]:
@@ -589,7 +589,7 @@ def export_public_web_bundle(
     raw_monos = {p.stem: p.read_text(encoding="utf-8") for p in agy_mono_files}
     tokens = collect_all_utility_tokens([agy_explorer_html, THEME_BTN_HTML, *raw_monos.values()])
     compiled_css = compile_public_css(tokens)
-    n_port_count = len(port_rows) if port_rows else 59
+    n_port_count = len(port_rows) if port_rows else 61
     theme_head = _build_theme_head_init(n_port_count, n_cis, n_trials_total=n_trials_total)
     head_bundle = f"{theme_head}\n  <style>\n{compiled_css}\n  </style>"
     port_by_id = {r["accession_id"]: r for r in port_rows} if port_rows else {}
@@ -646,10 +646,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.13.0 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.14.0 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.13.0 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.14.0 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

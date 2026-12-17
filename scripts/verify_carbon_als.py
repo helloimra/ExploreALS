@@ -976,7 +976,7 @@ def run_selftest(mode: str = "full") -> None:
     assert any("Cannot DROP an UNPROVEN_UNTESTED" in e for e in errs_p4_epi), "Phase 4 self-test failed to block UNPROVEN DROP!"
     assert re.search(r"\((EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\)", "bad (EALS-053 / EALS-053) token"), "Self-test duplicate EALS regex failed!"
     assert SITE_BAD_PDB_RE.search("PDB NADS") and not SITE_BAD_PDB_RE.search("PDB 6OFB"), "Self-test bad PDB regex failed!"
-    assert STALE_RANK_DENOM_RE.search("#17/58") and not STALE_RANK_DENOM_RE.search("#17/59"), "Self-test stale rank regex failed!"
+    assert STALE_RANK_DENOM_RE.search("#17/59") and not STALE_RANK_DENOM_RE.search("#17/61"), "Self-test stale rank regex failed!"
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
     fk_ds = {"DS_CRYPTIC", "DS_BRYCE_APA"}
     assert not verify_analysis_run_datasets_fk(

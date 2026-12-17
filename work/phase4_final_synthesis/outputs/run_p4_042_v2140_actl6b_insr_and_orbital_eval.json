@@ -1,0 +1,813 @@
+{
+  "_meta": {
+    "script": "43b_v2140_actl6b_insr_and_orbital_eval.py",
+    "generated_utc": "2026-12-17T15:43:01Z",
+    "controls_passed": true,
+    "strict_rfc8259": true
+  },
+  "analysis_run_id": "RUN-P4-042",
+  "release_tag": "v2.14.0",
+  "generated_utc": "2026-12-17T15:43:01Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "benchmark_check_flags": {
+    "actl6b_afdb_and_9uxc_paralog_baf": true,
+    "insr_8vjb_igf2_tetramer_and_offset": true,
+    "gencode_v46_actl6b_69nt_and_insr_112nt_ptc": true,
+    "gnomad_v410_and_v411_actl6b_actl6a_insr": true,
+    "brown_moesm11_12_13_actl6b_insr_igf1r": true,
+    "spillman_2026_synaptosome_and_homogenate": true,
+    "slamseq_gse296716_actl6b_and_insr_readcount": true,
+    "scialo_pxd058981_actl6b_protein_loss": true,
+    "yadav_gse190442_actl6b_and_insr_specificity": true,
+    "citation_lock_v2140": true
+  },
+  "datasets_verified_sha256": {
+    "DS_PDB_ACTL6B_BAF": "e32f1bdb869571c73045cc4e377d597e8f21089b51ec61a3905ea604d2063796",
+    "DS_PDB_INSR_IRA": "30424d7b37572574890c6bc6d3d888943b4f8f3a056627a7b26a8f0979532c62",
+    "DS_GENCODE_V46_COMP_GTF": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+    "DS_CRYPTIC": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563",
+    "DS029_SPILL": "613785db86e0c62147618a1bf2ce466a462073c9cb8388e450660dace4ec7248",
+    "DS_GSE296716_SLAMSEQ": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173",
+    "DS_PXD058981_SCIALO": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9"
+  },
+  "datasets_verified_leaf_sha256": {
+    "DS_PDB_ACTL6B_BAF": {
+      "dataset_tree_sha256": "e32f1bdb869571c73045cc4e377d597e8f21089b51ec61a3905ea604d2063796",
+      "AF-O94805-F1-model_v6.cif": "6d7f2fac35b57d5afc8f35b57a908fb63769e47057e57ecceeaa3a54d920d0cb",
+      "9UXC.cif": "0470416c301e86748aa0ef38d4593e4c1f6c1a6fb9566f22b229d0c9c858973c"
+    },
+    "DS_PDB_INSR_IRA": {
+      "dataset_tree_sha256": "30424d7b37572574890c6bc6d3d888943b4f8f3a056627a7b26a8f0979532c62",
+      "8VJB.cif": "157159d7da0d229ea1fb6ecbc294e861fbb310fdef8d129406b9eb89a86e6953"
+    },
+    "DS_CRYPTIC": {
+      "dataset_tree_sha256": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563",
+      "MOESM11": "d7978f426d8d131d89e2fe576d21e2a0fc0af658ff3c4b342a5fab60247d4962",
+      "MOESM12": "e315fb1ceab26c56a8a061aebe8384bc6c94d927ee2479efa119c4047cf76a8c",
+      "MOESM13": "dfeb282dcf1f045af1204d1801102b0cf82764e8ba0c24cc9c38c7046e462df1"
+    },
+    "DS029_SPILL": {
+      "dataset_tree_sha256": "613785db86e0c62147618a1bf2ce466a462073c9cb8388e450660dace4ec7248",
+      "MOESM1": "36a1d5886f4117c8336b323897ce5655dae636b1917ecb4f5c0f25a1f9578520",
+      "MOESM2": "e335194b6897ab031318aaebff2b6702e8f4e4de7d3c732fffc7577869e1f1a7"
+    }
+  },
+  "citation_lock_summary": {
+    "schema_version": "2.14.0",
+    "n_pmids": 1191,
+    "n_dois": 1063,
+    "n_ncts": 284,
+    "v2140_new_pmids_verified": 26,
+    "v2140_anchor_ncts_verified": 8
+  },
+  "actl6b_baf_structures": {
+    "afdb_actl6b_o94805": {
+      "model_file": "AF-O94805-F1-model_v6.cif",
+      "uniprot": "O94805",
+      "n_residues": 426,
+      "mean_plddt": 91.01,
+      "insertion_flank_Pro123_plddt": 96.38,
+      "insertion_flank_Trp124_plddt": 95.88,
+      "experimental_human_actl6b_pdb_count": 0,
+      "file_sha256": "6d7f2fac35b57d5afc8f35b57a908fb63769e47057e57ecceeaa3a54d920d0cb"
+    },
+    "pdb_9uxc_paralog_actl6a_baf_arp": {
+      "pdb_id": "9UXC",
+      "pmid": "PMID:41657245",
+      "resolution_A": 2.74,
+      "chains": {
+        "A": "SMARCA4 (P51532)",
+        "B": "ACTB (P60709) + ADP",
+        "C": "ACTL6A paralog (O96019) + ATP",
+        "D": "BCL7B (Q9BQE9)"
+      },
+      "chain_C_n_ca": 410,
+      "paralog_insertion_motif_offset_plus4": "ALA126-PRO127-TRP128-ASN129",
+      "chain_C_contacts_le_4p0A": {
+        "SMARCA4_chain_A_n_res": 20,
+        "SMARCA4_min_dist_A": 2.436,
+        "ACTB_chain_B_n_res": 23,
+        "ACTB_min_dist_A": 2.376,
+        "BCL7B_chain_D_n_res": 12,
+        "BCL7B_min_dist_A": 3.142,
+        "ATP_n_res": 18,
+        "ATP_min_dist_A": 2.464
+      },
+      "paralog_Pro127_min_dist_to_ATP_A": 9.257,
+      "paralog_Trp128_min_dist_to_ATP_A": 6.924,
+      "paralog_Pro127_min_dist_to_SMARCA4_A": 14.793,
+      "paralog_Trp128_min_dist_to_SMARCA4_A": 16.947,
+      "file_sha256": "0470416c301e86748aa0ef38d4593e4c1f6c1a6fb9566f22b229d0c9c858973c"
+    },
+    "dataset_tree_sha256": "e32f1bdb869571c73045cc4e377d597e8f21089b51ec61a3905ea604d2063796"
+  },
+  "insr_8vjb_structure": {
+    "pdb_id": "8VJB",
+    "pmid": "PMID:38521788",
+    "resolution_A": 3.6,
+    "receptor_isoform": "INSR-A short neuronal isoform (UniProt P06213-2, -Exon11)",
+    "signal_peptide_offset": 27,
+    "auth_1_residue": "HIS (mature His28)",
+    "prepro_Ser494_maps_to_auth_SER467": true,
+    "chain_A_n_ca": 816,
+    "chain_A_auth_min_res": 1,
+    "chain_A_auth_max_res": 907,
+    "chain_B_n_ca": 816,
+    "chain_B_auth_min_res": 1,
+    "chain_B_auth_max_res": 907,
+    "igf2_chains_contacts": {
+      "C": {
+        "n_ca": 42,
+        "chain_A_contacts_le_4p0A": 0,
+        "chain_A_min_dist_A": 4.631,
+        "chain_B_contacts_le_4p0A": 8,
+        "chain_B_min_dist_A": 2.671
+      },
+      "D": {
+        "n_ca": 54,
+        "chain_A_contacts_le_4p0A": 10,
+        "chain_A_min_dist_A": 2.886,
+        "chain_B_contacts_le_4p0A": 13,
+        "chain_B_min_dist_A": 2.269
+      },
+      "E": {
+        "n_ca": 42,
+        "chain_A_contacts_le_4p0A": 8,
+        "chain_A_min_dist_A": 2.668,
+        "chain_B_contacts_le_4p0A": 1,
+        "chain_B_min_dist_A": 3.465
+      },
+      "F": {
+        "n_ca": 54,
+        "chain_A_contacts_le_4p0A": 13,
+        "chain_A_min_dist_A": 2.213,
+        "chain_B_contacts_le_4p0A": 10,
+        "chain_B_min_dist_A": 2.845
+      }
+    },
+    "chain_A_auth_SER467_min_dist_to_IGF2_F_A": 23.502,
+    "chain_A_auth_SER467_min_dist_to_IGF2_E_A": 23.822,
+    "file_sha256": "157159d7da0d229ea1fb6ecbc294e861fbb310fdef8d129406b9eb89a86e6953",
+    "dataset_tree_sha256": "30424d7b37572574890c6bc6d3d888943b4f8f3a056627a7b26a8f0979532c62"
+  },
+  "gencode_v46_audit": {
+    "actl6b_mane_enst00000160382": {
+      "n_exons": 14,
+      "exon4_grch38": "chr7:100655019-100655119(-)",
+      "exon5_grch38": "chr7:100650038-100650135(-)",
+      "ce_grch38_1based_closed": "chr7:100650575-100650643(-)",
+      "ce_len_nt": 69,
+      "ce_len_mod3": 0,
+      "pre_ce_cds_nt": 369,
+      "pre_ce_phase_mod3": 0,
+      "insertion_after_aa": 123,
+      "inserted_inframe_aa": 23,
+      "chimeric_length_aa": 449
+    },
+    "insr_mane_enst00000302850_and_insra_enst00000341500": {
+      "n_exons_insr_b": 22,
+      "n_exons_insr_a": 21,
+      "exon6_grch38": "chr19:7170537-7170751(-)",
+      "exon7_grch38": "chr19:7167968-7168094(-)",
+      "exon11_microexon_grch38": "chr19:7150497-7150532(-)",
+      "exon11_len_nt": 36,
+      "ce_grch38_1based_closed": "chr19:7169720-7169831(-)",
+      "ce_len_nt": 112,
+      "ce_len_mod3": 1,
+      "pre_ce_cds_nt": 1483,
+      "pre_ce_phase_mod3": 1,
+      "ptc_codon_1based": 500,
+      "ptc_triplet_hg38_verified": "TGA",
+      "ptc_dist_upstream_last_ejc_nt": 2409,
+      "ptc_dist_3prime_to_last_ejc_nt": 2406,
+      "canonical_ejc_nmd_gt_55nt": true
+    },
+    "file_sha256": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38"
+  },
+  "gnomad_audit": {
+    "gnomad_v410_tsv": {
+      "ACTL6A": {
+        "transcript": "ENST00000429709",
+        "lof_oe_ci_upper": 0.186,
+        "lof_pLI": 1.0,
+        "mis_z": 3.6318,
+        "constraint_flags": "[]"
+      },
+      "ACTL6B": {
+        "transcript": "ENST00000160382",
+        "lof_oe_ci_upper": 0.954,
+        "lof_pLI": 9.6229e-13,
+        "mis_z": 3.3742,
+        "constraint_flags": "[]"
+      },
+      "CACNA1G": {
+        "transcript": "ENST00000359106",
+        "lof_oe_ci_upper": 0.406,
+        "lof_pLI": 1.0,
+        "mis_z": 5.0503,
+        "constraint_flags": "[]"
+      },
+      "IGF2": {
+        "transcript": "ENST00000416167",
+        "lof_oe_ci_upper": 0.496,
+        "lof_pLI": 0.96,
+        "mis_z": 1.269,
+        "constraint_flags": "[]"
+      },
+      "INSR": {
+        "transcript": "ENST00000302850",
+        "lof_oe_ci_upper": 0.556,
+        "lof_pLI": 0.00015345,
+        "mis_z": 5.4734,
+        "constraint_flags": "[]"
+      },
+      "NPY2R": {
+        "transcript": "ENST00000329476",
+        "lof_oe_ci_upper": 1.079,
+        "lof_pLI": 5.2938e-05,
+        "mis_z": 1.1154,
+        "constraint_flags": "[]"
+      },
+      "PDK4": {
+        "transcript": "ENST00000005178",
+        "lof_oe_ci_upper": 1.244,
+        "lof_pLI": 0.0037822,
+        "mis_z": 0.049131,
+        "constraint_flags": "[]"
+      },
+      "SEMA3A": {
+        "transcript": "ENST00000265362",
+        "lof_oe_ci_upper": 0.453,
+        "lof_pLI": 0.99879,
+        "mis_z": 2.3501,
+        "constraint_flags": "[]"
+      }
+    },
+    "gnomad_v411_live_snapshot": {
+      "ACTL6B": {
+        "found": true,
+        "gene_id": "ENSG00000077080",
+        "symbol": "ACTL6B",
+        "mane_select": "ENST00000160382.10",
+        "mane_base": "ENST00000160382",
+        "loeuf": 0.9642,
+        "oe_lof": 0.7581,
+        "pli": 6.9916e-13,
+        "obs_lof": 48,
+        "exp_lof": 63.32,
+        "mis_z": 3.962,
+        "flags": []
+      },
+      "ACTL6A": {
+        "found": true,
+        "gene_id": "ENSG00000136518",
+        "symbol": "ACTL6A",
+        "mane_select": "ENST00000429709.7",
+        "mane_base": "ENST00000429709",
+        "loeuf": 0.1775,
+        "oe_lof": 0.0844,
+        "pli": 1.0,
+        "obs_lof": 5,
+        "exp_lof": 59.22,
+        "mis_z": 4.495,
+        "flags": []
+      },
+      "INSR": {
+        "found": true,
+        "gene_id": "ENSG00000171105",
+        "symbol": "INSR",
+        "mane_select": "ENST00000302850.10",
+        "mane_base": "ENST00000302850",
+        "loeuf": 0.5758,
+        "oe_lof": 0.4698,
+        "pli": 8.319e-06,
+        "obs_lof": 67,
+        "exp_lof": 142.6,
+        "mis_z": 5.83,
+        "flags": []
+      }
+    },
+    "file_sha256": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00"
+  },
+  "brown_2022_cryptic_audit": {
+    "moesm11_majiq": {
+      "ACTL6B": [
+        {
+          "deltaPSI": 0.0,
+          "source_majiq_FDR": 0.792684455841568,
+          "control_e_psi": 0.0,
+          "tdp_kd_e_psi": 0.022,
+          "junc": "chr7:100650663-100655019(-)",
+          "exon": "chr7:100649961-100650135(-)",
+          "exon_length": "174"
+        },
+        {
+          "deltaPSI": 0.3946,
+          "source_majiq_FDR": 1.47191396559337e-20,
+          "control_e_psi": 0.001,
+          "tdp_kd_e_psi": 0.411,
+          "junc": "chr7:100650643-100655019(-)",
+          "exon": "chr7:100650575-100650663(-)",
+          "exon_length": "88"
+        },
+        {
+          "deltaPSI": -0.4171,
+          "source_majiq_FDR": 0.0,
+          "control_e_psi": 0.999,
+          "tdp_kd_e_psi": 0.568,
+          "junc": "chr7:100650135-100655019(-)",
+          "exon": "chr7:100655019-100655119(-)",
+          "exon_length": "100"
+        },
+        {
+          "deltaPSI": -0.4262,
+          "source_majiq_FDR": 0.0,
+          "control_e_psi": 0.999,
+          "tdp_kd_e_psi": 0.559,
+          "junc": "chr7:100650135-100655019(-)",
+          "exon": "chr7:100649961-100650135(-)",
+          "exon_length": "174"
+        },
+        {
+          "deltaPSI": 0.4262,
+          "source_majiq_FDR": 1.35842127437164e-19,
+          "control_e_psi": 0.001,
+          "tdp_kd_e_psi": 0.441,
+          "junc": "chr7:100650135-100650575(-)",
+          "exon": "chr7:100650575-100650663(-)",
+          "exon_length": "88"
+        }
+      ],
+      "INSR": [
+        {
+          "deltaPSI": 0.5062,
+          "source_majiq_FDR": 1.39656953304814e-13,
+          "control_e_psi": 0.004,
+          "tdp_kd_e_psi": 0.519,
+          "junc": "chr19:7169831-7170537(-)",
+          "exon": "chr19:-7169831(-)",
+          "exon_length": ""
+        },
+        {
+          "deltaPSI": -0.5062,
+          "source_majiq_FDR": 4.45199432874688e-14,
+          "control_e_psi": 0.996,
+          "tdp_kd_e_psi": 0.481,
+          "junc": "chr19:7168094-7170537(-)",
+          "exon": "chr19:7167968-7168094(-)",
+          "exon_length": "126"
+        }
+      ]
+    },
+    "moesm12_rnaseq": {
+      "ACTL6A": {
+        "baseMean": 1833.76,
+        "log2FoldChange": 0.2004,
+        "pvalue": 0.00119411150306429,
+        "padj": 0.00762494303609741
+      },
+      "ACTL6B": {
+        "baseMean": 4399.55,
+        "log2FoldChange": -0.5436,
+        "pvalue": 4.67087874523347e-29,
+        "padj": 6.18401744842725e-27
+      },
+      "STMN2": {
+        "baseMean": 96940.63,
+        "log2FoldChange": -1.5372,
+        "pvalue": 9.08574233223248e-253,
+        "padj": 4.97202106227535e-249
+      },
+      "IGF1R": {
+        "baseMean": 6755.09,
+        "log2FoldChange": 0.2764,
+        "pvalue": 4.62720325929376e-06,
+        "padj": 6.08204931207571e-05
+      },
+      "INSR": {
+        "baseMean": 1528.36,
+        "log2FoldChange": -0.651,
+        "pvalue": 2.60599668324317e-25,
+        "padj": 2.89071942897318e-23
+      }
+    },
+    "moesm13_riboseq": {
+      "ACTL6A": {
+        "baseMean": 31.09,
+        "log2FoldChange": 0.3065,
+        "pvalue": 0.3634012981707007,
+        "padj": 0.998665554108594
+      },
+      "ACTL6B": {
+        "baseMean": 117.96,
+        "log2FoldChange": -0.5293,
+        "pvalue": 0.0024995960768246467,
+        "padj": 0.09743572551992744
+      },
+      "STMN2": {
+        "baseMean": 902.11,
+        "log2FoldChange": -2.9241,
+        "pvalue": 1.7759064528036354e-177,
+        "padj": 1.572032392021778e-173
+      },
+      "IGF1R": {
+        "baseMean": 56.3,
+        "log2FoldChange": 0.7498,
+        "pvalue": 0.0025793702919312653,
+        "padj": 0.09908798656901124
+      },
+      "INSR": {
+        "baseMean": 13.24,
+        "log2FoldChange": -1.2979,
+        "pvalue": 0.007710830793847288,
+        "padj": 0.21066751292325986
+      }
+    },
+    "dataset_tree_sha256": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563"
+  },
+  "spillman_2026_audit": {
+    "moesm1_proteomics_c9ftd_vs_ctl": {
+      "INSR": {
+        "homogenate_lfc": -0.2921,
+        "homogenate_p": 0.0720711549344434,
+        "homogenate_padj": 0.279543487332014,
+        "synaptosome_lfc": -0.3887,
+        "synaptosome_p": 0.0109748614989801,
+        "synaptosome_padj": 0.233594310653474,
+        "synaptosome_vs_hom_ctl_lfc": 1.3542,
+        "synaptosome_vs_hom_ctl_padj": 1.47021486191407e-06
+      },
+      "ACTL6A": {
+        "homogenate_lfc": 0.048,
+        "homogenate_p": 0.836162126537544,
+        "homogenate_padj": 0.936126714517126,
+        "synaptosome_lfc": -0.3342,
+        "synaptosome_p": 0.0489862415731124,
+        "synaptosome_padj": 0.341494572557316,
+        "synaptosome_vs_hom_ctl_lfc": -0.096,
+        "synaptosome_vs_hom_ctl_padj": 0.705572958822875
+      },
+      "IGF1R": {
+        "homogenate_lfc": 0.0576,
+        "homogenate_p": 0.809812399667666,
+        "homogenate_padj": 0.922064751718419,
+        "synaptosome_lfc": -0.3204,
+        "synaptosome_p": 0.167703428318901,
+        "synaptosome_padj": 0.503902457324227,
+        "synaptosome_vs_hom_ctl_lfc": 1.5026,
+        "synaptosome_vs_hom_ctl_padj": 0.000506599439062156
+      },
+      "STMN2": {
+        "homogenate_lfc": -0.4825,
+        "homogenate_p": 0.0140343656133046,
+        "homogenate_padj": 0.1131315614638,
+        "synaptosome_lfc": -0.1327,
+        "synaptosome_p": 0.436657282310784,
+        "synaptosome_padj": 0.730548679273314,
+        "synaptosome_vs_hom_ctl_lfc": 0.5381,
+        "synaptosome_vs_hom_ctl_padj": 0.00572073449422669
+      },
+      "ACTL6B": {
+        "homogenate_lfc": -0.3266,
+        "homogenate_p": 0.0953318550032881,
+        "homogenate_padj": 0.322058471328436,
+        "synaptosome_lfc": -0.1372,
+        "synaptosome_p": 0.565615222429537,
+        "synaptosome_padj": 0.806531956233119,
+        "synaptosome_vs_hom_ctl_lfc": 0.619,
+        "synaptosome_vs_hom_ctl_padj": 0.00993608618271111
+      }
+    },
+    "moesm2_homogenate_rna_c9ftd_vs_ctl": {
+      "ACTL6A": {
+        "log2FoldChange": 0.6863,
+        "pvalue": 0.00724254983766638,
+        "padj": 0.162648068432223
+      },
+      "ACTL6B": {
+        "log2FoldChange": -0.4977,
+        "pvalue": 0.0355095098378901,
+        "padj": 0.305975808047358
+      },
+      "STMN2": {
+        "log2FoldChange": -0.4011,
+        "pvalue": 0.274607315102565,
+        "padj": 0.635156173613337
+      },
+      "IGF1R": {
+        "log2FoldChange": 0.1068,
+        "pvalue": 0.362046168392051,
+        "padj": 0.703202115119674
+      },
+      "INSR": {
+        "log2FoldChange": -0.0194,
+        "pvalue": 0.86177940343422,
+        "padj": 0.952118537266626
+      }
+    },
+    "dataset_tree_sha256": "613785db86e0c62147618a1bf2ce466a462073c9cb8388e450660dace4ec7248"
+  },
+  "slamseq_gse296716_audit": {
+    "assay_physics_note": "log2fc_12h_readcount measures total mRNA abundance fold-change at 12h (not kinetic decay rate). INSR 12h NTR is saturated near 1.0 (0.970 -> 0.9545, delta_ntr=-0.0155), so accelerated NMD decay rate is unresolvable at the 12h pulse; ACTL6B shows delta_ntr_12h=+0.0598 (0.4351 -> 0.4950).",
+    "genes_12h_total_readcount_and_ntr": {
+      "ACTL6A": {
+        "ctrl_12h_mean_readcount": 459.0,
+        "kd_12h_mean_readcount": 354.17,
+        "log2fc_12h_readcount": -0.3731,
+        "ctrl_12h_mean_ntr": 1.0,
+        "kd_12h_mean_ntr": 1.0,
+        "delta_ntr_12h": 0.0
+      },
+      "ACTL6B": {
+        "ctrl_12h_mean_readcount": 1717.88,
+        "kd_12h_mean_readcount": 869.08,
+        "log2fc_12h_readcount": -0.9822,
+        "ctrl_12h_mean_ntr": 0.4351,
+        "kd_12h_mean_ntr": 0.495,
+        "delta_ntr_12h": 0.0598
+      },
+      "STMN2": {
+        "ctrl_12h_mean_readcount": 37168.75,
+        "kd_12h_mean_readcount": 11371.67,
+        "log2fc_12h_readcount": -1.7086,
+        "ctrl_12h_mean_ntr": 0.5916,
+        "kd_12h_mean_ntr": 0.6844,
+        "delta_ntr_12h": 0.0928
+      },
+      "IGF1R": {
+        "ctrl_12h_mean_readcount": 7573.83,
+        "kd_12h_mean_readcount": 7094.83,
+        "log2fc_12h_readcount": -0.0942,
+        "ctrl_12h_mean_ntr": 0.9734,
+        "kd_12h_mean_ntr": 0.9626,
+        "delta_ntr_12h": -0.0109
+      },
+      "INSR": {
+        "ctrl_12h_mean_readcount": 2571.25,
+        "kd_12h_mean_readcount": 854.0,
+        "log2fc_12h_readcount": -1.589,
+        "ctrl_12h_mean_ntr": 0.97,
+        "kd_12h_mean_ntr": 0.9545,
+        "delta_ntr_12h": -0.0155
+      }
+    },
+    "genes_12h_kinetics": {
+      "ACTL6A": {
+        "ctrl_12h_mean_readcount": 459.0,
+        "kd_12h_mean_readcount": 354.17,
+        "log2fc_12h_readcount": -0.3731,
+        "ctrl_12h_mean_ntr": 1.0,
+        "kd_12h_mean_ntr": 1.0,
+        "delta_ntr_12h": 0.0
+      },
+      "ACTL6B": {
+        "ctrl_12h_mean_readcount": 1717.88,
+        "kd_12h_mean_readcount": 869.08,
+        "log2fc_12h_readcount": -0.9822,
+        "ctrl_12h_mean_ntr": 0.4351,
+        "kd_12h_mean_ntr": 0.495,
+        "delta_ntr_12h": 0.0598
+      },
+      "STMN2": {
+        "ctrl_12h_mean_readcount": 37168.75,
+        "kd_12h_mean_readcount": 11371.67,
+        "log2fc_12h_readcount": -1.7086,
+        "ctrl_12h_mean_ntr": 0.5916,
+        "kd_12h_mean_ntr": 0.6844,
+        "delta_ntr_12h": 0.0928
+      },
+      "IGF1R": {
+        "ctrl_12h_mean_readcount": 7573.83,
+        "kd_12h_mean_readcount": 7094.83,
+        "log2fc_12h_readcount": -0.0942,
+        "ctrl_12h_mean_ntr": 0.9734,
+        "kd_12h_mean_ntr": 0.9626,
+        "delta_ntr_12h": -0.0109
+      },
+      "INSR": {
+        "ctrl_12h_mean_readcount": 2571.25,
+        "kd_12h_mean_readcount": 854.0,
+        "log2fc_12h_readcount": -1.589,
+        "ctrl_12h_mean_ntr": 0.97,
+        "kd_12h_mean_ntr": 0.9545,
+        "delta_ntr_12h": -0.0155
+      }
+    },
+    "file_sha256": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173"
+  },
+  "scialo_2025_pxd058981_audit": {
+    "dataset_id": "DS_PXD058981_SCIALO",
+    "pmid": "PMID:40157355",
+    "gene": "ACTL6B",
+    "n_neg": 3,
+    "n_tdp43_kd": 2,
+    "n_seeded_ms": 3,
+    "mean_log2_neg": 14.0141,
+    "mean_log2_tdp43_kd": 13.0976,
+    "mean_log2_seeded_ms": 13.0086,
+    "log2fc_tdp43_kd_vs_neg": -0.9165,
+    "log2fc_seeded_ms_vs_neg": -1.0055,
+    "file_sha256": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6"
+  },
+  "yadav_2023_gse190442_audit": {
+    "dataset_id": "DS_GSE190442_YADAV",
+    "pmid": "PMID:36731429",
+    "n_nuclei_total": 55289,
+    "n_motoneurons": 1331,
+    "literal_astrcytes_spelling_verified": true,
+    "cpm_by_lineage": {
+      "ACTL6B": {
+        "Motoneurons": 27.24,
+        "Astrcytes": 1.18,
+        "Endothelial": 0.0,
+        "Ependymal Cells": 1.27,
+        "Lymphocytes": 6.01,
+        "Meninges": 0.51,
+        "Microglia": 1.09,
+        "OPC": 4.85,
+        "Oligodendrocytes": 0.91,
+        "Pericytes": 1.35,
+        "Schwann": 0.0
+      },
+      "INSR": {
+        "Motoneurons": 116.93,
+        "Astrcytes": 151.32,
+        "Endothelial": 394.66,
+        "Ependymal Cells": 150.34,
+        "Lymphocytes": 100.23,
+        "Meninges": 314.36,
+        "Microglia": 111.11,
+        "OPC": 166.37,
+        "Oligodendrocytes": 338.65,
+        "Pericytes": 240.47,
+        "Schwann": 205.12
+      }
+    },
+    "actl6b_mn_to_all10_non_neuronal_ratio_plus0p5": 4.26,
+    "actl6b_mn_to_mature_glia_vascular_ratio_plus0p5": 14.99,
+    "insr_endothelial_to_mn_ratio": 3.38,
+    "dataset_tree_sha256": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9"
+  },
+  "orbital_replication_and_diagnostic_anchors": {
+    "brown_i3n_insr_exon11_junction_tally": {
+      "source": "Brown 2022 WTC11 i3Neuron recount3 exact Exon 10-11-12 junction extraction (PMID:35197628)",
+      "polarity_definition": "INSR-A skips Exon 11 (-Ex11, Ex10-Ex12 junction); INSR-B includes Exon 11 (+Ex11, chr19:7150497-7150532(-))",
+      "ctrl_ex10_12_skip_INSRA_reads": 89,
+      "ctrl_ex11_inclusion_INSRB_reads": 0,
+      "kd_ex10_12_skip_INSRA_reads": 34,
+      "kd_ex11_inclusion_INSRB_reads": 0,
+      "pooled_ex11_inclusion_INSRB_reads": 0,
+      "pooled_ex10_12_skip_INSRA_reads": 123,
+      "pooled_total_ex10_11_12_reads": 123,
+      "pooled_insr_a_pct": 100.0
+    },
+    "nygc_m1_and_lumbar_splicing": {
+      "actl6b_m1_als_tdp": "74/174 (42.5%)",
+      "actl6b_m1_ctrl": "5/32 (15.6%)",
+      "actl6b_m1_fisher_p": 0.00497,
+      "actl6b_m1_covariate_adjusted_or": 4.059,
+      "actl6b_m1_covariate_adjusted_p": 0.00946,
+      "actl6b_m1_sod1_fus": "0/7 (0.0%)",
+      "actl6b_frontal_sod1_fus": "2/5 (40.0%)",
+      "actl6b_lumbar_ctrl": "0/44 (0.0%)",
+      "insr_m1_als_tdp": "42/174 (24.1%)",
+      "insr_m1_ctrl": "1/32 (3.1%)",
+      "insr_m1_fisher_p": 0.00429,
+      "insr_m1_covariate_adjusted_or": 11.337,
+      "insr_m1_covariate_adjusted_p": 0.0198,
+      "insr_m1_sod1_fus": "0/7 (0.0%)",
+      "insr_m1_stmn2_cooccurrence_or": 4.17,
+      "insr_m1_stmn2_cooccurrence_p": 0.00014,
+      "insr_m1_donor_in_stmn2_pos_als": "5/5 (p=0.0138)",
+      "insr_lumbar_ctrl_acceptor_only": "9/44 (20.5%; 0/44 dual acceptor+donor)",
+      "insr_lumbar_als_tdp": "28/181 (15.5%)",
+      "insr_lumbar_pooled_acc_pct_als_vs_ctrl": {
+        "als_pct": 0.8655,
+        "ctrl_pct": 1.0068,
+        "p": 0.66
+      },
+      "insr_lumbar_stmn2_cooccurrence_or": 1.25,
+      "insr_lumbar_stmn2_cooccurrence_p": 0.67,
+      "insr_b_ratio_lumbar_vs_m1_ctrl": {
+        "lumbar_median": 0.0644,
+        "m1_median": 0.007,
+        "fold_ratio": 9.2,
+        "mwu_p": 2.347e-06
+      },
+      "insr_lumbar_ctrl_correlates": {
+        "canonical_insr_depth_spearman_rho": 0.4132,
+        "canonical_insr_depth_p": 0.005303,
+        "library_depth_median_M_pos_vs_neg": {
+          "pos": 67.6,
+          "neg": 25.4
+        },
+        "rin_median_pos_vs_neg": {
+          "pos": 4.87,
+          "neg": 5.66,
+          "spearman_rho": -0.311,
+          "p": 0.0396
+        }
+      }
+    },
+    "igf2_lcm_coding_exon_unmasking": {
+      "cohorts": [
+        "GSE93939 (PMID:27387371)",
+        "GSE115130 (PMID:32820007)"
+      ],
+      "runs_with_internal_cds_reads_exons_2_to_4": "0/53",
+      "omn_srr8602387_cds_vs_3utr": {
+        "cds_reads": 0,
+        "total_reads_M": 5.17,
+        "high_complexity_3utr_reads": 49
+      },
+      "sc_srr8602379_low_complexity_repeat_reads": 1299,
+      "splice_junctions_chr11_2128000_2163000": 0,
+      "status": "ARTIFACT_CONFOUNDED_RNA_ONLY_SEGREGATED_FROM_ALLODI_2016_IHC_PROTEIN"
+    },
+    "external_proteomics_fans_and_tissue_anchors": {
+      "kozareva_2025_preprint_pmid_41256508": {
+        "actl6b_i3n_lfc": -1.702,
+        "actl6b_i3n_adj_p": 3.22e-07,
+        "actl6a_i3n_lfc": 0.882,
+        "actl6a_i3n_q": 3.33e-06,
+        "actl6b_c9ftld_lfc": -0.091,
+        "actl6b_c9ftld_p": 0.64,
+        "actl6a_c9ftld_lfc": 0.933,
+        "actl6a_c9ftld_q": 0.0139,
+        "insr_c9ftld_lfc": -0.047,
+        "insr_c9ftld_p": 0.83
+      },
+      "liu_2019_fans_pmid_31042469": {
+        "actl6b_pairs_min_den_ge1": "4/4 (0% to 90.9%, paired t p=0.00213, exact Wilcoxon p=0.125)",
+        "insr_pairs_min_den_ge1": "7/7 (0% to 81.8%, exact Wilcoxon p=0.0156)"
+      },
+      "koide_2026_rtqpcr_pmid_41121980": {
+        "actl6b_fold": 3.85,
+        "p": 0.0303
+      },
+      "miedema_2025_ftld_tdp_c_pmid_40713859": {
+        "actl6b_lfc": 0.0,
+        "actl6b_p": 1.0,
+        "insr_lfc": 0.051,
+        "insr_p": 0.47,
+        "igf1r_lfc": 0.445,
+        "igf1r_reported_q": 0.0
+      },
+      "gtex_v8_tpm": {
+        "ACTL6B": {
+          "BA9": 66.83,
+          "Heart": 0.0,
+          "Kidney": 0.01,
+          "Muscle": 0.0
+        },
+        "INSR": {
+          "BA9": 9.0,
+          "Spleen": 90.9,
+          "Pancreas": 43.1,
+          "Nerve_Tibial": 35.0,
+          "Heart": 15.4,
+          "Kidney": 14.5
+        }
+      },
+      "clinvar_plp_counts": {
+        "ACTL6B": 57,
+        "INSR": 77
+      }
+    }
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Spillman 2026 C9-FTD cortical synaptosomes fail author BH-FDR on INSR (lfc=-0.389, nominal p=0.0110, pAdj=0.2336) and ACTL6B (homogenate lfc=-0.327, p=0.0953, pAdj=0.3221; synaptosome lfc=-0.137, pAdj=0.8065); Kozareva bulk C9-FTLD (ACTL6B -0.091 p=0.64; INSR -0.047 p=0.83) and Miedema FTLD-TDP-C (ACTL6B 0.000 p=1.0; INSR +0.051 p=0.47) are null",
+      "NYGC bulk lumbar spinal cord INSR_CE fails case-control separation (28/181 [15.5%] ALS vs 9/44 [20.5%] healthy controls; pooled 0.865% vs 1.007%, p=0.66; decoupled from STMN2_CE OR=1.25 p=0.67) due to constitutive 1.0% acceptor background and 9.2x higher spinal INSR-B ratio (0.0644 vs 0.0070 M1, p=2.35e-6)",
+      "Brown 2022 MOESM13 Ribo-seq fails transcriptome-wide FDR on ACTL6B (-0.529, p=0.0025, padj=0.097) and INSR (-1.298, p=0.0077, padj=0.211, baseMean=13.2)",
+      "Exome burden (Hop 2026 PMID:41917433) fails fixed-m FDR on ACTL6B (Cauchy p=0.090, q=0.314), INSR (p=0.069, q=0.314), PDK4 (p=0.406), CACNA1G (p=0.460), SEMA3A (p=0.279), NPY2R (p=0.296), and IGF2 (p=0.579)",
+      "Human ALS skeletal muscle GSE215364 (n=5 vs 5) is flat on SEMA3A (-0.0012) and PDK4 (+0.0788), and adult human LCM-seq IGF2 shows 0/53 internal coding-exon reads across GSE93939 and GSE115130"
+    ],
+    "opposite_or_companion_arms": [
+      "ACTL6A paralog protein surges reciprocally under TDP-43 loss (+0.882, q=3.33e-6 in glia-free Kozareva i3N; +0.933, q=0.0139 in C9-FTLD; Spillman MOESM2 RNA +0.686, p=0.0072), creating a BAF subunit-swap compensation versus dedifferentiation rival",
+      "IGF1R rises reciprocally under TDP-43 depletion (Brown MOESM12 RNA +0.276, MOESM13 Ribo-seq +0.750 p=0.0026; Dargan Soma +0.394 / Neurite +0.917; Miedema FTLD-TDP-C +0.445 q=0.0), creating a neurotrophic receptor-buffering rival for INSR_CE",
+      "CACNA1H (Cav3.2) shows opposite-sign oculomotor enrichment (+1.32/+1.44 OMN>SC) relative to spinal-enriched CACNA1G (-3.24/-3.28), while cortical TDP-43 loss lowers CACNA1G (Ruf -0.663, Liu -0.638) and SEMA3A (Ruf -1.205, Liu -0.817)"
+    ],
+    "unmeasured_denominators": [
+      "No human experimental PDB structure exists for ACTL6B (O94805); structural assessment relies on AlphaFold DB v6 AF-O94805-F1 plus paralog ACTL6A cryo-EM PDB 9UXC (PMID:41657245)",
+      "Direct single-motor-neuron resolution of INSR cryptic-exon cellular origin in human lumbar spinal cord (endothelial/glial vs MN) and TDP-43-depleted human MN INSR-A protein and p-IR/p-AKT signaling loss remain unmeasured",
+      "Direct proteasome-mediated depletion versus dominant-negative +23-aa nBAF incorporation of ACTL6B in human ALS motor neurons, and the mechanism driving -0.544/-0.982 total ACTL6B mRNA loss despite 0 internal PTCs in the dominant 69-nt exon (transcriptional ACTL6A/nBAF autoregulation, nuclear retention, or SMG1i-masked minor-isoform NMD), remain unmeasured",
+      "INSR 12h SLAM-seq NTR is saturated near 1.0 (0.970 -> 0.9545, delta_ntr=-0.0155), leaving kinetic NMD decay acceleration unresolvable at the 12h pulse; GSE296716 -1.589 and -0.982 represent 12h total RNA readcount log2FC",
+      "Paired within-donor human oculomotor versus lumbar spinal single-nucleus multiome or single-MN proteomics remains unavailable in public repositories"
+    ],
+    "status_downgrades": [
+      "Artifact-confounded DROP on adult human LCM-seq OMN>SC IGF2 RNA claim (0/53 internal CDS reads across GSE93939 and GSE115130; 0/5.17M CDS reads vs 49 high-complexity 3'UTR reads in SRR8602387; 1,299 low-complexity repeat reads in SC SRR8602379; segregated from paracrine Allodi 2016 IHC protein PMID:27180807 and failed rhIGF-1 RCT NCT00035815 PMID:19029516)",
+      "Regimen/modality holds off-portfolio on SEMA3A (cardiac Kv4.3/Brugada PMID:17417650/24963029, osteopenia PMID:22522930, direct preclinical podocyte Sema3a dosage PMID:19906865; indirect anti-NRP1 VEGF-domain MNRP1685A+bevacizumab 54% Grade 2/3 proteinuria NCT00954642 PMID:24633809 is VEGF-pathway-confounded rather than selective SEMA3A ligand blockade), NPY2R (BI 1820237 NCT04903509 Parts 1+2 monotherapy 39.0% [n=23] drug-related GI/nausea AEs plus on-target anorexigenic weight-loss/gastric-emptying mechanism PMID:39373311), CACNA1G (pLI=1.0, LOEUF=0.406, missense Z=5.05, dominant missense SCA42 ataxia, opposite-polarity OMN-enriched CACNA1H where rare LoF variants associate with ALS PMID:25773295/27331657, suvecaltamide NCT05122650 miss), and PDK4 (14.5x pericyte confound, 1,450.4 TPM skeletal muscle, DCA GSTZ1 neuropathy NCT00068913 [CT.gov legacy status UNKNOWN; terminated early for neuropathy] PMID:16476929/32873593)",
+      "Biomarker-only reclassification (off-portfolio therapeutic hold) on CSF SPP1 and B2M (reactive microglial/MHC-I biomarkers; Nardo 2016 PMID:27379008) and exploratory CSF watch on synaptic NTNG1 (Dellar q=0.046; Emory DIA q=0.151)"
+    ],
+    "confounding_notes": [
+      "ACTL6B cryptic exon shows non-TDP-43 baseline leakiness in NYGC Frontal SOD1/FUS (2/5 = 40.0%) and M1 controls (5/32 = 15.6%), and Roche patent WO2023104693 (PCT/EP2022/084365) preempts canonical ASO splice-rescue FTO; Brown 2022 MOESM11 prints merged span chr7:100650575-100650663(-) (88 nt reported, 89 nt 1-based) by absorbing a 2.2% minor upstream 3'SS (100650663) adjacent to the dominant 41.1-44.1% 69-nt Phase-0 exon chr7:100650575-100650643(-)",
+      "Healthy NYGC lumbar spinal controls express acceptor-only INSR cryptic-exon reads in 9/44 (20.5%, 0/44 dual acceptor+donor) scaling with canonical INSR depth (rho=+0.413, p=0.0053), library depth (67.6M vs 25.4M), and lower RIN (4.87 vs 5.66, rho=-0.311, p=0.0396); UCL Business WO2023237638A1 (PCT/EP2023/065308) already names INSR in modified U7 snRNA claims",
+      "OMN-versus-SC log2FC estimates differ slightly between recount3 G026 RPKM and GSE93939 author count tables (ACTL6B +2.66 vs +1.63) and must keep their quantification basis labeled",
+      "Kozareva 2025 (PMID:41256508) is a bioRxiv preprint and is explicitly tagged as preprint evidence; Scialo 2025 (PMID:40157355, DS_PXD058981_SCIALO) is peer-reviewed (Neuron 2025)"
+    ]
+  }
+}

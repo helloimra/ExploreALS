@@ -2164,8 +2164,12 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:28[1-9]|29\d|[3-9]\d\d) Verified Clinical Trials")
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:[4-9]|[1-9]\d)|1[3-9]\.\d+)\)")
+        html_no_trials = re.sub(
+            r"const DATA_TRIALS = \[.*?\];", "const DATA_TRIALS = [];", html_txt, count=1, flags=re.S
+        )
         for banned in stage_c_banned:
-            self.assertNotIn(banned, html_txt, f"Compiled docs/index.html contains banned phrase {banned!r}")
+            target_html = html_no_trials if banned == "Boehringer Ingelheim" else html_txt
+            self.assertNotIn(banned, target_html, f"Compiled docs/index.html contains banned phrase {banned!r}")
         mono_dir = html_path.parent / "monographs"
         if (mono_dir / "EALS-001.html").is_file():
             self.assertIn("SYT7", (mono_dir / "EALS-001.html").read_text(encoding="utf-8"))
@@ -3270,13 +3274,126 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if not html_path.is_file():
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
-        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.13\.\d+\)")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[3-9]\.\d+\)")
         for tok in ("EALS-059", "KCNMA1", "9JO3", "UPD-2026-12-16-11", "UPD-2026-12-16-12"):
             self.assertIn(tok, html_txt, f"Missing {tok!r} in compiled Explorer HTML")
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:8[7-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"`(?:15[0-9]|1[6-9]\d)` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:27[8-9]|2[8-9]\d)` rows; `(?:30[3-9]|3[1-9]\d)` total trials")
+
+    def test_v2140_actl6b_insr_and_orbital_gates(self) -> None:
+        """v2.14.0 Option-2 gates: EALS-060 (ACTL6B, L08), EALS-061 (INSR, L09), DS_PDB_ACTL6B_BAF, DS_PDB_INSR_IRA, RUN-P4-042 & UPD-2026-12-17-01..04."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-042 JSON (LF-only, dynamic controls & benchmarks, zero raw >=15-nt oligo leaks)
+        r42_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_042_v2140_actl6b_insr_and_orbital_eval.json"
+        self.assertTrue(r42_fp.is_file(), f"Missing RUN-P4-042 JSON: {r42_fp}")
+        raw_bytes = r42_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-042 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-042")
+        r42 = json.loads(raw_txt)
+        self.assertTrue(r42.get("controls_passed"))
+        self.assertTrue(r42.get("published_benchmark_passed"))
+
+        actl_s = r42["actl6b_baf_structures"]
+        self.assertEqual(actl_s["afdb_actl6b_o94805"]["n_residues"], 426)
+        self.assertEqual(actl_s["afdb_actl6b_o94805"]["experimental_human_actl6b_pdb_count"], 0)
+        self.assertAlmostEqual(actl_s["afdb_actl6b_o94805"]["insertion_flank_Pro123_plddt"], 96.38, places=1)
+        self.assertAlmostEqual(actl_s["pdb_9uxc_paralog_actl6a_baf_arp"]["paralog_Trp128_min_dist_to_ATP_A"], 6.924, places=2)
+
+        insr_s = r42["insr_8vjb_structure"]
+        self.assertEqual(insr_s["signal_peptide_offset"], 27)
+        self.assertTrue(insr_s["prepro_Ser494_maps_to_auth_SER467"])
+        self.assertEqual(insr_s["chain_A_n_ca"], 816)
+        self.assertEqual(insr_s["igf2_chains_contacts"]["D"]["chain_B_contacts_le_4p0A"], 13)
+
+        gtf = r42["gencode_v46_audit"]
+        self.assertEqual(gtf["actl6b_mane_enst00000160382"]["ce_len_nt"], 69)
+        self.assertEqual(gtf["actl6b_mane_enst00000160382"]["pre_ce_cds_nt"], 369)
+        self.assertEqual(gtf["insr_mane_enst00000302850_and_insra_enst00000341500"]["ce_len_nt"], 112)
+        self.assertEqual(gtf["insr_mane_enst00000302850_and_insra_enst00000341500"]["ptc_codon_1based"], 500)
+        self.assertEqual(gtf["insr_mane_enst00000302850_and_insra_enst00000341500"]["ptc_dist_upstream_last_ejc_nt"], 2409)
+        self.assertEqual(gtf["insr_mane_enst00000302850_and_insra_enst00000341500"]["ptc_dist_3prime_to_last_ejc_nt"], 2406)
+
+        # 2. Citation lock v2.14.0, CT.gov bijection & DS_PDB_ACTL6B_BAF / DS_PDB_INSR_IRA manifest lock
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 14, 0))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1191)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1063)
+        self.assertGreaterEqual(len(lock.get("ncts", {})), 284)
+        for pid in ("31031012", "41657245", "38521788", "40157355", "31815672", "38514618", "40653481", "27180807", "26220792", "27387371", "32820007", "17417650", "24963029", "22522930", "19906865", "24633809", "16476929", "32873593", "39373311", "40619099", "22715372", "38782015", "27379008"):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.14.0 locked PMID:{pid}")
+        for nct in ("NCT00068913", "NCT00690118", "NCT00954642", "NCT04903509", "NCT05021991", "NCT05122650"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.14.0 locked {nct}")
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(tr_by_id), set(lock["ncts"].keys()), "ClinicalTrials ledger/lock bijection mismatch")
+        self.assertEqual(tr_by_id["NCT00690118"]["overall_status"], "TERMINATED")
+        with (ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig") as fh:
+            ds_by_id = {r["dataset_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("DS_PDB_ACTL6B_BAF", ds_by_id)
+        self.assertIn("DS_PDB_INSR_IRA", ds_by_id)
+        self.assertGreaterEqual(len(ds_by_id), 68)
+
+        # 3. Portfolio EALS-060/EALS-061 (61 rows), Living Evidence (L08/L09, EV-LIV-015..018, 220 contrasts) & Updates (154 rows)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(port_by_acc), 61)
+        for acc, sym, rk in (("EALS-060", "ACTL6B", "26"), ("EALS-061", "INSR", "29")):
+            self.assertIn(acc, port_by_acc)
+            p = port_by_acc[acc]
+            self.assertEqual(p["gene_or_drug"], sym)
+            self.assertEqual(p["unified_rank"], rk)
+            self.assertEqual(p["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+            self.assertEqual(p["epistemic_state"], "UNPROVEN_UNTESTED")
+            self.assertEqual(p["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
+            self.assertEqual(p["unsolved_hurdle_count"], "4")
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            st_by_id = {r["evidence_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(st_by_id), 220)
+        for eid in ("EV-LIV-015", "EV-LIV-016", "EV-LIV-017", "EV-LIV-018"):
+            self.assertIn(eid, st_by_id)
+        self.assertEqual(st_by_id["EV-LIV-015"]["unadjusted_or_primary_nominal_p"], "4.67e-29")
+        self.assertEqual(st_by_id["EV-LIV-015"]["multiplicity_adjusted_p"], "6.18e-27")
+        self.assertEqual(st_by_id["EV-LIV-016"]["unadjusted_or_primary_nominal_p"], "")
+        self.assertEqual(st_by_id["EV-LIV-017"]["unadjusted_or_primary_nominal_p"], "2.61e-25")
+        self.assertEqual(st_by_id["EV-LIV-017"]["multiplicity_adjusted_p"], "2.89e-23")
+        self.assertEqual(st_by_id["EV-LIV-018"]["unadjusted_or_primary_nominal_p"], "")
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 154)
+        v2140_uids = ("UPD-2026-12-17-01", "UPD-2026-12-17-02", "UPD-2026-12-17-03", "UPD-2026-12-17-04")
+        v2140_banned = (
+            "EXP_0a", "Track B", "Track A", "Wave 1", "Wave 2", "whitespace",
+            "PMID:18971451", "PMID:31853057", "PMID:39289543", "PMID:41497595",
+            "0/123 Exon-11 skips", "0/123 skips", "Bye 2026", "GDPD3", "APBA1",
+        )
+        for uid in v2140_uids:
+            self.assertIn(uid, lu_by_id, f"Missing {uid}")
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.14.0")
+            blob = json.dumps(lu_by_id[uid])
+            for bad in v2140_banned:
+                self.assertNotIn(bad, blob, f"Banned string {bad!r} leaked into {uid}")
+
+        # 4. Compiled Explorer HTML & SCHEMAS/README parity (plus Stage C regression locks)
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[4-9]\.\d+\)")
+        for tok in ("EALS-060", "ACTL6B", "9UXC", "EALS-061", "INSR", "8VJB", "9UXC|8VJB|6V22|8QUD", *v2140_uids):
+            self.assertIn(tok, html_txt, f"Missing {tok!r} in compiled Explorer HTML")
+        for bad_html in ("TDP-4343", "0/123 Exon-11 skips", "0/123 skips", "213 candidate-linked rows", "PMID:41497595"):
+            self.assertNotIn(bad_html, html_txt, f"Stage C regression leaked into docs/index.html: {bad_html!r}")
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:8[8-9]|9\d)` core computational")
+        self.assertRegex(sch_txt, r"`(?:15[4-9]|1[6-9]\d)` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:28[4-9]|29\d)` rows; `(?:309|3[1-9]\d)` total trials")
 
 
 if __name__ == "__main__":

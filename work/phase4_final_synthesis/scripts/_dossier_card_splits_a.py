@@ -294,6 +294,22 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         (" (3) The Exon-1 ALE maps", "\n- High Constitutive Control Exon-1 ALE Baseline: (3) The Exon-1 ALE maps"),
         (" (4) Direct sporadic ALS", "\n- Unproven Sporadic Motor-Neuron BK Protein & Current Loss: (4) Direct sporadic ALS"),
     ],
+    ("EALS-060", "proves"): [
+        ("ACTL6B combines replicated human postmortem", "- 69-nt Cryptic Exon & nBAF Structural Geometry: ACTL6B combines replicated human postmortem"),
+        (" (2) Brown 2022", "\n- Neuronal Protein Collapse & Human ALS Motor Cortex Replication: (2) Brown 2022"),
+    ],
+    ("EALS-060", "disproves"): [
+        ("Four unresolved hurdles bar premature advancement: (1) Roche patent", "- Roche WO2023104693 ASO Preemption & Baseline Leakiness: Four unresolved hurdles bar premature advancement. (1) Roche patent"),
+        (" (3) Bell 2019", "\n- Depletion vs Dominant-Negative Mechanism & Essential ACTL6A Paralog Guard: (3) Bell 2019"),
+    ],
+    ("EALS-061", "proves"): [
+        ("INSR provides a direct molecular bridge", "- 112-nt NMD Cryptic Exon & 3.60 Å INSR-A/IGF-2 Cryo-EM 8VJB: INSR provides a direct molecular bridge"),
+        (" (2) Brown 2022", "\n- Replicated Cortical Splicing, Ribo-seq & Synaptosome Signal: (2) Brown 2022"),
+    ],
+    ("EALS-061", "disproves"): [
+        ("Four major hurdles restrict INSR to exploratory discovery: (1) Healthy NYGC", "- Constitutive Healthy Lumbar Acceptor Background & 9.2x Spinal INSR-B: Four major hurdles restrict INSR to exploratory discovery. (1) Healthy NYGC"),
+        (" (2) Ubiquitous peripheral/vascular expression", "\n- Peripheral Metabolic Safety Ceiling, IGF1R Buffering & UCL U7 Prior Art: (2) Ubiquitous peripheral/vascular expression"),
+    ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
         ("p=0.06), and high-dose oral NAC human CSF", "p=0.06).\n- High-Dose Oral Human CSF Penetration: High-dose oral NAC human CSF"),

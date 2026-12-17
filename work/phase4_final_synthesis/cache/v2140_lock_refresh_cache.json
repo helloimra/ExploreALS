@@ -1,0 +1,524 @@
+{
+  "PMID:16476929": {
+    "pmid": "16476929",
+    "doi": "10.1212/01.wnl.0000196641.05913.27",
+    "pmcid": "",
+    "title": "Dichloroacetate causes toxic neuropathy in MELAS: a randomized, controlled clinical trial.",
+    "first_author": "Kaufmann P",
+    "senior_author": "De Vivo DC",
+    "journal": "Neurology",
+    "pubdate": "2006 Feb 14",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:16677822": {
+    "pmid": "16677822",
+    "doi": "10.1016/j.mcn.2006.03.002",
+    "pmcid": "",
+    "title": "The expression of the chemorepellent Semaphorin 3A is selectively induced in terminal Schwann cells of a subset of neuromuscular synapses that display limited anatomical plasticity and enhanced vulnerability in motor neuron disease.",
+    "first_author": "De Winter F",
+    "senior_author": "Verhaagen J",
+    "journal": "Mol Cell Neurosci",
+    "pubdate": "2006",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:17417650": {
+    "pmid": "17417650",
+    "doi": "10.1038/nm1570",
+    "pmcid": "",
+    "title": "Sema3a maintains normal heart rhythm through sympathetic innervation patterning.",
+    "first_author": "Ieda M",
+    "senior_author": "Fukuda K",
+    "journal": "Nat Med",
+    "pubdate": "2007 May",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:19906865": {
+    "pmid": "19906865",
+    "doi": "10.1242/dev.037267",
+    "pmcid": "PMC2778745",
+    "title": "Semaphorin3a regulates endothelial cell number and podocyte differentiation during glomerular development.",
+    "first_author": "Reidy KJ",
+    "senior_author": "Tufro A",
+    "journal": "Development",
+    "pubdate": "2009 Dec",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:22522930": {
+    "pmid": "22522930",
+    "doi": "10.1038/nature11000",
+    "pmcid": "",
+    "title": "Osteoprotection by semaphorin 3A.",
+    "first_author": "Hayashi M",
+    "senior_author": "Takayanagi H",
+    "journal": "Nature",
+    "pubdate": "2012 May 03",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:22715372": {
+    "pmid": "22715372",
+    "doi": "10.1371/journal.pone.0037885",
+    "pmcid": "PMC3371007",
+    "title": "A randomized, double blind, placebo-controlled trial of pioglitazone in combination with riluzole in amyotrophic lateral sclerosis.",
+    "first_author": "Dupuis L",
+    "senior_author": "GERP ALS Study Group",
+    "journal": "PLoS One",
+    "pubdate": "2012",
+    "publication_types": [
+      "Clinical Trial, Phase II",
+      "Journal Article",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:24633809": {
+    "pmid": "24633809",
+    "doi": "10.1007/s00280-014-2426-8",
+    "pmcid": "",
+    "title": "A Phase Ib study evaluating MNRP1685A, a fully human anti-NRP1 monoclonal antibody, in combination with bevacizumab and paclitaxel in patients with advanced solid tumors.",
+    "first_author": "Patnaik A",
+    "senior_author": "Weekes CD",
+    "journal": "Cancer Chemother Pharmacol",
+    "pubdate": "2014 May",
+    "publication_types": [
+      "Clinical Trial, Phase I",
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:24918638": {
+    "pmid": "24918638",
+    "doi": "10.1097/NEN.0000000000000086",
+    "pmcid": "PMC4072440",
+    "title": "Semaphorin 3A signaling through neuropilin-1 is an early trigger for distal axonopathy in the SOD1G93A mouse model of amyotrophic lateral sclerosis.",
+    "first_author": "Venkova K",
+    "senior_author": "Hensley K",
+    "journal": "J Neuropathol Exp Neurol",
+    "pubdate": "2014 Jul",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:24963029": {
+    "pmid": "24963029",
+    "doi": "10.1161/CIRCRESAHA.115.303657",
+    "pmcid": "PMC4907370",
+    "title": "Characterization of SEMA3A-encoded semaphorin as a naturally occurring Kv4.3 protein inhibitor and its contribution to Brugada syndrome.",
+    "first_author": "Boczek NJ",
+    "senior_author": "Ackerman MJ",
+    "journal": "Circ Res",
+    "pubdate": "2014 Aug 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:25773295": {
+    "pmid": "25773295",
+    "doi": "10.1038/srep09124",
+    "pmcid": "PMC4360641",
+    "title": "Exome sequencing of case-unaffected-parents trios reveals recessive and de novo genetic variants in sporadic ALS.",
+    "first_author": "Steinberg KM",
+    "senior_author": "Pamphlett R",
+    "journal": "Sci Rep",
+    "pubdate": "2015 Mar 16",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:26220792": {
+    "pmid": "26220792",
+    "doi": "10.1186/s12867-015-0042-8",
+    "pmcid": "PMC4517550",
+    "title": "Analysis artefacts of the INS-IGF2 fusion transcript.",
+    "first_author": "Wernersson R",
+    "senior_author": "Madsen OD",
+    "journal": "BMC Mol Biol",
+    "pubdate": "2015 Jul 29",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:27180807": {
+    "pmid": "27180807",
+    "doi": "10.1038/srep25960",
+    "pmcid": "PMC4867585",
+    "title": "Differential neuronal vulnerability identifies IGF-2 as a protective factor in ALS.",
+    "first_author": "Allodi I",
+    "senior_author": "Hedlund E",
+    "journal": "Sci Rep",
+    "pubdate": "2016 May 16",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:27331657": {
+    "pmid": "27331657",
+    "doi": "10.1080/19336950.2016.1204497",
+    "pmcid": "PMC5034776",
+    "title": "CACNA1H missense mutations associated with amyotrophic lateral sclerosis alter Cav3.2 T-type calcium channel activity and reticular thalamic neuron firing.",
+    "first_author": "Rzhepetskyy Y",
+    "senior_author": "Weiss N",
+    "journal": "Channels (Austin)",
+    "pubdate": "2016 Nov",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:27379008": {
+    "pmid": "27379008",
+    "doi": "10.3389/fneur.2016.00089",
+    "pmcid": "PMC4904147",
+    "title": "Major Histocompatibility Complex I Expression by Motor Neurons and Its Implication in Amyotrophic Lateral Sclerosis.",
+    "first_author": "Nardo G",
+    "senior_author": "Bendotti C",
+    "journal": "Front Neurol",
+    "pubdate": "2016",
+    "publication_types": [
+      "Journal Article",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:27387371": {
+    "pmid": "27387371",
+    "doi": "10.1038/ncomms12139",
+    "pmcid": "PMC4941116",
+    "title": "Laser capture microscopy coupled with Smart-seq2 for precise spatial transcriptomic profiling.",
+    "first_author": "Nichterwitz S",
+    "senior_author": "Hedlund E",
+    "journal": "Nat Commun",
+    "pubdate": "2016 Jul 08",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't",
+      "Validation Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31031012": {
+    "pmid": "31031012",
+    "doi": "10.1016/j.ajhg.2019.03.022",
+    "pmcid": "PMC6507050",
+    "title": "Mutations in ACTL6B Cause Neurodevelopmental Deficits and Epilepsy and Lead to Loss of Dendrites in Human Neurons.",
+    "first_author": "Bell S",
+    "senior_author": "Campeau PM",
+    "journal": "Am J Hum Genet",
+    "pubdate": "2019 May 02",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31815672": {
+    "pmid": "31815672",
+    "doi": "10.7554/eLife.51409",
+    "pmcid": "PMC6934384",
+    "title": "Molecular structures of the human Slo1 K+ channel in complex with \u03b24.",
+    "first_author": "Tao X",
+    "senior_author": "MacKinnon R",
+    "journal": "Elife",
+    "pubdate": "2019 Dec 09",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32820007": {
+    "pmid": "32820007",
+    "doi": "10.1101/gr.265017.120",
+    "pmcid": "PMC7462070",
+    "title": "LCM-seq reveals unique transcriptional adaptation mechanisms of resistant neurons and identifies protective pathways in spinal muscular atrophy.",
+    "first_author": "Nichterwitz S",
+    "senior_author": "Hedlund E",
+    "journal": "Genome Res",
+    "pubdate": "2020 Aug",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32873593": {
+    "pmid": "32873593",
+    "doi": "10.1124/dmd.120.000142",
+    "pmcid": "PMC7589944",
+    "title": "Effects of Multiple Doses of Dichloroacetate on GSTZ1 Expression and Activity in Liver and Extrahepatic Tissues of Young and Adult Rats.",
+    "first_author": "Squirewell EJ",
+    "senior_author": "James MO",
+    "journal": "Drug Metab Dispos",
+    "pubdate": "2020 Nov",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38514618": {
+    "pmid": "38514618",
+    "doi": "10.1038/s41467-024-46813-8",
+    "pmcid": "PMC10957983",
+    "title": "The binding and mechanism of a positive allosteric modulator of Kv3 channels.",
+    "first_author": "Liang Q",
+    "senior_author": "Covarrubias M",
+    "journal": "Nat Commun",
+    "pubdate": "2024 Mar 21",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38521788": {
+    "pmid": "38521788",
+    "doi": "10.1038/s41467-024-46990-6",
+    "pmcid": "PMC10960814",
+    "title": "Activation of the insulin receptor by insulin-like growth factor 2.",
+    "first_author": "An W",
+    "senior_author": "Choi E",
+    "journal": "Nat Commun",
+    "pubdate": "2024 Mar 23",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38782015": {
+    "pmid": "38782015",
+    "doi": "10.1016/S1474-4422(24)00134-0",
+    "pmcid": "",
+    "title": "Safety and efficacy of arimoclomol in patients with early amyotrophic lateral sclerosis (ORARIALS-01): a randomised, double-blind, placebo-controlled, multicentre, phase 3 trial.",
+    "first_author": "Benatar M",
+    "senior_author": "ORARIALS-01 trial team",
+    "journal": "Lancet Neurol",
+    "pubdate": "2024 Jul",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial",
+      "Multicenter Study",
+      "Clinical Trial, Phase III",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39373311": {
+    "pmid": "39373311",
+    "doi": "10.1111/dom.15984",
+    "pmcid": "",
+    "title": "A randomized phase I study of BI 1820237, a novel neuropeptide Y receptor type 2 agonist, alone or in combination with low-dose liraglutide in otherwise healthy men with overweight or obesity.",
+    "first_author": "Beetz N",
+    "senior_author": "Hennige AM",
+    "journal": "Diabetes Obes Metab",
+    "pubdate": "2025 Jan",
+    "publication_types": [
+      "Journal Article",
+      "Clinical Trial, Phase I",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40619099": {
+    "pmid": "40619099",
+    "doi": "10.1016/j.molmet.2025.102205",
+    "pmcid": "PMC12311552",
+    "title": "Novel NPY2R agonist BI 1820237 provides synergistic anti-obesity efficacy when combined with the GCGR/GLP-1R dual agonist survodutide.",
+    "first_author": "Augustin R",
+    "senior_author": "Haebel P",
+    "journal": "Mol Metab",
+    "pubdate": "2025 Sep",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40653481": {
+    "pmid": "40653481",
+    "doi": "10.1186/s40478-025-02067-z",
+    "pmcid": "PMC12257725",
+    "title": "Kv3 channel agonist ameliorates the phenotype of a mouse model of amyotrophic lateral sclerosis.",
+    "first_author": "Marabita M",
+    "senior_author": "Pennuto M",
+    "journal": "Acta Neuropathol Commun",
+    "pubdate": "2025 Jul 14",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41497595": {
+    "pmid": "41497595",
+    "doi": "10.64898/2025.12.19.695531",
+    "pmcid": "PMC12767511",
+    "title": "Lysosomal escape and TMEM106B fibrillar core determine TDP-43 seeding outcomes.",
+    "first_author": "Zhong W",
+    "senior_author": "Polymenidou M",
+    "journal": "bioRxiv",
+    "pubdate": "2025 Dec 22",
+    "publication_types": [
+      "Journal Article",
+      "Preprint"
+    ],
+    "is_preprint": true,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch",
+    "peer_reviewed_journal_doi": null
+  },
+  "PMID:41657245": {
+    "pmid": "41657245",
+    "doi": "10.1093/nar/gkag092",
+    "pmcid": "PMC12884074",
+    "title": "Structural basis for BCL7B-mediated ncBAF-nucleosome engagement.",
+    "first_author": "Sun F",
+    "senior_author": "He J",
+    "journal": "Nucleic Acids Res",
+    "pubdate": "2026 Feb 05",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}
