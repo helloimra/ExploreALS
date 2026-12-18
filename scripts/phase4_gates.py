@@ -69,7 +69,7 @@ SITE_INTERNAL_JARGON_RE = re.compile(
     r"\bTrack\s+[AB]\b|src/carbon_als|verify_carbon_als|CARBON_ALS_|CAR-RUN-|"
     r"Primary\s+Registry\s+Audit|Frozen\s+Baseline|Upstream\s+Baseline|baseline\s+annotation|"
     r"Round\s+2\s+hardening|21\s*CFR\s*300\.50|21\s*CFR\s*312\.23|21CFR300|"
-    r"(?<!Open\s)(?<!Patent\s)(?<!['\"_/])\bWhitespace\b(?![-:'\"_]|\s+(?:Sort|filter|band|bands|rank|order))|white-space\s+discovery|Crowded\s+1-Plex|Screen\s+Survivors|PREVIOUSLY\s+STATED|"
+    r"(?<!Open\s)(?<!Patent\s)(?<!['\"_/])\bWhitespace\b(?![-:'\"_]|\s+(?:Sort|filter|band|bands|rank|order)|</th>)|white-space\s+discovery|Crowded\s+1-Plex|Screen\s+Survivors|PREVIOUSLY\s+STATED|"
     r"\[MODEL_PRIOR\]|,\s*MODEL_PRIOR\]|\[MEASURED\]|\[PRIOR\]|\[Survivor\]|T3\+Proto|"
     r"Forest\s+&amp;\s+SVG|5Rs\s+Essay|Excluded\s+4th\s+Axis|SHA-64|"
     r"REGISTRY_CONCORDANCE_SHA12|\(33\s*\+\s*19\)|0\s+chemically\s+modified\s+synthesis-ready|"
@@ -1876,6 +1876,13 @@ vm.runInContext(body + `\n;this.__E__ = {
     const defIds = rowIds();
     const expDef = [...DATA_PORT].sort((a, b) => a.rk - b.rk).map(r => r.id);
     if (JSON.stringify(defIds) !== JSON.stringify(expDef)) outErrs.push("JS_PORTFOLIO_DEFAULT_SORT_DRIFT");
+    const defTbody = String((document.getElementById("p-tbody") || {}).innerHTML || "");
+    if (DATA_PORT.some(r => r.ws === "OPEN_WHITESPACE") && !defTbody.includes("Open Whitespace")) outErrs.push("JS_PORTFOLIO_COL_MISSING_OPEN_WS_TAG");
+    if (DATA_PORT.some(r => r.ws === "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT") && !defTbody.includes("Non-ALS / IP")) outErrs.push("JS_PORTFOLIO_COL_MISSING_NONALS_IP_TAG");
+    setV("p-sort", "trl");
+    renderPortfolio();
+    const trlTbody = String((document.getElementById("p-tbody") || {}).innerHTML || "");
+    if (DATA_PORT.some(r => r.trl === "TRL_6_PH2B_SUBGROUP_BIOLOGIC") && !trlTbody.includes("Ph2b Subgrp")) outErrs.push("JS_PORTFOLIO_TRL_SORT_MISSING_STAGE_LABEL");
     setV("p-sort", "whitespace");
     renderPortfolio();
     const wsIds = rowIds();
@@ -1921,6 +1928,18 @@ vm.runInContext(body + `\n;this.__E__ = {
       if (getV("p-ws") !== "ALL" || getV("p-sort") !== "rank" || rowIds().length !== DATA_PORT.length) outErrs.push("JS_PORTFOLIO_RESET_FAILED_WS");
       restoreHistorySnapshot(snap);
       if (getV("p-ws") !== "OPEN_WHITESPACE" || getV("p-sort") !== "whitespace") outErrs.push("JS_PORTFOLIO_HISTORY_RESTORE_FAILED_WS");
+      resetPortfolioFilters(true, "ALL");
+    }
+    if (typeof openWhitespaceQueue === "function" && bands.includes("OPEN_WHITESPACE")) {
+      openWhitespaceQueue("OPEN_WHITESPACE");
+      const openIds = rowIds();
+      const expOpen = DATA_PORT.filter(r => r.ws === "OPEN_WHITESPACE").sort((a, b) => a.wrk - b.wrk).map(r => r.id);
+      if (getV("p-ws") !== "OPEN_WHITESPACE" || getV("p-sort") !== "whitespace" || JSON.stringify(openIds) !== JSON.stringify(expOpen)) {
+        outErrs.push("JS_PORTFOLIO_OPEN_WHITESPACE_JUMP_DRIFT");
+      }
+      if (typeof selectedId !== "undefined" && expOpen.length && selectedId !== expOpen[0]) {
+        outErrs.push("JS_PORTFOLIO_OPEN_WHITESPACE_SELECTED_DRIFT");
+      }
       resetPortfolioFilters(true, "ALL");
     }
     return outErrs;
@@ -2996,7 +3015,7 @@ def check_whitespace_tier_consistency(
         errs.append("WHITESPACE_HYBRID1_BLOCK_ORDER_BROKEN: Active Tier 1-3, Parked Tier 4, Companion, Benchmarks, Dropped must stay strictly partitioned")
 
     if html_text:
-        for req_ui in ('id="p-ws"', "Sort: Clinical &amp; Patent Whitespace"):
+        for req_ui in ('id="p-ws"', "Sort: Clinical &amp; Patent Whitespace", 'data-open-ws="OPEN_WHITESPACE"'):
             if req_ui not in html_text:
                 errs.append(f"WHITESPACE_UI_ANCHOR_MISSING[{lbl}]: missing {req_ui!r}")
         data_port = _extract_inline_json(html_text, "DATA_PORT")

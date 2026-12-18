@@ -525,6 +525,7 @@ details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 
 @media (min-width: 768px) {
   .md\:block {display:block}
   .md\:flex {display:flex}
+  .md\:table-cell {display:table-cell}
   .md\:hidden {display:none}
   .md\:sticky {position:sticky}
   .md\:top-3 {top:0.75rem}
@@ -722,6 +723,19 @@ details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 
                 <button type="button" data-open-dossier="EALS-037" title="Tier 3 Deep-Dive Monograph (Row #25)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; CELF5 &middot; EALS-037</button>
               </div>
             </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Open Whitespace &middot; Human Genetics (5) <span class="font-normal text-[var(--muted-foreground)]">(Tier 3 Exploratory &middot; 0 Trials / 0 IP)</span></div>
+                <button type="button" data-open-ws="OPEN_WHITESPACE" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer whitespace-nowrap">All 14 Open Whitespace &rarr;</button>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-open-dossier="EALS-015" title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; SCFD1 / G2E3 &middot; EALS-015</button>
+                <button type="button" data-open-dossier="EALS-057" title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; CFAP410 &middot; EALS-057</button>
+                <button type="button" data-open-dossier="EALS-023" title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; YKT6 &middot; EALS-023</button>
+                <button type="button" data-open-dossier="EALS-056" title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; DNAJC7 &middot; EALS-056</button>
+                <button type="button" data-open-dossier="EALS-058" title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; TBK1 &middot; EALS-058</button>
+              </div>
+            </div>
             <div class="cq-pane pt-1.5 border-t border-[var(--card-border)] space-y-1.5">
               <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">WHERE TO GO NEXT</div>
               <div class="cq-2 gap-1.5">
@@ -745,8 +759,8 @@ details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 
                   <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Replication &amp; Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">97 pipelines &amp; 3 PK-PD models</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
-                <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--primary)]">Highest-Value Findings</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">9 assumptions vs. verified evidence</div></div>
+                <button type="button" data-open-ws="OPEN_WHITESPACE" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--primary)]">Open Whitespace (14)</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">0 ALS trials &amp; 0 disclosed IP &middot; sorted by evidence</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
               </div>
@@ -869,7 +883,7 @@ details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 
                   <th scope="col" class="py-2 px-2 font-medium">Program / Gene / Drug</th>
                   <th scope="col" class="py-2 px-1.5 font-medium">Verdict</th>
                   <th scope="col" class="hidden lg:table-cell py-2 px-1.5 font-medium">Tier</th>
-                  <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium">Stage</th>
+                  <th scope="col" class="hidden md:table-cell py-2 px-1.5 font-medium whitespace-nowrap" title="Clinical &amp; Patent Whitespace Band">Whitespace</th>
                   <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium text-right" title="Open Validation Steps">Steps</th>
                   <th scope="col" class="py-2 px-2 font-medium text-right">Report</th>
                 </tr>
@@ -1699,19 +1713,25 @@ function renderPortfolio(){
     const rkPrimary = sortBy==='bio'
       ? `#${r.brk}`
       : (sortBy==='whitespace'
-          ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag} &middot; ${esc(wsShort)}</span>` : `<span>${bandTag}</span>`)
+          ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag}<span class="md:hidden"> &middot; ${esc(wsShort)}</span></span>` : `<span>${bandTag}</span>`)
           : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`));
-    const rkSecondary = sortBy==='whitespace'
-      ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
-      : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
-          ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
-          : '');
+    const rkSecondary = sortBy==='trl'
+      ? `<div class="text-xs font-semibold text-[var(--primary)]">${esc(shortTrl(r.trl))}</div>`
+      : (sortBy==='whitespace'
+          ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
+          : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
+              ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
+              : ''));
     const wsMetaLbl = (typeof WHITESPACE_META !== 'undefined' && WHITESPACE_META[r.ws]) ? WHITESPACE_META[r.ws].label : 'Benchmarks & Excluded';
     const rkTip = sortBy==='whitespace'
       ? `Whitespace band: ${wsMetaLbl} · Hybrid-1 deterministic position ${r.wrk}/${DATA_PORT.length} (active discovery Tier 2-3 before Tier 4 Parked Watchlist; evidence-first ties) · Evidence #${r.brk}`
-      : (topTier
-          ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
-          : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`);
+      : (sortBy==='trl'
+          ? `Development stage: ${humanizeEnum(r.trl)} · Priority #${r.rk} · Evidence #${r.brk} · ${wsMetaLbl}`
+          : (topTier
+              ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
+              : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`));
+    const wsCell = (typeof whitespaceBadge === 'function' && whitespaceBadge(r.ws, true))
+      || '<span class="font-mono text-xs text-[var(--muted-foreground)]">N/A</span>';
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
     const matchedSub = q ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mSub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(q))).map(sn => sn.gene) : [];
     const subCnt = DATA_SUB.filter(sn => sn.par === r.id).length;
@@ -1727,7 +1747,7 @@ function renderPortfolio(){
       <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))}</div></td>
       <td class="py-2 px-1.5">${decBadge(r.dec, r.id, r.epi)}</td>
       <td class="hidden lg:table-cell py-2 px-1.5 text-xs whitespace-nowrap">${esc(shortTier(r.tier))}</td>
-      <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs whitespace-nowrap">${esc(shortTrl(r.trl))}</td>
+      <td class="hidden md:table-cell py-2 px-1.5 whitespace-nowrap">${wsCell}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono tabular-nums text-right">${r.hcnt}</td>
       <td class="py-2 px-2 text-right whitespace-nowrap">${dosBtn}</td>
     </tr>`;
@@ -1958,6 +1978,27 @@ function quickFilter(mode){
   else if(nextMode==='EXPL') document.getElementById('p-dec').value='KEEP_EXPLORATORY_UNPROVEN';
   else if(nextMode==='BENCH') document.getElementById('p-dec').value='RECLASSIFY_BENCHMARK_OR_BIOMARKER';
   else if(nextMode==='DROP') document.getElementById('p-dec').value='DROP';
+  if(!wasPortfolio){
+    pendingScrollId = 'p-filter-bar';
+    switchTab('portfolio', 'push');
+  } else {
+    renderPortfolio();
+    commitHistory('replace');
+  }
+}
+function openWhitespaceQueue(band='OPEN_WHITESPACE'){
+  const wasPortfolio = (activeTab === 'portfolio');
+  resetPortfolioFilters(false, '');
+  const targetBand = band || 'ALL';
+  const wsEl = document.getElementById('p-ws');
+  if(wsEl) wsEl.value = targetBand;
+  const sortEl = document.getElementById('p-sort');
+  if(sortEl) sortEl.value = 'whitespace';
+  const matching = DATA_PORT.filter(r => targetBand === 'ALL' || r.ws === targetBand).sort((a, b) => a.wrk - b.wrk);
+  if(matching.length && !matching.some(r => r.id === selectedId)){
+    selectedId = matching[0].id;
+    dossierId = selectedId;
+  }
   if(!wasPortfolio){
     pendingScrollId = 'p-filter-bar';
     switchTab('portfolio', 'push');
@@ -3024,33 +3065,38 @@ const WHITESPACE_META = {
   OPEN_WHITESPACE: {
     short: 'Open',
     label: 'Open Whitespace',
+    tbl: 'Open Whitespace',
     cls: 'text-[var(--success)] border-[var(--success)]',
     tip: '0 clinical trials on target in any disease and 0 disclosed patent or preclinical drug preemption'
   },
   PRECLINICAL_IP_OR_NON_ALS_PRECEDENT: {
-    short: 'Preclin IP',
+    short: 'Non-ALS / IP',
     label: 'Preclinical IP / Non-ALS',
+    tbl: 'Non-ALS / IP',
     cls: 'text-[var(--primary)] border-[var(--primary)]',
     tip: '0 ALS clinical trials on target, with disclosed preclinical patent/ASO prior art or non-ALS clinical precedent'
   },
   NEW_MODALITY_ON_CLINICAL_TARGET: {
     short: 'New Mod',
     label: 'New Modality',
+    tbl: 'New Modality',
     cls: 'text-[var(--warning)] border-[var(--warning)]',
     tip: 'Clinical activity exists on target in another modality or route, with 0 clinical trials in this modality'
   },
   ACTIVE_CLINICAL_OR_REPURPOSED: {
     short: 'Clinical',
     label: 'Clinical Active',
+    tbl: 'Clinical Active',
     cls: 'text-[var(--muted-foreground)] border-[var(--border)]',
     tip: 'Active or prior human ALS clinical trials on the same target and modality, or clinical repurposing'
   }
 };
 function shortWhitespace(ws){ return (WHITESPACE_META[ws] && WHITESPACE_META[ws].short) || ''; }
-function whitespaceBadge(ws){
+function whitespaceBadge(ws, compact=false){
   const m = WHITESPACE_META[ws];
   if(!m) return '';
-  return `<span class="inline-block px-1.5 py-0.5 rounded font-mono font-semibold border ${m.cls} text-xs whitespace-nowrap" title="${esc(m.tip)}">${esc(m.label)}</span>`;
+  const txt = compact ? (m.tbl || m.label) : m.label;
+  return `<span class="inline-block px-1.5 py-0.5 rounded font-mono font-semibold border ${m.cls} text-xs whitespace-nowrap" title="${esc(m.tip)}">${esc(txt)}</span>`;
 }
 
 const ENUM_LABELS = {
@@ -7840,6 +7886,12 @@ document.addEventListener('click', e => {
       const nf = document.querySelector('[data-home-contrast-toggle="' + prevIdx + '"]');
       if(nf && nf.focus) nf.focus();
     }
+    return;
+  }
+  const owsBtn = tgt.closest('[data-open-ws]');
+  if(owsBtn){
+    e.preventDefault();
+    openWhitespaceQueue(owsBtn.getAttribute('data-open-ws') || 'OPEN_WHITESPACE');
     return;
   }
   const hcBtn = tgt.closest('[data-home-contrasts]');

@@ -103,6 +103,15 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
 __HOME_MONO_PILLS__
               </div>
             </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Open Whitespace &middot; Human Genetics (__N_WS_OPEN_GEN__) <span class="font-normal text-[var(--muted-foreground)]">(Tier 3 Exploratory &middot; 0 Trials / 0 IP)</span></div>
+                <button type="button" data-open-ws="OPEN_WHITESPACE" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer whitespace-nowrap">All __N_WS_OPEN__ Open Whitespace &rarr;</button>
+              </div>
+              <div class="flex flex-wrap gap-1">
+__HOME_WS_OPEN_PILLS__
+              </div>
+            </div>
             <div class="cq-pane pt-1.5 border-t border-[var(--card-border)] space-y-1.5">
               <div class="font-mono font-semibold text-xs text-[var(--muted-foreground)]">WHERE TO GO NEXT</div>
               <div class="cq-2 gap-1.5">
@@ -126,8 +135,8 @@ __HOME_MONO_PILLS__
                   <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Replication &amp; Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">__N_PIPELINES__ pipelines &amp; 3 PK-PD models</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
-                <button type="button" data-home-contrasts="1" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--primary)]">Highest-Value Findings</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">9 assumptions vs. verified evidence</div></div>
+                <button type="button" data-open-ws="OPEN_WHITESPACE" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--primary)]">Open Whitespace (__N_WS_OPEN__)</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">0 ALS trials &amp; 0 disclosed IP &middot; sorted by evidence</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
               </div>
@@ -250,7 +259,7 @@ __HOME_MONO_PILLS__
                   <th scope="col" class="py-2 px-2 font-medium">Program / Gene / Drug</th>
                   <th scope="col" class="py-2 px-1.5 font-medium">Verdict</th>
                   <th scope="col" class="hidden lg:table-cell py-2 px-1.5 font-medium">Tier</th>
-                  <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium">Stage</th>
+                  <th scope="col" class="hidden md:table-cell py-2 px-1.5 font-medium whitespace-nowrap" title="Clinical &amp; Patent Whitespace Band">Whitespace</th>
                   <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium text-right" title="Open Validation Steps">Steps</th>
                   <th scope="col" class="py-2 px-2 font-medium text-right">Report</th>
                 </tr>
@@ -632,8 +641,14 @@ def render_explorer_html_shell(
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
     from _living_updates_display import UPDATES_DISPLAY
-    from _phase4_helpers import resolve_whitespace_tier
+    from _phase4_helpers import (
+        EVIDENCE_BASIS_ORDER,
+        TIER_ORDER,
+        resolve_whitespace_tier,
+        whitespace_novelty_sort_key,
+    )
     from _public_taxonomy import EVIDENCE_COHORT_BY_EALS, MONOGRAPH_SHORT_LABELS, resolve_cis_mechanism
+    from carbon_als.accessions import PRIMARY_SYMBOL_AND_ALIASES
 
     n_upd_chg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "PORTFOLIO_CHANGE")
     n_upd_reg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "REGISTRY_GATE")
@@ -739,6 +754,27 @@ def render_explorer_html_shell(
         if n_t1 == 0
         else f"Tier 1+2 Validation Leads ({n_t12}) &amp; Tier 3 Deep-Dive Monographs ({len(t3_deep)})"
     )
+    ws_open_gen_rows = sorted(
+        [
+            {**r, "whitespace_tier": resolve_whitespace_tier(r)}
+            for r in ordered
+            if TIER_ORDER[r["scientific_actionability_tier"]] <= 3
+            and resolve_whitespace_tier(r) == "OPEN_WHITESPACE"
+            and EVIDENCE_BASIS_ORDER.get(r["primary_evidence_basis"], 99) == 1
+        ],
+        key=whitespace_novelty_sort_key,
+    )
+    ws_open_pills: list[str] = []
+    for r in ws_open_gen_rows:
+        aid = r["accession_id"]
+        pid = r["portfolio_id"]
+        lbl = PRIMARY_SYMBOL_AND_ALIASES.get(pid, (r["gene_or_drug"].split()[0], []))[0]
+        ws_open_pills.append(
+            f'                <button type="button" data-open-dossier="{aid}" '
+            f'title="Tier 3 Exploratory Open Whitespace (0 clinical trials / 0 disclosed IP; human genetics + CNS pathology)" '
+            f'class="px-1.5 py-0.5 rounded border border-dashed border-[var(--border)] hover:border-[var(--primary)] '
+            f'font-mono text-xs text-[var(--link)] cursor-pointer">T3 &middot; {lbl} &middot; {aid}</button>'
+        )
     tr_list = trials_rows or []
     intl_list = intl_trials or []
     tr_active_st = {"RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION", "AVAILABLE"}
@@ -851,6 +887,8 @@ def render_explorer_html_shell(
         "__TIER12_OPT_LABEL__": f"Tier 2 Leads ({n_t1} T1 + {n_t2} T2)" if n_t1 == 0 else f"Tier 1 + Tier 2 Leads ({n_t12})",
         "__HOME_MONO_HEADER__": home_hdr,
         "__HOME_MONO_PILLS__": "\n".join(pills),
+        "__N_WS_OPEN_GEN__": str(len(ws_open_gen_rows)),
+        "__HOME_WS_OPEN_PILLS__": "\n".join(ws_open_pills),
         "__RK_KCNQ2__": rk_by_acc["EALS-006"],
         "__MOBILE_PREV_ID__": ordered[-1]["accession_id"],
         "__MOBILE_NEXT_ID__": ordered[1]["accession_id"],

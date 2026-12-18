@@ -523,6 +523,7 @@ details:is(.audit-drawer, .r5-audit):not([open])::details-content { block-size: 
 @media (min-width: 768px) {
   .md\:block {display:block}
   .md\:flex {display:flex}
+  .md\:table-cell {display:table-cell}
   .md\:hidden {display:none}
   .md\:sticky {position:sticky}
   .md\:top-3 {top:0.75rem}
@@ -1721,33 +1722,38 @@ const WHITESPACE_META = {
   OPEN_WHITESPACE: {
     short: 'Open',
     label: 'Open Whitespace',
+    tbl: 'Open Whitespace',
     cls: 'text-[var(--success)] border-[var(--success)]',
     tip: '0 clinical trials on target in any disease and 0 disclosed patent or preclinical drug preemption'
   },
   PRECLINICAL_IP_OR_NON_ALS_PRECEDENT: {
-    short: 'Preclin IP',
+    short: 'Non-ALS / IP',
     label: 'Preclinical IP / Non-ALS',
+    tbl: 'Non-ALS / IP',
     cls: 'text-[var(--primary)] border-[var(--primary)]',
     tip: '0 ALS clinical trials on target, with disclosed preclinical patent/ASO prior art or non-ALS clinical precedent'
   },
   NEW_MODALITY_ON_CLINICAL_TARGET: {
     short: 'New Mod',
     label: 'New Modality',
+    tbl: 'New Modality',
     cls: 'text-[var(--warning)] border-[var(--warning)]',
     tip: 'Clinical activity exists on target in another modality or route, with 0 clinical trials in this modality'
   },
   ACTIVE_CLINICAL_OR_REPURPOSED: {
     short: 'Clinical',
     label: 'Clinical Active',
+    tbl: 'Clinical Active',
     cls: 'text-[var(--muted-foreground)] border-[var(--border)]',
     tip: 'Active or prior human ALS clinical trials on the same target and modality, or clinical repurposing'
   }
 };
 function shortWhitespace(ws){ return (WHITESPACE_META[ws] && WHITESPACE_META[ws].short) || ''; }
-function whitespaceBadge(ws){
+function whitespaceBadge(ws, compact=false){
   const m = WHITESPACE_META[ws];
   if(!m) return '';
-  return `<span class="inline-block px-1.5 py-0.5 rounded font-mono font-semibold border ${m.cls} text-xs whitespace-nowrap" title="${esc(m.tip)}">${esc(m.label)}</span>`;
+  const txt = compact ? (m.tbl || m.label) : m.label;
+  return `<span class="inline-block px-1.5 py-0.5 rounded font-mono font-semibold border ${m.cls} text-xs whitespace-nowrap" title="${esc(m.tip)}">${esc(txt)}</span>`;
 }
 
 const ENUM_LABELS = {

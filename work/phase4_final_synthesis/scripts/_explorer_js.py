@@ -451,19 +451,25 @@ function renderPortfolio(){
     const rkPrimary = sortBy==='bio'
       ? `#${r.brk}`
       : (sortBy==='whitespace'
-          ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag} &middot; ${esc(wsShort)}</span>` : `<span>${bandTag}</span>`)
+          ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag}<span class="md:hidden"> &middot; ${esc(wsShort)}</span></span>` : `<span>${bandTag}</span>`)
           : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`));
-    const rkSecondary = sortBy==='whitespace'
-      ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
-      : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
-          ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
-          : '');
+    const rkSecondary = sortBy==='trl'
+      ? `<div class="text-xs font-semibold text-[var(--primary)]">${esc(shortTrl(r.trl))}</div>`
+      : (sortBy==='whitespace'
+          ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
+          : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
+              ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
+              : ''));
     const wsMetaLbl = (typeof WHITESPACE_META !== 'undefined' && WHITESPACE_META[r.ws]) ? WHITESPACE_META[r.ws].label : 'Benchmarks & Excluded';
     const rkTip = sortBy==='whitespace'
       ? `Whitespace band: ${wsMetaLbl} · Hybrid-1 deterministic position ${r.wrk}/${DATA_PORT.length} (active discovery Tier 2-3 before Tier 4 Parked Watchlist; evidence-first ties) · Evidence #${r.brk}`
-      : (topTier
-          ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
-          : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`);
+      : (sortBy==='trl'
+          ? `Development stage: ${humanizeEnum(r.trl)} · Priority #${r.rk} · Evidence #${r.brk} · ${wsMetaLbl}`
+          : (topTier
+              ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
+              : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`));
+    const wsCell = (typeof whitespaceBadge === 'function' && whitespaceBadge(r.ws, true))
+      || '<span class="font-mono text-xs text-[var(--muted-foreground)]">N/A</span>';
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
     const matchedSub = q ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mSub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(q))).map(sn => sn.gene) : [];
     const subCnt = DATA_SUB.filter(sn => sn.par === r.id).length;
@@ -479,7 +485,7 @@ function renderPortfolio(){
       <td class="py-2 px-2"><div class="flex flex-wrap items-center gap-1"><strong class="font-bold text-[var(--foreground)]">${esc(r.name)}</strong>${metaChips}</div><div class="text-[var(--muted-foreground)] text-xs">${esc(humanizeEnum(r.sub))}</div></td>
       <td class="py-2 px-1.5">${decBadge(r.dec, r.id, r.epi)}</td>
       <td class="hidden lg:table-cell py-2 px-1.5 text-xs whitespace-nowrap">${esc(shortTier(r.tier))}</td>
-      <td class="hidden sm:table-cell py-2 px-1.5 font-mono text-xs whitespace-nowrap">${esc(shortTrl(r.trl))}</td>
+      <td class="hidden md:table-cell py-2 px-1.5 whitespace-nowrap">${wsCell}</td>
       <td class="hidden sm:table-cell py-2 px-1.5 font-mono tabular-nums text-right">${r.hcnt}</td>
       <td class="py-2 px-2 text-right whitespace-nowrap">${dosBtn}</td>
     </tr>`;
@@ -710,6 +716,27 @@ function quickFilter(mode){
   else if(nextMode==='EXPL') document.getElementById('p-dec').value='KEEP_EXPLORATORY_UNPROVEN';
   else if(nextMode==='BENCH') document.getElementById('p-dec').value='RECLASSIFY_BENCHMARK_OR_BIOMARKER';
   else if(nextMode==='DROP') document.getElementById('p-dec').value='DROP';
+  if(!wasPortfolio){
+    pendingScrollId = 'p-filter-bar';
+    switchTab('portfolio', 'push');
+  } else {
+    renderPortfolio();
+    commitHistory('replace');
+  }
+}
+function openWhitespaceQueue(band='OPEN_WHITESPACE'){
+  const wasPortfolio = (activeTab === 'portfolio');
+  resetPortfolioFilters(false, '');
+  const targetBand = band || 'ALL';
+  const wsEl = document.getElementById('p-ws');
+  if(wsEl) wsEl.value = targetBand;
+  const sortEl = document.getElementById('p-sort');
+  if(sortEl) sortEl.value = 'whitespace';
+  const matching = DATA_PORT.filter(r => targetBand === 'ALL' || r.ws === targetBand).sort((a, b) => a.wrk - b.wrk);
+  if(matching.length && !matching.some(r => r.id === selectedId)){
+    selectedId = matching[0].id;
+    dossierId = selectedId;
+  }
   if(!wasPortfolio){
     pendingScrollId = 'p-filter-bar';
     switchTab('portfolio', 'push');
@@ -1509,6 +1536,12 @@ document.addEventListener('click', e => {
       const nf = document.querySelector('[data-home-contrast-toggle="' + prevIdx + '"]');
       if(nf && nf.focus) nf.focus();
     }
+    return;
+  }
+  const owsBtn = tgt.closest('[data-open-ws]');
+  if(owsBtn){
+    e.preventDefault();
+    openWhitespaceQueue(owsBtn.getAttribute('data-open-ws') || 'OPEN_WHITESPACE');
     return;
   }
   const hcBtn = tgt.closest('[data-home-contrasts]');
