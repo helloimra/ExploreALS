@@ -1,0 +1,599 @@
+{
+  "_meta": {
+    "script": "45b_v2151_csf_proteomics_survivorship_and_safety_eval.py",
+    "generated_utc": "2026-12-18T14:49:07Z",
+    "controls_passed": true,
+    "strict_rfc8259": true
+  },
+  "analysis_run_id": "RUN-P4-044",
+  "release_tag": "v2.15.1",
+  "generated_utc": "2026-12-18T14:49:07Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "non_empirical_controls": {
+    "sanitization_selftest_passed": true,
+    "lf_only_locks": true,
+    "synthetic_depth_cpm_scaling_ok": true,
+    "synthetic_fisher_enrichment_ok": true
+  },
+  "published_benchmarks": {
+    "gencode_gucy1a2_over_gucy1a1_span_ge_4p8": true,
+    "yadav_prkg1_cpm_shrinks_below_4x_and_osn_gt_ast": true,
+    "yadav_pde9a_cpm_shrinks_below_3p5x": true,
+    "pxd063188_inner_mito_detachment_or_gt_15": true,
+    "pxd063188_ykt6_nuc_washout_cyto_flat": true,
+    "trautwig_il6st_dia_sig_vs_tmt_null_and_pcsk9_null": true,
+    "edinburgh_microglia_il6r_il6st_down": true,
+    "citation_lock_v2151_complete": true
+  },
+  "datasets_verified_sha256": {
+    "DS_GENCODE_V46_COMP_GTF": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "DS_PXD063188_NUCCYTO": "a62cb2aa73146c2af192b124acee9c1060913c872c3e378b4368c70ee831e875",
+    "DS045_TRAUT": "e2ec5fc1f6415fc3147fb391d171611fb53a49ee410c66ea762eecf20c62f586",
+    "DS_EDIN_PB": "e002a96ec039fc318e51b26617a6703ae18dcc937c921411d904a2360e769650",
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00"
+  },
+  "citation_lock_summary": {
+    "schema_version": "2.15.1",
+    "n_pmids": 1214,
+    "n_dois": 1086,
+    "n_ncts": 295,
+    "v2151_new_pmids_verified": 7,
+    "v2151_new_ncts_verified": 8,
+    "gnomad_v411_total_genes": 94
+  },
+  "gencode_v46_spans": {
+    "genes": {
+      "GUCY1A1": {
+        "chrom": "chr4",
+        "start": 155666726,
+        "end": 155737059,
+        "strand": "+",
+        "span_bp": 70334
+      },
+      "GBA2": {
+        "chrom": "chr9",
+        "start": 35736866,
+        "end": 35749228,
+        "strand": "-",
+        "span_bp": 12363
+      },
+      "UGCG": {
+        "chrom": "chr9",
+        "start": 111896814,
+        "end": 111935369,
+        "strand": "+",
+        "span_bp": 38556
+      },
+      "PRKG1": {
+        "chrom": "chr10",
+        "start": 50990888,
+        "end": 52298423,
+        "strand": "+",
+        "span_bp": 1307536
+      },
+      "GUCY1A2": {
+        "chrom": "chr11",
+        "start": 106674019,
+        "end": 107018476,
+        "strand": "-",
+        "span_bp": 344458
+      },
+      "PDE9A": {
+        "chrom": "chr21",
+        "start": 42653621,
+        "end": 42775509,
+        "strand": "+",
+        "span_bp": 121889
+      }
+    },
+    "gucy1a2_over_gucy1a1_ratio": 4.897
+  },
+  "yadav_2023_cpm_and_survivorship": {
+    "n_nuclei_total": 55289,
+    "n_lineages": 12,
+    "n_motoneurons": 1331,
+    "n_alpha_mn": 464,
+    "n_visceral_mn": 52,
+    "n_gamma_mn": 211,
+    "mean_umi_per_nuc": {
+      "Motoneurons": 2069.0,
+      "Astrcytes": 5566.1,
+      "Endothelial": 6732.0,
+      "Other_Spinal_Neurons": 19251.1
+    },
+    "erratum_v2124_corrections": {
+      "gucy1a2_over_gucy1a1_mn_raw_umi": 5.15,
+      "prkg1_ast_over_mn_raw_umi": 9.883,
+      "prkg1_ast_over_mn_cpm": 3.674,
+      "prkg1_cpm": {
+        "Other_Spinal_Neurons": 1226.9,
+        "Astrcytes": 1196.65,
+        "Motoneurons": 325.73
+      },
+      "pde9a_end_over_mn_raw_umi": 10.395,
+      "pde9a_end_over_mn_cpm": 3.195,
+      "pde9a_cpm": {
+        "Endothelial": 71.93,
+        "Other_Spinal_Neurons": 58.45,
+        "Astrcytes": 54.88,
+        "Motoneurons": 22.51
+      }
+    },
+    "bax_over_bak1_cpm_all_mn": 5.2,
+    "bax_over_bak1_cpm_alpha_mn": 5.667,
+    "alpha_mn_share_from_donors_3_4_pct": 84.1,
+    "visceral_mn_share_from_donors_1_5_pct": 61.5,
+    "alpha_vs_visceral_portfolio_map": {
+      "UNC13A": {
+        "alpha_cpm": 33.791,
+        "visceral_cpm": 143.4,
+        "log2fc_visceral_over_alpha": 2.053
+      },
+      "PTPRT": {
+        "alpha_cpm": 18.53,
+        "visceral_cpm": 204.585,
+        "log2fc_visceral_over_alpha": 3.396
+      },
+      "DLGAP1": {
+        "alpha_cpm": 122.082,
+        "visceral_cpm": 1147.203,
+        "log2fc_visceral_over_alpha": 3.222
+      },
+      "CELF5": {
+        "alpha_cpm": 16.35,
+        "visceral_cpm": 133.84,
+        "log2fc_visceral_over_alpha": 2.958
+      },
+      "DPP6": {
+        "alpha_cpm": 343.356,
+        "visceral_cpm": 1451.212,
+        "log2fc_visceral_over_alpha": 2.076
+      },
+      "DPP10": {
+        "alpha_cpm": 445.818,
+        "visceral_cpm": 1917.742,
+        "log2fc_visceral_over_alpha": 2.102
+      },
+      "KCNMA1": {
+        "alpha_cpm": 206.014,
+        "visceral_cpm": 697.882,
+        "log2fc_visceral_over_alpha": 1.755
+      },
+      "INSR": {
+        "alpha_cpm": 67.581,
+        "visceral_cpm": 208.409,
+        "log2fc_visceral_over_alpha": 1.61
+      },
+      "ACTL6B": {
+        "alpha_cpm": 23.98,
+        "visceral_cpm": 57.36,
+        "log2fc_visceral_over_alpha": 1.224
+      },
+      "STMN2": {
+        "alpha_cpm": 3733.32,
+        "visceral_cpm": 510.506,
+        "log2fc_visceral_over_alpha": -2.868
+      },
+      "YKT6": {
+        "alpha_cpm": 83.932,
+        "visceral_cpm": 13.384,
+        "log2fc_visceral_over_alpha": -2.562
+      },
+      "PRUNE2": {
+        "alpha_cpm": 1802.894,
+        "visceral_cpm": 397.697,
+        "log2fc_visceral_over_alpha": -2.178
+      },
+      "DNAJB2": {
+        "alpha_cpm": 148.243,
+        "visceral_cpm": 32.504,
+        "log2fc_visceral_over_alpha": -2.155
+      },
+      "DNAJC7": {
+        "alpha_cpm": 207.104,
+        "visceral_cpm": 74.568,
+        "log2fc_visceral_over_alpha": -1.461
+      },
+      "BAX": {
+        "alpha_cpm": 18.53,
+        "visceral_cpm": 24.856,
+        "log2fc_visceral_over_alpha": 0.405
+      },
+      "BAK1": {
+        "alpha_cpm": 3.27,
+        "visceral_cpm": 7.648,
+        "log2fc_visceral_over_alpha": 1.018
+      }
+    }
+  },
+  "pxd063188_fractionation_firewall": {
+    "n_shared_quantified": 3293,
+    "inner_mito_ndown_cup_strict_0p5": {
+      "mito_hit": 10,
+      "ndown_cup_total": 16,
+      "mito_pct": 62.5,
+      "bg_mito": 202,
+      "bg_non_mito": 3075,
+      "odds_ratio": 25.37,
+      "fisher_p": 5.668e-09
+    },
+    "key_targets_and_confounders": {
+      "DNAJC7": {
+        "cyto_log2fc": 2.5138,
+        "cyto_p": 0.004324,
+        "nuc_log2fc": 0.0822,
+        "nuc_p": 0.5139
+      },
+      "YKT6": {
+        "cyto_log2fc": -0.0245,
+        "cyto_p": 0.8522,
+        "nuc_log2fc": -1.001,
+        "nuc_p": 0.002357
+      },
+      "TYMS": {
+        "cyto_log2fc": 4.2769,
+        "cyto_p": 0.001769,
+        "nuc_log2fc": null,
+        "nuc_p": null
+      },
+      "MKI67": {
+        "cyto_log2fc": null,
+        "cyto_p": null,
+        "nuc_log2fc": 3.3599,
+        "nuc_p": 0.0006865
+      },
+      "TOP2A": {
+        "cyto_log2fc": null,
+        "cyto_p": null,
+        "nuc_log2fc": 2.8717,
+        "nuc_p": 4.312e-05
+      },
+      "CDK1": {
+        "cyto_log2fc": 2.5784,
+        "cyto_p": 0.0005628,
+        "nuc_log2fc": 2.6797,
+        "nuc_p": 0.0004179
+      },
+      "SYP": {
+        "cyto_log2fc": -1.4256,
+        "cyto_p": 5.673e-05,
+        "nuc_log2fc": -0.3653,
+        "nuc_p": 0.04281
+      }
+    }
+  },
+  "trautwig_2025_csf_checks": {
+    "TMT_S6": {
+      "IL6R": {
+        "raw_id": "IL6R|P08887",
+        "F": 1.2751,
+        "p_omnibus": 0.2811,
+        "sALS_diff": null,
+        "sALS_p": null,
+        "C9_vs_C9Asym_diff": null,
+        "C9_vs_C9Asym_p": null
+      },
+      "IL6ST": {
+        "raw_id": "IL6ST|P40189",
+        "F": 2.0576,
+        "p_omnibus": 0.07752,
+        "sALS_diff": null,
+        "sALS_p": null,
+        "C9_vs_C9Asym_diff": null,
+        "C9_vs_C9Asym_p": null
+      },
+      "PCSK9": {
+        "raw_id": "PCSK9|Q8NBP7",
+        "F": 1.6386,
+        "p_omnibus": 0.1573,
+        "sALS_diff": null,
+        "sALS_p": null,
+        "C9_vs_C9Asym_diff": null,
+        "C9_vs_C9Asym_p": null
+      }
+    },
+    "DIA_S8": {
+      "IL6R": {
+        "raw_id": "IL6R|P08887",
+        "F": 7.7591,
+        "p_omnibus": 8.287e-07,
+        "sALS_diff": -0.0482,
+        "sALS_p": 0.5036,
+        "C9_vs_C9Asym_diff": 0.2645,
+        "C9_vs_C9Asym_p": 0.000818
+      },
+      "IL6ST": {
+        "raw_id": "IL6ST|P40189",
+        "F": 4.8696,
+        "p_omnibus": 0.0002851,
+        "sALS_diff": -0.1001,
+        "sALS_p": 0.03622,
+        "C9_vs_C9Asym_diff": -0.2332,
+        "C9_vs_C9Asym_p": 0.0001127
+      },
+      "PCSK9": {
+        "raw_id": "PCSK9|Q8NBP7",
+        "F": 2.8352,
+        "p_omnibus": 0.01643,
+        "sALS_diff": -0.0491,
+        "sALS_p": 0.3724,
+        "C9_vs_C9Asym_diff": -0.2087,
+        "C9_vs_C9Asym_p": 0.003656
+      }
+    }
+  },
+  "edinburgh_microglia_il6_checks": {
+    "IL6R": {
+      "log2fc": -0.6597,
+      "p": 0.0002126,
+      "p_mwu": 0.002345,
+      "n_case": 26,
+      "n_ctrl": 7
+    },
+    "IL6ST": {
+      "log2fc": -0.5663,
+      "p": 0.001108,
+      "p_mwu": 0.008951,
+      "n_case": 26,
+      "n_ctrl": 7
+    },
+    "P2RY12": {
+      "log2fc": -0.9081,
+      "p": 0.0002864,
+      "p_mwu": 0.002345,
+      "n_case": 26,
+      "n_ctrl": 7
+    },
+    "TMEM119": {
+      "log2fc": -0.6181,
+      "p": 0.06787,
+      "p_mwu": 0.09035,
+      "n_case": 26,
+      "n_ctrl": 7
+    }
+  },
+  "gnomad_v41_tsv_vs_v411_live": {
+    "AR": {
+      "tsv_v410_loeuf": null,
+      "live_v411_loeuf": 0.2679
+    },
+    "NR3C1": {
+      "tsv_v410_loeuf": 0.294,
+      "live_v411_loeuf": 0.2956
+    },
+    "HDAC6": {
+      "tsv_v410_loeuf": null,
+      "live_v411_loeuf": 0.1183
+    },
+    "BTK": {
+      "tsv_v410_loeuf": null,
+      "live_v411_loeuf": 0.1831
+    },
+    "IL6ST": {
+      "tsv_v410_loeuf": 0.372,
+      "live_v411_loeuf": 0.3697
+    },
+    "ADAM17": {
+      "tsv_v410_loeuf": 0.565,
+      "live_v411_loeuf": 0.5267
+    },
+    "IL6R": {
+      "tsv_v410_loeuf": 0.965,
+      "live_v411_loeuf": 1.0306
+    },
+    "UGCG": {
+      "tsv_v410_loeuf": 0.36,
+      "live_v411_loeuf": 0.3425
+    },
+    "GBA2": {
+      "tsv_v410_loeuf": 0.773,
+      "live_v411_loeuf": 0.8438
+    },
+    "SIRT3": {
+      "tsv_v410_loeuf": 1.173,
+      "live_v411_loeuf": 1.0784
+    },
+    "SIRT1": {
+      "tsv_v410_loeuf": 0.527,
+      "live_v411_loeuf": 0.497
+    }
+  },
+  "external_audited_primary_receipts": {
+    "gtex_and_riboseq_erratum_receipts": {
+      "gtex_v10_spinal_cord_gucy1a1_tpm": 2.86,
+      "gtex_v10_spinal_cord_gucy1a2_tpm": 1.26,
+      "gtex_v10_aorta_gucy1a1_over_gucy1a2": 20.4,
+      "gtex_v10_spinal_cord_hcn2_tpm": 127.4,
+      "emtab10235_pde9a_ex12_20_riboseq_p": 0.495,
+      "nct04722991_neon_npdr_diff": -0.015,
+      "prkg1_r177q_pmid": "23910461"
+    },
+    "finngen_r12_ar_rs775551027": {
+      "G6_NEUATR_p": 1.34e-16,
+      "G6_NEUATR_OR": 6.08,
+      "G6_SPINAMUSCOTH_p": 2.23e-13,
+      "G6_SPINAMUSCOTH_OR": 9.88,
+      "G6_ALS_p": 4.55e-11,
+      "G6_ALS_OR": 7.23,
+      "hop2026_ar_acat_p": 0.2104,
+      "hop2026_ar_urv_mod_high_or": 0.655,
+      "hop2026_ar_urv_mod_high_p": 0.134,
+      "nct06411912_sbma_n": 54,
+      "nct06411912_sals_n": 0,
+      "nct06411912_sponsor_stat_analyses": "0/14"
+    },
+    "rathore2026_ad_csf_n1104": {
+      "pmid": "43150395",
+      "n_tmt": 1104,
+      "n_somalogic": 433,
+      "CFL1_tmt_coef": 0.0717,
+      "CFL1_tmt_p": 0.000381,
+      "CFL1_tmt_q": 0.00355,
+      "CFL1_somalogic_std_coef": 0.0752,
+      "CFL1_somalogic_p": 0.135,
+      "CFL1_somalogic_q": 0.383,
+      "CHIT1_tmt_q": 6.52e-08,
+      "CHI3L1_tmt_q": 1.45e-11,
+      "CHI3L1_somalogic_coef": -0.023,
+      "GPNMB_tmt_q": 0.0129,
+      "SPP1_tmt_q": 1.81e-12,
+      "NTNG1_tmt_q": 2.9e-05,
+      "DPP6_tmt_p": 0.532,
+      "DPP10_tmt_p": 0.548,
+      "IL6ST_tmt_coef": -0.0187,
+      "IL6ST_tmt_p": 0.132,
+      "IL6ST_tmt_q": 0.307,
+      "IL6ST_somalogic_std_coef": 0.0051,
+      "IL6ST_somalogic_p": 0.92,
+      "dellar_shared_direction": "54/58",
+      "tmt_vs_somalogic_sign_flips": "7/123",
+      "rutledge2024_pd_olink_pmid": "38467937",
+      "rutledge2024_pd_csf_plasma_r": 0.2164,
+      "rutledge2024_pd_csf_st2_DPP6": {
+        "id": "OID01047",
+        "eff": -0.0412,
+        "p": 0.536,
+        "q": 0.996
+      },
+      "rutledge2024_pd_csf_st2_DPP10": {
+        "id": "OID00956",
+        "eff": -0.0975,
+        "p": 0.257,
+        "q": 0.929
+      },
+      "rutledge2024_pd_csf_st8_ppmi_DPP6": {
+        "id": "OID21354",
+        "eff": -0.1995,
+        "p": 0.166,
+        "q": 0.84
+      },
+      "rutledge2024_pd_csf_st8_ppmi_DPP10": {
+        "id": "OID20527",
+        "eff": -0.0974,
+        "p": 0.369,
+        "q": 0.863
+      },
+      "rutledge2024_pd_csf_somascan_st6_DPP10": {
+        "id": "DPP10.7890.68.3",
+        "eff": -0.0009,
+        "p": 0.824,
+        "q": 0.972
+      }
+    },
+    "dellar2025_qc_pool_spans_log2": {
+      "DPP10_span": 2.362,
+      "DPP10_qc_detected": "3/8",
+      "DPP6_span": 1.853,
+      "CFL1_span": 1.645,
+      "PCSK9_q_bh": 0.768,
+      "IL6ST_remedian_p": 0.158,
+      "siglec14_null_polymorphism_present": true,
+      "thompson2020_col29_30_swap_pmid": "32821252",
+      "thompson2020_col29_30_swapped_rows": "1020/1020",
+      "thompson2020_donor_dedup_fdr_hits": "0/1007"
+    },
+    "guise2024_noncircular_gliosis_100mn": {
+      "within_als_r": 0.542,
+      "within_als_p": 5.7e-137,
+      "within_ctl_r": 0.302,
+      "within_ctl_p": 3.4e-39
+    },
+    "ugcg_infilbray_and_gba2_spg46": {
+      "fda_nda": "NDA221144",
+      "fda_effective_date": "2026-11-18",
+      "pooled_unapproved_depression": "28/362 vs 19/340",
+      "pooled_unapproved_suicidality": "4/362 vs 0/340",
+      "terminated_venglustat_trials": [
+        "NCT02906020",
+        "NCT03523728",
+        "NCT04221451"
+      ],
+      "active_not_recruiting_venglustat_trials": [
+        "NCT05206773"
+      ],
+      "ambals_nct": "NCT05959850",
+      "ambals_status_dec2026": "UNKNOWN_NO_POSTED_RESULTS",
+      "wu2026_pmid": "42649293",
+      "pdbs": [
+        "26QI",
+        "26QH",
+        "26QJ"
+      ],
+      "gba2_clinvar_single_gene_plp_spg46": 52,
+      "hop2026_gba2_acat_p": 0.00275,
+      "hop2026_gba2_singleton_high_or": 4.411,
+      "hop2026_gba2_singleton_high_p": 0.000729,
+      "hop2026_gba2_urv_mod_high_or": 1.361,
+      "hop2026_gba2_urv_mod_high_p": 0.0227
+    },
+    "il6r_il6st_and_nopark_boundaries": {
+      "van_rheenen_rs2228145_p": 0.3218,
+      "luminesce_nct": "NCT04963270",
+      "luminesce_pmid": "39862880",
+      "luminesce_wk24_mg_adl_diff": -1.02,
+      "luminesce_wk24_mg_adl_p": 0.012,
+      "luminesce_ole_terminated": true,
+      "pan2026_st5_il6_fdr": 0.00237,
+      "pan2026_st6_csf_il6_fdr": 0.173,
+      "pan2026_st7_ukb_p_range": [
+        0.233,
+        0.821
+      ],
+      "nopark_pmid": "42848371",
+      "nopark_mds_updrs_diff": 2.72,
+      "nopark_mds_updrs_p": 0.02,
+      "nopark_nmss_diff": 4.22,
+      "nopark_nmss_p": 0.009,
+      "nopark_saes": "17/205 vs 29/205",
+      "sirt3_pdbs_native_peptide_allosteric_ternary_count": "0/4",
+      "sirt3_pdbs_audit": {
+        "9KTK": {
+          "pmid": "40454347",
+          "composition": "binary SIRT3 + SKLB-11A (no peptide or NAD+)"
+        },
+        "8V15": {
+          "pmid": null,
+          "composition": "quaternary SIRT3 + fluorogenic p53-AMC + carba-NAD + honokiol"
+        },
+        "8V5U": {
+          "pmid": null,
+          "composition": "ternary SIRT3 + fluorogenic p53-AMC + honokiol"
+        },
+        "8BBK": {
+          "pmid": null,
+          "composition": "protein-complex SIRT3 + AROS fragment (no small molecule)"
+        }
+      }
+    }
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "UPD-2026-12-14-13 erratum: GUCY1A2/GUCY1A1 5.15x Yadav UMI/nucleus ratio reflects a 4.90x GENCODE v46 gene-span bias (344,458 vs 70,334 bp) while live GTEx v10 spinal cord shows GUCY1A1 2.86 > GUCY1A2 1.26 TPM; E-MTAB-10235 catalytic PDE9A Ex12-20 Ribo-seq is null (p=0.4950).",
+      "UPD-2026-12-04-03 upgrade: Hop 2026 ALS exomes are null for AR (ACAT P=0.2104, URV mod+high OR=0.655 P=0.134), and NIDO-361 NCT06411912 enrolled 0 sporadic ALS patients (N=54 SBMA-only, 0/14 sponsor statistical analyses).",
+      "UPD-2026-12-18-01 CSF firewall: DPP6 and DPP10 are AD-null in Rathore 2026 ADNI TMT CSF (N=1,104, PMID:43150395; p=0.532/0.548) and PD-null in Rutledge 2024 Olink CSF (PMID:38467937; discovery p=0.536/0.257, PPMI p=0.166/0.369), while CFL1 SomaLogic in Rathore n=433 is same-direction NS (+0.0752, p=0.135); PCSK9 is null in Trautwig DIA (sALS p=0.372) and QC-fragile in Dellar (q_BH=0.768); Trautwig TMT IL6ST omnibus (p=0.0775), Dellar re-median IL6ST (p=0.158), and Rathore AD IL6ST (TMT p=0.132, SomaLogic p=0.920) are null.",
+      "UPD-2026-12-18-03 clinical boundaries: van Rheenen EUR GWAS rs2228145 (p=0.3218) and prospective Pan 2026 UKB ST7 (IL6/IL6R/IL6ST p=0.233-0.821) are null; ALS tocilizumab NCT02469896 (N=22, p=0.983) is underpowered (UNPROVEN_UNTESTED); LUMINESCE NCT04963270 met modest Wk24 MG-ADL (-1.02, p=0.0120) before sponsor OLE termination; Fabry PERIDOT NCT05206773 (N=122) is ACTIVE_NOT_RECRUITING, NO-ALS NCT04562831 (N=394) is COMPLETED, and AMBALS NCT05959850 is UNKNOWN, all with 0 posted results as of Dec 18, 2026; 0 ALS patients have been dosed with venglustat (UNPROVEN_UNTESTED)."
+    ],
+    "opposite_or_companion_arms": [
+      "UPD-2026-12-18-01: In Rathore 2026 AD CSF (N=1,104 TMT; n=433 SomaLogic), CHI3L1 is strongly elevated by TMT-MS (q=1.45e-11) yet inverts sign on same-cohort SomaLogic (-0.023), part of 7/123 cross-platform sign flips.",
+      "UPD-2026-12-18-02: Yadav 2023 Alpha-vs-Visceral MN survivorship splits Visceral-enriched cryptic-splicing targets (UNC13A +2.05, PTPRT +3.40, DLGAP1 +3.22, CELF5 +2.96, DPP6/10 +2.08/+2.10, KCNMA1 +1.76, INSR +1.61, ACTL6B +1.22; postmortem loss conservative) opposite to Alpha-enriched targets (STMN2 -2.87, YKT6 -2.56, PRUNE2 -2.18, DNAJB2 -2.16, DNAJC7 -1.46).",
+      "UPD-2026-12-18-03: Human GBA2 genetics (52 single-gene ClinVar P/LP variants causing autosomal-recessive SPG46 hereditary spastic paraplegia + Hop 2026 nominal sub-Bonferroni singleton high-impact LoF OR=4.411, P=0.000729, ACAT P=0.00275) directly oppose mouse SOD1 GBA2-inhibition polarity for AMBALS (ambroxol, NCT05959850)."
+    ],
+    "unmeasured_denominators": [
+      "UPD-2026-12-14-13: Adult human spinal MN GC-2 vs GC-1 protein stoichiometry and selective CNS PK remain unmeasured (UNPROVEN_UNTESTED).",
+      "UPD-2026-12-18-01: Living ALS CSF pSer3-CFL1 vs total CFL1 specificity against symptomatic AD and PD mimics, and rs2228145-genotyped longitudinal ALS CSF sgp130/IL-6R phenoconversion kinetics remain unmeasured.",
+      "UPD-2026-12-18-03: Olamkicept (~150 kDa Fc-fusion) has 0 CNS PK measurements and 0 CNS trials (NCT03235752 UC-only); NOPARK (PMID:42848371) enrolled levodopa-treated PD patients rather than ALS (NO-ALS NCT04562831 has no posted results as of Dec 2026)."
+    ],
+    "status_downgrades": [
+      "UPD-2026-12-14-13: Retracted Yadav 5.15x GUCY1A2/GUCY1A1 MN dominance and corrected unnormalized UMI/nuc ratios (PRKG1 9.88x -> 3.67x CPM; PDE9A 10.39x -> 3.20x CPM).",
+      "UPD-2026-12-18-02: Qualified UPD-2026-12-05-05 PXD063188 cytoplasmic-redistribution claims on EALS-056 (DNAJC7 confounded by mitotic/mito surge) and EALS-023 (YKT6 nuclear-pellet washout only, Cyto -0.025 NS).",
+      "UPD-2026-12-18-01: Preventive quarantine on Thompson 2020 CSF EV proteomics (PMID:32821252, col-29/30 UniProt/HGNC header swap) and downgrade of Dellar PCSK9 (QC-fragile q_BH=0.768; Trautwig DIA null p=0.372); zero EALS-001..061 tier or decision changes."
+    ],
+    "confounding_notes": [
+      "DS_GSE190442_YADAV pooled Motoneurons have ~2.7-3.3x fewer total UMIs/nucleus (2,069) than Astrocytes (raw label 'Astrcytes', 5,566) and Endothelial (6,732), inflating raw UMI/nuc cross-lineage ratios; 84.1% of Alpha-MNs originate from Donors 3-4 while 61.5% of Visceral-MNs originate from Donors 1 and 5.",
+      "DS_PXD063188_NUCCYTO suffers severe inner-mitochondrial N-down/C-up pellet detachment (10/16 = 62.5%, OR=25.37, p=5.67e-9) and mitotic progenitor expansion (TYMS +4.28 C, MKI67 +3.36 N, TOP2A +2.87 N, CDK1 +2.68 N) paired with synaptic SYP loss (-1.43 C).",
+      "NOPARK (PMID:42848371) MDS-UPDRS (+2.72, P=0.02) and NMSS (+4.22, P=0.009) worsening occurred on stable PD dopaminergic/levodopa therapy (NNMT methyl-donor / COMT confounding; SAEs lower 17/205 vs 29/205), requiring separation from SARM1 NMN hypotheses on EALS-030/EALS-054."
+    ]
+  }
+}

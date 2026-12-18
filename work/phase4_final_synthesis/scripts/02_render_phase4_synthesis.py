@@ -339,12 +339,15 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.15.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.15.1 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.15.0 computational discriminating-test evaluations across EALS-061 "
+            f"Living Research Log entries, incorporating v2.15.1 living CSF AD specificity, PXD063188/MN survivorship, "
+            f"FDA INFILBRAY/GBA2 SPG46, IL6R/IL6ST, and NOPARK PD separation firewalls plus UPD-2026-12-14-13 and "
+            f"UPD-2026-12-04-03 errata (UPD-2026-12-18-01..03, RUN-P4-044), v2.15.0 computational discriminating-test "
+            f"evaluations across EALS-061 "
             f"INSR (1h SLAM-seq #1/23, 4 clean 18-nt 3'SS windows, PDB 7S0Q PMID:35660159), EALS-060 ACTL6B (FLAM_C Alu "
             f"0/21 18-nt trap, 41-aa tryptic blind spot, Cali 2025 PMID:39275948, 6LTJ/7VDV/9UXC null 3D ClinVar), and "
             f"EALS-059 KCNMA1 (PAS ASO and BMS-204352 headache provocation NCT03887325/NCT05378074/NCT07955857 "

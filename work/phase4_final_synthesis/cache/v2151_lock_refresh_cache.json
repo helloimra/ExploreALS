@@ -1,0 +1,135 @@
+{
+  "PMID:23910461": {
+    "pmid": "23910461",
+    "doi": "10.1016/j.ajhg.2013.06.019",
+    "pmcid": "PMC3738837",
+    "title": "Recurrent gain-of-function mutation in PRKG1 causes thoracic aortic aneurysms and acute aortic dissections.",
+    "first_author": "Guo DC",
+    "senior_author": "Milewicz DM",
+    "journal": "Am J Hum Genet",
+    "pubdate": "2013 Aug 08",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32821252": {
+    "pmid": "32821252",
+    "doi": "10.1186/s12014-020-09294-7",
+    "pmcid": "PMC7433176",
+    "title": "CSF extracellular vesicle proteomics demonstrates altered protein homeostasis in amyotrophic lateral sclerosis.",
+    "first_author": "Thompson AG",
+    "senior_author": "Turner MR",
+    "journal": "Clin Proteomics",
+    "pubdate": "2020",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38467937": {
+    "pmid": "38467937",
+    "doi": "10.1007/s00401-024-02706-0",
+    "pmcid": "PMC10927779",
+    "title": "Comprehensive proteomics of CSF, plasma, and urine identify DDC and other biomarkers of early Parkinson's disease.",
+    "first_author": "Rutledge J",
+    "senior_author": "Poston KL",
+    "journal": "Acta Neuropathol",
+    "pubdate": "2024 Mar 11",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39862880": {
+    "pmid": "39862880",
+    "doi": "10.1016/S1474-4422(24)00514-3",
+    "pmcid": "",
+    "title": "Safety and efficacy of satralizumab in patients with generalised myasthenia gravis (LUMINESCE): a randomised, double-blind, multicentre, placebo-controlled phase 3 trial.",
+    "first_author": "Habib AA",
+    "senior_author": "Murai H",
+    "journal": "Lancet Neurol",
+    "pubdate": "2025 Feb",
+    "publication_types": [
+      "Journal Article",
+      "Clinical Trial, Phase III",
+      "Randomized Controlled Trial",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:40454347": {
+    "pmid": "40454347",
+    "doi": "10.1021/acscentsci.5c00023",
+    "pmcid": "PMC12123458",
+    "title": "Unraveling Small Molecule-Mediated Sirtuin 3 Activation at a Distinct Binding Site for Cardioprotective Therapies.",
+    "first_author": "Zhang D",
+    "senior_author": "Ouyang L",
+    "journal": "ACS Cent Sci",
+    "pubdate": "2025 May 28",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:42649293": {
+    "pmid": "42649293",
+    "doi": "10.1038/s41586-026-10927-4",
+    "pmcid": "",
+    "title": "Primate-specific regulation of the human glycosphingolipid gatekeeper UGCG.",
+    "first_author": "Wu C",
+    "senior_author": "Xu HE",
+    "journal": "Nature",
+    "pubdate": "2026 Sep",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:43150395": {
+    "pmid": "43150395",
+    "doi": "10.1186/s13024-026-00983-9",
+    "pmcid": "PMC13846432",
+    "title": "CSF proteomics and machine learning reveal distinct stages across the Alzheimer's disease continuum.",
+    "first_author": "Rathore S",
+    "senior_author": "Levey AI",
+    "journal": "Mol Neurodegener",
+    "pubdate": "2026 Sep 14",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

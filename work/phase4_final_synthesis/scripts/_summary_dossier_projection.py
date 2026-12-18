@@ -689,7 +689,7 @@ def build_summary_dossiers(
                 "Trial design requires co-primary intersection-union sizing (N=152 total enrolled, 64 completers/arm; "
                 "decoupled NfL-only drops trigger ~96-100% modeled false-go rates, two-look O'Brien-Fleming harm boundary "
                 "z=2.96, CSF NPTX2 classified strictly as exploratory per PMID:40781905) and flags NR/NMN-to-SARM1 "
-                "interaction caution under low NMNAT2 (PMID:39352636; NOPARK Parkinson's MDS-UPDRS +2.72 pts, P=0.02, PMID:42848371). "
+                "interaction caution under low NMNAT2 (PMID:39352636; separating early-PD NOPARK MDS-UPDRS +2.72 P=0.02, NMSS +4.22 P=0.009, lower SAEs 17/205 vs 29/205, PMID:42848371, where stable dopaminergic/levodopa therapy introduces NNMT/COMT methyl-donor confounding distinct from NO-ALS NCT04562831 without posted results as of Dec 2026). "
                 "Fitted dimeric (n=2) MWC constants (L=73 +/- 71, NMN KA=0.51 uM, NAD+ KI=6.6 uM; PMID:43106601) extrapolated without "
                 "octamer refit across 48 modeled parameter regimes yield 0 h paradoxical dwell for T-lock and state-neutral c=1.0 "
                 "(algebraic property of pure 2-state MWC, human washout unmeasured; ~3% n=2 catastrophic 1:1 floor compresses to 0% at n=8) "

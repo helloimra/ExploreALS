@@ -5,8 +5,11 @@ from collections.abc import Iterable
 import json
 import re
 
-_PDB_EXPLICIT_RE = re.compile(r"\bPDB[:\s]+([0-9][A-Za-z0-9]{3})\b")
-_PDB_ID_VALID_RE = re.compile(r"^[0-9][A-Za-z0-9]{3}$")
+_PDB_EXPLICIT_RE = re.compile(
+    r"\bPDBs?(?:[:\s]+|\s*\()([0-9][A-Za-z0-9]{3}(?:(?:/|,\s*)[0-9][A-Za-z0-9]{3})*)"
+)
+_PDB_TOKEN_RE = re.compile(r"[0-9][A-Za-z0-9]{3}")
+_PDB_ID_VALID_RE = re.compile(r"^[0-9](?=.*[A-Za-z])[A-Za-z0-9]{3}$")
 
 BASELINE_BARE_PDB_IDS: tuple[str, ...] = (
     "7DJT", "9TZY", "9TZW", "7ANW", "7NAL", "7CM5", "7CM6", "9UGA", "33GI", "34BH", "9UGJ",
@@ -24,14 +27,15 @@ BASELINE_BARE_PDB_IDS: tuple[str, ...] = (
 
 
 def extract_pdb_ids_from_objects(*objs: object) -> tuple[str, ...]:
-    """Extract sorted unique 4-char RCSB PDB IDs cited as 'PDB XXXX' across arbitrary registry/payload objects."""
+    """Extract sorted unique 4-char RCSB PDB IDs cited as 'PDB XXXX' or slash/comma chains across objects."""
     found: set[str] = set()
     for obj in objs:
         blob = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False, default=str)
         for m in _PDB_EXPLICIT_RE.finditer(blob):
-            pid = m.group(1).upper()
-            if _PDB_ID_VALID_RE.match(pid):
-                found.add(pid)
+            for tok in _PDB_TOKEN_RE.findall(m.group(1)):
+                pid = tok.upper()
+                if _PDB_ID_VALID_RE.match(pid):
+                    found.add(pid)
     return tuple(sorted(found))
 
 

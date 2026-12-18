@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (157 rows, 46 releases).
+"""Clean display projection for Living Research Log entries (160 rows, 47 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.15.1",
+        "dt": "2026-12-18",
+        "scope": "REGISTRY_GATE",
+        "badge": "CSF, MN & Safety · 160 Log",
+        "digest": "Installed three primary-data firewalls and two targeted errata across ExploreALS (0 candidate additions, 0 tier/rank shifts): Rathore 2026 AD CSF and Rutledge 2024 PD CSF calibration across EALS-017/043/044/045 (flagging CFL1 AD elevation q=0.00355 vs AD/PD-null DPP6/DPP10 plus Dellar QC drift), PXD063188 fractionation and Yadav Alpha-vs-Visceral MN survivorship bounds qualifying UPD-2026-12-05-05, adjacent FDA INFILBRAY/GBA2 SPG46, IL6R/IL6ST, and NOPARK PD separation guardrails, plus factual errata on UPD-2026-12-14-13 and UPD-2026-12-04-03.",
+        "summary": "Completed ExploreALS v2.15.1 living-evidence maintenance and primary-data firewall calibration backed by 6 SHA-256-verified core datasets (RUN-P4-044, UPD-2026-12-18-01..03 plus targeted errata on UPD-2026-12-14-13 and UPD-2026-12-04-03; 160 Living Research Log entries across 47 releases; 1,214 PMIDs [+7 net-new], 1,086 DOIs [+7], 295 ClinicalTrials.gov records [+8 net-new, 3 refreshed] / 320 total studies; 94 live gnomAD v4.1.1 genes [+11]; 0 candidate additions, 0 tier/rank shifts, and 0 diffs on frozen historical stage tables across all 61 hypotheses). First, issued factual errata on UPD-2026-12-14-13 (retracting raw Yadav 5.15x GUCY1A2 MN dominance under 4.90x GENCODE v46 span bias and GTEx v10 SC GUCY1A1 2.86 > GUCY1A2 1.26 TPM, normalizing PRKG1 Ast/MN to 3.67x CPM with OSN 1,226.9 > Ast 1,196.7 CPM and PDE9A End/MN to 3.20x CPM, plus E-MTAB-10235 Ribo-seq p=0.4950, PRKG1 R177Q PMID:23910461, and HCN2) and UPD-2026-12-04-03 (upgrading FinnGen R12 AR rs775551027 to live SBMA spillover proof G6_SPINAMUSCOTH OR=9.88 > G6_ALS 7.23, Hop null, NCT06411912 SBMA-only N=54 with OM[0] 1,000x unit bug, and a chrX purifying-selection LOEUF rule). Second, calibrated ExploreALS CSF biomarkers against Rathore 2026 ADNI symptomatic AD CSF (N=1,104 TMT; n=433 SomaLogic; PMID:43150395) and Rutledge 2024 PD Olink CSF (PMID:38467937), proving EALS-045 CFL1 (TMT q=0.00355; SomaLogic NS) and EALS-017/SPP1/NTNG1 are pan-neurodegenerative whereas EALS-043 DPP6 and EALS-044 DPP10 are AD-null (Rathore p=0.532/0.548) and PD-null (Rutledge p=0.536/0.166 and 0.257/0.369) with severe Dellar QC-pool drift (1.85-2.36 log2), alongside 7/123 TMT-vs-SomaLogic flips (CHI3L1 inverts), Rutledge PD CSF-plasma r=0.2164, Dellar/Trautwig PCSK9 downgrade, and preventive Thompson 2020 col-29/30 quarantine (PMID:32821252). Third, qualified UPD-2026-12-05-05 PXD063188 fractionation hits on EALS-056 DNAJC7 (Cyto +2.514) and EALS-023 YKT6 (Nuc -1.001, Cyto -0.025 NS) under inner-mitochondrial detachment (OR=25.37, p=5.67e-9) and mitotic expansion, extended Guise 2024 non-circular within-group gliosis (r=+0.542/+0.302), and mapped Yadav Alpha-vs-Visceral MN survivorship across portfolio targets. Fourth, installed adjacent clinical and genetic safety bounds around EALS-052 (FDA INFILBRAY NDA221144 psychiatric/embryofetal warnings, terminated MOVES-PD/STAGED-PKD/AMETHIST plus active, not recruiting Fabry PERIDOT and GD3 LEAP2MONO, Wu 2026 primate UGCG Tyr196 PDB 26QI/26QH/26QJ PMID:42649293, and human GBA2 SPG46 52 ClinVar P/LP plus nominal sub-Bonferroni Hop 2026 singleton LoF OR=4.41 P=0.000729 inverting mouse GBA2-inhibition polarity on AMBALS NCT05959850), EALS-019/EALS-033 (linked ALS tocilizumab NCT02469896, LUMINESCE NCT04963270 PMID:39862880, IL6ST/ADAM17 constraint, Trautwig ALS DIA CSF sgp130 5-group omnibus p=0.000285 [C9-vs-asym -0.233, sALS -0.100 nominal p=0.0362] vs TMT/Dellar NS, Pan UKB ST7 null, Edinburgh microglia loss, and UC-only olamkicept NCT03235752), and EALS-030/EALS-054 (NOPARK PMID:42848371 PD levodopa/COMT separation plus 0/4 native-peptide small-molecule allosteric ternary SIRT3 PDBs: binary PDB 9KTK PMID:40454347, fluorogenic p53-AMC PDB 8V15/8V5U, protein-complex PDB 8BBK).",
+        "bullets": [
+            "Errata (UPD-2026-12-14-13 & UPD-2026-12-04-03): Retracts raw Yadav 5.15x GUCY1A2 dominance (4.90x span bias; GTEx v10 SC GUCY1A1 > GUCY1A2) and normalizes PRKG1 (3.67x) and PDE9A (3.20x) to CPM; upgrades FinnGen R12 AR rs775551027 to live SBMA spillover proof plus NCT06411912 and the chrX purifying-selection LOEUF rule.",
+            "Living CSF Specificity & QC (UPD-2026-12-18-01): Syncs EALS-017/043/044/045, proving EALS-045 CFL1 (q=0.00355) and EALS-017/SPP1/NTNG1 elevate in Rathore 2026 AD CSF (N=1,104 TMT) while EALS-043 DPP6 and EALS-044 DPP10 are AD-null (Rathore) and PD-null (Rutledge PD Olink) with Dellar QC drift (1.85-2.36 log2), logging 7/123 TMT-vs-SomaLogic flips, PCSK9 downgrade, and preventive Thompson 2020 quarantine.",
+            "MN Survivorship & PXD063188 (UPD-2026-12-18-02): Syncs EALS-056/023 and portfolio anchors, qualifying UPD-2026-12-05-05 on DNAJC7 (Cyto +2.514 confounded) and YKT6 (Nuc -1.001 washout only, Cyto flat) under PXD063188 mitochondrial detachment (OR=25.37) and mitotic expansion, extending Guise 2024 non-circular gliosis (r=+0.542/+0.302), and mapping Yadav Alpha-vs-Visceral MN polarity.",
+            "Adjacent Clinical Safety Bounds (UPD-2026-12-18-03): Syncs EALS-019/030/033/052/054, logging FDA INFILBRAY NDA221144 safety, primate UGCG Tyr196, and GBA2 SPG46/Hop LoF polarity inversion on AMBALS (NCT05959850); links ALS tocilizumab NCT02469896, LUMINESCE, CSF sgp130, and Pan UKB ST7 null beside EALS-019/033; and separates NOPARK PD levodopa confounding on EALS-030/054 (295 CT.gov / 320 total trials).",
+        ],
+    },
     {
         "tag": "v2.15.0",
         "dt": "2026-12-17",
@@ -146,12 +160,12 @@ RELEASE_META: list[dict[str, object]] = [
         "scope": "CONFIRMED_AUDIT",
         "badge": "v2.12.4 Guardrails · 129 Log",
         "digest": "Added primary assay-hygiene firewalls (Guise mmc7, Ruf nuclear retention, Ryan Halo inversion), species-divergent HDAC6-cGAS and SARM1-BAX bounds, TDP-43 7PY2/8CG3 strain flip, KCNQ2 Guo 2026 perturbation contrast, live NO-ALS completion and IMSB301 tracking, and an sGC GC-2 Living Watch (0 additions).",
-        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov synchronization, and targeted monograph and card updates across four evidence firewalls (RUN-P4-033, UPD-2026-12-14-10..13; 1,067 PMIDs, 937 DOIs, 256 ClinicalTrials.gov records / 281 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): installed three primary assay-hygiene firewalls barring unadjusted Guise 2024 mmc7 rank-mining (2,237/2,238 = 99.96% Col A misalignment, 80.97% negative Spearman drift, 37.50% CTL-to-NON median detection drop, +15.8 yr Table 1 age gap, and null unimputed WithinALS slopes), flagging Ruf 2026 FANS_1..FANS_12 paired-sort nuclear elevation on UNC13A (+0.2014, p=0.0106) and SYT7 (+0.2146, p=0.0127) consistent with pre-NMD retention or compensation rather than cytoplasmic protein preservation, and documenting Ryan 2025 Table S1 11/14 (78.6%) Halo-TDP-43 Up inversion on endogenous immunofluorescence (EALS-001 and EALS-034 synced); documented species-divergent mouse TRIM56 K110 HDAC6-cGAS signaling (Zeng 2025; human T110 non-acetylatable, human glial polarity unproven despite Yadav 2023 spinal HDAC6 Ast 4.49x & Mic 2.02x, CGAS Mic 17.02x, and Tian 2021 null HDAC6 survival with lower CellRox ROS -6.491), PPIA-vs-PPIF paralog selectivity (Warne 2016 JW47; Tian PPIF +AO -3.027), downstream SARM1-MCL1-BAX bounds (Pan 2025 eHAP + axon; Lin 2020 N-Bak; Gould 2006 SOD1-G93A soma sparing/delayed onset without preventing eventual NMJ denervation; Yu 2020 Bax/Bak-independent cytokines; Shi 2026 CBI-3 human ALS iPSC-MN protection without CNS PK), live NO-ALS completion (NCT04562831, N=394 actual, Oct 19, 2026, 0 posted results as of Dec 2026), and Phase 1b direct cGAS inhibitor IMSB301 (NCT07364513, last updated Jan 23, 2026, 0 CSF endpoints) plus KU Leuven/IOCB WO2026175940A1 (EALS-030 and EALS-053 synced); quantified the exact 180-degree interior-rung sidechain flip between cryo-EM TDP-43 Type B (PDB 7PY2, 4.845 A) and Type A (PDB 8CG3, 5.016 A), mouse STUB1 PDB 2C2L +1 numbering offset, and Guo 2026 total KCNQ2 shRNA perturbation hypoexcitability vs Joseph 2025 KCNQ2-DeltaE5 cortical and spinal hyperexcitability plus Wang 2018 four-subunit VSD cooperativity (EALS-006 synced); and placed spinal motor-neuron sGC GC-2 (GUCY1A2 5.15x > GUCY1A1) competitive activator antagonism by runcaciguat without blocking NO (Stomberg 2025), non-ALS comparators PRIZM (sGC stimulator; non-safety efficacy OLE termination) and NEON-NPDR (sGC activator), and cardiac/cerebellar vs spinal PRKG1/PDE9A mismatch on off-portfolio Living Watch.",
+        "summary": "Completed cross-linked Living Research Log ingestion, live ClinicalTrials.gov synchronization, and targeted monograph and card updates across four evidence firewalls (RUN-P4-033, UPD-2026-12-14-10..13; 1,067 PMIDs, 937 DOIs, 256 ClinicalTrials.gov records / 281 total studies; 0 candidate additions and 0 frozen-CSV changes across all 58 hypotheses): installed three primary assay-hygiene firewalls barring unadjusted Guise 2024 mmc7 rank-mining (2,237/2,238 = 99.96% Col A misalignment, 80.97% negative Spearman drift, 37.50% CTL-to-NON median detection drop, +15.8 yr Table 1 age gap, and null unimputed WithinALS slopes), flagging Ruf 2026 FANS_1..FANS_12 paired-sort nuclear elevation on UNC13A (+0.2014, p=0.0106) and SYT7 (+0.2146, p=0.0127) consistent with pre-NMD retention or compensation rather than cytoplasmic protein preservation, and documenting Ryan 2025 Table S1 11/14 (78.6%) Halo-TDP-43 Up inversion on endogenous immunofluorescence (EALS-001 and EALS-034 synced); documented species-divergent mouse TRIM56 K110 HDAC6-cGAS signaling (Zeng 2025; human T110 non-acetylatable, human glial polarity unproven despite Yadav 2023 spinal HDAC6 Ast 4.49x & Mic 2.02x, CGAS Mic 17.02x, and Tian 2021 null HDAC6 survival with lower CellRox ROS -6.491), PPIA-vs-PPIF paralog selectivity (Warne 2016 JW47; Tian PPIF +AO -3.027), downstream SARM1-MCL1-BAX bounds (Pan 2025 eHAP + axon; Lin 2020 N-Bak; Gould 2006 SOD1-G93A soma sparing/delayed onset without preventing eventual NMJ denervation; Yu 2020 Bax/Bak-independent cytokines; Shi 2026 CBI-3 human ALS iPSC-MN protection without CNS PK), live NO-ALS completion (NCT04562831, N=394 actual, Oct 19, 2026, 0 posted results as of Dec 2026), and Phase 1b direct cGAS inhibitor IMSB301 (NCT07364513, last updated Jan 23, 2026, 0 CSF endpoints) plus KU Leuven/IOCB WO2026175940A1 (EALS-030 and EALS-053 synced); quantified the exact 180-degree interior-rung sidechain flip between cryo-EM TDP-43 Type B (PDB 7PY2, 4.845 A) and Type A (PDB 8CG3, 5.016 A), mouse STUB1 PDB 2C2L +1 numbering offset, and Guo 2026 total KCNQ2 shRNA perturbation hypoexcitability vs Joseph 2025 KCNQ2-DeltaE5 cortical and spinal hyperexcitability plus Wang 2018 four-subunit VSD cooperativity (EALS-006 synced); and placed sGC GC-2 isoform pharmacology (later amended in v2.15.1 to retract raw Yadav 5.15x GUCY1A2 gene-span bias and normalize PRKG1/PDE9A to CPM) alongside runcaciguat competitive activator antagonism without blocking NO (Stomberg 2025), non-ALS comparators PRIZM (sGC stimulator; non-safety efficacy OLE termination) and NEON-NPDR (sGC activator), and cardiac/cerebellar vs spinal PRKG1/PDE9A mismatch on off-portfolio Living Watch.",
         "bullets": [
             "Primary assay-hygiene firewalls (UPD-2026-12-14-10; EALS-001/034 synced): Bars unadjusted Guise 2024 mmc7 rank-mining (2,237/2,238 Col A misalignment, 80.97% negative drift, 37.50% detection drop, +15.8 yr age gap), documents Ruf 2026 nuclear elevation on UNC13A (+0.2014) and SYT7 (+0.2146), and logs Ryan 2025 11/14 (78.6%) Halo-vs-IF polarity inversion.",
             "Species-divergent HDAC6-TRIM56-cGAS, PPIA/PPIF, SARM1-BAX & NO-ALS (UPD-2026-12-14-11; EALS-030/053 synced): Clarifies Zeng 2025 mouse-only TRIM56 K110 vs non-acetylatable human T110 (human glial polarity unproven), logs PPIA-vs-PPIF bounds (Warne 2016 JW47), SARM1-BAX soma-vs-NMJ boundaries (Pan 2025; Gould 2006; Shi 2026 CBI-3), live NO-ALS completion (NCT04562831, N=394 actual), and Phase 1b IMSB301 (NCT07364513) plus WO2026175940A1.",
             "TDP-43 7PY2/8CG3 180-degree strain flip, 2C2L offset & KCNQ2 polarity (UPD-2026-12-14-12; EALS-006 synced): Quantifies exact interior-rung 342-347 sidechain inversion between PDB 7PY2 (Type B) and PDB 8CG3 (Type A), logs mouse STUB1 2C2L +1 numbering offset, and reconciles Guo 2026 total shRNA hypoexcitability with Joseph 2025 cortical/spinal KCNQ2-DeltaE5 hyperexcitability and Wang 2018 four-subunit VSD cooperativity.",
-            "Off-portfolio sGC GC-2 & PKG1-STUB1-PDE9A Living Watch (UPD-2026-12-14-13; 281 total trials): Maps spinal MN GUCY1A2 dominance (5.15x > GUCY1A1) against runcaciguat GC-2 competitive activator antagonism (sparing NO; Stomberg 2025), separates sGC stimulator PRIZM from activator NEON-NPDR, contrasts cardiac/cerebellar vs spinal PRKG1/PDE9A, and locks 1,067 PMIDs, 937 DOIs, and 256 CT.gov records (0 frozen-CSV changes).",
+            "Off-portfolio sGC GC-2 & PKG1-STUB1-PDE9A Living Watch (UPD-2026-12-14-13 erratum; 281 total trials): Retracts raw Yadav GUCY1A2 span bias (4.90x; v2.15.1 erratum), documents runcaciguat GC-2 competitive activator antagonism (sparing NO; Stomberg 2025), separates sGC stimulator PRIZM from activator NEON-NPDR, normalizes spinal PRKG1/PDE9A to CPM, and locks 1,067 PMIDs, 937 DOIs, and 256 CT.gov records (0 frozen-CSV changes).",
         ],
     },
     {
@@ -533,6 +547,42 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-18-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Adjacent Safety Bounds: UGCG/GBA2 SPG46, IL6R/IL6ST & NOPARK Separation",
+        "dlt": ["FDA INFILBRAY & GBA2 SPG46", "IL6R/IL6ST 4-RCT & UKB Null", "NOPARK PD Levodopa Split"],
+        "htk": "Installed clinical and genetic safety bounds around EALS-052 (FDA INFILBRAY psychiatric/embryofetal label, primate UGCG Tyr196, and GBA2 SPG46/Hop LoF inversion on AMBALS), EALS-019/EALS-033 (linked ALS tocilizumab, LUMINESCE, CSF sgp130, Pan UKB ST7 null), and EALS-030/EALS-054 (NOPARK PD levodopa separation).",
+        "tk": "Logs Nov 18, 2026 FDA INFILBRAY NDA221144 warnings, terminated MOVES-PD/STAGED-PKD/AMETHIST plus active Fabry PERIDOT, primate UGCG Tyr196 (PDB 26QI/26QH/26QJ), and GBA2 SPG46/nominal Hop LoF (OR=4.41) polarity inversion on AMBALS; links NCT02469896, LUMINESCE, CSF sgp130, and UKB null beside EALS-019/033; separates NOPARK PD levodopa confounding on EALS-030/054.",
+        "plbl": "Prior Unreconciled Downstream Sphingolipid, Upstream IL-6R/gp130 & NOPARK PD Boundaries",
+        "sv": [
+            "Downstream UGCG Clinical/FDA Safety, Primate Tyr196 & GBA2 SPG46 Polarity Around EALS-052",
+            "Upstream IL6R/IL6ST Clinical-Genetic Limits, CSF sgp130 & NOPARK PD Levodopa Separation",
+        ],
+    },
+    "UPD-2026-12-18-02": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Postmortem MN Survivorship Polarity, Non-Circular Guise Gliosis & PXD063188 Firewall",
+        "dlt": ["PXD063188 Mito OR=25.4", "Guise Gliosis r=+0.54/+0.30", "Alpha vs Visceral MN Map"],
+        "htk": "Qualified UPD-2026-12-05-05 PXD063188 fractionation hits on EALS-056 DNAJC7 and EALS-023 YKT6 under mitochondrial detachment (OR=25.37) and mitotic expansion, extended Guise 2024 non-circular gliosis bounds, and mapped Yadav Alpha-vs-Visceral MN survivorship across ExploreALS targets.",
+        "tk": "Exposes inner-mitochondrial N-down/C-up detachment (OR=25.37, p=5.67e-9) and mitotic expansion in PXD063188 (qualifying DNAJC7 Cyto +2.514 and showing YKT6 is nuclear washout only with flat cytosol -0.025), confirms non-circular Guise gliosis (within-ALS r=+0.542), and splits Visceral- vs Alpha-enriched portfolio targets.",
+        "plbl": "Prior Unqualified PXD063188 Fractionation & Unstratified Postmortem MN Loss",
+        "sv": [
+            "PXD063188 Mitochondrial/Mitotic Fractionation Firewall & Non-Circular Guise Gliosis",
+            "Yadav Alpha-vs-Visceral Motor-Neuron Survivorship Polarity Across Portfolio Targets",
+        ],
+    },
+    "UPD-2026-12-18-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Living CSF Pan-Neurodegenerative Specificity, Platform Flips & QC-Drift Calibration",
+        "dlt": ["CFL1 AD CSF q=0.00355", "DPP6/10 AD & PD Null", "7/123 TMT/Soma Flips"],
+        "htk": "Calibrated ExploreALS CSF biomarkers against Rathore 2026 symptomatic AD CSF (N=1,104 TMT) and Rutledge 2024 PD Olink CSF, proving EALS-045 CFL1 (q=0.00355) and EALS-017/SPP1/NTNG1 are pan-neurodegenerative whereas EALS-043 DPP6 and EALS-044 DPP10 are AD-null and PD-null with severe Dellar QC-pool drift.",
+        "tk": "Flags EALS-045 CFL1 AD CSF elevation (TMT q=0.00355; SomaLogic NS; requiring AD counter-screening alongside PD) and EALS-017/SPP1/NTNG1 pan-ND overlap vs AD-null (Rathore) and PD-null (Rutledge PD Olink) EALS-043 DPP6 and EALS-044 DPP10 (Dellar QC spans 1.85-2.36 log2), documents 7/123 TMT-vs-SomaLogic flips, Rutledge PD r=0.2164, PCSK9 downgrade, and Thompson 2020 quarantine.",
+        "plbl": "Prior PD-Only Biomarker Counter-Screening & Uncalibrated Living CSF QC/Platform Drift",
+        "sv": [
+            "Rathore 2026 Symptomatic AD CSF Cross-Disease Specificity (EALS-017, EALS-043, EALS-044 & EALS-045)",
+            "TMT-vs-SomaLogic Sign Flips, Dellar QC-Pool Drift, PCSK9 Downgrade & Thompson 2020 Quarantine",
+        ],
+    },
     "UPD-2026-12-17-07": {
         "sc": "REGISTRY_GATE",
         "shdr": "KCNMA1 Modality Triage: PAS Block & Pan-Alpha Openers Deprioritized",
@@ -871,14 +921,14 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-12-14-13": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "Off-Portfolio sGC GC-2 Isoform Pharmacology & PKG1-STUB1-PDE9A Lineage Mismatch Watch",
-        "dlt": ["GC-2 Activator Comp.", "PRIZM / NEON-NPDR", "PRKG1/PDE9A Non-MN"],
-        "htk": "Held sGC GC-2 and PKG1-STUB1-PDE9A off-portfolio after documenting runcaciguat GC-2 activator competition (sparing NO), PRIZM/NEON-NPDR comparators, and cardiac/cerebellar vs spinal PRKG1/PDE9A skew.",
-        "tk": "Maps spinal MN GUCY1A2 dominance (5.15x > GUCY1A1) against Stomberg 2025 runcaciguat GC-2 competitive activator antagonism (sparing NO), separates sGC stimulator PRIZM from activator NEON-NPDR, contrasts cardiac/cerebellar vs spinal PRKG1/PDE9A, and holds off-portfolio.",
-        "plbl": "Prior Unevaluated sGC Activator Isoform Polarity & cGMP Proteostasis Axis",
+        "shdr": "Off-Portfolio sGC Isoform Pharmacology & PKG1-STUB1-PDE9A Lineage Audit (Erratum)",
+        "dlt": ["GC-2 Bias Retracted", "PRKG1 3.67x / PDE9A 3.20x CPM", "PRKG1 R177Q & HCN2"],
+        "htk": "Erratum retracts raw Yadav 5.15x GUCY1A2 MN dominance (4.90x GENCODE v46 span bias; GTEx SC GUCY1A1 > GUCY1A2), normalizes PRKG1 (3.67x, OSN > Ast) and PDE9A (3.20x) to CPM, and adds E-MTAB-10235 Ribo-seq null, PRKG1 R177Q aortic dissection, and HCN2 context.",
+        "tk": "Retracts raw Yadav 5.15x GUCY1A2/GUCY1A1 MN dominance (4.90x gene-span bias; GTEx SC GUCY1A1 2.86 > GUCY1A2 1.26 TPM), corrects depth-biased PRKG1 (3.67x CPM; OSN > Ast) and PDE9A (3.20x CPM) ratios, logs E-MTAB-10235 Ribo-seq p=0.4950, PRKG1 R177Q, and HCN2, and holds off-portfolio.",
+        "plbl": "Prior Unnormalized Yadav UMI/Nucleus Ratios & Unevaluated sGC/cGMP Axis",
         "sv": [
-            "Motor-Neuron GC-2 Dominance vs. Runcaciguat Competition & Clinical Comparators",
-            "Cardiac/Cerebellar vs. Adult Human Spinal MN Lineage Mismatch (Off-Portfolio Watch)",
+            "Retracted GC-2 Dominance vs. Runcaciguat Competition & Clinical Comparators",
+            "CPM-Corrected PRKG1/PDE9A Lineages, Ribo-seq Null & PRKG1 R177Q / HCN2 Bounds",
         ],
     },
     "UPD-2026-12-14-12": {
@@ -1756,12 +1806,13 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
     },
     "UPD-2026-12-04-03": {
         "sc": "CONFIRMED_AUDIT",
-        "shdr": "FinnGen R12 Founder-Block Audit, Metabolomics Ceiling, and PanelApp Benchmark",
-        "dlt": ["3 Founder Blocks", "0/649k MTBLS Cells", "25 Green Entities"],
-        "tk": "All 13 FinnGen R12 ALS genome-wide hits collapse into 3 Finnish founder blocks (C9orf72, SOD1 D90A, and suspected AR/SBMA chrX spillover) with 10/11 van Rheenen directional replication and 0 non-founder portfolio hits. MTBLS13295 holds 0/649,386 populated intensity cells, while live PanelApp #263 v1.75 defines 25 Green diagnostic entities.",
-        "plbl": "Prior Nordic Genetics & Diagnostic Benchmarks",
+        "shdr": "FinnGen R12 SBMA Spillover Proof, chrX LOEUF Rule & PanelApp Benchmark",
+        "dlt": ["AR SBMA OR=9.88 > ALS 7.23", "chrX LOEUF Selection Rule", "NCT06411912 SBMA-Only"],
+        "htk": "Upgraded FinnGen R12 AR rs775551027 to live SBMA spillover proof (G6_SPINAMUSCOTH OR=9.88 > G6_ALS 7.23; Hop null; NCT06411912 SBMA-only with 1,000x unit error) and added the chrX purifying-selection vs somatic-lethality LOEUF rule alongside MTBLS13295 and PanelApp #263.",
+        "tk": "Proves FinnGen R12 AR rs775551027 reflects SBMA mimic spillover (G6_SPINAMUSCOTH OR=9.88 > G6_ALS 7.23; Hop P=0.2104; NCT06411912 N=54 SBMA-only), installs a chrX purifying-selection LOEUF rule (AR 0.268, BTK 0.183, HDAC6 0.118 vs lethal NR3C1 0.296), flags empty MTBLS13295, and benchmarks PanelApp #263.",
+        "plbl": "Prior Suspected AR/SBMA Spillover & Uncalibrated chrX LOEUF Constraint",
         "sv": [
-            "FinnGen R12 Founder Decomposition & Empty MTBLS13295 Metabolomics Matrix",
+            "Live FinnGen R12 SBMA Spillover Proof, chrX LOEUF Rule & MTBLS13295 Ceiling",
             "PanelApp #263 v1.75 Diagnostic Granularity & Recent 2026 Candidate Reports",
         ],
     },

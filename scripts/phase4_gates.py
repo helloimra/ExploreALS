@@ -1192,7 +1192,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
                 "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
-                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Updated Dec 2026 (v2.14.0)", "ExploreALS v2.14 ", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Updated Dec 2026 (v2.14.0)", "ExploreALS v2.14 ", "Updated Dec 2026 (v2.15.0)", "GUCY1A2 dominance (5.15x", "Motor-Neuron GC-2 Dominance", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)",
                 "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
