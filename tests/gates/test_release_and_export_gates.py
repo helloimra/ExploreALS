@@ -2164,12 +2164,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:28[1-9]|29\d|[3-9]\d\d) Verified Clinical Trials")
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:[4-9]|[1-9]\d)|1[3-9]\.\d+)\)")
-        html_no_trials = re.sub(
-            r"const DATA_TRIALS = \[.*?\];", "const DATA_TRIALS = [];", html_txt, count=1, flags=re.S
-        )
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_no_trials = strip_structured_trial_blobs(html_txt)
         for banned in stage_c_banned:
-            target_html = html_no_trials if banned == "Boehringer Ingelheim" else html_txt
-            self.assertNotIn(banned, target_html, f"Compiled docs/index.html contains banned phrase {banned!r}")
+            self.assertNotIn(banned, html_no_trials, f"Compiled docs/index.html (editorial prose) contains banned phrase {banned!r}")
         mono_dir = html_path.parent / "monographs"
         if (mono_dir / "EALS-001.html").is_file():
             self.assertIn("SYT7", (mono_dir / "EALS-001.html").read_text(encoding="utf-8"))
@@ -2332,8 +2331,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:28[3-9]|29\d|[3-9]\d\d) Verified Clinical Trials")
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:[5-9]|[1-9]\d)|1[3-9]\.\d+)\)")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v2125_banned:
-            self.assertNotIn(bad, html_txt, f"Compiled docs/index.html contains banned phrase {bad!r}")
+            self.assertNotIn(bad, html_editorial, f"Compiled docs/index.html contains banned phrase {bad!r}")
         mono_dir = html_path.parent / "monographs"
         for m_id, m_tok in (
             ("EALS-001", "t_pred=+4.136"),
@@ -2483,8 +2485,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"\b(?:29[2-9]|[3-9]\d\d) Verified Clinical Trials")
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:[6-9]|[1-9]\d)|1[3-9]\.\d+)\)")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v2126_banned:
-            self.assertNotIn(bad, html_txt, f"Compiled docs/index.html contains banned token {bad!r}")
+            self.assertNotIn(bad, html_editorial, f"Compiled docs/index.html contains banned token {bad!r}")
         mono_dir = html_path.parent / "monographs"
         if (mono_dir / "EALS-001.html").is_file():
             m01 = (mono_dir / "EALS-001.html").read_text(encoding="utf-8")
@@ -2715,8 +2720,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
         html_txt = html_path.read_text(encoding="utf-8")
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:[8-9]|[1-9]\d)|1[3-9]\.\d+)\)")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v2128_banned:
-            self.assertNotIn(bad, html_txt, f"Retired error string {bad!r} leaked into compiled Explorer HTML")
+            self.assertNotIn(bad, html_editorial, f"Retired error string {bad!r} leaked into compiled Explorer HTML")
         self.assertIn("13-Trial Interventional IT-ASO Spacing, DEVOTE Steric Bounds & Composite Sentinel", html_txt)
         mono_dir = html_path.parent / "monographs"
         for m_id in ("EALS-001", "EALS-002", "EALS-006"):
@@ -2869,8 +2877,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                 self.assertNotIn("crystal inhibitor G150", m_txt, f"Retired G150 mislabel in {mf.name}")
                 self.assertNotIn("spared O60229-4", m_txt, f"Retired O60229-4 mislabel in {mf.name}")
                 self.assertNotIn("O60229-4 1,663 aa", m_txt, f"Retired O60229-4 mislabel in {mf.name}")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v2129_banned:
-            self.assertNotIn(bad, html_txt, f"Banned string {bad!r} leaked into compiled Explorer HTML")
+            self.assertNotIn(bad, html_editorial, f"Banned string {bad!r} leaked into compiled Explorer HTML")
         for uid in v2129_uids:
             self.assertIn(uid, html_txt, f"Missing {uid} in compiled Explorer HTML")
         self.assertNotIn("UPD-2026-12-15-10", html_txt)
@@ -3025,8 +3036,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:1[0-9]|[2-9]\d)|1[3-9]\.\d+)\)")
         for uid in v21210_uids:
             self.assertIn(uid, html_txt, f"Missing {uid} in compiled Explorer HTML")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v21210_banned:
-            self.assertNotIn(bad, html_txt, f"Banned string {bad!r} leaked into compiled Explorer HTML")
+            self.assertNotIn(bad, html_editorial, f"Banned string {bad!r} leaked into compiled Explorer HTML")
         readme_fp = ROOT / "reports" / "github_pages" / "README.md"
         if not readme_fp.is_file():
             readme_fp = ROOT / "README.md"
@@ -3153,8 +3167,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.(?:12\.(?:1[1-9]|[2-9]\d)|1[3-9]\.\d+)\)")
         for uid in v21211_uids:
             self.assertIn(uid, html_txt, f"Missing {uid} in compiled Explorer HTML")
+        from phase4_gates import strip_structured_trial_blobs
+
+        html_editorial = strip_structured_trial_blobs(html_txt)
         for bad in v21211_banned:
-            self.assertNotIn(bad, html_txt, f"Banned string {bad!r} leaked into compiled Explorer HTML")
+            self.assertNotIn(bad, html_editorial, f"Banned string {bad!r} leaked into compiled Explorer HTML")
 
         mono_dir = html_path.parent / "monographs"
         for mid, mtok in (
@@ -3394,6 +3411,277 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:8[8-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"`(?:15[4-9]|1[6-9]\d)` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:28[4-9]|29\d)` rows; `(?:309|3[1-9]\d)` total trials")
+
+    def test_retrospective_h1_to_h6_hardening_gates(self) -> None:
+        """Unit + integration gates for retrospective code hardenings H1-H6."""
+        import json
+        import check_work_outputs as cwo
+        import phase4_gates as p4g
+        from carbon_als.gtf_splice_index import SpliceJunctionSummary, validate_exon_span_coverage
+        from carbon_als.loaders import check_cross_study_housekeeping_offset
+
+        # H1: Real JS formatHurdle() via Node VM catches repeated-digit scars ('Non-TDP-4343') & 3/4-letter unmapped acronyms
+        buggy_hurdle_html = (
+            "const HURDLE_TOK = {FTO:'FTO', UCL:'UCL', ASO:'ASO'};\n"
+            "function formatHurdle(code){\n"
+            "  const pre = String(code).replace(/NON_TDP/g, 'non-TDP-43');\n"
+            "  const out = pre.split('_').map(w => HURDLE_TOK[w] || (/^non-/.test(w) ? w : w.toLowerCase())).join(' ');\n"
+            "  return out ? out[0].toUpperCase() + out.slice(1) : code;\n"
+            "}\n"
+        )
+        fixed_hurdle_html = buggy_hurdle_html.replace(
+            ".replace(/NON_TDP/g, 'non-TDP-43')",
+            ".replace(/NON_TDP(?:43)?(?=_|$)/g, 'non-TDP-43')",
+        )
+        row_tdp43 = [{"accession_id": "EALS-060", "unsolved_hurdles_structured": "NON_TDP43_ASO_FTO_CHECK"}]
+        if HAS_NODE:
+            errs_bug = p4g.check_hurdle_token_coverage(buggy_hurdle_html, row_tdp43, "syn_bug")
+            self.assertTrue(any("Non-TDP-4343" in e for e in errs_bug), f"Expected Node VM H1 catch, got {errs_bug}")
+        self.assertEqual(p4g.check_hurdle_token_coverage(fixed_hurdle_html, row_tdp43, "syn_ok"), [])
+        errs_acr = p4g.check_hurdle_token_coverage(
+            fixed_hurdle_html,
+            [{"accession_id": "EALS-061", "unsolved_hurdles_structured": "FDA_FTLD_CHECK"}],
+            "syn_acr",
+        )
+        self.assertTrue(any("'FDA'" in e for e in errs_acr), f"Expected 3-letter acronym catch, got {errs_acr}")
+        self.assertTrue(any("'FTLD'" in e for e in errs_acr), f"Expected 4-letter consonant acronym catch, got {errs_acr}")
+
+        # H2: Citation-lock banned PMID, superseded-preprint orphan, >1yr author-year drift & same-release year inconsistency
+        with tempfile.TemporaryDirectory() as tmp_d:
+            td = Path(tmp_d)
+            lk_fp = td / "lock.json"
+            lk_fp.write_text(
+                json.dumps({
+                    "banned_mismatched_ids": ["99999999"],
+                    "dois": {},
+                    "pmids": {
+                        "99999999": {"title": "Banned entry title with enough length for check", "journal": "Cell", "year": "2024"},
+                        "41497595": {"title": "TDP-43 loss induces widespread cryptic splicing and neuronal protein collapse in ALS", "journal": "bioRxiv", "year": "2025"},
+                        "40157355": {"title": "TDP-43 loss induces widespread cryptic splicing and neuronal protein collapse in ALS", "journal": "Neuron", "year": "2025", "first_author": "Scialo C"},
+                        "41286450": {"title": "Large-scale drug screening in iPSC-derived motor neurons from sporadic ALS patients", "journal": "Nat Neurosci", "year": "2026", "first_author": "Bye CR"},
+                        "31031012": {"title": "Mutations in ACTL6B cause neurodevelopmental deficits and epilepsy", "journal": "Am J Hum Genet", "year": "2019", "first_author": "Bell S"},
+                        "41581503": {"title": "Erratum: PIKFYVE inhibition mitigates disease in models of diverse forms of ALS", "journal": "Cell", "year": "2026", "first_author": "Hung ST"},
+                    },
+                }),
+                encoding="utf-8",
+            )
+            self.assertTrue(any("CITATION_LOCK_BANNED_PMID_PRESENT" in e for e in p4g.check_citation_lock_doi_hygiene(lk_fp)))
+            upd_fp = td / "living_evidence_updates.csv"
+            upd_fp.write_text(
+                "update_id,release_tag,new_evidence_or_revision,primary_sources\n"
+                "UPD-1,v2.14.0,\"Bye 2025 (PMID:41286450) and Bell 2023 (PMID:31031012) plus errata on Hung 2023 [PMID:41581503 on PMID:36754049]\",PMID:40157355;PMID:41286450;PMID:31031012;PMID:41581503\n"
+                "UPD-2,v2.14.0,\"Bye 2026 (PMID:41286450) follow-up\",PMID:41286450\n",
+                encoding="utf-8",
+            )
+            h2_errs = p4g.check_citation_lock_pmid_and_year_hygiene(lk_fp, [upd_fp], grandfathered_preprints=frozenset())
+            self.assertTrue(any("CITATION_LOCK_SUPERSEDED_PREPRINT_ORPHAN" in e and "41497595" in e for e in h2_errs), h2_errs)
+            self.assertTrue(any("CITATION_AUTHOR_YEAR_DRIFT" in e and "Bell 2023" in e for e in h2_errs), h2_errs)
+            self.assertTrue(any("CITATION_SAME_RELEASE_YEAR_INCONSISTENCY" in e and "41286450" in e for e in h2_errs), h2_errs)
+            self.assertFalse(any("Hung 2023" in e for e in h2_errs), f"Erratum cross-ref false positive: {h2_errs}")
+            self.assertEqual([r["pmid"] for r in p4g.list_preprint_lock_entries(lk_fp)], ["41497595"])
+
+        # H3: Universal --dir exploratory campaign check catches all universal defect classes & passes clean campaign
+        with tempfile.TemporaryDirectory() as tmp_d:
+            td = Path(tmp_d)
+            bad_dir = td / "bad_camp"
+            (bad_dir / "outputs").mkdir(parents=True)
+            (bad_dir / "cache").mkdir(parents=True)
+            (bad_dir / "01_bad.py").write_text(
+                "URL = 'ftp://files.rcsb.org/pub/pdb/foo.cif'\n"
+                "def f(root):\n"
+                "    _ = root.findall('.//ArticleIdList/ArticleId')\n"
+                "    return {'published_benchmark_passed': True}\n",
+                encoding="utf-8",
+            )
+            (bad_dir / "outputs" / "out.json").write_bytes(
+                b'{"_meta":{"controls_passed":true},"note":"undetected in 0/6 cohorts","contradictions_and_exclusions":{}}\r\n'
+            )
+            (bad_dir / "cache" / "c.json").write_text('{"seq":"ACGTACGTACGTACGTAC"}', encoding="utf-8")
+            rep_bad = cwo.audit_exploratory_dir(td, bad_dir)
+            self.assertFalse(rep_bad["passed"])
+            joined_bad = "\n".join(rep_bad["errors"])
+            for tok in (
+                "FTP_URL_IN_SCRIPT",
+                "UNSCOPED_PUBMED_ARTICLEID_XPATH",
+                "HARDCODED_BENCHMARK_PASS_TRUE",
+                "CRLF_LINE_ENDINGS",
+                "DOUBLE_NEGATIVE_DETECTION_PHRASE",
+                "EMPTY_CONTRADICTIONS_BLOCK",
+                "BIOSECURITY_HIT_CACHE",
+            ):
+                self.assertIn(tok, joined_bad, f"H3 missed {tok} in {rep_bad['errors']}")
+
+            ok_dir = td / "ok_camp"
+            (ok_dir / "outputs").mkdir(parents=True)
+            (ok_dir / "01_ok.py").write_text(
+                "def f(art, ok):\n"
+                "    _ = art.findall('./PubmedData/ArticleIdList/ArticleId')\n"
+                "    return {'published_benchmark_passed': bool(ok)}\n",
+                encoding="utf-8",
+            )
+            (ok_dir / "outputs" / "out.json").write_bytes(
+                b'{"_meta":{"controls_passed":true},"note":"detected in 0/6 cohorts","contradictions_and_exclusions":{"nulls":["x"]}}\n'
+            )
+            rep_ok = cwo.audit_exploratory_dir(td, ok_dir)
+            self.assertTrue(rep_ok["passed"], f"Clean H3 campaign failed: {rep_ok['errors']}")
+
+        # H4: Dynamic bare-PDB auto-linker & renderer hygiene gate
+        p4_scripts = ROOT / "work" / "phase4_final_synthesis" / "scripts"
+        if str(p4_scripts) not in sys.path:
+            sys.path.insert(0, str(p4_scripts))
+        from _dossier_js_svg_core import build_dossier_js_svg_core, extract_pdb_ids_from_objects
+
+        disc = extract_pdb_ids_from_objects({"txt": "Cryo-EM PDB 9Z9Z and PDB:7D8Z alongside PDB 9UXC"})
+        self.assertEqual(disc, ("7D8Z", "9UXC", "9Z9Z"))
+        dyn_js = build_dossier_js_svg_core(disc)
+        self.assertEqual(p4g.check_compiled_bare_pdb_coverage(dyn_js, ["9Z9Z", "7D8Z", "9UXC", "8VJB"], "dyn_js"), [])
+        self.assertTrue(p4g.check_compiled_bare_pdb_coverage(build_dossier_js_svg_core(), ["9Z9Z"], "base_js"))
+        self.assertEqual(p4g.check_renderer_dynamic_pdb_and_contrast_hygiene(ROOT), [])
+
+        # H5: Shared trial-blob stripper preserves editorial prose while stripping structured registry metadata
+        syn_html = (
+            'const DATA_UPDATES = [{"body":"Clean editorial text"}];\n'
+            'const DATA_TRIALS = [{"nct":"NCT04903509","sponsor":"Boehringer Ingelheim"}];\n'
+            'const DATA_INTL_TRIALS = [{"id":"EUCT-1","sponsor":"Boehringer Ingelheim"}];\n'
+        )
+        stripped = p4g.strip_structured_trial_blobs(syn_html)
+        self.assertNotIn("Boehringer Ingelheim", stripped)
+        self.assertIn("Clean editorial text", stripped)
+        self.assertIn("Boehringer Ingelheim", p4g.strip_structured_trial_blobs(syn_html.replace("Clean editorial", "Boehringer Ingelheim")))
+
+        # H6: Exon-span coverage guard, SpliceJunctionSummary polarity guard & cross-study housekeeping offset guard
+        insr_exons_10_to_12 = [(7152726, 7152931), (7150497, 7150532), (7142816, 7143090)]
+        with self.assertRaisesRegex(ValueError, "EXON_SPAN_TRUNCATED"):
+            validate_exon_span_coverage("INSR", 2, 7149000, 7154000, insr_exons_10_to_12, "-")
+        cov_ok = validate_exon_span_coverage("INSR", 2, 7142000, 7154000, insr_exons_10_to_12, "-")
+        self.assertTrue(cov_ok["covered"])
+        self.assertEqual(cov_ok["required_start_1b"], 7142816)
+
+        sj = SpliceJunctionSummary.from_counts("INSR_EX11", inclusion_reads=0, skipping_reads=123, min_den=10)
+        self.assertEqual(sj.total_reads, 123)
+        self.assertAlmostEqual(sj.psi_inclusion or 0.0, 0.0)
+        self.assertAlmostEqual(sj.psi_skipping or 0.0, 1.0)
+        self.assertEqual(
+            sj.format_unambiguous_counts("INSR-B", "INSR-A"),
+            "0/123 INSR-B inclusion reads (123/123 INSR-A skipping reads; 100.0% INSR-A)",
+        )
+
+        study_a = {"STMN2": [7.0, 7.1], "ACTB": [10.0, 10.2], "GAPDH": [11.0, 11.1]}
+        study_b_offset = {"STMN2": [8.4, 8.5], "ACTB": [11.3, 11.5], "GAPDH": [12.2, 12.4]}
+        study_b_clean = {"STMN2": [7.1, 7.2], "ACTB": [10.1, 10.0], "GAPDH": [10.9, 11.1]}
+        with self.assertRaisesRegex(AssertionError, "CROSS_STUDY_BATCH_OFFSET_BLOCKED"):
+            check_cross_study_housekeeping_offset(study_a, study_b_offset, context="GSE93939_vs_GSE115130")
+        ok_batch = check_cross_study_housekeeping_offset(study_a, study_b_clean, context="aligned_cohorts")
+        self.assertFalse(ok_batch["batch_offset_detected"])
+
+    def test_retrospective_w4_phase3_eol_sha_gates(self) -> None:
+        """Unit gate for W4 EOL-normalized Phase 3A/3B SHA-12 concordance checks."""
+        import phase3_gates as p3g
+
+        with tempfile.TemporaryDirectory() as tmp_d:
+            td = Path(tmp_d)
+            f_lf = td / "a_lf.csv"
+            f_crlf = td / "a_crlf.csv"
+            f_mut = td / "a_mut.csv"
+            f_lf.write_bytes(b"col1,col2\nval1,val2\n")
+            f_crlf.write_bytes(b"col1,col2\r\nval1,val2\r\n")
+            f_mut.write_bytes(b"col1,col2\nval1,val3\n")
+            self.assertIn(p3g._sha12(f_lf), p3g._sha12_variants(f_crlf))
+            self.assertIn(p3g._sha12(f_crlf), p3g._sha12_variants(f_lf))
+            self.assertNotIn(p3g._sha12(f_mut), p3g._sha12_variants(f_lf))
+
+    def test_v2150_eals059_060_061_discriminating_tests_gates(self) -> None:
+        """v2.15.0 Option-1 gates: RUN-P4-043, UPD-2026-12-17-05..07, 16 net-new PMIDs, 3 BK provocation NCTs & triage-card syncs."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-043 JSON (LF-only, decoupled controls & benchmarks, zero raw >=15-nt oligo leaks)
+        r43_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_043_v2150_eals059_060_061_discriminating_tests_eval.json"
+        self.assertTrue(r43_fp.is_file(), f"Missing RUN-P4-043 JSON: {r43_fp}")
+        raw_bytes = r43_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-043 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-043")
+        r43 = json.loads(raw_txt)
+        self.assertTrue(r43.get("controls_passed"))
+        self.assertTrue(r43.get("published_benchmark_passed"))
+        self.assertEqual(len(r43.get("datasets_verified_sha256", {})), 10)
+        self.assertEqual(r43["slamseq_gse296716_0h_adj_kinetics"]["insr_1h_rank_in_panel"], "1/23")
+        self.assertEqual(r43["slamseq_gse296716_0h_adj_kinetics"]["insr_4h_rank_in_panel"], "2/23")
+        self.assertAlmostEqual(r43["yadav_2023_spinal_mass_balance"]["insr_endothelial_plus_pericytes_umi_pct"], 1.98, places=2)
+        self.assertAlmostEqual(r43["yadav_2023_spinal_mass_balance"]["umi_share_pct"]["KCNMA1"]["Non_Neuronal_Total"], 79.96, places=2)
+        self.assertAlmostEqual(r43["yadav_2023_spinal_mass_balance"]["umi_share_pct"]["KCNMB4"]["Oligodendrocytes"], 90.15, places=2)
+        self.assertEqual(r43["core_structures_gtf_de_gnomad"]["pdb_9jo3_kcnma1_topology"]["a1l4e_element_counts"].get("F"), 7)
+        self.assertEqual(r43["core_structures_gtf_de_gnomad"]["pdb_9jo3_kcnma1_topology"]["a1l4e_element_counts"].get("CL", 0), 0)
+        self.assertEqual(r43["external_audited_wave1_to_3_metrics"]["eals_059_kcnma1"]["clinvar_kcnma1_single_gene_plp"], 44)
+        self.assertEqual(r43["external_audited_wave1_to_3_metrics"]["eals_059_kcnma1"]["clinvar_kcnmb4_single_gene_plp"], 0)
+        self.assertEqual(
+            r43["external_audited_wave1_to_3_metrics"]["eals_061_insr"]["clean_18nt_3ss_windows_grch38"],
+            ["chr19:7169815-7169832(-)", "chr19:7169818-7169835(-)", "chr19:7169821-7169838(-)", "chr19:7169824-7169841(-)"],
+        )
+        self.assertAlmostEqual(r43["slamseq_gse296716_0h_adj_kinetics"]["insr_1h_ddntr_0h_adj"], 0.0492, places=4)
+        self.assertAlmostEqual(r43["slamseq_gse296716_0h_adj_kinetics"]["insr_4h_ddntr_0h_adj"], 0.1273, places=4)
+
+        # 2. Citation lock v2.15.0, CT.gov bijection & gnomAD v4.1.1 snapshot (83 genes)
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 15, 0))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1207)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1079)
+        self.assertGreaterEqual(len(lock.get("ncts", {})), 287)
+        for pid in ("11283675", "11890900", "16261134", "30656450", "31152168", "31427379", "32001526", "32312822", "34252916", "35477757", "35660159", "37098056", "38553946", "38890563", "39275948", "41591909"):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.15.0 locked PMID:{pid}")
+        for nct in ("NCT03887325", "NCT05378074", "NCT07955857"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.15.0 locked {nct}")
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(tr_by_id), set(lock["ncts"].keys()), "ClinicalTrials ledger/lock bijection mismatch")
+        self.assertEqual(tr_by_id["NCT03887325"]["affected_eals_ids"], "EALS-059")
+        self.assertEqual(tr_by_id["NCT05378074"]["affected_eals_ids"], "EALS-059")
+        self.assertEqual(tr_by_id["NCT07955857"]["affected_eals_ids"], "EALS-059")
+        self.assertEqual(tr_by_id["NCT00035815"]["affected_eals_ids"], "EALS-061")
+        gn_snap = json.loads((ROOT / "cache" / "api_snapshots" / "gnomad_v411_portfolio_subnodes_snapshot.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(gn_snap["n_genes"], 83)
+        for sym in ("KCNMB4", "KCNMB1", "SMARCC2", "SMARCA2", "SMARCD3", "IGF1R", "INSRR"):
+            self.assertIn(sym, gn_snap["genes"], f"Missing gnomAD v4.1.1 snapshot gene {sym}")
+
+        # 3. Zero rank/tier/decision drift on EALS-059/060/061 & UPD-2026-12-17-05..07 hygiene
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(port_by_acc), 61)
+        for acc, sym in (("EALS-059", "KCNMA1"), ("EALS-060", "ACTL6B"), ("EALS-061", "INSR")):
+            p = port_by_acc[acc]
+            self.assertEqual(p["gene_or_drug"], sym)
+            self.assertEqual(p["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+            self.assertEqual(p["epistemic_state"], "UNPROVEN_UNTESTED")
+            self.assertEqual(p["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
+            self.assertEqual(p["unsolved_hurdle_count"], "4")
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 157)
+        self.assertEqual(port_by_acc["EALS-059"]["primary_modality_specific"], "CNS_beta4_Selective_BK_Modulator_Pre_Electrophysiology_Gate")
+        v2150_uids = ("UPD-2026-12-17-05", "UPD-2026-12-17-06", "UPD-2026-12-17-07")
+        v2150_banned = ("Wave 1", "Wave 2", "Wave 3", "CP-0", "EXP_0a", "kill-switch", "mis_z", "padj=", "Zhou 2025", "NYGC spinal MNs", "NYGC GSE330130", "ClinVar 206", "Stage 1")
+        for uid in v2150_uids:
+            self.assertIn(uid, lu_by_id, f"Missing {uid}")
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.15.0")
+            blob = json.dumps(lu_by_id[uid])
+            for bad in v2150_banned:
+                self.assertNotIn(bad, blob, f"Banned string {bad!r} leaked into {uid}")
+
+        # 4. Compiled Explorer HTML & SCHEMAS parity
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[5-9]\.\d+\)")
+        for tok in ("7S0Q", "6LTJ", "7VDV", "6V35", "9JO4", "10AD", "8GHF", "8S3E", "NCT03887325", "NCT05378074", "NCT07955857", *v2150_uids):
+            self.assertIn(tok, html_txt, f"Missing {tok!r} in compiled Explorer HTML")
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:89|9\d)` core computational")
+        self.assertRegex(sch_txt, r"`(?:15[7-9]|1[6-9]\d)` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:28[7-9]|29\d)` rows; `(?:31[2-9]|3[2-9]\d)` total trials")
 
 
 if __name__ == "__main__":

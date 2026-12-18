@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import csv
 import json
 import math
 from pathlib import Path
@@ -89,10 +90,15 @@ UNIT_REGEX_CORRUPTION_RE = re.compile(r"(?:Å³|°C|\\u00c5\\u00b3|\\u00b0C)[A-Z
 CIT_ID_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}")
 _ENGLISH_SHORT_HURDLE_WORDS = frozenset({
     "VS", "OF", "IN", "TO", "OR", "BY", "ON", "AT", "AS", "NO", "AN", "IS", "BE", "UP", "DO", "GO", "IF", "SO", "DE",
+    "ALL", "AND", "ANY", "ARE", "ART", "BUT", "CAN", "DAY", "END", "FOR", "GAP", "HAS", "KEY", "LOW", "MAX", "MAY",
+    "MIN", "NET", "NEW", "NON", "NOT", "OFF", "OLD", "ONE", "OUT", "OWN", "PAN", "PER", "PRE", "REF", "RUN", "SET",
+    "SUB", "THE", "TOX", "TWO", "USE", "VIA", "WAY", "YES", "YET",
 })
 _HURDLE_KNOWN_UNMAPPED_RE = re.compile(
     r"^(?:OFFTARGETS?|LC3YLATION|CBOUTON|POLYA|GOLGI|SNARE|EDINBURGH|MUNE|CMAP|DRG|ARM|TDP|RNP|RNA|TE)$"
 )
+_HURDLE_DUP_SCAR_RE = re.compile(r"(?<=-)(\d{2,})\1\b|\b([A-Z]{2,}\d*)\2\b")
+_HURDLE_BAD_LIT_RE = re.compile(r"\b(?:undefined|NaN)\b|\[object Object\]")
 _HURDLE_PRE_PASS = (
     ("SPONSOR_OWNED_ICH_M3R2_SINGLE_ENTITY_GLP_TOX_AND_NHP_CERVICAL_BA4_BIODISTRIBUTION_INDEPENDENT_SINGLE_ENTITY_TOX", "Single-agent_ICH_M3R2_GLP_IT_toxicology_and_NHP_cervical_BA4_biodistribution"),
     ("PROVISIONAL_POSSIBLE_OPPOSITE_SIGN", "Opposite-direction"),
@@ -107,16 +113,27 @@ _HURDLE_PRE_PASS = (
     ("PMID_37317638", "PMID:37317638"), ("KP_UU", "KPUU"), ("GT99_9PCT", ">99.9%"), ("LT0_1PCT", "<0.1%"),
     ("PLUS0048", "+0.048"), ("8_7PCT", "8.7%"), ("LE_3700", "<=3,700"), ("PLI_0_996", "pLI=0.996"),
     ("CHRONOS_MINUS1_54", "Chronos=-1.54"), ("CHRONOS_MINUS1_26", "Chronos=-1.26"),
-    ("NON_ORTHOSTERIC", "non-orthosteric"), ("NON_C9", "non-C9"), ("NON_TDP", "non-TDP-43"), ("BASELINE_34PCT", "baseline_(34%)"), ("COUNTER_SCREEN", "counter-screen"), ("PRE_PH3", "Pre-Ph3"), ("POST_QRL201", "Post-QRL-201"),
+    ("NON_ORTHOSTERIC", "non-orthosteric"), ("NON_C9", "non-C9"), ("BASELINE_34PCT", "baseline_(34%)"), ("COUNTER_SCREEN", "counter-screen"), ("PRE_PH3", "Pre-Ph3"), ("POST_QRL201", "Post-QRL-201"),
     ("ALS_GLIA", "ALS-Glia"), ("AA324_328", "aa 324-328 SKECF"), ("Q48_TO_Q72H", "q48h-q72h"),
     ("NAMPT_NMNAT2", "NAMPT->NMNAT2"), ("NMN_NAD", "NMN/NAD+"), ("NMD_BLOCKED", "NMD-blocked"),
+    ("NEURON_RESTRICTED", "Neuron-restricted"), ("IFNAR_INDEPENDENT", "IFNAR-independent"), ("EALS019_EALS053", "EALS-019 / EALS-053"),
 )
 _HURDLE_KEEP_PREFIX_RE = re.compile(
-    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
+    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Neuron-|IFNAR-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
-    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|rs[0-9]+)"
+    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+)"
 )
+_NODE_FORMAT_HURDLE_JS = r"""
+const fs = require("fs");
+const vm = require("vm");
+const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const sb = { RegExp, String, Array, Object, Boolean };
+vm.createContext(sb);
+vm.runInContext(spec.tok_js + "\n" + spec.fn_js + "\nthis.__fmt = formatHurdle;", sb);
+const out = spec.items.map(([aid, code]) => [aid, code, String(sb.__fmt(code))]);
+process.stdout.write(JSON.stringify(out));
+"""
 
 
 def _extract_inline_json(htxt: str, var_name: str):
@@ -448,8 +465,39 @@ def check_exported_scripts_and_tests_import_hygiene(
     return errs
 
 
+def _run_compiled_format_hurdle_node(
+    tok_js: str, fn_js: str, items: list[tuple[str, str]]
+) -> tuple[list[tuple[str, str, str]] | None, str | None]:
+    """Execute the compiled JS formatHurdle() inside Node VM so JS regex/pre-pass bugs never evade Python mirrors."""
+    node_bin = shutil.which("node")
+    if not node_bin or not items:
+        return None, None
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf, tempfile.NamedTemporaryFile(
+        "w", suffix=".json", encoding="utf-8", delete=False
+    ) as sf:
+        tf.write(_NODE_FORMAT_HURDLE_JS)
+        js_fp = Path(tf.name)
+        sf.write(json.dumps({"tok_js": tok_js, "fn_js": fn_js, "items": [[a, c] for a, c in items]}))
+        spec_fp = Path(sf.name)
+    try:
+        proc = subprocess.run(
+            [node_bin, str(js_fp), str(spec_fp)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+        )
+        if proc.returncode != 0:
+            return None, f"NODE_FORMAT_HURDLE_ERR: {proc.stderr.strip()[:240]}"
+        rows = json.loads(proc.stdout or "[]")
+        return [(str(a), str(c), str(o)) for a, c, o in rows], None
+    finally:
+        js_fp.unlink(missing_ok=True)
+        spec_fp.unlink(missing_ok=True)
+
+
 def check_hurdle_token_coverage(htxt: str, port_rows: list[dict[str, str]], lbl: str) -> list[str]:
-    """Verify every structured hurdle token formats cleanly via HURDLE_TOK without mangled acronyms or leading-case bugs."""
+    """Verify every structured hurdle token formats cleanly via live JS formatHurdle() (Node VM) + unmapped acronym coverage."""
     errs: list[str] = []
     m_ht = re.search(r"const HURDLE_TOK = \{([\s\S]*?)\};", htxt)
     if not m_ht:
@@ -458,13 +506,17 @@ def check_hurdle_token_coverage(htxt: str, port_rows: list[dict[str, str]], lbl:
         (k1 or k2): (v1 or v2)
         for k1, k2, v1, v2 in re.findall(r"""(?:'([^']+)'|\b([A-Z0-9]+))\s*:\s*(?:'([^']*)'|"([^"]*)")""", m_ht.group(1))
     }
+    hurdle_items: list[tuple[str, str]] = []
+    py_rendered: list[tuple[str, str, str]] = []
     for r in port_rows:
         aid = r.get("accession_id") or r.get("portfolio_id", "")
         raw_str = translate_legacy_tokens_in_prose(r.get("unsolved_hurdles_structured", ""))
         for code in (x.strip() for x in raw_str.split(";") if x.strip() and x.strip() != "NONE"):
+            hurdle_items.append((aid, code))
             pre = code
             for src_s, dst_s in _HURDLE_PRE_PASS:
                 pre = pre.replace(src_s, dst_s)
+            pre = re.sub(r"NON_TDP(?:43)?(?=_|$)", "non-TDP-43", pre)
             words: list[str] = []
             for w in (x for x in pre.split("_") if x):
                 if w in htok:
@@ -476,7 +528,8 @@ def check_hurdle_token_coverage(htxt: str, port_rows: list[dict[str, str]], lbl:
                 else:
                     if (
                         _HURDLE_KNOWN_UNMAPPED_RE.match(w)
-                        or (len(w) <= 2 and w.isupper() and w not in _ENGLISH_SHORT_HURDLE_WORDS)
+                        or (len(w) <= 3 and w.isupper() and w.isalpha() and w not in _ENGLISH_SHORT_HURDLE_WORDS)
+                        or (len(w) == 4 and w.isupper() and w.isalpha() and not re.search(r"[AEIOUY]", w))
                         or (re.search(r"[0-9]", w) and re.search(r"[A-Z]", w))
                     ):
                         errs.append(f"{lbl} unmapped HURDLE_TOK acronym '{w}' on {aid} in '{code}'")
@@ -484,10 +537,26 @@ def check_hurdle_token_coverage(htxt: str, port_rows: list[dict[str, str]], lbl:
             out = " ".join(words)
             if out and not _HURDLE_KEEP_LEAD_RE.match(out):
                 out = out[0].upper() + out[1:]
-            if "_" in out:
-                errs.append(f"{lbl} underscore survived formatHurdle on {aid}: '{out}'")
-            if re.match(r"^(?:IPSC\b|PLI=|PSer3\b|CGAS\b|N>=|Rs[0-9]+)", out):
-                errs.append(f"{lbl} leading-case corruption in formatHurdle on {aid}: '{out}'")
+            py_rendered.append((aid, code, out))
+
+    m_fn = re.search(r"function formatHurdle\([\s\S]*?\n\}", htxt)
+    rendered_pairs = py_rendered
+    if m_fn and hurdle_items:
+        js_rows, js_err = _run_compiled_format_hurdle_node(m_ht.group(0), m_fn.group(0), hurdle_items)
+        if js_err:
+            errs.append(f"{lbl} {js_err}")
+        elif js_rows is not None:
+            rendered_pairs = js_rows
+
+    for aid, code, out in rendered_pairs:
+        if "_" in out:
+            errs.append(f"{lbl} underscore survived formatHurdle on {aid}: '{out}'")
+        if _HURDLE_DUP_SCAR_RE.search(out):
+            errs.append(f"{lbl} repeated-token/digit corruption in formatHurdle on {aid}: '{out}' (from '{code}')")
+        if _HURDLE_BAD_LIT_RE.search(out):
+            errs.append(f"{lbl} JS literal corruption in formatHurdle on {aid}: '{out}'")
+        if re.match(r"^(?:IPSC\b|PLI=|PSer3\b|CGAS\b|N>=|Rs[0-9]+)", out):
+            errs.append(f"{lbl} leading-case corruption in formatHurdle on {aid}: '{out}'")
     return errs
 
 
@@ -1123,7 +1192,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
                 "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
-                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Updated Dec 2026 (v2.14.0)", "ExploreALS v2.14 ", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)",
                 "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
@@ -1585,6 +1654,19 @@ def verify_phase4_gates(
                 )
             )
         errors.extend(check_citation_lock_doi_hygiene(carbon_root / "schemas" / "verified_citations_lock.json"))
+        errors.extend(
+            check_citation_lock_pmid_and_year_hygiene(
+                carbon_root / "schemas" / "verified_citations_lock.json",
+                active_csv_paths=[
+                    reg_dir / "living_evidence_updates.csv",
+                    port_fp,
+                    reg_dir / "datasets_manifest.csv",
+                    reg_dir / "statistical_models_and_contrasts.csv",
+                ],
+                extra_html_paths=[p for p in (gh_idx, explorer_html, *mono_htmls) if p and p.is_file()],
+            )
+        )
+        errors.extend(check_renderer_dynamic_pdb_and_contrast_hygiene(carbon_root))
         eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("[3-9][0-9]b_*.py"))
         errors.extend(check_evaluator_no_hardcoded_benchmark_pass(eval_scripts))
         errors.extend(check_run_artifact_chronology(carbon_root))
@@ -2139,6 +2221,12 @@ _RETIRED_MWC_PATS = (
 )
 
 
+def strip_structured_trial_blobs(html_text: str) -> str:
+    """H5 helper: strip verbatim ClinicalTrials.gov/international trial registry JSON blobs before editorial prose/sponsor ban checks."""
+    out = re.sub(r"const DATA_TRIALS = \[.*?\];", "const DATA_TRIALS = [];", html_text, count=1, flags=re.S)
+    return re.sub(r"const DATA_INTL_TRIALS = \[.*?\];", "const DATA_INTL_TRIALS = [];", out, count=1, flags=re.S)
+
+
 def _strip_historical_js_blobs(html_text: str) -> str:
     """Remove frozen-ledger DATA_EV, DATA_FORMULAS, and DATA_UPDATES lines before scanning active HTML/JS."""
     out = re.sub(r"^const DATA_(?:EV|FORMULAS|UPDATES)\s*=.*$", "", html_text, flags=re.M)
@@ -2224,13 +2312,18 @@ def check_synthesis_tier_partition_arithmetic(synth_text: str, port_rows: list[d
 
 
 def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
-    """Assert zero banned IDs appear in lock['dois'] and zero same-prefix/journal/year duplicate-title orphan DOI collisions."""
+    """Assert zero banned IDs appear in lock['dois']/lock['pmids'] and zero same-prefix/journal/year duplicate-title orphan DOI collisions."""
     if not lock_fp.is_file():
         return []
     lk = json.loads(lock_fp.read_text(encoding="utf-8"))
     dois = lk.get("dois") or {}
+    pmids = lk.get("pmids") or {}
     banned = {str(x).lower() for x in (lk.get("banned_mismatched_ids") or [])}
     errs: list[str] = []
+    for pid in pmids:
+        pl = str(pid).strip().lower()
+        if pl in banned or f"pmid:{pl}" in banned:
+            errs.append(f"CITATION_LOCK_BANNED_PMID_PRESENT: PMID:{pid} is listed in both pmids and banned_mismatched_ids")
     by_sig: dict[tuple[str, str, str, str], list[str]] = {}
     for doi, rec in dois.items():
         dl = str(doi).lower()
@@ -2249,6 +2342,189 @@ def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
         if len(uniq) > 1:
             errs.append(
                 f"CITATION_LOCK_DUPLICATE_TITLE_SAME_JOURNAL_YEAR_DOI: {uniq} share identical title ({t_norm[:60]!r}) in {j_norm} ({yr})"
+            )
+    return errs
+
+
+_PREPRINT_JOURNAL_TOKENS = frozenset({"biorxiv", "medrxiv", "res sq", "research square", "ssrn", "preprints"})
+_MONTH_WORDS = frozenset({"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"})
+_AUTHOR_YEAR_PMID_RE = re.compile(r"\b([A-Z][A-Za-z\-]{2,})\s+(19\d{2}|20\d{2})\b([^.;\n]{0,60}?)PMID:(\d{5,9})\b")
+
+
+def find_unreferenced_lock_pmids(lock_fp: Path, text_sources: list[Path], *, candidate_pmids: set[str] | None = None) -> list[str]:
+    """Return lock PMIDs (scoped to candidate_pmids if supplied) that do not appear in any of text_sources."""
+    if not lock_fp.is_file():
+        return []
+    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+    pmids = set((lk.get("pmids") or {}).keys())
+    targets = pmids & candidate_pmids if candidate_pmids is not None else pmids
+    if not targets:
+        return []
+    found: set[str] = set()
+    for p in text_sources:
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r"(?:PMID[:\s]*|\"pmid\"\s*:\s*\"?|pubmed\.ncbi\.nlm\.nih\.gov/)(\d{5,9})\b", txt):
+            found.add(m.group(1))
+    return sorted(targets - found)
+
+
+def list_preprint_lock_entries(lock_fp: Path) -> list[dict[str, str]]:
+    """List preprint records currently stored in verified_citations_lock.json for peer-reviewed upgrade audits."""
+    if not lock_fp.is_file():
+        return []
+    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+    out: list[dict[str, str]] = []
+    for pid, rec in sorted((lk.get("pmids") or {}).items()):
+        if not isinstance(rec, dict):
+            continue
+        j_low = str(rec.get("journal") or "").strip().lower()
+        pt_low = str(rec.get("pub_types") or "").lower()
+        if j_low in _PREPRINT_JOURNAL_TOKENS or "preprint" in pt_low:
+            out.append({
+                "pmid": str(pid),
+                "journal": str(rec.get("journal") or ""),
+                "year": str(rec.get("year") or ""),
+                "doi": str(rec.get("doi") or ""),
+                "title": str(rec.get("title") or ""),
+            })
+    return out
+
+
+_HISTORICAL_WORK_ONLY_PREPRINTS = frozenset({"38979278", "41646374"})
+
+
+def check_citation_lock_pmid_and_year_hygiene(
+    lock_fp: Path,
+    active_csv_paths: list[Path],
+    *,
+    extra_html_paths: list[Path] | None = None,
+    grandfathered_preprints: frozenset[str] = _HISTORICAL_WORK_ONLY_PREPRINTS,
+) -> list[str]:
+    """H2 gate: catch unreferenced superseded-preprint orphan PMIDs and same-author/same-release Author-Year vs lock drift."""
+    if not lock_fp.is_file():
+        return []
+    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+    pmids: dict[str, Any] = lk.get("pmids") or {}
+    errs: list[str] = []
+
+    # 1. Superseded-preprint orphan check: if a preprint & peer-reviewed PMID share the same title, the preprint must not linger unreferenced
+    by_title: dict[str, list[tuple[str, bool, str]]] = {}
+    for pid, rec in pmids.items():
+        if not isinstance(rec, dict):
+            continue
+        t_norm = re.sub(r"[^a-z0-9]+", " ", str(rec.get("title") or "").lower()).strip()
+        if len(t_norm) < 35:
+            continue
+        j_low = str(rec.get("journal") or "").strip().lower()
+        pt_low = str(rec.get("pub_types") or "").lower()
+        is_pre = (j_low in _PREPRINT_JOURNAL_TOKENS) or ("preprint" in pt_low)
+        by_title.setdefault(t_norm, []).append((str(pid), is_pre, str(rec.get("journal") or "")))
+    superseded_preprints: dict[str, list[str]] = {}
+    for t_norm, grp in by_title.items():
+        if len(grp) < 2:
+            continue
+        peers = [pid for pid, is_pre, _ in grp if not is_pre]
+        pres = [pid for pid, is_pre, _ in grp if is_pre]
+        if peers and pres:
+            for pre_pid in pres:
+                if pre_pid not in grandfathered_preprints:
+                    superseded_preprints[pre_pid] = peers
+    if superseded_preprints:
+        search_paths = [p for p in [*active_csv_paths, *(extra_html_paths or [])] if p and p.is_file()]
+        orphan_pres = find_unreferenced_lock_pmids(lock_fp, search_paths, candidate_pmids=set(superseded_preprints))
+        for pre_pid in orphan_pres:
+            errs.append(
+                f"CITATION_LOCK_SUPERSEDED_PREPRINT_ORPHAN: preprint PMID:{pre_pid} is unreferenced across active registries/HTML "
+                f"and superseded by peer-reviewed {superseded_preprints[pre_pid]} (remove orphan preprint from verified_citations_lock.json)"
+            )
+
+    # 2. Same-author >1yr year drift & same-release inconsistent Author-Year (e.g. Bye 2025 vs Bye 2026 on same PMID in one release)
+    rel_pmid_years: dict[tuple[str, str], set[str]] = {}
+    for csv_fp in active_csv_paths:
+        if not csv_fp.is_file():
+            continue
+        is_upd = csv_fp.name == "living_evidence_updates.csv"
+        with csv_fp.open(encoding="utf-8-sig", newline="") as fh:
+            for row in csv.DictReader(fh):
+                rel_tag = str(row.get("release_tag") or csv_fp.name).strip() if is_upd else csv_fp.name
+                row_id = str(row.get("update_id") or row.get("accession_id") or row.get("dataset_id") or row.get("evidence_id") or "?")
+                blob = " ".join(str(v or "") for v in row.values())
+                for m in _AUTHOR_YEAR_PMID_RE.finditer(blob):
+                    au, yr_s, mid, pid = m.group(1), m.group(2), m.group(3), m.group(4)
+                    if au in _MONTH_WORDS:
+                        continue
+                    rec = pmids.get(pid)
+                    if not isinstance(rec, dict):
+                        continue
+                    fa = str(rec.get("first_author") or rec.get("authors") or "")
+                    if not fa or au.lower() not in fa.lower():
+                        continue
+                    pre_ctx = blob[max(0, m.start() - 45) : m.start()]
+                    post_ctx = blob[m.end() : m.end() + 20]
+                    rec_t_low = str(rec.get("title") or "").strip().lower()
+                    if (
+                        re.search(r"\berrat(?:a|um)\b|\bcorrection\b|\bon\s+$", mid, re.I)
+                        or re.search(r"\berrat(?:a|um)\b|\bcorrection\b", pre_ctx, re.I)
+                        or re.match(r"^\s+on\s+PMID:", post_ctx, re.I)
+                        or rec_t_low.startswith(("erratum", "correction", "author correction", "publisher correction"))
+                    ):
+                        continue
+                    ly_m = re.search(r"\b(19\d{2}|20\d{2})\b", str(rec.get("year") or rec.get("pubdate") or ""))
+                    if ly_m:
+                        if abs(int(yr_s) - int(ly_m.group(1))) > 1:
+                            errs.append(
+                                f"CITATION_AUTHOR_YEAR_DRIFT[{csv_fp.name}:{row_id}]: '{au} {yr_s}' paired with PMID:{pid} "
+                                f"whose locked year is {ly_m.group(1)} ({fa})"
+                            )
+                    if is_upd:
+                        rel_pmid_years.setdefault((rel_tag, pid), set()).add(f"{au} {yr_s}")
+    for (rel_tag, pid), labels in sorted(rel_pmid_years.items()):
+        yrs = {lbl.split()[-1] for lbl in labels}
+        if len(yrs) > 1:
+            errs.append(
+                f"CITATION_SAME_RELEASE_YEAR_INCONSISTENCY[{rel_tag}]: PMID:{pid} cited with conflicting years {sorted(labels)}"
+            )
+    return errs
+
+
+def check_compiled_bare_pdb_coverage(htxt: str, expected_pdb_ids: list[str] | set[str], lbl: str = "index.html") -> list[str]:
+    """H4 helper: assert every expected 4-character PDB ID appears in the compiled ACC_TOKEN_RE bare-PDB alternation."""
+    m = re.search(r"PDB\[:\\s\]\+\(\[0-9\]\[A-Za-z0-9\]\{3\}\)\|\(([^)]+)\)", htxt)
+    if not m:
+        return [f"{lbl}: missing ACC_TOKEN_RE bare-PDB alternation"]
+    bare_set = {x.strip().upper() for x in m.group(1).split("|") if x.strip()}
+    missing = sorted({str(p).strip().upper() for p in expected_pdb_ids if str(p).strip()} - bare_set)
+    if missing:
+        return [f"{lbl}: bare PDB auto-linker missing active PDB IDs: {missing[:20]}"]
+    return []
+
+
+def check_renderer_dynamic_pdb_and_contrast_hygiene(carbon_root: Path) -> list[str]:
+    """H4 gate: enforce dynamic bare-PDB builder wiring and ban hardcoded 'NNN candidate-linked rows' in Explorer renderer templates."""
+    sdir = carbon_root / "work" / "phase4_final_synthesis" / "scripts"
+    if not sdir.is_dir():
+        return []
+    errs: list[str] = []
+    for req_fn in ("02_render_phase4_synthesis.py", "_monograph_compiler.py"):
+        fp = sdir / req_fn
+        if fp.is_file():
+            txt = fp.read_text(encoding="utf-8")
+            if "build_dossier_js_svg_core(" not in txt:
+                errs.append(
+                    f"RENDERER_STATIC_PDB_REGEX: {req_fn} must call build_dossier_js_svg_core(...) instead of static DOSSIER_JS_SVG_CORE"
+                )
+    hardcoded_linked_re = re.compile(r"\b\d{3}\s+candidate-linked\s+rows\b")
+    for py_fp in sorted(sdir.glob("*.py")):
+        if py_fp.name.startswith("test_"):
+            continue
+        txt = py_fp.read_text(encoding="utf-8", errors="ignore")
+        m = hardcoded_linked_re.search(txt)
+        if m:
+            errs.append(
+                f"RENDERER_HARDCODED_CONTRAST_COUNT: {py_fp.name} hardcodes {m.group(0)!r} "
+                f"(derive dynamically from DATA_FORMULAS.filter(x => x.cid).length)"
             )
     return errs
 

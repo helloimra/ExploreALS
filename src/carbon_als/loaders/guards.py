@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 import hashlib
 from pathlib import Path
 import re
@@ -865,6 +865,84 @@ def is_snrna_pair_cross_lineage_ambient_soup(
     return bool(cpm_oth >= float(min_primary_cpm) and cpm_tgt < cpm_oth * float(max_ratio))
 
 
+def check_cross_study_housekeeping_offset(
+    expr_study_a: Mapping[str, float | Sequence[float]],
+    expr_study_b: Mapping[str, float | Sequence[float]],
+    *,
+    anchor_genes: Sequence[str] = ("STMN2", "ACTB", "GAPDH", "CHAT", "TUBB3", "MAP2"),
+    max_abs_median_log2_shift: float = 0.5,
+    already_log2: bool = True,
+    pseudocount: float = 1.0,
+    min_anchors: int = 2,
+    context: str = "cross_study_comparison",
+    strict: bool = True,
+) -> dict[str, Any]:
+    """H6 guard: block naive cross-study expression fold-changes when housekeeping/anchor genes exhibit a global batch offset."""
+
+    def _extract_study_median(raw: float | Sequence[float] | np.ndarray | pd.Series) -> float | None:
+        if isinstance(raw, (int, float, np.floating, np.integer)) and not isinstance(raw, bool):
+            v = float(raw)
+            return v if np.isfinite(v) else None
+        arr = np.asarray(list(raw), dtype=float)
+        arr = arr[np.isfinite(arr)]
+        return float(np.median(arr)) if arr.size > 0 else None
+
+    per_anchor: dict[str, float] = {}
+    for g in anchor_genes:
+        if g not in expr_study_a or g not in expr_study_b:
+            continue
+        ma = _extract_study_median(expr_study_a[g])
+        mb = _extract_study_median(expr_study_b[g])
+        if ma is None or mb is None:
+            continue
+        if not already_log2:
+            if ma + pseudocount <= 0.0 or mb + pseudocount <= 0.0:
+                continue
+            la = float(np.log2(ma + pseudocount))
+            lb = float(np.log2(mb + pseudocount))
+        else:
+            la, lb = ma, mb
+        per_anchor[g] = round(lb - la, 6)
+
+    if len(per_anchor) < int(min_anchors):
+        msg = (
+            f"CROSS_STUDY_INSUFFICIENT_ANCHORS in {context}: only {len(per_anchor)} shared anchor(s) "
+            f"found (need >= {min_anchors}) from {list(anchor_genes)}"
+        )
+        if strict:
+            raise ValueError(msg)
+        return {
+            "context": context,
+            "n_anchors_matched": len(per_anchor),
+            "per_anchor_delta_log2": per_anchor,
+            "median_signed_shift": None,
+            "median_abs_shift": None,
+            "max_abs_median_log2_shift": float(max_abs_median_log2_shift),
+            "batch_offset_detected": True,
+            "error": msg,
+        }
+
+    deltas = np.asarray(list(per_anchor.values()), dtype=float)
+    med_signed = float(np.median(deltas))
+    med_abs = float(np.median(np.abs(deltas)))
+    offset_detected = abs(med_signed) > float(max_abs_median_log2_shift)
+    res: dict[str, Any] = {
+        "context": context,
+        "n_anchors_matched": len(per_anchor),
+        "per_anchor_delta_log2": per_anchor,
+        "median_signed_shift": round(med_signed, 6),
+        "median_abs_shift": round(med_abs, 6),
+        "max_abs_median_log2_shift": float(max_abs_median_log2_shift),
+        "batch_offset_detected": bool(offset_detected),
+    }
+    if strict and offset_detected:
+        raise AssertionError(
+            f"CROSS_STUDY_BATCH_OFFSET_BLOCKED in {context}: median signed anchor shift {med_signed:+.3f} log2 "
+            f"exceeds threshold +/-{max_abs_median_log2_shift:.2f} across {len(per_anchor)} anchors ({per_anchor})"
+        )
+    return res
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "assert_1based_exon_coords",
@@ -879,6 +957,7 @@ __all__ = [
     "assert_unique_donors",
     "assert_unique_id_column",
     "audit_external_table_integrity",
+    "check_cross_study_housekeeping_offset",
     "classify_open_license",
     "download_https_structure",
     "flag_cross_lineage_soup_and_closed_atac",

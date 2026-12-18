@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (154 rows, 45 releases).
+"""Clean display projection for Living Research Log entries (157 rows, 46 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.15.0",
+        "dt": "2026-12-17",
+        "scope": "REGISTRY_GATE",
+        "badge": "Next-Test Triage · 157 Log",
+        "digest": "Executed computational discriminating-test evaluations across EALS-061 (INSR), EALS-060 (ACTL6B), and EALS-059 (KCNMA1): corroborated INSR 1h SLAM-seq NMD turnover and four exploratory in silico 18-nt 3'SS windows, mapped the full ACTL6B FLAM_C Alu trap and 41-aa tryptic blind spot (biology strictly before chemistry), and deprioritized pan-neuronal KCNMA1 Exon-1 PAS ASOs and pan-alpha vascular BK openers on baseline, mouse Brenner beta4-brake, and human headache provocation evidence (0 additions).",
+        "summary": "Completed computational discriminating-test evaluations across Tier 3 exploratory targets INSR (EALS-061), ACTL6B (EALS-060), and KCNMA1 (EALS-059) backed by 10 SHA-256-verified core datasets (RUN-P4-043, UPD-2026-12-17-05..07; 157 Living Research Log entries across 46 releases; 1,207 PMIDs [+16 net-new], 1,079 DOIs [+16], 287 ClinicalTrials.gov records [+3 BK-opener headache provocation trials: NCT03887325, NCT05378074, NCT07955857] / 312 total studies; 83 live gnomAD v4.1.1 genes [+7]; 0 candidate additions, 0 tier/rank shifts, and 0 diffs on frozen historical stage tables across all 61 hypotheses). First, on INSR (EALS-061), NMDi-free 4sU SLAM-seq (PMID:41120751, GSE296716) ranks INSR #1/23 at 1h (n=2 vs 2, ddNTR=+0.0492, readcount -1.368) and #2/23 at 4h (Ctrl n=1), corroborating SH-SY5Y Zeng 2025 preprint SMG1-11j rescue (+1.969 vs non-EJC STMN2 +0.706); GTEx v2 (18,877 samples) retires the 105-nt donor (0 reads), Yadav parenchymal spinal snRNA (PMID:36731429) shows Endothelial+Pericytes supply 1.98% of UMIs (despite 394.7 CPM per endothelial nucleus) vs 69.48% Oligodendrocytes and 0.44% Motoneurons, cryo-EM PDB 7S0Q (PMID:35660159) rules out covalent Cys551-Cys544 (2.035 \u00c5) hybrid heterodimerization (favoring ERAD clearance despite 58 non-covalent L2-IGF1R contacts), and four exploratory in silico 18-nt 3'SS windows (chr19:7169815-7169832(-), chr19:7169818-7169835(-), chr19:7169821-7169838(-), chr19:7169824-7169841(-)) clear 0-mm/1-mm off-targets (0 IGF1R/INSRR <=2-mm; WT AlphaGenome Exon-7 safe) in contrast to 1,001-10,803 2-mm repeat hits at the CE body/5'SS, gating INSR on phospho-IR/AKT rescue vs IGF1R buffering. Second, on ACTL6B (EALS-060), RepeatMasker maps the entire Intron-4 cryptic exon inside an antisense FLAM_C Alu monomer (0/21 clean 18-nt windows; 24-25 nt escapes still embed 18-nt Alu sub-cores with 3,869-5,461 2-mm hits and collide with Roche/UCL filings); while Brown i3N RNA (-31.4%, >2x UNC13A -16.0%, ACTL6A +14.9%), Faura 2025 FTLD-TDP (9/12 contrasts, adj. p=0.0033), Cali 2025 SH-SY5Y DsiRNA nucleolar pre-rRNA failure (PMID:39275948), and Ruf/Hop compound nBAF co-depletion (SMARCC2 P=0.0112) keep loss-of-function viable alongside a 41-aa 0-Lys/Arg tryptic blind spot (SH-SY5Y Scialo Welch 95% CIs upper bound 41.9-64.4%), null Hop exomes, 74 itemized unaffected het parents in Cali 2025, and null AF-O94805-F1 ClinVar 3D enrichment around Pro123-Trp124 (2 strict dominant median 10.02 \u00c5 vs 14 recessive median 12.45 \u00c5, p=0.417; paralog ACTL6A 6LTJ/7VDV/9UXC p=0.60-1.00) require a 3-arm genetic plus non-tryptic PRM gate strictly before chemistry. Third, on KCNMA1 (EALS-059), high constitutive Exon-1 ALE baselines (15.6-54.7% Bryce-Smith; 43.9% Zeng; 41.4-63.4% high-RIN GTEx; 79.96% non-neuronal spinal KCNMA1; 90.15% oligodendrocyte KCNMB4 bystander caveat) and bidirectional channelopathy risk (live NCBI ClinVar 44 single-gene P/LP [67 incl. CNVs]; GenCC 8 PNKD3, 2 Liang-Wang, 4 CADEDS assertions) deprioritize pan-neuronal PAS ASOs, while BMS-204352 stroke failure, KCNQ5 activity, and human headache provocation (NCT03887325 CT.gov N=43, migraine arm 21/22 vs 0/22 placebo; NCT05378074 published N=21 completed 11/21 vs 4/21 placebo; NCT07955857 recruiting as of Dec 2026 [estimated N=30]; 0 ALS trials) deprioritize pan-alpha vascular openers; mouse Brenner 2005 beta4-brake GoF polarity (PMID:16261134), Ruf-vs-quarantined-Barretto GSE330130 KCNMB4 discordance, and 6V22/6V35/9JO3/9JO4/10AD/8GHF/8S3E lipid-crevice geometry gate any beta4 analog chemistry behind direct TDP-43-depleted iPSC-MN electrophysiology.",
+        "bullets": [
+            "EALS-061 (INSR) NMD Kinetics, 3'SS Shortlist & 7S0Q: Corroborates 1h SLAM-seq turnover (#1/23, ddNTR=+0.0492) and four in silico IGF1R-sparing 18-nt 3'SS windows vs CE-body/5'SS repeat traps (1,001-10,803 2-mm hits), while retiring the 105-nt donor, parenchymal snRNA arterial dominance (1.98% Endo+Peri vs 69.48% Oligo), and covalent Cys551-Cys544 hybrid heterodimerization (PDB 7S0Q, PMID:35660159) pending p-IR/AKT rescue vs IGF1R buffering (UPD-2026-12-17-05).",
+            "EALS-060 (ACTL6B) FLAM_C Alu Trap & Biology Gate: Maps 0/21 clean 18-nt windows inside antisense FLAM_C Alu (24-25 nt escapes still embed high-GC Alu sub-cores and collide with Roche/UCL filings), documents the 41-aa 0-Lys/Arg tryptic blind spot (Scialo CIs upper bound 41.9-64.4%), retires AF-O94805-F1 ClinVar 3D AD-vs-AR enrichment (p=0.417), and mandates a 3-arm genetic plus non-tryptic PRM gate before chemistry (UPD-2026-12-17-06).",
+            "EALS-059 (KCNMA1) Modality Triage & Cryo-EM Bounds: Deprioritizes pan-neuronal Exon-1 PAS ASOs (high constitutive baseline + ClinVar 44 single-gene P/LP) and pan-alpha vascular openers (BMS-204352 stroke failure + NCT03887325/NCT05378074/NCT07955857 provocation), flags mouse Brenner 2005 beta4 kinetic-brake polarity and Ruf-vs-Barretto GSE330130 KCNMB4 discordance, and calibrates 9JO3/9JO4/10AD/8GHF/8S3E cryo-EM geometry behind direct MN electrophysiology (UPD-2026-12-17-07).",
+        ],
+    },
     {
         "tag": "v2.14.0",
         "dt": "2026-12-17",
@@ -520,6 +533,42 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-17-07": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "KCNMA1 Modality Triage: PAS Block & Pan-Alpha Openers Deprioritized",
+        "dlt": ["PAS ASO & Pan-Alpha Deprioritized", "+3 CT.gov Provocation Trials", "Mouse Brenner Beta4-Brake Gate"],
+        "htk": "Deprioritized pan-neuronal KCNMA1 Exon-1 PAS ASOs (high constitutive baseline + ClinVar 44 single-gene P/LP) and pan-alpha vascular BK openers (BMS-204352 headache provocation NCT03887325/NCT05378074/NCT07955857), flagging mouse Brenner 2005 beta4-brake polarity and lipid-crevice cryo-EM geometry behind direct MN electrophysiology.",
+        "tk": "Deprioritizes pan-neuronal Exon-1 PAS ASOs (15.6-54.7% live i3N; 41.4-63.4% high-RIN GTEx; ClinVar 44 single-gene P/LP) and pan-alpha vascular openers (BMS-204352 stroke failure + 3 provocation trials; 0 ALS trials), calibrating 9JO3/9JO4/10AD/8GHF/8S3E geometry and mouse Brenner 2005 beta4-brake polarity behind direct TDP-43-KD MN patch-clamp testing.",
+        "plbl": "Prior Unresolved KCNMA1 Baseline ALE, Polarity, Vascular & Cryo-EM Questions",
+        "sv": [
+            "Constitutive Exon-1 ALE Baselines, Mouse Brenner 2005 Beta4-Brake Polarity & Tissue Benchmarks",
+            "Human BMS-204352 Vascular Headache Provocation & Calibrated 6V22/9JO3/9JO4/10AD/8GHF/8S3E Selectivity",
+        ],
+    },
+    "UPD-2026-12-17-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ACTL6B FLAM_C Alu Trap, Tryptic Blind Spot & Biology Gate",
+        "dlt": ["0/21 Clean 18-nt Alu Windows", "41-aa Tryptic Blind Spot", "3-Arm Genetic Gate Before ASO"],
+        "htk": "Mapped a full antisense FLAM_C Alu repeat trap across the ACTL6B Intron-4 cryptic exon (0/21 clean 18-nt windows; 24-25 nt escapes still embed Alu sub-cores), retired AF-O94805-F1 ClinVar 3D AD-vs-AR enrichment around Pro123-Trp124 (p=0.417), and sequenced a 3-arm genetic plus non-tryptic PRM gate ahead of chemistry.",
+        "tk": "Exposes an antisense FLAM_C Alu repeat trap (0/21 clean 18-nt windows; Roche/UCL collisions), a 41-aa 0-Lys/Arg tryptic blind spot (SH-SY5Y Scialo CIs upper bound 41.9-64.4%), and null AF-O94805-F1 ClinVar 3D enrichment (2 dominant vs 14 recessive residues, p=0.417), mandating 3-arm genetic plus Glu-C/Asp-N PRM testing before chemistry.",
+        "plbl": "Prior Unresolved ACTL6B Repeat-Element ASO, +23-aa Observability & Mechanism Questions",
+        "sv": [
+            "Full FLAM_C Alu Repeat Trap (0/21 18-nt Clean), Native Exon-4 Skipping & Multi-Cohort Replication",
+            "Compound nBAF Loss vs. +23-aa Toxic Gain Balance, 41-aa Tryptic Blind Spot & Null 3D ClinVar Enrichment",
+        ],
+    },
+    "UPD-2026-12-17-05": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "INSR NMD Kinetics, 3'SS ASO Shortlist & Hybrid 7S0Q Dissection",
+        "dlt": ["1h SLAM-seq #1/23 NMD", "4 In Silico 18-nt 3'SS Windows", "7S0Q Disulfide Retired"],
+        "htk": "Corroborated direct INSR 1h SLAM-seq NMD turnover (#1/23, ddNTR=+0.0492) and identified four in silico IGF1R-sparing 18-nt 3'SS candidate windows versus CE-body/5'SS repeat traps (1,001-10,803 2-mm hits), retiring the 105-nt donor, parenchymal snRNA arterial dominance, and covalent PDB 7S0Q hybrid heterodimerization.",
+        "tk": "Corroborates NMDi-free 1h SLAM-seq turnover (#1/23; ddNTR=+0.0492) and identifies four exploratory in silico 18-nt 3'SS windows (0 IGF1R/INSRR <=2-mm; WT AlphaGenome Exon-7 safe), retiring the 105-nt donor (0 GTEx reads), parenchymal snRNA arterial dominance (1.98% Endo+Peri vs 69.48% Oligo), and covalent Cys551-Cys544 7S0Q heterodimerization pending p-IR/AKT rescue.",
+        "plbl": "Prior Unresolved INSR Decay Kinetics, Lumbar Arterial Origin & ASO Feasibility",
+        "sv": [
+            "1h SLAM-seq NMD Kinetics, Yadav Parenchymal Spinal Mass Balance & Hybrid PDB 7S0Q Dissection",
+            "CE-Body/5'SS Repeat Trap vs. Four Exploratory In Silico 18-nt 3'SS Windows & Signaling Gate",
+        ],
+    },
     "UPD-2026-12-17-04": {
         "sc": "REGISTRY_GATE",
         "shdr": "Human Safety Limits Hold 6 Axes Off-Portfolio; CSF Watches & AD-Only TYK2",

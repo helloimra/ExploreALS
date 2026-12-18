@@ -3816,6 +3816,163 @@ def audit_work_outputs(
     }
 
 
+_UNIVERSAL_DBL_NEG_RE = re.compile(
+    r"\b(?:(?:undetected|absent|not\s+detected|unobserved)\s+(?:in|across|of)\s+0/\d+"
+    r"|(?:fail(?:s|ed|ing)?|miss(?:es|ed|ing)?)\s+(?:in\s+|across\s+|of\s+)?0/[1-9]\d*)\b",
+    re.IGNORECASE,
+)
+
+
+def _scan_universal_double_neg(obj: Any, rel: str, errors: list[str], path: str = "") -> None:
+    pth_low = path.lower()
+    if any(tok in pth_low for tok in ("self_check", "self_test", "synthetic")):
+        return
+    if isinstance(obj, dict):
+        for kk, vv in obj.items():
+            nxt = f"{path}.{kk}" if path else str(kk)
+            if isinstance(vv, str):
+                dm = _UNIVERSAL_DBL_NEG_RE.search(vv)
+                if dm is not None:
+                    errors.append(
+                        f"DOUBLE_NEGATIVE_DETECTION_PHRASE: {rel}@{nxt} contains inverted double-negative "
+                        f"{dm.group(0)!r} (write 'detected in 0/N' or 'undetected across all N')"
+                    )
+            elif isinstance(vv, (dict, list)):
+                _scan_universal_double_neg(vv, rel, errors, nxt)
+    elif isinstance(obj, list):
+        for ii, vv in enumerate(obj):
+            nxt = f"{path}[{ii}]"
+            if isinstance(vv, str):
+                dm = _UNIVERSAL_DBL_NEG_RE.search(vv)
+                if dm is not None:
+                    errors.append(
+                        f"DOUBLE_NEGATIVE_DETECTION_PHRASE: {rel}@{nxt} contains inverted double-negative "
+                        f"{dm.group(0)!r} (write 'detected in 0/N' or 'undetected across all N')"
+                    )
+            elif isinstance(vv, (dict, list)):
+                _scan_universal_double_neg(vv, rel, errors, nxt)
+
+
+def audit_exploratory_dir(
+    root: Path,
+    target_dir: Path,
+    *,
+    require_lf: bool = True,
+    include_probes: bool = False,
+) -> dict[str, Any]:
+    """H3 universal exploratory campaign audit: AST invariants + RFC-8259/LF/biosecurity/recursive JSON invariants without phase4/6 schema coupling."""
+    tdir = target_dir if target_dir.is_absolute() else (root / target_dir)
+    if not tdir.is_dir():
+        return {
+            "target_dir": str(tdir),
+            "n_scripts_checked": 0,
+            "n_outputs_checked": 0,
+            "n_caches_checked": 0,
+            "errors": [f"EXPLORATORY_DIR_MISSING: {tdir}"],
+            "passed": False,
+        }
+
+    errors: list[str] = []
+    scripts: list[Path] = sorted(tdir.glob("*.py"))
+    if (tdir / "scripts").is_dir():
+        scripts.extend(sorted((tdir / "scripts").glob("*.py")))
+    if include_probes and (tdir / "probes").is_dir():
+        scripts.extend(sorted((tdir / "probes").glob("*.py")))
+
+    for sfp in scripts:
+        rel_s = sfp.relative_to(root).as_posix() if sfp.is_relative_to(root) else str(sfp)
+        src = sfp.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"""['"]ftp://""", src, re.I):
+            errors.append(f"FTP_URL_IN_SCRIPT: {rel_s} contains ftp:// URL (use https://)")
+        try:
+            tree = ast.parse(src, filename=str(sfp))
+        except SyntaxError as exc:
+            errors.append(f"SYNTAX_ERROR_IN_SCRIPT: {rel_s} ({exc})")
+            continue
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Attribute)
+                and node.func.attr in ("find", "findall", "findtext")
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+                and re.search(r"^\.//.*ArticleId", node.args[0].value)
+            ):
+                errors.append(
+                    f"UNSCOPED_PUBMED_ARTICLEID_XPATH: {rel_s}:L{node.lineno} calls .{node.func.attr}({node.args[0].value!r}) "
+                    f"(use './PubmedData/ArticleIdList/ArticleId' or carbon_als.public_apis.extract_pubmed_article_ids)"
+                )
+            elif isinstance(node, ast.Dict):
+                for k_n, v_n in zip(node.keys, node.values):
+                    if (
+                        isinstance(k_n, ast.Constant)
+                        and k_n.value == "published_benchmark_passed"
+                        and isinstance(v_n, ast.Constant)
+                        and v_n.value is True
+                    ):
+                        errors.append(
+                            f"HARDCODED_BENCHMARK_PASS_TRUE: {rel_s}:L{v_n.lineno} assigns literal True to 'published_benchmark_passed' "
+                            f"(derive dynamically from empirical benchmark checks)"
+                        )
+            elif isinstance(node, ast.Assign):
+                for tgt in node.targets:
+                    if (
+                        isinstance(tgt, ast.Subscript)
+                        and isinstance(tgt.slice, ast.Constant)
+                        and tgt.slice.value == "published_benchmark_passed"
+                        and isinstance(node.value, ast.Constant)
+                        and node.value.value is True
+                    ):
+                        errors.append(
+                            f"HARDCODED_BENCHMARK_PASS_TRUE: {rel_s}:L{node.lineno} assigns literal True to ['published_benchmark_passed']"
+                        )
+
+    out_jsons: list[Path] = []
+    if (tdir / "outputs").is_dir():
+        out_jsons.extend(sorted((tdir / "outputs").glob("*.json")))
+    out_jsons.extend(sorted(tdir.glob("*.json")))
+    for fp in out_jsons:
+        rel = fp.relative_to(root).as_posix() if fp.is_relative_to(root) else str(fp)
+        raw_bytes = fp.read_bytes()
+        if require_lf and b"\r\n" in raw_bytes:
+            errors.append(f"CRLF_LINE_ENDINGS: {rel} contains Windows CRLF bytes (write LF-only JSON)")
+        txt = raw_bytes.decode("utf-8")
+        if fp.name not in ARCHIVED_RAW_HEADER_PROBES and SEQ_GUARD_RE.search(txt):
+            errors.append(f"BIOSECURITY_HIT: {rel}")
+        try:
+            data = json.loads(txt, parse_constant=_reject_non_rfc8259)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"INVALID_RFC8259_JSON: {rel} ({exc})")
+            continue
+        _scan_recursive_invariants(data, rel, errors)
+        _scan_universal_double_neg(data, rel, errors)
+        if isinstance(data, dict):
+            meta = data.get("_meta")
+            if (isinstance(meta, dict) and meta.get("controls_passed") is False) or data.get("controls_passed") is False:
+                errors.append(f"CONTROLS_FAILED: {rel} (controls_passed=False)")
+            has_meta_ctrl = isinstance(meta, dict) and ("controls_passed" in meta)
+            if has_meta_ctrl and "contradictions_and_exclusions" in data:
+                ce = data.get("contradictions_and_exclusions")
+                if not ce or (isinstance(ce, dict) and not any(bool(v) for v in ce.values())):
+                    errors.append(f"EMPTY_CONTRADICTIONS_BLOCK: {rel} has empty contradictions_and_exclusions")
+
+    cache_jsons = sorted((tdir / "cache").glob("*.json")) if (tdir / "cache").is_dir() else []
+    for cfp in cache_jsons:
+        rel_c = cfp.relative_to(root).as_posix() if cfp.is_relative_to(root) else str(cfp)
+        if SEQ_GUARD_RE.search(cfp.read_text(encoding="utf-8", errors="ignore")):
+            errors.append(f"BIOSECURITY_HIT_CACHE: {rel_c}")
+
+    return {
+        "target_dir": tdir.relative_to(root).as_posix() if tdir.is_relative_to(root) else str(tdir),
+        "n_scripts_checked": len(scripts),
+        "n_outputs_checked": len(out_jsons),
+        "n_caches_checked": len(cache_jsons),
+        "errors": errors,
+        "passed": len(errors) == 0,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify work/*/outputs/*.json RFC-8259, biosecurity, contracts, and staleness.")
     parser.add_argument("--scope", choices=("active", "all"), default="active")
@@ -3824,9 +3981,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--since-phase", type=int, default=None, help="Restrict audit to phases >= N (e.g. --since-phase 19).")
     parser.add_argument("--exclude-phase", action="append", default=None, help="Exclude specific phase number(s), e.g. --exclude-phase 19 while a sibling session runs (repeatable).")
     parser.add_argument("--include-frozen-mtime", action="store_true", help="Also report historical mtime staleness on closed shipped phases (phase3a..phase18).")
+    parser.add_argument("--dir", action="append", dest="exploratory_dirs", default=None, help="Audit exploratory campaign dir(s) (e.g. --dir work/orbital_followup_2026_12_17) with universal AST & JSON invariants.")
+    parser.add_argument("--allow-crlf", action="store_true", help="When used with --dir, do not fail on legacy CRLF line endings in exploratory JSON outputs.")
+    parser.add_argument("--include-probes", action="store_true", help="When used with --dir, also lint scripts under <dir>/probes/.")
     parser.add_argument("--print-digest", action="append", default=None, help="Print exact status_digest key-value tables for work/phase6_post_v20/outputs/<prefix>*.json (repeatable).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args(argv)
+
+    if args.exploratory_dirs:
+        rc = 0
+        for d_raw in args.exploratory_dirs:
+            d_rep = audit_exploratory_dir(
+                args.root,
+                Path(d_raw),
+                require_lf=not args.allow_crlf,
+                include_probes=args.include_probes,
+            )
+            if d_rep["errors"]:
+                print(
+                    f"FAIL [--dir {d_rep['target_dir']}]: {len(d_rep['errors'])} error(s) across "
+                    f"{d_rep['n_scripts_checked']} scripts, {d_rep['n_outputs_checked']} JSON outputs, {d_rep['n_caches_checked']} caches:"
+                )
+                for e in d_rep["errors"]:
+                    print(f"  - {e}")
+                rc = 1
+            else:
+                print(
+                    f"PASS [--dir {d_rep['target_dir']}]: {d_rep['n_scripts_checked']} scripts, "
+                    f"{d_rep['n_outputs_checked']} JSON outputs, {d_rep['n_caches_checked']} caches (0 errors)."
+                )
+        return rc
 
     rep = audit_work_outputs(
         args.root,

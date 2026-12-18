@@ -182,8 +182,10 @@ def verify_phase3a_gates(
                 errors.append(f"BIOSECURITY SEQUENCE LEAK in {fp.relative_to(carbon_root).as_posix()}: '{m.group(0)[:20]}'")
 
     if mode == "full" and rep_fp.is_file():
-        expected_stamp = f"REGISTRY_CONCORDANCE_SHA12: offtarget={_sha12(ot_fp)} readiness={_sha12(rd_fp)}"
-        if expected_stamp not in rep_fp.read_text(encoding="utf-8"):
-            errors.append(f"PHASE3A report stale vs registries (missing {expected_stamp})")
+        rep_txt = rep_fp.read_text(encoding="utf-8")
+        m_st = re.search(r"REGISTRY_CONCORDANCE_SHA12:\s+offtarget=([0-9a-f]{12})\s+readiness=([0-9a-f]{12})", rep_txt)
+        if not m_st or m_st.group(1) not in _sha12_variants(ot_fp) or m_st.group(2) not in _sha12_variants(rd_fp):
+            expected_stamp = f"REGISTRY_CONCORDANCE_SHA12: offtarget={_sha12(ot_fp)} readiness={_sha12(rd_fp)}"
+            errors.append(f"PHASE3A report stale vs registries (missing EOL-normalized {expected_stamp})")
 
     return errors

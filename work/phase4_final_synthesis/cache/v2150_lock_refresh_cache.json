@@ -1,0 +1,310 @@
+{
+  "PMID:11283675": {
+    "pmid": "11283675",
+    "doi": "10.1038/86546",
+    "pmcid": "",
+    "title": "Targeting acute ischemic stroke with a calcium-sensitive opener of maxi-K potassium channels.",
+    "first_author": "Gribkoff VK",
+    "senior_author": "Yeola SW",
+    "journal": "Nat Med",
+    "pubdate": "2001 Apr",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:11890900": {
+    "pmid": "11890900",
+    "doi": "10.1016/s0014-2999(02)01287-6",
+    "pmcid": "",
+    "title": "Activation of KCNQ5 channels stably expressed in HEK293 cells by BMS-204352.",
+    "first_author": "Dupuis DS",
+    "senior_author": "Olesen SP",
+    "journal": "Eur J Pharmacol",
+    "pubdate": "2002 Feb 22",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:16261134": {
+    "pmid": "16261134",
+    "doi": "10.1038/nn1573",
+    "pmcid": "",
+    "title": "BK channel beta4 subunit reduces dentate gyrus excitability and protects against temporal lobe seizures.",
+    "first_author": "Brenner R",
+    "senior_author": "Aldrich RW",
+    "journal": "Nat Neurosci",
+    "pubdate": "2005 Dec",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:30656450": {
+    "pmid": "30656450",
+    "doi": "10.1007/s00439-019-01972-3",
+    "pmcid": "",
+    "title": "Mutations in ACTL6B, coding for a subunit of the neuron-specific chromatin remodeling complex nBAF, cause early onset severe developmental and epileptic encephalopathy with brain hypomyelination and cerebellar atrophy.",
+    "first_author": "Fichera M",
+    "senior_author": "Elia M",
+    "journal": "Hum Genet",
+    "pubdate": "2019 Feb",
+    "publication_types": [
+      "Clinical Trial",
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31152168": {
+    "pmid": "31152168",
+    "doi": "10.1093/hmg/ddz117",
+    "pmcid": "PMC6735855",
+    "title": "De novo loss-of-function KCNMA1 variants are associated with a new multiple malformation syndrome and a broad spectrum of developmental and neurological phenotypes.",
+    "first_author": "Liang L",
+    "senior_author": "Wang QK",
+    "journal": "Hum Mol Genet",
+    "pubdate": "2019 Sep 01",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:31427379": {
+    "pmid": "31427379",
+    "doi": "10.1085/jgp.201912457",
+    "pmcid": "PMC6785733",
+    "title": "KCNMA1-linked channelopathy.",
+    "first_author": "Bailey CS",
+    "senior_author": "Meredith AL",
+    "journal": "J Gen Physiol",
+    "pubdate": "2019 Oct 07",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Review"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32001526": {
+    "pmid": "32001526",
+    "doi": "10.1126/science.aaz9761",
+    "pmcid": "",
+    "title": "Structure of nucleosome-bound human BAF complex.",
+    "first_author": "He S",
+    "senior_author": "Xu Y",
+    "journal": "Science",
+    "pubdate": "2020 Feb 21",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:32312822": {
+    "pmid": "32312822",
+    "doi": "10.1073/pnas.1908238117",
+    "pmcid": "PMC7211998",
+    "title": "Loss of the neural-specific BAF subunit ACTL6B relieves repression of early response genes and causes recessive autism.",
+    "first_author": "Wenderski W",
+    "senior_author": "Gleeson JG",
+    "journal": "Proc Natl Acad Sci U S A",
+    "pubdate": "2020 May 05",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:34252916": {
+    "pmid": "34252916",
+    "doi": "10.1097/j.pain.0000000000002238",
+    "pmcid": "",
+    "title": "Opening of BKCa channels causes migraine attacks: a new downstream target for the treatment of migraine.",
+    "first_author": "Al-Karagholi MA",
+    "senior_author": "Ashina M",
+    "journal": "Pain",
+    "pubdate": "2021 Oct 01",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35477757": {
+    "pmid": "35477757",
+    "doi": "10.1038/s41586-022-04658-5",
+    "pmcid": "",
+    "title": "Structure of human chromatin-remodelling PBAF complex bound to a nucleosome.",
+    "first_author": "Yuan J",
+    "senior_author": "Chen Z",
+    "journal": "Nature",
+    "pubdate": "2022 May",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:35660159": {
+    "pmid": "35660159",
+    "doi": "10.1016/j.str.2022.05.007",
+    "pmcid": "PMC9364964",
+    "title": "How insulin-like growth factor I binds to a hybrid insulin receptor type 1 insulin-like growth factor receptor.",
+    "first_author": "Xu Y",
+    "senior_author": "Lawrence MC",
+    "journal": "Structure",
+    "pubdate": "2022 Aug 04",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:37098056": {
+    "pmid": "37098056",
+    "doi": "10.1073/pnas.2302325120",
+    "pmcid": "PMC10160969",
+    "title": "Membrane protein isolation and structure determination in cell-derived membrane vesicles.",
+    "first_author": "Tao X",
+    "senior_author": "MacKinnon R",
+    "journal": "Proc Natl Acad Sci U S A",
+    "pubdate": "2023 May 02",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38553946": {
+    "pmid": "38553946",
+    "doi": "10.1002/1873-3468.14863",
+    "pmcid": "",
+    "title": "Cryo-EM structure of the Slo1 potassium channel with the auxiliary \u03b31 subunit suggests a mechanism for depolarization-independent activation.",
+    "first_author": "Redhardt M",
+    "senior_author": "Raisch T",
+    "journal": "FEBS Lett",
+    "pubdate": "2024 Apr",
+    "publication_types": [
+      "Research Support, Non-U.S. Gov't",
+      "Letter"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:38890563": {
+    "pmid": "38890563",
+    "doi": "10.1186/s10194-024-01808-0",
+    "pmcid": "PMC11186171",
+    "title": "Hypersensitivity to BKCa channel opening in persistent post-traumatic headache.",
+    "first_author": "Al-Khazali HM",
+    "senior_author": "Ashina H",
+    "journal": "J Headache Pain",
+    "pubdate": "2024 Jun 18",
+    "publication_types": [
+      "Journal Article",
+      "Randomized Controlled Trial"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:39275948": {
+    "pmid": "39275948",
+    "doi": "10.1016/j.gim.2024.101251",
+    "pmcid": "PMC12042808",
+    "title": "Clinical and genetic delineation of autosomal recessive and dominant ACTL6B-related developmental brain disorders.",
+    "first_author": "Cali E",
+    "senior_author": "Maroofian R",
+    "journal": "Genet Med",
+    "pubdate": "2025 Apr",
+    "publication_types": [
+      "Journal Article",
+      "Research Support, N.I.H., Extramural",
+      "Research Support, Non-U.S. Gov't",
+      "Multicenter Study"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  },
+  "PMID:41591909": {
+    "pmid": "41591909",
+    "doi": "10.1073/pnas.2507707123",
+    "pmcid": "PMC12867685",
+    "title": "The BK channel-NS1619 agonist complex reveals molecular insights into allosteric activation gating.",
+    "first_author": "Gonzalez-Sanabria N",
+    "senior_author": "Latorre R",
+    "journal": "Proc Natl Acad Sci U S A",
+    "pubdate": "2026 Feb 03",
+    "publication_types": [
+      "Journal Article"
+    ],
+    "is_preprint": false,
+    "has_retraction_notice": false,
+    "retraction_in_pmids": [],
+    "erratum_in_pmids": [],
+    "source_api": "NCBI_PubMed_EUtils_efetch"
+  }
+}

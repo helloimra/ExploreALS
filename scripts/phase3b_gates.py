@@ -16,6 +16,7 @@ from phase3_gates import (
     _read_text_or_gz,
     _reject_nan_const,
     _sha12,
+    _sha12_variants,
 )
 from provenance_gates import verify_provenance_gates
 
@@ -202,6 +203,15 @@ def verify_phase3b_gates(
                 if iv_c not in sso_by_iv or int(sso_by_iv[iv_c]["rank_within_gene"]) != int(rk_s):
                     errors.append(f"PHASE3B report cites #{rk_s} {iv_c} inconsistent with phase3b_denovo_sso_intervals.csv")
             _check_iv_status_segments("PHASE3B_DENOVO_UNBIASED_DISCOVERY.md", rep_txt)
-            if f"REGISTRY_CONCORDANCE_SHA12: denovo_cands={_sha12(cand_fp)} denovo_sso={_sha12(sso_fp)} denovo_ev={_sha12(ev_fp)}" not in rep_txt:
+            m_st3b = re.search(
+                r"REGISTRY_CONCORDANCE_SHA12:\s+denovo_cands=([0-9a-f]{12})\s+denovo_sso=([0-9a-f]{12})\s+denovo_ev=([0-9a-f]{12})",
+                rep_txt,
+            )
+            if (
+                not m_st3b
+                or m_st3b.group(1) not in _sha12_variants(cand_fp)
+                or m_st3b.group(2) not in _sha12_variants(sso_fp)
+                or m_st3b.group(3) not in _sha12_variants(ev_fp)
+            ):
                 errors.append("PHASE3B report stale vs registries")
     return errors

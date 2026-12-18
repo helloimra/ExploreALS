@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from _dossier_js_svg_core import DOSSIER_JS_SVG_CORE
+from _dossier_js_svg_core import build_dossier_js_svg_core
 from _dossier_js_svg_custom import DOSSIER_JS_SVG_CUSTOM
 from _dossier_js_view import DOSSIER_JS_VIEW
 from _monograph_specs_t1 import MONOGRAPH_SPECS_T1
@@ -151,7 +151,9 @@ def write_standalone_monographs(
     n_datasets: int = 46,
     ds_tier_counts: tuple[int, int, int] = (36, 17, 2),
     upd_counts: dict[str, int] | None = None,
+    extra_pdb_ids: tuple[str, ...] | list[str] | set[str] = (),
 ) -> list[Path]:
+    dossier_js_svg_core = build_dossier_js_svg_core(extra_pdb_ids)
     mono_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     port_by_id = {r["id"]: r for r in js_port}
@@ -190,7 +192,7 @@ def write_standalone_monographs(
             '  <a href="#main-content" class="sr-skip">Skip to main content</a>',
             '  <div class="max-w-[1440px] mx-auto pb-4">',
             '    <header class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5">',
-            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.14.0 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
+            '      <div class="font-mono text-xs"><span class="font-semibold">ExploreALS v2.15.0 &middot; Target &amp; Modality Monograph</span> <span class="text-[var(--muted-foreground)]">&middot; Ricardo Agoga</span></div>',
             f'      <div class="flex flex-wrap items-center gap-3"><button type="button" data-print-page="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer no-print" title="Print monograph or save as PDF">Print</button><a href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#replication/cand/{cid}" class="text-[var(--link)] underline decoration-dotted hover:decoration-solid font-mono text-xs">Verify Data &amp; Code &rarr;</a><a id="explorer-back-link" href="../CARBON_ALS_INTERACTIVE_EXPLORER.html#dossier/{cid}" class="text-[var(--link)] underline font-mono text-xs">&larr; Open in Full {len(js_port)}-Hypothesis Explorer</a></div>',
             "    </header>",
             '    <main id="main-content" tabindex="-1">',
@@ -241,7 +243,7 @@ def write_standalone_monographs(
             f"const DATA_UPDATES_COUNT = {_safe_json({cid: int((upd_counts or {}).get(cid, 0))})};",
             'function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}',
             'function decBadge(d, id="", epi=""){if(d==="KEEP_CORE")return \'<span class="px-1.5 py-0.5 rounded font-mono font-semibold text-[var(--success)] border border-[var(--success)] text-xs whitespace-nowrap" title="Causal human ALS genetics and/or human TDP-43 pathology + functional rescue">Keep &middot; Core</span>\';if(d==="KEEP_EXPLORATORY_UNPROVEN")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--warning)] border border-[var(--warning)] text-xs whitespace-nowrap" title="Untested preclinical/biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory</span>\';if(d==="RECLASSIFY_BENCHMARK_OR_BIOMARKER"){if(id==="EALS-013"||id==="EALS-032")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical ALS standard-of-care &amp; in vitro screen calibration benchmark">SOC Benchmark</span>\';if(id==="EALS-003")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established human physiological Kv7.2/7.3 pharmacodynamic reference (commercially withdrawn drug)">Clinical PD Reference</span>\';if(id==="EALS-017")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation candidate CSF biomarker panel (rs3831317-genotyped; individual symptomatic associations)">Candidate CSF Panel</span>\';if(epi==="CANDIDATE_BIOMARKER"||id==="EALS-043"||id==="EALS-044"||id==="EALS-045")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-dashed border-[var(--primary)] text-xs whitespace-nowrap" title="Pre-validation untargeted CSF proteomic candidate marker requiring targeted PRM / immunoassay bridging">Candidate CSF Marker</span>\';return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--primary)] border border-[var(--primary)] text-xs whitespace-nowrap" title="Established clinical benchmark or fluid staging biomarker">Benchmark</span>\';}if(epi==="DEPRIORITIZED_TESTED_REGIMEN")return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-dashed border-[var(--error)] text-xs whitespace-nowrap" title="Tested regimen deprioritized based on negative biomarker, combination, or sensitivity outcomes and exposure margins (distinct from target falsification)">Drop &middot; Deprioritized</span>\';return \'<span class="px-1.5 py-0.5 rounded font-mono text-[var(--error)] border border-[var(--error)] text-xs whitespace-nowrap" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint based on human RCT futility, CNS exposure/safety limits, or assay confounding">Drop &middot; Excluded</span>\';}',
-            DOSSIER_JS_SVG_CORE,
+            dossier_js_svg_core,
             DOSSIER_JS_SVG_CUSTOM,
             DOSSIER_JS_VIEW,
             f"let activeTab = 'dossiers'; let selectedId = '{cid}'; dossierId = '{cid}';",

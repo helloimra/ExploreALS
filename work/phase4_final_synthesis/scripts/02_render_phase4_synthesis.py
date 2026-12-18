@@ -33,7 +33,7 @@ from _subnode_v3_projection import project_subnode_v3  # noqa: E402
 from _dossier_card_splits_b import structure_dossier_card  # noqa: E402
 from _summary_dossier_projection import build_summary_dossiers, clean_prose  # noqa: E402
 from _monograph_compiler import compile_monograph_bundle, write_standalone_monographs  # noqa: E402
-from _dossier_js_svg_core import DOSSIER_JS_SVG_CORE  # noqa: E402
+from _dossier_js_svg_core import build_dossier_js_svg_core, extract_pdb_ids_from_objects  # noqa: E402
 from _dossier_js_svg_custom import DOSSIER_JS_SVG_CUSTOM  # noqa: E402
 from _dossier_js_view import DOSSIER_JS_VIEW  # noqa: E402
 from _living_updates_display import RELEASE_META, UPDATES_DISPLAY  # noqa: E402
@@ -329,12 +329,17 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.14.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.15.0 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
             f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including reclassified EALS-021 icerguastat under "
             f"evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} "
-            f"Living Research Log entries, incorporating v2.14.0 single-gene ACTL6B (EALS-060, ENSG00000077080, Tier 3 Discovery, "
+            f"Living Research Log entries, incorporating v2.15.0 computational discriminating-test evaluations across EALS-061 "
+            f"INSR (1h SLAM-seq #1/23, 4 clean 18-nt 3'SS windows, PDB 7S0Q PMID:35660159), EALS-060 ACTL6B (FLAM_C Alu "
+            f"0/21 18-nt trap, 41-aa tryptic blind spot, Cali 2025 PMID:39275948, 6LTJ/7VDV/9UXC null 3D ClinVar), and "
+            f"EALS-059 KCNMA1 (PAS ASO and BMS-204352 headache provocation NCT03887325/NCT05378074/NCT07955857 "
+            f"deprioritizations, Brenner 2005 beta4 brake PMID:16261134, 6V22/9JO3/9JO4/10AD/8GHF/8S3E cryo-EM calibration; "
+            f"UPD-2026-12-17-05..07, RUN-P4-043), alongside v2.14.0 single-gene ACTL6B (EALS-060, ENSG00000077080, Tier 3 Discovery, "
             f"staged Tier-A DS_PDB_ACTL6B_BAF AF-O94805-F1 + paralog PDB 9UXC PMID:41657245, 69-nt Ex4-Ex5 cryptic exon, "
             f"Kozareva preprint -1.702, NYGC M1 42.5% vs 15.6%, Roche WO2023104693) and INSR (EALS-061, ENSG00000171105, "
             f"Tier 3 Discovery, staged Tier-A DS_PDB_INSR_IRA PDB 8VJB INSR-A + 4 IGF-2 PMID:38521788, 112-nt Ex6-Ex7 NMD exon, "
@@ -469,12 +474,16 @@ def main() -> None:
         trials_rows=trials_rows,
         intl_trials=js_intl_trials,
     )
+    discovered_pdb_ids = extract_pdb_ids_from_objects(
+        ds_rows, port_rows, js_updates, stat_rows, mono_map, js_sum
+    )
+    dossier_js_svg_core = build_dossier_js_svg_core(discovered_pdb_ids)
     html_text = (
         html_head_stamped
         + html_tabs_stamped
         + data_block
         + EXPLORER_JS_BODY
-        + DOSSIER_JS_SVG_CORE
+        + dossier_js_svg_core
         + DOSSIER_JS_SVG_CUSTOM
         + DOSSIER_JS_VIEW
         + UPDATES_TAB_JS
@@ -519,14 +528,14 @@ def main() -> None:
     }
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
-            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts)
+            mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts, extra_pdb_ids=discovered_pdb_ids)
             pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
     html_fp.write_text(html_text, encoding="utf-8", newline="\n")
-    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts)
+    mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts, extra_pdb_ids=discovered_pdb_ids)
     pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:

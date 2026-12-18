@@ -201,6 +201,14 @@
       "year": 2026,
       "verified_via": "ncbi_efetch_v2120"
     },
+    "10.1002/1873-3468.14863": {
+      "doi": "10.1002/1873-3468.14863",
+      "pmid": "38553946",
+      "title": "Cryo-EM structure of the Slo1 potassium channel with the auxiliary γ1 subunit suggests a mechanism for depolarization-independent activation.",
+      "first_author": "Redhardt M",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1002/1873-3468.70198": {
       "doi": "10.1002/1873-3468.70198",
       "first_author": "Koide S",
@@ -859,6 +867,14 @@
       "journal": "J Neurol",
       "title": "Cerebrospinal fluid inflammatory proteomic profiling identifies biomarkers linked to disease progression in amyotrophic lateral sclerosis.",
       "year": 2026
+    },
+    "10.1007/s00439-019-01972-3": {
+      "doi": "10.1007/s00439-019-01972-3",
+      "pmid": "30656450",
+      "title": "Mutations in ACTL6B, coding for a subunit of the neuron-specific chromatin remodeling complex nBAF, cause early onset severe developmental and epileptic encephalopathy with brain hypomyelination and cerebellar atrophy.",
+      "first_author": "Fichera M",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1007/s10072-021-05319-7": {
       "doi": "10.1007/s10072-021-05319-7",
@@ -1681,6 +1697,14 @@
       "title": "Homozygous missense variants in YKT6 result in loss of function and are associated with developmental delay, with or without severe infantile liver disease and risk for hepatocellular carcinoma.",
       "type": "journal-article"
     },
+    "10.1016/j.gim.2024.101251": {
+      "doi": "10.1016/j.gim.2024.101251",
+      "pmid": "39275948",
+      "title": "Clinical and genetic delineation of autosomal recessive and dominant ACTL6B-related developmental brain disorders.",
+      "first_author": "Cali E",
+      "year": 2025,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1016/j.ijpddr.2021.03.003": {
       "journal": "Int J Parasitol Drugs Drug Resist",
       "title": "Monepantel pharmaco-therapeutic evaluation in cattle: Pattern of efficacy against multidrug resistant nematodes.",
@@ -2234,6 +2258,14 @@
       "title": "Multisystem Proteinopathy Mutations in VCP/p97 Increase NPLOC4·UFD1L Binding and Substrate Processing.",
       "year": 2019
     },
+    "10.1016/j.str.2022.05.007": {
+      "doi": "10.1016/j.str.2022.05.007",
+      "pmid": "35660159",
+      "title": "How insulin-like growth factor I binds to a hybrid insulin receptor type 1 insulin-like growth factor receptor.",
+      "first_author": "Xu Y",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1016/j.xcrm.2023.100957": {
       "doi": "10.1016/j.xcrm.2023.100957",
       "pmid": "36889319",
@@ -2268,6 +2300,14 @@
       "journal": "Cell Genom",
       "title": "Single-nucleus transcriptome atlas of orbitofrontal cortex in ALS with a deep learning-based decoding of alternative polyadenylation mechanisms.",
       "year": "2025"
+    },
+    "10.1016/s0014-2999(02)01287-6": {
+      "doi": "10.1016/s0014-2999(02)01287-6",
+      "pmid": "11890900",
+      "title": "Activation of KCNQ5 channels stably expressed in HEK293 cells by BMS-204352.",
+      "first_author": "Dupuis DS",
+      "year": 2002,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1016/s0022-510x(01)00613-x": {
       "doi": "10.1016/s0022-510x(01)00613-x",
@@ -2545,6 +2585,14 @@
       "title": "A double-blind randomized clinical trial in amyotrophic lateral sclerosis using lamotrigine: effects on CSF glutamate, aspartate, branched-chain amino acid levels and clinical parameters.",
       "year": "2003"
     },
+    "10.1038/86546": {
+      "doi": "10.1038/86546",
+      "pmid": "11283675",
+      "title": "Targeting acute ischemic stroke with a calcium-sensitive opener of maxi-K potassium channels.",
+      "first_author": "Gribkoff VK",
+      "year": 2001,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1038/bjc.1991.147": {
       "doi": "10.1038/bjc.1991.147",
       "first_author": "Lien EA",
@@ -2782,6 +2830,14 @@
       "first_author": "Ng B",
       "year": 2017,
       "verified_via": "ncbi_efetch_v2129"
+    },
+    "10.1038/nn1573": {
+      "doi": "10.1038/nn1573",
+      "pmid": "16261134",
+      "title": "BK channel beta4 subunit reduces dentate gyrus excitability and protects against temporal lobe seizures.",
+      "first_author": "Brenner R",
+      "year": 2005,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1038/nprot.2013.095": {
       "first_author": "Giustarini D",
@@ -3207,6 +3263,14 @@
       "doi": "10.1038/s41586-022-04436-3",
       "first_author": "Brown AL",
       "year": 2022
+    },
+    "10.1038/s41586-022-04658-5": {
+      "doi": "10.1038/s41586-022-04658-5",
+      "pmid": "35477757",
+      "title": "Structure of human chromatin-remodelling PBAF complex bound to a nucleosome.",
+      "first_author": "Yuan J",
+      "year": 2022,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1038/s41586-022-04844-5": {
       "first_author": "Campisi L",
@@ -4181,6 +4245,14 @@
       "title": "Human cGAS catalytic domain has an additional DNA-binding interface that enhances enzymatic activity and liquid-phase condensation.",
       "year": "2019"
     },
+    "10.1073/pnas.1908238117": {
+      "doi": "10.1073/pnas.1908238117",
+      "pmid": "32312822",
+      "title": "Loss of the neural-specific BAF subunit ACTL6B relieves repression of early response genes and causes recessive autism.",
+      "first_author": "Wenderski W",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1073/pnas.2005748117": {
       "doi": "10.1073/pnas.2005748117",
       "first_author": "Zu T",
@@ -4195,6 +4267,14 @@
       "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175.",
       "year": 2022
     },
+    "10.1073/pnas.2302325120": {
+      "doi": "10.1073/pnas.2302325120",
+      "pmid": "37098056",
+      "title": "Membrane protein isolation and structure determination in cell-derived membrane vesicles.",
+      "first_author": "Tao X",
+      "year": 2023,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1073/pnas.2424906122": {
       "doi": "10.1073/pnas.2424906122",
       "first_author": "Huang",
@@ -4202,6 +4282,14 @@
       "title": "Stepwise activation of SARM1 for cell death and axon degeneration revealed by a biosynthetic NMN mimic.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2025
+    },
+    "10.1073/pnas.2507707123": {
+      "doi": "10.1073/pnas.2507707123",
+      "pmid": "41591909",
+      "title": "The BK channel-NS1619 agonist complex reveals molecular insights into allosteric activation gating.",
+      "first_author": "Gonzalez-Sanabria N",
+      "year": 2026,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1073/pnas.2522444122": {
       "doi": "10.1073/pnas.2522444122",
@@ -4560,6 +4648,14 @@
       "title": "Four drug-sensitive subunits are required for maximal effect of a voltage sensor-targeted KCNQ opener.",
       "year": "2018"
     },
+    "10.1085/jgp.201912457": {
+      "doi": "10.1085/jgp.201912457",
+      "pmid": "31427379",
+      "title": "KCNMA1-linked channelopathy.",
+      "first_author": "Bailey CS",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1086/344210": {
       "doi": "10.1086/344210",
       "first_author": "Reid E",
@@ -4857,6 +4953,14 @@
       "year": 2013,
       "verified_via": "ncbi_efetch_v2130"
     },
+    "10.1093/hmg/ddz117": {
+      "doi": "10.1093/hmg/ddz117",
+      "pmid": "31152168",
+      "title": "De novo loss-of-function KCNMA1 variants are associated with a new multiple malformation syndrome and a broad spectrum of developmental and neurological phenotypes.",
+      "first_author": "Liang L",
+      "year": 2019,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1093/jimmun/vkaf283.992": {
       "first_author": "Chizari Shahab",
       "journal": "The Journal of Immunology",
@@ -5001,6 +5105,14 @@
       "first_author": "Venkova K",
       "year": 2014,
       "verified_via": "ncbi_efetch_v2140"
+    },
+    "10.1097/j.pain.0000000000002238": {
+      "doi": "10.1097/j.pain.0000000000002238",
+      "pmid": "34252916",
+      "title": "Opening of BKCa channels causes migraine attacks: a new downstream target for the treatment of migraine.",
+      "first_author": "Al-Karagholi MA",
+      "year": 2021,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1097/wad.0000000000000202": {
       "doi": "10.1097/wad.0000000000000202",
@@ -5556,6 +5668,14 @@
       "year": 2020,
       "verified_via": "ncbi_efetch_v21211"
     },
+    "10.1126/science.aaz9761": {
+      "doi": "10.1126/science.aaz9761",
+      "pmid": "32001526",
+      "title": "Structure of nucleosome-bound human BAF complex.",
+      "first_author": "He S",
+      "year": 2020,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "10.1126/science.abn1725": {
       "doi": "10.1126/science.abn1725",
       "pmid": "37384704",
@@ -5811,6 +5931,14 @@
       "journal": "Mol Neurodegener",
       "title": "Prevention of intestinal obstruction reveals progressive neurodegeneration in mutant TDP-43 (A315T) mice.",
       "year": "2014"
+    },
+    "10.1186/s10194-024-01808-0": {
+      "doi": "10.1186/s10194-024-01808-0",
+      "pmid": "38890563",
+      "title": "Hypersensitivity to BKCa channel opening in persistent post-traumatic headache.",
+      "first_author": "Al-Khazali HM",
+      "year": 2024,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "10.1186/s12867-015-0042-8": {
       "doi": "10.1186/s12867-015-0042-8",
@@ -8504,6 +8632,22 @@
       "status": "WITHDRAWN",
       "title": "31P-MRS Imaging to Assess the Effects of CNM-Au8 on Impaired Neuronal Redox State in Amyotrophic Lateral Sclerosis (REPAIR-ALS)"
     },
+    "NCT03887325": {
+      "brief_title": "The Effects of Maxipost (BMS 204352) on Cerebral Hemodynamic and Headache in Healthy Volunteers and Migraine Patients",
+      "official_title": "To Investigate the Headache Induction and the Cerebral Hemodynamic Changes After Infusion of Maxipost in Healthy Volunteers and Migraine Patients",
+      "title": "The Effects of Maxipost (BMS 204352) on Cerebral Hemodynamic and Headache in Healthy Volunteers and Migraine Patients",
+      "sponsor": "Danish Headache Center",
+      "status": "COMPLETED",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "NA"
+      ],
+      "enrollment": 43,
+      "has_results": false,
+      "primary_completion_date": "2020-02-29",
+      "completion_date": "2020-02-29",
+      "last_update_post_date": "2020-06-16"
+    },
     "NCT03912987": {
       "brief_title": "TRIAL READY (Clinical Trial Readiness)",
       "completion_date": "2031-06",
@@ -9879,6 +10023,22 @@
       "sponsor": "University of Florida",
       "status": "COMPLETED",
       "title": "Adenosine 2A Receptor Antagonism and AIH in ALS"
+    },
+    "NCT05378074": {
+      "brief_title": "Hypersensitivity to Opening of BKCa Channels in Post-Traumatic Headache",
+      "official_title": "Hypersensitivity to Opening of BKCa Channels in Post-Traumatic Headache: A Randomized Clinical Trial",
+      "title": "Hypersensitivity to Opening of BKCa Channels in Post-Traumatic Headache",
+      "sponsor": "Danish Headache Center",
+      "status": "UNKNOWN",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "NA"
+      ],
+      "enrollment": 21,
+      "has_results": false,
+      "primary_completion_date": "2023-12-31",
+      "completion_date": "2023-12-31",
+      "last_update_post_date": "2022-09-02"
     },
     "NCT05397665": {
       "brief_title": "Pharmacodynamic EffIcacy and Clinical Benefit of AT 007 in Patients With Sorbitol Dehydrogenase (SORD) Deficiency",
@@ -11815,6 +11975,22 @@
       "status": "NOT_YET_RECRUITING",
       "title": "A Study of Single Ascending Doses of NI112 in Adults With Amyotrophic Lateral Sclerosis (ALS)"
     },
+    "NCT07955857": {
+      "brief_title": "Induction of Migraine Attacks With Aura and Opening of BKCa Channels",
+      "official_title": "Induction of Migraine Attacks With Aura and Opening of BKCa Channels: A Randomized Clinical Trial",
+      "title": "Induction of Migraine Attacks With Aura and Opening of BKCa Channels",
+      "sponsor": "Danish Headache Center",
+      "status": "RECRUITING",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "enrollment": 30,
+      "has_results": false,
+      "primary_completion_date": "2027-07-01",
+      "completion_date": "2027-12-31",
+      "last_update_post_date": "2026-11-24"
+    },
     "NCT07987694": {
       "brief_title": "A Phase 2 Evaluation of CST-210 in Amyotrophic Lateral Sclerosis",
       "official_title": "A Randomized, Double-Blind, Placebo-Controlled, 2-way Crossover Study to Evaluate the Safety, Tolerability and Effect of CST-210 in Participants With ALS",
@@ -11864,6 +12040,18 @@
       "pubdate": "2001 Feb",
       "title": "Targeted deletion of the gene encoding iron regulatory protein-2 causes misregulation of iron metabolism and neurodegenerative disease in mice."
     },
+    "11283675": {
+      "pmid": "11283675",
+      "title": "Targeting acute ischemic stroke with a calcium-sensitive opener of maxi-K potassium channels.",
+      "first_author": "Gribkoff VK",
+      "year": 2001,
+      "pubdate": "2001 Apr",
+      "journal": "Nat Med",
+      "doi": "10.1038/86546",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "11571341": {
       "doi": "10.1212/wnl.57.6.1094",
       "journal": "Neurology",
@@ -11892,6 +12080,18 @@
       "pubdate": "2002 Feb 8",
       "title": "Adult-onset primary open-angle glaucoma caused by mutations in optineurin.",
       "year": "2002"
+    },
+    "11890900": {
+      "pmid": "11890900",
+      "title": "Activation of KCNQ5 channels stably expressed in HEK293 cells by BMS-204352.",
+      "first_author": "Dupuis DS",
+      "year": 2002,
+      "pubdate": "2002 Feb 22",
+      "journal": "Eur J Pharmacol",
+      "doi": "10.1016/s0014-2999(02)01287-6",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "12039935": {
       "doi": "10.1200/JCO.2002.09.116",
@@ -12080,6 +12280,18 @@
       "journal": "J Nucl Med",
       "pubdate": "2005 Oct",
       "title": "In vivo measurement of brain monoamine oxidase B occupancy by rasagiline, using (11)C-l-deprenyl and PET."
+    },
+    "16261134": {
+      "pmid": "16261134",
+      "title": "BK channel beta4 subunit reduces dentate gyrus excitability and protects against temporal lobe seizures.",
+      "first_author": "Brenner R",
+      "year": 2005,
+      "pubdate": "2005 Dec",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/nn1573",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "16288218": {
       "doi": "10.1038/sj.onc.1209225",
@@ -14359,6 +14571,18 @@
       "pubdate": "2019 Jan 10",
       "title": "Discovery of a Novel cGAMP Competitive Ligand of the Inactive Form of STING."
     },
+    "30656450": {
+      "pmid": "30656450",
+      "title": "Mutations in ACTL6B, coding for a subunit of the neuron-specific chromatin remodeling complex nBAF, cause early onset severe developmental and epileptic encephalopathy with brain hypomyelination and cerebellar atrophy.",
+      "first_author": "Fichera M",
+      "year": 2019,
+      "pubdate": "2019 Feb",
+      "journal": "Hum Genet",
+      "doi": "10.1007/s00439-019-01972-3",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "30661429": {
       "doi": "10.1080/15548627.2019.1569925",
       "first_author": "Agrotis A",
@@ -14567,6 +14791,18 @@
       "pubdate": "2019 Jun 11",
       "title": "Human cGAS catalytic domain has an additional DNA-binding interface that enhances enzymatic activity and liquid-phase condensation."
     },
+    "31152168": {
+      "pmid": "31152168",
+      "title": "De novo loss-of-function KCNMA1 variants are associated with a new multiple malformation syndrome and a broad spectrum of developmental and neurological phenotypes.",
+      "first_author": "Liang L",
+      "year": 2019,
+      "pubdate": "2019 Sep 01",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddz117",
+      "pmcid": "PMC6735855",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "31180352": {
       "doi": "10.3791/59232",
       "first_author": "Khateeb K",
@@ -14652,6 +14888,18 @@
       "journal": "Neuron",
       "pubdate": "2019 Oct 23",
       "title": "CRISPR Interference-Based Platform for Multimodal Genetic Screens in Human iPSC-Derived Neurons."
+    },
+    "31427379": {
+      "pmid": "31427379",
+      "title": "KCNMA1-linked channelopathy.",
+      "first_author": "Bailey CS",
+      "year": 2019,
+      "pubdate": "2019 Oct 07",
+      "journal": "J Gen Physiol",
+      "doi": "10.1085/jgp.201912457",
+      "pmcid": "PMC6785733",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "31439023": {
       "pmid": "31439023",
@@ -14901,6 +15149,18 @@
       "title": "Structural basis of p62/SQSTM1 helical filaments and their role in cellular cargo uptake.",
       "year": "2020"
     },
+    "32001526": {
+      "pmid": "32001526",
+      "title": "Structure of nucleosome-bound human BAF complex.",
+      "first_author": "He S",
+      "year": 2020,
+      "pubdate": "2020 Feb 21",
+      "journal": "Science",
+      "doi": "10.1126/science.aaz9761",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "32064760": {
       "pmid": "32064760",
       "title": "Loss of non-canonical KCC2 functions promotes developmental apoptosis of cortical projection neurons.",
@@ -15011,6 +15271,18 @@
       "title": "Passenger Mutations Confound Phenotypes of SARM1-Deficient Mice.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2020
+    },
+    "32312822": {
+      "pmid": "32312822",
+      "title": "Loss of the neural-specific BAF subunit ACTL6B relieves repression of early response genes and causes recessive autism.",
+      "first_author": "Wenderski W",
+      "year": 2020,
+      "pubdate": "2020 May 05",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1908238117",
+      "pmcid": "PMC7211998",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "32343555": {
       "pmid": "32343555",
@@ -15638,6 +15910,18 @@
       "pubdate": "2021 Sep",
       "title": "Genomic atlas of the proteome from brain, CSF and plasma prioritizes proteins implicated in neurological disorders."
     },
+    "34252916": {
+      "pmid": "34252916",
+      "title": "Opening of BKCa channels causes migraine attacks: a new downstream target for the treatment of migraine.",
+      "first_author": "Al-Karagholi MA",
+      "year": 2021,
+      "pubdate": "2021 Oct 01",
+      "journal": "Pain",
+      "doi": "10.1097/j.pain.0000000000002238",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "34267353": {
       "pmid": "34267353",
       "title": "Author Correction: Cryo-EM structures of the full-length human KCC2 and KCC3 cation-chloride cotransporters.",
@@ -15981,6 +16265,18 @@
       "title": "An ALS-associated KIF5A mutant forms oligomers and aggregates and induces neuronal toxicity.",
       "year": "2022"
     },
+    "35477757": {
+      "pmid": "35477757",
+      "title": "Structure of human chromatin-remodelling PBAF complex bound to a nucleosome.",
+      "first_author": "Yuan J",
+      "year": 2022,
+      "pubdate": "2022 May",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-04658-5",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "35507016": {
       "pmid": "35507016",
       "title": "The Gene Curation Coalition: A global effort to harmonize gene-disease evidence resources.",
@@ -16035,6 +16331,18 @@
       "journal": "Nat Biotechnol",
       "pubdate": "2022 Oct",
       "title": "Expanding RNAi therapeutics to extrahepatic tissues with lipophilic conjugates."
+    },
+    "35660159": {
+      "pmid": "35660159",
+      "title": "How insulin-like growth factor I binds to a hybrid insulin receptor type 1 insulin-like growth factor receptor.",
+      "first_author": "Xu Y",
+      "year": 2022,
+      "pubdate": "2022 Aug 04",
+      "journal": "Structure",
+      "doi": "10.1016/j.str.2022.05.007",
+      "pmcid": "PMC9364964",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "35662832": {
       "doi": "10.1002/trc2.12296",
@@ -16679,6 +16987,18 @@
       "journal": "Nat Neurosci",
       "pubdate": "2023 May",
       "title": "Tau activation of microglial cGAS-IFN reduces MEF2C-mediated cognitive resilience."
+    },
+    "37098056": {
+      "pmid": "37098056",
+      "title": "Membrane protein isolation and structure determination in cell-derived membrane vesicles.",
+      "first_author": "Tao X",
+      "year": 2023,
+      "pubdate": "2023 May 02",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2302325120",
+      "pmcid": "PMC10160969",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "37117777": {
       "first_author": "Jiang Y",
@@ -17425,6 +17745,18 @@
       "pubdate": "2024 Sep 17",
       "title": "Venous thromboembolism risk in amyotrophic lateral sclerosis: a hospital record-linkage study."
     },
+    "38553946": {
+      "pmid": "38553946",
+      "title": "Cryo-EM structure of the Slo1 potassium channel with the auxiliary γ1 subunit suggests a mechanism for depolarization-independent activation.",
+      "first_author": "Redhardt M",
+      "year": 2024,
+      "pubdate": "2024 Apr",
+      "journal": "FEBS Lett",
+      "doi": "10.1002/1873-3468.14863",
+      "pmcid": null,
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "38554107": {
       "pmid": "38554107",
       "title": "The diversity of splicing modifiers acting on A-1 bulged 5'-splice sites reveals rules for rational drug design.",
@@ -17596,6 +17928,18 @@
       "verified_via": "ncbi_efetch_v291_erratum",
       "year": 2024
     },
+    "38890563": {
+      "pmid": "38890563",
+      "title": "Hypersensitivity to BKCa channel opening in persistent post-traumatic headache.",
+      "first_author": "Al-Khazali HM",
+      "year": 2024,
+      "pubdate": "2024 Jun 18",
+      "journal": "J Headache Pain",
+      "doi": "10.1186/s10194-024-01808-0",
+      "pmcid": "PMC11186171",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
+    },
     "38906501": {
       "first_author": "Gunes Y",
       "journal": "Chem Biol Interact",
@@ -17765,6 +18109,18 @@
       "journal": "Cells",
       "pubdate": "2024 Aug 28",
       "title": "V-ATPase Dysfunction in the Brain: Genetic Insights and Therapeutic Opportunities."
+    },
+    "39275948": {
+      "pmid": "39275948",
+      "title": "Clinical and genetic delineation of autosomal recessive and dominant ACTL6B-related developmental brain disorders.",
+      "first_author": "Cali E",
+      "year": 2025,
+      "pubdate": "2025 Apr",
+      "journal": "Genet Med",
+      "doi": "10.1016/j.gim.2024.101251",
+      "pmcid": "PMC12042808",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "39291029": {
       "pmid": "39291029",
@@ -19489,6 +19845,18 @@
       "journal": "Cell",
       "pubdate": "2026 Feb 5",
       "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS."
+    },
+    "41591909": {
+      "pmid": "41591909",
+      "title": "The BK channel-NS1619 agonist complex reveals molecular insights into allosteric activation gating.",
+      "first_author": "Gonzalez-Sanabria N",
+      "year": 2026,
+      "pubdate": "2026 Feb 03",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2507707123",
+      "pmcid": "PMC12867685",
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2150"
     },
     "41593242": {
       "first_author": "Hobson R",
@@ -21664,5 +22032,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.14.0"
+  "schema_version": "2.15.0"
 }

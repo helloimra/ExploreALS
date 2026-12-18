@@ -103,7 +103,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L05": "0 Active ALS Trials",
     "L06": "0 Direct ALS Trials (HIMALAYA RIPK1i Terminated)",
     "L07": "0 ALS Trials (KER-0193 FXS Ph1 Done)",
-    "L08": "0 ALS Trials (Roche WO2023104693 ASO Preemption)",
+    "L08": "0 ALS Trials (Roche WO2023104693/WO2023222858A1 & UCL WO2023237638A1)",
     "L09": "0 ALS Trials (UCL WO2023237638A1 U7 Prior Art)",
 }
 

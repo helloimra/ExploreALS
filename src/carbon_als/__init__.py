@@ -10,6 +10,7 @@ __all__ = [
     "allostery_pkpd",
     "alphagenome_polarity",
     "finemapping",
+    "gtf_splice_index",
     "io_guards",
     "loaders",
     "medchem",
