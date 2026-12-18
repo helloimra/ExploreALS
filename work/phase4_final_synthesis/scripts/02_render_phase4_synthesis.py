@@ -16,7 +16,12 @@ if str(SCRIPT_DIR) not in sys.path:
 from _candidate_contrasts_b import build_edges_and_lenses  # noqa: E402
 from _explorer_js import EXPLORER_JS_BODY, EXPLORER_JS_TABS234  # noqa: E402
 from _explorer_template import render_explorer_html_shell  # noqa: E402
-from _phase4_helpers import CROWDING_CLASS_MAP, biological_evidence_sort_key  # noqa: E402
+from _phase4_helpers import (  # noqa: E402
+    CROWDING_CLASS_MAP,
+    biological_evidence_sort_key,
+    resolve_whitespace_tier,
+    whitespace_novelty_sort_key,
+)
 from _public_taxonomy import (  # noqa: E402
     COHORT_DEFS,
     EVIDENCE_COHORT_BY_EALS,
@@ -91,6 +96,10 @@ def main() -> None:
 
     bio_sorted = sorted(port_rows, key=biological_evidence_sort_key)
     bio_rk_map = {r["portfolio_id"]: i for i, r in enumerate(bio_sorted, 1)}
+    ws_tier_map = {r["portfolio_id"]: resolve_whitespace_tier(r) for r in port_rows}
+    ws_annotated = [{**r, "whitespace_tier": ws_tier_map[r["portfolio_id"]]} for r in port_rows]
+    ws_sorted = sorted(ws_annotated, key=whitespace_novelty_sort_key)
+    ws_rk_map = {r["portfolio_id"]: i for i, r in enumerate(ws_sorted, 1)}
 
     def _resolve_crowd(r: dict[str, str]) -> str:
         if r["portfolio_id"] in CROWDING_CLASS_MAP:
@@ -112,7 +121,8 @@ def main() -> None:
         sym, syn_list = PRIMARY_SYMBOL_AND_ALIASES[lid]
         coh_key = EVIDENCE_COHORT_BY_EALS[acc_id]
         js_port.append({
-            "rk": int(r["unified_rank"]), "brk": bio_rk_map[lid],
+            "rk": int(r["unified_rank"]), "brk": bio_rk_map[lid], "wrk": ws_rk_map[lid],
+            "ws": ws_tier_map[lid],
             "id": acc_id, "sym": sym, "syn": syn_list,
             "o": coh_key, "sub": coh_key,
             "trk": r["track"], "name": sanitize_public_prose(r["gene_or_drug"]),

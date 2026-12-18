@@ -107,6 +107,61 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L09": "0 ALS Trials (UCL WO2023237638A1 U7 Prior Art)",
 }
 
+WHITESPACE_ORDER: dict[str, int] = {
+    "OPEN_WHITESPACE": 1,
+    "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT": 2,
+    "NEW_MODALITY_ON_CLINICAL_TARGET": 3,
+    "ACTIVE_CLINICAL_OR_REPURPOSED": 4,
+    "NON_THERAPEUTIC_OR_EXCLUDED": 5,
+}
+
+# Declarative clinical & patent whitespace band for active therapeutic hypotheses (Tier 1-4).
+# Cross-checked deterministically against clinical_trials_ledger.csv & CROWDING_CLASS_MAP by phase4_gates.py.
+WHITESPACE_TIER_BY_PID: dict[str, str] = {
+    # Band 1: Open Whitespace (0 clinical precedent on target in any disease & 0 patent/preclinical drug preemption)
+    "C015": "OPEN_WHITESPACE",
+    "C016": "OPEN_WHITESPACE",
+    "C022": "OPEN_WHITESPACE",
+    "C023": "OPEN_WHITESPACE",
+    "DN-03": "OPEN_WHITESPACE",
+    "DN-05": "OPEN_WHITESPACE",
+    "DN-06": "OPEN_WHITESPACE",
+    "DN-07": "OPEN_WHITESPACE",
+    "DN-08": "OPEN_WHITESPACE",
+    "DN-09": "OPEN_WHITESPACE",
+    "L02": "OPEN_WHITESPACE",
+    "L04": "OPEN_WHITESPACE",
+    "L05": "OPEN_WHITESPACE",
+    "L06": "OPEN_WHITESPACE",
+    # Band 2: Preclinical IP or Non-ALS Clinical Precedent (0 ALS clinical trials on target)
+    "C007": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "C014": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "DN-01": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "DN-02": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "DN-04": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L01": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L03": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L07": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L08": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L09": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    # Band 3: New Modality / Route on a Clinically Active Target (0 clinical trials in this modality)
+    "C006": "NEW_MODALITY_ON_CLINICAL_TARGET",
+    "C018": "NEW_MODALITY_ON_CLINICAL_TARGET",
+    "C019": "NEW_MODALITY_ON_CLINICAL_TARGET",
+    "S06": "NEW_MODALITY_ON_CLINICAL_TARGET",
+    # Band 4: Clinical Active / Repurposed (same target + modality in ALS trials or clinical repurposing)
+    "C001": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "C002": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "C020": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "C021": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "DN-14": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "DN-17": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "DN-19": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "S02": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "S07": "ACTIVE_CLINICAL_OR_REPURPOSED",
+    "S09": "ACTIVE_CLINICAL_OR_REPURPOSED",
+}
+
 EXPLORE_BENCHMARK_SPECS: dict[str, tuple[str, str, str, str, int, str]] = {
     "C013": ("BENCHMARK_DRUG", "Oral_Riluzole_50mg_BID_NaV1_6_Persistent_INaP_Positive_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL", 0, "NONE"),
     "S08": ("BENCHMARK_DRUG", "Intramuscular_50mg_Methylcobalamin_Rozebalamin_Japan_MHLW_SOC_Benchmark", "CLINICAL_PROTOCOL_STANDARDIZATION", "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL", 0, "NONE"),
@@ -227,3 +282,34 @@ def portfolio_sort_key(
         bm_ord = 0 if row["epistemic_state"] == "ESTABLISHED_BENCHMARK" else 1
         return (t_ord, bm_ord, h_cnt, ev_ord, acc)
     return (t_ord, DROP_EPISTEMIC_ORDER.get(row["epistemic_state"], 9), 0, 0, acc)
+
+
+def resolve_whitespace_tier(row: dict[str, str]) -> str:
+    """Resolve objective clinical & patent whitespace band for any portfolio row."""
+    t_ord = TIER_ORDER[row["scientific_actionability_tier"]]
+    if t_ord >= 5:
+        return "NON_THERAPEUTIC_OR_EXCLUDED"
+    pid = row["portfolio_id"]
+    if pid not in WHITESPACE_TIER_BY_PID:
+        raise KeyError(f"Active therapeutic hypothesis {pid!r} missing from WHITESPACE_TIER_BY_PID")
+    return WHITESPACE_TIER_BY_PID[pid]
+
+
+def whitespace_novelty_sort_key(row: dict[str, str]) -> tuple:
+    """Pure deterministic Hybrid-1 whitespace sort (Active Tier 1-3 before Parked Tier 4; evidence-first ties; zero ID overrides)."""
+    t_ord = TIER_ORDER[row["scientific_actionability_tier"]]
+    ws_ord = WHITESPACE_ORDER[row["whitespace_tier"]]
+    ev_ord = EVIDENCE_BASIS_ORDER.get(row["primary_evidence_basis"], 99)
+    is_non_core = 0 if row["decision"] == "KEEP_CORE" else 1
+    h_cnt = int(row["unsolved_hurdle_count"])
+    acc = row.get("accession_id") or legacy_to_accession(row["portfolio_id"])
+    if t_ord <= 3:
+        return (0, ws_ord, ev_ord, is_non_core, t_ord, h_cnt, acc)
+    if t_ord == 4:
+        return (1, ws_ord, ev_ord, is_non_core, t_ord, h_cnt, acc)
+    if t_ord == 5:
+        return (2, 0, 0, 0, t_ord, h_cnt, acc)
+    if t_ord == 6:
+        bm_ord = 0 if row["epistemic_state"] == "ESTABLISHED_BENCHMARK" else 1
+        return (3, bm_ord, h_cnt, ev_ord, 0, 0, acc)
+    return (4, DROP_EPISTEMIC_ORDER.get(row["epistemic_state"], 9), 0, 0, t_ord, 0, acc)

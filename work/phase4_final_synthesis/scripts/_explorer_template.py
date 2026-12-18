@@ -155,7 +155,7 @@ __HOME_MONO_PILLS__
         </div>
         <div class="pt-2.5 mt-2.5 border-t border-[var(--card-border)] space-y-2 text-xs leading-relaxed">
           <div class="font-semibold text-[var(--foreground)]">Rank &amp; Triage Key:</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 text-[var(--muted-foreground)]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 text-[var(--muted-foreground)]">
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--foreground)]">Priority #Rk (Default Sort)</div>
               <p>Rule-based work-queue order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) primary evidence basis, (4) fewest validation steps, and (5) EALS ID. Tier 3 and Tier 4 display deterministic evidence bands rather than cardinal probability scores; switch to <span class="font-mono">Genetic &amp; Pathology Evidence</span> to sort purely by evidence basis across all tiers.</p>
@@ -163,6 +163,10 @@ __HOME_MONO_PILLS__
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #)</div>
               <p>Orders candidates strictly by human ALS genetics and human CNS pathology strength first, with zero manual or editorial within-tier ID overrides.</p>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-mono font-semibold text-[var(--success)]">Clinical &amp; Patent Whitespace</div>
+              <p>Groups therapeutic targets into 4 objective landscape bands: <span class="font-mono">Open Whitespace (__N_WS_OPEN__)</span>, <span class="font-mono">Preclinical IP / Non-ALS (__N_WS_PRE__)</span>, <span class="font-mono">New Modality (__N_WS_MOD__)</span>, and <span class="font-mono">Clinical Active (__N_WS_CLIN__)</span>. Whitespace Sort keeps active discovery (Tier 2&ndash;3) ahead of Tier 4 Parked Watchlist and breaks ties by genetic and pathology evidence first; the Whitespace filter works alongside any sort order.</p>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--warning)]">Keep &middot; Exploratory (__N_EXPL__)</div>
@@ -211,9 +215,18 @@ __HOME_MONO_PILLS__
           <option value="BIO_AND_CAL">Benchmarks, Biomarkers &amp; Protocol (__N_BIOCAL__: __N_BENCH_EST__ Clinical + __N_BENCH_CAND__ Biomarker + __N_PROTO_ONLY__ Protocol)</option>
           <option value="DROPPED_FALSIFIED_EXCLUDED">Drop &middot; Excluded Regimens (__N_DROP__)</option>
         </select>
-        <select id="p-sort" aria-label="Sort portfolio candidates" title="Evidence-first deterministic order (zero manual within-tier overrides): (1) Priority Tier, (2) Keep·Core first, (3) primary evidence basis, (4) fewest validation steps, (5) EALS ID. Tier 3 and Tier 4 are deterministic evidence bands, not cardinal probability scores. Biophysical priors (Tm/ΔG37, AlphaGenome AVI) never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+        <select id="p-ws" aria-label="Filter by clinical and patent whitespace" title="Independent filter by objective clinical trial and patent crowding band; combines with any sort order" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
+          <option value="ALL">Whitespace: All (__N_PORT__)</option>
+          <option value="OPEN_WHITESPACE">Open Whitespace (__N_WS_OPEN__)</option>
+          <option value="PRECLINICAL_IP_OR_NON_ALS_PRECEDENT">Preclinical IP / Non-ALS (__N_WS_PRE__)</option>
+          <option value="NEW_MODALITY_ON_CLINICAL_TARGET">New Modality on Clinical Target (__N_WS_MOD__)</option>
+          <option value="ACTIVE_CLINICAL_OR_REPURPOSED">Clinical Active / Repurposed (__N_WS_CLIN__)</option>
+          <option value="NON_THERAPEUTIC_OR_EXCLUDED">Benchmarks &amp; Excluded (__N_WS_NON__)</option>
+        </select>
+        <select id="p-sort" aria-label="Sort portfolio candidates" title="Evidence-first deterministic order (zero manual within-tier overrides): (1) Priority Tier, (2) Keep·Core first, (3) primary evidence basis, (4) fewest validation steps, (5) EALS ID. Whitespace Sort puts active discovery (Tier 2-3) ahead of Tier 4 Parked Watchlist, grouped by clinical/patent whitespace band then evidence basis. Biophysical priors (Tm/ΔG37, AlphaGenome AVI) never rank candidates." class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="rank">Sort: Translational Priority Rank</option>
           <option value="bio">Sort: Genetic &amp; Pathology Evidence</option>
+          <option value="whitespace">Sort: Clinical &amp; Patent Whitespace</option>
           <option value="trl">Sort: Development Stage</option>
           <option value="hurdles">Sort: Fewest Validation Steps</option>
         </select>
@@ -232,7 +245,7 @@ __HOME_MONO_PILLS__
               <caption class="sr-only">ALS Therapeutic and Biomarker Portfolio Triage Table</caption>
               <thead class="sticky top-0 z-10 bg-[var(--card)] shadow-sm">
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th scope="col" class="py-2 px-2 font-medium whitespace-nowrap"><abbr title="Translational Priority Rank / Genetic &amp; Pathology Evidence Rank">Prio / Evid</abbr></th>
+                  <th scope="col" class="py-2 px-2 font-medium whitespace-nowrap"><abbr title="Translational Priority Rank / Genetic &amp; Pathology Evidence Rank / Clinical &amp; Patent Whitespace Band">Prio / Evid</abbr></th>
                   <th scope="col" class="hidden sm:table-cell py-2 px-1.5 font-medium">ID</th>
                   <th scope="col" class="py-2 px-2 font-medium">Program / Gene / Drug</th>
                   <th scope="col" class="py-2 px-1.5 font-medium">Verdict</th>
@@ -619,6 +632,7 @@ def render_explorer_html_shell(
 ) -> tuple[str, str]:
     """Interpolate live ranks, tier counts, cis-window counts, and Home Monograph pills from canonical registries."""
     from _living_updates_display import UPDATES_DISPLAY
+    from _phase4_helpers import resolve_whitespace_tier
     from _public_taxonomy import EVIDENCE_COHORT_BY_EALS, MONOGRAPH_SHORT_LABELS, resolve_cis_mechanism
 
     n_upd_chg = sum(1 for v in UPDATES_DISPLAY.values() if v["sc"] == "PORTFOLIO_CHANGE")
@@ -652,9 +666,12 @@ def render_explorer_html_shell(
     ds_mb_2dp = f"{total_ds_bytes / 1e6:.2f}"
     ds_mib_2dp = f"{total_ds_bytes / (1024 * 1024):.2f}"
     orig_counts: dict[str, int] = {}
+    ws_counts: dict[str, int] = {}
     for r in ordered:
         ok = EVIDENCE_COHORT_BY_EALS.get(r["accession_id"], "")
         orig_counts[ok] = orig_counts.get(ok, 0) + 1
+        wk = resolve_whitespace_tier(r)
+        ws_counts[wk] = ws_counts.get(wk, 0) + 1
     n_cis_pass = sum(1 for c in cis_list if c["offtarget_safety_status"] == "PASS_CLEAN_GE2MM")
     n_cis_caut = sum(1 for c in cis_list if c["offtarget_safety_status"] == "CAUTION_1MM_OR_WOBBLE_NONCONSTRAINED")
     n_cis_warn = sum(1 for c in cis_list if c["offtarget_safety_status"] == "WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL")
@@ -801,6 +818,11 @@ def render_explorer_html_shell(
         "__N_ORIG_CSF__": str(orig_counts.get("CSF_AND_PHYSIOLOGY", 0)),
         "__N_ORIG_CLIN__": str(orig_counts.get("CLINICAL_TRIALS_SUBGROUPS", 0)),
         "__N_ORIG_IPSC__": str(orig_counts.get("IPSC_PHENOTYPIC_SCREEN", 0)),
+        "__N_WS_OPEN__": str(ws_counts.get("OPEN_WHITESPACE", 0)),
+        "__N_WS_PRE__": str(ws_counts.get("PRECLINICAL_IP_OR_NON_ALS_PRECEDENT", 0)),
+        "__N_WS_MOD__": str(ws_counts.get("NEW_MODALITY_ON_CLINICAL_TARGET", 0)),
+        "__N_WS_CLIN__": str(ws_counts.get("ACTIVE_CLINICAL_OR_REPURPOSED", 0)),
+        "__N_WS_NON__": str(ws_counts.get("NON_THERAPEUTIC_OR_EXCLUDED", 0)),
         "__N_CORE__": str(n_core),
         "__CORE_MOD_SUB__": core_mod_sub,
         "__T1_DISABLED__": " disabled" if n_t1 == 0 else "",

@@ -24,6 +24,39 @@ function trackLabel(t){
   return 'Candidate Modality';
 }
 
+const WHITESPACE_META = {
+  OPEN_WHITESPACE: {
+    short: 'Open',
+    label: 'Open Whitespace',
+    cls: 'text-[var(--success)] border-[var(--success)]',
+    tip: '0 clinical trials on target in any disease and 0 disclosed patent or preclinical drug preemption'
+  },
+  PRECLINICAL_IP_OR_NON_ALS_PRECEDENT: {
+    short: 'Preclin IP',
+    label: 'Preclinical IP / Non-ALS',
+    cls: 'text-[var(--primary)] border-[var(--primary)]',
+    tip: '0 ALS clinical trials on target, with disclosed preclinical patent/ASO prior art or non-ALS clinical precedent'
+  },
+  NEW_MODALITY_ON_CLINICAL_TARGET: {
+    short: 'New Mod',
+    label: 'New Modality',
+    cls: 'text-[var(--warning)] border-[var(--warning)]',
+    tip: 'Clinical activity exists on target in another modality or route, with 0 clinical trials in this modality'
+  },
+  ACTIVE_CLINICAL_OR_REPURPOSED: {
+    short: 'Clinical',
+    label: 'Clinical Active',
+    cls: 'text-[var(--muted-foreground)] border-[var(--border)]',
+    tip: 'Active or prior human ALS clinical trials on the same target and modality, or clinical repurposing'
+  }
+};
+function shortWhitespace(ws){ return (WHITESPACE_META[ws] && WHITESPACE_META[ws].short) || ''; }
+function whitespaceBadge(ws){
+  const m = WHITESPACE_META[ws];
+  if(!m) return '';
+  return `<span class="inline-block px-1.5 py-0.5 rounded font-mono font-semibold border ${m.cls} text-xs whitespace-nowrap" title="${esc(m.tip)}">${esc(m.label)}</span>`;
+}
+
 const ENUM_LABELS = {
   TIER_1_ACTIONABLE_NOW: 'Tier 1 · Translational Lead',
   TIER_2_FOCUSED_GATE_FIRST: 'Tier 2 · Validation Gate',
@@ -84,6 +117,11 @@ const ENUM_LABELS = {
   KEEP_EXPLORATORY_UNPROVEN: 'Keep · Exploratory',
   RECLASSIFY_BENCHMARK_OR_BIOMARKER: 'Benchmark / Biomarker',
   DROP: 'Drop · Excluded',
+  OPEN_WHITESPACE: 'Open Whitespace',
+  PRECLINICAL_IP_OR_NON_ALS_PRECEDENT: 'Preclinical IP / Non-ALS Precedent',
+  NEW_MODALITY_ON_CLINICAL_TARGET: 'New Modality on Clinical Target',
+  ACTIVE_CLINICAL_OR_REPURPOSED: 'Clinical Active / Repurposed',
+  NON_THERAPEUTIC_OR_EXCLUDED: 'Benchmarks & Excluded',
   SKIP_CRYPTIC_EXON: "Steric 2'-MOE SSO · Cryptic Exon Skip",
   CRYPTIC_EXON2A_3SS_PAS_BLOCK: "Steric 2'-MOE SSO · Proximal Exon-2a (+8..+25) Coupled 3'SS & Premature PolyA Blockade",
   CRYPTIC_CASSETTE_EXON_SKIP: "Steric 2'-MOE SSO · Cryptic Cassette Skip",
@@ -1425,7 +1463,8 @@ function renderDossierMain(){
     const hCell = isDrop
       ? `<div class="text-[var(--muted-foreground)] font-mono">Basis for Exclusion</div><div class="font-semibold text-[var(--error)] mt-0.5">${esc(humanizeEnum(r.epi))}</div><div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${dropNoteTxt}</div>`
       : `<div class="text-[var(--muted-foreground)] font-mono">Open Validation Steps (${r.hcnt})</div><div class="flex flex-wrap gap-1 mt-1">${r.hurdles && r.hurdles !== 'NONE' ? r.hurdles.split(';').map(h=>`<span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-xs leading-normal">${esc(formatHurdle(h))}</span>`).join('') : '<span class="text-[var(--muted-foreground)]">None (Reference / Biomarker)</span>'}</div>`;
-    const crowdPill = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : '';
+    const wsPill = whitespaceBadge(r.ws);
+    const crowdPill = [wsPill, (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : ''].filter(Boolean).join(' ');
     const sumPriorLine = (r.prior && r.prior !== 'NONE')
       ? `<div class="mt-1 leading-relaxed"><span class="px-1 rounded border border-[var(--warning)] text-[var(--warning)] font-mono">&#9671; Modeled Estimate</span> <span class="text-[var(--muted-foreground)]">${esc(formatPrior(r.prior))}</span></div>`
       : `<div class="mt-1 leading-relaxed"><span class="px-1 rounded border border-[var(--success)] text-[var(--success)] font-mono">&#9679; Empirical Data</span> <span class="text-[var(--muted-foreground)]">${esc(formatPrior(r.prior))}</span></div>`;
@@ -1688,6 +1727,7 @@ function renderDossierMain(){
             <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs" title="${isDossierTopTier(r.tier) ? `Translational Priority Rank #${r.rk}/${DATA_PORT.length} · Evidence #${r.brk}/${DATA_PORT.length}` : `${esc(dossierTierBand(r.tier))} evidence band (deterministic row #${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and accession ID; not a cardinal probability score) · Evidence #${r.brk}/${DATA_PORT.length}`}">${isDossierTopTier(r.tier) ? `Priority #${r.rk}/${DATA_PORT.length} (Evidence #${r.brk})` : `${esc(dossierTierBand(r.tier))} &middot; Band (Evid #${r.brk})`} &middot; ${esc(r.id)}</span>
             ${decBadge(r.dec, r.id, r.epi)}
             <span class="px-2 py-0.5 rounded border border-[var(--border)] font-medium text-xs">${esc(humanizeEnum(r.tier))}</span>
+            ${whitespaceBadge(r.ws)}
             ${(r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="px-2 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">${escLink(r.crowd, r.id)}</span>` : ''}
           </div>
           <${isFullExplorer?'h2':'h1'} class="text-base font-bold mt-1 break-words">${esc(r.name)}: <span class="font-normal text-[var(--muted-foreground)]">${esc(w.subtitle)}</span></${isFullExplorer?'h2':'h1'}>

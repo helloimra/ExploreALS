@@ -1168,3 +1168,117 @@ def load_or_fetch_alphafold_kinome(
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(wrapped, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return wrapped
+
+
+def assert_ncbi_esearch_translation_clean(
+    payload: dict[str, Any],
+    *,
+    forbidden_fallback: str = "[All Fields]",
+    allow_all_fields_terms: tuple[str, ...] = (),
+    require_tags: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Fail-loud guard rejecting silent NCBI E-utilities esearch query degradation (e.g. [CLNSIG] -> [All Fields]).
+
+    Prevents HTTP 200 silent fallback inflation (such as ClinVar rewriting an unsupported field tag into
+    [All Fields] and inflating KCNMA1 single-gene P/LP counts from 44 to 206).
+    """
+    es = payload.get("esearchresult") if isinstance(payload, dict) else None
+    if not isinstance(es, dict):
+        raise ValueError("NCBI_ESEARCH_MISSING_RESULT: payload lacks 'esearchresult' dict")
+    if es.get("ERROR"):
+        raise ValueError(f"NCBI_ESEARCH_API_ERROR: {es.get('ERROR')!r}")
+    qt = str(es.get("querytranslation") or "").strip()
+    wl = es.get("warninglist") if isinstance(es.get("warninglist"), dict) else {}
+    ignored = [str(x) for x in (wl.get("phrasesignored") or []) if str(x).strip()]
+    not_found = [str(x) for x in (wl.get("quotedphrasesnotfound") or []) if str(x).strip()]
+    if ignored or not_found:
+        raise ValueError(
+            f"NCBI_ESEARCH_QUERY_WARNINGS: phrasesignored={ignored!r}, quotedphrasesnotfound={not_found!r}, querytranslation={qt!r}"
+        )
+    qt_check = qt
+    for term in allow_all_fields_terms:
+        if term:
+            qt_check = re.sub(
+                rf'(?:"?{re.escape(term)}"?)\s*{re.escape(forbidden_fallback)}',
+                "",
+                qt_check,
+                flags=re.I,
+            )
+    if forbidden_fallback and forbidden_fallback.lower() in qt_check.lower():
+        raise ValueError(
+            f"NCBI_ESEARCH_SILENT_ALL_FIELDS_FALLBACK: unintended {forbidden_fallback!r} in querytranslation={qt!r}"
+        )
+    missing_tags = [tag for tag in require_tags if tag.lower() not in qt.lower()]
+    if missing_tags:
+        raise ValueError(
+            f"NCBI_ESEARCH_MISSING_REQUIRED_TAGS: missing={missing_tags!r} in querytranslation={qt!r}"
+        )
+    raw_cnt = es.get("count", 0)
+    try:
+        cnt = int(raw_cnt)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"NCBI_ESEARCH_INVALID_COUNT: {raw_cnt!r}") from exc
+    return {
+        "count": cnt,
+        "querytranslation": qt,
+        "warnings_clean": True,
+    }
+
+
+def split_clinvar_single_vs_multigene(
+    esummary_payload: dict[str, Any] | list[dict[str, Any]],
+    target_symbol: str,
+) -> dict[str, Any]:
+    """Partition ClinVar esummary variant records into single-gene target hits vs multi-gene CNVs vs off-target records.
+
+    Prevents large multi-gene contiguous deletions/duplications (e.g. 17p13.1 CNVs overlapping GPS2 or
+    10q22.3 CNVs overlapping KCNMA1) from inflating single-gene Mendelian constraint counts.
+    """
+    target_norm = str(target_symbol or "").strip().upper()
+    if not target_norm:
+        raise ValueError("CLINVAR_EMPTY_TARGET_SYMBOL")
+    docs: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(esummary_payload, dict):
+        res = esummary_payload.get("result") if isinstance(esummary_payload.get("result"), dict) else esummary_payload
+        for k, v in res.items():
+            if k == "uids" or not isinstance(v, dict):
+                continue
+            docs.append((str(v.get("uid") or k), v))
+    elif isinstance(esummary_payload, list):
+        for idx, v in enumerate(esummary_payload):
+            if isinstance(v, dict):
+                docs.append((str(v.get("uid") or idx), v))
+    else:
+        raise ValueError(f"CLINVAR_INVALID_ESUMMARY_TYPE: {type(esummary_payload).__name__}")
+
+    single_ids: list[str] = []
+    multi_ids: list[str] = []
+    other_ids: list[str] = []
+    for uid, doc in docs:
+        raw_genes = doc.get("genes") or []
+        syms: set[str] = set()
+        for g in raw_genes:
+            if isinstance(g, dict):
+                sym = str(g.get("symbol") or "").strip().upper()
+                if sym:
+                    syms.add(sym)
+            elif isinstance(g, str) and g.strip():
+                syms.add(g.strip().upper())
+        if syms == {target_norm}:
+            single_ids.append(uid)
+        elif target_norm in syms and len(syms) > 1:
+            multi_ids.append(uid)
+        else:
+            other_ids.append(uid)
+    n_target_total = len(single_ids) + len(multi_ids)
+    return {
+        "target_symbol": target_norm,
+        "n_total_docs": len(docs),
+        "n_single_gene": len(single_ids),
+        "n_multigene_cnv": len(multi_ids),
+        "n_other_or_unmapped": len(other_ids),
+        "single_gene_fraction_of_target": round(len(single_ids) / float(n_target_total), 4) if n_target_total else 0.0,
+        "single_gene_uids": single_ids,
+        "multigene_cnv_uids": multi_ids,
+        "other_or_unmapped_uids": other_ids,
+    }

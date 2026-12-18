@@ -536,6 +536,79 @@ class TestPublicAPIsHelpers(unittest.TestCase):
             )
             self.assertEqual(replayed_404["http_status"], 404)
 
+    def test_ncbi_esearch_translation_guard_and_clinvar_single_gene_split(self) -> None:
+        from carbon_als.public_apis import (
+            assert_ncbi_esearch_translation_clean,
+            split_clinvar_single_vs_multigene,
+        )
+
+        # Clean ClinVar esearch translation passes
+        ok_es = {
+            "esearchresult": {
+                "count": "44",
+                "querytranslation": 'KCNMA1[Gene Name] AND ("clinsig pathogenic"[Properties] OR "clinsig likely pathogenic"[Properties])',
+                "warninglist": {"phrasesignored": [], "quotedphrasesnotfound": []},
+            }
+        }
+        chk = assert_ncbi_esearch_translation_clean(ok_es, require_tags=("[Gene Name]", "[Properties]"))
+        self.assertEqual(chk["count"], 44)
+        self.assertTrue(chk["warnings_clean"])
+
+        # Silent NCBI [CLNSIG] -> [All Fields] fallback (206 vs 44 bug) MUST fail loudly
+        bad_fallback = {
+            "esearchresult": {
+                "count": "206",
+                "querytranslation": 'KCNMA1[Gene Name] AND "pathogenic"[All Fields]',
+                "warninglist": {"phrasesignored": [], "quotedphrasesnotfound": []},
+            }
+        }
+        with self.assertRaises(ValueError) as ctx_fb:
+            assert_ncbi_esearch_translation_clean(bad_fallback)
+        self.assertIn("NCBI_ESEARCH_SILENT_ALL_FIELDS_FALLBACK", str(ctx_fb.exception))
+
+        # Ignored phrases or missing required tags also fail loudly
+        bad_warn = {
+            "esearchresult": {
+                "count": "1",
+                "querytranslation": "KCNMB4[Gene Name]",
+                "warninglist": {"phrasesignored": ["bad_tag"], "quotedphrasesnotfound": []},
+            }
+        }
+        with self.assertRaises(ValueError) as ctx_w:
+            assert_ncbi_esearch_translation_clean(bad_warn)
+        self.assertIn("NCBI_ESEARCH_QUERY_WARNINGS", str(ctx_w.exception))
+
+        # Explicit allow_all_fields_terms permits intentional free-text term while still rejecting unexpected fallback
+        ok_allow = {
+            "esearchresult": {
+                "count": "5",
+                "querytranslation": 'KCNMA1[Gene Name] AND "ALS"[All Fields]',
+                "warninglist": {"phrasesignored": [], "quotedphrasesnotfound": []},
+            }
+        }
+        self.assertEqual(
+            assert_ncbi_esearch_translation_clean(ok_allow, allow_all_fields_terms=("ALS",))["count"],
+            5,
+        )
+
+        # Single-gene vs multi-gene CNV split (GPS2 0/32 & KCNMA1 44 vs 67 CNV pattern)
+        esum = {
+            "result": {
+                "uids": ["101", "102", "103", "104"],
+                "101": {"uid": "101", "genes": [{"symbol": "KCNMA1"}]},
+                "102": {"uid": "102", "genes": [{"symbol": "KCNMA1"}, {"symbol": "ZMIZ1"}, {"symbol": "PPIF"}]},
+                "103": {"uid": "103", "genes": [{"symbol": "kcnma1"}]},
+                "104": {"uid": "104", "genes": [{"symbol": "KCNMB4"}]},
+            }
+        }
+        sp = split_clinvar_single_vs_multigene(esum, "KCNMA1")
+        self.assertEqual(sp["n_single_gene"], 2)
+        self.assertEqual(sp["n_multigene_cnv"], 1)
+        self.assertEqual(sp["n_other_or_unmapped"], 1)
+        self.assertEqual(sp["single_gene_uids"], ["101", "103"])
+        self.assertEqual(sp["multigene_cnv_uids"], ["102"])
+        self.assertAlmostEqual(sp["single_gene_fraction_of_target"], round(2 / 3, 4))
+
 
 if __name__ == "__main__":
     unittest.main()

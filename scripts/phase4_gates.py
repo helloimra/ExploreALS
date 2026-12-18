@@ -69,7 +69,7 @@ SITE_INTERNAL_JARGON_RE = re.compile(
     r"\bTrack\s+[AB]\b|src/carbon_als|verify_carbon_als|CARBON_ALS_|CAR-RUN-|"
     r"Primary\s+Registry\s+Audit|Frozen\s+Baseline|Upstream\s+Baseline|baseline\s+annotation|"
     r"Round\s+2\s+hardening|21\s*CFR\s*300\.50|21\s*CFR\s*312\.23|21CFR300|"
-    r"\bWhitespace\b(?!-nowrap)|white-space\s+discovery|Crowded\s+1-Plex|Screen\s+Survivors|PREVIOUSLY\s+STATED|"
+    r"(?<!Open\s)(?<!Patent\s)(?<!['\"_/])\bWhitespace\b(?![-:'\"_]|\s+(?:Sort|filter|band|bands|rank|order))|white-space\s+discovery|Crowded\s+1-Plex|Screen\s+Survivors|PREVIOUSLY\s+STATED|"
     r"\[MODEL_PRIOR\]|,\s*MODEL_PRIOR\]|\[MEASURED\]|\[PRIOR\]|\[Survivor\]|T3\+Proto|"
     r"Forest\s+&amp;\s+SVG|5Rs\s+Essay|Excluded\s+4th\s+Axis|SHA-64|"
     r"REGISTRY_CONCORDANCE_SHA12|\(33\s*\+\s*19\)|0\s+chemically\s+modified\s+synthesis-ready|"
@@ -1208,7 +1208,7 @@ def verify_phase4_gates(
                 f"ExploreALS v{cff_mm}" if cff_mm else "ExploreALS",
                 "Ricardo Agoga", "ricardo.agoga@proton.me", "github.com/helloimra/ExploreALS",
                 "Not Medical Advice", "AI-Assisted Methodology",
-                "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence",
+                "Sort: Translational Priority Rank", "Sort: Genetic &amp; Pathology Evidence", "Sort: Clinical &amp; Patent Whitespace", 'id="p-ws"',
                 "Human RCT / Genetics", "Human Cohort / PK-PD",
                 "In Vitro / 3D or Small-N", "Model / Heuristic Prior", "BioVendor",
                 "AF-Q7L622-F1", "NIH GTEx (v8 / v10)", "N/A (SOC / PD Benchmark)", "Rank &amp; Triage Key:", "Study Categories:",
@@ -1582,6 +1582,18 @@ def verify_phase4_gates(
                     errors.append(
                         "PORTFOLIO_RUNTIME_SORT_DRIFT: phase4_unified_portfolio.csv row order disagrees with pure deterministic portfolio_sort_key"
                     )
+                _trials_fp_ws = reg_dir / "clinical_trials_ledger.csv"
+                _trials_ws = load_csv_fn("clinical_trials_ledger.csv") if _trials_fp_ws.is_file() else []
+                _idx_txt_ws = gh_idx.read_text(encoding="utf-8") if gh_idx.is_file() else ""
+                errors.extend(
+                    check_whitespace_tier_consistency(
+                        port_rows,
+                        _trials_ws,
+                        _idx_txt_ws,
+                        _p4h_live,
+                        lbl=gh_idx.relative_to(carbon_root).as_posix() if gh_idx.is_file() else "index.html",
+                    )
+                )
 
         # Wave-5 Retrospective Gate: Quarantined-dataset co-occurrence closure across active registries & rendered Explorer
         import sys as _sys_q
@@ -1793,7 +1805,11 @@ def check_deterministic_sort_no_id_overrides(helpers_fp: Path) -> list[str]:
                     errs.append("EDITORIAL_SORT_OVERRIDE[BIO_EVIDENCE_PRIORITY]: hardcoded priority list is retired")
         elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "BIO_EVIDENCE_PRIORITY":
             errs.append("EDITORIAL_SORT_OVERRIDE[BIO_EVIDENCE_PRIORITY]: hardcoded priority list is retired")
-        elif isinstance(node, ast.FunctionDef) and node.name in {"portfolio_sort_key", "biological_evidence_sort_key"}:
+        elif isinstance(node, ast.FunctionDef) and node.name in {
+            "portfolio_sort_key",
+            "biological_evidence_sort_key",
+            "whitespace_novelty_sort_key",
+        }:
             for sub in ast.walk(node):
                 if isinstance(sub, ast.Constant) and isinstance(sub.value, str) and _SORT_ID_LITERAL_RE.match(sub.value):
                     errs.append(f"EDITORIAL_SORT_OVERRIDE[{node.name}]: hardcoded candidate ID literal {sub.value!r}")
@@ -1847,6 +1863,68 @@ vm.runInContext(body + `\n;this.__E__ = {
   DATA_MONOGRAPHS: typeof DATA_MONOGRAPHS !== "undefined" ? DATA_MONOGRAPHS : {},
   splitLongClauseAtPivots: typeof splitLongClauseAtPivots !== "undefined" ? splitLongClauseAtPivots : null,
   renderOneDossier: typeof renderDossierMain === "function" ? (id) => { dossierId = id; renderDossierMain(); return String((document.getElementById("d-content") || {}).innerHTML || ""); } : null,
+  runPortfolioRuntime: typeof renderPortfolio === "function" ? () => {
+    const outErrs = [];
+    const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    const getV = (id) => String((document.getElementById(id) || {}).value || "");
+    const rowIds = () => [...String((document.getElementById("p-tbody") || {}).innerHTML || "").matchAll(/data-select-cand="(EALS-\\d+)"/g)].map(m => m[1]);
+    setV("p-search", ""); setV("p-origin", "ALL"); setV("p-dec", "ALL"); setV("p-tier", "ALL"); setV("p-ws", "ALL"); setV("p-sort", "rank");
+    if (typeof activeQuick !== "undefined") activeQuick = "";
+    if (typeof activeEpi !== "undefined") activeEpi = "ALL";
+    if (typeof activeLens !== "undefined") activeLens = "ALL";
+    renderPortfolio();
+    const defIds = rowIds();
+    const expDef = [...DATA_PORT].sort((a, b) => a.rk - b.rk).map(r => r.id);
+    if (JSON.stringify(defIds) !== JSON.stringify(expDef)) outErrs.push("JS_PORTFOLIO_DEFAULT_SORT_DRIFT");
+    setV("p-sort", "whitespace");
+    renderPortfolio();
+    const wsIds = rowIds();
+    const expWs = [...DATA_PORT].sort((a, b) => a.wrk - b.wrk).map(r => r.id);
+    if (JSON.stringify(wsIds) !== JSON.stringify(expWs)) outErrs.push("JS_PORTFOLIO_WHITESPACE_SORT_DRIFT");
+    const wsTbodyVis = String((document.getElementById("p-tbody") || {}).innerHTML || "").replace(/<[^>]+>/g, " ");
+    const rawWsRe = /\\b(?:OPEN_WHITESPACE|PRECLINICAL_IP_OR_NON_ALS_PRECEDENT|NEW_MODALITY_ON_CLINICAL_TARGET|ACTIVE_CLINICAL_OR_REPURPOSED|NON_THERAPEUTIC_OR_EXCLUDED)\\b/;
+    if (rawWsRe.test(wsTbodyVis)) outErrs.push("JS_PORTFOLIO_RAW_WHITESPACE_ENUM_LEAK");
+    const bands = [...new Set(DATA_PORT.map(r => r.ws))];
+    for (const band of bands) {
+      setV("p-ws", band); setV("p-sort", "rank");
+      renderPortfolio();
+      const got = rowIds();
+      const exp = DATA_PORT.filter(r => r.ws === band).sort((a, b) => a.rk - b.rk).map(r => r.id);
+      if (JSON.stringify(got) !== JSON.stringify(exp)) outErrs.push("JS_PORTFOLIO_WS_FILTER_DRIFT[" + band + "]: got=" + got.length + " exp=" + exp.length);
+      if (typeof resolveActiveQuickMatch === "function" && resolveActiveQuickMatch() !== "") outErrs.push("JS_PORTFOLIO_WS_KPI_NOT_CLEARED[" + band + "]");
+    }
+    if (bands.includes("NEW_MODALITY_ON_CLINICAL_TARGET")) {
+      setV("p-ws", "NEW_MODALITY_ON_CLINICAL_TARGET"); setV("p-sort", "bio");
+      renderPortfolio();
+      const gotBio = rowIds();
+      const expBio = DATA_PORT.filter(r => r.ws === "NEW_MODALITY_ON_CLINICAL_TARGET").sort((a, b) => a.brk - b.brk).map(r => r.id);
+      if (JSON.stringify(gotBio) !== JSON.stringify(expBio)) outErrs.push("JS_PORTFOLIO_WS_BIO_COMBO_SORT_DRIFT");
+    }
+    if (typeof selectCand === "function") {
+      const openRow = DATA_PORT.find(r => r.ws === "OPEN_WHITESPACE");
+      if (openRow) {
+        selectCand(openRow.id, false);
+        if (!String((document.getElementById("p-detail") || {}).innerHTML || "").includes("Open Whitespace")) outErrs.push("JS_PORTFOLIO_DETAIL_MISSING_WS_BADGE[" + openRow.id + "]");
+      }
+      const nonRow = DATA_PORT.find(r => r.ws === "NON_THERAPEUTIC_OR_EXCLUDED");
+      if (nonRow) {
+        selectCand(nonRow.id, false);
+        const detHtml = String((document.getElementById("p-detail") || {}).innerHTML || "");
+        if (detHtml.includes(">Open Whitespace<") || detHtml.includes(">Clinical Active<")) outErrs.push("JS_PORTFOLIO_EXCLUDED_UNEXPECTED_WS_BADGE[" + nonRow.id + "]");
+      }
+    }
+    if (typeof buildHistorySnapshot === "function" && typeof resetPortfolioFilters === "function" && typeof restoreHistorySnapshot === "function") {
+      setV("p-ws", "OPEN_WHITESPACE"); setV("p-sort", "whitespace");
+      const snap = buildHistorySnapshot("#portfolio");
+      if (snap.pWs !== "OPEN_WHITESPACE" || snap.pSort !== "whitespace") outErrs.push("JS_PORTFOLIO_HISTORY_SNAP_MISSING_WS");
+      resetPortfolioFilters(true, "ALL");
+      if (getV("p-ws") !== "ALL" || getV("p-sort") !== "rank" || rowIds().length !== DATA_PORT.length) outErrs.push("JS_PORTFOLIO_RESET_FAILED_WS");
+      restoreHistorySnapshot(snap);
+      if (getV("p-ws") !== "OPEN_WHITESPACE" || getV("p-sort") !== "whitespace") outErrs.push("JS_PORTFOLIO_HISTORY_RESTORE_FAILED_WS");
+      resetPortfolioFilters(true, "ALL");
+    }
+    return outErrs;
+  } : null,
 };`, sb);
 const E = sb.__E__;
 const errs = [];
@@ -1886,7 +1964,7 @@ if (E.renderOneDossier && E.DATA_PORT.length > 0) {
   const validIds = new Set(E.DATA_PORT.map(r => r.id));
   const monoDir = path.join(path.dirname(htmlPath), "monographs");
   const validMonos = fs.existsSync(monoDir) ? new Set(fs.readdirSync(monoDir)) : null;
-  const rawEnumRe = /\b(?:MEASURED_[A-Z0-9_]+|TIER_[1-4]_[A-Z_]+|FALSIFIED_[A-Z_]+|DEPRIORITIZED_TESTED_REGIMEN|UNPROVEN_UNTESTED|KEEP_EXPLORATORY_UNPROVEN|KEEP_CORE|RECLASSIFY_BENCHMARK_OR_BIOMARKER|PROTOCOL_STAGE_GATING_ONLY|ESTABLISHED_BENCHMARK|CANDIDATE_BIOMARKER|TRL_\d_[A-Z0-9_]+|CAUTION_[A-Z0-9_]+|FAIL_[A-Z0-9_]+|PASS_[A-Z0-9_]+)\b/g;
+  const rawEnumRe = /\b(?:MEASURED_[A-Z0-9_]+|TIER_[1-4]_[A-Z_]+|FALSIFIED_[A-Z_]+|DEPRIORITIZED_TESTED_REGIMEN|UNPROVEN_UNTESTED|KEEP_EXPLORATORY_UNPROVEN|KEEP_CORE|RECLASSIFY_BENCHMARK_OR_BIOMARKER|PROTOCOL_STAGE_GATING_ONLY|ESTABLISHED_BENCHMARK|CANDIDATE_BIOMARKER|TRL_\d_[A-Z0-9_]+|CAUTION_[A-Z0-9_]+|FAIL_[A-Z0-9_]+|PASS_[A-Z0-9_]+|OPEN_WHITESPACE|PRECLINICAL_IP_OR_NON_ALS_PRECEDENT|NEW_MODALITY_ON_CLINICAL_TARGET|ACTIVE_CLINICAL_OR_REPURPOSED|NON_THERAPEUTIC_OR_EXCLUDED)\b/g;
   for (const r of E.DATA_PORT) {
     try {
       const out = E.renderOneDossier(r.id);
@@ -1912,6 +1990,13 @@ if (E.renderOneDossier && E.DATA_PORT.length > 0) {
     } catch (e) {
       errs.push(`JS_DOSSIER_RUNTIME_ERR[${r.id}]: ${e && e.message ? e.message : String(e)}`);
     }
+  }
+}
+if (E.runPortfolioRuntime && E.DATA_PORT.length > 0 && E.DATA_PORT.every(r => r && typeof r.ws === "string" && typeof r.wrk === "number")) {
+  try {
+    for (const pe of E.runPortfolioRuntime()) errs.push(pe);
+  } catch (e) {
+    errs.push(`JS_PORTFOLIO_RUNTIME_ERR: ${e && e.message ? e.message : String(e)}`);
   }
 }
 process.stdout.write(JSON.stringify(errs));
@@ -2836,4 +2921,96 @@ def check_release_bullet_bold_and_dynamic_workbench(
             errs.append(
                 f"HARDCODED_WORKBENCH_RUN_TOOLTIP[{wb_js_fp.name}]: found {m_hard.group(0)!r}; derive dynamically from DATA_UPDATES[0].ancs"
             )
+    return errs
+
+
+_OPEN_WS_PATENT_OR_TRIAL_RE = re.compile(
+    r"\b(?:WO20\d+|US20\d+|Preclinical\s+ASO|IND-Enabling|Ph[123]\w*|Licensed)\b",
+    re.I,
+)
+
+
+def check_whitespace_tier_consistency(
+    port_rows: list[dict[str, str]],
+    trials_rows: list[dict[str, str]],
+    html_text: str,
+    helpers_mod,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Verify deterministic 4-band whitespace classification, trial-ledger consistency, Hybrid-1 ordering, and HTML DATA_PORT parity."""
+    errs: list[str] = []
+    ws_order = getattr(helpers_mod, "WHITESPACE_ORDER", {})
+    tier_order = getattr(helpers_mod, "TIER_ORDER", {})
+    crowd_map = getattr(helpers_mod, "CROWDING_CLASS_MAP", {})
+    ws_by_acc: dict[str, str] = {}
+    ws_annotated: list[dict[str, str]] = []
+    for r in port_rows:
+        acc = r.get("accession_id", "?")
+        pid = r.get("portfolio_id", "?")
+        tier = r.get("scientific_actionability_tier", "")
+        t_ord = tier_order.get(tier, 99)
+        try:
+            ws = helpers_mod.resolve_whitespace_tier(r)
+        except Exception as exc:
+            errs.append(f"WHITESPACE_RESOLVE_ERROR[{acc}]: {exc}")
+            continue
+        if ws not in ws_order:
+            errs.append(f"WHITESPACE_UNKNOWN_ENUM[{acc}]: {ws!r}")
+            continue
+        if t_ord <= 4 and ws == "NON_THERAPEUTIC_OR_EXCLUDED":
+            errs.append(f"WHITESPACE_ACTIVE_THERAPEUTIC_UNBANDED[{acc}]: tier={tier} cannot be NON_THERAPEUTIC_OR_EXCLUDED")
+        if t_ord >= 5 and ws != "NON_THERAPEUTIC_OR_EXCLUDED":
+            errs.append(f"WHITESPACE_NON_THERAPEUTIC_MISBANDED[{acc}]: tier={tier} must be NON_THERAPEUTIC_OR_EXCLUDED, got {ws}")
+        if ws == "OPEN_WHITESPACE":
+            crowd = str(crowd_map.get(pid, ""))
+            crowd_clean = re.sub(r"0\s+Claims\s+in\s+[^)]+", "", crowd, flags=re.I)
+            crowd_clean = re.sub(r"HIMALAYA\s+RIPK1i\s+Terminated", "", crowd_clean, flags=re.I)
+            m_leak = _OPEN_WS_PATENT_OR_TRIAL_RE.search(crowd_clean)
+            if m_leak:
+                errs.append(
+                    f"WHITESPACE_OPEN_CROWDING_CONTRADICTION[{acc}]: OPEN_WHITESPACE contradicts CROWDING_CLASS_MAP token {m_leak.group(0)!r} ({crowd!r})"
+                )
+        ws_by_acc[acc] = ws
+        ws_annotated.append({**r, "whitespace_tier": ws})
+
+    for tr in trials_rows or []:
+        if tr.get("trial_role") != "ACTIVE_PORTFOLIO_READOUT" or tr.get("indication_scope") != "ALS_CLINICAL":
+            continue
+        eids = [x.strip() for x in str(tr.get("affected_eals_ids", "")).split(";") if x.strip() and x.strip() != "NONE"]
+        if len(eids) != 1:
+            continue
+        eid = eids[0]
+        ws = ws_by_acc.get(eid)
+        if ws in {"OPEN_WHITESPACE", "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT"}:
+            errs.append(
+                f"WHITESPACE_ACTIVE_TRIAL_CONTRADICTION[{eid}]: single-target active ALS trial {tr.get('nct_id')} cannot be {ws}"
+            )
+
+    ws_sorted = sorted(ws_annotated, key=helpers_mod.whitespace_novelty_sort_key)
+    expected_wrk = {r["accession_id"]: i for i, r in enumerate(ws_sorted, 1)}
+    block_seq = [
+        0 if tier_order[r["scientific_actionability_tier"]] <= 3 else (1 if tier_order[r["scientific_actionability_tier"]] == 4 else tier_order[r["scientific_actionability_tier"]] - 3)
+        for r in ws_sorted
+    ]
+    if block_seq != sorted(block_seq):
+        errs.append("WHITESPACE_HYBRID1_BLOCK_ORDER_BROKEN: Active Tier 1-3, Parked Tier 4, Companion, Benchmarks, Dropped must stay strictly partitioned")
+
+    if html_text:
+        for req_ui in ('id="p-ws"', "Sort: Clinical &amp; Patent Whitespace"):
+            if req_ui not in html_text:
+                errs.append(f"WHITESPACE_UI_ANCHOR_MISSING[{lbl}]: missing {req_ui!r}")
+        data_port = _extract_inline_json(html_text, "DATA_PORT")
+        if isinstance(data_port, list):
+            seen_wrk: set[int] = set()
+            for item in data_port:
+                acc = str(item.get("id", "?"))
+                if item.get("ws") != ws_by_acc.get(acc):
+                    errs.append(f"WHITESPACE_HTML_BAND_DRIFT[{lbl}@{acc}]: html={item.get('ws')!r} vs expected={ws_by_acc.get(acc)!r}")
+                wrk = item.get("wrk")
+                if wrk != expected_wrk.get(acc):
+                    errs.append(f"WHITESPACE_HTML_RANK_DRIFT[{lbl}@{acc}]: html={wrk!r} vs expected={expected_wrk.get(acc)!r}")
+                if isinstance(wrk, int):
+                    seen_wrk.add(wrk)
+            if len(data_port) == len(port_rows) and seen_wrk != set(range(1, len(port_rows) + 1)):
+                errs.append(f"WHITESPACE_HTML_RANK_NOT_BIJECTIVE[{lbl}]: wrk set does not cover 1..{len(port_rows)}")
     return errs

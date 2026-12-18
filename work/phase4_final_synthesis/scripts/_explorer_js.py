@@ -127,7 +127,7 @@ function buildHistorySnapshot(targetHash){
     dossierSlice: (typeof dossierSlice !== 'undefined' ? dossierSlice : 'ALL'),
     dossierLens: (typeof dossierLens !== 'undefined' ? dossierLens : 'ALL'),
     activeQuick: activeQuick, activeEpi: activeEpi, activeLens: activeLens,
-    pSearch: valOf('p-search'), pOrigin: valOf('p-origin','ALL'), pDec: valOf('p-dec','ALL'), pTier: valOf('p-tier','ALL'), pSort: valOf('p-sort','rank'),
+    pSearch: valOf('p-search'), pOrigin: valOf('p-origin','ALL'), pDec: valOf('p-dec','ALL'), pTier: valOf('p-tier','ALL'), pWs: valOf('p-ws','ALL'), pSort: valOf('p-sort','rank'),
     homeContrastPage: homeContrastPage,
     homeContrastOpenIdx: homeContrastOpenIdx,
     homeDigestFilter: (typeof homeDigestFilter !== 'undefined' ? homeDigestFilter : 'ALL'),
@@ -217,7 +217,8 @@ function resolveActiveQuickMatch(){
   const qEl = document.getElementById('p-search');
   if((qEl && qEl.value.trim()) || activeLens !== 'ALL' || activeEpi !== 'ALL') return '';
   const orig = (document.getElementById('p-origin')||{}).value || 'ALL';
-  if(orig !== 'ALL') return '';
+  const ws = (document.getElementById('p-ws')||{}).value || 'ALL';
+  if(orig !== 'ALL' || ws !== 'ALL') return '';
   const dec = (document.getElementById('p-dec')||{}).value || 'ALL';
   const tier = (document.getElementById('p-tier')||{}).value || 'ALL';
   if(dec === 'ALL' && tier === 'ALL') return 'ALL';
@@ -397,6 +398,7 @@ function renderPortfolio(){
   const orig = document.getElementById('p-origin').value;
   const dec = document.getElementById('p-dec').value;
   const tier = document.getElementById('p-tier').value;
+  const ws = (document.getElementById('p-ws')||{}).value || 'ALL';
   const sortBy = document.getElementById('p-sort').value;
   const lensObj = (activeLens !== 'ALL' && typeof DATA_LENSES !== 'undefined') ? DATA_LENSES.find(x => x.k === activeLens) : null;
   const matchMeta = {};
@@ -414,6 +416,7 @@ function renderPortfolio(){
     if(tier==='TIER_12' && r.tier!=='TIER_1_ACTIONABLE_NOW' && r.tier!=='TIER_2_FOCUSED_GATE_FIRST') return false;
     if(tier==='BIO_AND_CAL' && r.tier!=='BIOMARKER_BENCHMARK_ONLY' && r.tier!=='COMPANION_PROTOCOL_ONLY') return false;
     if(tier!=='ALL' && tier!=='TIER_12' && tier!=='BIO_AND_CAL' && r.tier!==tier) return false;
+    if(ws!=='ALL' && r.ws!==ws) return false;
     if(!qRaw){ matchMeta[r.id] = {tier: 9}; return true; }
     const sumObj = (typeof DATA_SUM !== 'undefined' && DATA_SUM[r.id]) ? DATA_SUM[r.id] : null;
     const sumTxt = sumObj ? ((sumObj.hyp || '') + ' ' + (sumObj.edge_text || '') + ' ' + sumObj.verdict + ' ' + sumObj.sub + ' ' + sumObj.proves + ' ' + sumObj.disproves) : '';
@@ -426,6 +429,7 @@ function renderPortfolio(){
   const hurdleKey = r => r.tier==='DROPPED_FALSIFIED_EXCLUDED'?99:(r.tier==='BIOMARKER_BENCHMARK_ONLY'?98:(r.tier==='COMPANION_PROTOCOL_ONLY'?97:r.hcnt));
   const baseCmp = (a, b) => {
     if(sortBy==='bio') return a.brk - b.brk;
+    if(sortBy==='whitespace') return a.wrk - b.wrk;
     if(sortBy==='trl') return (TRL_NUM[b.trl]-TRL_NUM[a.trl])||(a.rk-b.rk);
     if(sortBy==='hurdles') return (hurdleKey(a)-hurdleKey(b))||(a.rk-b.rk);
     return a.rk - b.rk;
@@ -443,15 +447,23 @@ function renderPortfolio(){
       : `<button type="button" data-open-dossier="${esc(r.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Dossier &rarr;</button>`;
     const topTier = isTopPriorityTier(r.tier);
     const bandTag = tierBandPrefix(r.tier);
+    const wsShort = (typeof shortWhitespace === 'function') ? shortWhitespace(r.ws) : '';
     const rkPrimary = sortBy==='bio'
       ? `#${r.brk}`
-      : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`);
-    const rkSecondary = (topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
-      ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
-      : '';
-    const rkTip = topTier
-      ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk}`
-      : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk}`;
+      : (sortBy==='whitespace'
+          ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag} &middot; ${esc(wsShort)}</span>` : `<span>${bandTag}</span>`)
+          : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`));
+    const rkSecondary = sortBy==='whitespace'
+      ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
+      : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
+          ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
+          : '');
+    const wsMetaLbl = (typeof WHITESPACE_META !== 'undefined' && WHITESPACE_META[r.ws]) ? WHITESPACE_META[r.ws].label : 'Benchmarks & Excluded';
+    const rkTip = sortBy==='whitespace'
+      ? `Whitespace band: ${wsMetaLbl} · Hybrid-1 deterministic position ${r.wrk}/${DATA_PORT.length} (active discovery Tier 2-3 before Tier 4 Parked Watchlist; evidence-first ties) · Evidence #${r.brk}`
+      : (topTier
+          ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
+          : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`);
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
     const matchedSub = q ? DATA_SUB.filter(sn => sn.par === r.id && !r.name.toLowerCase().includes(sn.gene.toLowerCase()) && (sn.id === mSub || (sn.gene+' '+sn.id+' '+sn.role).toLowerCase().includes(q))).map(sn => sn.gene) : [];
     const subCnt = DATA_SUB.filter(sn => sn.par === r.id).length;
@@ -474,7 +486,7 @@ function renderPortfolio(){
   }).join('') : `<tr><td colspan="8" class="py-6 px-4 text-center text-[var(--muted-foreground)]">No candidates match active filters. <button type="button" data-reset-filters="1" class="text-[var(--link)] underline font-mono ml-1 cursor-pointer">Reset filters</button></td></tr>`;
   renderDetail(selHidden);
   syncKpiHighlight();
-  const pFiltered = Boolean(qRaw || orig !== 'ALL' || dec !== 'ALL' || tier !== 'ALL' || activeEpi !== 'ALL' || activeLens !== 'ALL' || sortBy !== 'rank');
+  const pFiltered = Boolean(qRaw || orig !== 'ALL' || dec !== 'ALL' || tier !== 'ALL' || ws !== 'ALL' || activeEpi !== 'ALL' || activeLens !== 'ALL' || sortBy !== 'rank');
   syncResetCta('p-filter-bar', '[data-reset-filters]', pFiltered);
   syncActiveTabHighlights(activeTab);
 }
@@ -622,6 +634,7 @@ function renderDetail(selHidden=false){
   const trialsDetailBtn = candTrials.length
     ? `<button type="button" data-open-trials="${esc(r.id)}" aria-label="${candTrials.length} Clinical Trial${candTrials.length>1?'s':''} for ${esc(r.id)}" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs shrink-0 cursor-pointer" title="Inspect ${candTrials.length} linked clinical trial${candTrials.length>1?'s':''} in Tab 4">${candTrials.length} Trial${candTrials.length>1?'s':''} &rarr;</button>`
     : '';
+  const wsChip = (typeof whitespaceBadge === 'function') ? whitespaceBadge(r.ws) : '';
   const crowdChip = (r.crowd && !r.crowd.startsWith('N/A')) ? `<span class="inline-block px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)] break-words">${escLink(r.crowd, r.id)}</span>` : '';
   const prevBody = document.getElementById('p-detail-body');
   const keepScroll = (prevBody && lastDetailCandId === r.id) ? prevBody.scrollTop : 0;
@@ -639,7 +652,7 @@ function renderDetail(selHidden=false){
     </div>
     <div id="p-detail-body" class="p-3.5 pt-2.5 space-y-2 text-xs lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
       ${hiddenBanner}
-      ${crowdChip ? `<div>${crowdChip}</div>` : ''}
+      ${(wsChip || crowdChip) ? `<div class="flex flex-wrap items-center gap-1.5">${wsChip}${crowdChip}</div>` : ''}
       ${typeof renderEdgeRibbon === 'function' ? renderEdgeRibbon(s, r.id, true) : ''}
       <div class="cq-2 gap-2">
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
@@ -713,6 +726,8 @@ function resetPortfolioFilters(redraw=true, keepQuick='ALL'){
   document.getElementById('p-origin').value='ALL';
   document.getElementById('p-dec').value='ALL';
   document.getElementById('p-tier').value='ALL';
+  const wsEl = document.getElementById('p-ws');
+  if(wsEl) wsEl.value='ALL';
   document.getElementById('p-sort').value='rank';
   if(redraw) renderPortfolio();
 }
@@ -1178,6 +1193,7 @@ function restoreHistorySnapshot(snap){
   setValOf('p-origin', snap.pOrigin || 'ALL');
   setValOf('p-dec', snap.pDec || 'ALL');
   setValOf('p-tier', snap.pTier || 'ALL');
+  setValOf('p-ws', snap.pWs || 'ALL');
   setValOf('p-sort', snap.pSort || 'rank');
   if(typeof snap.homeContrastPage !== 'undefined') homeContrastPage = snap.homeContrastPage;
   if(typeof snap.homeContrastOpenIdx === 'number') homeContrastOpenIdx = snap.homeContrastOpenIdx;
@@ -1812,7 +1828,7 @@ function bindDebouncedSearch(el, fn, waitMs=80){
   });
 }
 bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
-['p-origin','p-dec','p-tier','p-sort'].forEach(id => {
+['p-origin','p-dec','p-tier','p-ws','p-sort'].forEach(id => {
   const el = document.getElementById(id);
   if(el) el.addEventListener('change', () => { activeQuick = ''; if(id!=='p-sort') activeEpi = 'ALL'; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });
 });

@@ -465,6 +465,49 @@ class TestMMCIFParserAndGeometry(unittest.TestCase):
             self.assertEqual(hd_sh["10"]["min_heavy_dist_A"], 2.0)
             self.assertIn("+(3,0,0)", hd_sh["10"]["contact_source"])
 
+    def test_resolved_residue_spans_unmodeled_domain_and_uniprot_isoform_length_guard(self) -> None:
+        from carbon_als.mmcif_parser import AtomRecord, ParsedMMCIF, check_uniprot_isoform_length_parity
+
+        # Mimic PDB 7S0Q INSR chain A where L1-CR (aa 28-334) is unmodeled and density begins at aa 335 with an internal loop gap
+        atoms = [
+            AtomRecord("ATOM", "CA", "ALA", "A", seq, float(seq), 0.0, 0.0, 40.0, "C", 1.0)
+            for seq in [*range(335, 360), *range(370, 400)]
+        ]
+        struct = ParsedMMCIF(polymer_atoms=atoms)
+        sp = struct.resolved_residue_spans("A")
+        self.assertEqual(sp["n_resolved"], 55)
+        self.assertEqual(sp["min_seq_id"], 335)
+        self.assertEqual(sp["max_seq_id"], 399)
+        self.assertEqual(sp["resolved_spans"], [(335, 359), (370, 399)])
+        self.assertEqual(sp["internal_gaps"], [(360, 369, 10)])
+        self.assertEqual(struct.resolved_residue_spans("Z")["n_resolved"], 0)
+
+        # Unmodeled L1-CR domain (aa 28-334 -> 0% resolved) MUST flag is_unmodeled_gap=True and raise when strict=True
+        cov_l1 = struct.check_domain_resolved_coverage("A", 28, 334)
+        self.assertTrue(cov_l1["is_unmodeled_gap"])
+        self.assertEqual(cov_l1["resolved_in_domain"], 0)
+        self.assertEqual(cov_l1["missing_spans_in_domain"], [(28, 334)])
+        with self.assertRaises(ValueError) as ctx_gap:
+            struct.check_domain_resolved_coverage("A", 28, 334, strict=True)
+        self.assertIn("MMCIF_UNMODELED_DOMAIN_GAP", str(ctx_gap.exception))
+
+        # Modeled FnIII-1 domain (aa 340-390 -> 41/51 = 80.4% resolved) passes
+        cov_fn = struct.check_domain_resolved_coverage("A", 340, 390, strict=True)
+        self.assertFalse(cov_fn["is_unmodeled_gap"])
+        self.assertEqual(cov_fn["resolved_in_domain"], 41)
+        self.assertEqual(cov_fn["missing_spans_in_domain"], [(360, 369)])
+
+        # UniProt canonical vs alternate isoform length guard (Q12791 +65 aa shift)
+        ok_iso = check_uniprot_isoform_length_parity("Q12791", 1236, 1236, strict=True)
+        self.assertTrue(ok_iso["canonical_length_matched"])
+        self.assertEqual(ok_iso["length_delta_aa"], 0)
+        bad_iso = check_uniprot_isoform_length_parity("Q12791-2", 1171, 1236)
+        self.assertFalse(bad_iso["canonical_length_matched"])
+        self.assertEqual(bad_iso["length_delta_aa"], -65)
+        with self.assertRaises(ValueError) as ctx_iso:
+            check_uniprot_isoform_length_parity("Q12791-2", 1171, 1236, strict=True)
+        self.assertIn("UNIPROT_ISOFORM_LENGTH_OFFSET", str(ctx_iso.exception))
+
 
 class TestMedchemAndCNSMPO(unittest.TestCase):
     def test_henderson_hasselbalch_zwitterion_guard_without_rdkit(self) -> None:

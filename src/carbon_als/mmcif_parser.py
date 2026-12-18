@@ -76,6 +76,101 @@ class ParsedMMCIF:
             groups.setdefault((a.chain_id, a.seq_id, a.comp_id), []).append(a)
         return groups
 
+    def resolved_residue_spans(
+        self,
+        chain_id: str,
+        *,
+        include_modified: bool = True,
+    ) -> dict[str, Any]:
+        """Return contiguous modeled residue spans and internal unmodeled gaps in _atom_site for a chain."""
+        pool = self.polymer_atoms + (self.modified_polymer_atoms if include_modified else [])
+        seq_ids = sorted({a.seq_id for a in pool if a.chain_id == chain_id and a.seq_id is not None})
+        if not seq_ids:
+            return {
+                "chain_id": chain_id,
+                "n_resolved": 0,
+                "min_seq_id": None,
+                "max_seq_id": None,
+                "resolved_spans": [],
+                "internal_gaps": [],
+            }
+        spans: list[tuple[int, int]] = []
+        gaps: list[tuple[int, int, int]] = []
+        run_lo = run_hi = seq_ids[0]
+        for s in seq_ids[1:]:
+            if s == run_hi + 1:
+                run_hi = s
+            else:
+                spans.append((run_lo, run_hi))
+                gaps.append((run_hi + 1, s - 1, s - run_hi - 1))
+                run_lo = run_hi = s
+        spans.append((run_lo, run_hi))
+        return {
+            "chain_id": chain_id,
+            "n_resolved": len(seq_ids),
+            "min_seq_id": seq_ids[0],
+            "max_seq_id": seq_ids[-1],
+            "resolved_spans": spans,
+            "internal_gaps": gaps,
+        }
+
+    def check_domain_resolved_coverage(
+        self,
+        chain_id: str,
+        domain_start: int,
+        domain_end: int,
+        *,
+        min_resolved_frac: float = 0.5,
+        include_modified: bool = True,
+        strict: bool = False,
+    ) -> dict[str, Any]:
+        """Audit actual _atom_site residue coverage over [domain_start, domain_end] to block unmodeled-density attributions."""
+        lo, hi = int(domain_start), int(domain_end)
+        if hi < lo:
+            raise ValueError(f"INVALID_DOMAIN_SPAN: domain_end ({hi}) < domain_start ({lo})")
+        pool = self.polymer_atoms + (self.modified_polymer_atoms if include_modified else [])
+        resolved_set = {a.seq_id for a in pool if a.chain_id == chain_id and a.seq_id is not None and lo <= a.seq_id <= hi}
+        expected_len = hi - lo + 1
+        n_res = len(resolved_set)
+        n_miss = expected_len - n_res
+        frac = round(n_res / float(expected_len), 4) if expected_len else 0.0
+
+        def _collapse(nums: list[int]) -> list[tuple[int, int]]:
+            if not nums:
+                return []
+            out: list[tuple[int, int]] = []
+            a = b = nums[0]
+            for x in nums[1:]:
+                if x == b + 1:
+                    b = x
+                else:
+                    out.append((a, b))
+                    a = b = x
+            out.append((a, b))
+            return out
+
+        res_sorted = sorted(resolved_set)
+        miss_sorted = [pos for pos in range(lo, hi + 1) if pos not in resolved_set]
+        is_gap = frac < float(min_resolved_frac)
+        if strict and is_gap:
+            raise ValueError(
+                f"MMCIF_UNMODELED_DOMAIN_GAP[{chain_id}:{lo}-{hi}]: only {n_res}/{expected_len} ({frac:.1%}) "
+                f"residues modeled (< {min_resolved_frac:.1%} threshold); missing={_collapse(miss_sorted)}"
+            )
+        return {
+            "chain_id": chain_id,
+            "domain_start": lo,
+            "domain_end": hi,
+            "expected_len": expected_len,
+            "resolved_in_domain": n_res,
+            "missing_in_domain": n_miss,
+            "resolved_frac": frac,
+            "min_resolved_frac": float(min_resolved_frac),
+            "is_unmodeled_gap": is_gap,
+            "resolved_spans_in_domain": _collapse(res_sorted),
+            "missing_spans_in_domain": _collapse(miss_sorted),
+        }
+
 
 def _unquote(tok: str) -> str:
     if len(tok) >= 2 and ((tok[0] == "'" and tok[-1] == "'") or (tok[0] == '"' and tok[-1] == '"')):
@@ -1630,4 +1725,31 @@ def classify_docking_mode(
         "native_cocrystal_ligands": native_ligands,
         "all_hetatm_comp_ids": all_hetatms,
         "prose_label_guard": prose_guard,
+    }
+
+
+def check_uniprot_isoform_length_parity(
+    accession: str,
+    observed_seq_len: int,
+    canonical_seq_len: int,
+    *,
+    strict: bool = False,
+) -> dict[str, Any]:
+    """Flag canonical vs alternate-isoform sequence-length offsets (e.g. Q12791 +65 aa shift) before mapping domain coordinates."""
+    obs = int(observed_seq_len)
+    can = int(canonical_seq_len)
+    if obs <= 0 or can <= 0:
+        raise ValueError(f"INVALID_UNIPROT_LENGTHS[{accession}]: observed={obs}, canonical={can}")
+    delta = obs - can
+    matched = delta == 0
+    if strict and not matched:
+        raise ValueError(
+            f"UNIPROT_ISOFORM_LENGTH_OFFSET[{accession}]: observed={obs} aa vs canonical={can} aa (delta={delta:+d} aa)"
+        )
+    return {
+        "accession": str(accession),
+        "observed_seq_len": obs,
+        "canonical_seq_len": can,
+        "length_delta_aa": delta,
+        "canonical_length_matched": matched,
     }

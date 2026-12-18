@@ -203,6 +203,7 @@ function exportRegistryBlob(which){
       gene_or_drug:r.name, therapeutic_modality:formatModality(r.mod), evidence_state:humanizeEnum(r.epi), decision:humanizeEnum(r.dec),
       actionability_tier:humanizeEnum(r.tier), development_stage:humanizeEnum(r.trl),
       next_validation_class:humanizeEnum(r.gate), primary_evidence_basis:humanizeEnum(r.basis),
+      whitespace_band:humanizeEnum(r.ws), whitespace_rank:r.wrk,
       als_trial_landscape:r.crowd, model_dependency:formatPrior(r.prior),
       open_validation_step_count:r.hcnt,
       open_validation_steps:(r.hurdles && r.hurdles !== 'NONE') ? r.hurdles.split(';').map(formatHurdle).join('; ') : 'None',

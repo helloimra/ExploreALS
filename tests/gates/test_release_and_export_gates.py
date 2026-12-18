@@ -3683,6 +3683,85 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:15[7-9]|1[6-9]\d)` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:28[7-9]|29\d)` rows; `(?:31[2-9]|3[2-9]\d)` total trials")
 
+    def test_whitespace_hybrid1_sort_and_orthogonal_filter_gates(self) -> None:
+        """Verify 4-band clinical/patent whitespace partition, Hybrid-1 sort invariants, AST no-ID guard, and HTML controls."""
+        import csv
+        import json
+        import re
+        from collections import Counter
+
+        import _phase4_helpers as p4h
+        import phase4_gates as p4g
+
+        # 1. AST anti-override check covers whitespace_novelty_sort_key too (live + synthetic negative)
+        helpers_fp = ROOT / "work" / "phase4_final_synthesis" / "scripts" / "_phase4_helpers.py"
+        self.assertEqual(p4g.check_deterministic_sort_no_id_overrides(helpers_fp), [])
+        with tempfile.TemporaryDirectory() as td:
+            bad_ws = Path(td) / "bad_ws.py"
+            bad_ws.write_text('def whitespace_novelty_sort_key(row):\n    return (0 if row["portfolio_id"] == "C015" else 1,)\n', encoding="utf-8")
+            ws_ast_errs = p4g.check_deterministic_sort_no_id_overrides(bad_ws)
+            self.assertTrue(any("whitespace_novelty_sort_key" in e and "C015" in e for e in ws_ast_errs), ws_ast_errs)
+
+        # 2. Live 61-candidate partition + Hybrid-1 ordering + trial-ledger consistency + HTML parity
+        port_rows = load_csv("phase4_unified_portfolio.csv")
+        trials_rows = load_csv("clinical_trials_ledger.csv")
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8") if html_path.is_file() else ""
+        self.assertEqual(p4g.check_whitespace_tier_consistency(port_rows, trials_rows, html_txt, p4h, lbl=html_path.name), [])
+
+        ws_counts = Counter(p4h.resolve_whitespace_tier(r) for r in port_rows)
+        self.assertEqual(sum(ws_counts.values()), len(port_rows))
+        self.assertGreaterEqual(ws_counts["OPEN_WHITESPACE"], 14)
+        self.assertGreaterEqual(ws_counts["PRECLINICAL_IP_OR_NON_ALS_PRECEDENT"], 10)
+        self.assertGreaterEqual(ws_counts["NEW_MODALITY_ON_CLINICAL_TARGET"], 4)
+        self.assertGreaterEqual(ws_counts["ACTIVE_CLINICAL_OR_REPURPOSED"], 10)
+        self.assertEqual(ws_counts["NON_THERAPEUTIC_OR_EXCLUDED"], sum(1 for r in port_rows if p4h.TIER_ORDER[r["scientific_actionability_tier"]] >= 5))
+
+        # Key scientific invariants: EALS-059 (KER-0193 FXS Ph1) is Band 2, not Open Whitespace; EALS-030/006/018/019 are Band 3
+        ws_by_acc = {r["accession_id"]: p4h.resolve_whitespace_tier(r) for r in port_rows}
+        self.assertEqual(ws_by_acc["EALS-059"], "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT")
+        for acc_b1 in ("EALS-015", "EALS-057", "EALS-023", "EALS-056", "EALS-058", "EALS-016", "EALS-054"):
+            self.assertEqual(ws_by_acc[acc_b1], "OPEN_WHITESPACE", acc_b1)
+        for acc_b3 in ("EALS-030", "EALS-006", "EALS-018", "EALS-019"):
+            self.assertEqual(ws_by_acc[acc_b3], "NEW_MODALITY_ON_CLINICAL_TARGET", acc_b3)
+
+        ws_sorted = sorted([{**r, "whitespace_tier": ws_by_acc[r["accession_id"]]} for r in port_rows], key=p4h.whitespace_novelty_sort_key)
+        ws_order_ids = [r["accession_id"] for r in ws_sorted]
+        # Top 5 in Hybrid-1 are the 5 EV=1 Mendelian/GWAS Open Whitespace targets
+        self.assertEqual(set(ws_order_ids[:5]), {"EALS-015", "EALS-057", "EALS-023", "EALS-056", "EALS-058"})
+        # Active Tier 2-3 strictly precede Tier 4 Parked Watchlist (even Open Whitespace EALS-016 / EALS-054)
+        self.assertLess(ws_order_ids.index("EALS-001"), ws_order_ids.index("EALS-016"))
+        self.assertLess(ws_order_ids.index("EALS-033"), ws_order_ids.index("EALS-054"))
+        # Within New Modality Active, EALS-030 (EV=1) precedes EALS-006 (EV=3) precedes EALS-018 (EV=5)
+        self.assertLess(ws_order_ids.index("EALS-030"), ws_order_ids.index("EALS-006"))
+        self.assertLess(ws_order_ids.index("EALS-006"), ws_order_ids.index("EALS-018"))
+
+        # 3. Synthetic negative checks: active single-target ALS trial misclassified as OPEN_WHITESPACE must fail!
+        fake_trials = [{"nct_id": "NCT99999999", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "affected_eals_ids": "EALS-015"}]
+        neg_errs = p4g.check_whitespace_tier_consistency(port_rows, fake_trials, "", p4h, lbl="syn_neg")
+        self.assertTrue(any("WHITESPACE_ACTIVE_TRIAL_CONTRADICTION[EALS-015]" in e for e in neg_errs), neg_errs)
+
+        # 4. H9 Node V8 interactive Tab-1 filter/sort/reset/history runtime gate (live Explorer + synthetic broken-filter negative)
+        if HAS_NODE and html_path.is_file():
+            self.assertEqual(p4g.check_explorer_js_update_citation_conservation(html_path), [])
+            with tempfile.TemporaryDirectory() as td_v8:
+                broken_html = Path(td_v8) / "broken_ws.html"
+                broken_html.write_text(
+                    '<script>/*noop*/</script><script>'
+                    'const DATA_PORT=[{"id":"EALS-015","rk":6,"brk":6,"wrk":1,"ws":"OPEN_WHITESPACE"},{"id":"EALS-001","rk":1,"brk":1,"wrk":2,"ws":"ACTIVE_CLINICAL_OR_REPURPOSED"}];'
+                    'const DATA_SUM={}; const DATA_UPDATES=[]; const DATA_RELEASE_META=[]; const DATA_MONOGRAPHS={};'
+                    'function renderPortfolio(){'
+                    '  document.getElementById("p-tbody").innerHTML = DATA_PORT.map(r => `<tr data-select-cand="${r.id}"></tr>`).join("");'
+                    '}'
+                    '</script>',
+                    encoding="utf-8",
+                )
+                v8_bad = p4g.check_explorer_js_update_citation_conservation(broken_html)
+                self.assertTrue(any("JS_PORTFOLIO_DEFAULT_SORT_DRIFT" in e for e in v8_bad), v8_bad)
+                self.assertTrue(any("JS_PORTFOLIO_WS_FILTER_DRIFT" in e for e in v8_bad), v8_bad)
+
 
 if __name__ == "__main__":
     unittest.main()

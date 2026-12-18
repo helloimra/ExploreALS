@@ -505,7 +505,8 @@ function resolveCandidateId(raw){
 function matchCandidateQuery(r, qRaw, extraHay=''){
   const q = normQueryJs(qRaw);
   if(!q) return {ok: true, tier: 9, sub: ''};
-  const hay = (r.id + ' ' + r.name + ' ' + (r.sym || '') + ' ' + (r.syn || []).join(' ') + ' ' + r.mod + ' ' + r.hurdles + ' ' + r.sub + ' ' + (r.crowd || '') + ' ' + extraHay).toLowerCase();
+  const wsLbl = (typeof WHITESPACE_META !== 'undefined' && WHITESPACE_META[r.ws]) ? WHITESPACE_META[r.ws].label : '';
+  const hay = (r.id + ' ' + r.name + ' ' + (r.sym || '') + ' ' + (r.syn || []).join(' ') + ' ' + r.mod + ' ' + r.hurdles + ' ' + r.sub + ' ' + (r.crowd || '') + ' ' + wsLbl + ' ' + extraHay).toLowerCase();
   const subList = (typeof DATA_SUB !== 'undefined') ? DATA_SUB.filter(sn => sn.par === r.id) : [];
   const toks = q.split(/\\s+/).filter(Boolean);
   let bestTier = 9;
