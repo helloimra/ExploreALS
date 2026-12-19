@@ -1,4 +1,4 @@
-"""Evergreen 1-2 sentence biological hypothesis summaries for all 61 ExploreALS portfolio entries."""
+"""Evergreen 1-2 sentence biological hypothesis summaries for all 62 ExploreALS portfolio entries."""
 from __future__ import annotations
 
 CANDIDATE_HYPOTHESES: dict[str, str] = {
@@ -245,5 +245,9 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
     "L09": (
         "INSR (ENSG00000171105, UniProt P06213-2) encodes the neuron-dominant short insulin receptor isoform INSR-A (-Exon 11; 3.60 Å cryo-EM PDB 8VJB bound to four IGF-2 chains, PMID:38521788) that mediates insulin and paracrine IGF-2 neurotrophic signaling and undergoes direct TDP-43-dependent 112-nt NMD cryptic splicing between Exons 6 and 7 in cortical ALS and neuronal knockdown models. "
         "This exploratory hypothesis tests whether IGF1R-sparing 3'SS cryptic-exon suppression restores phospho-IR/AKT trophic signaling after resolving reciprocal IGF1R buffering, single-MN lumbar splicing amid oligodendrocyte dilution, peripheral metabolic ceilings, and UCL U7 prior art."
+    ),
+    "L10": (
+        "TMEM175 (ENSG00000127419, UniProt Q9BSA9; open/closed cryo-EM PDB 7UNL/7UNM PMID:35608336) encodes a lysosomal K+ and proton-activated H+ leak channel (LyPAP, Hu 2022 PMID:35750034) anchored by Wingo 2025 brain PWAS/SMR causality (Z=-4.2759, SMR p=0.00261, HEIDI p=0.459), Parkinson's lysosomal deficiency biology (Jinn 2017 PMID:28193887), and a Brown 2022 TDP-43 Exons 2-4 skipping junction chr4:932540-951207(+). "
+        "This exploratory hypothesis tests whether lysosomal pH-windowed TMEM175 restoration or allosteric activation rescues neuronal lysosomal homeostasis after resolving chr4p16.3 DGKQ fine-mapping competition (0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ PIP=0.9999), null lumbar/single-MN human replication, and ubiquitous LyPAP alkalinization liability."
     ),
 }

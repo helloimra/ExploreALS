@@ -478,7 +478,7 @@ function renderHomeReleaseDigest(){
         ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold'
         : (rm.scope === 'REGISTRY_GATE' ? 'border-[var(--muted-foreground)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]');
       const linkifyRelText = raw => {
-        const linked = escLink(raw, '');
+        const linked = escLink(humanizeUpdateProse(raw), '');
         const parts = String(linked).split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/g);
         for(let i = 0; i < parts.length; i++){
           if(!parts[i] || parts[i][0] === '<') continue;

@@ -609,6 +609,64 @@ class TestPublicAPIsHelpers(unittest.TestCase):
         self.assertEqual(sp["multigene_cnv_uids"], ["102"])
         self.assertAlmostEqual(sp["single_gene_fraction_of_target"], round(2 / 3, 4))
 
+    def test_resolve_canonical_uniprot_accession_blocks_synonym_collisions(self) -> None:
+        from carbon_als.public_apis import resolve_canonical_uniprot_accession
+
+        # RILP vs PRICKLE1 (Q96MT3 carries 'RILP' as a synonym)
+        mixed_payload = {
+            "results": [
+                {
+                    "primaryAccession": "Q96MT3",
+                    "uniProtkbId": "PRIC1_HUMAN",
+                    "entryType": "UniProtKB reviewed (Swiss-Prot)",
+                    "organism": {"taxonId": 9606},
+                    "genes": [{"geneName": {"value": "PRICKLE1"}, "synonyms": [{"value": "RILP"}]}],
+                    "proteinDescription": {"recommendedName": {"fullName": {"value": "Prickle planar cell polarity protein 1"}}},
+                },
+                {
+                    "primaryAccession": "A0A000",
+                    "uniProtkbId": "A0A000_HUMAN",
+                    "entryType": "UniProtKB unreviewed (TrEMBL)",
+                    "organism": {"taxonId": 9606},
+                    "genes": [{"geneName": {"value": "RILP"}}],
+                },
+                {
+                    "primaryAccession": "Q96NA2",
+                    "uniProtkbId": "RILP_HUMAN",
+                    "entryType": "UniProtKB reviewed (Swiss-Prot)",
+                    "organism": {"taxonId": 9606},
+                    "genes": [{"geneName": {"value": "RILP"}}],
+                    "proteinDescription": {"recommendedName": {"fullName": {"value": "Rab-interacting lysosomal protein"}}},
+                },
+            ]
+        }
+        res = resolve_canonical_uniprot_accession("RILP", payload=mixed_payload)
+        self.assertEqual(res["accession"], "Q96NA2")
+        self.assertEqual(res["primary_gene_symbol"], "RILP")
+        self.assertTrue(res["reviewed_swissprot"])
+
+        # Synonym-only payload must raise UNIPROT_SYNONYM_COLLISION_REJECTED
+        syn_only = {"results": [mixed_payload["results"][0]]}
+        with self.assertRaises(ValueError) as ctx:
+            resolve_canonical_uniprot_accession("RILP", payload=syn_only)
+        self.assertIn("UNIPROT_SYNONYM_COLLISION_REJECTED", str(ctx.exception))
+
+        # Mouse-only entry must raise UNIPROT_NO_CANONICAL_HUMAN_REVIEWED_MATCH
+        mouse_only = {
+            "results": [
+                {
+                    "primaryAccession": "Q5ND29",
+                    "uniProtkbId": "RILP_MOUSE",
+                    "entryType": "UniProtKB reviewed (Swiss-Prot)",
+                    "organism": {"taxonId": 10090},
+                    "genes": [{"geneName": {"value": "Rilp"}}],
+                }
+            ]
+        }
+        with self.assertRaises(ValueError) as ctx_m:
+            resolve_canonical_uniprot_accession("RILP", payload=mouse_only)
+        self.assertIn("UNIPROT_NO_CANONICAL_HUMAN_REVIEWED_MATCH", str(ctx_m.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

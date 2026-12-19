@@ -592,6 +592,143 @@ class TestMedchemAndCNSMPO(unittest.TestCase):
         dig = compute_cns_mpo_profile("Dig", "C[C@H]1O[C@@H](O[C@H]2[C@@H](O)C[C@H](O[C@H]3[C@@H](O)C[C@H](O[C@H]4CC[C@@]5(C)[C@H](CC[C@@H]6[C@@H]5C[C@@H](O)[C@]7(C)[C@H](CC[C@]67O)C8=CC(=O)OC8)C4)O[C@@H]3C)O[C@@H]2C)C[C@H](O)[C@@H]1O")
         self.assertIn("OUT_OF_WAGER_V1_DOMAIN_MW_GT_500_OR_TPSA_GT_140", dig["wager_v1_applicability_domain_flags"])
 
+    @skip_unless_tag(HAS_RDKIT, "rdkit", "Optional rdkit package not installed in clean-clone environment")
+    def test_sulfonylurea_zwitterion_electrophile_smarts_and_smiles_parity(self) -> None:
+        from carbon_als.medchem import (
+            compute_cns_mpo_profile,
+            screen_reactive_electrophile_smarts,
+            verify_canonical_smiles_parity,
+        )
+
+        # Canonical MCC950 (CHEMBL3183703 / CID 9910393): acidic sulfonylurea with ZERO -COOH
+        mcc_chembl = "CC(C)(O)c1coc(S(=O)(=O)NC(=O)Nc2c3c(cc4c2CCC4)CCC3)c1"
+        mcc_pubchem = "CC(C)(C1=COC(=C1)S(=O)(=O)NC(=O)NC2=C3CCCC3=CC4=C2CCC4)O"
+        deoxy_4288808 = "CC(C)(C)c1coc(S(=O)(=O)NC(=O)Nc2c3c(cc4c2CCC4)CCC3)c1"
+        usnoflast = "CN1CCC[C@]1(C)/C=C/S(=O)(=O)NC(=O)Nc1c2c(cc3c1CCC3)CCC2"
+
+        mcc_prof = compute_cns_mpo_profile("MCC950", mcc_chembl, pka_acid=5.2)
+        self.assertIn("ANIONIC_SULFONYLUREA_OR_ACYLSULFONAMIDE_PH74_EFFLUX_WATCH", mcc_prof["wager_v1_applicability_domain_flags"])
+        self.assertNotIn("ANIONIC_CARBOXYLIC_ACID_PH74_WAGER_V1_UNPENALIZED_EFFLUX_BLINDSPOT", mcc_prof["wager_v1_applicability_domain_flags"])
+        self.assertEqual(mcc_prof["reactive_electrophile_smarts_alerts"], [])
+
+        usno_prof = compute_cns_mpo_profile("Usnoflast", usnoflast, pka_base=9.2, pka_acid=5.2)
+        self.assertIn("ZWITTERION_PH74_EFFLUX_AND_PERMEABILITY_WATCH", usno_prof["wager_v1_applicability_domain_flags"])
+        self.assertIn("vinyl_sulfonylurea_or_vinylsulfonamide_michael_acceptor", usno_prof["reactive_electrophile_smarts_alerts"])
+        self.assertEqual(screen_reactive_electrophile_smarts("NC1=NC2=C(S1)C=C(C=C2)OC(F)(F)F"), [])
+
+        self.assertTrue(verify_canonical_smiles_parity(mcc_chembl, mcc_pubchem)["matched"])
+        self.assertFalse(verify_canonical_smiles_parity(mcc_chembl, deoxy_4288808)["matched"])
+
+    def test_mmcif_caveats_cofactor_ions_and_acceptor_acceptor_oo_proximity(self) -> None:
+        from carbon_als.mmcif_parser import (
+            AtomRecord,
+            ParsedMMCIF,
+            analyze_ligand_polar_and_water_contacts,
+            parse_mmcif_cofactor_ions,
+            parse_mmcif_pdb_caveats,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cif_cav = root / "32sr_like.cif"
+            cif_cav.write_text(
+                "data_32SR\n"
+                "_database_PDB_caveat.id 1\n"
+                "_database_PDB_caveat.text\n"
+                ";DENSITY FOR SOME SIDECHAINS; OF LIGAND NOT OVERALL RESOLVED;\n"
+                ";\n#\n"
+                "loop_\n_atom_site.group_PDB\n_atom_site.label_comp_id\n_atom_site.auth_asym_id\n"
+                "_atom_site.auth_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n"
+                "_atom_site.occupancy\n"
+                "HETATM ADP A 1101 1.0 2.0 3.0 1.0\n"
+                "HETATM MG A 1102 4.0 5.0 6.0 1.0\n#\n",
+                encoding="utf-8",
+            )
+            cav = parse_mmcif_pdb_caveats(cif_cav)
+            self.assertTrue(cav["has_caveat"])
+            self.assertEqual(cav["n_caveats"], 1)
+            self.assertIn("NOT OVERALL RESOLVED", cav["caveat_text"] or "")
+
+            ions = parse_mmcif_cofactor_ions(cif_cav)
+            self.assertTrue(ions["has_mg2"] and not ions["has_mn2"] and not ions["has_zn2"])
+            self.assertEqual(ions["counts_by_ion"], {"MG": 1})
+
+            cif_clean = root / "7alv_like.cif"
+            cif_clean.write_text(
+                "data_7ALV\n"
+                "loop_\n_atom_site.group_PDB\n_atom_site.label_comp_id\n_atom_site.auth_asym_id\n"
+                "_atom_site.auth_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n"
+                "_atom_site.occupancy\n"
+                "HETATM ADP A 1101 1.0 2.0 3.0 1.0\n#\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(parse_mmcif_pdb_caveats(cif_clean)["has_caveat"])
+            self.assertFalse(parse_mmcif_cofactor_ions(cif_clean)["has_mg2"])
+
+        # Non-OH ligand O1 near VAL113 backbone O (3.167 A) vs ASN111.ND2 (2.613 A)
+        struct = ParsedMMCIF(
+            polymer_atoms=[
+                AtomRecord("ATOM", "O", "VAL", "A", 113, 3.167, 0.0, 0.0, 40.0, "O", 1.0),
+                AtomRecord("ATOM", "ND2", "ASN", "A", 111, 0.0, 2.613, 0.0, 40.0, "N", 1.0),
+            ],
+            ligand_atoms=[
+                AtomRecord("HETATM", "O1", "A1E5W", "A", 401, 0.0, 0.0, 0.0, 40.0, "O", 1.0),
+            ],
+        )
+        res_no_oh = analyze_ligand_polar_and_water_contacts(struct, struct.ligand_atoms, ligand_has_oh=False)
+        self.assertEqual(res_no_oh["n_polar_nos_residues"], 1)
+        self.assertEqual(res_no_oh["polar_nos_residues"][0]["resname"], "ASN")
+        self.assertEqual(res_no_oh["n_acceptor_acceptor_oo_proximity"], 1)
+        self.assertEqual(res_no_oh["acceptor_acceptor_oo_proximity"][0]["interaction_class"], "ACCEPTOR_ACCEPTOR_OO_PROXIMITY_NOT_HBOND")
+        self.assertEqual(res_no_oh["acceptor_acceptor_oo_proximity"][0]["oo_min_dist_A"], 3.167)
+
+        # Default ligand_has_oh=True preserves classical H-bond counting for -OH donors (e.g. A1KFL phenol -> ALA228.O)
+        res_oh = analyze_ligand_polar_and_water_contacts(struct, struct.ligand_atoms, ligand_has_oh=True)
+        self.assertEqual(res_oh["n_polar_nos_residues"], 2)
+        self.assertEqual(res_oh["n_acceptor_acceptor_oo_proximity"], 0)
+
+    @skip_unless_tag(HAS_RDKIT, "rdkit", "Optional rdkit package not installed in clean-clone environment")
+    def test_cyp_bioactivation_acylsulfamide_and_pka_sweep_guards(self) -> None:
+        from carbon_als.medchem import (
+            compute_cns_mpo_profile,
+            screen_cyp_bioactivation_watches,
+            sweep_cns_mpo_pka,
+        )
+
+        # 8WSM XE3 oxazole acylsulfamide: typed distinctly from sulfonylurea/acylsulfonamide & negative for 2-furan CYP watch
+        xe3_smi = "Cc1ccc(cc1Nc2nc(co2)C(=O)NS(=O)(=O)N3CCCOCC3)C(F)(F)F"
+        xe3_prof = compute_cns_mpo_profile("XE3", xe3_smi, pka_acid=4.8, experimental_logd74=2.4)
+        self.assertIn("ANIONIC_ACYLSULFAMIDE_PH74_EFFLUX_WATCH", xe3_prof["wager_v1_applicability_domain_flags"])
+        self.assertNotIn("ANIONIC_SULFONYLUREA_OR_ACYLSULFONAMIDE_PH74_EFFLUX_WATCH", xe3_prof["wager_v1_applicability_domain_flags"])
+        self.assertEqual(xe3_prof["cyp_bioactivation_watch_alerts"], [])
+
+        # MCC950 2-substituted furan -> CYP cis-enedial DILI watch; 32SR A1KFL -> 3-hydroxybenzylamine QM watch
+        mcc_smi = "CC(C)(O)c1coc(S(=O)(=O)NC(=O)Nc2c3c(cc4c2CCC4)CCC3)c1"
+        a1kfl_smi = "Cc1cc(nnc1c2ccc(cc2O)C(F)(F)F)NCc3cccc(c3)O"
+        a1e5w_smi = "C[C@H]1c2ccc(cc2N(C(=O)N1C)Cc3c(cccc3Cl)F)C(=O)NCc4c(cc(cc4F)F)F"
+        self.assertIn("2_substituted_furan_cyp_cis_enedial_dili_watch", screen_cyp_bioactivation_watches(mcc_smi))
+        self.assertIn("hydroxybenzylamine_or_aminophenol_cyp_quinone_methide_watch", screen_cyp_bioactivation_watches(a1kfl_smi))
+        self.assertEqual(screen_cyp_bioactivation_watches(a1e5w_smi), [])
+        self.assertEqual(screen_cyp_bioactivation_watches("NC1=NC2=C(S1)C=C(C=C2)OC(F)(F)F"), [])
+
+        # Non-basic A1E5W warns/blocks basic-pKa sweeps; auto_prune_above_pka_acid avoids silent zwitterion flip
+        with self.assertRaises(ValueError) as ctx_nb:
+            sweep_cns_mpo_pka("A1E5W", a1e5w_smi, pka_grid=(4.0, 6.0, 8.0), require_basic_center=True)
+        self.assertIn("NON_BASIC_SWEEP_DISALLOWED", str(ctx_nb.exception))
+
+        pruned = sweep_cns_mpo_pka(
+            "Pyridine_phenol",
+            "Oc1ccccc1c2ccncc2",
+            pka_grid=(4.0, 6.0, 7.5, 8.5, 9.5),
+            pka_acid=8.2,
+            forbid_zwitterion_flip=True,
+            auto_prune_above_pka_acid=True,
+            require_basic_center=True,
+        )
+        self.assertEqual(pruned["pka_grid"], [4.0, 6.0, 7.5])
+        self.assertEqual(pruned["pruned_points_above_pka_acid"], [8.5, 9.5])
+        self.assertFalse(pruned["any_point_flipped_zwitterion"])
+
 
 if __name__ == "__main__":
     unittest.main()

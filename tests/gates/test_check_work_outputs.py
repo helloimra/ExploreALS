@@ -1097,6 +1097,234 @@ class TestPhase9to15DurableGates(unittest.TestCase):
             self.assertEqual(r_s20["n_outputs_checked"], 1)
             self.assertTrue(any("BIOSECURITY_HIT" in e and "phase20_demo" in e for e in r_s20["errors"]), r_s20["errors"])
 
+    def test_phase25_wave1_retrospective_gates(self) -> None:
+        """Verify all 4 Phase 25 Wave 1 CWO gates fire on defects and stay silent on clean payloads."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase25_w1_demo",
+                output_name="wave1_demo.json",
+                script_name="01a_demo.py",
+                script_src=(
+                    "import csv\n"
+                    "from pathlib import Path\n"
+                    "from carbon_als.loaders import parse_nygc_reported_mutation_genotype\n"
+                    "OVL_CSV = Path('registries/cohort_overlap_map.csv')\n"
+                    "def build(retracted_flag, mut_s):\n"
+                    "    out = []\n"
+                    "    with open(OVL_CSV, 'rt', encoding='utf-8') as fh:\n"
+                    "        for row in csv.DictReader(fh):\n"
+                    "            if 'BARRETTO' in row['overlap_group_id']:\n"
+                    "                out.append(row['donor_accounting_and_anti_pseudoreplication_rule'])\n"
+                    "    geno = parse_nygc_reported_mutation_genotype(mut_s)\n"
+                    "    return {'out': out, 'geno': geno, 'has_retraction_notice': bool(retracted_flag)}\n"
+                ),
+            )
+            (root / "registries").mkdir(parents=True, exist_ok=True)
+            (root / "registries" / "cohort_overlap_map.csv").write_text(
+                "overlap_group_id,cluster_name,donor_accounting_and_anti_pseudoreplication_rule\n"
+                "OVL_BARRETTO_LSC_MTC,Barretto,Deduplicate NEUDM397JGD\n",
+                encoding="utf-8",
+            )
+            clean = copy.deepcopy(payload)
+            clean["governance_state"] = "UNPROVEN_UNTESTED"
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Phase 25 fixture failed: {res_clean['errors']}")
+
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "import csv\n"
+                "from pathlib import Path\n"
+                "OVL_CSV = Path('registries/cohort_overlap_map.csv')\n"
+                "def build(mut_s):\n"
+                "    out = []\n"
+                "    with open(OVL_CSV, 'rt', encoding='utf-8') as fh:\n"
+                "        for row in csv.DictReader(fh):\n"
+                "            if 'BARRETTO' in str(row.get('cluster_id') or ''):\n"
+                "                out.append(row.get('overlap_note', ''))\n"
+                "    geno = 'C9orf72' if 'c9orf72' in mut_s else 'Non_C9_SOD1'\n"
+                "    return {'out': out, 'geno': geno, 'has_retraction_notice': False}\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["governance_state"] = "HANDOFF_TO_WAVE4_TIER_A_BALLOT_STRONG_PK_LOW_LIABILITY_ZERO_HUMAN_ALS_GENETICS_UNPROVEN"
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "REGISTRY_CSV_NONEXISTENT_COL_REF",
+                "HARDCODED_RETRACTION_FALSE_LITERAL",
+                "NAIVE_GENOTYPE_SUBSTRING_MATCH",
+                "OVERLONG_PSEUDO_ENUM_IN_WORK_JSON",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase25_wave2_retrospective_gates(self) -> None:
+        """Verify Phase 25 Wave 2 CWO gates catch post-selection GWAS BH-FDR, below-floor CPM ratios, and toy liability scores."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase25_w2_demo",
+                output_name="wave2_demo.json",
+                script_name="02b_demo.py",
+            )
+            clean = copy.deepcopy(payload)
+            clean["gwas_locus"] = {"raw_min_p_in_window": 0.0012, "p_bonf_window_variants": 0.35}
+            clean["yadav_tia1"] = {"microglia_cpm": 0.19, "motoneurons_cpm": 0.0, "micro_to_mn_cpm_ratio": None}
+            clean["safety_canonical"] = {
+                "overall_liability_score": 45.0,
+                "dimensions": {"dim1_genetic_constraint": {"points": 20}},
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Wave 2 fixture failed: {res_clean['errors']}")
+
+            bad = copy.deepcopy(clean)
+            bad["gwas_locus"]["q_bh_panel"] = 0.04
+            bad["yadav_tia1"]["micro_to_mn_cpm_ratio"] = 19.0
+            bad["tia1_toy_block"] = {"tia1_liability_score": 80.3, "note": "ad-hoc single-gene score"}
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "POST_SELECTION_GWAS_BH_FDR",
+                "BELOW_FLOOR_CPM_RATIO",
+                "UNGROUNDED_AD_HOC_LIABILITY_SCORE",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase25_wave3_retrospective_gates(self) -> None:
+        """Verify Phase 25 Wave 3 CWO gates catch prose null fallback leaks, missing pub_types, and unlabeled preprint DOIs."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase25_w3_demo",
+                output_name="wave3_demo.json",
+                script_name="03a_demo.py",
+            )
+            clean = copy.deepcopy(payload)
+            for cv in clean["citations_verified"].values():
+                if isinstance(cv, dict):
+                    cv["pub_types"] = ["Journal Article"]
+            clean["preprint_watch"] = {
+                "doi": "10.64898/2026.12.07.26355857",
+                "preprint_status": "UNREFEREED_PREPRINT",
+                "summary": "Pan ST7 plasma risk P=0.189.",
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Wave 3 fixture failed: {res_clean['errors']}")
+
+            bad = copy.deepcopy(clean)
+            for cv in bad["citations_verified"].values():
+                if isinstance(cv, dict):
+                    cv.pop("pub_types", None)
+            bad["preprint_watch"] = {
+                "doi": "10.64898/2026.12.07.26355857",
+                "summary": "Pan ST7 plasma risk P=null.",
+            }
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "PROSE_NULL_FALLBACK_LEAK",
+                "CITATION_MISSING_PUB_TYPES",
+                "UNLABELED_PREPRINT_DOI",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+    def test_phase25_wave4_retrospective_gates(self) -> None:
+        """Verify Phase 25 Wave 4 CWO gates catch evaluate_candidate_ballot_row carve-outs, uncited synthesis PMIDs, and mislabeled AAIC abstracts."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase25_w4_demo",
+                output_name="wave4_demo_synthesis_and_ballot.json",
+                script_name="04a_demo.py",
+                script_src=(
+                    "from carbon_als.io_guards import evaluate_candidate_ballot_row\n"
+                    "def main(genes, mods, mn_flags):\n"
+                    "    out = {}\n"
+                    "    for sym in genes:\n"
+                    "        postmortem_mn_ok = bool(mn_flags[sym] and 'restoration' in mods[sym])\n"
+                    "        out[sym] = evaluate_candidate_ballot_row(\n"
+                    "            candidate=sym,\n"
+                    "            modality=mods[sym],\n"
+                    "            gwas_p=1e-9,\n"
+                    "            replication_same_sign=True,\n"
+                    "            ld_or_mhc_resolved=True,\n"
+                    "            plof_polarity_concordant=True,\n"
+                    "            cns_beta=-0.3,\n"
+                    "            cns_p=0.01,\n"
+                    "            splice_or_stoichiometry_consistent=postmortem_mn_ok,\n"
+                    "            safety_and_oe_controls_clear=True,\n"
+                    "            primary_source_verified_open=True,\n"
+                    "        )\n"
+                    "    return out\n"
+                ),
+            )
+            clean = copy.deepcopy(payload)
+            for cv in clean["citations_verified"].values():
+                if isinstance(cv, dict):
+                    cv["pub_types"] = ["Journal Article"]
+            clean["citations_verified"]["PubMed_35750034"] = {
+                "pmid": "35750034",
+                "first_author": "Hu M",
+                "year": 2022,
+                "pubdate": "2022 Jun",
+                "journal": "Cell",
+                "doi": "10.1016/j.cell.2022.05.021",
+                "title": "TMEM175 LyPAP channel",
+                "pub_types": ["Journal Article"],
+            }
+            clean["citations_verified"]["PubMed_43184217"] = {
+                "pmid": "43184217",
+                "first_author": "Demo A",
+                "year": 2026,
+                "pubdate": "2026 Dec",
+                "journal": "Alzheimers Dement",
+                "doi": "10.1002/alz71966_006083",
+                "title": "WRAP CSF HDGFL2 abstract",
+                "pub_types": ["Conference Abstract Supplement"],
+                "doc_class_3tier": "CONFERENCE_ABSTRACT_ONLY",
+            }
+            clean["module2_summary"] = {
+                "text": "Hu 2022 (PubMed 35750034) and AAIC abstract (PubMed 43184217); erratum PubMed 29451032 and deleted PubMed 43168363 reconciled.",
+            }
+            clean["module4_citation_delta"] = {
+                "errata": [{"erratum_pmid": "29451032"}],
+                "phase25_deleted_or_unreleased_ncbi_uid_reconciled": {"pubmed_id_numeric": "43168363"},
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Wave 4 fixture failed: {res_clean['errors']}")
+
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "from carbon_als.io_guards import evaluate_candidate_ballot_row\n"
+                "def main(genes, mods):\n"
+                "    out = {}\n"
+                "    for sym in genes:\n"
+                "        splice_ok = (sym == 'TMEM175')\n"
+                "        out[sym] = evaluate_candidate_ballot_row(\n"
+                "            candidate=sym,\n"
+                "            modality=mods[sym],\n"
+                "            replication_same_sign=(sym == 'RILP'),\n"
+                "            splice_or_stoichiometry_consistent=splice_ok,\n"
+                "        )\n"
+                "    return out\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["citations_verified"]["PubMed_43184217"]["pub_types"] = ["Journal Article"]
+            bad["module2_summary"]["text"] += " MERIDIAN (PubMed 43183117) missing from citations_verified."
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "HARDCODED_CANDIDATE_BALLOT_BRANCH",
+                "SYNTHESIS_PROSE_PMID_MISSING_FROM_CV",
+                "CONFERENCE_ABSTRACT_MISLABELED_JOURNAL_ARTICLE",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

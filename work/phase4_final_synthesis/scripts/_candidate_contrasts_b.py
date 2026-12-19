@@ -22,7 +22,7 @@ CANDIDATE_EDGES_DROPS: dict[str, tuple[str, str]] = {
     "S03": ("FALSIFIED_TRAP", "Active mycophenolic acid is 97% albumin-bound and faces a modeled 45- to 165-fold unbound CNS exposure deficit (15-55 nM versus the 2.5 uM screen) at transplant dosing ceilings. It also carries FDA Boxed Warnings for infection and malignancy, progressive multifocal leukoencephalopathy risk, and zero responders across 31 patients in four-drug ALS testing (p=0.20)."),
     "S04": ("FALSIFIED_TRAP", "Extensive lysosomal lipid trapping restricts modeled unbound brain tamoxifen and active metabolites to 3-15 nM (Lien 1991), 165- to 800-fold below the 2.5 uM phospholipidosis screening regime. Clinical ALS testing recorded two pulmonary embolisms and three deep-vein thromboses across 38 recipients (PMID:31608711) alongside null 12-month efficacy outcomes."),
     "S05": ("FALSIFIED_TRAP", "Farnesyltransferase inhibitors lonafarnib and tipifarnib face modeled unbound brain exposure deficits (2-13 nM versus 70-500 nM cellular lonafarnib potency) alongside ALS-hostile weight loss (37% in progeria), gastrointestinal toxicity, and myelosuppression. Mechanistically, inhibiting farnesylation is predicted to block mandatory YKT6 Cys195 lipidation atop TDP-43-induced PTAR1 Exon-2 skipping."),
-    "C024": ("FALSIFIED_TRAP", "Subcutaneous pegcetacoplan (1,080 mg twice weekly, ~43.5 kDa) missed Week-52 primary CAFS (rank difference -3.0, p=0.72) in Phase 2 MERIDIAN (NCT04579666, N=247), while exploratory secondary ALSAQ-40 worsened (+6.5 points, nominal p=0.0069; formal hierarchical testing stopped at primary failure). Along with negative systemic C5 trials ravulizumab and zilucoplan, this closes the case for tested systemic complement regimens."),
+    "C024": ("FALSIFIED_TRAP", "Subcutaneous pegcetacoplan (1,080 mg twice weekly, ~43.5 kDa) missed Week-52 primary CAFS (rank difference -3.0, p=0.72) in peer-reviewed Phase 2 MERIDIAN (PMID:43183117, NCT04579666, N=249 randomized / 247 analyzed). Exploratory secondary ALSAQ-40 worsened (+6.5 points, nominal p=0.0069; hierarchical testing stopped). Along with negative systemic C5 trials ravulizumab and zilucoplan, this closes the case for tested systemic complement regimens."),
 }
 
 KEY_MECHANISTIC_CONTRASTS_9: list[dict[str, object]] = [
@@ -45,7 +45,7 @@ def build_edges_and_lenses(port_rows: list[dict[str, str]]) -> tuple[dict[str, d
     assert set(CANDIDATE_EDGES_ACTIVE).isdisjoint(CANDIDATE_EDGES_DROPS) and set(all_edges) == port_ids, f"Edge IDs != {len(port_rows)} portfolio IDs"
     assert set(CANDIDATE_EDGES_DROPS) == set(drop_ids) and len(drop_ids) == 15, f"Drop edge partition != 15 DROP rows: {len(drop_ids)}"
     role_counts = {k: sum(1 for rk, _ in all_edges.values() if rk == k) for k in EDGE_ROLE_LABELS}
-    assert role_counts == {"MECHANISTIC_EDGE": 9, "CROWDED_MULTIPLEX": 2, "HIGH_HURDLE_WATCHLIST": 19, "TIER4_PARKED_WATCHLIST": 9, "BENCHMARK_CALIBRATOR": 7, "FALSIFIED_TRAP": 15}, role_counts
+    assert role_counts == {"MECHANISTIC_EDGE": 9, "CROWDED_MULTIPLEX": 2, "HIGH_HURDLE_WATCHLIST": 19, "TIER4_PARKED_WATCHLIST": 10, "BENCHMARK_CALIBRATOR": 7, "FALSIFIED_TRAP": 15}, role_counts
 
     lens_map = {**CANDIDATE_LENSES, "FALSIFIED_TRAPS": drop_ids}
     union_non_all = set().union(*lens_map.values())

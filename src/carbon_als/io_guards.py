@@ -473,6 +473,26 @@ CRITICAL_ORGAN_GTEX_KEYS = (
     "nerve_tibial_tpm",
 )
 
+# Canonical GTEx v10 `tissueSiteDetailId` strings for raw/list-of-dicts GTEx API caches
+CRITICAL_ORGAN_GTEX_SITE_IDS = (
+    "Heart_Left_Ventricle",
+    "Heart_Atrial_Appendage",
+    "Liver",
+    "Kidney_Cortex",
+    "Lung",
+    "Brain_Cortex",
+    "Brain_Frontal_Cortex_BA9",
+    "Brain_Spinal_cord_cervical_c-1",
+    "Artery_Aorta",
+    "Muscle_Skeletal",
+    "Whole_Blood",
+    "Pituitary",
+    "Nerve_Tibial",
+)
+
+_MGI_HET_ALLELE_RE = re.compile(r"/\s*(?:[A-Za-z0-9_-]+<\+>|\+)(?:\b|$)")
+_MGI_EM_ALLELE_RE = re.compile(r"<em\d+[A-Za-z0-9_-]*>", re.I)
+
 # Shared modality vocabularies so `score_gene_liability_5dim` and `evaluate_candidate_ballot_row` never drift
 GOF_OR_RESTORATION_MODALITY_TOKENS = (
     "gof",
@@ -537,6 +557,135 @@ def normalize_hgnc_symbol_with_alias(
     return raw_u, None
 
 
+def normalize_gtex_tissue_map(raw_gt: Any) -> dict[str, float]:
+    """Normalize heterogeneous GTEx v10 tissue-TPM cache shapes into a flat `{tissue_id: median_tpm}` map.
+
+    Handles flat dicts, nested `critical_organs_tpm` / `median_tpm` / `tissues` / `data` containers, and
+    direct or nested lists of dicts (`tissue`/`tissueSiteDetailId`/`tissue_id` x `median_tpm`/`median`/`tpm`/`value`).
+    """
+    def _sf(v: Any) -> float | None:
+        if v is None or isinstance(v, bool):
+            return None
+        try:
+            fv = float(v)
+            return fv if math.isfinite(fv) else None
+        except (TypeError, ValueError):
+            return None
+
+    out: dict[str, float] = {}
+    if raw_gt is None:
+        return out
+    if isinstance(raw_gt, list):
+        for item in raw_gt:
+            if not isinstance(item, dict):
+                continue
+            tname = (
+                item.get("tissue")
+                or item.get("tissueSiteDetailId")
+                or item.get("tissue_id")
+                or item.get("tissue_name")
+            )
+            tval = (
+                item.get("median_tpm")
+                if item.get("median_tpm") is not None
+                else item.get("median")
+                if item.get("median") is not None
+                else item.get("tpm")
+                if item.get("tpm") is not None
+                else item.get("value")
+            )
+            fv = _sf(tval)
+            if tname and fv is not None:
+                out[str(tname)] = fv
+        return out
+    if isinstance(raw_gt, dict):
+        for nest_k in ("critical_organs_tpm", "median_tpm", "tissues", "data"):
+            sub = raw_gt.get(nest_k)
+            if isinstance(sub, (dict, list)) and sub:
+                parsed = normalize_gtex_tissue_map(sub)
+                if parsed:
+                    return parsed
+        for k, v in raw_gt.items():
+            if isinstance(v, (dict, list)):
+                continue
+            fv = _sf(v)
+            if fv is not None:
+                out[str(k)] = fv
+    return out
+
+
+def audit_mgi_alleles_for_lof_rubric(
+    mouse_phenotypes: list[dict[str, Any]] | None,
+) -> dict[str, Any]:
+    """Audit OpenTargets/MGI `mousePhenotypes` alleles before LoF Dim-2 lethality scoring.
+
+    Separates heterozygous-only lethal rows (e.g., dominant GoF knock-ins like
+    `Nlrp3<tm3.1Hhf>/Nlrp3<+>`) from biallelic/null KO phenotypes so GoF knock-in lethality
+    is flagged (`HET_ONLY_LETHAL_VERIFY_LOF_VS_GOF_KNOCKIN`) instead of silently inflating
+    LoF inhibition liability, and flags homozygous `em*` CRISPR lethal alleles for null-vs-knockin check.
+    """
+    rows = [m for m in (mouse_phenotypes or []) if isinstance(m, dict)]
+    filtered_lof_labels: list[str] = []
+    het_only_lethal_rows: list[dict[str, Any]] = []
+    homozygous_em_lethal_rows: list[dict[str, Any]] = []
+
+    for row in rows:
+        label = str(row.get("modelPhenotypeLabel") or "").strip()
+        if not label:
+            continue
+        low = label.lower()
+        is_lethal = "lethal" in low or "mortality" in low or "survival" in low
+        models = [bm for bm in (row.get("biologicalModels") or []) if isinstance(bm, dict)]
+        comps = [str(bm.get("allelicComposition") or "").strip() for bm in models if bm.get("allelicComposition")]
+
+        if is_lethal and comps:
+            if all(bool(_MGI_HET_ALLELE_RE.search(c)) for c in comps):
+                het_only_lethal_rows.append(
+                    {
+                        "modelPhenotypeLabel": label,
+                        "allelicCompositions": comps,
+                        "model_ids": [str(bm.get("id") or "") for bm in models if bm.get("id")],
+                        "flag": "HET_ONLY_LETHAL_VERIFY_LOF_VS_GOF_KNOCKIN",
+                    }
+                )
+                continue
+            if all(bool(_MGI_EM_ALLELE_RE.search(c)) for c in comps):
+                homozygous_em_lethal_rows.append(
+                    {
+                        "modelPhenotypeLabel": label,
+                        "allelicCompositions": comps,
+                        "model_ids": [str(bm.get("id") or "") for bm in models if bm.get("id")],
+                        "flag": "HOMOZYGOUS_EM_LETHAL_VERIFY_NULL_VS_GOF_KNOCKIN",
+                    }
+                )
+        filtered_lof_labels.append(label)
+
+    return {
+        "n_input_rows": len(rows),
+        "filtered_lof_labels": filtered_lof_labels,
+        "het_only_lethal_rows": het_only_lethal_rows,
+        "has_het_only_lethal_flag": bool(het_only_lethal_rows),
+        "homozygous_em_lethal_rows": homozygous_em_lethal_rows,
+        "has_homozygous_em_lethal_flag": bool(homozygous_em_lethal_rows),
+    }
+
+
+def extract_verified_pmid(rec: Any) -> str | None:
+    """Extract a normalized numeric PubMed ID string from heterogeneous citation dicts (`pmid` or `pmid_live_verified`)."""
+    if not isinstance(rec, dict):
+        return None
+    for key in ("pmid", "pmid_live_verified"):
+        raw = rec.get(key)
+        if raw is None or isinstance(raw, bool):
+            continue
+        s = str(raw).strip()
+        if s.upper().startswith("PMID:"):
+            s = s[5:].strip()
+        if s.isdigit():
+            return s
+    return None
+
+
 def classify_mouse_lethality_tier(
     n_mouse_phenotypes: int,
     key_mouse_phenotypes: list[str] | None = None,
@@ -590,14 +739,14 @@ def score_gene_liability_5dim(
     sym: str,
     *,
     gnomad_rec: dict[str, Any] | None,
-    gtex_rec: dict[str, Any] | None,
+    gtex_rec: dict[str, Any] | list[dict[str, Any]] | None,
     ot_rec: dict[str, Any] | None,
     curated_human_on_target: tuple[int, str, str] | None = None,
     curated_mammalian_ko_override: tuple[int, str, str] | None = None,
     gof_hazard_assessment: dict[str, Any] | None = None,
     modality: str = "systemic_inhibition_or_degradation",
 ) -> dict[str, Any]:
-    """Modality-safe 5-dimension gene-liability scorer (human-only Dim 4, negation-safe Dim 2, flat GTEx Dim 3, categorical rubric_mode)."""
+    """Modality-safe 5-dimension gene-liability scorer (human-only Dim 4, negation-safe Dim 2, schema-agnostic GTEx/gnomAD, categorical rubric_mode)."""
     def _sfloat(v: Any) -> float | None:
         if v is None or isinstance(v, bool):
             return None
@@ -611,10 +760,27 @@ def score_gene_liability_5dim(
     pts_earned = 0
     avail_wt = 0
 
-    # Dim 1: Human genetic constraint (25)
-    pli = _sfloat((gnomad_rec or {}).get("pLI"))
-    loeuf = _sfloat((gnomad_rec or {}).get("LOEUF"))
-    if gnomad_rec and (loeuf is not None or pli is not None):
+    # Dim 1: Human genetic constraint (25) — unwrap nested gnomad_constraint/constraint and lowercase keys
+    gn_inner: dict[str, Any] = {}
+    if isinstance(gnomad_rec, dict):
+        for nk in ("gnomad_constraint", "constraint"):
+            sub_gn = gnomad_rec.get(nk)
+            if isinstance(sub_gn, dict) and sub_gn:
+                gn_inner = sub_gn
+                break
+        else:
+            gn_inner = gnomad_rec
+    pli = _sfloat(gn_inner["pLI"] if gn_inner.get("pLI") is not None else gn_inner.get("pli"))
+    loeuf_raw = (
+        gn_inner["LOEUF"]
+        if gn_inner.get("LOEUF") is not None
+        else gn_inner["oe_lof_upper"]
+        if gn_inner.get("oe_lof_upper") is not None
+        else gn_inner.get("loeuf")
+    )
+    loeuf = _sfloat(loeuf_raw)
+    mis_z = gn_inner["mis_z"] if gn_inner.get("mis_z") is not None else gn_inner.get("misZ")
+    if gn_inner and (loeuf is not None or pli is not None):
         if (pli is not None and pli >= 0.90) and (loeuf is not None and loeuf <= 0.35):
             p1 = 25
         elif (pli is not None and pli >= 0.90) or (loeuf is not None and loeuf <= 0.50):
@@ -625,7 +791,7 @@ def score_gene_liability_5dim(
             p1 = 0
         dims["human_genetic_constraint"] = {
             "points": p1, "max_weight": 25, "tier": "T1",
-            "evidence": f"gnomAD v4.1 pLI={pli}, LOEUF={loeuf}, mis_z={(gnomad_rec or {}).get('mis_z')}",
+            "evidence": f"gnomAD v4.1 pLI={pli}, LOEUF={loeuf}, mis_z={mis_z}",
         }
         pts_earned += p1
         avail_wt += 25
@@ -633,21 +799,30 @@ def score_gene_liability_5dim(
         dims["human_genetic_constraint"] = {"points": None, "max_weight": 25, "tier": "UNAVAILABLE", "evidence": "Not retrieved"}
 
     # Dim 2: Mammalian knockout phenotype (25)
+    mgi_audit: dict[str, Any] | None = None
+    if isinstance(ot_rec, dict) and isinstance(ot_rec.get("mouse_phenotypes"), list):
+        mgi_audit = audit_mgi_alleles_for_lof_rubric(ot_rec["mouse_phenotypes"])
     if curated_mammalian_ko_override is not None:
         p2, tier2, ev2 = curated_mammalian_ko_override
         dims["mammalian_knockout_phenotype"] = {"points": p2, "max_weight": 25, "tier": tier2, "evidence": ev2}
+        if mgi_audit is not None:
+            dims["mammalian_knockout_phenotype"]["mgi_allele_audit"] = mgi_audit
         pts_earned += p2
         avail_wt += 25
     elif ot_rec is not None:
-        p2_val, ko_cls = classify_mouse_lethality_tier(
-            int(ot_rec.get("n_mouse_phenotypes") or 0),
-            ot_rec.get("key_mouse_phenotypes"),
-        )
+        raw_mp_labels = ot_rec.get("key_mouse_phenotypes")
+        if raw_mp_labels is None and mgi_audit is not None:
+            raw_mp_labels = mgi_audit["filtered_lof_labels"]
+        n_mp = int(ot_rec.get("n_mouse_phenotypes") or (mgi_audit["n_input_rows"] if mgi_audit is not None else 0))
+        p2_val, ko_cls = classify_mouse_lethality_tier(n_mp, raw_mp_labels)
         if p2_val is not None:
-            dims["mammalian_knockout_phenotype"] = {
+            d2: dict[str, Any] = {
                 "points": p2_val, "max_weight": 25, "tier": "T2", "severity_class": ko_cls,
-                "evidence": f"OpenTargets/MGI n_phenotypes={ot_rec.get('n_mouse_phenotypes')}; key={(ot_rec.get('key_mouse_phenotypes') or [])[:4]}",
+                "evidence": f"OpenTargets/MGI n_phenotypes={n_mp}; key={(raw_mp_labels or [])[:4]}",
             }
+            if mgi_audit is not None:
+                d2["mgi_allele_audit"] = mgi_audit
+            dims["mammalian_knockout_phenotype"] = d2
             pts_earned += p2_val
             avail_wt += 25
         else:
@@ -655,19 +830,30 @@ def score_gene_liability_5dim(
     else:
         dims["mammalian_knockout_phenotype"] = {"points": None, "max_weight": 25, "tier": "UNAVAILABLE", "evidence": "No OpenTargets record"}
 
-    # Dim 3: Critical-organ GTEx v10 expression (20)
+    # Dim 3: Critical-organ GTEx v10 expression (20) — handles critical_organs_tpm, flat keys, and list-of-dicts caches
     crit_map: dict[str, float] = {}
-    if isinstance(gtex_rec, dict):
-        if isinstance(gtex_rec.get("critical_organs_tpm"), dict) and gtex_rec["critical_organs_tpm"]:
-            for k, v in gtex_rec["critical_organs_tpm"].items():
-                fv = _sfloat(v)
-                if fv is not None:
-                    crit_map[str(k)] = fv
-        else:
-            for k in CRITICAL_ORGAN_GTEX_KEYS:
-                fv = _sfloat(gtex_rec.get(k))
-                if fv is not None:
-                    crit_map[k] = fv
+    explicit_empty_crit = (
+        isinstance(gtex_rec, dict)
+        and "critical_organs_tpm" in gtex_rec
+        and isinstance(gtex_rec["critical_organs_tpm"], dict)
+        and len(gtex_rec["critical_organs_tpm"]) == 0
+    )
+    if isinstance(gtex_rec, dict) and isinstance(gtex_rec.get("critical_organs_tpm"), dict) and gtex_rec["critical_organs_tpm"]:
+        for k, v in gtex_rec["critical_organs_tpm"].items():
+            fv = _sfloat(v)
+            if fv is not None:
+                crit_map[str(k)] = fv
+    elif gtex_rec is not None and not explicit_empty_crit:
+        norm_gt = normalize_gtex_tissue_map(gtex_rec)
+        for k in CRITICAL_ORGAN_GTEX_KEYS:
+            if k in norm_gt:
+                crit_map[k] = norm_gt[k]
+        if not crit_map and norm_gt:
+            low_idx = {k.lower(): (k, v) for k, v in norm_gt.items()}
+            for site_id in CRITICAL_ORGAN_GTEX_SITE_IDS:
+                hit = low_idx.get(site_id.lower())
+                if hit is not None:
+                    crit_map[hit[0]] = hit[1]
     if crit_map:
         vals = list(crit_map.values())
         high_n = sum(1 for v in vals if v >= 30.0)
@@ -735,7 +921,7 @@ def score_gene_liability_5dim(
     is_gof_or_rep = any(tok in mod_low for tok in GOF_OR_RESTORATION_MODALITY_TOKENS) and not is_inhib_mod
     res: dict[str, Any] = {
         "gene": sym,
-        "ensembl_id": (ot_rec or {}).get("ensembl_id") or (gtex_rec or {}).get("ensembl_id"),
+        "ensembl_id": (ot_rec or {}).get("ensembl_id") or (gtex_rec.get("ensembl_id") if isinstance(gtex_rec, dict) else None),
         "modality_assumed": modality,
         "rubric_mode": "GOF_OR_REPLACEMENT_ASSESSMENT" if is_gof_or_rep else "LOF_INHIBITION_RUBRIC",
         "liability_score_0_100": None if is_gof_or_rep else lof_score,
@@ -1920,3 +2106,44 @@ def evaluate_binary_classifier_small_n(
         out["custom_score_auroc"] = round(float(mwu_sc.statistic) / (n_pos * n_neg), 4)
         out["custom_score_mwu_p_asymptotic"] = float(f"{float(mwu_sc.pvalue):.6g}")
     return out
+
+
+def compute_corr_mde_80(
+    n: int,
+    *,
+    alpha: float = 0.05,
+    power: float = 0.80,
+) -> float:
+    """Return exact two-sided minimum detectable Pearson |r| at given alpha/power for sample size n (df = n - 2).
+
+    Pairs with `compute_mde_80(se, df=...)` so within-arm correlation/progression nulls (e.g. Essen n=41
+    ALSFRS-R slope correlation -> |r| = 0.4179) never borrow a two-sample case-control SD MDE80.
+    Uses exact noncentral-t `nc_star = compute_mde_80(1.0, df=n-2)` inverted via `r = nc / sqrt(df + nc^2)`,
+    inheriting `compute_mde_80`'s quadrature fallback and avoiding `scipy.stats.nct` large-nc NaN overflows.
+    """
+    if isinstance(n, bool) or not isinstance(n, int) or n < 4:
+        raise ValueError(f"INVALID_N_FOR_CORR_MDE80: expected int n >= 4, got {n!r}")
+    falpha = float(alpha)
+    fpower = float(power)
+    if not (0.0 < falpha < 1.0) or not (falpha < fpower < 1.0):
+        raise ValueError(f"INVALID_ALPHA_OR_POWER_FOR_CORR_MDE80: alpha={alpha}, power={power}")
+    df = n - 2
+    nc_star = compute_mde_80(1.0, df=df, alpha=falpha, power=fpower)
+    assert nc_star is not None and nc_star > 0.0
+    r_star = nc_star / math.sqrt(float(df) + nc_star * nc_star)
+    return round(float(r_star), 4)
+
+
+def clean_xml_preserving_inline_tokens(raw_text: str) -> str:
+    """Strip XML/HTML markup cleanly while preserving inline chemical/biophysical tokens (e.g. K<sub>d</sub> -> Kd).
+
+    Avoids the common `re.sub(r'<[^>]+>', ' ', raw)` pitfall that splits `K<sub>d</sub>` into `K d` and causes
+    silent `[]` regex misses on biophysical constants, subscripts, and superscripts.
+    """
+    import html as _html
+
+    s = str(raw_text or "")
+    s = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"</?(?:sub|sup|italic|bold|i|b|em|strong)\b[^>]*>", "", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", _html.unescape(s)).strip()

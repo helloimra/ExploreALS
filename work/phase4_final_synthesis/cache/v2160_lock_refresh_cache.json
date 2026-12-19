@@ -1,0 +1,906 @@
+{
+  "schema_version": "2.16.0",
+  "fetched_at_utc": "2026-12-19T01:12:59Z",
+  "efetch_xml_sha256": "9401bacf2e8e831d1e872edd615169aa738cd4e480b7fb5133841b9b32f6d9ea",
+  "n_pmids": 60,
+  "pmids": {
+    "16512913": {
+      "pmid": "16512913",
+      "title": "COX-2, CB2 and P2X7-immunoreactivities are increased in activated microglial cells/macrophages of multiple sclerosis and amyotrophic lateral sclerosis spinal cord.",
+      "first_author": "Yiangou Y",
+      "journal": "BMC Neurol",
+      "year": 2006,
+      "pubdate": "2006 Mar",
+      "doi": "10.1186/1471-2377-6-12",
+      "pub_types": [
+        "Comparative Study",
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC1413551"
+    },
+    "20360457": {
+      "pmid": "20360457",
+      "title": "Two haplotypes of the P2X(7) receptor containing the Ala-348 to Thr polymorphism exhibit a gain-of-function effect and enhanced interleukin-1beta secretion.",
+      "first_author": "Stokes L",
+      "journal": "FASEB J",
+      "year": 2010,
+      "pubdate": "2010 Aug",
+      "doi": "10.1096/fj.09-150862",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "22698084": {
+      "pmid": "22698084",
+      "title": "Discovery and optimization of C-2 methyl imidazopyrrolopyridines as potent and orally bioavailable JAK1 inhibitors with selectivity over JAK2.",
+      "first_author": "Zak M",
+      "journal": "J Med Chem",
+      "year": 2012,
+      "pubdate": "2012 Jul",
+      "doi": "10.1021/jm300628c",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "23348830": {
+      "pmid": "23348830",
+      "title": "Welander distal myopathy caused by an ancient founder mutation in TIA1 associated with perturbed splicing.",
+      "first_author": "Klar J",
+      "journal": "Hum Mutat",
+      "year": 2013,
+      "pubdate": "2013 Apr",
+      "doi": "10.1002/humu.22282",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "23401021": {
+      "pmid": "23401021",
+      "title": "Welander distal myopathy is caused by a mutation in the RNA-binding protein TIA1.",
+      "first_author": "Hackman P",
+      "journal": "Ann Neurol",
+      "year": 2013,
+      "pubdate": "2013 Apr",
+      "doi": "10.1002/ana.23831",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "23668484": {
+      "pmid": "23668484",
+      "title": "Lead optimization of a 4-aminopyridine benzamide scaffold to identify potent, selective, and orally bioavailable TYK2 inhibitors.",
+      "first_author": "Liang J",
+      "journal": "J Med Chem",
+      "year": 2013,
+      "pubdate": "2013 Jun",
+      "doi": "10.1021/jm400266t",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "23736299": {
+      "pmid": "23736299",
+      "title": "Ablation of P2X7 receptor exacerbates gliosis and motoneuron death in the SOD1-G93A mouse model of amyotrophic lateral sclerosis.",
+      "first_author": "Apolloni S",
+      "journal": "Hum Mol Genet",
+      "year": 2013,
+      "pubdate": "2013 Oct",
+      "doi": "10.1093/hmg/ddt259",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "25038061": {
+      "pmid": "25038061",
+      "title": "Spinal cord pathology is ameliorated by P2X7 antagonism in a SOD1-mutant mouse model of amyotrophic lateral sclerosis.",
+      "first_author": "Apolloni S",
+      "journal": "Dis Model Mech",
+      "year": 2014,
+      "pubdate": "2014 Sep",
+      "doi": "10.1242/dmm.017038",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC4142730"
+    },
+    "26317472": {
+      "pmid": "26317472",
+      "title": "TMEM175 Is an Organelle K(+) Channel Regulating Lysosomal Function.",
+      "first_author": "Cang C",
+      "journal": "Cell",
+      "year": 2015,
+      "pubdate": "2015 Aug",
+      "doi": "10.1016/j.cell.2015.08.002",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "28193887": {
+      "pmid": "28193887",
+      "title": "TMEM175 deficiency impairs lysosomal and mitochondrial function and increases α-synuclein aggregation.",
+      "first_author": "Jinn S",
+      "journal": "Proc Natl Acad Sci U S A",
+      "year": 2017,
+      "pubdate": "2017 Feb",
+      "doi": "10.1073/pnas.1616332114",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC5338534"
+    },
+    "28493698": {
+      "pmid": "28493698",
+      "title": "4-Methyl-6,7-dihydro-4H-triazolo[4,5-c]pyridine-Based P2X7 Receptor Antagonists: Optimization of Pharmacokinetic Properties Leading to the Identification of a Clinical Candidate.",
+      "first_author": "Letavic MA",
+      "journal": "J Med Chem",
+      "year": 2017,
+      "pubdate": "2017 Jun",
+      "doi": "10.1021/acs.jmedchem.7b00408",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "28817800": {
+      "pmid": "28817800",
+      "title": "TIA1 Mutations in Amyotrophic Lateral Sclerosis and Frontotemporal Dementia Promote Phase Separation and Alter Stress Granule Dynamics.",
+      "first_author": "Mackenzie IR",
+      "journal": "Neuron",
+      "year": 2017,
+      "pubdate": "2017 Aug",
+      "doi": "10.1016/j.neuron.2017.07.025",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC5576574"
+    },
+    "28871219": {
+      "pmid": "28871219",
+      "title": "P2X7 Receptor Activation Modulates Autophagy in SOD1-G93A Mouse Microglia.",
+      "first_author": "Fabbrizio P",
+      "journal": "Front Cell Neurosci",
+      "year": 2017,
+      "pubdate": "2017",
+      "doi": "10.3389/fncel.2017.00249",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC5566572"
+    },
+    "29235362": {
+      "pmid": "29235362",
+      "title": "Reconsidering the causality of TIA1 mutations in ALS.",
+      "first_author": "van der Spek RA",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "year": 2018,
+      "pubdate": "2018 Feb",
+      "doi": "10.1080/21678421.2017.1413118",
+      "pub_types": [
+        "Editorial"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC6516059"
+    },
+    "29451032": {
+      "pmid": "29451032",
+      "title": "Corrigendum.",
+      "first_author": "Unknown",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "year": 2018,
+      "pubdate": "2018 Feb",
+      "doi": "10.1080/21678421.2018.1436684",
+      "pub_types": [
+        "Journal Article",
+        "Published Erratum"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "29886022": {
+      "pmid": "29886022",
+      "title": "No supportive evidence for TIA1 gene mutations in a European cohort of ALS-FTD spectrum patients.",
+      "first_author": "Baradaran-Heravi Y",
+      "journal": "Neurobiol Aging",
+      "year": 2018,
+      "pubdate": "2018 Sep",
+      "doi": "10.1016/j.neurobiolaging.2018.05.005",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "30260294": {
+      "pmid": "30260294",
+      "title": "Clinical pharmacokinetics, pharmacodynamics, safety, and tolerability of JNJ-54175446, a brain permeable P2X7 antagonist, in a randomised single-ascending dose study in healthy participants.",
+      "first_author": "Timmers M",
+      "journal": "J Psychopharmacol",
+      "year": 2018,
+      "pubdate": "2018 Dec",
+      "doi": "10.1177/0269881118800067",
+      "pub_types": [
+        "Clinical Trial, Phase I",
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "30262518": {
+      "pmid": "30262518",
+      "title": "18F-JNJ-64413739, a Novel PET Ligand for the P2X7 Ion Channel: Radiation Dosimetry, Kinetic Modeling, Test-Retest Variability, and Occupancy of the P2X7 Antagonist JNJ-54175446.",
+      "first_author": "Koole M",
+      "journal": "J Nucl Med",
+      "year": 2019,
+      "pubdate": "2019 May",
+      "doi": "10.2967/jnumed.118.216747",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "30981576": {
+      "pmid": "30981576",
+      "title": "Discovery of a class of highly potent Janus Kinase 1/2 (JAK1/2) inhibitors demonstrating effective cell-based blockade of IL-13 signaling.",
+      "first_author": "Zak M",
+      "journal": "Bioorg Med Chem Lett",
+      "year": 2019,
+      "pubdate": "2019 Jun",
+      "doi": "10.1016/j.bmcl.2019.04.008",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "31155284": {
+      "pmid": "31155284",
+      "title": "Lysosomal Storage and Albinism Due to Effects of a De Novo CLCN7 Variant on Lysosomal Acidification.",
+      "first_author": "Nicoli ER",
+      "journal": "Am J Hum Genet",
+      "year": 2019,
+      "pubdate": "2019 Jun",
+      "doi": "10.1016/j.ajhg.2019.04.008",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC6562152"
+    },
+    "31318208": {
+      "pmid": "31318208",
+      "title": "Highly Selective Inhibition of Tyrosine Kinase 2 (TYK2) for the Treatment of Autoimmune Diseases: Discovery of the Allosteric Inhibitor BMS-986165.",
+      "first_author": "Wrobleski ST",
+      "journal": "J Med Chem",
+      "year": 2019,
+      "pubdate": "2019 Oct",
+      "doi": "10.1021/acs.jmedchem.9b00444",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "32248747": {
+      "pmid": "32248747",
+      "title": "Characterisation of the pharmacodynamic effects of the P2X7 receptor antagonist JNJ-54175446 using an oral dexamphetamine challenge model in healthy males in a randomised, double-blind, placebo-controlled, multiple ascending dose trial.",
+      "first_author": "Recourt K",
+      "journal": "J Psychopharmacol",
+      "year": 2020,
+      "pubdate": "2020 Sep",
+      "doi": "10.1177/0269881120914206",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "32848248": {
+      "pmid": "32848248",
+      "title": "Structure of the C9orf72 ARF GAP complex that is haploinsufficient in ALS and FTD.",
+      "first_author": "Su MY",
+      "journal": "Nature",
+      "year": 2020,
+      "pubdate": "2020 Sep",
+      "doi": "10.1038/s41586-020-2633-x",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC8054479"
+    },
+    "34638992": {
+      "pmid": "34638992",
+      "title": "Novel P2X7 Antagonist Ameliorates the Early Phase of ALS Disease and Decreases Inflammation and Autophagy in SOD1-G93A Mouse Model.",
+      "first_author": "Apolloni S",
+      "journal": "Int J Mol Sci",
+      "year": 2021,
+      "pubdate": "2021 Sep",
+      "doi": "10.3390/ijms221910649",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC8508678"
+    },
+    "34998056": {
+      "pmid": "34998056",
+      "title": "The discovery of potent small molecule cyclic urea activators of STING.",
+      "first_author": "Basu S",
+      "journal": "Eur J Med Chem",
+      "year": 2022,
+      "pubdate": "2022 Feb",
+      "doi": "10.1016/j.ejmech.2021.114087",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "35388221": {
+      "pmid": "35388221",
+      "title": "Activation of STING by targeting a pocket in the transmembrane domain.",
+      "first_author": "Lu D",
+      "journal": "Nature",
+      "year": 2022,
+      "pubdate": "2022 Apr",
+      "doi": "10.1038/s41586-022-04559-7",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC9098198"
+    },
+    "35608336": {
+      "pmid": "35608336",
+      "title": "Differential ion dehydration energetics explains selectivity in the non-canonical lysosomal K+ channel TMEM175.",
+      "first_author": "Oh S",
+      "journal": "Elife",
+      "year": 2022,
+      "pubdate": "2022 May",
+      "doi": "10.7554/elife.75122",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC9129878"
+    },
+    "36535632": {
+      "pmid": "36535632",
+      "title": "Characterization of the Novel P2X7 Receptor Radioligand [3H]JNJ-64413739 in Human Brain Tissue.",
+      "first_author": "Mikkelsen JD",
+      "journal": "ACS Chem Neurosci",
+      "year": 2023,
+      "pubdate": "2023 Jan",
+      "doi": "10.1021/acschemneuro.2c00561",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC9817075"
+    },
+    "37482560": {
+      "pmid": "37482560",
+      "title": "Characterization of the central nervous system penetrant and selective purine P2X7 receptor antagonist JNJ-54175446 in patients with major depressive disorder.",
+      "first_author": "Recourt K",
+      "journal": "Transl Psychiatry",
+      "year": 2023,
+      "pubdate": "2023 Jul",
+      "doi": "10.1038/s41398-023-02557-5",
+      "pub_types": [
+        "Randomized Controlled Trial",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC10363543"
+    },
+    "37535724": {
+      "pmid": "37535724",
+      "title": "Human STING is a proton channel.",
+      "first_author": "Liu B",
+      "journal": "Science",
+      "year": 2023,
+      "pubdate": "2023 Aug",
+      "doi": "10.1126/science.adf8974",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC11260435"
+    },
+    "38116417": {
+      "pmid": "38116417",
+      "title": "Discovery of Novel NLRP3 Inflammasome Inhibitors Composed of an Oxazole Scaffold Bearing an Acylsulfamide.",
+      "first_author": "Ohba Y",
+      "journal": "ACS Med Chem Lett",
+      "year": 2023,
+      "pubdate": "2023 Dec",
+      "doi": "10.1021/acsmedchemlett.3c00433",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC10726461"
+    },
+    "38177926": {
+      "pmid": "38177926",
+      "title": "A conserved ion channel function of STING mediates noncanonical autophagy and cell death.",
+      "first_author": "Xun J",
+      "journal": "EMBO Rep",
+      "year": 2024,
+      "pubdate": "2024 Feb",
+      "doi": "10.1038/s44319-023-00045-x",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC10897221"
+    },
+    "41330895": {
+      "pmid": "41330895",
+      "title": "Understanding interspecies drug response variations between human and rodent P2X7 receptors.",
+      "first_author": "Guo CR",
+      "journal": "Nat Commun",
+      "year": 2025,
+      "pubdate": "2025 Dec",
+      "doi": "10.1038/s41467-025-65847-0",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC12673082"
+    },
+    "41581678": {
+      "pmid": "41581678",
+      "title": "Longitudinal P2X7R and myelin PET reveal distinct neuroinflammatory and white matter signatures compared with TSPO PET and DTI-MRI in the TgF344-AD rat model.",
+      "first_author": "Moreno O",
+      "journal": "Neuroimage",
+      "year": 2026,
+      "pubdate": "2026 Feb",
+      "doi": "10.1016/j.neuroimage.2026.121753",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "41944714": {
+      "pmid": "41944714",
+      "title": "P2X7 receptor and neuroinflammation in neurodegenerative disorders: an autoradiography study with [ 18 F]JNJ-64413739.",
+      "first_author": "Ashok AH",
+      "journal": "Nucl Med Commun",
+      "year": 2026,
+      "pubdate": "2026 Jul",
+      "doi": "10.1097/mnm.0000000000002153",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13229207"
+    },
+    "42336656": {
+      "pmid": "42336656",
+      "title": "C92, a proton channel-blocking allosteric STING agonist generates robust antitumor activity.",
+      "first_author": "Banerjee M",
+      "journal": "J Immunother Cancer",
+      "year": 2026,
+      "pubdate": "2026 Jun",
+      "doi": "10.1136/jitc-2026-015242",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13295760"
+    },
+    "43023485": {
+      "pmid": "43023485",
+      "title": "CLT-01 PrimeC in ALS: integrated clinical and biomarker evidence demonstrating target engagement and supporting global phase 3 development.",
+      "first_author": "Unknown",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "year": 2026,
+      "pubdate": "2026 Nov",
+      "doi": "10.1080/21678421.2026.2732376",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43042108": {
+      "pmid": "43042108",
+      "title": "Pyridazino-Indoles as Phenol Bioisosteres for Potent Inhibition of NLRP3.",
+      "first_author": "Bouché L",
+      "journal": "ACS Med Chem Lett",
+      "year": 2026,
+      "pubdate": "2026 Nov",
+      "doi": "10.1021/acsmedchemlett.6c00422",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13772056"
+    },
+    "43107063": {
+      "pmid": "43107063",
+      "title": "Selective cardiac inhibition of the NLRP3-GSDMD axis for safe anti-inflammatory therapy after myocardial ischemia-reperfusion.",
+      "first_author": "Zhou Z",
+      "journal": "Mater Today Bio",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1016/j.mtbio.2026.103859",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13815573"
+    },
+    "43143226": {
+      "pmid": "43143226",
+      "title": "ZNF598-regulated FAT10ylation drives stress granules-like collidosome formation in poly(GR) induced ALS/FTD pathogenesis.",
+      "first_author": "Tantray I",
+      "journal": "Neurobiol Dis",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1016/j.nbd.2026.107706",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43143564": {
+      "pmid": "43143564",
+      "title": "ASO-mediated knockdown of FUS attenuates the degenerative motor phenotype in an adult zebrafish knock-in model of ALS.",
+      "first_author": "Rampal CJ",
+      "journal": "Transl Neurodegener",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1186/s40035-026-00602-z",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13840671"
+    },
+    "43144821": {
+      "pmid": "43144821",
+      "title": "NLRP3 inflammasome: From molecular activation to therapeutic targeting.",
+      "first_author": "Bharti KK",
+      "journal": "Int Immunopharmacol",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1016/j.intimp.2026.117790",
+      "pub_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43150867": {
+      "pmid": "43150867",
+      "title": "Primary cilia in motor neuron diseases: amyotrophic lateral sclerosis and spinal muscular atrophy.",
+      "first_author": "Corti S",
+      "journal": "Brain",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1093/brain/awag414",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43153251": {
+      "pmid": "43153251",
+      "title": "Microglial STING signaling mediates chemotherapy-related cognitive impairment in oxaliplatin-treated mice.",
+      "first_author": "Gao Y",
+      "journal": "J Clin Invest",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1172/jci202543",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43155762": {
+      "pmid": "43155762",
+      "title": "Top-Down Ion Mobility-Mass Spectrometry Ties Structural Signatures to Oligomerization Pathways of ALS-Associated SOD1 Variants.",
+      "first_author": "Svingou D",
+      "journal": "Adv Sci (Weinh)",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1002/advs.79185",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13848668"
+    },
+    "43158303": {
+      "pmid": "43158303",
+      "title": "Age-Dependent Penetrance of TARDBP P.G376D in a Multigenerational Family with Amyotrophic Lateral Sclerosis.",
+      "first_author": "Ruffo P",
+      "journal": "Ann Neurol",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1002/ana.78422",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43161380": {
+      "pmid": "43161380",
+      "title": "Mechanism of phosphoinositide regulation of lysosomal pH through inhibition of ClC7.",
+      "first_author": "Hilton JK",
+      "journal": "Nat Struct Mol Biol",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1038/s41594-026-01954-w",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43166386": {
+      "pmid": "43166386",
+      "title": "Tear fluid biomarkers for ALS: a cross-biofluid NULISA study.",
+      "first_author": "Demleitner AF",
+      "journal": "EBioMedicine",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1016/j.ebiom.2026.106604",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43166555": {
+      "pmid": "43166555",
+      "title": "A TDP-43 perturbation-derived splicing score discriminates ALS from controls and correlates with survival and TDP-43 pathology in postmortem spinal cord.",
+      "first_author": "Kanagawa T",
+      "journal": "Neurobiol Dis",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1016/j.nbd.2026.107703",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43172712": {
+      "pmid": "43172712",
+      "title": "Progressive spastic tetraplegia and axial hypotonia in a child with a novel homozygous SOD1 missense variant.",
+      "first_author": "Nasir M",
+      "journal": "BMJ Case Rep",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1136/bcr-2026-276087",
+      "pub_types": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43181567": {
+      "pmid": "43181567",
+      "title": "TGF-β inhibition ameliorates reactive ALS astrocyte sub-states at single-cell resolution.",
+      "first_author": "Majewski S",
+      "journal": "Cell Death Differ",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1038/s41418-026-01945-w",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43181776": {
+      "pmid": "43181776",
+      "title": "Integrating neuroimaging, transcriptomics and single-cell sequencing identifies candidate molecular features of cortical vulnerability in amyotrophic lateral sclerosis.",
+      "first_author": "Luan J",
+      "journal": "BMC Med",
+      "year": 2026,
+      "pubdate": "2026 Sep",
+      "doi": "10.1186/s12916-026-05247-3",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13866155"
+    },
+    "43183117": {
+      "pmid": "43183117",
+      "title": "Efficacy and safety of pegcetacoplan, a complement C3 inhibitor, in adults with amyotrophic lateral sclerosis (MERIDIAN): a randomised, double-blind, placebo-controlled phase 2 clinical trial.",
+      "first_author": "Maragakis NJ",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1080/21678421.2026.2769753",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43187875": {
+      "pmid": "43187875",
+      "title": "Upregulation of Damage-Associated Molecular Patterns (DAMP) Recognition Pathways in Amyotrophic Lateral Sclerosis Identified in the Cross-Study Transcriptomic Analysis.",
+      "first_author": "Ho AK",
+      "journal": "Mol Neurobiol",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1007/s12035-026-06359-w",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13870019"
+    },
+    "43190383": {
+      "pmid": "43190383",
+      "title": "Excision of the disease-causing C9ORF72 repeat expansion with fully chemically protected Cas12a CRISPR RNAs.",
+      "first_author": "Barber HM",
+      "journal": "Nucleic Acids Res",
+      "year": 2026,
+      "pubdate": "2026 Nov",
+      "doi": "10.1093/nar/gkag1369",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13870695"
+    },
+    "43193655": {
+      "pmid": "43193655",
+      "title": "Disruption of the TDP-43/RILP axis impairs autophagic flux and stress granule homeostasis.",
+      "first_author": "Romano R",
+      "journal": "Cell Mol Life Sci",
+      "year": 2026,
+      "pubdate": "2026 Aug",
+      "doi": "10.1007/s00018-026-06366-z",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160",
+      "pmcid": "PMC13874093"
+    },
+    "43199567": {
+      "pmid": "43199567",
+      "title": "ALS- and FTD-associated TIA1 derepresses cGAS translation and potentiates innate immune signalling.",
+      "first_author": "Zhao XF",
+      "journal": "Nat Cell Biol",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1038/s41556-026-02150-0",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43199574": {
+      "pmid": "43199574",
+      "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer's disease via mis-splicing.",
+      "first_author": "van Zuiden W",
+      "journal": "Nature",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1038/s41586-026-11394-7",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43206469": {
+      "pmid": "43206469",
+      "title": "De novo designed binders suppress aggregation of Cu/Zn-superoxide dismutase implicated in amyotrophic lateral sclerosis.",
+      "first_author": "Takahashi M",
+      "journal": "Commun Chem",
+      "year": 2026,
+      "pubdate": "2026 Sep",
+      "doi": "10.1038/s42004-026-02200-6",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    },
+    "43207008": {
+      "pmid": "43207008",
+      "title": "Towards a deep-learning genomic tool for risk stratification and diagnostic support in sporadic ALS.",
+      "first_author": "Hu J",
+      "journal": "Genome Med",
+      "year": 2026,
+      "pubdate": "2026 Sep",
+      "doi": "10.1186/s13073-026-01744-5",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2160"
+    }
+  }
+}

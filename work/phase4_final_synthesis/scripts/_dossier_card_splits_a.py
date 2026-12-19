@@ -310,6 +310,14 @@ CARD_SPLITS_A: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("Four major hurdles restrict INSR to exploratory discovery: (1) Healthy NYGC", "- Constitutive Healthy Lumbar Acceptor Background & 9.2x Spinal INSR-B: Four major hurdles restrict INSR to exploratory discovery. (1) Healthy NYGC"),
         (" (2) Ubiquitous peripheral/vascular expression", "\n- Peripheral Metabolic Safety Ceiling, IGF1R Buffering & UCL U7 Prior Art: (2) Ubiquitous peripheral/vascular expression"),
     ],
+    ("EALS-062", "proves"): [
+        ("TMEM175 (LyPAP) is placed in Tier 3 Exploratory Discovery", "- Brain PWAS/SMR Causality, Parkinson's p.M393T & Cryo-EM 7UNL/7UNM: TMEM175 (LyPAP) is placed in Tier 3 Exploratory Discovery"),
+        (" (2) Recomputing Brown et al. 2022", "\n- TDP-43 Novel Exon-Skipping Junction chr4:932540-951207(+): (2) Recomputing Brown et al. 2022"),
+    ],
+    ("EALS-062", "disproves"): [
+        ("Four mandatory hurdles bar premature advancement: (1) TMEM175 carries", "- chr4p16.3 DGKQ Fine-Mapping Competition & Sub-Genome-Wide ALS GWAS: Four mandatory hurdles bar premature advancement. (1) TMEM175 carries"),
+        (" (2) Hu et al. Cell 2022", "\n- Ubiquitous LyPAP H+-Leak Alkalinization Ceiling & Spinal Replication Gap: (2) Hu et al. Cell 2022"),
+    ],
     ("EALS-050", "proves"): [
         ("Bye 2025 iPSC-MN screen Rank #12/107", "- iPSC-MN Screen & Underpowered Subcutaneous Trial: Bye 2025 iPSC-MN screen Rank #12/107"),
         ("p=0.06), and high-dose oral NAC human CSF", "p=0.06).\n- High-Dose Oral Human CSF Penetration: High-dose oral NAC human CSF"),

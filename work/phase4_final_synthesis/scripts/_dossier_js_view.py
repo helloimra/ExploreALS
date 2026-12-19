@@ -207,6 +207,7 @@ const HURDLE_TOK = {
   WO2023104693:'WO2023104693', ACTL6A:'ACTL6A', ACTL6B:'ACTL6B', INSR:'INSR', IGF1R:'IGF1R',
   WO2023237638A1:'WO2023237638A1', U7:'U7', FTO:'FTO', UCL:'UCL', INSRB:'INSR-B',
   '23AA':'+23-aa', '9X':'9.2x',
+  COLOC:'coloc', SUSIE:'SuSiE', TMEM175:'TMEM175', DGKQ:'DGKQ', '105BP':'105-bp', LYPAP:'LyPAP', PH:'pH',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -264,15 +265,17 @@ function formatHurdle(code){
     .replace(/NMD_BLOCKED/g, 'NMD-blocked')
     .replace(/NEURON_RESTRICTED/g, 'Neuron-restricted')
     .replace(/IFNAR_INDEPENDENT/g, 'IFNAR-independent')
-    .replace(/EALS019_EALS053/g, 'EALS-019 / EALS-053');
+    .replace(/EALS019_EALS053/g, 'EALS-019 / EALS-053')
+    .replace(/CHR4P16_3/g, 'chr4p16.3')
+    .replace(/H_LEAK/g, 'H+-leak');
   const words = pre.split('_').filter(Boolean).map(w => {
     if(HURDLE_TOK[w]) return HURDLE_TOK[w];
-    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Neuron-|IFNAR-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:)/.test(w)) return w;
+    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Neuron-|IFNAR-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:|chr4p16|H\\+-leak)/.test(w)) return w;
     if(/^RS[0-9]+$/.test(w)) return w.toLowerCase();
     return w.toLowerCase();
   });
   const out = words.join(' ');
-  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
+  return out ? (/^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+|chr[0-9XY]+)/.test(out) ? out : (out[0].toUpperCase() + out.slice(1))) : code;
 }
 function formatPrior(code){
   if(!code || code === 'NONE') return 'Empirical data (no quantitative PK-PD or biophysical model)';
@@ -1484,7 +1487,7 @@ function renderDossierMain(){
           ${formatProseParas(s ? s.disproves : '', r.id, 'space-y-2')}
           <div class="pt-2 mt-2 border-t border-[var(--card-border)] leading-relaxed"><strong class="font-mono text-[var(--foreground)]">Discriminating Next Test:</strong> ${formatNextTest(r.nxt, r.id)}</div>
         </div>`;
-    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-059':['EALS-006','EALS-003','EALS-005'],'EALS-060':['EALS-001','EALS-002','EALS-061','EALS-055'],'EALS-061':['EALS-001','EALS-002','EALS-060'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
+    const RELATED_TRIAGE = {'EALS-056':['EALS-022','EALS-057'],'EALS-057':['EALS-056','EALS-022'],'EALS-058':['EALS-053','EALS-019','EALS-034'],'EALS-059':['EALS-006','EALS-003','EALS-005'],'EALS-060':['EALS-001','EALS-002','EALS-061','EALS-055'],'EALS-061':['EALS-001','EALS-002','EALS-060'],'EALS-062':['EALS-020','EALS-058','EALS-001'],'EALS-018':['EALS-047','EALS-024','EALS-053'],'EALS-047':['EALS-018','EALS-024'],'EALS-022':['EALS-056','EALS-009'],'EALS-009':['EALS-022','EALS-034'],'EALS-033':['EALS-049'],'EALS-049':['EALS-033'],'EALS-054':['EALS-030','EALS-002'],'EALS-053':['EALS-058','EALS-019','EALS-018'],'EALS-055':['EALS-001','EALS-002']};
     const relIds = RELATED_TRIAGE[r.id] || [];
     const relBar = relIds.length
       ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[var(--muted-foreground)]">Related:</span>${relIds.map(x=>{const rp=DATA_PORT.find(q=>q.id===x); const rShort=rp?(rp.sym || rp.name.split(/[\\s(/]/)[0]):x; const rPfx=rp?(_chipTag(rp)+' '):''; const rTip=rp?`${_chipTag(rp)} ${rp.name} (${rp.id})`:x; return `<button type="button" data-open-dossier="${esc(x)}" title="${esc(rTip)}" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--link)] cursor-pointer">${esc(rPfx)}${esc(rShort)} &middot; ${esc(x)} &rarr;</button>`;}).join('')}</div>`

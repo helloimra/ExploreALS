@@ -83,7 +83,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.15.1)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.16.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -105,7 +105,7 @@ __HOME_MONO_PILLS__
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] border-l-4 border-l-[var(--primary)] space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Open Whitespace &middot; Human Genetics (__N_WS_OPEN_GEN__) <span class="font-normal text-[var(--muted-foreground)]">(Tier 3 Exploratory &middot; 0 Trials / 0 IP)</span></div>
+                <div class="font-mono font-semibold text-xs text-[var(--foreground)]">Open Whitespace &middot; Human Genetics + Pathology (__N_WS_OPEN_GEN__) <span class="font-normal text-[var(--muted-foreground)]">(Tier 3 Exploratory &middot; 0 Trials / 0 IP)</span></div>
                 <button type="button" data-open-ws="OPEN_WHITESPACE" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer whitespace-nowrap">All __N_WS_OPEN__ Open Whitespace &rarr;</button>
               </div>
               <div class="flex flex-wrap gap-1">

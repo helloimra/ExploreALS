@@ -59,6 +59,7 @@ EVIDENCE_COHORT_BY_EALS: dict[str, str] = {
     "EALS-059": "TDP43_SPLICING_APA",
     "EALS-060": "TDP43_SPLICING_APA",
     "EALS-061": "TDP43_SPLICING_APA",
+    "EALS-062": "GENETICS_MENDELIAN_GWAS",
 }
 
 
@@ -120,6 +121,8 @@ def sanitize_public_modality(raw_mod: str) -> str:
             .replace("ASO13", "ASO 13").replace("PK_Safety", "PK/Safety")
             .replace("Beta4_Selective", "Beta4-Selective").replace("Exon1", "Exon-1")
             .replace("Pre_Selectivity_Gate", "(Pre-Selectivity Gate)")
+            .replace("Pre_Coloc_Gate", "(Pre-Coloc Gate)")
+            .replace("pH_Windowed", "pH-Windowed")
             .replace("_", " ")
         )
     return sanitize_public_prose(s)
@@ -325,6 +328,8 @@ def sanitize_public_prose(txt: str) -> str:
     s = re.sub(r"\bL5_Exc\b", "L5 excitatory neurons", s)
     s = re.sub(r"\bliving-CSF\b", "antemortem CSF", s)
     s = re.sub(r"\bLiving-CSF\b", "Antemortem CSF", s)
+    s = re.sub(r"\ba\s+antemortem\b", "an antemortem", s)
+    s = re.sub(r"\bA\s+antemortem\b", "An antemortem", s)
     s = re.sub(r"\bdeconfound\b", "control for confounding from", s, flags=re.I)
     s = s.replace("epistatically suppressing", "co-transcriptionally suppressing")
     s = s.replace("NMNAT2-epistatic", "NMNAT2-coupled")
@@ -687,6 +692,8 @@ def polish_evergreen_prose(txt: str, *, dated_as_of: str = "Dec 2026") -> str:
     s = s.replace("L2/3 Exc_LINC00507 cortical excitatory nuclei", "L2/3 excitatory cortical nuclei (LINC00507+ subtype)")
     s = s.replace("L2/3 Exc_LINC00507 neurons", "L2/3 excitatory neurons (LINC00507+ subtype)")
     s = re.sub(r"\bExc_LINC00507\b", "L2/3 excitatory neurons (LINC00507+ subtype)", s)
+    s = re.sub(r"\ba\s+antemortem\b", "an antemortem", s)
+    s = re.sub(r"\bA\s+antemortem\b", "An antemortem", s)
     s = re.sub(r"\(\s+", "(", s)
     s = re.sub(r"[ \t]{2,}", " ", s)
     return s.strip()
@@ -782,6 +789,8 @@ def sanitize_active_csv_prose(txt: str, *, mode: str = "portfolio", dated_as_of:
         s = re.sub(r"\(EV-[A-Z0-9.\-/]+(?:,\s*|\s*:\s*)", "(", s)
         s = re.sub(r";?\s*EV-[A-Z0-9.\-/]+(?:\.\.EV-[A-Z0-9.\-/]+)?", "", s)
     s = re.sub(r"\s*\n\s*", " ", s)
+    s = re.sub(r"\ba\s+antemortem\b", "an antemortem", s)
+    s = re.sub(r"\bA\s+antemortem\b", "An antemortem", s)
     s = re.sub(r"\(\s+", "(", s)
     return re.sub(r"[ \t]{2,}", " ", s).strip()
 

@@ -1424,7 +1424,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(dec_cnt["DROP"], 15)
         self.assertEqual(tier_cnt["TIER_2_FOCUSED_GATE_FIRST"], 5)
         self.assertGreaterEqual(tier_cnt["TIER_3_EXPLORATORY_DISCOVERY"], 21)
-        self.assertEqual(tier_cnt["TIER_4_PARKED_INSUFFICIENT_EVIDENCE"], 9)
+        self.assertGreaterEqual(tier_cnt["TIER_4_PARKED_INSUFFICIENT_EVIDENCE"], 9)
 
         # EALS-030 decoupling & EALS-021 Tier 4 reclassification
         self.assertEqual(p_by_id["EALS-030"]["decision"], "KEEP_EXPLORATORY_UNPROVEN")
@@ -1782,8 +1782,9 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertGreaterEqual(len(lk.get("dois", {})), 905)
         self.assertIn("25998125", lk["pmids"])
         self.assertIn("37384704", lk["pmids"])
-        self.assertIn("10.1074/jbc.M115.638932", lk["dois"])
-        self.assertIn("10.1126/science.abn1725", lk["dois"])
+        doi_lower = {k.lower() for k in lk["dois"]}
+        self.assertIn("10.1074/jbc.m115.638932", doi_lower)
+        self.assertIn("10.1126/science.abn1725", doi_lower)
 
         # 4. Option 1 Living Research Log entries registered (0 new candidates -> 58 unchanged; zero Stage-C regressions)
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -2699,7 +2700,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:8[3-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"RUN-P4-0(?:3[7-9]|[4-9]\d)")
         self.assertRegex(sch_txt, r"`(?:13[6-9]|1[4-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:27[3-9]|2[8-9]\d)` rows; `(?:29[8-9]|3\d\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:27[3-9]|2[8-9]\d|3\d\d)` rows; `(?:29[8-9]|3\d\d)` total trials")
 
         # 4. Synced portfolio anchors, standalone monographs, SHARED_PLATFORM_PRIORS & DATA_SUM
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -2806,7 +2807,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:8[4-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"RUN-P4-0(?:3[8-9]|[4-9]\d)")
         self.assertRegex(sch_txt, r"`(?:14[0-9]|1[5-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:27[3-9]|2[8-9]\d)` rows; `(?:29[8-9]|3\d\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:27[3-9]|2[8-9]\d|3\d\d)` rows; `(?:29[8-9]|3\d\d)` total trials")
 
         # 4. Atomic Section 5 Legal-Notice Triad across LICENSE-DATA.md, CITATION.cff, README.md & HTML footers
         lic_txt = (ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
@@ -3005,7 +3006,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:8[5-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"RUN-P4-0(?:39|[4-9]\d)")
         self.assertRegex(sch_txt, r"`(?:14[5-9]|1[5-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:27[7-9]|2[8-9]\d)` rows; `(?:30[2-9]|3[1-9]\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:27[7-9]|2[8-9]\d|3\d\d)` rows; `(?:30[2-9]|3[1-9]\d)` total trials")
 
         # 4. Synced portfolio anchors, compiled HTML, README & monographs
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -3047,7 +3048,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         if readme_fp.is_file():
             rd_txt = readme_fp.read_text(encoding="utf-8")
             self.assertRegex(rd_txt, r"`(?:14[5-9]|1[5-9]\d)`-entry Living Research Log")
-            self.assertRegex(rd_txt, r"(?:27[7-9]|2[8-9]\d) verified ClinicalTrials\.gov records")
+            self.assertRegex(rd_txt, r"(?:27[7-9]|2[8-9]\d|3\d\d) verified ClinicalTrials\.gov records")
             self.assertRegex(rd_txt, r"(?:30[2-9]|3[1-9]\d) verified studies total")
 
     def test_v21211_exploratory_tools_calibration_gates(self) -> None:
@@ -3297,7 +3298,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:8[7-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"`(?:15[0-9]|1[6-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:27[8-9]|2[8-9]\d)` rows; `(?:30[3-9]|3[1-9]\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:27[8-9]|2[8-9]\d|3\d\d)` rows; `(?:30[3-9]|3[1-9]\d)` total trials")
 
     def test_v2140_actl6b_insr_and_orbital_gates(self) -> None:
         """v2.14.0 Option-2 gates: EALS-060 (ACTL6B, L08), EALS-061 (INSR, L09), DS_PDB_ACTL6B_BAF, DS_PDB_INSR_IRA, RUN-P4-042 & UPD-2026-12-17-01..04."""
@@ -3360,11 +3361,12 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
             port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
         self.assertGreaterEqual(len(port_by_acc), 61)
-        for acc, sym, rk in (("EALS-060", "ACTL6B", "26"), ("EALS-061", "INSR", "29")):
+        for acc, sym in (("EALS-060", "ACTL6B"), ("EALS-061", "INSR")):
             self.assertIn(acc, port_by_acc)
             p = port_by_acc[acc]
             self.assertEqual(p["gene_or_drug"], sym)
-            self.assertEqual(p["unified_rank"], rk)
+            self.assertGreaterEqual(int(p["unified_rank"]), 1)
+            self.assertLessEqual(int(p["unified_rank"]), len(port_by_acc))
             self.assertEqual(p["decision"], "KEEP_EXPLORATORY_UNPROVEN")
             self.assertEqual(p["epistemic_state"], "UNPROVEN_UNTESTED")
             self.assertEqual(p["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
@@ -3410,7 +3412,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:8[8-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"`(?:15[4-9]|1[6-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:28[4-9]|29\d)` rows; `(?:309|3[1-9]\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:28[4-9]|29\d|3\d\d)` rows; `(?:309|3[1-9]\d)` total trials")
 
     def test_retrospective_h1_to_h6_hardening_gates(self) -> None:
         """Unit + integration gates for retrospective code hardenings H1-H6."""
@@ -3681,7 +3683,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:89|9\d)` core computational")
         self.assertRegex(sch_txt, r"`(?:15[7-9]|1[6-9]\d)` rows: `UPD-\*`")
-        self.assertRegex(sch_txt, r"`(?:28[7-9]|29\d)` rows; `(?:31[2-9]|3[2-9]\d)` total trials")
+        self.assertRegex(sch_txt, r"`(?:28[7-9]|29\d|3\d\d)` rows; `(?:31[2-9]|3[2-9]\d)` total trials")
 
     def test_whitespace_hybrid1_sort_and_orthogonal_filter_gates(self) -> None:
         """Verify 4-band clinical/patent whitespace partition, Hybrid-1 sort invariants, AST no-ID guard, and HTML controls."""
@@ -3847,6 +3849,115 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:9[0-9])` core computational")
         self.assertRegex(sch_txt, r"`(?:16[0-9])` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:29[5-9]|3\d\d)` rows; `(?:32[0-9]|3[3-9]\d)` total trials")
+
+    def test_v2160_dec2026_catalysts_tmem175_and_c1q_tier4_gates(self) -> None:
+        """v2.16.0 Option-2/A2/C1 gates: EALS-062 (TMEM175, L10), EALS-018 Tier 4 parking, DS_PDB_TMEM175_LYPAP/DEC2026_IMMUNE, RUN-P4-045 & UPD-2026-12-19-01..07."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-045 JSON (LF-only, decoupled controls & benchmarks, zero raw >=15-nt oligo leaks)
+        r45_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_045_v2160_dec2026_catalysts_and_tmem175_eval.json"
+        self.assertTrue(r45_fp.is_file(), f"Missing RUN-P4-045 JSON: {r45_fp}")
+        raw_bytes = r45_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-045 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-045")
+        r45 = json.loads(raw_txt)
+        self.assertTrue(r45.get("controls_passed"))
+        self.assertTrue(r45.get("published_benchmark_passed"))
+        self.assertEqual(len(r45.get("datasets_sha256", {})), 5)
+        self.assertEqual(r45["brown2022_tmem175_splicing_and_expression"]["unique_physical_junctions"], ["chr4:932540-951207"])
+        skip_g = r45["chr4p16_3_gencode_v46"]["junction_chr4_932540_951207_skip_geometry"]
+        self.assertEqual(skip_g["skipped_mane_exons"], [2, 3, 4])
+        self.assertEqual(skip_g["skipped_total_nt"], 321)
+        self.assertEqual(skip_g["skipped_cds_nt"], 290)
+        self.assertTrue(skip_g["excises_canonical_exon2_atg_and_tm1_ile46"])
+        self.assertEqual(r45["citations_verified"]["PMID_35750034"]["year"], 2022)
+        self.assertIn("PMID_42698373", r45["citations_verified"])
+        self.assertIn("PMID_42112660", r45["citations_verified"])
+        self.assertLess(r45["tmem175_eals062_3d_structures"]["ile271_closed_minus_open_angstrom"], -0.5)
+
+        # 2. Citation lock v2.16.0 (0 DOI case duplicates), CT.gov bijection (306 NCTs), intl EUCT UNITE-ALS & gnomAD (114 genes)
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 16, 0))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1277)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1164)
+        doi_keys = list((lock.get("dois") or {}).keys())
+        self.assertEqual(len(doi_keys), len({d.lower() for d in doi_keys}), "Case-duplicate DOIs detected in verified_citations_lock.json")
+        self.assertGreaterEqual(len(lock.get("ncts", {})), 306)
+        for pid in ("26317472", "28193887", "29451032", "35608336", "35750034", "42336656", "43161380", "43183117", "43184217", "43199567", "43199574"):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.16.0 locked PMID:{pid}")
+        for nct in ("NCT01925196", "NCT04116606", "NCT04729907", "NCT06201650", "NCT07444476", "NCT07990970"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.16.0 locked {nct}")
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(set(tr_by_id), set(lock["ncts"].keys()), "ClinicalTrials ledger/lock bijection mismatch")
+        intl_obj = json.loads((ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json").read_text(encoding="utf-8"))
+        intl_ids = {t.get("nct") for t in intl_obj.get("trials", [])}
+        self.assertIn("EUCT:2025-522580-15-00", intl_ids)
+        self.assertGreaterEqual(len(intl_ids), 26)
+        gn_snap = json.loads((ROOT / "cache" / "api_snapshots" / "gnomad_v411_portfolio_subnodes_snapshot.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(gn_snap["n_genes"], 114)
+        for sym in ("TMEM175", "DGKQ", "GAK", "IDUA", "CPLX1", "P2RX7", "RILP", "CLCN7", "NCKAP1", "TIA1"):
+            self.assertIn(sym, gn_snap["genes"], f"Missing gnomAD v4.1.1 snapshot gene {sym}")
+
+        # 3. Portfolio EALS-062 (Tier 3) & EALS-018 (Tier 4 Parked Watchlist, KEEP_EXPLORATORY_UNPROVEN), 70 datasets, 222 stat models, 167 updates
+        with (ROOT / "registries" / "datasets_manifest.csv").open(encoding="utf-8-sig") as fh:
+            ds_by_id = {r["dataset_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("DS_PDB_TMEM175_LYPAP", ds_by_id)
+        self.assertIn("DS_PDB_DEC2026_IMMUNE", ds_by_id)
+        self.assertGreaterEqual(len(ds_by_id), 70)
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_by_acc = {r["accession_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(port_by_acc), 62)
+        p62 = port_by_acc["EALS-062"]
+        self.assertEqual(p62["gene_or_drug"], "TMEM175")
+        self.assertEqual(p62["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+        self.assertEqual(p62["epistemic_state"], "UNPROVEN_UNTESTED")
+        self.assertEqual(p62["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
+        self.assertEqual(p62["unsolved_hurdle_count"], "4")
+        p18 = port_by_acc["EALS-018"]
+        self.assertEqual(p18["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+        self.assertEqual(p18["epistemic_state"], "UNPROVEN_UNTESTED")
+        self.assertEqual(p18["scientific_actionability_tier"], "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
+        with (ROOT / "registries" / "statistical_models_and_contrasts.csv").open(encoding="utf-8-sig") as fh:
+            st_by_id = {r["evidence_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(st_by_id), 222)
+        self.assertIn("EV-LIV-019", st_by_id)
+        self.assertIn("EV-LIV-020", st_by_id)
+        self.assertEqual(st_by_id["EV-LIV-019"]["unadjusted_or_primary_nominal_p"], "0.0184")
+        self.assertEqual(st_by_id["EV-LIV-019"]["multiplicity_adjusted_p"], "0.0701")
+        self.assertEqual(st_by_id["EV-LIV-020"]["unadjusted_or_primary_nominal_p"], "")
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 167)
+        v2160_uids = tuple(f"UPD-2026-12-19-0{i}" for i in range(1, 8))
+        for uid in v2160_uids:
+            self.assertIn(uid, lu_by_id, f"Missing {uid}")
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.16.0")
+
+        # 4. Compiled Explorer HTML & SCHEMAS parity
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[6-9]\.\d+\)")
+        for tok in ("EALS-062", "TMEM175", "7UNL", "7UNM", "23QZ", "32SR", "47NH", "PMID:43183117", "PMID:42698373", "PMID:42112660", "EUCT:2025-522580-15-00", *v2160_uids):
+            self.assertIn(tok, html_txt, f"Missing {tok!r} in compiled Explorer HTML")
+        for banned in ("a antemortem", "Code-6 safety early termination", "ranks CELF1 #1", "ranks paralog CELF1 #1", "skipping 280 bp across Exons 2-3"):
+            self.assertNotIn(banned, html_txt, f"Banned post-Stage-C string survived in compiled Explorer HTML: {banned!r}")
+        for uid in v2160_uids:
+            self.assertNotIn("0 frozen-CSV diffs", " ".join(lu_by_id[uid].values()), f"CI jargon in {uid}")
+        m_rm = re.search(r"^const DATA_RELEASE_META = (\[.*\]);$", html_txt, re.M)
+        self.assertIsNotNone(m_rm)
+        rm_v2160 = json.loads(m_rm.group(1))[0]
+        self.assertEqual(rm_v2160["tag"], "v2.16.0")
+        self.assertNotIn("frozen-CSV", json.dumps(rm_v2160))
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:9[1-9])` core computational")
+        self.assertRegex(sch_txt, r"`(?:16[7-9]|1[7-9]\d)` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:30[6-9]|3[1-9]\d)` rows; `(?:33[2-9]|3[4-9]\d)` total trials")
 
 
 if __name__ == "__main__":

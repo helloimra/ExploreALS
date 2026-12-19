@@ -1,4 +1,4 @@
-"""Role-calibrated mechanistic contrast strips (42 active/benchmark IDs) and non-exclusive pathway lenses for ExploreALS."""
+"""Role-calibrated mechanistic contrast strips (43 active/benchmark IDs) and non-exclusive pathway lenses for ExploreALS."""
 from __future__ import annotations
 
 EDGE_ROLE_LABELS: dict[str, str] = {
@@ -27,7 +27,7 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
     "C022": ("MECHANISTIC_EDGE", "Recessive DNAJB2 loss causes distal motor neuropathy and juvenile ALS (OMIM 614881; all 25 pathogenic variants map to shared Exons 2-9), with ALS protein loss in C9-FTD cortex (-0.45 log2FC, FDR=0.018) and reduced spinal cord and neuronal RNA. Off-target-clean Intron-9 Window #1 aims to favor cytosolic DNAJB2a over ER-bound DNAJB2b, requiring head-to-head testing against AAV-DNAJB2a with ER-stress safety checks."),
     "C014": ("HIGH_HURDLE_WATCHLIST", "Aberrant SUN1-dependent nuclear retention of CHMP7 injures nuclear pores despite flat bulk mRNA and whole-tissue proteomics, while partial CHMP2B knockdown also rescues pore defects (PMID:39709457). Because post-mitotic human neuron CRISPRi CHMP7 knockdown impairs survival (PMID:34031600) amid strong constraint (gnomAD v4.1.1 LOEUF=0.430), this axis favors selective SUN1-CHMP7 nuclear-import blockade over pan-CHMP7 knockdown ASOs."),
     "S09": ("HIGH_HURDLE_WATCHLIST", "Selected for the Phase 2/3 HEALEY ALS platform trial (NCT04993755 Phase 2a results unposted as of Dec 2026), oral LINE-1 reverse-transcriptase inhibitor TPN-101 showed mixed C9-ALS/FTD vital capacity (-8.4% versus -16.5%) and ALSFRS-R (-7.2 versus -6.7) readouts. Because cortical ALS-TE spans 13.4-13.5% of motor ALS, sporadic testing requires CSF retroelement stratification and neuronal triphosphorylation proof."),
-    "C018": ("HIGH_HURDLE_WATCHLIST", "Cervical motor-neuron niches show sharp C1QC induction (+2.37 log2FC, FDR=1.04e-10) and Barretto lumbar ventral-horn C1QA/B rises attenuate under neuronal adjustment (p=0.136-0.250), while IV ANX005 caused autoimmune events in Huntington disease (PMID:41787606). Separating globular-head binding (PDB 1PK6) from collagen-stalk uptake (PMID:38942014) distinguishes half-life-extended intrathecal Fabs from microglial ASOs, pending C-bouton safety checks."),
+    "C018": ("TIER4_PARKED_WATCHLIST", "Peer-reviewed MERIDIAN Phase 2 C3 futility (PMID:43183117; N=249: 169 active vs 80 placebo) completes 3/3 systemic complement ALS trial failures, parking EALS-018 in Tier 4 alongside EALS-047 while preserving unproven status. Focal cervical C1QC induction (+2.37 log2FC) attenuates in lumbar ventral-horn Visium under neuronal adjustment (p=0.136-0.250), and IV ANX005 caused autoimmune events in HD (PMID:41787606), gating any intrathecal anti-gC1q Fab on CNS engagement and C-bouton safety."),
     "DN-03": ("HIGH_HURDLE_WATCHLIST", "PTPRT shows strong translation loss (-2.78 log2FC) and C9-FTD cortical protein reduction (-0.37, p=0.0062) linked to a 737-base Intron-26 cryptic extension (Newton 2026) targeted by off-target-clean Window #1. Sparse lumbar spinal detection (1/10 bulk samples), unresolved cell-type origin, and opposing pSTAT3-survival versus Neuroligin-adhesion roles must be settled before preclinical progression."),
     "DN-05": ("MECHANISTIC_EDGE", "PRUNE2 Intron 12 (RefSeq Intron 11) splits amino acid 2910 inside the BCH domain with opposite-strand GCNT1 overlap alongside cervical and lumbar ventral-horn spatial depletion. Distal donor 76641789(-) shunts into frameshifting 76641904(-), whereas provisional downstream flank chr9:76641760-76641777(-) avoids shunting pending adult spinal RT-PCR and pAKT/BCL2 rescue testing."),
     "C015": ("HIGH_HURDLE_WATCHLIST", "At chr14q12, post-mitotic neuron CRISPRi proves catastrophic SCFD1 lethality (-10.26, PMID:34031600), barring pan-CNS knockdown while decoupling G2E3. Allele-aligned genetics confirms SCFD1 drops in 4/4 primary human microglia cohorts (Fujita N=424 p=2.38e-15, Bryois, MiGA, Young) yet rises in neurons and Wingo protein (rs7154847 p=1.61e-56), keeping G2E3 open pending allele-specific editing."),
@@ -42,6 +42,7 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
     "L07": ("HIGH_HURDLE_WATCHLIST", "KCNMA1 undergoes TDP-43 Exon-1 polyadenylation (4/4 cohorts, PMID:41120751), yet high constitutive baselines and bidirectional channelopathy risk (ClinVar 44 single-gene P/LP) deprioritize pan-neuronal PAS ASOs, while human headache provocation (NCT03887325, NCT05378074, NCT07955857) deprioritizes pan-alpha vascular openers. Mouse Brenner 2005 beta4-brake polarity (PMID:16261134) and 9JO3/9JO4/10AD cryo-EM geometry require direct TDP-43-KD MN electrophysiology before any beta4 chemistry."),
     "L08": ("HIGH_HURDLE_WATCHLIST", "Neuron-enriched nBAF subunit ACTL6B undergoes TDP-43 69-nt/89-nt Intron-4 cryptic splicing inside an antisense FLAM_C Alu repeat (0/21 clean 18-nt windows; Roche and UCL collisions). Neuronal RNA and protein collapse (Brown -31.4%; Kozareva preprint -1.702 log2FC; Scialo -0.917 log2FC) alongside null AF-O94805-F1 ClinVar 3D enrichment (p=0.417) and a 41-aa tryptic blind spot mandate a 3-arm genetic gate before chemistry."),
     "L09": ("HIGH_HURDLE_WATCHLIST", "Neuronal INSR-A (cryo-EM PDB 8VJB with four IGF-2 chains, PMID:38521788) shows rapid 1h SLAM-seq NMD turnover (#1/23, ddNTR=+0.0492) and four in silico IGF1R-sparing 18-nt 3'SS windows passing WT AlphaGenome Exon-7 safety. GTEx retires the 105-nt donor, Yadav parenchymal snRNA is 69.48% oligodendrocyte (1.98% Endo+Peri), and PDB 7S0Q excludes covalent Cys551-Cys544 heterodimerization, leaving phospho-IR/AKT rescue vs IGF1R buffering decisive."),
+    "L10": ("HIGH_HURDLE_WATCHLIST", "TMEM175 (cryo-EM open 7UNL / closed 7UNM PMID:35608336) uniquely clears Wingo 2025 brain PWAS/SMR across chr4p16.3 (Z=-4.28, SMR p=0.0026) with Brown TDP-43 Exons 2-4 skipping chr4:932540-951207(+). However, it carries 0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ (PIP=0.9999; coloc PP=0.944) and null spinal replication. Ubiquitous Hu 2022 LyPAP H+-leak expression (>=30 TPM in 6/10 organs, PMID:35750034) mandates chr4p16.3 coloc.susie and pH-window gating."),
     "C020": ("TIER4_PARKED_WATCHLIST", "Continuous PIKfyve inhibition triggers ClC-7 osmotic vacuolation and LRRK2-CASM lysosomal stress (PMID:42900584, PMID:42994990), mirroring exploratory NfL elevations in AIT-101 and termination of VRG50635 (NCT06215755). Qualitative PK/PD regimes separate a decoupled osmotic threshold from coupled zero-dead-zone stress kinetics, requiring an empirical 14-day human motor-neuron washout and dipeptide-repeat mass-balance gate."),
     "C021": ("TIER4_PARKED_WATCHLIST", "In exploratory bulbar Phase 2 TRIALS (NCT05508074, N=51; Brain Dec 2026 PMID:43152665), oral icerguastat showed identical overall SAEs (23.5%), baseline imbalance, null ITT ALSFRS-R, and exploratory PD shifts, while human CSF PK/Kp,uu stays unmeasured (61 nM total plasma). Parked rather than falsified, requiring human CSF PK, cardiac monitoring for 2 unexplained sudden deaths, and target validation."),
     "C019": ("TIER4_PARKED_WATCHLIST", "Oral baricitinib (2-4 mg daily) fails CNS exposure (3.80 nM CSF) and thrombosis safety bounds (PE ROR=7.19, DVT ROR=7.28). Human CRISPRi separates microglial TYK2 suppression from JAK1-knockdown VCAM1+ reactive-astrocyte induction (PMID:36303069), focusing parked brain-penetrant leads on TYK2-selective vs. dual TYK2/JAK1 with a mandatory reactive-astrocyte counter-screen and neuronal TDP-43 clearance check."),
@@ -60,9 +61,9 @@ CANDIDATE_EDGES_ACTIVE: dict[str, tuple[str, str]] = {
 }
 
 LENS_DEFS: list[tuple[str, str]] = [
-    ("ALL", "All Pathways · 61"),
-    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 18"),
-    ("TDP43_RNA", "TDP-43 Splicing & Polyadenylation · 17"),
+    ("ALL", "All Pathways · 62"),
+    ("ISOFORM_STRUCTURAL", "3D Structure & Isoform Selectivity · 19"),
+    ("TDP43_RNA", "TDP-43 Splicing & Polyadenylation · 18"),
     ("MULTIPLEX_STAGE", "Multiplex & Excitability Core · 5"),
     ("BIOFLUID_SUBTYPE", "Biofluids, Subtypes & Benchmarks · 10"),
     ("PK_COMPARTMENT", "CNS PK, Selectivity & Compartment · 12"),
@@ -70,8 +71,8 @@ LENS_DEFS: list[tuple[str, str]] = [
 ]
 
 CANDIDATE_LENSES: dict[str, list[str]] = {
-    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09"],
-    "TDP43_RNA": ["C001", "C006", "C002", "DN-01", "DN-02", "DN-03", "DN-04", "DN-05", "DN-06", "DN-07", "DN-08", "DN-09", "L02", "L03", "L07", "L08", "L09"],
+    "ISOFORM_STRUCTURAL": ["S06", "C006", "C007", "C022", "DN-01", "DN-04", "DN-05", "C015", "C023", "L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10"],
+    "TDP43_RNA": ["C001", "C006", "C002", "DN-01", "DN-02", "DN-03", "DN-04", "DN-05", "DN-06", "DN-07", "DN-08", "DN-09", "L02", "L03", "L07", "L08", "L09", "L10"],
     "MULTIPLEX_STAGE": ["S06", "C006", "C001", "C002", "C005"],
     "BIOFLUID_SUBTYPE": ["S07", "C013", "S08", "C003", "C017", "C019", "S09", "DN-10", "DN-11", "DN-12"],
     "PK_COMPARTMENT": ["C019", "C021", "S02", "S09", "C014", "C016", "C018", "L01", "C020", "DN-14", "DN-17", "DN-19"],

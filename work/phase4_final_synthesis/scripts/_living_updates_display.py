@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (160 rows, 47 releases).
+"""Clean display projection for Living Research Log entries (167 rows, 48 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.16.0",
+        "dt": "2026-12-19",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "TMEM175 & C1q T4 · 167 Log",
+        "digest": "Executed the Dec 2026 clinical-catalyst, 3D-structure, splicing, biomarker, and chr4p16.3 synthesis: admitted single-gene TMEM175 (EALS-062) into Tier 3 Exploratory Discovery (61 to 62 hypotheses; gated on chr4p16.3 DGKQ fine-mapping and Hu 2022 LyPAP pH-window safety), parked EALS-018 (C1q) symmetrically from Tier 3 to Tier 4 beside EALS-047 after peer-reviewed MERIDIAN completed 3/3 systemic complement failures (preserving Unproven status), staged 6 Tier-A 3D structures (70 datasets), refreshed 63 net-new PMIDs (1,277 total) and 11 net-new CT.gov trials plus UNITE-ALS EUCT safety halt (332 total studies), and synced 21 active-target cards.",
+        "summary": "Completed ExploreALS v2.16.0 post-Dec-15 clinical catalyst, 3D-structure, RBP co-sequestration, biomarker, and chr4p16.3 synthesis backed by 5 SHA-256-verified Tier-A open datasets (RUN-P4-045, UPD-2026-12-19-01..07; 167 Living Research Log entries across 48 releases; 70 datasets including newly staged DS_PDB_TMEM175_LYPAP [human cryo-EM open PDB 7UNL 2.45 A and closed PDB 7UNM 2.61 A, ILE271 CA-CA constricting 10.65 to 9.76 A, Oh 2022 PMID:35608336, plus AF-Q9BSA9-F1 504 aa Met393 pLDDT 95.19] and DS_PDB_DEC2026_IMMUNE [STING1 agonist PDB 23QZ PMID:42336656, NLRP3 PDB 32SR, JAK1 PDB 47NH]; 1,277 PMIDs [+63 net-new incl. 4 AAIC 2026 conference abstracts and erratum PMID:29451032, 0 v2.16.0 retractions], 1,164 unique canonical lowercase DOIs [3 legacy case-duplicate pairs merged], 306 ClinicalTrials.gov records [+11 net-new, 4 shifted] plus 26 international including EUCT:2025-522580-15-00 UNITE-ALS safety early termination = 332 total studies; 114 live gnomAD v4.1.1 genes [+20]; 222 verified statistical contrasts; 61 to 62 hypotheses; historical archive tables unchanged). First, peer-reviewed MERIDIAN Phase 2 pegcetacoplan futility (Maragakis Dec 2026 PMID:43183117; NCT04579666, N=249: 169 active vs 80 placebo) completes 3/3 systemic complement ALS trial failures alongside ravulizumab and zilucoplan, parking EALS-018 (C1q) symmetrically from Tier 3 to Tier 4 Watchlist beside EALS-047 (PMX 205) while preserving Unproven status, reinforcing EALS-024 exclusion, and logging EUCT:2025-522580-15-00 UNITE-ALS liver-toxicity termination, DAZALS 54.7% attrition, negative ASTRALS VHB937 (PMID:43076885), MAGNET lithium null, DEVOTE NCT04729907, salanersen NCT07444476, and KA-2301 PMDA bounds. Second, single-gene TMEM175 (EALS-062, ENSG00000127419) is placed in Tier 3 Exploratory Discovery (Unproven, 4 hurdles) on unique Wingo 2025 brain PWAS/SMR causality (Z=-4.2759, FDR=0.00590, SMR p=0.00261, HEIDI p=0.459), Parkinson's lysosomal deficiency/p.M393T biology, PDB 7UNL/7UNM, and 1 physical Brown 2022 TDP-43 Exon 1-to-5 skipping junction chr4:932540-951207(+) (skipping Exons 2-4, 321 nt / canonical Exon-2 ATG), strictly gated on chr4p16.3 DGKQ fine-mapping competition (0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ PIP=0.9999; cerebellar DGKQ coloc PP=0.944), null lumbar/Visium/Guise replication, and Hu 2022 LyPAP lysosomal alkalinization risk (PMID:35750034). Third, holds P2RX7 (JNJ-54175446 NCT07990970) and RILP off-portfolio on human genetics/CNS nulls, integrates van Zuiden Nature 2026 20-RBP co-sequestration (PMID:43199574; bioRxiv list DOI:10.1101/2025.04.20.648873), Hilton 2026 PI(3,5)P2-ClC-7 GoF vacuolation on EALS-020 (PMID:43161380), Zhao 2026 TIA1-cGAS derepression (PMID:43199567), PDB 23QZ/32SR/47NH polarity bounds, and cross-biofluid NPTX2 (Pan plasma null PMID:42698373), Spence PNA aptamer, WRAP HDGFL2 (PMID:43184217), Tear NULISA (PMID:43166386), and rs-11874900 firewalls across 21 active-target monographs and triage cards.",
+        "bullets": [
+            "Dec 2026 Catalysts & C1q Tier 4 (UPD-2026-12-19-01 & 02): Peer-reviewed MERIDIAN (PMID:43183117, N=249) completes 3/3 systemic complement ALS failures, parking EALS-018 (C1q) symmetrically in Tier 4 beside EALS-047 (preserving Unproven status); logs EUCT UNITE-ALS liver-toxicity termination, DAZALS attrition, ASTRALS VHB937, RAP-ALS/Treg, Kasper 2026 Abeta (PMID:42112660), Doyle senescence, and 11 net-new CT.gov trials (332 total studies).",
+            "TMEM175 Tier 3 & P2RX7/RILP Holds (UPD-2026-12-19-03 & 04): Admits single-gene TMEM175 (EALS-062) into Tier 3 (61 to 62 hypotheses; stages PDB 7UNL/7UNM and AF-Q9BSA9-F1) strictly gated on chr4p16.3 DGKQ fine-mapping (0 MESuSiE pQTLs vs DGKQ PIP=0.9999; coloc PP=0.944) and Hu 2022 LyPAP pH-window safety (PMID:35750034), while holding P2RX7 (NCT07990970) and RILP off-portfolio.",
+            "Dec 2026 3D PDBs & RBP/ClC-7 (UPD-2026-12-19-05 & 06): Stages PDB 23QZ (STING agonist), 32SR (NLRP3 hERG), and 47NH (JAK1 Zemprocitinib; 70 datasets), integrates van Zuiden Nature 2026 20-RBP co-sequestration (PMID:43199574), Hilton 2026 PI(3,5)P2-ClC-7 GoF vacuolation on EALS-020 (PMID:43161380), Zhao 2026 TIA1-cGAS (PMID:43199567), and Kanagawa 2026 NCKAP1 on EALS-055.",
+            "CSF/Tear Biomarker Firewalls (UPD-2026-12-19-07): Reconciles NPTX2 strictly as a non-therapeutic watch on EALS-005 (Pan plasma null p=0.1890, PMID:42698373), logs Spence TDP-43 PNA aptamer watch, quarantines rs-11874900 on opposite-sign CHI3L1 failure, adds WRAP HDGFL2 (PMID:43184217) and Tear NULISA (PMID:43166386) firewalls, and locks 1,277 PMIDs, 1,164 canonical DOIs, and 114 gnomAD v4.1.1 genes.",
+        ],
+    },
     {
         "tag": "v2.15.1",
         "dt": "2026-12-18",
@@ -547,6 +561,90 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-19-07": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Cross-Biofluid Biomarker Firewall: NPTX2, Tear NULISA & WRAP HDGFL2",
+        "dlt": ["NPTX2 Biomarker-Only", "rs-11874900 Quarantined", "WRAP AD HDGFL2 29.0%"],
+        "htk": "Reconciled NPTX2 strictly as a non-therapeutic biomarker watch on EALS-005 (Pan plasma null p=0.1890, PMID:42698373), logged Spence TDP-43 PNA aptamer watch, quarantined rs-11874900 on opposite-sign CHI3L1 failure, and installed WRAP preclinical-AD HDGFL2 (29.0%) and Tear NULISA ocular-surface firewalls.",
+        "tk": "Confirms CSF NPTX2 reduction (Trautwig -0.3332) remains unproven for prognosis (Essen MDE80=0.97 SD; Pan plasma null p=0.1890 PMID:42698373; CSF/blood AAIC abstracts only), logs Spence PNA aptamer watch, quarantines rs-11874900, verifies DPP10 Q8N608, and adds WRAP HDGFL2 and Tear NULISA firewalls.",
+        "plbl": "Prior Unreconciled NPTX2 Reports, AAIC HDGFL2 Abstracts & Tear NULISA Claims",
+        "sv": [
+            "NPTX2 Non-Therapeutic Reconciliation, Pan Plasma Null & Spence PNA Aptamer Watch",
+            "WRAP Preclinical-AD HDGFL2 Firewall, Tear NULISA & rs-11874900 Control Quarantine",
+        ],
+    },
+    "UPD-2026-12-19-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "TDP-43 20-RBP Sequestration, ClC-7 GoF Flip-Side & Splicing Firewalls",
+        "dlt": ["Nature 2026 20-RBP Map", "ClC-7 GoF on EALS-020", "NCKAP1 WRC Companion"],
+        "htk": "Integrated van Zuiden Nature 2026 20-RBP co-sequestration (bioRxiv list: CELF1, SRSFs, CPSF7, PTBP2; HNRNPA1/A2B1/PTBP1 absent), Hilton 2026 PI(3,5)P2-ClC-7 GoF vacuolation mechanics on EALS-020, Kanagawa 2026 NCKAP1 on EALS-055, and secondary-reanalysis/off-portfolio firewalls across 20 portfolio loci.",
+        "tk": "Maps van Zuiden Nature 2026 (PMID:43199574; bioRxiv 20-RBP list) co-sequestered RBPs onto splicing loci (flagging rs-11909606 n=15 as zero net-new donors), links Hilton 2026 PI(3,5)P2-ClC-7 tonic inhibition (PMID:43161380) to EALS-020 vacuolation, routes NCKAP1 to EALS-055, and scopes Corti 2026 and PFN1-SUN1.",
+        "plbl": "Prior Splicing & PIKfyve Cards Before Finalized Nature 2026 RBP & ClC-7 Studies",
+        "sv": [
+            "Cytoplasmic TDP-43 20-RBP Co-Sequestration, NCKAP1 Companion & Reanalysis Firewall",
+            "PI(3,5)P2-ClC-7 GoF Vacuolation Mechanics & Off-Portfolio Safety Holds",
+        ],
+    },
+    "UPD-2026-12-19-05": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Dec 2026 3D Structures (23QZ, 32SR, 47NH) & cGAS-TBK1-TIA1 Firewall",
+        "dlt": ["PDB 23QZ/32SR/47NH Staged", "23QZ Opposite Polarity", "TIA1->cGAS Derepression"],
+        "htk": "Staged Dec 2026 RCSB PDB structures 23QZ (STING agonist C92), 32SR (NLRP3 hERG-halted series), and 47NH (1.90 A JAK1+Zemprocitinib), tightening opposite-polarity STING, PFN1-regulated ER-phagy, and TIA1 translational-derepression firewalls across EALS-019, EALS-053, and EALS-058.",
+        "tk": "Verifies PDB 23QZ C92 (PMID:42336656) is a proton-channel-blocking STING agonist opposite to EALS-053 inhibition, logs hERG-halted NLRP3 32SR and JAK1 47NH (Wager MPO 5.411), and balances Zhao 2026 TIA1 p.P362L cGAS derepression (PMID:43199567) against PFN1-regulated protective cGAS-STING ER-phagy.",
+        "plbl": "Prior EALS-019/053/058 Bounds Before Dec 2026 PDB & TIA1/ER-Phagy Releases",
+        "sv": [
+            "Dec 2026 Experimental 3D Structures (23QZ STING, 32SR NLRP3 & 47NH JAK1)",
+            "TIA1 p.P362L cGAS Translational Derepression vs. PFN1-Regulated ER-Phagy & Mitophagy",
+        ],
+    },
+    "UPD-2026-12-19-04": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "TMEM175 (EALS-062) Admitted to Tier 3 With DGKQ & LyPAP Gates",
+        "dlt": ["Portfolio 61\u219262", "+EALS-062 TMEM175", "PDB 7UNL/7UNM Staged"],
+        "htk": "Admitted single-gene TMEM175 (EALS-062) into Tier 3 Exploratory Discovery (Unproven, 4 hurdles) on Wingo brain PWAS/SMR causality, PDB 7UNL/7UNM cryo-EM, and Brown TDP-43 Exons 2-4 skipping (ATG/TM1), gated strictly on chr4p16.3 DGKQ fine-mapping and Hu 2022 LyPAP pH-window safety.",
+        "tk": "Admits TMEM175 (EALS-062) in Tier 3 (61 to 62 hypotheses; stages PDB 7UNL/7UNM and AF-Q9BSA9-F1) on Wingo PWAS/SMR (Z=-4.28, SMR p=0.0026) and Brown Exons 2-4 skip chr4:932540-951207(+), gated on 0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ (PIP=0.9999; coloc PP=0.944), null spinal replication, and Hu 2022 LyPAP risk.",
+        "plbl": "Prior chr4p16.3 Lysosomal Ion Channel Absent Pending Multi-Gene Deconvolution",
+        "sv": [
+            "Wingo Brain PWAS/SMR Causality, Cryo-EM PDB 7UNL/7UNM & Brown TDP-43 Exons 2-4 Skip",
+            "chr4p16.3 DGKQ Fine-Mapping Competition, Null Spinal Replication & LyPAP Safety Gate",
+        ],
+    },
+    "UPD-2026-12-19-03": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "P2RX7 (JNJ-54175446) & RILP Held Off-Portfolio Under Symmetric Gate",
+        "dlt": ["NCT07990970 P2RX7 Logged", "P2RX7/RILP Null Genetics & Cord", "0 Portfolio Additions"],
+        "htk": "Evaluated Phase 1 ALS P2RX7 inhibitor trial NCT07990970 (JNJ-54175446) and lysosomal adaptor RILP under uniform human ALS genetics and spinal pathology criteria, holding both off-portfolio on human genetic and spinal cord nulls while locking NCT07990970 and NCT04116606.",
+        "tk": "Logs Phase 1 ALS P2RX7 trial NCT07990970 (N=66) and MDD NCT04116606 while holding P2RX7 off-portfolio on null Hop exomes (P=0.8447), GWAS, PWAS, and glial-adjusted NYGC lumbar cord RNA-seq (p=0.5468); holds RILP off-portfolio on null human genetics and upward bulk spinal RNA (+0.1445).",
+        "plbl": "Prior Unaudited Dec 2026 Phase 1 P2RX7 Trial & RILP Preclinical Signals",
+        "sv": [
+            "P2RX7 (JNJ-54175446, NCT07990970) Human Genetics & Spinal Pathology Null Audit",
+            "Lysosomal Adaptor RILP Symmetric Admission Gate Evaluation (Held Off-Portfolio)",
+        ],
+    },
+    "UPD-2026-12-19-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Low-Dose IL-2 Immune Re-Audit: RAP-ALS, Treg Profiling & Co-Pathology",
+        "dlt": ["EALS-031 Tier 2 Unchanged", "NCT06201650 NfL (N=6,000)", "CLSI EP09c Gate Retained"],
+        "htk": "Synced late-2026 RAP-ALS secondary immune analyses, peripheral Treg/HLA-DR CyTOF/scRNA profiling, Kasper 2026 Abeta co-pathology (PMID:42112660) and Doyle senescence spatial proteomics watches, and 6,000-participant NfL trial NCT06201650 onto EALS-031 without altering Tier 2 status.",
+        "tk": "Integrates RAP-ALS secondary analyses (PMID:37591957), peripheral Treg/HLA-DR profiling (preprint), Kasper 2026 Abeta co-pathology (PMID:42112660), Doyle TDP-43-independent senescence proteomics, and NfL study NCT06201650 onto EALS-031, leaving Tier 2 status and the BioVendor-to-Simoa/Ella pNfH cutpoint gate intact.",
+        "plbl": "Prior EALS-031 Profile Before Late-2026 Treg, Co-Pathology & NfL Cohort Updates",
+        "sv": [
+            "RAP-ALS Secondary Analyses & Peripheral Treg/HLA-DR Immunophenotyping Context",
+            "Kasper Abeta Co-Pathology, Doyle Senescence Proteomics & NCT06201650 NfL Reference",
+        ],
+    },
+    "UPD-2026-12-19-01": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "Dec 2026 Clinical Catalysts: MERIDIAN, UNITE-ALS Halt & C1q Tier 4 Parking",
+        "dlt": ["EALS-018 Tier 3\u2192Tier 4", "MERIDIAN PMID:43183117", "UNITE-ALS Safety Halt"],
+        "htk": "Peer-reviewed MERIDIAN Phase 2 C3 futility (PMID:43183117, N=249) completed 3/3 systemic complement ALS failures, parking EALS-018 (C1q) symmetrically in Tier 4 beside EALS-047 (preserving Unproven status) alongside EUCT UNITE-ALS liver-toxicity termination and 11 net-new CT.gov trials.",
+        "tk": "Parks EALS-018 (C1q) to Tier 4 Watchlist beside EALS-047 after peer-reviewed MERIDIAN (N=249: 169 active vs 80 placebo) completes 3/3 systemic complement failures, logs EUCT:2025-522580-15-00 UNITE-ALS safety termination, DAZALS 54.7% attrition, negative ASTRALS VHB937, MAGNET lithium null, and syncs 332 total trials.",
+        "plbl": "Prior Tier 3 EALS-018 Placement Before Peer-Reviewed MERIDIAN & Dec 2026 Trial Halts",
+        "sv": [
+            "Peer-Reviewed MERIDIAN (3/3 Systemic Complement Failures) & Symmetric EALS-018 Tier 4 Parking",
+            "UNITE-ALS EUCT Safety Halt, DAZALS/ASTRALS Benchmarks & 11 Net-New CT.gov Syncs",
+        ],
+    },
     "UPD-2026-12-18-03": {
         "sc": "REGISTRY_GATE",
         "shdr": "Adjacent Safety Bounds: UGCG/GBA2 SPG46, IL6R/IL6ST & NOPARK Separation",

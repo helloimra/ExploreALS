@@ -1282,3 +1282,82 @@ def split_clinvar_single_vs_multigene(
         "multigene_cnv_uids": multi_ids,
         "other_or_unmapped_uids": other_ids,
     }
+
+
+def resolve_canonical_uniprot_accession(
+    gene_symbol: str,
+    *,
+    payload: dict[str, Any] | None = None,
+    live_api: bool = False,
+    timeout: int = 25,
+) -> dict[str, Any]:
+    """Resolve a human reviewed Swiss-Prot UniProt accession with strict primary_gene_symbol == gene_symbol parity.
+
+    Prevents homonymous synonym collisions (e.g. RILP -> Q96MT3 PRICKLE1 whose synonym list contains 'RILP',
+    instead of canonical Q96NA2 RILP_HUMAN) by rejecting entries where the requested symbol appears only in
+    synonyms or non-reviewed TrEMBL records.
+    """
+    target = str(gene_symbol or "").strip().upper()
+    if not target:
+        raise ValueError("UNIPROT_EMPTY_GENE_SYMBOL")
+
+    if payload is None:
+        if not live_api:
+            raise ValueError(
+                f"UNIPROT_OFFLINE_NO_PAYLOAD: pass pre-fetched payload or live_api=True to resolve {target!r}"
+            )
+        q = urllib.parse.quote(f"gene_exact:{target} AND organism_id:9606 AND reviewed:true")
+        url = f"https://rest.uniprot.org/uniprotkb/search?query={q}&format=json&size=10"
+        payload = _http_get_json(url, timeout=timeout)
+
+    results = payload.get("results") if isinstance(payload, dict) else None
+    if not isinstance(results, list):
+        raise ValueError(f"UNIPROT_INVALID_PAYLOAD_RESULTS for {target!r}")
+
+    synonym_only_hits: list[str] = []
+    for item in results:
+        if not isinstance(item, dict):
+            continue
+        etype = str(item.get("entryType") or "")
+        if etype and ("unreviewed" in etype.lower() or not re.search(r"\breviewed\b", etype, re.I)):
+            continue
+        org_id = (item.get("organism") or {}).get("taxonId")
+        if org_id is not None and int(org_id) != 9606:
+            continue
+        genes_block = item.get("genes") or []
+        primary_names = [
+            str((gn.get("geneName") or {}).get("value") or "").strip().upper()
+            for gn in genes_block
+            if isinstance(gn, dict) and (gn.get("geneName") or {}).get("value")
+        ]
+        if target in primary_names:
+            acc = str(item.get("primaryAccession") or "").strip().upper()
+            if not acc:
+                continue
+            prot_desc = item.get("proteinDescription") or {}
+            rec_name = ((prot_desc.get("recommendedName") or {}).get("fullName") or {}).get("value")
+            return {
+                "gene_symbol": target,
+                "accession": acc,
+                "entry_name": str(item.get("uniProtkbId") or ""),
+                "primary_gene_symbol": target,
+                "reviewed_swissprot": True,
+                "taxon_id": 9606,
+                "protein_name": str(rec_name or ""),
+            }
+        syns = [
+            str(s.get("value") or "").strip().upper()
+            for gn in genes_block
+            if isinstance(gn, dict)
+            for s in (gn.get("synonyms") or [])
+            if isinstance(s, dict) and s.get("value")
+        ]
+        if target in syns:
+            synonym_only_hits.append(f"{item.get('primaryAccession')}({','.join(primary_names) or 'UNKNOWN'})")
+
+    if synonym_only_hits:
+        raise ValueError(
+            f"UNIPROT_SYNONYM_COLLISION_REJECTED: {target!r} matched only as synonym on {synonym_only_hits}; "
+            f"zero reviewed human Swiss-Prot entries carry primary_gene_symbol=={target!r}"
+        )
+    raise ValueError(f"UNIPROT_NO_CANONICAL_HUMAN_REVIEWED_MATCH: {target!r}")

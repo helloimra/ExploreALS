@@ -2351,6 +2351,65 @@ def query_vanrheenen2021_gwas(
     }
 
 
+def select_diann_protein_group_row(
+    df_pg: pd.DataFrame,
+    gene_symbol: str,
+    *,
+    genes_col: str = "Genes",
+    protein_group_col: str = "Protein.Group",
+    exclude_keratins: bool = True,
+) -> dict[str, Any] | None:
+    """Select the cleanest DIA-NN `pg_matrix` row for `gene_symbol`, preferring unique single-protein groups.
+
+    Fixes two recurring DIA-NN `Genes.split(';')[0]` failure modes:
+      1. Silently dropping a gene when it sorts second alphabetically inside a shared group (e.g. `NEFH;NEFL;NEFM;VIM`).
+      2. First-row-wins grabbing a contaminated shared group (`GFAP;KRT3;...;VIM` or `DPP10;DPP6`) when a unique
+         single-protein row (`P12036 NEFH` or `Q8N608 DPP10`) or smaller non-keratin group (`GFAP;VIM`) exists.
+    """
+    from carbon_als.io_guards import normalize_hgnc_symbol_with_alias
+
+    target, _ = normalize_hgnc_symbol_with_alias(str(gene_symbol or "").strip())
+    if not target or df_pg is None or df_pg.empty or genes_col not in df_pg.columns:
+        return None
+
+    exact_candidates: list[tuple[int, list[str], Any]] = []
+    shared_candidates: list[tuple[int, list[str], Any]] = []
+    for idx, row in df_pg.iterrows():
+        raw_tokens = [tok.strip() for tok in str(row.get(genes_col) or "").split(";") if tok.strip()]
+        if not raw_tokens:
+            continue
+        norm_tokens = [normalize_hgnc_symbol_with_alias(t)[0] for t in raw_tokens]
+        if norm_tokens == [target]:
+            exact_candidates.append((idx, norm_tokens, row))
+        elif target in norm_tokens:
+            if exclude_keratins and any(t.startswith("KRT") for t in norm_tokens):
+                continue
+            shared_candidates.append((idx, norm_tokens, row))
+
+    if exact_candidates:
+        ridx, toks, row = exact_candidates[0]
+        return {
+            "row_index": ridx,
+            "row": row,
+            "protein_group": str(row.get(protein_group_col) or ""),
+            "genes_in_protein_group": toks,
+            "is_unique_single_protein_group": True,
+            "shared_group_caution": None,
+        }
+    if shared_candidates:
+        shared_candidates.sort(key=lambda tup: len(tup[1]))
+        ridx, toks, row = shared_candidates[0]
+        return {
+            "row_index": ridx,
+            "row": row,
+            "protein_group": str(row.get(protein_group_col) or ""),
+            "genes_in_protein_group": toks,
+            "is_unique_single_protein_group": False,
+            "shared_group_caution": f"SHARED_DIANN_PROTEIN_GROUP ({';'.join(toks)}): intensity is confounded across co-grouped proteins.",
+        }
+    return None
+
+
 __all__ = [
     "ASSAY_PHYSICS_CAPABILITIES",
     "EXPANSION_ALLOWED_MODALITIES",
@@ -2396,4 +2455,5 @@ __all__ = [
     "query_bryois2022_celltype_eqtl",
     "query_vanrheenen2021_gwas",
     "resolve_expansion_file",
+    "select_diann_protein_group_row",
 ]

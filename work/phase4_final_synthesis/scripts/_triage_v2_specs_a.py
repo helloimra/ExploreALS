@@ -133,6 +133,28 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         ],
         "next_short": "Test p-IR, p-AKT, and p-FOXO rescue plus IGF1R buffering in TDP-43-depleted human iPSC motor neurons using the four exploratory 18-nt 3'SS windows (checking chr19:7169813 AG redirection), paired with single-MN lumbar long-read splicing.",
     },
+    "EALS-062": {
+        "status": "Partial · Coloc & LyPAP Gate",
+        "tone": "gate",
+        "mod_short": "Lysosomal pH-Windowed TMEM175 Restoration or Allosteric Activation (Pre-Coloc Gate)",
+        "hyp_short": "Lysosomal K+ and proton-activated H+ leak channel TMEM175 (LyPAP) anchors a brain PWAS/SMR ALS signal at chr4p16.3 and undergoes TDP-43-dependent Exons 2-4 skipping, yet competes tightly with neighbor DGKQ.",
+        "bluf": "Wingo 2025 brain PWAS/SMR calls ALS causality uniquely for TMEM175 across chr4p16.3 (Z=-4.28, SMR p=0.0026, HEIDI p=0.459), backed by Parkinson's lysosomal biology, cryo-EM homodimers PDB 7UNL/7UNM, and 1 Brown 2022 TDP-43 exon-skipping junction. However, TMEM175 carries 0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ (PIP=0.9999), and cross-ND coloc maps ALS+PD to cerebellar DGKQ eQTL (PP=0.944). Null human spinal/MN replication and ubiquitous Hu 2022 LyPAP H+-leak biology bar indiscriminate systemic activation.",
+        "kpis": [
+            ("Wingo Brain PWAS/SMR", "Z=-4.28 · SMR p=0.0026 (0 MESuSiE pQTLs)"),
+            ("chr4p16.3 DGKQ Rival", "DGKQ pQTL PIP=0.9999 · Coloc PP=0.944"),
+            ("TDP-43 Ex2-4 Skip", "chr4:932540-951207(+) · excises ATG/TM1"),
+            ("Cryo-EM & LyPAP Risk", "7UNL/7UNM (-0.89 Å) · >=30 TPM 6/10 organs"),
+        ],
+        "proves_bullets": [
+            ("Wingo Brain PWAS/SMR Causality, Cryo-EM Structures & Parkinson's Precedent", "Wingo 2025 DLPFC proteomics (PMID:40921788) calls ALS causality uniquely for TMEM175 across chr4p16.3 (Table S11 PWAS Z=-4.2759, FDR=0.00590, SMR beta=-0.1309 p=0.00261, HEIDI p=0.459; PMR-Egger P=1.47e-7). Prior biology spans channel discovery (Cang 2015 PMID:26317472), Parkinson's lysosomal deficiency (Jinn 2017 PMID:28193887), and p.M393T proton-leak loss-of-function (Hu 2022 PMID:35750034). Human cryo-EM resolves open PDB 7UNL (2.45 Å: ILE46 10.80 Å, ILE271 10.65 Å) and closed PDB 7UNM (2.61 Å: ILE46 10.30 Å, ILE271 9.76 Å, -0.89 Å; Oh 2022 PMID:35608336). Full-length AF-Q9BSA9-F1 (504 aa, Met393 pLDDT 95.19; gnomAD v4.1.1 LOEUF=1.302) complements these structures."),
+            ("TDP-43-Induced Novel Exon-Skipping Junction (Brown 2022)", "Recomputing Brown 2022 human i3Neuron TDP-43 knockdown (PMID:35197628) resolves 1 physical novel exon-skipping junction chr4:932540-951207(+) in 2 reciprocal MAJIQ LSV views (dPSI=+0.1435/+0.1743). This junction splices MANE Exon 1 directly to Exon 5, skipping Exons 2-4 (321 nt total / 290 nt CDS) and excising the canonical Exon-2 ATG start codon and TM1/Ile46. It pairs with nominal Brown 2022 RNA-seq depletion (-0.1522, p=0.0184, padj=0.0701) alongside null acute Ribo-seq (+0.3802, p=0.3259, padj=0.9909)."),
+        ],
+        "disproves_bullets": [
+            ("chr4p16.3 DGKQ Fine-Mapping Competition & Sub-Genome-Wide ALS GWAS", "TMEM175 carries 0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs (Tables S3/S23) in Wingo 2025 versus DGKQ (PIP=0.9999) and CPLX1 (PIP=0.9986). GENCODE v46 places TMEM175 13 intervening bp from GAK and 230 intervening bp from DGKQ (with 258-bp GAK and 105-bp DGKQ overlaps in Ensembl GRCh38 extended UTRs). Cross-ND coloc.abf (DOI:10.1186/s12920-026-02535-y) maps ALS+PD to cerebellar DGKQ eQTL (PP=0.944). Meanwhile, Hop 2026 favors nominal DGKQ (P=0.0188 vs TMEM175 P=0.8222, PMID:41917433), and van Rheenen 2021 ALS GWAS alone (rs873786 minP=1.26e-7, PMID:34873335) is sub-genome-wide."),
+            ("Ubiquitous LyPAP Alkalinization Liability & Null Human Spinal Replication", "Hu 2022 Cell (PMID:35750034) establishes TMEM175 as a ubiquitous proton-activated lysosomal H+ leak channel (LyPAP; GTEx v10 >=30 TPM in 6/10 critical organs, max 47.38 TPM). Indiscriminate activation therefore risks peripheral and CNS lysosomal alkalinization and cathepsin failure. Glial-adjusted NYGC lumbar spinal cord bulk RNA-seq (-0.1494, p=0.1190, q=0.2254), Barretto Visium Ventral Horn (p=0.0717), and Guise single-MN proteomics are null. Only glial-adjusted nominal sub-FDR NYGC cervical cord depletion appears (-0.2572, p=0.0366, q=0.0976, matched by neighbor IDUA p=0.0477)."),
+        ],
+        "next_short": "Run multi-trait chr4p16.3 coloc.susie separating TMEM175 from DGKQ/GAK/IDUA/CPLX1 plus sporadic spinal MN RT-ddPCR/PRM for chr4:932540-951207(+), then titrate lysosomal pH (4.5-5.5) and cathepsin activity in TDP-43-KD human iPSC-MNs before chemistry.",
+    },
     "EALS-014": {
         "status": "Partial · Import-Blockade Gate",
         "tone": "gate",
@@ -177,22 +199,22 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
         "next_short": "Benchmark public Window #1 and Window #2 in rs2173852 G/G and G/C TDP-43-KD human iPSC-MNs for endogenous Kalirin-12 rescue, zero 124700977 shunting, and adult cervical alpha-MN BaseScope penetrance.",
     },
     "EALS-018": {
-        "status": "Partial · Delivery & C-Bouton Gate",
+        "status": "Parked · Delivery & C-Bouton Gate",
         "tone": "gate",
-        "hyp_short": "Microglial complement C1q (C1QA/B/C) drives classical synaptic pruning and C3-independent neuronal ribonucleoprotein uptake, motivating CNS-restricted intrathecal blockade distinct from systemic C3/C5 drugs.",
-        "bluf": "Cervical motor-neuron niches show sharp C1QC induction (+2.37 log2FC, FDR=1.04e-10), whereas systemic IV anti-C1q (ANX005) caused autoimmune SAEs in Huntington disease (PMID:41787606). Distinguishing globular-head binding (PDB 1PK6) from collagen-stalk neuronal uptake (PMID:38942014) requires half-life-extended intrathecal formats gated on spinal C-bouton preservation.",
+        "hyp_short": "Microglial complement C1q (C1QA/B/C) drives classical synaptic pruning and C3-independent neuronal ribonucleoprotein uptake, motivating CNS-restricted intrathecal blockade distinct from failed systemic C3/C5 drugs.",
+        "bluf": "Peer-reviewed MERIDIAN Phase 2 C3 futility (PMID:43183117; N=249: 169 pegcetacoplan vs 80 placebo) completes a 3/3 systemic complement ALS trial failure sweep alongside ravulizumab and zilucoplan. This parks EALS-018 in Tier 4 Watchlist symmetrically beside EALS-047 (PMX 205) while keeping CNS-restricted C1q biology unproven. Cervical motor-neuron niches show sharp C1QC induction (+2.37 log2FC, FDR=1.04e-10), whereas systemic IV anti-C1q (ANX005) caused autoimmune SAEs in Huntington disease (PMID:41787606) and unmodified IT Fab clears rapidly.",
         "kpis": [
+            ("Systemic C3/C5 RCTs", "3/3 failed (MERIDIAN PMID:43183117 N=249)"),
             ("Cervical Visium Niche", "C1QC +2.37 log2FC (FDR=1.04e-10)"),
-            ("Lumbar Microglia snRNA", "C1QB +1.17 · C1QC +1.10 (p<0.005)"),
             ("IV ANX005 HD Safety", "3/28 withdrawals · 2/28 autoimmune SAEs"),
             ("Unmodified IT Fab PK", "Clears ~4x/day (<0.001 nM Day 28)"),
         ],
         "proves_bullets": [
             ("Focal Spinal Niche & Intrinsic Microglial Rise", "Cervical anterior-horn Visium spots elevate C1QA/B/C (+1.49 to +2.37 log2FC), paired with unstratified Barretto lumbar microglia snRNA (n=20 LSC; C1QB q=0.072, C1QC q=0.072). However, Barretto LSC shares SD004/16 (Edinburgh) and NEUDM397JGD (NYGC) under bank and ~3x median PMI confounding, quarantining independent replication credit."),
-            ("C3-Independent Neuronal RNP Uptake Mechanism", "Scott-Hewitt 2024 (PMID:38942014) proved C1q undergoes collagen-stalk-dependent neuronal endocytosis into RNP/polysomes independently of C3, separating CNS C1q from failed systemic C3/C5 trials."),
+            ("C3-Independent Neuronal RNP Uptake Mechanism", "Scott-Hewitt 2024 (PMID:38942014) proved C1q undergoes collagen-stalk-dependent neuronal endocytosis into RNP/polysomes independently of C3, keeping CNS-restricted C1q unproven rather than clinically refuted despite failed systemic C3/C5 trials."),
         ],
         "disproves_bullets": [
-            ("Systemic Autoimmunity & Intrathecal Half-Life Wall", "IV anti-C1q ANX005 depleted serum C1q with 10.7% AE withdrawals and 7.1% lupus/pneumonitis SAEs in HD (PMID:41787606), while unmodified q4w IT Fab washes out rapidly via CSF turnover."),
+            ("3/3 Systemic Complement Failures, Autoimmunity & IT Half-Life Wall", "Peer-reviewed MERIDIAN Phase 2 pegcetacoplan futility (PMID:43183117; N=249: 169 active vs 80 placebo) joins ravulizumab and zilucoplan in completing 3/3 systemic complement ALS failures. IV anti-C1q ANX005 depleted serum C1q with 10.7% AE withdrawals and 7.1% lupus/pneumonitis SAEs in HD (PMID:41787606), while unmodified q4w IT Fab washes out rapidly via CSF turnover."),
             ("Protective C-Bouton Loss & Spatial Attenuation", "Global C1qa KO failed to extend SOD1 mouse survival while worsening cholinergic C-bouton loss (PMID:24170856), and lumbar ventral-horn Visium signals attenuate after neuronal adjustment (p=0.14-0.54)."),
         ],
         "next_short": "Compare ECM-anchored half-life-extended intrathecal anti-gC1q Fab/nanobody against microglial C1QA/B di-siRNA on synaptic opsonization, cholinergic C-bouton integrity, and neuronal RNP translation.",

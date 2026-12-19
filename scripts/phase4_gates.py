@@ -55,10 +55,10 @@ EXP_CIS_COLS = [
 SITE_WORK_PATH_RE = re.compile(r"work/[A-Za-z0-9_/-]+\.(?:py|json|csv)")
 SITE_EMDASH_RE = re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;|\\u2014", re.IGNORECASE)
 SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
-STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57|58|59|60)\b")
+STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57|58|59|60|61)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
-    r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L0[1-9])(?![A-Za-z0-9])|"
+    r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L(?:0[1-9]|10))(?![A-Za-z0-9])|"
     r"EALS-\d{3}(?:\.\d)?\.\.|\bLegacy\s+ID\b|\bLegacy:\s|\bAlias:\s|\baliases\b|"
     r"FLAGSHIP-(?:C0|S0|DN)|reproduce_(?:C0|S0|DN))",
     re.IGNORECASE,
@@ -117,12 +117,13 @@ _HURDLE_PRE_PASS = (
     ("ALS_GLIA", "ALS-Glia"), ("AA324_328", "aa 324-328 SKECF"), ("Q48_TO_Q72H", "q48h-q72h"),
     ("NAMPT_NMNAT2", "NAMPT->NMNAT2"), ("NMN_NAD", "NMN/NAD+"), ("NMD_BLOCKED", "NMD-blocked"),
     ("NEURON_RESTRICTED", "Neuron-restricted"), ("IFNAR_INDEPENDENT", "IFNAR-independent"), ("EALS019_EALS053", "EALS-019 / EALS-053"),
+    ("CHR4P16_3", "chr4p16.3"), ("H_LEAK", "H+-leak"),
 )
 _HURDLE_KEEP_PREFIX_RE = re.compile(
-    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Neuron-|IFNAR-|Ph2/|Ph1a/|TPN-|FAIR|PMID:)"
+    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Neuron-|IFNAR-|Ph2/|Ph1a/|TPN-|FAIR|PMID:|chr4p16|H\+-leak)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
-    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+)"
+    r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+|chr[0-9XY]+)"
 )
 _NODE_FORMAT_HURDLE_JS = r"""
 const fs = require("fs");
@@ -229,6 +230,8 @@ def check_portfolio_override_dossier_parity(
         if "key_quantitative_anchor" in ov:
             prior_txt = str(prior_overrides.get(legacy_pid, {}).get("key_quantitative_anchor") or src_anchors.get(legacy_pid, ""))
             new_cits |= set(CIT_ID_RE.findall(str(ov["key_quantitative_anchor"]))) - set(CIT_ID_RE.findall(prior_txt))
+        if "key_quantitative_anchor_append" in ov:
+            new_cits |= set(CIT_ID_RE.findall(str(ov["key_quantitative_anchor_append"])))
         if not new_cits:
             continue
         sum_blob = json.dumps(dsum.get(acc_id, {}))
@@ -886,6 +889,7 @@ def verify_phase4_gates(
     from _living_v280_post_v272_specs import V280_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v2110_post_v2105_specs import V2110_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v2120_post_v2110_specs import V2120_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v2160_post_v2151_specs import V2160_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -972,6 +976,7 @@ def verify_phase4_gates(
                 **V280_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 **V2110_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 **V2120_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V2160_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
             }
             if pid in dec_map and (
                 r["decision"] != merged_p_ov.get("decision", dec_map[pid]["decision"])
@@ -1192,7 +1197,7 @@ def verify_phase4_gates(
                 "Updated Dec 2026 (v2.5.0)", "ExploreALS v2.5 ",
                 "Updated Dec 2026 (v2.6.0)", "ExploreALS v2.6 ",
                 "Updated Dec 2026 (v2.7.0)", "Updated Dec 2026 (v2.7.1)", "Updated Dec 2026 (v2.7.2)", "ExploreALS v2.7 ",
-                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Updated Dec 2026 (v2.14.0)", "ExploreALS v2.14 ", "Updated Dec 2026 (v2.15.0)", "GUCY1A2 dominance (5.15x", "Motor-Neuron GC-2 Dominance", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)",
+                "Updated Dec 2026 (v2.8.0)", "Updated Dec 2026 (v2.8.1)", "Updated Dec 2026 (v2.8.2)", "ExploreALS v2.8 ", "Updated Dec 2026 (v2.9.0)", "Updated Dec 2026 (v2.9.1)", "Updated Dec 2026 (v2.9.2)", "ExploreALS v2.9 ", "Updated Dec 2026 (v2.11.0)", "ExploreALS v2.11 ", "Updated Dec 2026 (v2.13.0)", "ExploreALS v2.13 ", "Updated Dec 2026 (v2.14.0)", "ExploreALS v2.14 ", "Updated Dec 2026 (v2.15.0)", "Updated Dec 2026 (v2.15.1)", "GUCY1A2 dominance (5.15x", "Motor-Neuron GC-2 Dominance", "Drop \u00b7 Falsified", "212 / 212", "216 / 216", "220 / 220", "1. Triage Table (57)", "2. Candidate Reports (57)", "1. Triage Table (59)", "2. Candidate Reports (59)", "1. Triage Table (61)", "2. Candidate Reports (61)",
                 "MEASURED_HUMAN_CNS_PROTEOMICS_AND_SPLICING",
                 "Owner-approved", "Option 1", "29 GRCh38", "10 Pass Clean", "65 pm0", "G-1 split",
                 "Audited GRCh38", "programmatically audited", "Auditing provenance from",
@@ -1215,7 +1220,7 @@ def verify_phase4_gates(
                 f"{n_stat_cur} / {n_stat_cur}",
                 *(ur["update_id"].strip() for ur in upd_rows_cur if ur.get("update_id", "").strip()),
                 "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
-                "Human ALS Genetics: Mendelian &amp; GWAS (8)",
+                "Human ALS Genetics: Mendelian &amp; GWAS (9)",
                 "TDP-43 Cryptic Splicing &amp; Polyadenylation (17)",
                 "Antemortem CSF Proteomics &amp; Physiology (6)",
                 "Patient iPSC-MN Phenotypic Screen (11)",
@@ -1232,7 +1237,7 @@ def verify_phase4_gates(
                 "Methodology &amp; Decision Guide", "GENCODE v46 Off-Target Alignment Screen", "Therapeutic Modality",
                 "https://alphafold.ebi.ac.uk/entry/", "https://www.informatics.jax.org/marker/MGI:",
                 "PMID:40354799", "PMID:37267913", "'EALS-016':'ENSG00000118564'", "'EALS-053':'ENSG00000164430'",
-                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "'EALS-058':'ENSG00000183735'", "'EALS-059':'ENSG00000156113'", "'EALS-060':'ENSG00000077080'", "'EALS-061':'ENSG00000171105'", "FLAGSHIP-EALS-030",
+                "'EALS-054':'ENSG00000172890'", "'EALS-055':'ENSG00000055163'", "'EALS-056':'ENSG00000168259'", "'EALS-057':'ENSG00000160226'", "'EALS-058':'ENSG00000183735'", "'EALS-059':'ENSG00000156113'", "'EALS-060':'ENSG00000077080'", "'EALS-061':'ENSG00000171105'", "'EALS-062':'ENSG00000127419'", "FLAGSHIP-EALS-030",
                 "resolveCandidateId", "matchCandidateQuery",
                 "Secreted Decoy sST2 vs. Membrane ST2L", 'role="tabpanel"',
                 "md:grid-cols-[268px_minmax(0,1fr)]",
@@ -1321,6 +1326,11 @@ def verify_phase4_gates(
             errors.extend(
                 check_portfolio_override_dossier_parity(
                     htxt, V2120_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v212, src_anchors, lbl
+                )
+            )
+            errors.extend(
+                check_portfolio_override_dossier_parity(
+                    htxt, V2160_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v212, src_anchors, lbl
                 )
             )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))

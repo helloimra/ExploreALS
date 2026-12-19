@@ -1,8 +1,8 @@
 {
-  "schema_version": "2.15.1",
+  "schema_version": "2.16.0",
   "source": "gnomAD v4.1.1 GraphQL API (https://gnomad.broadinstitute.org/api, reference_genome=GRCh38, MANE_Select)",
-  "fetched_at_utc": "2026-12-18T14:18:40Z",
-  "n_genes": 94,
+  "fetched_at_utc": "2026-12-19T01:13:21Z",
+  "n_genes": 114,
   "genes": {
     "ACTL6A": {
       "found": true,
@@ -216,6 +216,20 @@
       "mis_z": -0.649,
       "flags": []
     },
+    "CCT6A": {
+      "found": true,
+      "gene_id": "ENSG00000146731",
+      "symbol": "CCT6A",
+      "mane_select": "ENST00000275603.9",
+      "mane_base": "ENST00000275603",
+      "loeuf": 0.2021,
+      "oe_lof": 0.1024,
+      "pli": 1.0,
+      "obs_lof": 6,
+      "exp_lof": 58.59,
+      "mis_z": 2.223,
+      "flags": []
+    },
     "CELF5": {
       "found": true,
       "gene_id": "ENSG00000161082",
@@ -342,6 +356,34 @@
       "mis_z": 0.759,
       "flags": []
     },
+    "CLCN7": {
+      "found": true,
+      "gene_id": "ENSG00000103249",
+      "symbol": "CLCN7",
+      "mane_select": "ENST00000382745.9",
+      "mane_base": "ENST00000382745",
+      "loeuf": 0.7285,
+      "oe_lof": 0.5876,
+      "pli": 7.4953e-11,
+      "obs_lof": 60,
+      "exp_lof": 102.11,
+      "mis_z": 2.081,
+      "flags": []
+    },
+    "CPLX1": {
+      "found": true,
+      "gene_id": "ENSG00000168993",
+      "symbol": "CPLX1",
+      "mane_select": "ENST00000304062.11",
+      "mane_base": "ENST00000304062",
+      "loeuf": 0.7604,
+      "oe_lof": 0.3853,
+      "pli": 0.4339,
+      "obs_lof": 6,
+      "exp_lof": 15.57,
+      "mis_z": -1.659,
+      "flags": []
+    },
     "CYFIP2": {
       "found": true,
       "gene_id": "ENSG00000055163",
@@ -354,6 +396,20 @@
       "obs_lof": 29,
       "exp_lof": 158.73,
       "mis_z": 8.295,
+      "flags": []
+    },
+    "DGKQ": {
+      "found": true,
+      "gene_id": "ENSG00000145214",
+      "symbol": "DGKQ",
+      "mane_select": "ENST00000273814.8",
+      "mane_base": "ENST00000273814",
+      "loeuf": 1.1024,
+      "oe_lof": 0.9312,
+      "pli": 5.5388e-31,
+      "obs_lof": 97,
+      "exp_lof": 104.16,
+      "mis_z": -1.31,
       "flags": []
     },
     "DLGAP1": {
@@ -498,6 +554,20 @@
       "mis_z": 4.009,
       "flags": []
     },
+    "GAK": {
+      "found": true,
+      "gene_id": "ENSG00000178950",
+      "symbol": "GAK",
+      "mane_select": "ENST00000314167.9",
+      "mane_base": "ENST00000314167",
+      "loeuf": 0.6619,
+      "oe_lof": 0.5489,
+      "pli": 6.4536e-12,
+      "obs_lof": 79,
+      "exp_lof": 143.91,
+      "mis_z": 0.876,
+      "flags": []
+    },
     "GBA2": {
       "found": true,
       "gene_id": "ENSG00000070610",
@@ -566,6 +636,20 @@
       "obs_lof": 5,
       "exp_lof": 88.88,
       "mis_z": 4.13,
+      "flags": []
+    },
+    "IDUA": {
+      "found": true,
+      "gene_id": "ENSG00000127415",
+      "symbol": "IDUA",
+      "mane_select": "ENST00000514224.2",
+      "mane_base": "ENST00000514224",
+      "loeuf": 1.1591,
+      "oe_lof": 0.9429,
+      "pli": 2.7185e-21,
+      "obs_lof": 65,
+      "exp_lof": 68.94,
+      "mis_z": -1.505,
       "flags": []
     },
     "IGF1R": {
@@ -764,6 +848,20 @@
       "mis_z": 2.871,
       "flags": []
     },
+    "KIF5A": {
+      "found": true,
+      "gene_id": "ENSG00000155980",
+      "symbol": "KIF5A",
+      "mane_select": "ENST00000455537.7",
+      "mane_base": "ENST00000455537",
+      "loeuf": 0.3283,
+      "oe_lof": 0.2477,
+      "pli": 1.0,
+      "obs_lof": 35,
+      "exp_lof": 141.33,
+      "mis_z": 5.333,
+      "flags": []
+    },
     "MAOB": {
       "found": true,
       "gene_id": "ENSG00000069535",
@@ -778,6 +876,20 @@
       "mis_z": 1.147,
       "flags": []
     },
+    "MOBP": {
+      "found": true,
+      "gene_id": "ENSG00000168314",
+      "symbol": "MOBP",
+      "mane_select": "ENST00000684792.1",
+      "mane_base": "ENST00000684792",
+      "loeuf": 0.699,
+      "oe_lof": 0.3325,
+      "pli": 0.6677,
+      "obs_lof": 5,
+      "exp_lof": 15.04,
+      "mis_z": 1.853,
+      "flags": []
+    },
     "NADSYN1": {
       "found": true,
       "gene_id": "ENSG00000172890",
@@ -790,6 +902,20 @@
       "obs_lof": 80,
       "exp_lof": 99.3,
       "mis_z": 1.239,
+      "flags": []
+    },
+    "NCKAP1": {
+      "found": true,
+      "gene_id": "ENSG00000061676",
+      "symbol": "NCKAP1",
+      "mane_select": "ENST00000361354.9",
+      "mane_base": "ENST00000361354",
+      "loeuf": 0.2,
+      "oe_lof": 0.1389,
+      "pli": 1.0,
+      "obs_lof": 21,
+      "exp_lof": 151.2,
+      "mis_z": 4.861,
       "flags": []
     },
     "NEFH": {
@@ -818,6 +944,34 @@
       "obs_lof": 36,
       "exp_lof": 51.61,
       "mis_z": 0.81,
+      "flags": []
+    },
+    "NLRP3": {
+      "found": true,
+      "gene_id": "ENSG00000162711",
+      "symbol": "NLRP3",
+      "mane_select": "ENST00000336119.8",
+      "mane_base": "ENST00000336119",
+      "loeuf": 0.6688,
+      "oe_lof": 0.5258,
+      "pli": 8.4048e-07,
+      "obs_lof": 48,
+      "exp_lof": 91.29,
+      "mis_z": 3.519,
+      "flags": []
+    },
+    "NPTX2": {
+      "found": true,
+      "gene_id": "ENSG00000106236",
+      "symbol": "NPTX2",
+      "mane_select": "ENST00000265634.4",
+      "mane_base": "ENST00000265634",
+      "loeuf": 0.8548,
+      "oe_lof": 0.6033,
+      "pli": 5.2183e-05,
+      "obs_lof": 23,
+      "exp_lof": 38.12,
+      "mis_z": 1.071,
       "flags": []
     },
     "NR3C1": {
@@ -860,6 +1014,20 @@
       "obs_lof": 38,
       "exp_lof": 30.93,
       "mis_z": -2.551,
+      "flags": []
+    },
+    "P2RX7": {
+      "found": true,
+      "gene_id": "ENSG00000089041",
+      "symbol": "P2RX7",
+      "mane_select": "ENST00000328963.10",
+      "mane_base": "ENST00000328963",
+      "loeuf": 1.0703,
+      "oe_lof": 0.8663,
+      "pli": 1.0582e-18,
+      "obs_lof": 62,
+      "exp_lof": 71.57,
+      "mis_z": 0.974,
       "flags": []
     },
     "PDE4B": {
@@ -960,6 +1128,20 @@
       "mis_z": 3.595,
       "flags": []
     },
+    "RAB27A": {
+      "found": true,
+      "gene_id": "ENSG00000069974",
+      "symbol": "RAB27A",
+      "mane_select": "ENST00000336787.6",
+      "mane_base": "ENST00000336787",
+      "loeuf": 1.2272,
+      "oe_lof": 0.8181,
+      "pli": 1.1843e-05,
+      "obs_lof": 17,
+      "exp_lof": 20.78,
+      "mis_z": -0.269,
+      "flags": []
+    },
     "RGS10": {
       "found": true,
       "gene_id": "ENSG00000148908",
@@ -972,6 +1154,20 @@
       "obs_lof": 11,
       "exp_lof": 23.55,
       "mis_z": 1.312,
+      "flags": []
+    },
+    "RILP": {
+      "found": true,
+      "gene_id": "ENSG00000167705",
+      "symbol": "RILP",
+      "mane_select": "ENST00000301336.7",
+      "mane_base": "ENST00000301336",
+      "loeuf": 1.6644,
+      "oe_lof": 1.324,
+      "pli": 6.5418e-23,
+      "obs_lof": 53,
+      "exp_lof": 40.03,
+      "mis_z": -1.349,
       "flags": []
     },
     "SARM1": {
@@ -1128,6 +1324,20 @@
       "mis_z": 3.869,
       "flags": []
     },
+    "SMCR8": {
+      "found": true,
+      "gene_id": "ENSG00000176994",
+      "symbol": "SMCR8",
+      "mane_select": "ENST00000406438.5",
+      "mane_base": "ENST00000406438",
+      "loeuf": 0.719,
+      "oe_lof": 0.5301,
+      "pli": 9.8892e-05,
+      "obs_lof": 30,
+      "exp_lof": 56.59,
+      "mis_z": -0.514,
+      "flags": []
+    },
     "SOD1": {
       "found": true,
       "gene_id": "ENSG00000142168",
@@ -1212,6 +1422,62 @@
       "mis_z": 3.299,
       "flags": []
     },
+    "TGFB2": {
+      "found": true,
+      "gene_id": "ENSG00000092969",
+      "symbol": "TGFB2",
+      "mane_select": "ENST00000366930.9",
+      "mane_base": "ENST00000366930",
+      "loeuf": 0.4836,
+      "oe_lof": 0.3042,
+      "pli": 0.9912,
+      "obs_lof": 13,
+      "exp_lof": 42.74,
+      "mis_z": 2.39,
+      "flags": []
+    },
+    "TGFBR3": {
+      "found": true,
+      "gene_id": "ENSG00000069702",
+      "symbol": "TGFBR3",
+      "mane_select": "ENST00000212355.9",
+      "mane_base": "ENST00000212355",
+      "loeuf": 0.6692,
+      "oe_lof": 0.5234,
+      "pli": 1.787e-06,
+      "obs_lof": 46,
+      "exp_lof": 87.89,
+      "mis_z": 2.325,
+      "flags": []
+    },
+    "TIA1": {
+      "found": true,
+      "gene_id": "ENSG00000116001",
+      "symbol": "TIA1",
+      "mane_select": "ENST00000433529.7",
+      "mane_base": "ENST00000433529",
+      "loeuf": 0.4948,
+      "oe_lof": 0.3493,
+      "pli": 0.9818,
+      "obs_lof": 23,
+      "exp_lof": 65.85,
+      "mis_z": 2.085,
+      "flags": []
+    },
+    "TMEM175": {
+      "found": true,
+      "gene_id": "ENSG00000127419",
+      "symbol": "TMEM175",
+      "mane_select": "ENST00000264771.9",
+      "mane_base": "ENST00000264771",
+      "loeuf": 1.302,
+      "oe_lof": 0.9859,
+      "pli": 1.065e-12,
+      "obs_lof": 36,
+      "exp_lof": 36.51,
+      "mis_z": -0.198,
+      "flags": []
+    },
     "TOP1": {
       "found": true,
       "gene_id": "ENSG00000198900",
@@ -1238,6 +1504,20 @@
       "obs_lof": 61,
       "exp_lof": 69.22,
       "mis_z": -1.132,
+      "flags": []
+    },
+    "TREM2": {
+      "found": true,
+      "gene_id": "ENSG00000095970",
+      "symbol": "TREM2",
+      "mane_select": "ENST00000373113.8",
+      "mane_base": "ENST00000373113",
+      "loeuf": 1.268,
+      "oe_lof": 0.8726,
+      "pli": 7.9451e-07,
+      "obs_lof": 20,
+      "exp_lof": 22.92,
+      "mis_z": 0.552,
       "flags": []
     },
     "TYK2": {

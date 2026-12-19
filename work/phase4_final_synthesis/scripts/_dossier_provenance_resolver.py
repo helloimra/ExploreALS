@@ -1,4 +1,4 @@
-"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 61 ExploreALS candidates (220 evidence rows)."""
+"""FAIR + W3C PROV provenance & 4-level Evidence Design Tier resolver for all 62 ExploreALS candidates (222 evidence rows)."""
 from __future__ import annotations
 
 import re
@@ -47,6 +47,8 @@ DS_LABELS: dict[str, tuple[str, list[str]]] = {
     "DS_PDB_KCNMA1": ("RCSB PDB KCNMA1 Cryo-EM (PDB 9JO3)", ["PMID:39947888"]),
     "DS_PDB_ACTL6B_BAF": ("AlphaFold DB v6 ACTL6B (O94805) / Paralog PDB 9UXC", ["PMID:41657245"]),
     "DS_PDB_INSR_IRA": ("RCSB Cryo-EM INSR-A + IGF-2 (PDB 8VJB)", ["PMID:38521788"]),
+    "DS_PDB_TMEM175_LYPAP": ("RCSB Cryo-EM TMEM175 Open/Closed (PDB 7UNL, PDB 7UNM) & AF-Q9BSA9-F1", ["PMID:35608336", "PMID:35750034"]),
+    "DS_PDB_DEC2026_IMMUNE": ("RCSB PDB Dec 2026 Immune Structures (PDB 23QZ, PDB 32SR, PDB 47NH)", []),
     "DS_ZENODO_17467446": ("Zenodo 17467446 Brain 3D Hi-C Loops", ["DOI:10.5281/zenodo.17467446"]),
     "DS_ZENODO_22701437": ("Zenodo 22701437 C9orf72 R-Loop DRIP-seq", ["DOI:10.5281/zenodo.22701437"]),
     "DS_PXD043641_KONIG": ("Konig et al. 2026 Cas9 CRISPRko / Proteomics", ["PMID:41832177", "PXD043641"]),

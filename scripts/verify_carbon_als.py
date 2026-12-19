@@ -350,6 +350,7 @@ def verify_citations_blob(txt: str, label: str, cite_lock: dict) -> list[str]:
     pmids_ok = cite_lock.get("pmids", {})
     ncts_ok = cite_lock.get("ncts", {})
     dois_ok = cite_lock.get("dois", {})
+    dois_ok_ci = {str(k).lower(): v for k, v in dois_ok.items()}
     for m in sorted(set(re.findall(r"PMID:(\d{5,9})", txt))):
         tok = f"PMID:{m}"
         if tok in banned:
@@ -365,10 +366,12 @@ def verify_citations_blob(txt: str, label: str, cite_lock: dict) -> list[str]:
         clean_d = raw_doi.rstrip(".,:)]'\"\\")
         if len(clean_d) <= 8 or clean_d.endswith("/"):
             continue
-        if clean_d in banned:
+        if clean_d in banned or clean_d.lower() in {b.lower() for b in banned}:
             errs.append(f"CITATION LOCK VIOLATION in {label}: banned/mismatched DOI {clean_d}")
-        elif clean_d not in dois_ok or not dois_ok[clean_d].get("title"):
-            errs.append(f"CITATION LOCK VIOLATION in {label}: unverified DOI {clean_d} absent from schemas/verified_citations_lock.json")
+        else:
+            drec = dois_ok.get(clean_d) or dois_ok_ci.get(clean_d.lower())
+            if not drec or not drec.get("title"):
+                errs.append(f"CITATION LOCK VIOLATION in {label}: unverified DOI {clean_d} absent from schemas/verified_citations_lock.json")
     return errs
 
 
@@ -821,7 +824,7 @@ def verify_all(
             lid, lgd = lc["living_id"], lc["gene_or_drug"].strip()
             if BARE_MAJIQ_FDR_RE.search(" ".join(lc.values())):
                 errors.append(f"{lid}: living_evidence_candidates.csv uses bare unquoted MAJIQ FDR= after deltaPSI=")
-            if not re.fullmatch(r"L0[1-9]", lid):
+            if not re.fullmatch(r"L(?:0[1-9]|[1-9]\d)", lid):
                 errors.append(f"living_evidence_candidates.csv invalid living_id '{lid}'")
             if ";" in lgd or "/" in lgd or not lgd:
                 errors.append(f"{lid}: non-atomic gene_or_drug '{lgd}'")
@@ -976,7 +979,7 @@ def run_selftest(mode: str = "full") -> None:
     assert any("Cannot DROP an UNPROVEN_UNTESTED" in e for e in errs_p4_epi), "Phase 4 self-test failed to block UNPROVEN DROP!"
     assert re.search(r"\((EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\)", "bad (EALS-053 / EALS-053) token"), "Self-test duplicate EALS regex failed!"
     assert SITE_BAD_PDB_RE.search("PDB NADS") and not SITE_BAD_PDB_RE.search("PDB 6OFB"), "Self-test bad PDB regex failed!"
-    assert STALE_RANK_DENOM_RE.search("#17/59") and not STALE_RANK_DENOM_RE.search("#17/61"), "Self-test stale rank regex failed!"
+    assert STALE_RANK_DENOM_RE.search("#17/61") and not STALE_RANK_DENOM_RE.search("#17/62"), "Self-test stale rank regex failed!"
     assert BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, FDR=6.85e-20") and not BARE_MAJIQ_FDR_RE.search("deltaPSI=+0.4255, source MAJIQ 'FDR'=6.85e-20"), "Self-test MAJIQ FDR regex failed!"
     fk_ds = {"DS_CRYPTIC", "DS_BRYCE_APA"}
     assert not verify_analysis_run_datasets_fk(

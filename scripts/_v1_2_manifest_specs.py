@@ -149,6 +149,18 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "CC0 1.0 Public Domain",
         "Experimental 3.60 A cryo-EM structure of human short neuronal insulin receptor INSR-A (UniProt P06213-2, -Exon 11, chains A/B auth 1..907, 816 resolved CAs, +27 signal-peptide offset mapping preproreceptor Ser494 to auth SER467) symmetrically bound to four IGF-2 chains C/D/E/F (Site-1 chains D/F 10-13 contacts <=4.0 A; PMID:38521788)",
     ),
+    "DS_PDB_TMEM175_LYPAP": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/7UNL.cif ; https://files.rcsb.org/download/7UNM.cif ; https://alphafold.ebi.ac.uk/files/AF-Q9BSA9-F1-model_v6.cif",
+        "CC0 1.0 Public Domain / CC BY 4.0",
+        "Experimental cryo-EM homodimers of human lysosomal ion channel TMEM175 (LyPAP) in open (PDB 7UNL, 2.45 A, ILE46 CA-CA 10.80 A, ILE271 10.65 A) and closed (PDB 7UNM, 2.61 A, ILE46 10.30 A, ILE271 9.76 A; Oh et al. eLife 2022 PMID:35608336) states paired with full-length AlphaFold DB v6 AF-Q9BSA9-F1 (UniProt Q9BSA9, 504 aa, mean pLDDT 81.73, Met393 pLDDT 95.19; Hu et al. Cell 2022 PMID:35750034)",
+    ),
+    "DS_PDB_DEC2026_IMMUNE": (
+        "TIER_A_OPEN_REDISTRIBUTABLE",
+        "https://files.rcsb.org/download/23QZ.cif ; https://files.rcsb.org/download/32SR.cif ; https://files.rcsb.org/download/47NH.cif",
+        "CC0 1.0 Public Domain",
+        "Experimental Dec 2026 RCSB PDB immune-signaling structures: human STING1+cGAMP+agonist C92 proton-channel blocker (PDB 23QZ, Banerjee 2026 PMID:42336656), human NLRP3 NACHT+pyridazino-indole inhibitor (PDB 32SR, hERG-discontinued Roche series), and 1.90 A human JAK1 JH1+Zemprocitinib kinase domain (PDB 47NH, vs 6N7A RMSD 0.806 A)",
+    ),
     "DS_NYGC_9REG_QTL": (
         "TIER_A_OPEN_REDISTRIBUTABLE",
         "https://doi.org/10.5281/zenodo.19636656 ; https://doi.org/10.5281/zenodo.20596585 ; https://doi.org/10.5281/zenodo.20596444",

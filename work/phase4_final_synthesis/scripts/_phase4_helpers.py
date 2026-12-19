@@ -1,4 +1,4 @@
-"""Deterministic helpers for Phase 4 unified 61-candidate portfolio & 35-interval cis-regulatory synthesis."""
+"""Deterministic helpers for Phase 4 unified 62-candidate portfolio & 35-interval cis-regulatory synthesis."""
 from __future__ import annotations
 
 import hashlib
@@ -105,6 +105,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L07": "0 ALS Trials (KER-0193 FXS Ph1 Done)",
     "L08": "0 ALS Trials (Roche WO2023104693/WO2023222858A1 & UCL WO2023237638A1)",
     "L09": "0 ALS Trials (UCL WO2023237638A1 U7 Prior Art)",
+    "L10": "0 ALS Trials (0 Clinical Ligands; chr4p16.3 Pre-Coloc Gate)",
 }
 
 WHITESPACE_ORDER: dict[str, int] = {
@@ -133,6 +134,7 @@ WHITESPACE_TIER_BY_PID: dict[str, str] = {
     "L04": "OPEN_WHITESPACE",
     "L05": "OPEN_WHITESPACE",
     "L06": "OPEN_WHITESPACE",
+    "L10": "OPEN_WHITESPACE",
     # Band 2: Preclinical IP or Non-ALS Clinical Precedent (0 ALS clinical trials on target)
     "C007": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
     "C014": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",

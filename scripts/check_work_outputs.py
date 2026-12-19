@@ -112,6 +112,11 @@ def _scan_recursive_invariants(obj: Any, rel: str, errors: list[str], path: str 
                 qv = float(obj[qk])
                 if qv < -1e-12 or qv > 1.0 + 1e-12 or (p_val is not None and qv < p_val - 1e-12):
                     errors.append(f"BH_FDR_LESS_THAN_P: {rel}@{path} ({qk}={qv} < p={p_val})")
+            if any(mk in obj and isinstance(obj.get(mk), (int, float)) for mk in ("raw_min_p_in_window", "locus_min_p", "window_min_p")):
+                errors.append(
+                    f"POST_SELECTION_GWAS_BH_FDR: {rel}@{path} pairs post-selection window min-p with BH-FDR {q_keys} "
+                    f"(use within-window Bonferroni p_bonf_window_variants only; never apply cross-gene BH-FDR to locus min-p)"
+                )
         # Permutation floor guard: p must NEVER fall below exact achievable floor p_min (catches asymmetric |diff| 2v3 bugs!)
         perm_p_k = next(
             (pk for pk in ("exact_replicate_perm_p", "exact_perm_p", "perm_p") if isinstance(obj.get(pk), (int, float)) and not isinstance(obj.get(pk), bool)),
@@ -255,7 +260,7 @@ def _audit_phase6_scripts(
     )
     p8_plus_scripts: list[Path] = []
     _reg_csv_headers: dict[str, set[str]] = {}
-    for _reg_fname in ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv"):
+    for _reg_fname in ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv", "cohort_overlap_map.csv"):
         _reg_fp = root / "registries" / _reg_fname
         if _reg_fp.is_file():
             try:
@@ -300,6 +305,7 @@ def _audit_phase6_scripts(
         is_p15_script = bool(re.match(r"^phase(?:1[5-9]|[2-9]\d)_", phase_name))
         is_p19_script = bool(re.match(r"^phase(?:19|[2-9]\d)_", phase_name))
         is_p20_script = bool(re.match(r"^phase[2-9]\d_", phase_name))
+        is_p25_script = bool(re.match(r"^phase(?:2[5-9]|[3-9]\d)[a-z]?_", phase_name))
         is_p19_w3_script = is_p20_script or (
             is_p19_script and bool(re.match(r"^(?:0[3-9]|[1-9]\d|wave[3-9]|cp[3-9]|release)", sfp.name.lower()))
         )
@@ -353,6 +359,15 @@ def _audit_phase6_scripts(
                 )
 
         if is_p10_script and not sfp.name.startswith("_pass2_"):
+            _seen_ballot_cmp_pos: set[tuple[int, int]] = set()
+
+            def _check_ballot_cmp_once(cmp_node: ast.Compare, ctx_label: str) -> None:
+                pos = (cmp_node.lineno, cmp_node.col_offset)
+                if pos in _seen_ballot_cmp_pos:
+                    return
+                _seen_ballot_cmp_pos.add(pos)
+                _check_ballot_hardcoded_cmp(cmp_node, ctx_label)
+
             for fn in ast.walk(tree):
                 if isinstance(fn, ast.FunctionDef):
                     fn_low = fn.name.lower()
@@ -361,13 +376,89 @@ def _audit_phase6_scripts(
                     ):
                         for sub in ast.walk(fn):
                             if isinstance(sub, ast.Compare):
-                                _check_ballot_hardcoded_cmp(sub, fn.name)
+                                _check_ballot_cmp_once(sub, fn.name)
                 elif isinstance(fn, ast.Assign):
                     t_names_b = [t.id.lower() for t in fn.targets if isinstance(t, ast.Name)]
                     if any(any(tok in tn for tok in ("ballot", "gate_checks", "triage_gates")) for tn in t_names_b) and isinstance(fn.value, ast.Dict):
                         for sub in ast.walk(fn.value):
                             if isinstance(sub, ast.Compare):
-                                _check_ballot_hardcoded_cmp(sub, t_names_b[0])
+                                _check_ballot_cmp_once(sub, t_names_b[0])
+
+            # Phase 25+ Wave 4 upgrade: also inspect evaluate_candidate_ballot_row(...) call kwargs and
+            # local assignments/conditional branches feeding those kwarg variables inside main() or any non-test scope.
+            if is_p25_script:
+                def _is_eval_ballot_call(n: ast.AST) -> bool:
+                    if not isinstance(n, ast.Call):
+                        return False
+                    if isinstance(n.func, ast.Name) and n.func.id == "evaluate_candidate_ballot_row":
+                        return True
+                    if isinstance(n.func, ast.Attribute) and n.func.attr == "evaluate_candidate_ballot_row":
+                        return True
+                    return False
+
+                def _assigned_names(stmt_nodes: list[ast.stmt]) -> set[str]:
+                    out_n: set[str] = set()
+                    for st in stmt_nodes:
+                        for sub_st in ast.walk(st):
+                            if isinstance(sub_st, ast.Assign):
+                                for tgt in sub_st.targets:
+                                    if isinstance(tgt, ast.Name):
+                                        out_n.add(tgt.id)
+                            elif isinstance(sub_st, ast.AnnAssign) and isinstance(sub_st.target, ast.Name):
+                                out_n.add(sub_st.target.id)
+                    return out_n
+
+                scopes_25: list[tuple[str, ast.AST]] = []
+                for top_n in tree.body:
+                    if isinstance(top_n, ast.FunctionDef):
+                        if not any(tok in top_n.name.lower() for tok in ("self_test", "synthetic", "test_")):
+                            scopes_25.append((top_n.name, top_n))
+                scopes_25.append(("<module>", tree))
+
+                for scope_lbl, scope_node in scopes_25:
+                    if scope_node is tree:
+                        scope_nodes = [n for n in tree.body if not isinstance(n, ast.FunctionDef)]
+                        all_sub_nodes = [sub for top_s in scope_nodes for sub in ast.walk(top_s)]
+                    else:
+                        all_sub_nodes = list(ast.walk(scope_node))
+                    eval_calls = [n for n in all_sub_nodes if _is_eval_ballot_call(n)]
+                    if not eval_calls:
+                        continue
+                    kw_vars: set[str] = set()
+                    for ec in eval_calls:
+                        assert isinstance(ec, ast.Call)
+                        for arg_e in ec.args:
+                            for sub in ast.walk(arg_e):
+                                if isinstance(sub, ast.Compare):
+                                    _check_ballot_cmp_once(sub, f"{scope_lbl}:evaluate_candidate_ballot_row")
+                        for kw in ec.keywords:
+                            for sub in ast.walk(kw.value):
+                                if isinstance(sub, ast.Compare):
+                                    _check_ballot_cmp_once(sub, f"{scope_lbl}:evaluate_candidate_ballot_row({kw.arg}=...)")
+                            if kw.arg != "candidate":
+                                for sub in ast.walk(kw.value):
+                                    if isinstance(sub, ast.Name) and sub.id.lower() not in ballot_cand_vars:
+                                        kw_vars.add(sub.id)
+                    if kw_vars:
+                        for sub_n in all_sub_nodes:
+                            if isinstance(sub_n, ast.Assign):
+                                tgts = [t.id for t in sub_n.targets if isinstance(t, ast.Name) and t.id in kw_vars]
+                                if tgts:
+                                    for cmp_n in ast.walk(sub_n.value):
+                                        if isinstance(cmp_n, ast.Compare):
+                                            _check_ballot_cmp_once(cmp_n, f"{scope_lbl}:ballot_arg({tgts[0]})")
+                            elif isinstance(sub_n, ast.AnnAssign) and isinstance(sub_n.target, ast.Name) and sub_n.target.id in kw_vars and sub_n.value is not None:
+                                for cmp_n in ast.walk(sub_n.value):
+                                    if isinstance(cmp_n, ast.Compare):
+                                        _check_ballot_cmp_once(cmp_n, f"{scope_lbl}:ballot_arg({sub_n.target.id})")
+                            elif isinstance(sub_n, ast.If):
+                                has_eval_inside = any(_is_eval_ballot_call(ch) for ch in ast.walk(sub_n))
+                                if not has_eval_inside:
+                                    hit_vars = kw_vars & _assigned_names(sub_n.body + sub_n.orelse)
+                                    if hit_vars:
+                                        for cmp_n in ast.walk(sub_n.test):
+                                            if isinstance(cmp_n, ast.Compare):
+                                                _check_ballot_cmp_once(cmp_n, f"{scope_lbl}:ballot_arg_branch({sorted(hit_vars)[0]})")
 
         if is_p12_synth_script:
             _synth_hardstat_re = re.compile(
@@ -912,7 +1003,7 @@ def _audit_phase6_scripts(
                     )
                 )
                 if is_p19_w1_plus_script and not sfp.name.startswith("_pass2_"):
-                    _reg_fnames = ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv")
+                    _reg_fnames = ("phase4_unified_portfolio.csv", "subnode_dissection.csv", "clinical_trials_ledger.csv", "cohort_overlap_map.csv")
                     _supp_xlsx_re = re.compile(
                         r"(?:moesm|supplement|supp[_-]?tab|tables?[_-]?s\d|_esm\.xlsx|mmc\d+\.xlsx|source[_-]?data)",
                         re.I,
@@ -1363,6 +1454,54 @@ def _audit_phase6_scripts(
                                 f"BLIND_ENSEMBL_ALLELES_INDEX1: {rel_s}:L{node.lineno} indexes {val_expr}[1] without "
                                 "GWAS/QTL effect_allele/other_allele resolution (use carbon_als.finemapping.resolve_biallelic_variant_from_sumstats)"
                             )
+        # Phase 25+ Wave-1 Retrospective AST Gates:
+        #   (a) HARDCODED_RETRACTION_FALSE_LITERAL: forbids literal `"has_retraction_notice": False` (derive from PubMed XML).
+        #   (b) NAIVE_GENOTYPE_SUBSTRING_MATCH: forbids bare `"c9orf72" in s` / `"sod1" in s` without negation handling.
+        is_p25_plus = bool(re.match(r"^phase(?:2[5-9]|[3-9]\d)[a-z]?_", pdir_name))
+        if is_p25_plus and not sfp.name.startswith("_pass2_"):
+            has_neg_geno_guard = any(
+                tok in src_txt
+                for tok in (
+                    "parse_nygc_reported_mutation_genotype",
+                    "parse_nygc_genotype_strict",
+                    '"negative" in',
+                    "'negative' in",
+                    "not detected",
+                )
+            )
+            for _ts25 in tree.body:
+                if isinstance(_ts25, ast.FunctionDef) and any(
+                    tok in _ts25.name.lower() for tok in ("self_test", "synthetic", "test_")
+                ):
+                    continue
+                for _n25 in ast.walk(_ts25):
+                    if isinstance(_n25, ast.Dict):
+                        for _dk, _dv in zip(_n25.keys, _n25.values):
+                            if (
+                                isinstance(_dk, ast.Constant)
+                                and _dk.value == "has_retraction_notice"
+                                and isinstance(_dv, ast.Constant)
+                                and _dv.value is False
+                            ):
+                                errors.append(
+                                    f"HARDCODED_RETRACTION_FALSE_LITERAL: {rel_s}:L{_dv.lineno} hardcodes "
+                                    f"'has_retraction_notice': False (derive retraction status programmatically from PubMed XML)"
+                                )
+                    elif (
+                        not has_neg_geno_guard
+                        and isinstance(_n25, ast.Compare)
+                        and len(_n25.ops) == 1
+                        and isinstance(_n25.ops[0], ast.In)
+                        and isinstance(_n25.left, ast.Constant)
+                        and isinstance(_n25.left.value, str)
+                        and _n25.left.value.lower() in {"c9orf72", "sod1"}
+                    ):
+                        _rhs_s = ast.unparse(_n25.comparators[0]).lower() if hasattr(ast, "unparse") else ""
+                        if any(tok in _rhs_s for tok in ("mut", "geno", "reported")):
+                            errors.append(
+                                f"NAIVE_GENOTYPE_SUBSTRING_MATCH: {rel_s}:L{_n25.lineno} checks {_n25.left.value!r} in {_rhs_s} "
+                                "without negation-aware clause parsing (use carbon_als.loaders.parse_nygc_reported_mutation_genotype)"
+                            )
     return len(p6_scripts) + len(p7_scripts) + len(p8_plus_scripts)
 
 
@@ -1657,6 +1796,14 @@ def _audit_phase6_output_contracts(
                             f"APPROXIMATE_FOLD_RANGE_IN_PROSE: {rel}@{spath} hardcodes approximate fold multiplier "
                             f"{_m_afold.group(0)!r} (compute exact ratio dynamically from leaf tables)"
                         )
+            is_p25_str = bool(re.match(r"^phase(?:2[5-9]|[3-9]\d)[a-z]?_", phase_name))
+            if is_p25_str and not any(tok in spath.lower() for tok in ("self_test", "synthetic", "self_check", "calibration_gate")):
+                _m_pseudo = re.search(r"\b[A-Z][A-Z0-9_]{69,}\b", val)
+                if _m_pseudo:
+                    errors.append(
+                        f"OVERLONG_PSEUDO_ENUM_IN_WORK_JSON: {rel}@{spath} contains {len(_m_pseudo.group(0))}-char "
+                        f"screaming-snake-case pseudo-enum {_m_pseudo.group(0)[:50]!r}... (use a concise governed enum + plain-English rationale)"
+                    )
             if is_p9 and prose_none_stat_re.search(val):
                 errors.append(
                     f"PROSE_NONE_INTERPOLATION_LEAK: {rel}@{spath}={val[:80]!r} "
@@ -3598,6 +3745,181 @@ def _audit_phase6_output_contracts(
                                     f"{_missing_inline_19[:8]} absent from citations_verified "
                                     f"(resolve and include every inline PMID in citations_verified for bidirectional parity)"
                                 )
+
+                    # Phase 25+ Wave-2, Wave-3 & Wave-4 Retrospective JSON Gates:
+                    #   Wave-2 (all Phase 25+):
+                    #     (a) BELOW_FLOOR_CPM_RATIO: disallow non-null *_cpm_ratio when all sibling *_cpm values are < 1.0 CPM.
+                    #     (b) UNGROUNDED_AD_HOC_LIABILITY_SCORE: block toy 0-100 / *_liability_score blocks lacking canonical 5-dim provenance.
+                    #   Wave-3:
+                    #     (c) PROSE_NULL_FALLBACK_LEAK (all Phase 25+): catch literal P=null / p=null / beta=null / (null) dict-key misses in prose.
+                    #     (d) CITATION_MISSING_PUB_TYPES (Phase 25 Wave 3+ / Phase 26+): require non-empty pub_types on PMID citations_verified entries.
+                    #     (e) UNLABELED_PREPRINT_DOI (Phase 25 Wave 3+ / Phase 26+): require explicit preprint_status / UNREFEREED_PREPRINT on preprint DOI dicts.
+                    #   Wave-4 (Phase 25 Wave 4+ / Phase 26+):
+                    #     (f) SYNTHESIS_PROSE_PMID_MISSING_FROM_CV: verify every PubMed/PMID cited in synthesis/ballot prose exists in citations_verified (excluding explicitly reconciled errata/deleted UIDs).
+                    #     (g) CONFERENCE_ABSTRACT_MISLABELED_JOURNAL_ARTICLE: block AAIC/CONFERENCE_ABSTRACT_ONLY entries mislabeled as Journal Article without Conference/Abstract tag.
+                    is_p25_plus = bool(re.match(r"^phase(?:2[5-9]|[3-9]\d)_", phase_name))
+                    is_p25_w3_plus = is_p25_plus and (
+                        not phase_name.startswith("phase25_")
+                        or not fp.name.lower().startswith(("wave0_", "wave1_", "wave2_"))
+                    )
+                    is_p25_w4_plus = is_p25_plus and (
+                        not phase_name.startswith("phase25_")
+                        or not fp.name.lower().startswith(("wave0_", "wave1_", "wave2_", "wave3_"))
+                    )
+                    if is_p25_plus:
+                        _prose_null_re = re.compile(
+                            r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr|l2fc)\s*=\s*null\b|\(\s*null\s*\)",
+                            re.I,
+                        )
+                        _preprint_doi_re = re.compile(r"^10\.(?:1101|64898|21203/rs\.3)\S*", re.I)
+                        _conf_abs_doi_re = re.compile(r"^10\.1002/alz\d+_", re.I)
+
+                        if is_p25_w3_plus and isinstance(cits, dict):
+                            for ck, cv in cits.items():
+                                if isinstance(cv, dict) and (str(ck).startswith(("PMID_", "PubMed_")) or str(cv.get("pmid") or cv.get("pmid_live_verified") or "").strip()):
+                                    pts = cv.get("pub_types")
+                                    if not isinstance(pts, list) or not any(str(x or "").strip() for x in pts):
+                                        errors.append(
+                                            f"CITATION_MISSING_PUB_TYPES: {rel}@citations_verified.{ck} missing non-empty pub_types list "
+                                            f"(preserve PubMed PublicationTypeList to distinguish conference abstracts & reviews)"
+                                        )
+                                    elif is_p25_w4_plus:
+                                        _doi_cv = str(cv.get("doi") or "").strip()
+                                        _is_conf_cv = bool(_conf_abs_doi_re.match(_doi_cv)) or (
+                                            str(cv.get("doc_class_3tier") or "").strip() == "CONFERENCE_ABSTRACT_ONLY"
+                                        )
+                                        if _is_conf_cv:
+                                            _pts_low = [str(x or "").strip().lower() for x in pts if str(x or "").strip()]
+                                            if ("journal article" in _pts_low) and not any(
+                                                ("abstract" in p or "conference" in p or "meeting" in p) for p in _pts_low
+                                            ):
+                                                errors.append(
+                                                    f"CONFERENCE_ABSTRACT_MISLABELED_JOURNAL_ARTICLE: {rel}@citations_verified.{ck} "
+                                                    f"has conference-abstract DOI/class ({_doi_cv or cv.get('doc_class_3tier')}) "
+                                                    f"but pub_types={pts!r} labels it 'Journal Article' without Conference/Abstract tag"
+                                                )
+
+                        if is_p25_w4_plus and isinstance(cits, dict) and any(
+                            tok in fp.name.lower() for tok in ("synthesis", "ballot")
+                        ):
+                            _cv_pmids_25: set[str] = set()
+                            for ck, cv in cits.items():
+                                _m_ck = re.match(r"^(?:PMID|PubMed)_(\d{6,9})$", str(ck))
+                                if _m_ck:
+                                    _cv_pmids_25.add(_m_ck.group(1))
+                                if isinstance(cv, dict):
+                                    for _pk in ("pmid", "pmid_live_verified"):
+                                        _pv = str(cv.get(_pk) or "").strip()
+                                        if _pv.isdigit():
+                                            _cv_pmids_25.add(_pv)
+                            _reconciled_non_cv_25: set[str] = set()
+                            _reconcile_keys_25 = frozenset({
+                                "erratum_pmid",
+                                "pending_wave5_lock_erratum_pmids",
+                                "deleted_or_unreleased_ncbi_pmids",
+                                "reconciled_non_indexed_pmids",
+                                "phase25_deleted_or_unreleased_ncbi_uid_reconciled",
+                                "reconciled_deleted_or_unreleased_pmids",
+                            })
+
+                            def _collect_reconciled_25(nd: Any) -> None:
+                                if isinstance(nd, dict):
+                                    for rk, rv in nd.items():
+                                        if rk in _reconcile_keys_25:
+                                            _reconciled_non_cv_25.update(re.findall(r"\b(\d{6,9})\b", json.dumps(rv)))
+                                        elif isinstance(rv, (dict, list)):
+                                            _collect_reconciled_25(rv)
+                                elif isinstance(nd, list):
+                                    for item in nd:
+                                        if isinstance(item, (dict, list)):
+                                            _collect_reconciled_25(item)
+
+                            _collect_reconciled_25(data)
+                            _body_25 = {
+                                _bk: _bv
+                                for _bk, _bv in data.items()
+                                if _bk not in ("citations_verified", "calibration_gate", "_meta")
+                            }
+                            _prose_pmids_25 = set(
+                                re.findall(r"\b(?:PubMed\s+|PMID:?\s*)(\d{6,9})\b", json.dumps(_body_25))
+                            )
+                            _missing_prose_25 = sorted(_prose_pmids_25 - _cv_pmids_25 - _reconciled_non_cv_25)
+                            if _missing_prose_25:
+                                errors.append(
+                                    f"SYNTHESIS_PROSE_PMID_MISSING_FROM_CV: {rel} cites PubMed/PMID(s) "
+                                    f"{_missing_prose_25[:8]} in synthesis prose absent from citations_verified "
+                                    f"(extract both pmid and pmid_live_verified via carbon_als.io_guards.extract_verified_pmid)"
+                                )
+
+                        def _walk_p25_w2_guards(node_25: Any, pth_25: str = "") -> None:
+                            pl = pth_25.lower()
+                            if any(tok in pl for tok in ("self_test", "synthetic", "self_check", "calibration_gate", "_meta")):
+                                return
+                            if isinstance(node_25, str):
+                                _m_null = _prose_null_re.search(node_25)
+                                if _m_null:
+                                    errors.append(
+                                        f"PROSE_NULL_FALLBACK_LEAK: {rel}@{pth_25} contains unresolved null fallback token "
+                                        f"{_m_null.group(0)!r} (check dict key spelling / interpolation)"
+                                    )
+                                return
+                            if isinstance(node_25, dict):
+                                ks_25 = set(node_25.keys())
+                                ratio_ks = [
+                                    k for k in ks_25
+                                    if isinstance(k, str) and k.endswith("_cpm_ratio")
+                                    and isinstance(node_25.get(k), (int, float)) and not isinstance(node_25.get(k), bool)
+                                ]
+                                cpm_vals = [
+                                    float(node_25[k]) for k in ks_25
+                                    if isinstance(k, str) and k.endswith("_cpm")
+                                    and isinstance(node_25.get(k), (int, float)) and not isinstance(node_25.get(k), bool)
+                                ]
+                                if ratio_ks and cpm_vals and max(cpm_vals) < 1.0:
+                                    errors.append(
+                                        f"BELOW_FLOOR_CPM_RATIO: {rel}@{pth_25 or '<root>'} emits non-null {ratio_ks} "
+                                        f"with max sibling *_cpm={max(cpm_vals):.3f} < 1.0 CPM floor (emit null instead of dividing noise)"
+                                    )
+                                if is_p25_w3_plus and "citations_verified" not in pl and "study_design_context" not in pl:
+                                    for d_k in ("doi", "preprint_doi", "green_preprint_doi"):
+                                        dv_raw = node_25.get(d_k)
+                                        if isinstance(dv_raw, str) and _preprint_doi_re.match(dv_raw.strip()):
+                                            has_pre_tag = any(
+                                                (isinstance(k2, str) and "preprint_status" in k2.lower() and bool(node_25.get(k2)))
+                                                or (isinstance(v2, str) and "UNREFEREED_PREPRINT" in v2)
+                                                for k2, v2 in node_25.items()
+                                            )
+                                            if not has_pre_tag:
+                                                errors.append(
+                                                    f"UNLABELED_PREPRINT_DOI: {rel}@{pth_25}.{d_k}={dv_raw!r} lacks explicit "
+                                                    f"preprint_status / UNREFEREED_PREPRINT marker"
+                                                )
+                                if "status_digest" not in pl and "ballot" not in pl:
+                                    _canon_liab = {
+                                        "dimensions", "rubric_version", "dim1_genetic_constraint",
+                                        "scored_dimensions", "liability_rubric_mode", "ballot_rubric_mode",
+                                    }
+                                    for kk, vv in node_25.items():
+                                        if (
+                                            isinstance(kk, str)
+                                            and ("liability_score" in kk or kk.endswith("_score_0_100"))
+                                            and isinstance(vv, (int, float)) and not isinstance(vv, bool)
+                                            and not (_canon_liab & ks_25)
+                                        ):
+                                            errors.append(
+                                                f"UNGROUNDED_AD_HOC_LIABILITY_SCORE: {rel}@{pth_25}.{kk}={vv} "
+                                                f"lacks canonical score_gene_liability_5dim provenance keys "
+                                                f"(use symmetric raw dimensions or score_gene_liability_5dim)"
+                                            )
+                                for kk, vv in node_25.items():
+                                    if isinstance(vv, (dict, list, str)):
+                                        _walk_p25_w2_guards(vv, f"{pth_25}.{kk}" if pth_25 else str(kk))
+                            elif isinstance(node_25, list):
+                                for ii, vv in enumerate(node_25):
+                                    if isinstance(vv, (dict, list, str)):
+                                        _walk_p25_w2_guards(vv, f"{pth_25}[{ii}]")
+
+                        _walk_p25_w2_guards(data)
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True

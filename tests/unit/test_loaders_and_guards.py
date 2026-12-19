@@ -867,6 +867,171 @@ class TestGeneLiabilityAndBallot(unittest.TestCase):
         self.assertEqual(spl["rubric_mode"], "SPLICE_BLOCK_OR_MODULATION_RUBRIC")
         self.assertTrue(spl["eligible"])
 
+    def test_nygc_negation_aware_genotype_parser_and_primary_chrom_filter(self) -> None:
+        import pandas as pd
+        from carbon_als.loaders import (
+            filter_primary_assembly_chromosomes,
+            parse_nygc_reported_mutation_genotype,
+        )
+
+        self.assertEqual(parse_nygc_reported_mutation_genotype("Negative for C9orf72 Repeat Expansion"), "Non_C9_SOD1")
+        self.assertEqual(parse_nygc_reported_mutation_genotype("Negative for C9orf72 Repeat Expansion, Negative for SOD1"), "Non_C9_SOD1")
+        self.assertEqual(parse_nygc_reported_mutation_genotype("Negative for C9orf72 Repeat Expansion, Positive for SOD1 (A4V)"), "SOD1")
+        self.assertEqual(parse_nygc_reported_mutation_genotype("Positive for C9orf72 Repeat Expansion, Negative for SOD1"), "C9orf72")
+        self.assertEqual(parse_nygc_reported_mutation_genotype("Unknown"), "Non_C9_SOD1")
+        self.assertEqual(parse_nygc_reported_mutation_genotype(None), "Non_C9_SOD1")
+
+        df_gc = pd.DataFrame(
+            {
+                "Gene stable ID": ["ENSG_ALT", "ENSG_PRIM6", "ENSG_X", "ENSG_M"],
+                "Gene name": ["AIF1", "AIF1", "UBQLN2", "MT-CO1"],
+                "Chromosome/scaffold name": ["CHR_HSCHR6_MHC_APD_CTG1", "6", "chrX", "chrM"],
+            }
+        )
+        filt = filter_primary_assembly_chromosomes(df_gc)
+        self.assertEqual(filt["Gene stable ID"].tolist(), ["ENSG_PRIM6", "ENSG_X", "ENSG_M"])
+
+    def test_wave3_corr_mde80_xml_cleaner_and_diann_protein_group_selector(self) -> None:
+        import pandas as pd
+        from carbon_als.io_guards import clean_xml_preserving_inline_tokens, compute_corr_mde_80
+        from carbon_als.loaders.expansion_loaders import select_diann_protein_group_row
+
+        # Exact noncentral-t correlation MDE80 (Essen n=41 -> |r| = 0.4179) & monotonicity
+        r_20 = compute_corr_mde_80(20)
+        r_41 = compute_corr_mde_80(41)
+        r_100 = compute_corr_mde_80(100)
+        self.assertAlmostEqual(r_41, 0.4179, places=3)
+        self.assertGreater(r_20, r_41)
+        self.assertGreater(r_41, r_100)
+        for bad_n in (3, 0, -5, True):
+            with self.assertRaises(ValueError):
+                compute_corr_mde_80(bad_n)  # type: ignore[arg-type]
+
+        # Inline XML cleaner preserves Kd / subscripts while stripping tags & scripts
+        xml_in = "<p>Binding affinity <i>K<sub>d</sub></i> = 12 nM with Ca<sup>2+</sup>.<script>bad()</script></p>"
+        cleaned = clean_xml_preserving_inline_tokens(xml_in)
+        self.assertIn("Kd = 12 nM", cleaned)
+        self.assertIn("Ca2+", cleaned)
+        self.assertNotIn("bad()", cleaned)
+
+        # DIA-NN protein-group selector prefers unique rows, recovers non-first shared tokens, excludes keratins
+        df_pg = pd.DataFrame(
+            [
+                {"Protein.Group": "P07196;P07197;P08670;P12036", "Genes": "NEFH;NEFL;NEFM;VIM", "S1": 100.0},
+                {"Protein.Group": "P12036", "Genes": "NEFH", "S1": 55.0},
+                {"Protein.Group": "P02538;P14136", "Genes": "GFAP;KRT5", "S1": 200.0},
+                {"Protein.Group": "P08670;P14136", "Genes": "GFAP;VIM", "S1": 80.0},
+                {"Protein.Group": "P42658;Q8N608", "Genes": "DPP10;DPP6", "S1": 40.0},
+                {"Protein.Group": "Q8N608", "Genes": "DPP10", "S1": 22.0},
+            ]
+        )
+        r_nefh = select_diann_protein_group_row(df_pg, "NEFH")
+        assert r_nefh is not None
+        self.assertEqual(r_nefh["protein_group"], "P12036")
+        self.assertTrue(r_nefh["is_unique_single_protein_group"])
+
+        r_dpp10 = select_diann_protein_group_row(df_pg, "DPP10")
+        assert r_dpp10 is not None
+        self.assertEqual(r_dpp10["protein_group"], "Q8N608")
+        self.assertTrue(r_dpp10["is_unique_single_protein_group"])
+
+        r_nefl = select_diann_protein_group_row(df_pg, "NEFL")
+        assert r_nefl is not None
+        self.assertEqual(r_nefl["protein_group"], "P07196;P07197;P08670;P12036")
+        self.assertFalse(r_nefl["is_unique_single_protein_group"])
+        self.assertIn("SHARED_DIANN_PROTEIN_GROUP", r_nefl["shared_group_caution"])
+
+        r_gfap = select_diann_protein_group_row(df_pg, "GFAP")
+        assert r_gfap is not None
+        self.assertEqual(r_gfap["protein_group"], "P08670;P14136")
+        self.assertFalse(r_gfap["is_unique_single_protein_group"])
+        self.assertNotIn("KRT5", r_gfap["genes_in_protein_group"])
+
+    def test_wave4_gtex_normalizer_mgi_het_audit_and_extract_pmid(self) -> None:
+        from carbon_als.io_guards import (
+            audit_mgi_alleles_for_lof_rubric,
+            extract_verified_pmid,
+            normalize_gtex_tissue_map,
+            score_gene_liability_5dim,
+        )
+
+        # GTEx normalizer across heterogeneous cache shapes
+        list_gt = [
+            {"tissue": "Heart_Left_Ventricle", "median_tpm": 42.5},
+            {"tissueSiteDetailId": "Liver", "median": 18.0},
+            {"tissue_id": "Brain_Cortex", "tpm": 33.2},
+            {"tissue": "Skin_Sun_Exposed", "median_tpm": 5.0},
+        ]
+        self.assertEqual(normalize_gtex_tissue_map(list_gt)["Heart_Left_Ventricle"], 42.5)
+        self.assertEqual(normalize_gtex_tissue_map({"tissues": list_gt})["Liver"], 18.0)
+        self.assertEqual(normalize_gtex_tissue_map({"median_tpm": {"Lung": 12.1}})["Lung"], 12.1)
+
+        # MGI allele audit separates het-only GoF knock-ins (NLRP3) and flags homozygous em* (STING1) vs null KO (TGFBR3)
+        mgi_rows = [
+            {
+                "modelPhenotypeLabel": "postnatal lethality, complete penetrance",
+                "biologicalModels": [{"id": "MGI:5517789", "allelicComposition": "Nlrp3<tm3.1Hhf>/Nlrp3<+>"}],
+            },
+            {
+                "modelPhenotypeLabel": "decreased interleukin-1 beta secretion",
+                "biologicalModels": [{"id": "MGI:1111111", "allelicComposition": "Nlrp3<tm1>/Nlrp3<tm1>"}],
+            },
+        ]
+        aud_nlrp3 = audit_mgi_alleles_for_lof_rubric(mgi_rows)
+        self.assertTrue(aud_nlrp3["has_het_only_lethal_flag"])
+        self.assertEqual(aud_nlrp3["het_only_lethal_rows"][0]["flag"], "HET_ONLY_LETHAL_VERIFY_LOF_VS_GOF_KNOCKIN")
+        self.assertEqual(aud_nlrp3["filtered_lof_labels"], ["decreased interleukin-1 beta secretion"])
+
+        aud_sting = audit_mgi_alleles_for_lof_rubric([
+            {
+                "modelPhenotypeLabel": "prenatal lethality, complete penetrance",
+                "biologicalModels": [{"id": "MGI:6302787", "allelicComposition": "Sting1<em1Jmin>/Sting1<em1Jmin>"}],
+            }
+        ])
+        self.assertFalse(aud_sting["has_het_only_lethal_flag"])
+        self.assertTrue(aud_sting["has_homozygous_em_lethal_flag"])
+        self.assertEqual(aud_sting["homozygous_em_lethal_rows"][0]["flag"], "HOMOZYGOUS_EM_LETHAL_VERIFY_NULL_VS_GOF_KNOCKIN")
+
+        aud_tgfbr3 = audit_mgi_alleles_for_lof_rubric([
+            {
+                "modelPhenotypeLabel": "lethality throughout fetal growth and development, complete penetrance",
+                "biologicalModels": [{"id": "MGI:7437703", "allelicComposition": "Tgfbr3<tm1.1Jba>/Tgfbr3<tm1.1Jba>"}],
+            }
+        ])
+        self.assertFalse(aud_tgfbr3["has_het_only_lethal_flag"])
+        self.assertFalse(aud_tgfbr3["has_homozygous_em_lethal_flag"])
+        self.assertEqual(len(aud_tgfbr3["filtered_lof_labels"]), 1)
+
+        # score_gene_liability_5dim auto-unwraps nested gnomAD + list-of-dicts GTEx + raw mouse_phenotypes
+        sc = score_gene_liability_5dim(
+            "NLRP3",
+            gnomad_rec={"gnomad_constraint": {"pli": 0.0, "oe_lof_upper": 0.669, "mis_z": 0.1}},
+            gtex_rec=list_gt,
+            ot_rec={"ensembl_id": "ENSG00000162711", "mouse_phenotypes": mgi_rows, "depmap_median_gene_effect": 0.05},
+        )
+        self.assertEqual(sc["dimensions"]["human_genetic_constraint"]["points"], 5)
+        self.assertEqual(sc["dimensions"]["critical_organ_expression"]["points"], 12)
+        self.assertEqual(sc["dimensions"]["critical_organ_expression"]["n_critical_organs_checked"], 3)
+        self.assertEqual(sc["dimensions"]["mammalian_knockout_phenotype"]["points"], 6)
+        self.assertTrue(sc["dimensions"]["mammalian_knockout_phenotype"]["mgi_allele_audit"]["has_het_only_lethal_flag"])
+
+        # Explicit empty critical_organs_tpm stays UNAVAILABLE (e.g., MHC zero-artifact UBD)
+        sc_empty_gt = score_gene_liability_5dim(
+            "UBD",
+            gnomad_rec={"pLI": 0.0, "LOEUF": 2.06},
+            gtex_rec={"ensembl_id": "ENSG00000213886", "critical_organs_tpm": {}},
+            ot_rec=None,
+        )
+        self.assertEqual(sc_empty_gt["dimensions"]["critical_organ_expression"]["tier"], "UNAVAILABLE")
+
+        # extract_verified_pmid handles pmid, pmid_live_verified, PMID: prefix, and rejects non-digits
+        self.assertEqual(extract_verified_pmid({"pmid": "35750034"}), "35750034")
+        self.assertEqual(extract_verified_pmid({"pmid_live_verified": "43183117"}), "43183117")
+        self.assertEqual(extract_verified_pmid({"pmid": "PMID:28193887"}), "28193887")
+        self.assertIsNone(extract_verified_pmid({"pmid": True}))
+        self.assertIsNone(extract_verified_pmid({"pmid": "not_indexed"}))
+        self.assertIsNone(extract_verified_pmid(None))
+
 
 if __name__ == "__main__":
     unittest.main()

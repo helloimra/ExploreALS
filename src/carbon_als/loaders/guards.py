@@ -943,8 +943,55 @@ def check_cross_study_housekeeping_offset(
     return res
 
 
+PRIMARY_ASSEMBLY_CHROMS: frozenset[str] = frozenset({str(i) for i in range(1, 23)} | {"X", "Y", "MT"})
+
+
+def filter_primary_assembly_chromosomes(
+    df: pd.DataFrame,
+    chrom_col: str = "Chromosome/scaffold name",
+) -> pd.DataFrame:
+    """Restrict an Ensembl/GENCODE gene table to primary human chromosomes (1-22, X, Y, MT).
+
+    Prevents chr6 MHC alt-contig / patch ENSG collisions (e.g., AIF1 or MOG mapping to HSCHR6_MHC_*
+    before the canonical primary-assembly ENSG). Accepts bare ('6') or 'chr'-prefixed ('chr6') labels.
+    """
+    if chrom_col not in df.columns:
+        raise KeyError(f"PRIMARY_CHROM_COL_MISSING: {chrom_col!r} not in {list(df.columns)[:12]}")
+    norm = df[chrom_col].astype(str).str.strip().str.removeprefix("chr").str.upper()
+    norm = norm.replace({"M": "MT"})
+    return df.loc[norm.isin(PRIMARY_ASSEMBLY_CHROMS)].copy()
+
+
+def parse_nygc_reported_mutation_genotype(mut_raw: Any) -> str:
+    """Clause-level negation-aware parser for NYGC `Reported Genomic Mutations` strings.
+
+    Returns 'C9orf72', 'SOD1', or 'Non_C9_SOD1'. Prevents naive substring bugs where
+    'Negative for C9orf72 Repeat Expansion' misclassifies sporadic ALS donors as C9orf72.
+    """
+    if mut_raw is None or (isinstance(mut_raw, float) and np.isnan(mut_raw)):
+        return "Non_C9_SOD1"
+    s = str(mut_raw).strip()
+    if not s or s.lower() in {"unknown", "none", "na", "n/a", "nan"}:
+        return "Non_C9_SOD1"
+    clauses = [c.strip().lower() for c in re.split(r"[,;]", s) if c.strip()]
+    has_c9_pos = False
+    has_sod1_pos = False
+    for cl in clauses:
+        is_neg = ("negative" in cl) or ("not detected" in cl) or ("wild" in cl) or ("normal" in cl)
+        if "c9orf72" in cl and "positive" in cl and not is_neg:
+            has_c9_pos = True
+        if "sod1" in cl and "positive" in cl and not is_neg:
+            has_sod1_pos = True
+    if has_c9_pos:
+        return "C9orf72"
+    if has_sod1_pos:
+        return "SOD1"
+    return "Non_C9_SOD1"
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
+    "PRIMARY_ASSEMBLY_CHROMS",
     "assert_1based_exon_coords",
     "assert_binary_covariate_encoded",
     "assert_contrast_pair",
@@ -960,12 +1007,14 @@ __all__ = [
     "check_cross_study_housekeeping_offset",
     "classify_open_license",
     "download_https_structure",
+    "filter_primary_assembly_chromosomes",
     "flag_cross_lineage_soup_and_closed_atac",
     "flag_relative_depth_outliers",
     "is_snrna_pair_cross_lineage_ambient_soup",
     "iter_openpyxl_header_dicts",
     "load_portfolio_gene_symbols",
     "numeric_clean",
+    "parse_nygc_reported_mutation_genotype",
     "read_h5ad_obs_column",
     "read_xlsx_sparse_safe",
     "resolve_col",

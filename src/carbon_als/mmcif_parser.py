@@ -1270,6 +1270,159 @@ def parse_mmcif_struct_conn(
     return out
 
 
+def parse_mmcif_pdb_caveats(cif_path: Path) -> dict[str, Any]:
+    """Parse depositor quality warnings from `_database_PDB_caveat.text` (key-value, multiline `;...;`, or `loop_`).
+
+    Prevents silently reporting exact atomic distances on structures carrying an explicit PDB caveat
+    (e.g., PDB 32SR: 'DENSITY FOR SOME SIDECHAINS; OF LIGAND NOT OVERALL RESOLVED;').
+    """
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    caveats: list[str] = []
+    i = 0
+    while i < n:
+        s = lines[i].strip()
+        if s == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            if "_database_PDB_caveat.text" in cols:
+                t_idx = cols.index("_database_PDB_caveat.text")
+                k = j
+                while k < n:
+                    st = lines[k].strip()
+                    if lines[k].startswith(";"):
+                        k += 1
+                        while k < n and not lines[k].startswith(";"):
+                            k += 1
+                        k += 1
+                        continue
+                    if st.startswith("#") or st == "loop_" or st.startswith("_") or st.startswith("data_"):
+                        break
+                    k += 1
+                toks = _tokenize_cif_block(lines, j, k)
+                width = len(cols)
+                for off in range(0, len(toks) - (len(toks) % width), width):
+                    val = " ".join(toks[off + t_idx].split())
+                    if val and val not in ("?", ".") and val not in caveats:
+                        caveats.append(val)
+                i = k
+                continue
+        elif s.startswith("_database_PDB_caveat.text"):
+            toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(s)]
+            if len(toks) >= 2 and toks[0] == "_database_PDB_caveat.text":
+                val = " ".join(toks[1].split())
+                if val and val not in ("?", ".") and val not in caveats:
+                    caveats.append(val)
+            elif i + 1 < n and lines[i + 1].startswith(";"):
+                buf = [lines[i + 1][1:]]
+                m = i + 2
+                while m < n and not lines[m].startswith(";"):
+                    buf.append(lines[m])
+                    m += 1
+                val = " ".join(x.strip() for x in buf if x.strip())
+                if val and val not in ("?", ".") and val not in caveats:
+                    caveats.append(val)
+                i = m + 1
+                continue
+        i += 1
+    return {
+        "has_caveat": bool(caveats),
+        "n_caveats": len(caveats),
+        "caveats": caveats,
+        "caveat_text": " | ".join(caveats) if caveats else None,
+    }
+
+
+DEFAULT_COFACTOR_IONS = frozenset({"MG", "MN", "ZN", "CA", "FE", "FE2", "CU", "CO", "NI", "K", "NA"})
+
+
+def parse_mmcif_cofactor_ions(
+    cif_path: Path,
+    *,
+    target_ions: set[str] | tuple[str, ...] | frozenset[str] | None = None,
+) -> dict[str, Any]:
+    """Parse actual modeled metal/cofactor ions from `_atom_site` (model 1) directly from coordinates.
+
+    Prevents echoing literature prose about coordinated divalent ions (e.g., claiming Mg2+ is modeled
+    in NLRP3 7ALV when only 8WSM actually contains MG atoms in `_atom_site`).
+    """
+    wanted = {x.upper() for x in target_ions} if target_ions is not None else set(DEFAULT_COFACTOR_IONS)
+    lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = len(lines)
+    records: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    i = 0
+    while i < n:
+        if lines[i].strip() == "loop_":
+            cols: list[str] = []
+            j = i + 1
+            while j < n and lines[j].strip().startswith("_"):
+                cols.append(lines[j].strip())
+                j += 1
+            if cols and cols[0].startswith("_atom_site."):
+                cidx = {c.split(".", 1)[1]: idx for idx, c in enumerate(cols)}
+                g_i = cidx["group_PDB"]
+                comp_i = cidx.get("label_comp_id", cidx.get("auth_comp_id", 0))
+                asym_i = cidx.get("auth_asym_id", cidx.get("label_asym_id", 0))
+                aseq_i = cidx.get("auth_seq_id", cidx.get("label_seq_id"))
+                alt_i = cidx.get("label_alt_id")
+                occ_i = cidx.get("occupancy")
+                model_i = cidx.get("pdbx_PDB_model_num")
+                x_i, y_i, z_i = cidx["Cartn_x"], cidx["Cartn_y"], cidx["Cartn_z"]
+                while j < n:
+                    raw = lines[j].strip()
+                    if not raw or raw.startswith("#") or raw == "loop_" or raw.startswith("_") or raw.startswith("data_"):
+                        break
+                    toks = [_unquote(t) for t in CIF_TOKEN_RE.findall(raw)]
+                    j += 1
+                    if len(toks) < len(cols):
+                        continue
+                    if toks[g_i] != "HETATM":
+                        continue
+                    if model_i is not None and toks[model_i] not in {"1", ".", "?"}:
+                        continue
+                    if alt_i is not None and toks[alt_i] not in {".", "?", "A"}:
+                        continue
+                    comp = toks[comp_i].upper()
+                    if comp not in wanted:
+                        continue
+                    seq_val: int | None = None
+                    if aseq_i is not None and toks[aseq_i] not in {".", "?"}:
+                        try:
+                            seq_val = int(toks[aseq_i])
+                        except ValueError:
+                            seq_val = None
+                    occ_val = 1.0
+                    if occ_i is not None and toks[occ_i] not in {".", "?"}:
+                        try:
+                            occ_val = float(toks[occ_i])
+                        except ValueError:
+                            occ_val = 1.0
+                    counts[comp] = counts.get(comp, 0) + 1
+                    records.append({
+                        "comp_id": comp,
+                        "chain_id": toks[asym_i],
+                        "seq_id": seq_val,
+                        "occupancy": occ_val,
+                        "coord": [round(float(toks[x_i]), 3), round(float(toks[y_i]), 3), round(float(toks[z_i]), 3)],
+                    })
+                i = j
+                continue
+        i += 1
+    ions_present = sorted(counts.keys())
+    return {
+        "ions_present": ions_present,
+        "counts_by_ion": dict(sorted(counts.items())),
+        "has_mg2": "MG" in counts,
+        "has_mn2": "MN" in counts,
+        "has_zn2": "ZN" in counts,
+        "records": records,
+    }
+
+
 def parse_mmcif_waters(cif_path: Path) -> list[AtomRecord]:
     """Extract crystallographic heavy water oxygen records (`HOH`/`WAT`/`DOD`, model 1) from `_atom_site`."""
     lines = cif_path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -1349,6 +1502,7 @@ def analyze_ligand_polar_and_water_contacts(
     borderline_cutoff_a: float = 3.6,
     water_cutoff_a: float = 3.5,
     include_modified: bool = True,
+    ligand_has_oh: bool = True,
 ) -> dict[str, Any]:
     """All-pair heavy-atom ligand contact chemistry analyzer (eliminates argmin polar-contact blind spots).
 
@@ -1356,10 +1510,13 @@ def analyze_ligand_polar_and_water_contacts(
       1. Classical N/O/S polar H-bonds (<= polar_cutoff_a), split into MAINCHAIN vs SIDECHAIN,
          tracking BOTH distinct residue count (`n_polar_nos_residues`) AND polar atom-pair count
          (`n_polar_nos_atom_pairs`) plus per-residue exact polar minimum distance (never carbon distance).
-      2. Dipolar C-F (ligand F <-> protein N/O/S or ligand N/O/S <-> protein F) contacts with exact
+      2. Acceptor-acceptor backbone-carbonyl O ... ligand O proximity (`acceptor_acceptor_oo_proximity`)
+         when `ligand_has_oh=False` (non-OH ligands such as 23QZ A1E5W whose oxygens are pure acceptors,
+         preventing mislabeling backbone carbonyl O ... ligand carbonyl O as a classical H-bond).
+      3. Dipolar C-F (ligand F <-> protein N/O/S or ligand N/O/S <-> protein F) contacts with exact
          `dipolar_cf_min_dist_A` (never closest overall carbon atom distance).
-      3. Borderline N/O/S polar contacts in (polar_cutoff_a, borderline_cutoff_a] (exposing 3.50 A cutoff cliffs).
-      4. Crystallographic bridging HOH/WAT waters within `water_cutoff_a` of both ligand and protein polar atoms.
+      4. Borderline N/O/S polar contacts in (polar_cutoff_a, borderline_cutoff_a] (exposing 3.50 A cutoff cliffs).
+      5. Crystallographic bridging HOH/WAT waters within `water_cutoff_a` of both ligand and protein polar atoms.
     """
     if not lig_atoms:
         return {
@@ -1368,7 +1525,9 @@ def analyze_ligand_polar_and_water_contacts(
             "n_polar_nos_atom_pairs": 0,
             "n_polar_mainchain_only": 0,
             "n_polar_sidechain": 0,
+            "n_acceptor_acceptor_oo_proximity": 0,
             "polar_nos_residues": [],
+            "acceptor_acceptor_oo_proximity": [],
             "dipolar_cf_contacts": [],
             "borderline_polar_nos": [],
             "bridging_waters": [],
@@ -1381,6 +1540,7 @@ def analyze_ligand_polar_and_water_contacts(
 
     contacts: list[dict[str, Any]] = []
     polar_nos_residues: list[dict[str, Any]] = []
+    acceptor_acceptor_oo: list[dict[str, Any]] = []
     dipolar_cf_contacts: list[dict[str, Any]] = []
     borderline_polar_nos: list[dict[str, Any]] = []
     total_polar_pairs = 0
@@ -1396,6 +1556,7 @@ def analyze_ligand_polar_and_water_contacts(
 
         rel_elems = [(a.element.upper() or a.atom_name[:1].upper()) for a in ratoms]
         nos_pairs: list[tuple[float, str, str, bool]] = []
+        oo_pairs: list[tuple[float, str, str]] = []
         cf_pairs: list[tuple[float, str, str]] = []
         border_pairs: list[tuple[float, str, str]] = []
 
@@ -1404,8 +1565,12 @@ def analyze_ligand_polar_and_water_contacts(
                 d_ij = float(dmat[li, ri])
                 if le in ("N", "O", "S") and re_el in ("N", "O", "S"):
                     if d_ij <= polar_cutoff_a:
-                        is_mc = ratoms[ri].atom_name in MAINCHAIN_HEAVY_ATOMS
-                        nos_pairs.append((d_ij, lig_atoms[li].atom_name, ratoms[ri].atom_name, is_mc))
+                        aname = ratoms[ri].atom_name
+                        if (not ligand_has_oh) and le == "O" and re_el == "O" and aname in ("O", "OXT"):
+                            oo_pairs.append((d_ij, lig_atoms[li].atom_name, aname))
+                        else:
+                            is_mc = aname in MAINCHAIN_HEAVY_ATOMS
+                            nos_pairs.append((d_ij, lig_atoms[li].atom_name, aname, is_mc))
                     elif d_ij <= borderline_cutoff_a:
                         border_pairs.append((d_ij, lig_atoms[li].atom_name, ratoms[ri].atom_name))
                 elif (le == "F" and re_el in ("N", "O", "S")) or (re_el == "F" and le in ("N", "O", "S")):
@@ -1419,6 +1584,18 @@ def analyze_ligand_polar_and_water_contacts(
                 "resname": rcomp,
                 "min_heavy_dist_A": round(dmin, 3),
                 "n_polar_nos_pairs": len(nos_pairs),
+            })
+
+        if oo_pairs:
+            oo_pairs.sort(key=lambda t: t[0])
+            acceptor_acceptor_oo.append({
+                "chain": ch,
+                "seq_id": seq,
+                "resname": rcomp,
+                "oo_min_dist_A": round(oo_pairs[0][0], 3),
+                "n_oo_pairs": len(oo_pairs),
+                "interaction_class": "ACCEPTOR_ACCEPTOR_OO_PROXIMITY_NOT_HBOND",
+                "closest_pair": f"{ch}:{rcomp}{seq}.{oo_pairs[0][2]}-{lig_atoms[0].comp_id}.{oo_pairs[0][1]}",
             })
 
         if nos_pairs:
@@ -1439,7 +1616,7 @@ def analyze_ligand_polar_and_water_contacts(
                 "hbond_scope": "SIDECHAIN" if has_sc else "MAINCHAIN",
                 "closest_pair": f"{ch}:{rcomp}{seq}.{nos_pairs[0][2]}-{lig_atoms[0].comp_id}.{nos_pairs[0][1]}",
             })
-        elif border_pairs:
+        elif border_pairs and not oo_pairs:
             border_pairs.sort(key=lambda t: t[0])
             borderline_polar_nos.append({
                 "chain": ch,
@@ -1496,6 +1673,7 @@ def analyze_ligand_polar_and_water_contacts(
 
     contacts.sort(key=lambda r: r["min_heavy_dist_A"])
     polar_nos_residues.sort(key=lambda r: r["polar_min_dist_A"])
+    acceptor_acceptor_oo.sort(key=lambda r: r["oo_min_dist_A"])
     dipolar_cf_contacts.sort(key=lambda r: r["dipolar_cf_min_dist_A"])
     borderline_polar_nos.sort(key=lambda r: r["polar_min_dist_A"])
     return {
@@ -1504,7 +1682,9 @@ def analyze_ligand_polar_and_water_contacts(
         "n_polar_nos_atom_pairs": total_polar_pairs,
         "n_polar_mainchain_only": n_mc_only,
         "n_polar_sidechain": n_sc,
+        "n_acceptor_acceptor_oo_proximity": len(acceptor_acceptor_oo),
         "polar_nos_residues": polar_nos_residues,
+        "acceptor_acceptor_oo_proximity": acceptor_acceptor_oo,
         "dipolar_cf_contacts": dipolar_cf_contacts,
         "borderline_polar_nos": borderline_polar_nos,
         "bridging_waters": bridging_waters,

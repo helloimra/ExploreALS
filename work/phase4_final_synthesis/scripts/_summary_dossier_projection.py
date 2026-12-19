@@ -116,6 +116,7 @@ CAUSAL_MAP: dict[str, str] = {
     "UNCROWDED_BK_EXCITABILITY_AND_TDP43_ALE_VS_PHYSIOLOGICAL_BASELINE_AND_GOF_CEILING": "BK Excitability & TDP-43 Exon-1 ALE vs. Physiological Baseline & GoF Ceiling",
     "TDP43_INFRAME_CRYPTIC_EXON_PROTEIN_COLLAPSE_VS_ACTL6A_SWAP_AND_FTO_PREEMPTION": "TDP-43 69-nt Cryptic Protein Collapse vs. ACTL6A Swap & ASO FTO Preemption",
     "TDP43_NMD_INSRA_TROPHIC_LOSS_VS_LUMBAR_CONTROL_BACKGROUND_AND_IGF1R_BUFFER": "TDP-43 112-nt INSR-A NMD Loss vs. Lumbar Control Background & IGF1R Buffer",
+    "CHR4P16_3_BRAIN_PWAS_AND_TDP43_SKIP_VS_DGKQ_COLOC_AND_LYPAP_WINDOW": "Brain PWAS & TDP-43 Exon Skip vs. DGKQ Coloc & LyPAP pH Window",
 }
 
 INLINE_SWAPS = (
@@ -279,10 +280,11 @@ DN_VERDICT_HEADLINES: dict[str, str] = {
     "L07": "Tier 3 Exploratory Discovery · Pre-Electrophysiology Polarity & Modality Gate (Row #{rk}/{n_port}, 4 hurdles):\n\n- TDP-43 Exon-1 ALE, Cryo-EM Selectivity & Phase 1 Precedent: KCNMA1 (ENSG00000156113, UniProt Q12791-1; 0 ALS trials) shows TDP-43 Exon-1 ALE usage across 4/4 human neuronal cohorts (Bryce-Smith 2025 PMID:41120751, Table S3) and human ALS muscle downregulation (GSE215424 q=0.025). Superposing cryo-EM 6V22/6V35 (PMID:31815672), 9JO3/9JO4 (Park 2025 PMID:39947888; Q12791-1 +65 offset; fluorinated aniline A1L4E), 8GHF cholesterol (PMID:37098056), rabbit 8S3E (PMID:38553946), and 10AD NS1619 (PMID:41591909) places 9JO3/9JO4 in the peripheral cholesterol crevice (0.24-0.45 \u00c5 from 8GHF cholesterol; 5.86-6.15 \u00c5 from KCNMB4 Phe35; CNS MPO 3.496/2.526; smooth-muscle active) and projects 10AD 4.45 \u00c5 from KCNMB4 Glu12 by rigid superposition (0 alpha+beta4+ligand or KCNMB1 PDBs). Oral KER-0193 cleared Phase 1 (EUCT 2024-511468-94-00, n=56 healthy volunteers; selectivity undisclosed).\n- Deprioritized Modalities, Mouse Brenner Polarity & Null Tissue Benchmarks: Pan-neuronal Exon-1 PAS ASOs are deprioritized on constitutive baselines (15.6-54.7% Bryce-Smith; 43.9% Zeng PMID:41120750; 41.4% BA9 and 63.4% SC C1 high-RIN GTEx; Yadav 79.96% non-neuronal KCNMA1 and 90.15% oligodendrocyte KCNMB4 [white-matter bystander caveat]) and bidirectional channelopathy risk (gnomAD v4.1.1 KCNMA1 LOEUF 0.282, KCNMB4 0.374, KCNMB1 1.447; live NCBI ClinVar 44 single-gene P/LP [67 incl. CNVs], 0 KCNMB4; GenCC 8 PNKD3, 2 Liang-Wang, 4 CADEDS assertions). Pan-alpha BK/KCNQ5 opener BMS-204352 (Gribkoff PMID:11283675; Dupuis PMID:11890900; failed stroke Phase 3 Jensen 2002 review PMID:12481191) is deprioritized after provoking dual BK+KCNQ5 vasodilation and headache in human trials (NCT03887325 migraine arm 21/22 vs 0/22 placebo; NCT05378074 published N=21 completed 11/21 vs 4/21 placebo; NCT07955857 recruiting as of Dec 2026, estimated N=30). Mouse Brenner 2005 (PMID:16261134) showed Kcnmb4-/- causes BK GoF seizures, while GWAS coloc (PP.H4=0.071), Hop exomes, quarantined raw-only Spiteri proteomics, Kozareva preprint C9-FTLD, and 5/6 adjusted Faura contrasts are null and Ruf M1 KCNMB4 (-28.2%) opposes quarantined Barretto 2026 preprint GSE330130 lumbar MNs (3.1-6.0x up; 95.1% 1 control donor, min5 p=0.262).",
     "L08": "Tier 3 Exploratory Discovery · Biology-Before-Chemistry & FLAM_C Alu Gate (Row #{rk}/{n_port}, 4 hurdles):\n\n- 69-nt/89-nt Cryptic Exon, Neuronal Loss & Human Replication: ACTL6B (BAF53b, ENSG00000077080, UniProt O94805; Yadav 80.73% neuronal vs ACTL6A 95.54% non-neuronal) gains a 69-nt/89-nt Intron-4 cryptic exon chr7:100650575-100650643(-) (+23 aa after buried Pro123; AF-O94805-F1 pLDDT 96.38; paralog ACTL6A 9UXC/6LTJ/7VDV place conserved Pro-Trp 6.92 \u00c5 from ATP and 6.12 \u00c5 from SMARCD1). Brown 2022 i3N RNA drops -31.4% (adj. p=6.18e-27, >2x UNC13A -16.0%, ACTL6A +14.9%), matched by Kozareva preprint (-1.702 log2FC) and SH-SY5Y Scialo PXD058981 (-0.917 shTDP43, -1.006 fibril-seeded) protein loss, NYGC M1 (42.5% vs 15.6%, adj. OR=4.059), Koide 2026 (3.85x), and Faura 2025 FTLD-TDP (9/12 contrasts, adj. p=0.0033).\n- FLAM_C Alu Trap, Tryptic Blind Spot & Mechanism Gate: RepeatMasker maps the entire Intron-4 cryptic exon inside an antisense FLAM_C Alu monomer (chr7:100650555-100650683(+)): 0/21 clean 18-nt windows (up to 12,339 0-mm hits), while 24-25 nt escapes (chr7:100650550-100650574(-)) still embed 18-nt Alu sub-cores (3,869-5,461 2-mm; 61-67% GC) and collide with Roche (WO2023104693, WO2023222858A1) and UCL (WO2023237638A1) filings. Standalone haploinsufficiency is weakened by null Hop exomes (P=0.0896), human i3Neuron CRISPRi Tian 2021, and Cali 2025 (79 biallelic, 74 itemized from unaffected het parents, plus 26 autosomal-dominant), yet Cali SH-SY5Y DsiRNA nucleolar pre-rRNA failure and Ruf/Hop compound nBAF co-depletion (SMARCC2 P=0.0112, LOEUF 0.153) keep LoF viable. The +23-aa insert creates a 41-aa (0 Lys/Arg) tryptic blind spot (SH-SY5Y Scialo Welch 95% CIs upper bound 41.9-64.4%), AF-O94805-F1 ClinVar 3D mapping around Pro123-Trp124 is null (2 strict dominant median 10.02 \u00c5 vs 14 recessive median 12.45 \u00c5, p=0.417; paralog 6LTJ/7VDV/9UXC p=0.60-1.00), and essential ACTL6A (LOEUF 0.178) requires strict sparing.",
     "L09": "Tier 3 Exploratory Discovery · Pre-Signaling & Buffering Gate (Row #{rk}/{n_port}, 4 hurdles):\n\n- Direct NMD Kinetics, 112-nt Exon & PDB 8VJB / 7S0Q Geometry: INSR (ENSG00000171105, UniProt P06213-2) expresses 100% neuronal INSR-A (-Exon 11; 3.60 \u00c5 cryo-EM PDB 8VJB + four IGF-2 chains, PMID:38521788) and undergoes 112-nt NMD splicing (chr19:7169720-7169831(-), TGA codon 500; 0 GTEx reads on 105-nt donor). NMDi-free 4sU SLAM-seq (PMID:41120751, GSE296716) ranks INSR #1/23 at 1h (n=2 vs 2; 0h-adjusted ddNTR=+0.0492, readcount -1.368) and #2/23 at 4h (Ctrl n=1), corroborating SH-SY5Y Zeng 2025 preprint SMG1-11j rescue (+1.969 vs non-EJC STMN2 +0.706, PMID:40672339). Cryo-EM PDB 7S0Q (Xu 2022 PMID:35660159) rules out covalent Cys551-Cys544 (2.035 \u00c5) hybrid heterodimerization (favoring ERAD clearance despite 58 non-covalent L2-IGF1R contacts). Cortical splicing replicates across Brown, Klim, Dargan, NYGC M1 (24.1% vs 3.1%, adj. OR=11.337), and Liu FANS (7/7), and four exploratory in silico 18-nt 3'SS windows (chr19:7169815-7169832(-), chr19:7169818-7169835(-), chr19:7169821-7169838(-), chr19:7169824-7169841(-)) achieve 0 0-mm/1-mm off-targets (0 IGF1R/INSRR <=2-mm; WT AlphaGenome Exon-7 safe) vs 1,001-10,803 2-mm CE-body/5'SS repeat hits.\n- Four Unresolved Hurdles: (1) Yadav parenchymal spinal snRNA shows Endothelial+Pericytes supply 1.98% of UMIs (despite 394.7 CPM per endothelial nucleus) vs 69.48% Oligodendrocytes and 0.44% MNs (bulk dissections may retain vascular/meningeal tissue; GTEx C1 INSR-B rho=+0.1766 p=0.0264; NYGC lumbar controls 9/44 = 20.5%); (2) SH-SY5Y Scialo PXD058981 ELGQGSFGMVYEGNAR is null (shTDP43 0/2 vs control 1/3; fibril-seeded 0/3 vs control 3/3) and Spillman synaptosomes match IGF1R (-0.389 adj. p=0.234 vs -0.320); (3) IGF1R (LOEUF 0.391) rises in 4/5 TDP-43-KD neuronal cohorts and postmortem FTLD-TDP-C cortex (Miedema +0.445) amid invertebrate/rodent reduced-IIS protection and failed SC rhIGF-1 ALS trials (NCT00035815, PMID:19029516); and (4) internal chr19:7169813 AG redirection plus UCL WO2023237638A1 / US20250361506A1 U7 prior art.",
+    "L10": "Tier 3 Exploratory Discovery · Pre-Coloc & LyPAP Safety Gate (Row #{rk}/{n_port}, 4 hurdles):\n\n- Convergent Brain PWAS/SMR, Cryo-EM Structures & TDP-43 Exons 2-4 Skipping: TMEM175 (LyPAP; ENSG00000127419, UniProt Q9BSA9 504 aa, chr4:932,387-958,656(+) in GENCODE v46; gnomAD v4.1.1 pLI=1.065e-12, LOEUF=1.302) is called uniquely causal across chr4p16.3 in Wingo 2025 human DLPFC brain proteomics PWAS/SMR/PMR-Egger (PMID:40921788; Table S11 PWAS Z=-4.2759, FDR=0.00590, SMR beta=-0.1309 p=0.00261, HEIDI p=0.459; Table S14 PMR-Egger P=1.47e-7, pleiotropy P=0.183), supported by channel discovery (Cang 2015 PMID:26317472), Parkinson's lysosomal deficiency (Jinn 2017 PMID:28193887), p.M393T proton-leak LoF (Hu 2022 PMID:35750034), and human cryo-EM homodimers PDB 7UNL (2.45 \u00c5 open: ILE46 CA-CA 10.80 \u00c5, ILE271 10.65 \u00c5) and PDB 7UNM (2.61 \u00c5 closed: ILE46 10.30 \u00c5, ILE271 9.76 \u00c5, -0.89 \u00c5 constriction; Oh 2022 eLife PMID:35608336) plus AF-Q9BSA9-F1 (Met393 pLDDT 95.19). Brown 2022 i3Neuron TDP-43 knockdown (PMID:35197628) resolves 1 physical novel exon-skipping junction chr4:932540-951207(+) across 2 reciprocal MAJIQ LSV views (dPSI=+0.1435/+0.1743), splicing MANE Exon 1 to Exon 5 and skipping Exons 2-4 (321 nt / 290 nt CDS, excising canonical Exon-2 ATG and TM1/Ile46), paired with nominal Brown 2022 RNA-seq depletion (-0.1522, p=0.0184, padj=0.0701) and null acute Ribo-seq (+0.3802, p=0.3259, padj=0.9909).\n- Four Unresolved Hurdles: (1) TMEM175 carries 0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs (Tables S3/S23) vs DGKQ (PIP=0.9999) and CPLX1 (PIP=0.9986), GENCODE v46 intervening gaps are 13 bp (GAK) and 230 bp (DGKQ; 258-bp/105-bp Ensembl GRCh38 extended-UTR overlaps), cross-ND coloc.abf (DOI:10.1186/s12920-026-02535-y) maps ALS+PD to cerebellar DGKQ eQTL (PP=0.944), Hop 2026 favors nominal DGKQ (P=0.0188 vs TMEM175 P=0.8222, PMID:41917433), and ALS GWAS alone (rs873786 minP=1.26e-7, PMID:34873335) is sub-genome-wide; (2) Hu 2022 Cell (PMID:35750034) defines ubiquitous LyPAP H+-leak alkalinization risk (GTEx v10 >=30 TPM in 6/10 critical organs, max 47.38 TPM); (3) glial-adjusted NYGC lumbar spinal cord bulk RNA-seq (-0.1494, p=0.1190, q=0.2254), Barretto Visium Ventral Horn (p=0.0717), and Guise single-MN proteomics are null (glial-adjusted nominal sub-FDR cervical cord -0.2572, p=0.0366, q=0.0976, matched by IDUA p=0.0477); and (4) postmortem spinal MN splicing penetrance and an antemortem CSF lysosomal-pH biomarker remain unproven.",
 }
 
 DN_TOP_SPLIT_RE = re.compile(
-    r",\s*(?:YET|BUT|though|whereas)\s+|;\s*(?=DepMap|polar anionic|however,|GENCODE v46 \(0)|,\s*AND\s+(?=selective)|\.\s+(?=Three mandatory biological hurdles|Four unresolved hurdles|Four major hurdles)"
+    r",\s*(?:YET|BUT|though|whereas)\s+|;\s*(?=DepMap|polar anionic|however,|GENCODE v46 \(0)|,\s*AND\s+(?=selective)|\.\s+(?=Three mandatory biological hurdles|Four unresolved hurdles|Four major hurdles|Four mandatory hurdles)"
 )
 
 
@@ -474,6 +476,153 @@ def _apply_v280_dossier_updates(acc_id: str, proves: str, disproves: str) -> tup
             "region) binds a dual orthosteric/allosteric LLPS pocket (Asp227/Lys219/Arg376/Ser435, 78.6-82.4% mouse "
             "conservation) with poor CNS medchem (MW=517.55, TPSA=146.35 square angstroms, Wager CNS MPO v1=2.287 vs "
             "active-site comparators G150 4.125, RU.521 4.555, and VENT-03 3.854)."
+        ),
+    }
+    if acc_id in p_add:
+        proves = f"{proves} {p_add[acc_id]}"
+    if acc_id in d_add:
+        disproves = f"{disproves} {d_add[acc_id]}"
+    return proves, disproves
+
+
+def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tuple[str, str]:
+    """Synchronize Dec 2026 clinical catalysts, RBP co-sequestration, 3D structures, and biomarker firewalls."""
+    p_add: dict[str, str] = {
+        "EALS-037": (
+            "van Zuiden et al. Nature 2026 (PMID:43199574; bioRxiv alphabetical 20-RBP list "
+            "DOI:10.1101/2025.04.20.648873, preprint; final Nature tables paywalled) identifies paralog "
+            "CELF1 among 20 RBPs co-sequestered inside cytoplasmic TDP-43 condensates, strengthening "
+            "paralog-compensation context."
+        ),
+        "EALS-053": (
+            "Zhao et al. 2026 (PMID:43199567) shows ALS-linked TIA1 p.P362L derepresses cGAS 3'-UTR translation, "
+            "illustrating post-transcriptional RNA-to-protein decoupling on human CGAS."
+        ),
+    }
+    d_add: dict[str, str] = {
+        "EALS-001": (
+            "MAGNET lithium futility confirms UNC13A genotype risk is not rescued by lithium repurposing; "
+            "DEVOTE extension NCT04729907 (N=115) calibrates intrathecal steric-ASO safety; van Zuiden Nature 2026 "
+            "(PMID:43199574; bioRxiv 20-RBP list DOI:10.1101/2025.04.20.648873, preprint) maps co-sequestered "
+            "SRSF1/2/4/5/6 splicing enhancers alongside Doyle TDP-43-independent neuronal senescence spatial "
+            "proteomics (DOI:10.64898/2026.08.28.747944, preprint)."
+        ),
+        "EALS-002": (
+            "QRL-201/CONQUR remains without a posted Phase 3 NCT as of Dec 2026; DEVOTE extension NCT04729907 "
+            "(N=115) and salanersen NCT07444476 add intrathecal steric-ASO safety comparators alongside "
+            "van Zuiden Nature 2026 CPSF7/SRSF co-sequestration (PMID:43199574; bioRxiv "
+            "DOI:10.1101/2025.04.20.648873, preprint)."
+        ),
+        "EALS-005": (
+            "Staged CSF NPTX2 reduction (Trautwig DIA -0.3332, p=4.60e-4) remains unproven for prognosis "
+            "(Essen n=41/11 MDE80=0.97 SD, within-ALS slope MDE80 |r|=0.4179; Pan 2026 UKB ST7 pre-diagnostic "
+            "plasma null p=0.1890, FDR=1.00, PMID:42698373; AAIC 2026 conference abstracts: CSF ALLFTD "
+            "PMID:43183387 and blood-based BIOMIND PMID:43203776), while KIF5A hyperexcitability preprint "
+            "(DOI:10.1101/2025.10.31.685813) adds a non-TDP-43 excitability comparator."
+        ),
+        "EALS-006": (
+            "van Zuiden Nature 2026 (PMID:43199574; bioRxiv 20-RBP list DOI:10.1101/2025.04.20.648873, "
+            "preprint) maps co-sequestered SRSF1/2/4/5/6 enhancers while Window #5 ISS factors HNRNPA1 and "
+            "HNRNPA2B1 are absent from the 20-RBP preprint list; Research Square rs-11909606 "
+            "(DOI:10.21203/rs.3.rs-11909606/v1, preprint, n=15) adds zero net-new donors; and DEVOTE extension "
+            "NCT04729907 plus KIF5A hyperexcitability preprint (DOI:10.1101/2025.10.31.685813) add safety and "
+            "specificity comparators."
+        ),
+        "EALS-010": (
+            "A KA-2301 PMDA clinical trial notification filing without new blinded randomized ALS efficacy data "
+            "does not alter clinical exclusion."
+        ),
+        "EALS-014": (
+            "A Frontiers PFN1-SUN1 interaction report (DOI:10.3389/fcell.2026.2017258) is scoped strictly to "
+            "HEK293 and mouse models with zero human postmortem ALS CNS replication, leaving ESCRT-III/CHMP7 "
+            "bounds unchanged."
+        ),
+        "EALS-017": (
+            "Research Square rs-11874900 (DOI:10.21203/rs.3.rs-11874900/v1, preprint) is quarantined on "
+            "opposite-sign CHI3L1 canonical positive-control failure; Tear NULISA (PMID:43166386, paywalled) "
+            "is gated behind an ocular-surface and bulbar reverse-causation firewall; and large-cohort NfL "
+            "observational study NCT06201650 (N=6,000) expands longitudinal neurofilament reference context."
+        ),
+        "EALS-018": (
+            "Peer-reviewed MERIDIAN Phase 2 C3 futility (Maragakis Dec 2026, PMID:43183117; NCT04579666, N=249: "
+            "169 pegcetacoplan vs 80 placebo) completes a 3/3 systemic complement ALS trial failure sweep alongside "
+            "ravulizumab and zilucoplan, parking EALS-018 in Tier 4 Watchlist symmetrically beside EALS-047 "
+            "(PMX 205) while keeping CNS-restricted C1q biology unproven."
+        ),
+        "EALS-019": (
+            "1.90 \u00c5 human JAK1 JH1 plus Zemprocitinib (PDB 47NH; vs 6N7A RMSD 0.806 \u00c5, Wager CNS MPO "
+            "5.411, TPSA 92.67 square angstroms, 0 ALS trials) serves as a bounded structural comparator under "
+            "whole-blood TYK2/JAK1 selectivity bounds."
+        ),
+        "EALS-020": (
+            "Hilton et al. 2026 (PMID:43161380) demonstrates that PI(3,5)P2 tonically inhibits lysosomal ClC-7 "
+            "(CLCN7), explaining how chronic PIKfyve inhibition phenocopies human dominant CLCN7 GoF p.Tyr715Cys "
+            "HOD lysosomal hyperacidification and giant vacuolation (Nicoli 2019 PMID:31155284)."
+        ),
+        "EALS-022": (
+            "van Zuiden Nature 2026 (PMID:43199574; bioRxiv 20-RBP list DOI:10.1101/2025.04.20.648873, "
+            "preprint) identifies co-sequestered mature-MN paralog PTBP2 (while PTBP1 is absent from the "
+            "20-RBP preprint list), informing DNAJB2 cytosolic-isoform splicing watch."
+        ),
+        "EALS-024": (
+            "Peer-reviewed MERIDIAN Phase 2 confirmation (Maragakis Dec 2026, PMID:43183117; N=249 total: "
+            "169 pegcetacoplan vs 80 placebo, 2:1; CAFS null) permanently reinforces systemic C3 clinical futility."
+        ),
+        "EALS-030": (
+            "Updated CNM-Au8 clinical registry dates (NCT04414345, NCT05299658) serve strictly as bioenergetic "
+            "comparators while ANZCTR SIR2501/NB-9402 entries remain gate-blocked unverified (consistent with "
+            "Leahey 2025 122/122 sub-inhibitory BEXi activation, PMID:42380237)."
+        ),
+        "EALS-031": (
+            "Secondary RAP-ALS immune analyses (following Mandrioli PMID:37591957), peripheral Treg/HLA-DR "
+            "CyTOF/scRNA profiling (DOI:10.1101/2025.08.26.672381, preprint), and Kasper 2026 Alzheimer Abeta "
+            "co-pathology stratification (PMID:42112660) leave the pre-Phase-3 CLSI EP09c CSF pNfH bridging "
+            "hurdle unchanged."
+        ),
+        "EALS-033": (
+            "A microglial C9orf72-SMCR8 RAB5 GAP preprint restraining RAB27A sEV release "
+            "(DOI:10.64898/2026.12.08.771807; canonical ARF/RAB8A/11A GAP in Su 2020 Nature PMID:32848248) "
+            "flags sporadic sEV confounding; WRAP AAIC 2026 conference abstract (PMID:43184217; 29.0% "
+            "preclinical-AD CSF HDGFL2) adds a LATE/AD TDP-43 co-pathology specificity firewall alongside "
+            "Cas12a (PMID:43190383) and dCas9-Dnmt3a (DOI:10.64898/2026.12.11.773356, preprint) C9-editing watches."
+        ),
+        "EALS-043": (
+            "Research Square rs-11909606 (DOI:10.21203/rs.3.rs-11909606/v1, preprint, n=15) is a zero-new-donor "
+            "secondary reanalysis, and paywalled Tear NULISA (PMID:43166386) is gated behind an ocular-surface "
+            "reverse-causation firewall."
+        ),
+        "EALS-044": (
+            "Research Square rs-11909606 (DOI:10.21203/rs.3.rs-11909606/v1, preprint, n=15) is a zero-new-donor "
+            "secondary reanalysis, unique DIA-NN protein group Q8N608 is verified in Dellar 2024 CSF, and "
+            "paywalled Tear NULISA (PMID:43166386) stays behind an ocular-surface reverse-causation firewall."
+        ),
+        "EALS-045": (
+            "Paywalled Tear NULISA (PMID:43166386) stays gated behind an ocular-surface and bulbar "
+            "reverse-causation firewall relative to CSF CFL1."
+        ),
+        "EALS-047": (
+            "Peer-reviewed MERIDIAN Phase 2 C3 futility (Maragakis Dec 2026, PMID:43183117; N=249: 169 active vs "
+            "80 placebo) reinforces both CNS exposure requirements and protective-clearance bounds on parked "
+            "Tier 4 EALS-047 (aligned symmetrically with EALS-018)."
+        ),
+        "EALS-053": (
+            "Cryo-EM PDB 23QZ C92 (Banerjee 2026 PMID:42336656) is a proton-channel-blocking STING agonist "
+            "(opposite in polarity to cGAS inhibition), while PFN1-regulated protective cGAS-STING ER-phagy "
+            "(DOI:10.64898/2026.12.10.773009, preprint) bounds chronic pathway suppression."
+        ),
+        "EALS-055": (
+            "Kanagawa et al. 2026 (PMID:43166555) WRC partner NCKAP1 (DepMap -0.4662; 0 Brown cryptic junctions) "
+            "routes strictly as an obligate subunit companion alongside van Zuiden Nature 2026 (PMID:43199574)."
+        ),
+        "EALS-057": (
+            "Corti et al. Brain 2026 (PMID:43150867) is classified strictly as a narrative review article "
+            "(zero independent primary-data impact on tier or hurdles)."
+        ),
+        "EALS-058": (
+            "Cryo-EM PDB 23QZ C92 proton-channel-blocking STING agonist (Banerjee 2026 PMID:42336656), "
+            "PFN1-regulated protective cGAS-STING ER-phagy (DOI:10.64898/2026.12.10.773009, preprint), and UBQLN2 "
+            "mtDNA mitophagy (DOI:10.64898/2026.12.11.773339, preprint) tighten the neuron-versus-microglia TBK1 "
+            "autophagy-inflammation polarity boundary."
         ),
     }
     if acc_id in p_add:
@@ -801,6 +950,19 @@ def build_summary_dossiers(
                 "prospective ECG/Holter cardiac adjudication, and reproducible target-engagement proof)."
             )
         elif acc_id == "EALS-018":
+            verdict = verdict.replace(
+                "so EALS-018 is retained in Tier 3 for half-life-extended intrathecal C1q blockade gated on spinal C-bouton preservation.",
+                "and peer-reviewed MERIDIAN Phase 2 C3 futility (Maragakis Dec 2026, PMID:43183117; N=249: 169 pegcetacoplan vs 80 placebo) completes a 3/3 systemic complement ALS trial failure sweep alongside ravulizumab and zilucoplan, parking EALS-018 in Tier 4 Watchlist symmetrically beside EALS-047 (PMX 205) for half-life-extended intrathecal C1q blockade while preserving unproven status pending CNS target-engagement and cholinergic C-bouton preservation proof.",
+            )
+            if "PMID:43183117" not in verdict:
+                verdict = re.sub(r"\bTier 3\b", "Tier 4 Parked Watchlist", verdict)
+                verdict = (
+                    f"{verdict} Peer-reviewed MERIDIAN Phase 2 C3 futility (Maragakis Dec 2026, PMID:43183117; "
+                    "N=249: 169 pegcetacoplan vs 80 placebo) completes a 3/3 systemic complement ALS trial failure "
+                    "sweep alongside ravulizumab and zilucoplan, parking EALS-018 in Tier 4 Watchlist symmetrically "
+                    "beside EALS-047 (PMX 205) while preserving unproven status pending CNS target-engagement and "
+                    "cholinergic C-bouton preservation proof."
+                )
             disproves = (
                 f"{disproves}\n- Lumbar Ventral-Horn Spatial Attenuation: Donor-level Barretto lumbar ventral-horn Visium "
                 "confirms C1QA (+0.6705, p=0.0213, q=0.0425) and nominal C1QB (+0.6247, p=0.0297) elevation that "
@@ -1142,6 +1304,7 @@ def build_summary_dossiers(
                 "FUS-Soma-KD_5 4,437 vs 5,472-5,654 proteins), independent of CYFIP2's GSE299341 TDP-43-KD RNA loss."
             )
         proves, disproves = _apply_v280_dossier_updates(acc_id, proves, disproves)
+        proves, disproves = _apply_v2160_dossier_updates(acc_id, proves, disproves)
         item = {
             "hyp": polish_evergreen_prose(hyp),
             "sub": polish_evergreen_prose(sub),

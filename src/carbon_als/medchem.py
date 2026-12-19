@@ -103,6 +103,107 @@ def has_basic_nitrogen_center(smiles: str) -> bool:
     )
 
 
+def screen_reactive_electrophile_smarts(smiles: str) -> list[str]:
+    """Screen targeted electrophilic/reactive SMARTS missed by default RDKit PAINS/BRENK catalogs.
+
+    Specifically catches alpha,beta-unsaturated vinylsulfonylureas / vinylsulfonamides (e.g., Usnoflast),
+    vinyl sulfones, acrylamides/enones, aryloxyacetonitriles, and alpha-halo carbonyls.
+    """
+    from rdkit import Chem
+
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"INVALID_SMILES: {smiles!r}")
+    patterns = (
+        ("vinyl_sulfonylurea_or_vinylsulfonamide_michael_acceptor", "[CX3;H2,H1]=[CX3]S(=O)(=O)[NX3]"),
+        ("vinyl_sulfone_michael_acceptor", "[CX3;H2,H1]=[CX3]S(=O)(=O)[#6]"),
+        ("acrylamide_or_enone_michael_acceptor", "[CX3;H2,H1]=[CX3]C(=O)[NX3,OX2,CX4]"),
+        ("aryloxyacetonitrile_toxicophore", "cO[CH2]C#N"),
+        ("alpha_halo_carbonyl_electrophile", "[F,Cl,Br,I][CH2]C(=O)[#6,NX3,OX2]"),
+    )
+    hits: list[str] = []
+    for label, smarts in patterns:
+        pat = Chem.MolFromSmarts(smarts)
+        if pat is not None and mol.HasSubstructMatch(pat):
+            hits.append(label)
+    return hits
+
+
+def screen_cyp_bioactivation_watches(smiles: str) -> list[str]:
+    """Screen classic CYP metabolic-bioactivation structural watches missed by direct-electrophile SMARTS.
+
+    Kept strictly separate from `screen_reactive_electrophile_smarts` (direct covalent Michael acceptors):
+      - 2-substituted furan -> CYP epoxidation / cis-enedial DILI risk (e.g., MCC950, RM5; negative on oxazole XE3)
+      - catechol / hydroquinone -> CYP ortho-/para-quinone reactive-metabolite watch
+      - hydroxybenzylamine / aminophenol -> CYP quinone-methide / quinone-imine watch (e.g., 32SR A1KFL)
+    """
+    from rdkit import Chem
+
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"INVALID_SMILES: {smiles!r}")
+    groups = (
+        ("2_substituted_furan_cyp_cis_enedial_dili_watch", ("o1c([!#1])ccc1",)),
+        (
+            "catechol_or_hydroquinone_cyp_quinone_watch",
+            ("c1([OH])c([OH])cccc1", "c1([OH])ccc([OH])cc1"),
+        ),
+        (
+            "hydroxybenzylamine_or_aminophenol_cyp_quinone_methide_watch",
+            (
+                "[OH]c1ccccc1[CH2][NX3]",
+                "[OH]c1cccc([CH2][NX3])c1",
+                "[OH]c1ccc([CH2][NX3])cc1",
+                "[OH]c1ccccc1[NX3;H2,H1]",
+                "[OH]c1ccc([NX3;H2,H1])cc1",
+            ),
+        ),
+    )
+    hits: list[str] = []
+    for label, smarts_tuple in groups:
+        for sm in smarts_tuple:
+            pat = Chem.MolFromSmarts(sm)
+            if pat is not None and mol.HasSubstructMatch(pat):
+                hits.append(label)
+                break
+    return hits
+
+
+def verify_canonical_smiles_parity(
+    smiles_a: str,
+    smiles_b: str,
+    *,
+    check_stereochemistry: bool = False,
+) -> dict[str, Any]:
+    """Verify structural identity between two SMILES (e.g., ChEMBL ID vs PubChem/PDB CCD ligand).
+
+    Prevents silent analog ID swaps such as deoxy tert-butyl CHEMBL4288808 vs canonical MCC950 CHEMBL3183703.
+    """
+    from rdkit import Chem
+    from rdkit.Chem import inchi, rdMolDescriptors
+
+    mol_a = Chem.MolFromSmiles(smiles_a)
+    mol_b = Chem.MolFromSmiles(smiles_b)
+    if mol_a is None or mol_b is None:
+        raise ValueError(f"INVALID_SMILES_FOR_PARITY: a_ok={mol_a is not None}, b_ok={mol_b is not None}")
+    can_a = Chem.MolToSmiles(mol_a, isomericSmiles=check_stereochemistry)
+    can_b = Chem.MolToSmiles(mol_b, isomericSmiles=check_stereochemistry)
+    ik_a = inchi.MolToInchiKey(mol_a)
+    ik_b = inchi.MolToInchiKey(mol_b)
+    same_conn = (ik_a.split("-")[0] == ik_b.split("-")[0])
+    matched = (can_a == can_b) if check_stereochemistry else (can_a == can_b and same_conn)
+    return {
+        "matched": bool(matched),
+        "same_connectivity_block": bool(same_conn),
+        "formula_a": rdMolDescriptors.CalcMolFormula(mol_a),
+        "formula_b": rdMolDescriptors.CalcMolFormula(mol_b),
+        "canonical_smiles_a": can_a,
+        "canonical_smiles_b": can_b,
+        "inchikey_a": ik_a,
+        "inchikey_b": ik_b,
+    }
+
+
 def compute_cns_mpo_profile(
     name: str,
     smiles: str,
@@ -215,12 +316,30 @@ def compute_cns_mpo_profile(
     brenk_params = FilterCatalog.FilterCatalogParams()
     brenk_params.AddCatalog(FilterCatalog.FilterCatalogParams.FilterCatalogs.BRENK)
     brenk_hits = [m.GetDescription() for m in FilterCatalog.FilterCatalog(brenk_params).GetMatches(mol)]
+    electrophile_smarts_hits = screen_reactive_electrophile_smarts(smiles)
+    cyp_bioactivation_hits = screen_cyp_bioactivation_watches(smiles)
 
+    has_cooh = bool(mol.HasSubstructMatch(Chem.MolFromSmarts("C(=O)[OH,O-]")))
+    has_acylsulfamide = bool(
+        mol.HasSubstructMatch(Chem.MolFromSmarts("[NX3]S(=O)(=O)[NX3;H1,H0]C(=O)[#6]"))
+    )
+    has_sulfonylurea_or_acylsulfon = bool(
+        mol.HasSubstructMatch(Chem.MolFromSmarts("S(=O)(=O)[NX3;H1,H0]C(=O)"))
+    )
     wager_v1_domain_flags: list[str] = []
     if mw > 500.0 or tpsa > 140.0:
         wager_v1_domain_flags.append("OUT_OF_WAGER_V1_DOMAIN_MW_GT_500_OR_TPSA_GT_140")
-    if pka_acid is not None and float(pka_acid) <= 5.5 and not is_zwitterion:
-        wager_v1_domain_flags.append("ANIONIC_CARBOXYLIC_ACID_PH74_WAGER_V1_UNPENALIZED_EFFLUX_BLINDSPOT")
+    if is_zwitterion:
+        wager_v1_domain_flags.append("ZWITTERION_PH74_EFFLUX_AND_PERMEABILITY_WATCH")
+    elif pka_acid is not None and float(pka_acid) <= 5.5:
+        if has_cooh:
+            wager_v1_domain_flags.append("ANIONIC_CARBOXYLIC_ACID_PH74_WAGER_V1_UNPENALIZED_EFFLUX_BLINDSPOT")
+        elif has_acylsulfamide:
+            wager_v1_domain_flags.append("ANIONIC_ACYLSULFAMIDE_PH74_EFFLUX_WATCH")
+        elif has_sulfonylurea_or_acylsulfon:
+            wager_v1_domain_flags.append("ANIONIC_SULFONYLUREA_OR_ACYLSULFONAMIDE_PH74_EFFLUX_WATCH")
+        else:
+            wager_v1_domain_flags.append("ANIONIC_NON_CARBOXYLIC_ACID_PH74_EFFLUX_WATCH")
 
     return {
         "name": name,
@@ -257,6 +376,8 @@ def compute_cns_mpo_profile(
         "rankovic_2017_retraction_pmid": "30717590",
         "pains_alerts": pains_hits,
         "brenk_alerts": brenk_hits,
+        "reactive_electrophile_smarts_alerts": electrophile_smarts_hits,
+        "cyp_bioactivation_watch_alerts": cyp_bioactivation_hits,
     }
 
 
@@ -269,15 +390,36 @@ def sweep_cns_mpo_pka(
     ph: float = 7.4,
     experimental_logd74: float | None = None,
     forbid_zwitterion_flip: bool = False,
+    auto_prune_above_pka_acid: bool = False,
+    require_basic_center: bool = False,
 ) -> dict[str, Any]:
     """Sweep basic pKa across a grid and quantify Wager v1 & Rankovic v2 sensitivity programmatically.
 
     Prevents prose claims of pKa-invariance without an explicit computed sweep (both Wager v1
     and Rankovic v2 contain a pKa desirability term and therefore vary across basic pKa > 8.0).
-    Tracks whether any grid point crosses `pka_acid` into zwitterion mode (`any_point_flipped_zwitterion`)
-    and raises `PKA_SWEEP_ZWITTERION_FLIP` when `forbid_zwitterion_flip=True`.
+    Tracks whether any grid point crosses `pka_acid` into zwitterion mode (`any_point_flipped_zwitterion`),
+    optionally auto-prunes grid points `> pka_acid - 0.5` (`auto_prune_above_pka_acid=True`),
+    raises `PKA_SWEEP_ZWITTERION_FLIP` when `forbid_zwitterion_flip=True`, and flags/blocks basic-pKa
+    sweeps on non-basic molecules (`require_basic_center=True`).
     """
-    grid = [float(x) for x in pka_grid]
+    has_basic_n = has_basic_nitrogen_center(smiles)
+    non_basic_sweep_warning: str | None = None
+    if not has_basic_n:
+        non_basic_sweep_warning = (
+            f"NON_BASIC_SWEEP_WARNING: {name!r} has no RDKit-detected basic nitrogen center; "
+            "skip basic-pKa sweep on neutral ureas/amides/carbamates/sulfonamides."
+        )
+        if require_basic_center:
+            raise ValueError(f"NON_BASIC_SWEEP_DISALLOWED: {non_basic_sweep_warning}")
+
+    raw_grid = [float(x) for x in pka_grid]
+    pruned_pts: list[float] = []
+    if auto_prune_above_pka_acid and pka_acid is not None:
+        cutoff = float(pka_acid) - 0.5
+        grid = [x for x in raw_grid if x <= cutoff + 1e-9]
+        pruned_pts = [x for x in raw_grid if x > cutoff + 1e-9]
+    else:
+        grid = raw_grid
     if len(grid) < 2:
         raise ValueError(f"PKA_SWEEP_TOO_SHORT: need >=2 grid points, got {grid}")
     points: list[dict[str, Any]] = []
@@ -315,7 +457,10 @@ def sweep_cns_mpo_pka(
     return {
         "name": name,
         "primary_mpo_metric": "WAGER_2010_2016_V1",
+        "has_basic_nitrogen_center": has_basic_n,
+        "non_basic_sweep_warning": non_basic_sweep_warning,
         "pka_grid": grid,
+        "pruned_points_above_pka_acid": pruned_pts,
         "points": points,
         "any_point_flipped_zwitterion": any_zwit_flip,
         "wager_v1_range": [min(v1_vals), max(v1_vals)],
@@ -334,6 +479,9 @@ __all__ = [
     "has_basic_nitrogen_center",
     "henderson_hasselbalch_logd",
     "linear_desirability",
+    "screen_cyp_bioactivation_watches",
+    "screen_reactive_electrophile_smarts",
     "sweep_cns_mpo_pka",
     "tpsa_desirability",
+    "verify_canonical_smiles_parity",
 ]
