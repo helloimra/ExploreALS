@@ -664,7 +664,8 @@ class TestCitationAndIOGuards(unittest.TestCase):
                         "pmids": {
                             "39548852": {"title": "Longitudinal CSF Proteomics.", "first_author": "Dellar ER", "journal": "Ann Neurol", "pubdate": "2025 Feb", "doi": "10.1002/ana.27133"},
                             "41803120": {"title": "Nuclear TDP-43 depletion drives selective vulnerability.", "first_author": "Ruf WP", "journal": "Nat Commun", "pubdate": "2026 Mar"},
-                            "33226425": {"title": "Effect of Ezogabine.", "first_author": "Wainger BJ", "journal": "JAMA Neurol", "pubdate": "2021 Feb"},
+                            "33226425": {"title": "Effect of Ezogabine.", "first_author": "Wainger BJ", "journal": "JAMA Neurol", "pubdate": "2021 Feb", "year": 2021},
+                            "99990001": {"title": "Undated Record.", "first_author": "Anon A", "journal": "Preprint", "pubdate": "forthcoming"},
                         },
                         "dois": {
                             "10.1038/s41467-026-69944-6": {"title": "Nuclear TDP-43 depletion drives selective vulnerability.", "first_author": "Ruf WP", "journal": "Nat Commun", "year": 2026},
@@ -680,13 +681,18 @@ class TestCitationAndIOGuards(unittest.TestCase):
                     "dellar2025": {"pmid": "39548852"},
                     "ruf2026": {"pmid": "41803120"},
                     "wainger2021": {"pmid": "33226425", "doi": "10.1001/jamaneurol.2020.4300", "doi_live_verified": True},
+                    "undated": {"pmid": "99990001"},
                     "trial": {"nct_id": "NCT04414345"},
                 },
                 lock_path=lock_fp,
             )
             self.assertEqual(ok["dellar2025"]["doi"], "10.1002/ana.27133")
+            self.assertEqual(ok["dellar2025"]["year"], 2025)
             self.assertEqual(ok["ruf2026"]["doi"], "10.1038/s41467-026-69944-6")
+            self.assertEqual(ok["ruf2026"]["year"], 2026)
             self.assertEqual(ok["wainger2021"]["doi"], "10.1001/jamaneurol.2020.4300")
+            self.assertEqual(ok["wainger2021"]["year"], 2021)
+            self.assertIsNone(ok["undated"]["year"])
 
             with self.assertRaises(KeyError):
                 load_locked_citations({"bad": {"pmid": "999999999"}}, lock_path=lock_fp)

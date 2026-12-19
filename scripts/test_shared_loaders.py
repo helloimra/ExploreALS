@@ -66,9 +66,19 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="Comma-separated allowlist of [TAG:<tag>] skip prefixes (e.g. rdkit,h5py,node); fails on untagged or disallowed skips.",
     )
+    ap.add_argument(
+        "--clean-clone",
+        action="store_true",
+        help="Clean-clone CI preset: enforces zero unexpected skips while allowing documented optional extras (rdkit,h5py).",
+    )
     ap.add_argument("-k", dest="pattern", default="", help="Case-insensitive substring filter matched against test IDs.")
     ap.add_argument("-v", "--verbose", action="store_true", help="Verbose unittest output.")
     args = ap.parse_args(argv)
+    if args.require_all and (args.allow_skip_tags.strip() or args.clean_clone):
+        print("FAIL: --require-all cannot be combined with --allow-skip-tags or --clean-clone", file=sys.stderr)
+        return 2
+    if args.clean_clone and not args.allow_skip_tags.strip():
+        args.allow_skip_tags = "rdkit,h5py"
 
     t0 = time.perf_counter()
     loader = unittest.TestLoader()

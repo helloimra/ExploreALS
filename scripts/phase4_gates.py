@@ -58,7 +58,7 @@ SITE_BAD_PDB_RE = re.compile(r"\bPDB\s+[A-Z]{4}\b")
 STALE_RANK_DENOM_RE = re.compile(r"#\d+/(?:52|53|55|56|57|58|59|60|61)\b")
 BARE_MAJIQ_FDR_RE = re.compile(r"deltaPSI=[^;)]{0,80}(?<!MAJIQ ')\bFDR=")
 SITE_LEGACY_ID_OR_ALIAS_RE = re.compile(
-    r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L(?:0[1-9]|10))(?![A-Za-z0-9])|"
+    r"((?<![A-Za-z0-9])(?:C0(?:0[1-9]|1\d|2[0-4])(?:-?N[1-6])?|S0[1-9]|DN-?(?:0[1-9]|1\d)|L(?:0[1-9]|[1-9]\d))(?![A-Za-z0-9])|"
     r"EALS-\d{3}(?:\.\d)?\.\.|\bLegacy\s+ID\b|\bLegacy:\s|\bAlias:\s|\baliases\b|"
     r"FLAGSHIP-(?:C0|S0|DN)|reproduce_(?:C0|S0|DN))",
     re.IGNORECASE,
@@ -80,7 +80,7 @@ SITE_INTERNAL_JARGON_RE = re.compile(
 RAW_PROSE_TOKEN_RE = re.compile(
     r"(?:\b(?:TIER_[1-4]_[A-Z_]+|KEEP_CORE|KEEP_EXPLORATORY_UNPROVEN|UNPROVEN_UNTESTED|PASS_CLEAN_GE2MM|"
     r"MODEL_PRIOR|NOT_IN_TABLE|OG000|ACTIVE_NOT_RECRUITING|NOT_YET_RECRUITING|"
-    r"annot_status|TRL\s+[1-6]|6i_TDP43|6d_MN|"
+    r"annot_status|TRL\s+[1-6]|6i_TDP43|6d_MN|M2[ab]|Code-6|"
     r"UNPROVEN_PANEL_ABSENT|CTL_vs_NON|[A-Za-z0-9_-]+_dom_sf)\b|"
     r"\bh_\d+=|\[v\d+\.\d+\s+erratum:)"
 )
@@ -1688,6 +1688,19 @@ def verify_phase4_gates(
                 extra_html_paths=[p for p in (gh_idx, explorer_html, *mono_htmls) if p and p.is_file()],
             )
         )
+        errors.extend(
+            check_author_citation_proximity_concordance(
+                carbon_root / "schemas" / "verified_citations_lock.json",
+                active_csv_paths=[
+                    reg_dir / "living_evidence_updates.csv",
+                    port_fp,
+                    reg_dir / "living_evidence_candidates.csv",
+                    reg_dir / "statistical_models_and_contrasts.csv",
+                ],
+                html_text=(gh_idx.read_text(encoding="utf-8") if gh_idx.is_file() else None),
+                lbl=(gh_idx.relative_to(carbon_root).as_posix() if gh_idx.is_file() else "index.html"),
+            )
+        )
         errors.extend(check_renderer_dynamic_pdb_and_contrast_hygiene(carbon_root))
         eval_scripts = sorted((carbon_root / "work" / "phase4_final_synthesis" / "scripts").glob("[3-9][0-9]b_*.py"))
         errors.extend(check_evaluator_no_hardcoded_benchmark_pass(eval_scripts))
@@ -1798,10 +1811,39 @@ def check_public_doc_release_parity(
         lic_txt = lic_fp.read_text(encoding="utf-8")
         if not re.search(rf"`?{n_ds - 2}`?\s+External\s+Datasets", lic_txt) or f"{n_ds} SHA-256-locked" not in lic_txt:
             errs.append(f"PUBLIC_DOC_PARITY[LICENSE-DATA.md]: missing '{n_ds - 2} External Datasets' / '{n_ds} SHA-256-locked'")
+    sch_fp = pub_root / "schemas" / "SCHEMAS.md"
+    if sch_fp.is_file():
+        sch_txt = sch_fp.read_text(encoding="utf-8")
+        m_s13 = re.search(r"^##\s+13\.\s+`registries/phase4_unified_portfolio\.csv`(.*?)(?=^##\s+14\.|\Z)", sch_txt, re.M | re.S)
+        if m_s13:
+            doc_basis_enums = set(re.findall(r"`((?:MEASURED_[A-Z0-9_]+|PROTOCOL_STAGE_GATING_ONLY))`", m_s13.group(1)))
+            if ("primary_evidence_basis" in m_s13.group(1) or doc_basis_enums) and doc_basis_enums != _CANONICAL_EVIDENCE_BASIS_ENUMS:
+                extra_e = sorted(doc_basis_enums - _CANONICAL_EVIDENCE_BASIS_ENUMS)
+                miss_e = sorted(_CANONICAL_EVIDENCE_BASIS_ENUMS - doc_basis_enums)
+                errs.append(
+                    f"PUBLIC_DOC_PARITY[SCHEMAS.md#13]: primary_evidence_basis enum list drifted from EVIDENCE_BASIS_ORDER "
+                    f"(extra={extra_e}, missing={miss_e})"
+                )
     return errs
 
 
-_SORT_ID_LITERAL_RE = re.compile(r"^(?:C0\d{2}|S0\d|DN-\d{2}|L0\d|EALS-\d{3})$")
+_CANONICAL_EVIDENCE_BASIS_ENUMS = frozenset({
+    "MEASURED_HUMAN_GENETICS_AND_PATHOLOGY",
+    "MEASURED_HUMAN_RCT_OR_CLINICAL_TRIAL",
+    "MEASURED_HUMAN_TDP43_PATHOLOGY_AND_RESCUE",
+    "MEASURED_HUMAN_RCT_SUBGROUP",
+    "MEASURED_C9FTD_FRACTION_PROTEOMICS",
+    "MEASURED_HUMAN_SPATIAL_OR_SNRNA",
+    "MEASURED_HUMAN_CSF_PROTEOMICS",
+    "MEASURED_HUMAN_POSTMORTEM_SPLICING_AND_IN_VITRO_PROTEIN",
+    "MEASURED_HUMAN_PK_AND_SAFETY",
+    "MEASURED_HUMAN_PK_AND_IPSC_SCREEN",
+    "MEASURED_HUMAN_BULK_RNA_AND_PRECLINICAL_RESCUE",
+    "MEASURED_HUMAN_BULK_RNA_AND_IN_VITRO_SPLICING",
+    "PROTOCOL_STAGE_GATING_ONLY",
+})
+
+_SORT_ID_LITERAL_RE = re.compile(r"^(?:C0\d{2}|S0\d|DN-\d{2}|L\d{2,}|EALS-\d{3})$")
 
 
 def check_deterministic_sort_no_id_overrides(helpers_fp: Path) -> list[str]:
@@ -2439,8 +2481,10 @@ def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
         if pl in banned or f"pmid:{pl}" in banned:
             errs.append(f"CITATION_LOCK_BANNED_PMID_PRESENT: PMID:{pid} is listed in both pmids and banned_mismatched_ids")
     by_sig: dict[tuple[str, str, str, str], list[str]] = {}
+    seen_doi_ci: dict[str, list[str]] = {}
     for doi, rec in dois.items():
         dl = str(doi).lower()
+        seen_doi_ci.setdefault(dl, []).append(str(doi))
         if dl in banned:
             errs.append(f"CITATION_LOCK_BANNED_DOI_PRESENT: {doi} is listed in both dois and banned_mismatched_ids")
         if dl.startswith("10.5281/zenodo."):
@@ -2451,6 +2495,11 @@ def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
         yr = str((rec or {}).get("year") or "").strip()
         if len(t_norm) >= 35 and pref and j_norm and yr:
             by_sig.setdefault((pref, j_norm, yr, t_norm), []).append(doi)
+    for dl, raw_keys in sorted(seen_doi_ci.items()):
+        if len(raw_keys) > 1:
+            errs.append(
+                f"CITATION_LOCK_CASE_DUPLICATE_DOI: {sorted(raw_keys)} collide after case-folding to {dl!r}"
+            )
     for (pref, j_norm, yr, t_norm), dlist in by_sig.items():
         uniq = sorted({d.lower() for d in dlist})
         if len(uniq) > 1:
@@ -2603,6 +2652,171 @@ def check_citation_lock_pmid_and_year_hygiene(
     return errs
 
 
+_NON_SURNAME_TOKENS = frozenset({
+    "nature", "cell", "science", "brain", "neuron", "lancet", "neurology", "neurosci", "annals",
+    "frontiers", "elife", "vita", "jama", "pnas", "bmj", "commun", "chem", "biol", "med",
+    "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    "preprint", "abstract", "review", "study", "trial", "cohort", "update", "report", "table",
+    "suppl", "figure", "data", "paper", "article", "letter", "note", "erratum", "correction",
+    "als", "ftd", "wrap", "aaic", "biobank", "oxford", "emory", "munich", "sheffield", "stanford",
+    "edinburgh", "roche", "biogen", "ionis", "lilly", "novartis", "sanofi", "pfizer", "zydus",
+    "quralis", "trace", "sironax", "disarm", "denali", "vigil", "annexon", "apellis", "amylyx",
+    "clene", "transposon", "verge", "wave", "biohaven", "janssen", "takeda", "eisai", "alector",
+    "medrxiv", "biorxiv", "arxiv", "square", "research", "zenodo", "mendeley", "synapse", "pride",
+    "gnomad", "gtex", "gencode", "encode", "clinvar", "chembl", "pubchem", "uniprot", "depmap",
+    "finngen", "genebass", "reactome", "string", "mobidb", "omnipath", "pharos", "swissadme",
+    "snaptron", "spliceai", "opencravat", "dementia", "genetics", "genomics", "pathology",
+    "immunology", "pharmacology", "neuroscience", "neuropathology", "therapeutics", "diagnostics",
+    "biomarkers", "proteomics", "transcriptomics", "metabolomics", "lipidomics", "epigenetics",
+    "multiomics", "single", "bulk", "human", "mouse", "rat", "primate", "phase", "stage", "tier",
+    "part", "week", "month", "year", "day", "open", "live", "post", "prior", "early", "late",
+    "mid", "parkinson", "alzheimer", "huntington", "european", "african", "asian", "hispanic",
+})
+_HISTORICAL_SENIOR_AUTHOR_ALLOWLIST = frozenset({
+    ("38514618", "chi"),
+    ("1271053", "bryant"),
+    ("39079071", "bedlack"),
+    ("36746631", "thatcher"),
+    ("41332610", "fratta"),
+    ("19448625", "bolanos"),
+    ("10.1016/j.imbio.2025.153003", "woodruff"),
+})
+_AUTHOR_TIGHT_CIT_RE = re.compile(
+    r"(?:^|[\s(\[;,\x22'])(?:([A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)\s*(?:,|&|/|and)\s+)?([A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)\s+(?:et\s+al\.?\s+)?"
+    r"(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+)?(19\d{2}|20\d{2})\s*"
+    r"[,;:\(\[\s]{1,4}(?:PMID:(\d{5,9})|DOI:(10\.\d{4,9}/[^\s,;)\]\x22'}]+))"
+)
+_AUTHOR_CLAUSE_DOI_RE = re.compile(
+    r"(?:^|[\s(\[;,\x22'])(?:([A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)\s*(?:,|&|/|and)\s+)?([A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)\s+(?:(?:et\s+al\.?\s+)?(?:19\d{2}|20\d{2})|et\s+al\.?)"
+    r"((?:(?!\.\s)[^;\n]){0,55}?)DOI:(10\.\d{4,9}/[^\s,;)\]\x22'}]+)"
+)
+_CLAUSE_BREAKER_RE = re.compile(
+    r"\b(?:vs\.?|versus|alongside|beside|following|erratum|correction|paired|unlike|opposes|matching|and|comparing|citing|PMID:|DOI:)\b",
+    re.I,
+)
+
+
+def _norm_ascii_surname(text: str) -> str:
+    import unicodedata
+
+    raw = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z\- ]+", "", raw).strip()
+
+
+def _extract_locked_first_author_surname(rec: dict[str, Any]) -> str:
+    fa = str((rec or {}).get("first_author") or "").strip()
+    if not fa:
+        return ""
+    if "," in fa:
+        return _norm_ascii_surname(fa.split(",", 1)[0])
+    toks = [t for t in fa.split() if t]
+    if len(toks) >= 2 and re.fullmatch(r"[A-Z]{1,4}\.?", toks[-1]):
+        return _norm_ascii_surname(" ".join(toks[:-1]))
+    return _norm_ascii_surname(toks[0])
+
+
+def check_author_citation_proximity_concordance(
+    lock_fp: Path,
+    active_csv_paths: list[Path],
+    *,
+    html_text: str | None = None,
+    lbl: str = "index.html",
+) -> list[str]:
+    """C1 gate: flag direct Author-Year/Author-et-al -> PMID/DOI bindings whose author disagrees with verified_citations_lock.json."""
+    if not lock_fp.is_file():
+        return []
+    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+    pmids: dict[str, Any] = lk.get("pmids") or {}
+    dois: dict[str, Any] = {str(k).lower(): v for k, v in (lk.get("dois") or {}).items()}
+    errs: list[str] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    def _author_matches_record(cand_surnames: list[str], rec: dict[str, Any]) -> bool:
+        fa_s = _extract_locked_first_author_surname(rec)
+        all_au = _norm_ascii_surname(str(rec.get("authors") or ""))
+        if not fa_s:
+            return True
+        for au_n in cand_surnames:
+            if au_n and (au_n in fa_s or fa_s in au_n or (all_au and au_n in all_au)):
+                return True
+        return False
+
+    def _resolve_cit_rec(pid: str | None, cit_key: str) -> dict[str, Any] | None:
+        rec = pmids.get(pid) if pid else dois.get(cit_key)
+        if not isinstance(rec, dict):
+            return None
+        if not rec.get("first_author") and rec.get("pmid"):
+            p_rec = pmids.get(re.sub(r"^PMID[:\s]*", "", str(rec.get("pmid") or "").strip(), flags=re.I))
+            if isinstance(p_rec, dict) and p_rec.get("first_author"):
+                return {**rec, "first_author": p_rec.get("first_author"), "authors": p_rec.get("authors") or rec.get("authors")}
+        return rec
+
+    def _check_blob(src_lbl: str, blob: str) -> None:
+        for m in _AUTHOR_TIGHT_CIT_RE.finditer(blob):
+            au1, au2, pid, doi = m.group(1), m.group(2), m.group(4), m.group(5)
+            au1_n = _norm_ascii_surname(au1) if au1 else ""
+            au2_n = _norm_ascii_surname(au2)
+            cands = [x for x in (au1_n, au2_n) if x and x not in _NON_SURNAME_TOKENS]
+            if not cands or au2_n in _NON_SURNAME_TOKENS:
+                continue
+            cit_key = pid if pid else (doi or "").lower().rstrip(".")
+            if doi and cit_key.startswith("10.5281/zenodo."):
+                continue
+            if any((cit_key, c) in _HISTORICAL_SENIOR_AUTHOR_ALLOWLIST for c in cands):
+                continue
+            rec = _resolve_cit_rec(pid, cit_key)
+            if not isinstance(rec, dict):
+                continue
+            if not _author_matches_record(cands, rec):
+                disp_au = f"{au1}/{au2}" if (au1 and au1_n not in _NON_SURNAME_TOKENS) else au2
+                sig = (src_lbl, au2_n, cit_key)
+                if sig not in seen:
+                    seen.add(sig)
+                    cid_str = f"PMID:{pid}" if pid else f"DOI:{cit_key}"
+                    errs.append(
+                        f"AUTHOR_CITATION_MISMATCH[{src_lbl}]: '{disp_au}' paired directly with {cid_str} "
+                        f"whose locked first_author is {rec.get('first_author')!r} ({str(rec.get('title') or '')[:70]!r})"
+                    )
+        for m in _AUTHOR_CLAUSE_DOI_RE.finditer(blob):
+            au1, au2, mid, doi = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+            au1_n = _norm_ascii_surname(au1) if au1 else ""
+            au2_n = _norm_ascii_surname(au2)
+            cands = [x for x in (au1_n, au2_n) if x and x not in _NON_SURNAME_TOKENS]
+            cit_key = doi.lower().rstrip(".")
+            if not cands or au2_n in _NON_SURNAME_TOKENS or cit_key.startswith("10.5281/zenodo."):
+                continue
+            if _CLAUSE_BREAKER_RE.search(mid):
+                continue
+            if any((cit_key, c) in _HISTORICAL_SENIOR_AUTHOR_ALLOWLIST for c in cands):
+                continue
+            rec = _resolve_cit_rec(None, cit_key)
+            if not isinstance(rec, dict):
+                continue
+            if not _author_matches_record(cands, rec):
+                disp_au = f"{au1}/{au2}" if (au1 and au1_n not in _NON_SURNAME_TOKENS) else au2
+                sig = (src_lbl, au2_n, cit_key)
+                if sig not in seen:
+                    seen.add(sig)
+                    errs.append(
+                        f"AUTHOR_CITATION_MISMATCH[{src_lbl}]: '{disp_au}' paired in-clause with DOI:{cit_key} "
+                        f"whose locked first_author is {rec.get('first_author')!r} ({str(rec.get('title') or '')[:70]!r})"
+                    )
+
+    for csv_fp in active_csv_paths:
+        if not csv_fp.is_file():
+            continue
+        with csv_fp.open(encoding="utf-8-sig", newline="") as fh:
+            for row in csv.DictReader(fh):
+                rid = str(row.get("update_id") or row.get("accession_id") or row.get("living_id") or row.get("evidence_id") or "?")
+                _check_blob(f"{csv_fp.name}:{rid}", " ".join(str(v or "") for v in row.values()))
+    if html_text:
+        for var_name in ("DATA_SUM", "DATA_RELEASE_META"):
+            obj = _extract_inline_json(html_text, var_name)
+            if obj is not None:
+                _check_blob(f"{lbl}:{var_name}", json.dumps(obj, ensure_ascii=False))
+    return errs
+
+
 def check_compiled_bare_pdb_coverage(htxt: str, expected_pdb_ids: list[str] | set[str], lbl: str = "index.html") -> list[str]:
     """H4 helper: assert every expected 4-character PDB ID appears in the compiled ACC_TOKEN_RE bare-PDB alternation."""
     m = re.search(r"PDB\[:\\s\]\+\(\[0-9\]\[A-Za-z0-9\]\{3\}\)\|\(([^)]+)\)", htxt)
@@ -2720,6 +2934,7 @@ _POST_SANITIZER_SCAR_PATS = (
     (r"\bCombinatorial\s+(?:evaluates|tests|compares|assesses|gates)\b", "missing subject noun after blind 'Stage 2 -> Combinatorial' substitution"),
     (r"\bweighted\s+low\s+on\s+PDB\b", "subject-loss fusion scar after stripping EV-* token"),
     (r"(?<=[.!?]\s)[a-z]+\s+combination-contribution\b", "sentence-initial lowercase substitution scar"),
+    (r"\b[Aa]\s+(?:antemortem|unadjusted|oligodendrocyte|exploratory)\b", "indefinite-article vowel-swap scar after sanitizer substitution"),
 )
 
 _BARRETTO_VISIUM_MISATTR_PATS = (
@@ -2942,6 +3157,12 @@ def check_release_bullet_bold_and_dynamic_workbench(
                 errs.append(
                     f"RELEASE_BULLET_UNBOLDED[{lbl}@{tag}#{idx}]: ': ' index={col_i} exceeds formatRelBullet 64-char bold limit ({bs[:75]!r})"
                 )
+        top_blob = " ".join([str(top.get("digest") or ""), *(str(b) for b in (top.get("bullets") or []))])
+        m_ci = re.search(r"\bfrozen-CSV\b|\bfrozen\s+historical\s+ledgers?\b", top_blob, re.I)
+        if m_ci:
+            errs.append(
+                f"RELEASE_HOME_CI_JARGON[{lbl}@{tag}]: latest Home release card contains internal CI jargon {m_ci.group(0)!r} (use 'historical archive tables unchanged' or omit)"
+            )
     wb_js_fp = carbon_root / "work" / "phase4_final_synthesis" / "scripts" / "_replication_sandboxes_js.py"
     if wb_js_fp.is_file():
         wb_txt = wb_js_fp.read_text(encoding="utf-8")

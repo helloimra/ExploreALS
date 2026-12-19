@@ -3959,6 +3959,156 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertRegex(sch_txt, r"`(?:16[7-9]|1[7-9]\d)` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:30[6-9]|3[1-9]\d)` rows; `(?:33[2-9]|3[4-9]\d)` total trials")
 
+    def test_v2160_post_release_hardening_c1_through_c6_gates(self) -> None:
+        """Regression tests (positive + negative) for C1-C6 permanent Layer-1 gates and clean-clone CLI presets."""
+        import json
+        import subprocess
+        import sys
+        import tempfile
+
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        p4_scripts = ROOT / "work" / "phase4_final_synthesis" / "scripts"
+        if p4_scripts.is_dir() and str(p4_scripts) not in sys.path:
+            sys.path.insert(0, str(p4_scripts))
+        import phase4_gates as p4g
+
+        # C1: Author <-> PMID/DOI proximity concordance (positive live + co-author pairs + 3 negative break-tests)
+        lock_fp = ROOT / "schemas" / "verified_citations_lock.json"
+        reg_dir = ROOT / "registries"
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8") if html_path.is_file() else ""
+        self.assertEqual(
+            p4g.check_author_citation_proximity_concordance(
+                lock_fp,
+                [
+                    reg_dir / "living_evidence_updates.csv",
+                    reg_dir / "phase4_unified_portfolio.csv",
+                    reg_dir / "living_evidence_candidates.csv",
+                    reg_dir / "statistical_models_and_contrasts.csv",
+                ],
+                html_text=html_txt,
+                lbl=html_path.name,
+            ),
+            [],
+        )
+        with tempfile.TemporaryDirectory() as td:
+            syn_csv = Path(td) / "living_evidence_updates.csv"
+            syn_csv.write_text(
+                "update_id,new_evidence_or_revision\n"
+                "UPD-OK-1,\"Coyne, Rothstein et al. 2021 PMID:34321318 and Jeong & Rouault 2011 PMID:22003390.\"\n"
+                "UPD-BAD-DOI,\"Pan 2026 pre-diagnostic plasma null p=0.1890, DOI:10.64898/2026.12.07.26355857.\"\n"
+                "UPD-BAD-PMID,\"Maragakis 2026 (PMID:35750034) lysosomal channel.\"\n",
+                encoding="utf-8",
+            )
+            syn_html = (
+                'const DATA_SUM = {"EALS-062": {"proves": "Pan et al. 2026 DOI:10.64898/2026.12.07.26355857"}};\n'
+                'const DATA_RELEASE_META = [];\n'
+            )
+            c1_errs = p4g.check_author_citation_proximity_concordance(
+                lock_fp,
+                [syn_csv],
+                html_text=syn_html,
+                lbl="syn.html",
+            )
+            self.assertEqual(len(c1_errs), 3, f"Expected 3 synthetic C1 errors, got: {c1_errs}")
+            self.assertTrue(any("UPD-BAD-DOI" in e and "'Pan'" in e and "Spence" in e for e in c1_errs), c1_errs)
+            self.assertTrue(any("UPD-BAD-PMID" in e and "'Maragakis'" in e and "Hu" in e for e in c1_errs), c1_errs)
+            self.assertTrue(any("syn.html:DATA_SUM" in e and "'Pan'" in e for e in c1_errs), c1_errs)
+
+        # C2: Two-digit living IDs L10..L99 covered in legacy sanitizer and sort-override AST regexes
+        self.assertIsNotNone(p4g.SITE_LEGACY_ID_OR_ALIAS_RE.search("candidate L10"))
+        self.assertIsNotNone(p4g.SITE_LEGACY_ID_OR_ALIAS_RE.search("candidate L11"))
+        self.assertIsNotNone(p4g.SITE_LEGACY_ID_OR_ALIAS_RE.search("candidate L99"))
+        self.assertIsNone(p4g.SITE_LEGACY_ID_OR_ALIAS_RE.search("layer L5 excitatory neurons"))
+        self.assertIsNotNone(p4g._SORT_ID_LITERAL_RE.match("L10"))
+        self.assertIsNotNone(p4g._SORT_ID_LITERAL_RE.match("L11"))
+        with tempfile.TemporaryDirectory() as td:
+            bad_sort = Path(td) / "bad_sort.py"
+            bad_sort.write_text('def portfolio_sort_key(row):\n    return (0 if row["portfolio_id"] == "L11" else 1,)\n', encoding="utf-8")
+            c2_errs = p4g.check_deterministic_sort_no_id_overrides(bad_sort)
+            self.assertTrue(any("L11" in e for e in c2_errs), c2_errs)
+
+        # C3: SCHEMAS.md section 13 primary_evidence_basis enum parity against EVIDENCE_BASIS_ORDER
+        if (p4_scripts / "_phase4_helpers.py").is_file():
+            import _phase4_helpers as p4h
+
+            self.assertEqual(p4g._CANONICAL_EVIDENCE_BASIS_ENUMS, set(p4h.EVIDENCE_BASIS_ORDER.keys()))
+        with tempfile.TemporaryDirectory() as td:
+            pub_root = Path(td)
+            (pub_root / "schemas").mkdir()
+            (pub_root / "schemas" / "SCHEMAS.md").write_text(
+                "## 13. `registries/phase4_unified_portfolio.csv`\n"
+                "| `primary_evidence_basis` | `MEASURED_HUMAN_GENETICS_AND_SPLICING` | drifted |\n"
+                "## 14. Next\n",
+                encoding="utf-8",
+            )
+            c3_errs = p4g.check_public_doc_release_parity(
+                pub_root,
+                expected_version="2.16.0",
+                n_port=62,
+                n_cis=43,
+                n_ds=70,
+                n_ovl=23,
+                n_upd=167,
+                n_trials=306,
+            )
+            self.assertTrue(any("SCHEMAS.md#13" in e and "MEASURED_HUMAN_GENETICS_AND_SPLICING" in e for e in c3_errs), c3_errs)
+
+        # C4a: Case-duplicate DOI key gate inside check_citation_lock_doi_hygiene
+        self.assertEqual(p4g.check_citation_lock_doi_hygiene(lock_fp), [])
+        with tempfile.TemporaryDirectory() as td:
+            dup_lk = Path(td) / "dup_lock.json"
+            dup_lk.write_text(
+                json.dumps(
+                    {
+                        "banned_mismatched_ids": [],
+                        "pmids": {},
+                        "dois": {
+                            "10.1016/j.cell.2022.05.021": {"title": "Human TMEM175", "journal": "Cell", "year": 2022},
+                            "10.1016/J.CELL.2022.05.021": {"title": "Human TMEM175", "journal": "Cell", "year": 2022},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            c4_errs = p4g.check_citation_lock_doi_hygiene(dup_lk)
+            self.assertTrue(any("CITATION_LOCK_CASE_DUPLICATE_DOI" in e for e in c4_errs), c4_errs)
+
+        # C5: Indefinite-article vowel-swap scar, M2a/M2b/Code-6 raw prose tokens, and Home CI jargon gate
+        self.assertTrue(
+            any("POST_SANITIZER_SCAR" in e for e in p4g.check_post_sanitizer_grammar_scars("Using a antemortem CSF biomarker.")),
+            "Expected POST_SANITIZER_SCAR on 'a antemortem'",
+        )
+        self.assertEqual(sorted(p4g.RAW_PROSE_TOKEN_RE.findall("Lumbar M2a, M2b, and Code-6 safety")), ["Code-6", "M2a", "M2b"])
+        c5_raw_errs = p4g.check_rendered_prose_and_tier4_integrity(
+            'const DATA_SUM = {"EALS-018": {"verdict": "NYGC Lumbar M2b and Code-6 safety"}};\n',
+            "syn.html",
+        )
+        self.assertTrue(any("M2b" in e and "Code-6" in e for e in c5_raw_errs), c5_raw_errs)
+        c5_ci_errs = p4g.check_release_bullet_bold_and_dynamic_workbench(
+            'const DATA_RELEASE_META = [{"tag":"v2.16.0","digest":"Updated with 0 frozen-CSV diffs.","bullets":["Audit: clean"]}];\n',
+            ROOT,
+            lbl="syn.html",
+        )
+        self.assertTrue(any("RELEASE_HOME_CI_JARGON" in e for e in c5_ci_errs), c5_ci_errs)
+
+        # C6: test_shared_loaders.py --clean-clone preset & mutual exclusion with --require-all
+        runner_fp = ROOT / "scripts" / "test_shared_loaders.py"
+        r_mut1 = subprocess.run([sys.executable, str(runner_fp), "--require-all", "--clean-clone"], capture_output=True, text=True)
+        self.assertEqual(r_mut1.returncode, 2, r_mut1.stderr)
+        self.assertIn("--require-all cannot be combined", r_mut1.stderr)
+        r_mut2 = subprocess.run([sys.executable, str(runner_fp), "--require-all", "--allow-skip-tags", "rdkit"], capture_output=True, text=True)
+        self.assertEqual(r_mut2.returncode, 2, r_mut2.stderr)
+        r_ok = subprocess.run(
+            [sys.executable, str(runner_fp), "--suite", "unit", "--clean-clone", "-k", "test_load_locked_citations_extract_and_non_vacuous"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

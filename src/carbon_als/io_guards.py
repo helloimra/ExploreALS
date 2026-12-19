@@ -293,9 +293,14 @@ def load_locked_citations(
             if pid not in pmids_map:
                 raise KeyError(f"UNLOCKED_PMID_IN_LOAD_LOCKED_CITATIONS: PMID:{pid} (key={key!r})")
             rec = pmids_map[pid]
+            yr_val = rec.get("year")
+            if yr_val is None:
+                pd_head = str(rec.get("pubdate") or "")[:4]
+                yr_val = int(pd_head) if pd_head.isdigit() else None
             row: dict[str, Any] = {
                 "pmid": pid,
                 "first_author": rec.get("first_author"),
+                "year": yr_val,
                 "pubdate": rec.get("pubdate"),
                 "journal": rec["journal"],
                 "title": rec["title"],
