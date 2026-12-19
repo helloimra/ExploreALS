@@ -2810,7 +2810,7 @@ def check_author_citation_proximity_concordance(
                 rid = str(row.get("update_id") or row.get("accession_id") or row.get("living_id") or row.get("evidence_id") or "?")
                 _check_blob(f"{csv_fp.name}:{rid}", " ".join(str(v or "") for v in row.values()))
     if html_text:
-        for var_name in ("DATA_SUM", "DATA_RELEASE_META"):
+        for var_name in ("DATA_SUM", "DATA_RELEASE_META", "DATA_MONOGRAPHS"):
             obj = _extract_inline_json(html_text, var_name)
             if obj is not None:
                 _check_blob(f"{lbl}:{var_name}", json.dumps(obj, ensure_ascii=False))

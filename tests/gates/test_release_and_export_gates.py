@@ -4006,6 +4006,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             syn_html = (
                 'const DATA_SUM = {"EALS-062": {"proves": "Pan et al. 2026 DOI:10.64898/2026.12.07.26355857"}};\n'
                 'const DATA_RELEASE_META = [];\n'
+                'const DATA_MONOGRAPHS = {"EALS-001": {"note": "Maragakis 2026 (PMID:35750034)"}};\n'
             )
             c1_errs = p4g.check_author_citation_proximity_concordance(
                 lock_fp,
@@ -4013,10 +4014,11 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
                 html_text=syn_html,
                 lbl="syn.html",
             )
-            self.assertEqual(len(c1_errs), 3, f"Expected 3 synthetic C1 errors, got: {c1_errs}")
+            self.assertEqual(len(c1_errs), 4, f"Expected 4 synthetic C1 errors, got: {c1_errs}")
             self.assertTrue(any("UPD-BAD-DOI" in e and "'Pan'" in e and "Spence" in e for e in c1_errs), c1_errs)
             self.assertTrue(any("UPD-BAD-PMID" in e and "'Maragakis'" in e and "Hu" in e for e in c1_errs), c1_errs)
             self.assertTrue(any("syn.html:DATA_SUM" in e and "'Pan'" in e for e in c1_errs), c1_errs)
+            self.assertTrue(any("syn.html:DATA_MONOGRAPHS" in e and "'Maragakis'" in e for e in c1_errs), c1_errs)
 
         # C2: Two-digit living IDs L10..L99 covered in legacy sanitizer and sort-override AST regexes
         self.assertIsNotNone(p4g.SITE_LEGACY_ID_OR_ALIAS_RE.search("candidate L10"))
