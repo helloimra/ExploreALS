@@ -28,6 +28,7 @@ from .guards import (
     flag_relative_depth_outliers,
     is_snrna_pair_cross_lineage_ambient_soup,
     iter_openpyxl_header_dicts,
+    load_gnomad_v41_gene_constraints,
     load_portfolio_gene_symbols,
     parse_nygc_reported_mutation_genotype,
     read_h5ad_obs_column,
@@ -36,6 +37,7 @@ from .guards import (
     resolve_dataset_path,
     select_unambiguous_protein_group_rows,
     truncate_excel_header_at_blank,
+    verify_datasets_against_manifest,
 )
 from .spatial_snrna import (
     PINEDA_COMPOSITE_CELLTYPES,
@@ -72,6 +74,7 @@ __all__ = [
     "load_brown2022_splicing",
     "load_bye2025_screen",
     "load_edinburgh_pseudobulk",
+    "load_gnomad_v41_gene_constraints",
     "load_oneill2025_subtypes",
     "load_pineda2024_pseudobulk",
     "load_portfolio_gene_symbols",
@@ -84,4 +87,5 @@ __all__ = [
     "resolve_dataset_path",
     "select_unambiguous_protein_group_rows",
     "truncate_excel_header_at_blank",
+    "verify_datasets_against_manifest",
 ]

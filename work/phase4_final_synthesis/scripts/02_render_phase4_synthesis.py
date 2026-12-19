@@ -339,13 +339,16 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.16.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.17.0 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
-            f"{t3_cnt} Tier 3 Discovery including newly admitted EALS-062 TMEM175 [chr4p16.3 DGKQ coloc & Hu 2022 LyPAP gates], "
-            f"EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, EALS-040 TRAPPC12, and EALS-015/EALS-014 "
-            f"subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including symmetrically parked EALS-018 C1q beside EALS-047 "
-            f"and reclassified EALS-021 icerguastat under evidence-first deterministic sorting). Includes the 9-row Mechanistic Contrasts "
-            f"matrix and {len(js_updates)} Living Research Log entries, incorporating v2.16.0 Dec 2026 clinical catalysts (peer-reviewed "
+            f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, "
+            f"EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including newly "
+            f"parked EALS-062 TMEM175 [retired Wingo DGKQ pQTL vs sub-GWS GWAS, FinnGen R12 Signal #1 flip, SuSiE p.Q65P exclusion, "
+            f"unresolved GAK/IDUA spinal QTLs, postmortem splicing/proteomics nulls, and ALS lysosomal alkalinization polarity hazard], "
+            f"symmetrically parked EALS-018 C1q beside EALS-047, and EALS-021 icerguastat under evidence-first deterministic sorting). "
+            f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, incorporating "
+            f"v2.17.0 chr4p16.3 multi-signal dissection and EALS-062 Tier 4 parking (UPD-2026-12-19-08..09, RUN-P4-046; 1,280 PMIDs "
+            f"locking Wie 2021 PMID:33505021, Jinn 2019 PMID:31261387, Krohn 2020 PMID:31658403; 1,167 DOIs), v2.16.0 Dec 2026 clinical catalysts (peer-reviewed "
             f"MERIDIAN PMID:43183117 N=249 completing 3/3 systemic complement failures, EUCT:2025-522580-15-00 UNITE-ALS safety early "
             f"termination, DAZALS attrition, ASTRALS VHB937 PMID:43076885, 11 net-new CT.gov trials), Tier-A 3D structure staging "
             f"(DS_PDB_TMEM175_LYPAP 7UNL/7UNM/AF-Q9BSA9-F1 and DS_PDB_DEC2026_IMMUNE 23QZ/32SR/47NH), van Zuiden Nature 2026 20-RBP "

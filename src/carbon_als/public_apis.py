@@ -1361,3 +1361,109 @@ def resolve_canonical_uniprot_accession(
             f"zero reviewed human Swiss-Prot entries carry primary_gene_symbol=={target!r}"
         )
     raise ValueError(f"UNIPROT_NO_CANONICAL_HUMAN_REVIEWED_MATCH: {target!r}")
+
+
+def parse_pubmed_efetch_xml(
+    raw_xml: bytes,
+    *,
+    verified_via: str = "ncbi_efetch",
+    backfill_pmids: set[str] | tuple[str, ...] = (),
+) -> dict[str, dict[str, Any]]:
+    """Parse NCBI PubMed efetch XML into citation-lock records with automatic ErratumIn extraction and int years.
+
+    Captures `<CommentsCorrections RefType="ErratumIn">` into `corrections_noted` (matching schemas/verified_citations_lock.json),
+    guarantees `year` is `int | None`, canonicalizes DOIs to lowercase, and separates net-new vs backfill provenance tags.
+    """
+    import xml.etree.ElementTree as ET
+
+    bf_set = {str(p).strip() for p in backfill_pmids}
+    root = ET.fromstring(raw_xml)
+    out: dict[str, dict[str, Any]] = {}
+    for art in root.findall(".//PubmedArticle"):
+        pmid = str(art.findtext(".//MedlineCitation/PMID") or "").strip()
+        if not pmid:
+            continue
+        ti_el = art.find(".//Article/ArticleTitle")
+        title = " ".join("".join(ti_el.itertext()).split()) if ti_el is not None else ""
+        journal = str(
+            art.findtext(".//Article/Journal/ISOAbbreviation")
+            or art.findtext(".//Article/Journal/Title")
+            or ""
+        ).strip()
+        yr_str = str(
+            art.findtext(".//Article/Journal/JournalIssue/PubDate/Year")
+            or art.findtext(".//Article/Journal/JournalIssue/PubDate/MedlineDate")
+            or art.findtext(".//Article/ArticleDate/Year")
+            or ""
+        ).strip()
+        yr_digits = "".join(ch for ch in yr_str[:4] if ch.isdigit())
+        yr_int: int | None = int(yr_digits) if len(yr_digits) == 4 else None
+        mo_str = str(art.findtext(".//Article/Journal/JournalIssue/PubDate/Month") or "").strip()
+        pubdate = f"{yr_int} {mo_str}".strip() if yr_int else (yr_str or "Unknown")
+        au_el = art.find(".//Article/AuthorList/Author[1]")
+        first_author = ""
+        if au_el is not None:
+            ln = str(au_el.findtext("LastName") or au_el.findtext("CollectiveName") or "").strip()
+            init = str(au_el.findtext("Initials") or "").strip()
+            first_author = f"{ln} {init}".strip() if ln else ""
+        doi = ""
+        pmcid = ""
+        for aid in art.findall(".//PubmedData/ArticleIdList/ArticleId"):
+            id_type = str(aid.attrib.get("IdType") or "").lower()
+            val = str(aid.text or "").strip()
+            if id_type == "doi" and val:
+                doi = val.lower()
+            elif id_type == "pmc" and val:
+                pmcid = val
+        pub_types = [
+            str(pt.text or "").strip()
+            for pt in art.findall(".//Article/PublicationTypeList/PublicationType")
+            if str(pt.text or "").strip()
+        ]
+        cc_nodes = art.findall(".//CommentsCorrectionsList/CommentsCorrections")
+        retracted = any(
+            str(cc.attrib.get("RefType") or "") == "RetractionIn" for cc in cc_nodes
+        ) or any("retracted publication" in pt.lower() for pt in pub_types)
+        corrections_noted = []
+        for cc in cc_nodes:
+            rt = str(cc.attrib.get("RefType") or "").strip()
+            if rt == "ErratumIn":
+                c_pmid = str(cc.findtext("PMID") or "").strip()
+                c_src = str(cc.findtext("RefSource") or "").strip()
+                if c_pmid or c_src:
+                    corrections_noted.append({"pmid": c_pmid, "ref_type": rt, "source": c_src})
+        via_tag = f"{verified_via}_backfill" if pmid in bf_set else verified_via
+        rec: dict[str, Any] = {
+            "pmid": pmid,
+            "title": title,
+            "first_author": first_author or "Unknown",
+            "journal": journal or "Unknown",
+            "year": yr_int,
+            "pubdate": pubdate,
+            "doi": doi or None,
+            "pub_types": pub_types or ["Journal Article"],
+            "retracted": retracted,
+            "verified_via": via_tag,
+        }
+        if corrections_noted:
+            rec["corrections_noted"] = corrections_noted
+        if pmcid:
+            rec["pmcid"] = pmcid
+        out[pmid] = rec
+    return out
+
+
+def find_unlocked_erratum_pmids(
+    records: dict[str, dict[str, Any]],
+    locked_pmids: set[str] | dict[str, Any],
+) -> list[str]:
+    """Return sorted ErratumIn PMIDs referenced in corrections_noted that are absent from locked_pmids."""
+    locked = set(locked_pmids.keys()) if isinstance(locked_pmids, dict) else set(locked_pmids)
+    missing: set[str] = set()
+    for rec in records.values():
+        for corr in rec.get("corrections_noted") or []:
+            if isinstance(corr, dict) and corr.get("ref_type") == "ErratumIn":
+                ep = str(corr.get("pmid") or "").strip()
+                if ep and ep not in locked:
+                    missing.add(ep)
+    return sorted(missing)

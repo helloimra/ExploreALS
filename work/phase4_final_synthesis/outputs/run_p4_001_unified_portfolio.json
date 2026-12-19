@@ -14,8 +14,8 @@
   },
   "counts_by_scientific_tier": {
     "TIER_2_FOCUSED_GATE_FIRST": 5,
-    "TIER_3_EXPLORATORY_DISCOVERY": 24,
-    "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 10,
+    "TIER_3_EXPLORATORY_DISCOVERY": 23,
+    "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 11,
     "COMPANION_PROTOCOL_ONLY": 1,
     "BIOMARKER_BENCHMARK_ONLY": 7,
     "DROPPED_FALSIFIED_EXCLUDED": 15
@@ -45,8 +45,8 @@
       "DROPPED_FALSIFIED_EXCLUDED": 4
     },
     "LIVING_EVIDENCE_INTAKE": {
-      "TIER_3_EXPLORATORY_DISCOVERY": 9,
-      "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 1
+      "TIER_3_EXPLORATORY_DISCOVERY": 8,
+      "TIER_4_PARKED_INSUFFICIENT_EVIDENCE": 2
     }
   },
   "explore_tier_to_carbon_decision": {
@@ -780,7 +780,7 @@
   },
   "registry_sha12": {
     "candidate_accessions": "4b6a17537462",
-    "phase4_unified_portfolio": "f34409aa8cdb",
+    "phase4_unified_portfolio": "1f071fc00a79",
     "phase4_unified_cis_intervals": "a8ee13219804",
     "phase3_sso_offtarget_audit": "84fbbcd5b9e2",
     "phase3_execution_readiness": "ea4b86a02f75",

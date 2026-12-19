@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (167 rows, 48 releases).
+"""Clean display projection for Living Research Log entries (169 rows, 49 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,18 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.17.0",
+        "dt": "2026-12-19",
+        "scope": "PORTFOLIO_CHANGE",
+        "badge": "TMEM175 Parked T4 · 169 Log",
+        "digest": "Completed chr4p16.3 multi-signal fine-mapping, postmortem splicing/proteomics, and lysosomal-polarity evaluation of EALS-062 (TMEM175), retiring Wingo NHW DGKQ primary brain pQTL confounding (PP.H3=0.8530) and resolving 5'-UTR Kozak-proximal rs2290402 as a distinct 3rd axis. Because EUR ALS GWAS peaks stay sub-genome-wide with FinnGen R12 Signal 1 sign reversal (p_het=0.019), 38.2:1 SuSiE p.Q65P exclusion, unresolved GAK/IDUA spinal QTLs, postmortem splicing/proteomics nulls, and ALS lysosomal alkalinization risk, EALS-062 is parked from Tier 3 to Tier 4 Watchlist (23 Tier 3 / 11 Tier 4; Unproven status preserved; 1,281 locked PMIDs).",
+        "summary": "Completed ExploreALS v2.17.0 deep chr4p16.3 fine-mapping, postmortem splicing, eCLIP, proteomics, CRISPR, and lysosomal-polarity evaluation of EALS-062 (TMEM175) backed by 4 SHA-256-verified core datasets (3 Tier-A open plus 1 Tier-B publisher HTTPS fetch DS_CRYPTIC; RUN-P4-046, UPD-2026-12-19-08..09; 169 Living Research Log entries across 49 releases; 70 datasets unchanged; 1,281 PMIDs [+4 net-new: Wie 2021 PMID:33505021 + ErratumIn PMID:33790472, Jinn 2019 PMID:31261387, Krohn 2020 PMID:31658403; live-backfilled Oh 2022 PNAS PMID:36279431 and Zhang 2023 Mol Cell PMID:37390818; 0 v2.17.0 retractions], 1,168 unique canonical lowercase DOIs [0 case duplicates], 306 ClinicalTrials.gov records plus 26 international = 332 total studies unchanged; 114 live gnomAD v4.1.1 genes; 222 verified statistical contrasts; 62 total hypotheses; historical archive tables unchanged). First, multi-signal chr4p16.3 dissection retires Wingo NHW DGKQ primary brain pQTL rs3755958 (p=1.061e-53) on Signal 1 (PP.H3=0.8530, max CS PP.H4=0.1999 at 1e-5 / 0.0244 at 1e-6) and under p.M393T COJO (p=0.3989; joint p=0.4144), shows rs873786-conditioned van Rheenen 2021 EUR GWAS peaks at TMEM175 p.M393T (rs34311866, p_cond=2.043e-6; Jinn 2019 PMID:31261387; p.M393T/p.Q65P synucleinopathy genetics Krohn 2020 PMID:31658403), solves the Wingo TMEM175 MESuSiE paradox via 5'-UTR (c.-10C>T, Kozak-proximal) rs2290402 (p=2.429e-9; distinct 3rd axis PP.H3=0.8376), and uses WT AlphaGenome 2 (non-commercial research use only) to confirm p.Q65P abolishes distal NAGNAG acceptor 950424 (-99.6% FC / -99.9% CSC SSU; observed SJ=4.6523 on a minor 1.94-2.58% GTEx MANE isoform vs 100% coding p.Q65P). Yet both EUR GWAS peaks stay sub-genome-wide (1.257e-7, 5.844e-7), FinnGen R12 (n=667 ALS cases; Kurki 2023 PMID:36653562) flips sign on Signal 1 (rs873786 p_het=0.0189; p.Q65P p_het=0.0191), SuSiE-RSS excludes p.Q65P (PIP=0.0229) by 38.2:1 behind rs873786 (PIP=0.8729; 0 credible sets for Signal 2), and Humphrey 2023 (PMID:36482247) CSC GAK eQTL (S2 PP.H4=0.3221) plus LSC IDUA sQTL (0.3155) remain unresolved competitors. Second, TMEM175 Ex1-to-Ex5 skipping chr4:932540-951207(+) replicates across 3 cellular models (Brown 2022, Mendeley SGSeq iMN 18.6%/iGN 20.4%, Rummens GSE284828 exact permutation p=0.10) and escapes canonical EJC-NMD via an in-frame Exon-6 ATG (388 aa deleting TM1-TM2/I46; 0/2 unstressed NGN2 Introns 1-4 eCLIP peaks), yet fails cell-type-adjusted postmortem confirmation (Faura 2025 S10 C9orf72 PMID:40478310 cluster FDR=0.0243 ranks Ex1-Ex5 #7 and fails Table S20 vs surviving DGKQ Table S18 and GAK Table S5; absent in Ma 2022 FACS PMID:35197626, Humphrey spinal cord, and Conlon cerebellum; GTEx BA9 0.009%), with zero confirmed selective loss across Spillman 2026 (PMID:42789089; Homogenate fails STMN2/NEFL controls; Synaptosome null p=0.571), PXD031964 (1 peptide), Scialo 2025 (PMID:40157355, 0/11 runs), and Konig 2026 / Ryan 2025 CRISPR screens despite Yadav 2023 spinal MN expression (38.49 CPM, PMID:36731429). Given ALS/FTD lysosomal vulnerability (Papadopoulos 2017 PMID:27753622; Clarke 2024 PMID:39593143; Tian 2021 PMID:34031600; Hilton 2026 PMID:43161380), blunt H+-leak agonism (Hu 2022 PMID:35750034; LAMP-1/2 brake Zhang 2023 PMID:37390818; drug- and LAMP-free [K+-bound] 7UNL/7UNM Oh 2022 PMID:35608336; pore blocker 4-AP vs non-selective activator DCPIB Oh 2022 PMID:36279431) risks worsening hydrolase failure versus AKT-gated K+ stabilization (Wie 2021 PMID:33505021; K+-over-H+ pore selectivity unproven), parking EALS-062 in Tier 4 Watchlist (23 Tier 3 / 11 Tier 4; Unproven status preserved) with pre-registered GWAS and iPSC-MN reopen triggers.",
+        "bullets": [
+            "chr4p16.3 Fine-Mapping (UPD-2026-12-19-08): Retires Wingo NHW DGKQ brain pQTL confounding (rs3755958, PP.H3=0.8530) and resolves 5'-UTR rs2290402 (PP.H3=0.8376), while exposing sub-genome-wide EUR GWAS (1.257e-7, 5.844e-7), opposite-sign FinnGen R12 Signal 1 (p_het=0.0189/0.0191), SuSiE-RSS 38.2:1 exclusion of p.Q65P, and unresolved Humphrey GAK/IDUA spinal QTL competition.",
+            "Postmortem Nulls & Tier 4 Park (UPD-2026-12-19-09): Downgrades TMEM175 Ex1-to-Ex5 to a cell-model-only, EJC-NMD-escaping (388 aa) readout failing Faura Table S20, Ma FACS, and Spillman/PXD031964/Scialo/CRISPR screens, elevates ALS-vs-PD lysosomal alkalinization polarity (Wie 2021 PMID:33505021 vs Hu 2022 PMID:35750034; LAMP-1/2 Zhang 2023 PMID:37390818), and parks EALS-062 to Tier 4 Watchlist (23 Tier 3 / 11 Tier 4; Unproven) with pre-registered reopen triggers.",
+        ],
+    },
     {
         "tag": "v2.16.0",
         "dt": "2026-12-19",
@@ -561,6 +573,30 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-19-09": {
+        "sc": "PORTFOLIO_CHANGE",
+        "shdr": "EALS-062 (TMEM175) Parked to Tier 4 on Postmortem Nulls & Alkalinization Hazard",
+        "dlt": ["EALS-062 Tier 3\u2192Tier 4", "Postmortem Splice & Prot Null", "ALS Alkalinization Hazard"],
+        "htk": "Parked EALS-062 (TMEM175) from Tier 3 to Tier 4 Watchlist (23 Tier 3 / 11 Tier 4; Unproven status preserved) after Ex1-to-Ex5 skipping failed cell-type-adjusted postmortem confirmation (Faura Table S20, Ma FACS), proteomics and CRISPR screens stayed null, and ALS lysosomal alkalinization flagged an acute K+-vs-H+ polarity hazard.",
+        "tk": "Downgrades TMEM175 Ex1-Ex5 (388-aa EJC-NMD escape; 0/2 unstressed NGN2 eCLIP peaks) to a postmortem-unconfirmed cellular readout (Faura Table S20, Spillman, PXD031964, Scialo, and CRISPR null despite Yadav 38.49 CPM), flags ALS lysosomal alkalinization risk vs Wie 2021 K+ stabilization, and parks EALS-062 in Tier 4 Watchlist.",
+        "plbl": "Prior Tier 3 EALS-062 Placement Before Stratified Postmortem Splicing & Polarity Evaluation",
+        "sv": [
+            "Cell-Model Ex1-Ex5 EJC-NMD Escape, Unconfirmed Postmortem Splicing & Proteomics/CRISPR Nulls",
+            "ALS-vs-PD Lysosomal Alkalinization Polarity Hazard & Tier 4 Pre-Registered Reopen Triggers",
+        ],
+    },
+    "UPD-2026-12-19-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "TMEM175 chr4p16.3 Fine-Mapping: DGKQ Retired, FinnGen Flip & GAK/IDUA Limits",
+        "dlt": ["DGKQ pQTL Retired (H3=0.85)", "FinnGen S1 Sign Flip", "p.Q65P Out 38.2:1 · GAK/IDUA"],
+        "htk": "Retired Wingo NHW DGKQ primary brain pQTL confounding (rs3755958, PP.H3=0.8530) and resolved 5'-UTR Kozak-proximal rs2290402 (PP.H3=0.8376), yet exposed sub-genome-wide EUR GWAS peaks, opposite-sign FinnGen R12 Signal 1 (p_het=0.0189/0.0191), SuSiE-RSS 38.2:1 exclusion of p.Q65P, and unresolved GAK/IDUA spinal QTL competition.",
+        "tk": "Retires Wingo NHW DGKQ brain pQTL (PP.H3=0.8530; COJO p=0.399), shows rs873786-conditioned GWAS peaks at p.M393T (p_cond=2.043e-6; Jinn 2019; Krohn 2020), resolves 5'-UTR rs2290402 3rd axis, and confirms WT AlphaGenome 2 minor NAGNAG splicing, while sub-GWS peaks, FinnGen Signal 1 flip, SuSiE p.Q65P exclusion, and Humphrey GAK/IDUA bar Tier 3.",
+        "plbl": "Prior Unresolved chr4p16.3 DGKQ Brain pQTL Competition Without Multi-Signal Fine-Mapping",
+        "sv": [
+            "Wingo NHW DGKQ Brain pQTL Retirement, 5'-UTR rs2290402 Paradox & WT AlphaGenome 2 NAGNAG",
+            "Sub-GWS GWAS Peaks, FinnGen R12 Signal 1 Reversal, SuSiE p.Q65P Exclusion & GAK/IDUA Rivals",
+        ],
+    },
     "UPD-2026-12-19-07": {
         "sc": "REGISTRY_GATE",
         "shdr": "Cross-Biofluid Biomarker Firewall: NPTX2, Tear NULISA & WRAP HDGFL2",

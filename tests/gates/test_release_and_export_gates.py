@@ -1845,7 +1845,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertEqual(tr_by_id[nct]["affected_eals_ids"], "EALS-019")
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:7[89]|[89]\d)` core computational")
-        self.assertRegex(sch_txt, r"`(?:8[6-9]|9\d)`-pipeline")
+        self.assertRegex(sch_txt, r"`(?:8[6-9]|9\d|1\d\d)`-pipeline")
 
         # 3. Living Research Log entries & active surface Konig Cas9 CRISPRko + EALS-030/002/019 sync + Stage C regression bans
         with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
@@ -2443,7 +2443,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:8[1-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"RUN-P4-0(?:3[5-9]|[4-9]\d)")
-        self.assertRegex(sch_txt, r"`(?:89|9\d)`-pipeline")
+        self.assertRegex(sch_txt, r"`(?:89|9\d|1\d\d)`-pipeline")
         self.assertRegex(sch_txt, r"`(?:13[3-9]|1[4-9]\d)` rows: `UPD-\*`")
         m_tr = re.search(r"`(\d+)` rows; `(\d+)` total trials", sch_txt)
         self.assertIsNotNone(m_tr, "SCHEMAS.md missing ClinicalTrials.gov ledger count")
@@ -2572,7 +2572,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:8[2-9]|9\d)` core computational")
         self.assertRegex(sch_txt, r"RUN-P4-0(?:3[6-9]|[4-9]\d)")
-        self.assertRegex(sch_txt, r"`(?:9\d)`-pipeline")
+        self.assertRegex(sch_txt, r"`(?:9\d|1\d\d)`-pipeline")
         self.assertRegex(sch_txt, r"`(?:13[4-9]|1[4-9]\d)` rows: `UPD-\*`")
 
         # 3. Whole-surface compiled HTML, monographs & active CSV Layer-1 gate (+ negative break-tests)
@@ -3915,7 +3915,10 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(p62["gene_or_drug"], "TMEM175")
         self.assertEqual(p62["decision"], "KEEP_EXPLORATORY_UNPROVEN")
         self.assertEqual(p62["epistemic_state"], "UNPROVEN_UNTESTED")
-        self.assertEqual(p62["scientific_actionability_tier"], "TIER_3_EXPLORATORY_DISCOVERY")
+        self.assertIn(
+            p62["scientific_actionability_tier"],
+            {"TIER_3_EXPLORATORY_DISCOVERY", "TIER_4_PARKED_INSUFFICIENT_EVIDENCE"},
+        )
         self.assertEqual(p62["unsolved_hurdle_count"], "4")
         p18 = port_by_acc["EALS-018"]
         self.assertEqual(p18["decision"], "KEEP_EXPLORATORY_UNPROVEN")
@@ -3951,7 +3954,9 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertNotIn("0 frozen-CSV diffs", " ".join(lu_by_id[uid].values()), f"CI jargon in {uid}")
         m_rm = re.search(r"^const DATA_RELEASE_META = (\[.*\]);$", html_txt, re.M)
         self.assertIsNotNone(m_rm)
-        rm_v2160 = json.loads(m_rm.group(1))[0]
+        rm_all = json.loads(m_rm.group(1))
+        rm_v2160 = next((x for x in rm_all if x.get("tag") == "v2.16.0"), None)
+        self.assertIsNotNone(rm_v2160, "Missing v2.16.0 entry in DATA_RELEASE_META")
         self.assertEqual(rm_v2160["tag"], "v2.16.0")
         self.assertNotIn("frozen-CSV", json.dumps(rm_v2160))
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
@@ -4110,6 +4115,225 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             text=True,
         )
         self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+
+    def test_v2170_eals062_chr4p16_dissection_and_tier4_park_gates(self) -> None:
+        """v2.17.0 Option B gates: EALS-062 (TMEM175) Tier 4 parking (Unproven preserved), RUN-P4-046, 1,280 PMIDs, UPD-2026-12-19-08..09."""
+        import csv
+        import json
+        import re
+
+        # 1. RUN-P4-046 JSON (LF-only, decoupled controls & benchmarks, zero raw >=15-nt oligo leaks)
+        r46_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_046_v2170_eals062_chr4p16_park_eval.json"
+        self.assertTrue(r46_fp.is_file(), f"Missing RUN-P4-046 JSON: {r46_fp}")
+        raw_bytes = r46_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-046 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I), "Raw oligo leak in RUN-P4-046")
+        r46 = json.loads(raw_txt)
+        self.assertTrue(r46.get("controls_passed"))
+        self.assertTrue(r46.get("published_benchmark_passed"))
+        self.assertEqual(len(r46.get("datasets_sha256", {})), 4)
+        self.assertEqual(r46["chr4p16_3_9gene_gencode_v46"]["gak_to_tmem175_intervening_bp"], 13)
+        self.assertEqual(r46["chr4p16_3_9gene_gencode_v46"]["tmem175_to_dgkq_intervening_bp"], 230)
+        self.assertEqual(r46["chr4p16_3_9gene_gencode_v46"]["tmem175_mane_intron1_to_intron3_total_bp"], 17657)
+        self.assertEqual(
+            r46["tmem175_3d_geometry"]["pdb_7unl_open"]["intrachain_variant_to_i46_pore"]["A"]["ca_dist_M393_to_I46_A"],
+            23.48,
+        )
+        self.assertEqual(
+            r46["tmem175_3d_geometry"]["pdb_7unm_closed"]["intrachain_variant_to_i46_pore"]["A"]["ca_dist_M393_to_I46_A"],
+            22.67,
+        )
+        self.assertEqual(r46["tmem175_3d_geometry"]["pdb_7unl_open"]["non_polymer_ions"].get("K"), 8)
+        self.assertEqual(r46["tmem175_3d_geometry"]["pdb_7unm_closed"]["non_polymer_ions"].get("K"), 5)
+        self.assertFalse(r46["tmem175_3d_geometry"]["pdb_7unl_open"]["has_lamp_partner_entity"])
+        self.assertIsNotNone(r46["gnomad_chr4p16_constraint"]["gnomad_v41_tsv_9genes"]["PCGF3"]["loeuf"])
+
+        # 2. Citation lock v2.17.0 (1,281+ PMIDs, 1,168+ canonical lowercase DOIs, 0 case dups, ErratumIn on 33505021)
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 17, 0))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1281)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1168)
+        doi_keys = list((lock.get("dois") or {}).keys())
+        self.assertEqual(len(doi_keys), len({d.lower() for d in doi_keys}), "Case-duplicate DOIs detected in v2.17.0 lock")
+        for pid in ("31261387", "31658403", "33505021", "33790472", "36279431", "37390818"):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.17.0 locked PMID:{pid}")
+            self.assertTrue(lock["pmids"][pid].get("year"), f"Missing year on PMID:{pid}")
+            self.assertTrue(lock["pmids"][pid].get("doi"), f"Missing doi on PMID:{pid}")
+        wie_corr = lock["pmids"]["33505021"].get("corrections_noted") or []
+        self.assertTrue(any(c.get("pmid") == "33790472" for c in wie_corr), f"Missing ErratumIn 33790472 on 33505021: {wie_corr}")
+
+        # 3. Portfolio EALS-062 parked in Tier 4 Watchlist (Unproven preserved; 23 Tier 3 / 11 Tier 4) & UPD-08..09
+        with (ROOT / "registries" / "phase4_unified_portfolio.csv").open(encoding="utf-8-sig") as fh:
+            port_rows = list(csv.DictReader(fh))
+        port_by_acc = {r["accession_id"]: r for r in port_rows}
+        p62 = port_by_acc["EALS-062"]
+        self.assertEqual(p62["gene_or_drug"], "TMEM175")
+        self.assertEqual(p62["decision"], "KEEP_EXPLORATORY_UNPROVEN")
+        self.assertEqual(p62["epistemic_state"], "UNPROVEN_UNTESTED")
+        self.assertEqual(p62["scientific_actionability_tier"], "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
+        self.assertEqual(p62["unsolved_hurdle_count"], "4")
+        self.assertNotIn("placed in Tier 3", p62["key_quantitative_anchor"])
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 169)
+        v2170_uids = ("UPD-2026-12-19-08", "UPD-2026-12-19-09")
+        for uid in v2170_uids:
+            self.assertIn(uid, lu_by_id, f"Missing {uid}")
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.17.0")
+            self.assertEqual(lu_by_id[uid]["verification_anchor"], "RUN-P4-046")
+            self.assertNotIn("pH-polarity inspecting", json.dumps(lu_by_id[uid]))
+
+        # 4. Compiled Explorer HTML & SCHEMAS parity
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[7-9]\.\d+\)")
+        for tok in ("PMID:33505021", "PMID:31261387", "PMID:31658403", "PMID:37390818", *v2170_uids):
+            self.assertIn(tok, html_txt, f"Missing {tok!r} in compiled Explorer HTML")
+        self.assertNotIn("pH-polarity inspecting", html_txt)
+        dsum_map = json.loads(re.search(r"^const DATA_SUM = (.*);$", html_txt, re.M).group(1))
+        e62_blob = json.dumps(dsum_map["EALS-062"])
+        for bad_tok in ("apo K+-bound", "S20=False", "NMD_Candidate=No", "Kplus"):
+            self.assertNotIn(bad_tok, e62_blob, f"Unremediated token {bad_tok!r} in DATA_SUM['EALS-062']")
+        m_rm = re.search(r"^const DATA_RELEASE_META = (\[.*\]);$", html_txt, re.M)
+        self.assertIsNotNone(m_rm)
+        rm_all = json.loads(m_rm.group(1))
+        rm_v2170 = next((x for x in rm_all if x.get("tag") == "v2.17.0"), None)
+        self.assertIsNotNone(rm_v2170, "Missing v2.17.0 entry in DATA_RELEASE_META")
+        self.assertNotIn("frozen-CSV", json.dumps(rm_v2170))
+        sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
+        self.assertRegex(sch_txt, r"`(?:9[2-9])` core computational")
+        self.assertRegex(sch_txt, r"`(?:169|1[7-9]\d)` rows: `UPD-\*`")
+
+    def test_v2170_g1_to_g5_retrospective_gates_and_helpers(self) -> None:
+        """G1-G5 post-v2.17.0 retrospective gates: Node formatModality/formatNextTest, Tier-4 prose & S1 edge, manifest SHA/tier, mmCIF _entity, gnomAD ENST, and PubMed ErratumIn."""
+        import json
+        import shutil
+        import tempfile
+        import phase4_gates as p4g
+        from carbon_als.loaders import load_gnomad_v41_gene_constraints, verify_datasets_against_manifest
+        from carbon_als.mmcif_parser import summarize_mmcif_entities
+        from carbon_als.public_apis import find_unlocked_erratum_pmids, parse_pubmed_efetch_xml
+
+        # G1: Compiled HTML formatModality() & formatNextTest() pass live Node VM, and negative fixtures fail loud
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertEqual(p4g.check_modality_and_next_test_js_rendering(html_txt, lbl="index.html"), [])
+        if shutil.which("node"):
+            syn_bad_html = (
+                'const ENUM_LABELS = {\n};\n'
+                'const DATA_PORT = [{"id":"EALS-999","mod":"Lysosomal Kplus Selective Stabilization Pre Polarity Gate","nxt":"Trigger: (1) GWAS; OR (2) iPSC rescue"}];\n'
+                'function formatModality(s){\n  return String(s);\n}\n'
+                'function splitTopClauses(raw, sepRe){\n  return String(raw).split(sepRe).map(x=>x.trim()).filter(Boolean);\n}\n'
+                'function formatNextTest(s){\n  return "<ul>" + splitTopClauses(s, /;\\s+|(?=\\([12]\\)\\s)/).map(c=>"<li>"+c+"</li>").join("") + "</ul>";\n}\n'
+            )
+            g1_errs = p4g.check_modality_and_next_test_js_rendering(syn_bad_html, lbl="syn.html")
+            self.assertTrue(any("MODALITY_FORMAT_LEAK" in e for e in g1_errs), g1_errs)
+            self.assertTrue(any("NEXT_TEST_ORPHAN_BULLET" in e for e in g1_errs), g1_errs)
+
+        # G2: Active-portfolio Tier-4 stale 'placed in Tier 3' prose gate
+        g2_bad = p4g.check_active_portfolio_tier_prose_parity(
+            [{
+                "accession_id": "EALS-999",
+                "scientific_actionability_tier": "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
+                "key_quantitative_anchor": "Gene X is placed in Tier 3 Exploratory Discovery on pilot data.",
+            }]
+        )
+        self.assertTrue(any("ACTIVE_TIER4_STALE_TIER3_OPENER" in e for e in g2_bad), g2_bad)
+        g2_ok = p4g.check_active_portfolio_tier_prose_parity(
+            [{
+                "accession_id": "EALS-999",
+                "scientific_actionability_tier": "TIER_4_PARKED_INSUFFICIENT_EVIDENCE",
+                "key_quantitative_anchor": "Gene X is parked from Tier 3 to Tier 4 Watchlist strictly as unproven.",
+            }]
+        )
+        self.assertEqual(g2_ok, [])
+
+        # G3: Tier-4 edge_text Sentence-1 contrast gate & awkward 'inspecting' sanitizer-scar gate
+        g3_scar = p4g.check_post_sanitizer_grammar_scars("Reviewed without ALS lysosomal pH-polarity inspecting.")
+        self.assertTrue(any("POST_SANITIZER_SCAR" in e for e in g3_scar), g3_scar)
+        syn_t4_s1 = (
+            'const DATA_PORT = [{"id":"EALS-999","tier":"TIER_4_PARKED_INSUFFICIENT_EVIDENCE","dec":"KEEP_EXPLORATORY_UNPROVEN","epi":"UNPROVEN_UNTESTED"}];\n'
+            'const DATA_SUM = {"EALS-999":{"verdict":"Parked in Tier 4 Watchlist.","edge_kind":"TIER4_PARKED_WATCHLIST",'
+            '"edge_text":"Brain pQTL confounding is retired and conditional GWAS peaks at coding variant M393T. However, postmortem nulls persist."}};\n'
+        )
+        g3_edge = p4g.check_rendered_prose_and_tier4_integrity(syn_t4_s1, "syn_t4.html")
+        self.assertTrue(any("TIER4_EDGE_S1_MISSING_BLOCKER" in e for e in g3_edge), g3_edge)
+
+        # G4: Shared manifest SHA/tier verifier, mmCIF _entity parser, and gnomAD v4.1 ENST constraint loader
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            (troot / "data").mkdir()
+            (troot / "registries").mkdir()
+            f_ok = troot / "data" / "a.txt"
+            f_ok.write_bytes(b"hello-carbon-als\n")
+            import hashlib
+            h_ok = hashlib.sha256(b"hello-carbon-als\n").hexdigest()
+            (troot / "registries" / "datasets_manifest.csv").write_text(
+                "dataset_id,local_relpath,sha256,redistribution_tier\n"
+                f"DS_A,data/a.txt,{h_ok},TIER_A_OPEN_REDISTRIBUTABLE\n"
+                f"DS_B,data/a.txt,{'0' * 64},TIER_B_PUBLISHER_HTTPS_FETCH\n",
+                encoding="utf-8",
+            )
+            res_ok = verify_datasets_against_manifest(["DS_A"], root=troot)
+            self.assertTrue(res_ok["all_matched"])
+            self.assertEqual(res_ok["redistribution_tiers"]["DS_A"], "TIER_A_OPEN_REDISTRIBUTABLE")
+            res_bad = verify_datasets_against_manifest(["DS_A", "DS_B"], root=troot)
+            self.assertFalse(res_bad["all_matched"])
+            self.assertTrue(any("DS_B:SHA_MISMATCH" in m for m in res_bad["mismatches"]))
+
+            # Synthetic mmCIF _entity loop_ test
+            cif_fp = troot / "syn.cif"
+            cif_fp.write_text(
+                "data_SYN\n#\nloop_\n_entity.id\n_entity.type\n_entity.pdbx_description\n_entity.pdbx_number_of_molecules\n"
+                "1 polymer 'Endosomal/lysosomal potassium channel TMEM175' 2\n"
+                "2 non-polymer 'POTASSIUM ION' 8\n"
+                "3 water water 120\n#\n",
+                encoding="utf-8",
+            )
+            esum = summarize_mmcif_entities(cif_fp)
+            self.assertEqual(esum["non_polymer_ions"], {"K": 8})
+            self.assertEqual(esum["water_count"], 120)
+            self.assertFalse(any("lamp" in d.lower() for d in esum["polymer_entities"]))
+
+            # Synthetic gnomAD v4.1 ENST prioritization test (NM_* null must not shadow ENST canonical)
+            gn_fp = troot / "gnomad.tsv"
+            gn_fp.write_text(
+                "gene\ttranscript\tmane_select\tcanonical\tlof.oe_ci.upper\tlof.pLI\n"
+                "PCGF3\tNM_006315.5\tTrue\tFalse\t\t\n"
+                "PCGF3\tENST00000362003\tFalse\tTrue\t0.500\t0.9715\n",
+                encoding="utf-8",
+            )
+            gn_res = load_gnomad_v41_gene_constraints(["PCGF3"], gnomad_tsv=gn_fp)
+            self.assertEqual(gn_res["PCGF3"]["transcript"], "ENST00000362003")
+            self.assertAlmostEqual(gn_res["PCGF3"]["loeuf"], 0.5, places=4)
+
+        # G5: Shared PubMed efetch XML parser with automatic ErratumIn extraction & unlocked erratum detector
+        syn_xml = (
+            b"<PubmedArticleSet><PubmedArticle><MedlineCitation>"
+            b"<PMID>33505021</PMID><Article><Journal><ISOAbbreviation>Nature</ISOAbbreviation>"
+            b"<JournalIssue><PubDate><Year>2021</Year><Month>Mar</Month></PubDate></JournalIssue></Journal>"
+            b"<ArticleTitle>A growth-factor-activated lysosomal K+ channel.</ArticleTitle>"
+            b"<AuthorList><Author><LastName>Wie</LastName><Initials>J</Initials></Author></AuthorList>"
+            b"<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article>"
+            b"<CommentsCorrectionsList><CommentsCorrections RefType=\"ErratumIn\">"
+            b"<RefSource>Nature. 2021 Apr;592(7855):E10.</RefSource><PMID>33790472</PMID>"
+            b"</CommentsCorrections></CommentsCorrectionsList></MedlineCitation>"
+            b"<PubmedData><ArticleIdList><ArticleId IdType=\"doi\">10.1038/S41586-021-03185-Z</ArticleId>"
+            b"</ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"
+        )
+        parsed = parse_pubmed_efetch_xml(syn_xml, verified_via="ncbi_efetch_test")
+        rec = parsed["33505021"]
+        self.assertEqual(rec["year"], 2021)
+        self.assertIsInstance(rec["year"], int)
+        self.assertEqual(rec["doi"], "10.1038/s41586-021-03185-z")
+        self.assertEqual(rec["corrections_noted"][0]["pmid"], "33790472")
+        self.assertEqual(find_unlocked_erratum_pmids(parsed, {"33505021"}), ["33790472"])
+        self.assertEqual(find_unlocked_erratum_pmids(parsed, {"33505021", "33790472"}), [])
 
 
 if __name__ == "__main__":

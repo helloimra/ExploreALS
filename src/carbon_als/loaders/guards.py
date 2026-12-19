@@ -989,6 +989,120 @@ def parse_nygc_reported_mutation_genotype(mut_raw: Any) -> str:
     return "Non_C9_SOD1"
 
 
+def _sha256_path_raw(path: Path) -> str:
+    """Compute canonical raw SHA-256 digest matching verify_carbon_als.sha256_path for a file or directory."""
+    import hashlib
+
+    if path.is_file():
+        h = hashlib.sha256()
+        with path.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    tree = hashlib.sha256()
+    for fp in sorted((x for x in path.rglob("*") if x.is_file()), key=lambda x: x.relative_to(path).as_posix()):
+        rel = fp.relative_to(path).as_posix()
+        tree.update(f"{rel}:{_sha256_path_raw(fp)}\n".encode("utf-8"))
+    return tree.hexdigest()
+
+
+def verify_datasets_against_manifest(
+    dataset_ids: Sequence[str],
+    *,
+    manifest_path: Path | None = None,
+    root: Path | None = None,
+    sha256_fn: Any | None = None,
+) -> dict[str, Any]:
+    """Verify staged dataset paths match exact SHA-256 digests and return canonical redistribution tiers from datasets_manifest.csv.
+
+    Replaces tautological len(h) == 64 checks and prevents mislabeling TIER_B_PUBLISHER_HTTPS_FETCH datasets
+    (e.g. DS_CRYPTIC) as Tier-A open redistributables.
+    """
+    import csv
+    from collections import Counter
+
+    base = Path(root) if root is not None else Path(__file__).resolve().parents[3]
+    mfp = Path(manifest_path) if manifest_path is not None else (base / "registries" / "datasets_manifest.csv")
+    if not mfp.is_file():
+        raise FileNotFoundError(f"MANIFEST_NOT_FOUND: {mfp}")
+    with mfp.open(encoding="utf-8-sig", newline="") as fh:
+        manifest_by_id = {str(r["dataset_id"]).strip(): r for r in csv.DictReader(fh)}
+
+    hasher = sha256_fn if sha256_fn is not None else _sha256_path_raw
+    paths: dict[str, Path] = {}
+    actual_sha: dict[str, str] = {}
+    expected_sha: dict[str, str] = {}
+    tiers: dict[str, str] = {}
+    mismatches: list[str] = []
+
+    for ds_id in dataset_ids:
+        key = str(ds_id).strip()
+        if key not in manifest_by_id:
+            mismatches.append(f"{key}:MISSING_IN_MANIFEST")
+            continue
+        row = manifest_by_id[key]
+        fp = resolve_dataset_path(key) if root is None else (base / str(row["local_relpath"]).strip())
+        paths[key] = fp
+        exp = str(row["sha256"]).strip().lower()
+        tier = str(row.get("redistribution_tier", "")).strip()
+        expected_sha[key] = exp
+        tiers[key] = tier
+        if not fp.exists():
+            mismatches.append(f"{key}:PATH_MISSING({fp})")
+            continue
+        obs = str(hasher(fp)).strip().lower()
+        actual_sha[key] = obs
+        if obs != exp:
+            mismatches.append(f"{key}:SHA_MISMATCH(obs={obs[:12]},exp={exp[:12]})")
+
+    return {
+        "all_matched": len(mismatches) == 0 and len(actual_sha) == len(dataset_ids),
+        "paths": paths,
+        "sha256": actual_sha,
+        "expected_sha256": expected_sha,
+        "redistribution_tiers": tiers,
+        "tier_counts": dict(sorted(Counter(tiers.values()).items())),
+        "mismatches": mismatches,
+    }
+
+
+def load_gnomad_v41_gene_constraints(
+    genes: Sequence[str],
+    *,
+    gnomad_tsv: Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Load gnomAD v4.1 constraint metrics prioritizing Ensembl ENST transcripts with non-null LOEUF, MANE_Select, and canonical.
+
+    Prevents RefSeq NM_* or null-LOEUF isoforms (e.g. PCGF3) from shadowing valid Ensembl canonical constraints.
+    """
+    want = {str(g).strip() for g in genes if str(g).strip()}
+    fp = Path(gnomad_tsv) if gnomad_tsv is not None else resolve_dataset_path("DS_GNOMAD_V41_CONSTRAINT")
+    df = pd.read_csv(fp, sep="\t", compression="gzip" if str(fp).endswith(".gz") else None, low_memory=False)
+    if "gene" not in df.columns or "transcript" not in df.columns:
+        raise KeyError(f"GNOMAD_V41_MISSING_COLUMNS: expected 'gene'/'transcript', got {list(df.columns)[:12]}")
+    sub = df[df["gene"].isin(want) & df["transcript"].astype(str).str.startswith("ENST")].copy()
+    sub["_has_loeuf"] = sub["lof.oe_ci.upper"].notna().astype(int) if "lof.oe_ci.upper" in sub.columns else 0
+    sort_cols = ["_has_loeuf"]
+    if "mane_select" in sub.columns:
+        sort_cols.append("mane_select")
+    if "canonical" in sub.columns:
+        sort_cols.append("canonical")
+    sub = sub.sort_values(by=sort_cols, ascending=[False] * len(sort_cols))
+    out: dict[str, dict[str, Any]] = {}
+    for gn in sorted(want):
+        gsub = sub[sub["gene"] == gn]
+        if len(gsub):
+            r = gsub.iloc[0]
+            out[gn] = {
+                "transcript": str(r.get("transcript", "")),
+                "mane_select": bool(r.get("mane_select")) if pd.notna(r.get("mane_select")) else False,
+                "canonical": bool(r.get("canonical")) if pd.notna(r.get("canonical")) else False,
+                "loeuf": round(float(r["lof.oe_ci.upper"]), 4) if pd.notna(r.get("lof.oe_ci.upper")) else None,
+                "pli": float(f"{float(r['lof.pLI']):.4g}") if pd.notna(r.get("lof.pLI")) else None,
+            }
+    return out
+
+
 __all__ = [
     "ALLOWED_MODALITIES",
     "PRIMARY_ASSEMBLY_CHROMS",
@@ -1012,6 +1126,7 @@ __all__ = [
     "flag_relative_depth_outliers",
     "is_snrna_pair_cross_lineage_ambient_soup",
     "iter_openpyxl_header_dicts",
+    "load_gnomad_v41_gene_constraints",
     "load_portfolio_gene_symbols",
     "numeric_clean",
     "parse_nygc_reported_mutation_genotype",
@@ -1021,4 +1136,5 @@ __all__ = [
     "resolve_dataset_path",
     "select_unambiguous_protein_group_rows",
     "truncate_excel_header_at_blank",
+    "verify_datasets_against_manifest",
 ]

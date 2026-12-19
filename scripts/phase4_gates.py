@@ -117,10 +117,10 @@ _HURDLE_PRE_PASS = (
     ("ALS_GLIA", "ALS-Glia"), ("AA324_328", "aa 324-328 SKECF"), ("Q48_TO_Q72H", "q48h-q72h"),
     ("NAMPT_NMNAT2", "NAMPT->NMNAT2"), ("NMN_NAD", "NMN/NAD+"), ("NMD_BLOCKED", "NMD-blocked"),
     ("NEURON_RESTRICTED", "Neuron-restricted"), ("IFNAR_INDEPENDENT", "IFNAR-independent"), ("EALS019_EALS053", "EALS-019 / EALS-053"),
-    ("CHR4P16_3", "chr4p16.3"), ("H_LEAK", "H+-leak"),
+    ("CHR4P16_3", "chr4p16.3"), ("SUB_GWS", "sub-GWS"), ("GAK_IDUA", "GAK/IDUA"), ("POSTMORTEM_UNCONFIRMED", "Postmortem-unconfirmed"), ("KPLUS_VS_HPLUS", "K+-vs-H+"), ("H_LEAK", "H+-leak"),
 )
 _HURDLE_KEEP_PREFIX_RE = re.compile(
-    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Neuron-|IFNAR-|Ph2/|Ph1a/|TPN-|FAIR|PMID:|chr4p16|H\+-leak)"
+    r"^(?:#|<=|>=|<|>|\(|-0\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\[Fe|NAMPT->|NMN/|NMD-|Neuron-|IFNAR-|Ph2/|Ph1a/|TPN-|FAIR|PMID:|chr4p16|sub-GWS|GAK/|Postmortem-|K\+-vs-H\+|H\+-leak)"
 )
 _HURDLE_KEEP_LEAD_RE = re.compile(
     r"^(?:iPSC|iMGL|iNeuron|sST2|sCD25|pNfH|pSTAT|pLI=|pSer3|p\.[A-Z]|cADPR|cGAS|mRNA|snRNA|tSTMN2|q48h|n>=|ssAAV|scAAV|rs[0-9]+|chr[0-9XY]+)"
@@ -135,6 +135,76 @@ vm.runInContext(spec.tok_js + "\n" + spec.fn_js + "\nthis.__fmt = formatHurdle;"
 const out = spec.items.map(([aid, code]) => [aid, code, String(sb.__fmt(code))]);
 process.stdout.write(JSON.stringify(out));
 """
+
+_NODE_FORMAT_MOD_AND_NEXT_JS = r"""
+const fs = require("fs");
+const vm = require("vm");
+const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const sb = {
+  RegExp, String, Array, Object, Boolean,
+  esc: (s) => String(s ?? ""),
+  formatBulletBody: (s) => String(s ?? ""),
+};
+vm.createContext(sb);
+vm.runInContext(
+  spec.enum_js + "\n" + spec.mod_js + "\n" + spec.split_js + "\n" + spec.next_js +
+  "\nthis.__fmtMod = formatModality;\nthis.__fmtNext = formatNextTest;",
+  sb
+);
+const mods = spec.mods.map(([aid, raw]) => [aid, raw, String(sb.__fmtMod(raw))]);
+const nxts = spec.nxts.map(([aid, raw]) => [aid, raw, String(sb.__fmtNext(raw, {}))]);
+process.stdout.write(JSON.stringify({ mods, nxts }));
+"""
+
+_MODALITY_LEAK_RE = re.compile(
+    r"\b(?:Kplus|2OMOE|Pre\s+Polarity\s+Gate|Pre\s+Safety\s+Clearance|\d+bp|undefined|NaN)\b|\[object Object\]|_"
+)
+_TIER4_EDGE_S1_BLOCKER_RE = re.compile(
+    r"\b(?:park\w*|fail\w*|null|futil\w*|exclud\w*|drop\w*|sub-genome-wide|sub-fdr|flip\w*|revers\w*|"
+    r"hazard|risk\w*|deficit\w*|unproven|unreported|unposted|vacuolat\w*|limit\w*|zero|missed|lack\w*|"
+    r"bar\w*|gate\w*|deprioritiz\w*|unconfirmed|collaps\w*|withdraw\w*|withdrawn|terminat\w*|toxic\w*|"
+    r"harm\w*|inconclusive|ceiling|confound\w*|flat|mixed|0/\d+|no\s+posted|no\s+placebo|only\s+0\.\d+%?|"
+    r"fatal|lethal|untenable|impermeab\w*|insufficient|cannot|ineffective|worsen\w*|adverse|thrombo\w*|"
+    r"dropout|sedat\w*|artifact\w*|caution|below|gap|shortfall|poor|underpower\w*|reactive\s+(?:astro)?gliosis|rather\s+than)\b",
+    re.I,
+)
+_ACTIVE_TIER4_STALE_T3_RE = re.compile(
+    r"\b(?:is\s+placed|is\s+held|placed|held|remains|sits)\s+in\s+Tier\s*3\b",
+    re.I,
+)
+
+
+def _first_top_sentence(txt: str) -> str:
+    """Return Sentence 1 matching Explorer firstGateSummary() top-level period splitting."""
+    s = str(txt or "").strip()
+    if not s:
+        return ""
+    depth = 0
+    for i in range(len(s) - 2):
+        ch = s[i]
+        if ch in "([":
+            depth += 1
+        elif ch in ")]" and depth > 0:
+            depth -= 1
+        elif ch == "." and depth == 0 and s[i + 1] == " " and re.match(r"[A-Z0-9]", s[i + 2]):
+            tail = s[max(0, i - 14) : i]
+            if not re.search(r"\b(?:vs|al|Fig|Table|No|Dr|St|p|e\.g|i\.e|ca)$", tail):
+                return s[: i + 1].strip()
+    return s
+
+
+_RETIRED_CLAUSE_RE = re.compile(
+    r"\b(?:confound\w*|artifact\w*|competition|concern\w*|objection\w*)(?:\s*\([^)]*\))?\s+(?:is|was|are)\s+retired\b",
+    re.I,
+)
+
+
+def _edge_s1_has_active_blocker(edge_text: str) -> bool:
+    s1 = _first_top_sentence(edge_text)
+    if not s1:
+        return True
+    s1_active = _RETIRED_CLAUSE_RE.sub("", s1)
+    return bool(_TIER4_EDGE_S1_BLOCKER_RE.search(s1_active))
 
 
 def _extract_inline_json(htxt: str, var_name: str):
@@ -208,6 +278,110 @@ def check_rendered_prose_and_tier4_integrity(htxt: str, lbl: str) -> list[str]:
                 errs.append(f"{lbl} Tier 4 candidate {aid} DATA_SUM verdict contains stale 'Tier 3' text")
             if s_ent.get("edge_kind") != "TIER4_PARKED_WATCHLIST":
                 errs.append(f"{lbl} Tier 4 candidate {aid} edge_kind='{s_ent.get('edge_kind')}' != 'TIER4_PARKED_WATCHLIST'")
+            s1_edge = _first_top_sentence(str(s_ent.get("edge_text", "")))
+            if s1_edge and not _edge_s1_has_active_blocker(s1_edge):
+                errs.append(
+                    f"TIER4_EDGE_S1_MISSING_BLOCKER[{lbl}@{aid}]: Tier 4 edge_text Sentence 1 has no parking/blocker signal: {s1_edge!r}"
+                )
+        elif r.get("dec") == "DROP":
+            aid = r.get("id", "")
+            s_ent = dsum.get(aid) or {}
+            s1_edge = _first_top_sentence(str(s_ent.get("edge_text", "")))
+            if s1_edge and not _edge_s1_has_active_blocker(s1_edge):
+                errs.append(
+                    f"DROP_EDGE_S1_MISSING_BLOCKER[{lbl}@{aid}]: Dropped edge_text Sentence 1 has no exclusion/failure signal: {s1_edge!r}"
+                )
+    return errs
+
+
+def check_active_portfolio_tier_prose_parity(
+    port_rows: list[dict[str, str]],
+    lbl: str = "phase4_unified_portfolio.csv",
+) -> list[str]:
+    """Assert Tier-4 parked rows in active portfolio CSV do not retain stale 'placed in Tier 3' frozen-ledger openers."""
+    errs: list[str] = []
+    for r in port_rows:
+        if r.get("scientific_actionability_tier") != "TIER_4_PARKED_INSUFFICIENT_EVIDENCE":
+            continue
+        aid = r.get("accession_id") or r.get("portfolio_id", "?")
+        anc = str(r.get("key_quantitative_anchor", ""))
+        m = _ACTIVE_TIER4_STALE_T3_RE.search(anc)
+        if m:
+            errs.append(
+                f"ACTIVE_TIER4_STALE_TIER3_OPENER[{lbl}@{aid}]: Tier 4 anchor retains stale {m.group(0)!r} "
+                f"(add key_quantitative_anchor_replacements in prospective override without editing frozen ledgers)"
+            )
+    return errs
+
+
+def check_modality_and_next_test_js_rendering(
+    htxt: str,
+    lbl: str = "index.html",
+) -> list[str]:
+    """Execute compiled JS formatModality() and formatNextTest() via Node VM across all DATA_PORT rows."""
+    errs: list[str] = []
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return errs
+    dport = _extract_inline_json(htxt, "DATA_PORT")
+    if not isinstance(dport, list) or not dport:
+        return errs
+    m_enum = re.search(r"const ENUM_LABELS = \{[\s\S]*?\n\};", htxt)
+    m_mod = re.search(r"function formatModality\([\s\S]*?\n\}", htxt)
+    m_split = re.search(r"function splitTopClauses\([\s\S]*?\n\}", htxt)
+    m_next = re.search(r"function formatNextTest\([\s\S]*?\n\}", htxt)
+    if not (m_mod and m_split and m_next):
+        return [f"MOD_NEXT_JS_MISSING_FN[{lbl}]: missing formatModality/splitTopClauses/formatNextTest in compiled HTML"]
+    mods_in = [(str(r.get("id", "?")), str(r.get("mod", ""))) for r in dport if r.get("mod")]
+    nxts_in = [(str(r.get("id", "?")), str(r.get("nxt", ""))) for r in dport if r.get("nxt")]
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf, tempfile.NamedTemporaryFile(
+        "w", suffix=".json", encoding="utf-8", delete=False
+    ) as sf:
+        tf.write(_NODE_FORMAT_MOD_AND_NEXT_JS)
+        js_fp = Path(tf.name)
+        sf.write(
+            json.dumps({
+                "enum_js": m_enum.group(0) if m_enum else "const ENUM_LABELS = {};",
+                "mod_js": m_mod.group(0),
+                "split_js": m_split.group(0),
+                "next_js": m_next.group(0),
+                "mods": [[a, m] for a, m in mods_in],
+                "nxts": [[a, n] for a, n in nxts_in],
+            })
+        )
+        spec_fp = Path(sf.name)
+    try:
+        proc = subprocess.run(
+            [node_bin, str(js_fp), str(spec_fp)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+        )
+        if proc.returncode != 0:
+            return [f"NODE_FORMAT_MOD_NEXT_ERR[{lbl}]: {proc.stderr.strip()[:240]}"]
+        res = json.loads(proc.stdout or "{}")
+    finally:
+        js_fp.unlink(missing_ok=True)
+        spec_fp.unlink(missing_ok=True)
+
+    for aid, _raw, rendered in res.get("mods", []):
+        m_bad = _MODALITY_LEAK_RE.search(str(rendered))
+        if m_bad:
+            errs.append(f"MODALITY_FORMAT_LEAK[{lbl}@{aid}]: token {m_bad.group(0)!r} survived formatModality -> {rendered!r}")
+
+    for aid, _raw, rendered in res.get("nxts", []):
+        rs = str(rendered)
+        if _HURDLE_BAD_LIT_RE.search(rs):
+            errs.append(f"NEXT_TEST_JS_CORRUPTION[{lbl}@{aid}]: {rs[:140]!r}")
+        for li_html in re.findall(r"<li\b[^>]*>([\s\S]*?)</li>", rs):
+            txt = re.sub(r"<[^>]+>", " ", li_html)
+            txt = re.sub(r"\s+", " ", txt).strip()
+            txt_no_num = re.sub(r"^\(\d+\)\s*", "", txt).strip()
+            if len(txt_no_num) < 6 or re.fullmatch(r"(?:OR|AND|or|and)\.?", txt_no_num):
+                errs.append(
+                    f"NEXT_TEST_ORPHAN_BULLET[{lbl}@{aid}]: degenerate/orphan <li> {txt!r} produced by formatNextTest"
+                )
     return errs
 
 
@@ -890,6 +1064,7 @@ def verify_phase4_gates(
     from _living_v2110_post_v2105_specs import V2110_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v2120_post_v2110_specs import V2120_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
     from _living_v2160_post_v2151_specs import V2160_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+    from _living_v2170_post_v2160_specs import V2170_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 
     new_v21_map = {r["interval_id"]: r for r in V21_NEW_CIS_ROWS}
     new_v22_map = {r["interval_id"]: r for r in V22_NEW_CIS_ROWS}
@@ -977,6 +1152,7 @@ def verify_phase4_gates(
                 **V2110_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 **V2120_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
                 **V2160_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
+                **V2170_PORTFOLIO_CELL_OVERRIDES.get(pid, {}),
             }
             if pid in dec_map and (
                 r["decision"] != merged_p_ov.get("decision", dec_map[pid]["decision"])
@@ -1333,7 +1509,17 @@ def verify_phase4_gates(
                     htxt, V2160_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v212, src_anchors, lbl
                 )
             )
+            prior_p_ovs_v217 = {**prior_p_ovs_v212}
+            for _k7, _v7 in V2160_PORTFOLIO_CELL_OVERRIDES.items():
+                prior_p_ovs_v217[_k7] = {**prior_p_ovs_v217.get(_k7, {}), **_v7}
+            errors.extend(
+                check_portfolio_override_dossier_parity(
+                    htxt, V2170_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v217, src_anchors, lbl
+                )
+            )
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
+            errors.extend(check_modality_and_next_test_js_rendering(htxt, lbl))
+            errors.extend(check_active_portfolio_tier_prose_parity(port_rows, lbl=f"phase4_unified_portfolio.csv@{lbl}"))
 
         errors.extend(check_manifest_and_run_chronology(carbon_root, load_csv_fn))
         errors.extend(check_src_pyproject_dependency_parity(carbon_root))
@@ -2935,6 +3121,7 @@ _POST_SANITIZER_SCAR_PATS = (
     (r"\bweighted\s+low\s+on\s+PDB\b", "subject-loss fusion scar after stripping EV-* token"),
     (r"(?<=[.!?]\s)[a-z]+\s+combination-contribution\b", "sentence-initial lowercase substitution scar"),
     (r"\b[Aa]\s+(?:antemortem|unadjusted|oligodendrocyte|exploratory)\b", "indefinite-article vowel-swap scar after sanitizer substitution"),
+    (r"\b(?:pH-polarity|polarity|safety|splicing|mechanism|clinical|pathway|trial|genomic|proteomic)\s+inspecting\b", "awkward 'auditing -> inspecting' sanitizer substitution scar"),
 )
 
 _BARRETTO_VISIUM_MISATTR_PATS = (

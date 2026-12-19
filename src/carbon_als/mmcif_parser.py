@@ -1933,3 +1933,101 @@ def check_uniprot_isoform_length_parity(
         "length_delta_aa": delta,
         "canonical_length_matched": matched,
     }
+
+
+def _parse_mmcif_entity_rows(mmcif_path: Path | str) -> list[dict[str, Any]]:
+    """Parse _entity records (loop_ or key-value) directly from an mmCIF structure file.
+
+    Enables dynamic verification of polymer entities (e.g., confirming zero LAMP-1/2 co-complex chains)
+    and bound non-polymer ions (e.g., 8 K+ in PDB 7UNL, 5 K+ in PDB 7UNM) without hardcoded booleans.
+    """
+    import shlex
+
+    lines = Path(mmcif_path).read_text(encoding="utf-8").splitlines()
+    entities: list[dict[str, Any]] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        s = lines[i].strip()
+        if s == "loop_" and i + 1 < n and lines[i + 1].strip().startswith("_entity."):
+            cols: list[str] = []
+            i += 1
+            while i < n and lines[i].strip().startswith("_entity."):
+                cols.append(lines[i].strip().split()[0])
+                i += 1
+            while i < n:
+                row_s = lines[i].strip()
+                if not row_s or row_s.startswith("#") or row_s.startswith("_") or row_s == "loop_":
+                    break
+                toks = shlex.split(row_s, posix=True)
+                if len(toks) >= len(cols):
+                    rec = dict(zip(cols, toks))
+                    nm = rec.get("_entity.pdbx_number_of_molecules", "0")
+                    entities.append({
+                        "entity_id": rec.get("_entity.id", ""),
+                        "type": rec.get("_entity.type", ""),
+                        "description": rec.get("_entity.pdbx_description", ""),
+                        "num_molecules": int(nm) if str(nm).isdigit() else 0,
+                    })
+                i += 1
+            break
+        if s.startswith("_entity."):
+            kv: dict[str, str] = {}
+            while i < n and lines[i].strip().startswith("_entity."):
+                toks = shlex.split(lines[i].strip(), posix=True)
+                if len(toks) >= 2:
+                    kv[toks[0]] = toks[1]
+                i += 1
+            if kv:
+                nm = kv.get("_entity.pdbx_number_of_molecules", "0")
+                entities.append({
+                    "entity_id": kv.get("_entity.id", ""),
+                    "type": kv.get("_entity.type", ""),
+                    "description": kv.get("_entity.pdbx_description", ""),
+                    "num_molecules": int(nm) if str(nm).isdigit() else 0,
+                })
+            break
+        i += 1
+    return entities
+
+
+_ION_DESC_TO_SYMBOL = {
+    "POTASSIUM ION": "K",
+    "SODIUM ION": "NA",
+    "CALCIUM ION": "CA",
+    "MAGNESIUM ION": "MG",
+    "ZINC ION": "ZN",
+    "MANGANESE (II) ION": "MN",
+    "CHLORIDE ION": "CL",
+    "COPPER (II) ION": "CU",
+    "IRON (III) ION": "FE",
+}
+
+
+def summarize_mmcif_entities(mmcif_path: Path | str) -> dict[str, Any]:
+    """Summarize polymer descriptions, bound non-polymer ions, other non-polymers, and waters from _entity."""
+    entities = _parse_mmcif_entity_rows(mmcif_path)
+    polymers = [str(e["description"]) for e in entities if e.get("type") == "polymer"]
+    non_polymer_ions: dict[str, int] = {}
+    other_non_polymers: list[dict[str, Any]] = []
+    water_count = 0
+    for e in entities:
+        et = str(e.get("type", "")).lower()
+        desc = str(e.get("description", ""))
+        cnt = int(e.get("num_molecules", 0))
+        if et == "water":
+            water_count += cnt
+        elif et == "non-polymer":
+            up = desc.upper()
+            if "ION" in up:
+                sym = _ION_DESC_TO_SYMBOL.get(up, desc)
+                non_polymer_ions[sym] = non_polymer_ions.get(sym, 0) + cnt
+            else:
+                other_non_polymers.append({"description": desc, "num_molecules": cnt})
+    return {
+        "entities": entities,
+        "polymer_entities": polymers,
+        "non_polymer_ions": non_polymer_ions,
+        "other_non_polymers": other_non_polymers,
+        "water_count": water_count,
+    }

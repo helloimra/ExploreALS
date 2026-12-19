@@ -208,6 +208,7 @@ const HURDLE_TOK = {
   WO2023237638A1:'WO2023237638A1', U7:'U7', FTO:'FTO', UCL:'UCL', INSRB:'INSR-B',
   '23AA':'+23-aa', '9X':'9.2x',
   COLOC:'coloc', SUSIE:'SuSiE', TMEM175:'TMEM175', DGKQ:'DGKQ', '105BP':'105-bp', LYPAP:'LyPAP', PH:'pH',
+  GWS:'GWS', FINNGEN:'FinnGen', GAK:'GAK', IDUA:'IDUA', KPLUS:'K+', HPLUS:'H+',
 };
 function humanizeEnum(s){
   if(!s || s === 'NONE') return 'None';
@@ -267,10 +268,14 @@ function formatHurdle(code){
     .replace(/IFNAR_INDEPENDENT/g, 'IFNAR-independent')
     .replace(/EALS019_EALS053/g, 'EALS-019 / EALS-053')
     .replace(/CHR4P16_3/g, 'chr4p16.3')
+    .replace(/SUB_GWS/g, 'sub-GWS')
+    .replace(/GAK_IDUA/g, 'GAK/IDUA')
+    .replace(/POSTMORTEM_UNCONFIRMED/g, 'Postmortem-unconfirmed')
+    .replace(/KPLUS_VS_HPLUS/g, 'K+-vs-H+')
     .replace(/H_LEAK/g, 'H+-leak');
   const words = pre.split('_').filter(Boolean).map(w => {
     if(HURDLE_TOK[w]) return HURDLE_TOK[w];
-    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Neuron-|IFNAR-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:|chr4p16|H\\+-leak)/.test(w)) return w;
+    if(/^(#|<=|>=|<|>|\\(|-0\\.|[0-9]|EALS-|pLI=|Chronos=|factorial|ICH|independent|Pre-|Post-|ALS-|non-|counter-|aa |Exon |\\[Fe|NAMPT->|NMN\\/|NMD-|Neuron-|IFNAR-|Ph2\\/|Ph1a\\/|TPN-|FAIR|PMID:|chr4p16|sub-GWS|GAK\\/|Postmortem-|K\\+-vs-H\\+|H\\+-leak)/.test(w)) return w;
     if(/^RS[0-9]+$/.test(w)) return w.toLowerCase();
     return w.toLowerCase();
   });
@@ -339,6 +344,7 @@ function formatModality(s){
     .replace(/ldIL2/g, 'ld-IL-2').replace(/CTLA4Ig/g, 'CTLA4-Ig').replace(/IL2/g, 'IL-2').replace(/ALSFRSR/g, 'ALSFRS-R').replace(/N137/g, 'N=137').replace(/24wk/g, '24-wk')
     .replace(/Brain_Penetrant/g, 'Brain-Penetrant').replace(/Low_Dose/g, 'Low-Dose')
     .replace(/Neuron_Restricted/g, 'Neuron-Restricted').replace(/Pre_Safety_Clearance/g, '(Pre-Safety-Clearance)')
+    .replace(/Kplus_Selective/g, 'K+-Selective').replace(/Pre_Polarity_Gate/g, '(Pre-Polarity Gate)')
     .replace(/ssAAV_TBK1/g, 'ssAAV-TBK1')
     .replace(/NON_CARRIER/g, 'non-carrier')
     .replace(/_/g, ' '))
@@ -347,6 +353,9 @@ function formatModality(s){
     .replace(/\\bNeuron Restricted\\b/g, 'Neuron-Restricted')
     .replace(/\\bssAAV TBK1\\b/g, 'ssAAV-TBK1')
     .replace(/\\bPre Safety Clearance\\b/g, '(Pre-Safety-Clearance)')
+    .replace(/\\bKplus Selective\\b/g, 'K+-Selective')
+    .replace(/\\bPre Polarity Gate\\b/g, '(Pre-Polarity Gate)')
+    .replace(/\\bKplus\\b/g, 'K+')
     .replace(/\\b768bp\\b/g, '768-bp')
     .replace(/\\bIntron15\\b/g, 'Intron-15')
     .replace(/\\bPreissHandler\\b/g, 'Preiss-Handler')
@@ -415,7 +424,7 @@ function formatNextTest(s, ctx){
   const raw = String(s).trim();
   const clauses = raw.includes('\\n')
     ? raw.split(/\\n+/).map(x => x.replace(/^\\s*(?:[-*]|\\([0-9]+\\)|[0-9]+[.)])\\s*/, '').trim()).filter(Boolean)
-    : splitTopClauses(raw, /;\\s+|,\\s+(?:then|followed by|before\\s+(?:any|advancing|initiating|executing|committing)|pairing\\s+|and\\s+testing\\s+)|\\s+\\+\\s+(?=(?:Stage\\s+[12]|dedicated|single-agent|companion|CLSI|NHP|factorial)\\b)|(?:[;:,]\\s+(?:and\\s+)?|\\s+)(?=\\([1234]\\)\\s)/);
+    : splitTopClauses(raw, /(?:[;:,]\\s+(?:(?:and|or|AND|OR)\\s+)?|\\s+)(?=\\([1234]\\)\\s)|;\\s+|,\\s+(?:then|followed by|before\\s+(?:any|advancing|initiating|executing|committing)|pairing\\s+|and\\s+testing\\s+)|\\s+\\+\\s+(?=(?:Stage\\s+[12]|dedicated|single-agent|companion|CLSI|NHP|factorial)\\b)/);
   if(clauses.length <= 1) return `<span class="leading-relaxed">${formatBulletBody(raw, ctx)}</span>`;
   if(clauses.every(c => /^\\([0-9]+\\)\\s/.test(c))){
     return `<ul class="space-y-1.5 mt-1.5 leading-relaxed">${clauses.map(c => {

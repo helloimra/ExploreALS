@@ -369,6 +369,15 @@
       "year": 2019,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "10.1002/ana.25629": {
+      "doi": "10.1002/ana.25629",
+      "pmid": "31658403",
+      "title": "Genetic, Structural, and Functional Evidence Link TMEM175 to Synucleinopathies.",
+      "first_author": "Krohn L",
+      "journal": "Ann Neurol",
+      "year": 2020,
+      "type": "journal-article"
+    },
     "10.1002/ana.26933": {
       "first_author": "Grassano M",
       "journal": "Ann Neurol",
@@ -1942,7 +1951,9 @@
       "first_author": "Zhang J",
       "journal": "Mol Cell",
       "title": "Lysosomal LAMP proteins regulate lysosomal pH by direct inhibition of the TMEM175 channel.",
-      "year": 2023
+      "year": 2023,
+      "doi": "10.1016/j.molcel.2023.06.004",
+      "pmid": "37390818"
     },
     "10.1016/j.molcel.2024.01.016": {
       "doi": "10.1016/j.molcel.2024.01.016",
@@ -3602,6 +3613,24 @@
       "title": "HSP40 proteins use class-specific regulation to drive HSP70 functional diversity.",
       "year": 2020
     },
+    "10.1038/s41586-021-03185-z": {
+      "doi": "10.1038/s41586-021-03185-z",
+      "pmid": "33505021",
+      "title": "A growth-factor-activated lysosomal K+ channel regulates Parkinson's pathology.",
+      "first_author": "Wie J",
+      "journal": "Nature",
+      "year": 2021,
+      "type": "journal-article"
+    },
+    "10.1038/s41586-021-03438-x": {
+      "doi": "10.1038/s41586-021-03438-x",
+      "pmid": "33790472",
+      "title": "Author Correction: A growth-factor-activated lysosomal K+ channel regulates Parkinson's pathology.",
+      "first_author": "Wie J",
+      "journal": "Nature",
+      "year": 2021,
+      "type": "journal-article"
+    },
     "10.1038/s41586-021-04199-3": {
       "doi": "10.1038/s41586-021-04199-3",
       "pmid": "34880495",
@@ -4693,7 +4722,9 @@
       "first_author": "Oh S",
       "journal": "Proc Natl Acad Sci U S A",
       "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175.",
-      "year": 2022
+      "year": 2022,
+      "doi": "10.1073/pnas.2208882119",
+      "pmid": "36279431"
     },
     "10.1073/pnas.2302325120": {
       "doi": "10.1073/pnas.2302325120",
@@ -5442,6 +5473,15 @@
       "first_author": "Liang L",
       "year": 2019,
       "verified_via": "ncbi_efetch_v2150"
+    },
+    "10.1093/hmg/ddz136": {
+      "doi": "10.1093/hmg/ddz136",
+      "pmid": "31261387",
+      "title": "Functionalization of the TMEM175 p.M393T variant as a risk factor for Parkinson disease.",
+      "first_author": "Jinn S",
+      "journal": "Hum Mol Genet",
+      "year": 2019,
+      "type": "journal-article"
     },
     "10.1093/jimmun/vkaf283.992": {
       "first_author": "Chizari Shahab",
@@ -16209,6 +16249,21 @@
       "pubdate": "2019 Sep 25",
       "title": "Correlations between serum and CSF pNfH levels in ALS, FTD and controls: a comparison of three analytical approaches."
     },
+    "31261387": {
+      "pmid": "31261387",
+      "title": "Functionalization of the TMEM175 p.M393T variant as a risk factor for Parkinson disease.",
+      "first_author": "Jinn S",
+      "journal": "Hum Mol Genet",
+      "year": 2019,
+      "pubdate": "2019 Oct",
+      "doi": "10.1093/hmg/ddz136",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170",
+      "pmcid": "PMC6859430"
+    },
     "31284774": {
       "first_author": "Gold J",
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
@@ -16413,6 +16468,22 @@
       "journal": "Br J Pharmacol",
       "pubdate": "2020 Feb",
       "title": "Cu(II) (atsm) inhibits ferroptosis: Implications for treatment of neurodegenerative disease."
+    },
+    "31658403": {
+      "pmid": "31658403",
+      "title": "Genetic, Structural, and Functional Evidence Link TMEM175 to Synucleinopathies.",
+      "first_author": "Krohn L",
+      "journal": "Ann Neurol",
+      "year": 2020,
+      "pubdate": "2020 Jan",
+      "doi": "10.1002/ana.25629",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170"
     },
     "31661035": {
       "first_author": "White MA",
@@ -17137,6 +17208,30 @@
       "pubdate": "2021 Feb 12",
       "title": "Deciphering the LRRK code: LRRK1 and LRRK2 phosphorylate distinct Rab proteins and are regulated by diverse mechanisms."
     },
+    "33505021": {
+      "pmid": "33505021",
+      "title": "A growth-factor-activated lysosomal K+ channel regulates Parkinson's pathology.",
+      "first_author": "Wie J",
+      "journal": "Nature",
+      "year": 2021,
+      "pubdate": "2021 Mar",
+      "doi": "10.1038/s41586-021-03185-z",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170",
+      "corrections_noted": [
+        {
+          "pmid": "33790472",
+          "ref_type": "ErratumIn",
+          "source": "Nature. 2021 Apr;592(7855):E10. doi: 10.1038/s41586-021-03438-x."
+        }
+      ],
+      "pmcid": "PMC7979525"
+    },
     "33570945": {
       "first_author": "Davis RR",
       "journal": "J Med Chem",
@@ -17220,6 +17315,20 @@
       "pmid": "33781799",
       "pubdate": "2021",
       "title": "Expression and Cell Type-specific Localization of Inflammasome Sensors in the Spinal Cord of SOD1(G93A) Mice and Sporadic Amyotrophic lateral sclerosis Patients."
+    },
+    "33790472": {
+      "pmid": "33790472",
+      "title": "Author Correction: A growth-factor-activated lysosomal K+ channel regulates Parkinson's pathology.",
+      "first_author": "Wie J",
+      "journal": "Nature",
+      "year": 2021,
+      "pubdate": "2021 Apr",
+      "doi": "10.1038/s41586-021-03438-x",
+      "pub_types": [
+        "Published Erratum"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170"
     },
     "33799058": {
       "first_author": "Canton C",
@@ -18109,10 +18218,22 @@
       "verified_via": "ncbi_efetch_v2105"
     },
     "36279431": {
+      "pmid": "36279431",
+      "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175.",
       "first_author": "Oh S",
       "journal": "Proc Natl Acad Sci U S A",
+      "year": 2022,
       "pubdate": "2022 Nov",
-      "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175."
+      "doi": "10.1073/pnas.2208882119",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170_backfill",
+      "pmcid": "PMC9636928"
     },
     "36288714": {
       "first_author": "Kim G",
@@ -18632,10 +18753,21 @@
       "verified_via": "ncbi_efetch_v2122"
     },
     "37390818": {
+      "pmid": "37390818",
+      "title": "Lysosomal LAMP proteins regulate lysosomal pH by direct inhibition of the TMEM175 channel.",
       "first_author": "Zhang J",
       "journal": "Mol Cell",
-      "pubdate": "2023 Jul 20",
-      "title": "Lysosomal LAMP proteins regulate lysosomal pH by direct inhibition of the TMEM175 channel."
+      "year": 2023,
+      "pubdate": "2023 Jul",
+      "doi": "10.1016/j.molcel.2023.06.004",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2170_backfill",
+      "pmcid": "PMC10528928"
     },
     "37396808": {
       "doi": "10.1016/j.eclinm.2023.102036",
@@ -24152,5 +24284,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.16.0"
+  "schema_version": "2.17.0"
 }

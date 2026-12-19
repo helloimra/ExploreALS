@@ -105,7 +105,7 @@ CROWDING_CLASS_MAP: dict[str, str] = {
     "L07": "0 ALS Trials (KER-0193 FXS Ph1 Done)",
     "L08": "0 ALS Trials (Roche WO2023104693/WO2023222858A1 & UCL WO2023237638A1)",
     "L09": "0 ALS Trials (UCL WO2023237638A1 U7 Prior Art)",
-    "L10": "0 ALS Trials (0 Clinical Ligands; chr4p16.3 Pre-Coloc Gate)",
+    "L10": "0 ALS Trials (Preclinical PD Agonist Precedent; Tier 4 Parked)",
 }
 
 WHITESPACE_ORDER: dict[str, int] = {
@@ -134,7 +134,6 @@ WHITESPACE_TIER_BY_PID: dict[str, str] = {
     "L04": "OPEN_WHITESPACE",
     "L05": "OPEN_WHITESPACE",
     "L06": "OPEN_WHITESPACE",
-    "L10": "OPEN_WHITESPACE",
     # Band 2: Preclinical IP or Non-ALS Clinical Precedent (0 ALS clinical trials on target)
     "C007": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
     "C014": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
@@ -146,6 +145,7 @@ WHITESPACE_TIER_BY_PID: dict[str, str] = {
     "L07": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
     "L08": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
     "L09": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
+    "L10": "PRECLINICAL_IP_OR_NON_ALS_PRECEDENT",
     # Band 3: New Modality / Route on a Clinically Active Target (0 clinical trials in this modality)
     "C006": "NEW_MODALITY_ON_CLINICAL_TARGET",
     "C018": "NEW_MODALITY_ON_CLINICAL_TARGET",

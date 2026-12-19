@@ -247,7 +247,7 @@ CANDIDATE_HYPOTHESES: dict[str, str] = {
         "This exploratory hypothesis tests whether IGF1R-sparing 3'SS cryptic-exon suppression restores phospho-IR/AKT trophic signaling after resolving reciprocal IGF1R buffering, single-MN lumbar splicing amid oligodendrocyte dilution, peripheral metabolic ceilings, and UCL U7 prior art."
     ),
     "L10": (
-        "TMEM175 (ENSG00000127419, UniProt Q9BSA9; open/closed cryo-EM PDB 7UNL/7UNM PMID:35608336) encodes a lysosomal K+ and proton-activated H+ leak channel (LyPAP, Hu 2022 PMID:35750034) anchored by Wingo 2025 brain PWAS/SMR causality (Z=-4.2759, SMR p=0.00261, HEIDI p=0.459), Parkinson's lysosomal deficiency biology (Jinn 2017 PMID:28193887), and a Brown 2022 TDP-43 Exons 2-4 skipping junction chr4:932540-951207(+). "
-        "This exploratory hypothesis tests whether lysosomal pH-windowed TMEM175 restoration or allosteric activation rescues neuronal lysosomal homeostasis after resolving chr4p16.3 DGKQ fine-mapping competition (0 multi-ancestry MESuSiE fine-mapped brain cis-pQTLs vs DGKQ PIP=0.9999), null lumbar/single-MN human replication, and ubiquitous LyPAP alkalinization liability."
+        "TMEM175 (ENSG00000127419) encodes a lysosomal K+ and proton-activated H+ leak channel at chr4p16.3, resolved in drug- and LAMP-free K+-bound cryo-EM homodimers PDB 7UNL/7UNM (Oh 2022 PMID:35608336; LAMP-1/2 brake Zhang 2023 PMID:37390818; Wie 2021 PMID:33505021; Hu 2022 PMID:35750034), where Wingo NHW DGKQ brain pQTL confounding is retired and conditional EUR GWAS peaks at p.M393T (Jinn 2019 PMID:31261387; Krohn 2020 PMID:31658403). "
+        "Parked in the Tier 4 Watchlist pending genome-wide ALS GWAS fine-mapping (resolving sub-GWS peaks, FinnGen R12 Signal 1 reversal, rs873786 vs p.Q65P, and GAK/IDUA spinal QTLs) or human ALS/TDP-43 iPSC motor-neuron proof that K+-selective stabilization rescues pathology without worsening lysosomal alkalinization."
     ),
 }

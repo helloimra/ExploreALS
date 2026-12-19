@@ -1,0 +1,1145 @@
+{
+  "_meta": {
+    "script": "47b_v2170_eals062_chr4p16_park_eval.py",
+    "generated_utc": "2026-12-19T15:31:05Z",
+    "controls_passed": true,
+    "strict_rfc8259": true
+  },
+  "analysis_run_id": "RUN-P4-046",
+  "release_tag": "v2.17.0",
+  "generated_utc": "2026-12-19T15:31:05Z",
+  "target_accession": "EALS-062",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "controls_detail": {
+    "c1_sanitization_selftest": true,
+    "c2_lf_only_lock_and_snapshot": true,
+    "c3_synthetic_exact_n3_vs_3_permutation_floor_0p10": true,
+    "c4_synthetic_allele_sign_concordance_check": true,
+    "c5_synthetic_3d_intrachain_distance": true,
+    "c6_all_4_core_datasets_sha256_match_manifest": true
+  },
+  "published_benchmark_detail": {
+    "b1_tmem175_7unl_7unm_m393_q65_pore_geometry": true,
+    "b2_chr4p16_9gene_gencode_mane_nagnag_and_skip": true,
+    "b3_brown2022_tmem175_and_dgkq_splicing": true,
+    "b4_citation_lock_v2170_parity_zero_dups_zero_retractions": true
+  },
+  "datasets_sha256": {
+    "DS_PDB_TMEM175_LYPAP": "3b88b935ffbf8442609c83db7adf72cf573179df895beffbf5a62f73b6a33186",
+    "DS_GENCODE_V46_COMP_GTF": "82b0e52bc4956486528152e3850660b3c41767ab103d87949e41d38f92ef8b38",
+    "DS_CRYPTIC": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563",
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00"
+  },
+  "datasets_redistribution_tiers": {
+    "DS_PDB_TMEM175_LYPAP": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_GENCODE_V46_COMP_GTF": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_CRYPTIC": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_GNOMAD_V41_CONSTRAINT": "TIER_A_OPEN_REDISTRIBUTABLE"
+  },
+  "tmem175_3d_geometry": {
+    "pdb_7unl_open": {
+      "filename": "7UNL.cif",
+      "sha256_prefix12": "38a143f5ef9b",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "n_ca": 734,
+      "polymer_entities": [
+        "Endosomal/lysosomal potassium channel TMEM175"
+      ],
+      "non_polymer_ions": {
+        "K": 8
+      },
+      "small_molecule_ligands": [],
+      "has_lamp_partner_entity": false,
+      "ile46_ca_ca_angstrom": 10.8,
+      "ile271_ca_ca_angstrom": 10.65,
+      "intrachain_variant_to_i46_pore": {
+        "A": {
+          "ca_dist_M393_to_I46_A": 23.48,
+          "ca_dist_Q65_to_I46_A": 35.78
+        },
+        "B": {
+          "ca_dist_M393_to_I46_A": 23.48,
+          "ca_dist_Q65_to_I46_A": 35.78
+        }
+      },
+      "met393_b_or_plddt": [
+        {
+          "chain": "A",
+          "comp_id": "MET",
+          "val": 16.81
+        },
+        {
+          "chain": "B",
+          "comp_id": "MET",
+          "val": 16.89
+        }
+      ]
+    },
+    "pdb_7unm_closed": {
+      "filename": "7UNM.cif",
+      "sha256_prefix12": "fbf546662da1",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "n_ca": 736,
+      "polymer_entities": [
+        "Endosomal/lysosomal potassium channel TMEM175"
+      ],
+      "non_polymer_ions": {
+        "K": 5
+      },
+      "small_molecule_ligands": [],
+      "has_lamp_partner_entity": false,
+      "ile46_ca_ca_angstrom": 10.3,
+      "ile271_ca_ca_angstrom": 9.76,
+      "intrachain_variant_to_i46_pore": {
+        "A": {
+          "ca_dist_M393_to_I46_A": 22.67,
+          "ca_dist_Q65_to_I46_A": 32.2
+        },
+        "B": {
+          "ca_dist_M393_to_I46_A": 22.67,
+          "ca_dist_Q65_to_I46_A": 32.21
+        }
+      },
+      "met393_b_or_plddt": [
+        {
+          "chain": "B",
+          "comp_id": "MET",
+          "val": 34.48
+        },
+        {
+          "chain": "A",
+          "comp_id": "MET",
+          "val": 34.6
+        }
+      ]
+    },
+    "af_q9bsa9_f1": {
+      "filename": "AF-Q9BSA9-F1-model_v6.cif",
+      "sha256_prefix12": "bcd8010ee254",
+      "chains": [
+        "A"
+      ],
+      "n_ca": 504,
+      "polymer_entities": [
+        "Endosomal/lysosomal proton channel TMEM175"
+      ],
+      "non_polymer_ions": {},
+      "small_molecule_ligands": [],
+      "has_lamp_partner_entity": false,
+      "ile46_ca_ca_angstrom": null,
+      "ile271_ca_ca_angstrom": null,
+      "intrachain_variant_to_i46_pore": {
+        "A": {
+          "ca_dist_M393_to_I46_A": 23.26,
+          "ca_dist_Q65_to_I46_A": 33.34
+        }
+      },
+      "met393_b_or_plddt": [
+        {
+          "chain": "A",
+          "comp_id": "MET",
+          "val": 95.19
+        }
+      ]
+    },
+    "ile271_closed_minus_open_angstrom": -0.89,
+    "drug_and_lamp_free_structure_caveat": "PDB 7UNL (open, 8 bound K+ ions) and 7UNM (closed, 5 bound K+ ions) are drug- and LAMP-free (K+-bound) TMEM175 homodimers (Oh et al. eLife 2022 PMID:35608336; single polymer entity, 0 LAMP-1/2 polymer entities parsed from _entity); direct LAMP-1/2 inhibition of TMEM175 H+ leak is established in Zhang et al. Mol Cell 2023 (PMID:37390818), and 4-AP pore block (distinct from non-selective activator DCPIB) in Oh et al. PNAS 2022 (PMID:36279431)."
+  },
+  "chr4p16_3_9gene_gencode_v46": {
+    "genes_9": {
+      "PCGF3": {
+        "chrom": "chr4",
+        "start": 705748,
+        "end": 770089,
+        "strand": "+",
+        "span_bp": 64342
+      },
+      "CPLX1": {
+        "chrom": "chr4",
+        "start": 784957,
+        "end": 826129,
+        "strand": "-",
+        "span_bp": 41173
+      },
+      "GAK": {
+        "chrom": "chr4",
+        "start": 849276,
+        "end": 932373,
+        "strand": "-",
+        "span_bp": 83098
+      },
+      "TMEM175": {
+        "chrom": "chr4",
+        "start": 932387,
+        "end": 958656,
+        "strand": "+",
+        "span_bp": 26270
+      },
+      "DGKQ": {
+        "chrom": "chr4",
+        "start": 958887,
+        "end": 986895,
+        "strand": "-",
+        "span_bp": 28009
+      },
+      "SLC26A1": {
+        "chrom": "chr4",
+        "start": 979073,
+        "end": 993440,
+        "strand": "-",
+        "span_bp": 14368
+      },
+      "IDUA": {
+        "chrom": "chr4",
+        "start": 986997,
+        "end": 1004564,
+        "strand": "+",
+        "span_bp": 17568
+      },
+      "FGFRL1": {
+        "chrom": "chr4",
+        "start": 1009936,
+        "end": 1026898,
+        "strand": "+",
+        "span_bp": 16963
+      },
+      "RNF212": {
+        "chrom": "chr4",
+        "start": 1056250,
+        "end": 1113564,
+        "strand": "-",
+        "span_bp": 57315
+      }
+    },
+    "gak_to_tmem175_intervening_bp": 13,
+    "tmem175_to_dgkq_intervening_bp": 230,
+    "dgkq_slc26a1_overlap_bp": 7823,
+    "slc26a1_idua_overlap_bp": 6444,
+    "tmem175_mane_exon_count": 11,
+    "tmem175_mane_exons_1_to_6": [
+      {
+        "exon_number": 1,
+        "start": 932460,
+        "end": 932540,
+        "width_nt": 81,
+        "cds_nt": 0
+      },
+      {
+        "exon_number": 2,
+        "start": 947709,
+        "end": 947892,
+        "width_nt": 184,
+        "cds_nt": 153
+      },
+      {
+        "exon_number": 3,
+        "start": 948116,
+        "end": 948154,
+        "width_nt": 39,
+        "cds_nt": 39
+      },
+      {
+        "exon_number": 4,
+        "start": 950421,
+        "end": 950518,
+        "width_nt": 98,
+        "cds_nt": 98
+      },
+      {
+        "exon_number": 5,
+        "start": 951207,
+        "end": 951258,
+        "width_nt": 52,
+        "cds_nt": 52
+      },
+      {
+        "exon_number": 6,
+        "start": 951682,
+        "end": 951717,
+        "width_nt": 36,
+        "cds_nt": 36
+      }
+    ],
+    "tmem175_mane_intron1_to_intron3_total_bp": 17657,
+    "tmem175_mane_intron4_bp": 688,
+    "tmem175_ex1_to_ex5_skip_geometry": {
+      "donor_exon1_end": 932540,
+      "acceptor_exon5_start": 951207,
+      "skipped_mane_exons": [
+        2,
+        3,
+        4
+      ],
+      "skipped_total_nt": 321,
+      "skipped_cds_nt": 290,
+      "excises_canonical_exon2_atg_and_tm1_tm2": true
+    },
+    "tmem175_mane_ex3_to_ex4_nagnag_coords": {
+      "mane_ex3_donor_end": 948154,
+      "mane_ex4_proximal_acceptor_start": 950421,
+      "mane_ex4_distal_nagnag_acceptor_start": 950424,
+      "rs34884217_pQ65P_grch38_pos": 950422,
+      "rs34884217_inside_nagnag_acceptor": true
+    }
+  },
+  "brown2022_chr4p16_splicing": {
+    "TMEM175": {
+      "n_cryptic_lsv_rows": 2,
+      "n_total_majiq_rows": 5,
+      "unique_physical_junctions": [
+        "chr4:932540-951207"
+      ],
+      "cryptic_lsv_views": [
+        {
+          "lsv_id": "ENSG00000127419.17:s:932387-932540",
+          "junc_cat": "novel_exon_skip",
+          "igv_junction": "chr4:932540-951207",
+          "delta_psi": 0.1435,
+          "source_majiq_fdr": 5.4e-09
+        },
+        {
+          "lsv_id": "ENSG00000127419.17:t:951207-951259",
+          "junc_cat": "novel_exon_skip",
+          "igv_junction": "chr4:932540-951207",
+          "delta_psi": 0.1743,
+          "source_majiq_fdr": 1.824e-10
+        }
+      ],
+      "all_majiq_views": [
+        {
+          "lsv_id": "ENSG00000127419.17:s:932387-932540",
+          "cryptic_junction": false,
+          "junc_cat": "annotated",
+          "igv_junction": "chr4:932540-947709",
+          "delta_psi": -0.1247,
+          "source_majiq_fdr": 1.748e-06
+        },
+        {
+          "lsv_id": "ENSG00000127419.17:s:932387-932540",
+          "cryptic_junction": false,
+          "junc_cat": "annotated",
+          "igv_junction": "chr4:932540-950421",
+          "delta_psi": -0.0223,
+          "source_majiq_fdr": 7.425e-05
+        },
+        {
+          "lsv_id": "ENSG00000127419.17:s:932387-932540",
+          "cryptic_junction": true,
+          "junc_cat": "novel_exon_skip",
+          "igv_junction": "chr4:932540-951207",
+          "delta_psi": 0.1435,
+          "source_majiq_fdr": 5.4e-09
+        },
+        {
+          "lsv_id": "ENSG00000127419.17:t:951207-951259",
+          "cryptic_junction": true,
+          "junc_cat": "novel_exon_skip",
+          "igv_junction": "chr4:932540-951207",
+          "delta_psi": 0.1743,
+          "source_majiq_fdr": 1.824e-10
+        },
+        {
+          "lsv_id": "ENSG00000127419.17:t:951207-951259",
+          "cryptic_junction": false,
+          "junc_cat": "annotated",
+          "igv_junction": "chr4:950518-951207",
+          "delta_psi": -0.1743,
+          "source_majiq_fdr": 1.825e-10
+        }
+      ],
+      "moesm12_rnaseq": {
+        "log2_fc": -0.1522,
+        "p_value": 0.01837,
+        "padj": 0.07009
+      },
+      "moesm13_riboseq": {
+        "log2_fc": 0.3802,
+        "p_value": 0.3259,
+        "padj": 0.9909
+      }
+    },
+    "DGKQ": {
+      "n_cryptic_lsv_rows": 0,
+      "n_total_majiq_rows": 2,
+      "unique_physical_junctions": [],
+      "cryptic_lsv_views": [],
+      "all_majiq_views": [
+        {
+          "lsv_id": "ENSG00000145214.14:s:966466-966527",
+          "cryptic_junction": false,
+          "junc_cat": "annotated",
+          "igv_junction": "chr4:966301-966466",
+          "delta_psi": 0.1071,
+          "source_majiq_fdr": 3.29e-06
+        },
+        {
+          "lsv_id": "ENSG00000145214.14:s:966466-966527",
+          "cryptic_junction": false,
+          "junc_cat": "annotated",
+          "igv_junction": "chr4:966078-966466",
+          "delta_psi": -0.1071,
+          "source_majiq_fdr": 3.29e-06
+        }
+      ],
+      "moesm12_rnaseq": {
+        "log2_fc": -0.0589,
+        "p_value": 0.3583,
+        "padj": 0.566
+      },
+      "moesm13_riboseq": {
+        "log2_fc": 0.0753,
+        "p_value": 0.882,
+        "padj": 0.9987
+      }
+    },
+    "GAK": {
+      "n_cryptic_lsv_rows": 0,
+      "n_total_majiq_rows": 0,
+      "unique_physical_junctions": [],
+      "cryptic_lsv_views": [],
+      "all_majiq_views": [],
+      "moesm12_rnaseq": {
+        "log2_fc": 0.0977,
+        "p_value": 0.0443,
+        "padj": 0.1351
+      },
+      "moesm13_riboseq": {
+        "log2_fc": 0.0605,
+        "p_value": 0.788,
+        "padj": 0.9987
+      }
+    }
+  },
+  "gnomad_chr4p16_constraint": {
+    "gnomad_v41_tsv_9genes": {
+      "CPLX1": {
+        "transcript": "ENST00000304062",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 0.756,
+        "pli": 0.4357
+      },
+      "DGKQ": {
+        "transcript": "ENST00000273814",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.294,
+        "pli": 7.747e-36
+      },
+      "FGFRL1": {
+        "transcript": "ENST00000510644",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.162,
+        "pli": 2.758e-07
+      },
+      "GAK": {
+        "transcript": "ENST00000314167",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 0.687,
+        "pli": 3.954e-12
+      },
+      "IDUA": {
+        "transcript": "ENST00000514224",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.344,
+        "pli": 4.817e-24
+      },
+      "PCGF3": {
+        "transcript": "ENST00000362003",
+        "mane_select": false,
+        "canonical": true,
+        "loeuf": 0.5,
+        "pli": 0.9715
+      },
+      "RNF212": {
+        "transcript": "ENST00000433731",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.348,
+        "pli": 0.0004721
+      },
+      "SLC26A1": {
+        "transcript": "ENST00000398516",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.849,
+        "pli": 3.044e-08
+      },
+      "TMEM175": {
+        "transcript": "ENST00000264771",
+        "mane_select": true,
+        "canonical": true,
+        "loeuf": 1.295,
+        "pli": 5.094e-13
+      }
+    },
+    "gnomad_v411_live_snapshot_chr4p16": {
+      "CPLX1": {
+        "found": true,
+        "gene_id": "ENSG00000168993",
+        "symbol": "CPLX1",
+        "mane_select": "ENST00000304062.11",
+        "mane_base": "ENST00000304062",
+        "loeuf": 0.7604,
+        "oe_lof": 0.3853,
+        "pli": 0.4339,
+        "obs_lof": 6,
+        "exp_lof": 15.57,
+        "mis_z": -1.659,
+        "flags": []
+      },
+      "DGKQ": {
+        "found": true,
+        "gene_id": "ENSG00000145214",
+        "symbol": "DGKQ",
+        "mane_select": "ENST00000273814.8",
+        "mane_base": "ENST00000273814",
+        "loeuf": 1.1024,
+        "oe_lof": 0.9312,
+        "pli": 5.5388e-31,
+        "obs_lof": 97,
+        "exp_lof": 104.16,
+        "mis_z": -1.31,
+        "flags": []
+      },
+      "GAK": {
+        "found": true,
+        "gene_id": "ENSG00000178950",
+        "symbol": "GAK",
+        "mane_select": "ENST00000314167.9",
+        "mane_base": "ENST00000314167",
+        "loeuf": 0.6619,
+        "oe_lof": 0.5489,
+        "pli": 6.4536e-12,
+        "obs_lof": 79,
+        "exp_lof": 143.91,
+        "mis_z": 0.876,
+        "flags": []
+      },
+      "IDUA": {
+        "found": true,
+        "gene_id": "ENSG00000127415",
+        "symbol": "IDUA",
+        "mane_select": "ENST00000514224.2",
+        "mane_base": "ENST00000514224",
+        "loeuf": 1.1591,
+        "oe_lof": 0.9429,
+        "pli": 2.7185e-21,
+        "obs_lof": 65,
+        "exp_lof": 68.94,
+        "mis_z": -1.505,
+        "flags": []
+      },
+      "TMEM175": {
+        "found": true,
+        "gene_id": "ENSG00000127419",
+        "symbol": "TMEM175",
+        "mane_select": "ENST00000264771.9",
+        "mane_base": "ENST00000264771",
+        "loeuf": 1.302,
+        "oe_lof": 0.9859,
+        "pli": 1.065e-12,
+        "obs_lof": 36,
+        "exp_lof": 36.51,
+        "mis_z": -0.198,
+        "flags": []
+      }
+    }
+  },
+  "non_rehosted_external_summary_benchmarks": {
+    "alphagenome2_noncommercial_notice": "AlphaGenome 2 (alphagenome.models.v2) cis-sequence predictions are strictly for non-commercial research use only (https://alphagenome.google/terms; LICENSE-DATA.md Section 3), evaluated in the wild-type TDP-43-intact regime with zero clinical or diagnostic claims.",
+    "hurdle1_chr4p16_finemapping": {
+      "adjudicated_outcome": "OUTCOME_A_PARTIAL_SUB_GWS",
+      "gwas_eur_sub_gws_leads": {
+        "rs873786_signal1_p": 1.257e-07,
+        "rs34884217_pQ65P_p": 4.715e-06,
+        "rs34311866_pM393T_p": 5.844e-07,
+        "rs34311866_pM393T_cond_rs873786_p": 2.043e-06,
+        "core_snp_funnel": "859_core -> 855_1000G_EUR503 -> 852_post_VIF_COJO"
+      },
+      "wingo_nhw_coloc": {
+        "dgkq_rs3755958_p": 1.061e-53,
+        "dgkq_rs3755958_s1_max_pp_h3_1e5": 0.853,
+        "dgkq_rs3755958_s1_max_pp_h4_1e5": 0.1999,
+        "dgkq_rs3755958_s1_max_pp_h4_1e6": 0.0244,
+        "pM393T_cond_dgkq_p": 3.939e-05,
+        "dgkq_cond_pM393T_p": 0.3989,
+        "dgkq_cond_joint_pQ65P_pM393T_p": 0.4144,
+        "tmem175_rs2290402_kozak_p": 2.429e-09,
+        "tmem175_rs2290402_s1_pp_h3_1e5": 0.83761,
+        "tmem175_rs2290402_s1_pp_h3_1e6": 0.85351,
+        "tmem175_rs2290402_s1_pp_h4_1e5": 0.02069,
+        "tmem175_n_miss_median_nhw_aa_hisp": 0.0,
+        "tmem175_aa_min_p": 0.001724,
+        "tmem175_hisp_min_p": 0.001617,
+        "scfd1_positive_control_pp_h4_1e5": 0.954,
+        "shuffled_null_pp_h4_1e5": 0.0
+      },
+      "susie_rss_core_n855": {
+        "n_cs": 1,
+        "cs0_members": [
+          "rs873786",
+          "rs77060135",
+          "rs75072999"
+        ],
+        "rs873786_pip": 0.87285,
+        "rs34884217_pQ65P_pip": 0.02285,
+        "pip_ratio_rs873786_over_pQ65P": 38.2,
+        "conditional_z_gap_sd": 3.92,
+        "conditional_z_gap_p": 8.83e-05,
+        "signal2_n_cs": 0,
+        "rs34311866_pM393T_pip": 0.0
+      },
+      "finngen_r12_n667": {
+        "rs873786_beta_T": 0.1897,
+        "rs873786_se": 0.1275,
+        "rs873786_p": 0.1369,
+        "rs873786_p_het": 0.0189,
+        "rs34884217_pQ65P_beta_C": 0.2013,
+        "rs34884217_pQ65P_se": 0.1265,
+        "rs34884217_pQ65P_p": 0.1114,
+        "rs34884217_pQ65P_p_het": 0.0191,
+        "rs34311866_pM393T_beta_C": 0.0994,
+        "rs34311866_pM393T_p": 0.1474,
+        "rs11248057_gak_csc_beta_G": 0.1054,
+        "rs11248057_gak_csc_p": 0.0983
+      },
+      "unresolved_signal2_spinal_qtl_competitors": {
+        "humphrey_csc_gak_eqtl_rs11248057_s2_pp_h4_1e5": 0.3221,
+        "humphrey_csc_gak_eqtl_rs11248057_s2_pp_h3_1e5": 0.121,
+        "cojo_pM393T_cond_gak_rs11248057_p": 0.0173,
+        "cojo_gak_rs11248057_cond_pM393T_p": 0.0648,
+        "humphrey_lsc_idua_sqtl_1000989_1001285_qtl_cs": 1,
+        "humphrey_lsc_idua_sqtl_s2_pp_h4_1e5": 0.3155,
+        "humphrey_lsc_idua_sqtl_s2_pp_h3_1e5": 0.2877,
+        "humphrey_lsc_tmem175_altEx3b_nagnag_qtl_cs": 0,
+        "humphrey_lsc_tmem175_altEx3b_nagnag_s1_pp_h4_1e5": 0.6584,
+        "humphrey_lsc_tmem175_altEx3b_nagnag_s1_pp_h4_1e6": 0.1616
+      },
+      "alphagenome2_wt_noncommercial": {
+        "rs34884217_observed_sj_score": 4.6523,
+        "rs34884217_imputed_sj_score": 4.8477,
+        "distal_950424_ssu_drop_fc_pct": -99.6,
+        "distal_950424_ssu_drop_csc_pct": -99.9,
+        "mane_ex3_ex4_nagnag_gtex_ba9_pct": 2.58,
+        "mane_ex3_ex4_nagnag_gtex_csc_pct": 1.94,
+        "altEx3b_ex4_nagnag_gtex_ba9_pct": 4.89,
+        "altEx3b_ex4_nagnag_gtex_csc_pct": 3.16,
+        "rs2290402_observed_sj_score": 1.1924,
+        "posctrl_950420_G_to_A_ssu_delta": -0.79624
+      }
+    },
+    "hurdle4_postmortem_splicing_and_proteomics": {
+      "adjudicated_outcome": "OUTCOME_4C_REFINED_POSTMORTEM_UNCONFIRMED",
+      "in_vitro_cellular_replication": {
+        "brown2022_i3n_dpsi_range": [
+          0.1435,
+          0.1743
+        ],
+        "mendeley_sgseq_imn_psi": 0.186,
+        "mendeley_sgseq_ign_psi": 0.204,
+        "mendeley_nmd_candidate": "No",
+        "rummens_gse284828_rep_psis_pct": [
+          8.89,
+          16.67,
+          14.29
+        ],
+        "rummens_gse284828_ctrl_psis_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rummens_gse284828_exact_perm_p": 0.1,
+      "orf_ejc_nmd_escape": {
+        "upstream_atgs_ex1_to_ex5": 0,
+        "first_inframe_atg_exon": 6,
+        "truncated_orf_aa": 388,
+        "canonical_ejc_nmd_50nt_rule": false,
+        "emtab15653_gene_level_dd_log2fc": 0.1364,
+        "emtab15653_15pct_isoform_ceiling_max_dd": 0.2345
+      },
+      "postmortem_cns_nulls": {
+        "faura2025_s10_c9_cluster_fdr": 0.0243,
+        "faura2025_s10_ex1_ex5_dpsi_pct": 0.518,
+        "faura2025_s10_ex1_ex5_rank_of_11": 7,
+        "faura2025_s20_celltype_adj_survives": false,
+        "faura2025_dgkq_s18_celltype_adj_fdr": 0.0281,
+        "faura2025_gak_s5_fdr": 9.33e-07,
+        "ma2022_facs_66hits_tmem175_present": false,
+        "humphrey_spinal_leafcutter_ex1_ex5_present": false,
+        "conlon_cerebellum_ex1_ex5_present": false,
+        "gtex_v2_ba9_ex1_ex5_mean_psi_pct": 0.009,
+        "gtex_v2_csc_ex1_ex5_mean_psi_pct": 0.007
+      },
+      "tardbp_eclip_and_ug_scan": {
+        "ngn2_unstressed_introns1_to_4_peaks": 0,
+        "encode_introns1_to_4_peaks": 0,
+        "mane_introns1_to_3_tg4_tracts": 0,
+        "tmem175_downstream_eclip_peaks": 4,
+        "tmem175_downstream_min_q": 0.0259,
+        "gak_full_gene_eclip_peaks": 62,
+        "dgkq_unstressed_full_gene_peaks": 0
+      },
+      "yadav_spinal_mn_cpm_tmem175": 38.49,
+      "yadav_spinal_mn_cpm_slc26a1_negctrl": 0.0,
+      "proteomics_and_crispr_nulls": {
+        "spillman_homogenate_log2fc": 1.359,
+        "spillman_homogenate_mw_p": 0.0341,
+        "spillman_homogenate_stmn2_nefl_posctrl_passed": false,
+        "spillman_synaptosome_log2fc": -0.363,
+        "spillman_synaptosome_mw_p": 0.57075,
+        "pxd031964_tmem175_unique_peptides": 1,
+        "scialo_pxd058981_tmem175_runs_detected": "0/11",
+        "scialo_pxd058981_neighbors_detected": "11/11 (DGKQ/GAK/CPLX1/IDUA/PCGF3)",
+        "konig_crisprko_lfc": -0.1725,
+        "ryan_crispri_fdr": 1.0
+      }
+    },
+    "hurdle2_als_vs_pd_lysosomal_alkalinization_polarity": {
+      "pd_functionalization_citations": [
+        "PMID:26317472",
+        "PMID:28193887",
+        "PMID:31261387",
+        "PMID:31658403",
+        "PMID:33505021",
+        "PMID:35750034"
+      ],
+      "als_lysosomal_vulnerability_citations": [
+        "PMID:27753622",
+        "PMID:34031600",
+        "PMID:39593143",
+        "PMID:40970386",
+        "PMID:43161380"
+      ],
+      "lamp_and_4ap_citations": [
+        "PMID:35608336",
+        "PMID:36279431",
+        "PMID:37390818"
+      ],
+      "kplus_over_hplus_pore_selectivity_proven": false,
+      "als_polarity_hazard": "ALS/FTD neuronal and microglial models exhibit marked lysosomal vulnerability (VCP lysosomal rupture/dysfunction Papadopoulos 2017 PMID:27753622, Clarke 2024 PMID:39593143; human neuron lysosomal failure Tian 2021 PMID:34031600; axonal lysosome transport Ryan 2025 PMID:40970386; lysosomal pH/ClC-7 regulation Hilton 2026 PMID:43161380), and Hu 2022 (PMID:35750034) showed excess TMEM175 H+-leak activity alkalinizes lysosomes and impairs hydrolase function (counter-regulated by LAMP-1/2 in Zhang 2023 PMID:37390818). Thus blunt H+-leak agonism risks worsening lysosomal dysfunction versus AKT-gated K+ stabilization (Wie 2021 PMID:33505021), while pharmacological K+-over-H+ selectivity across the shared Ile46/Ile271 pore remains unproven (separating non-selective activator DCPIB from pore blocker 4-AP in Oh 2022 PNAS PMID:36279431). Human ALS/TDP-43 iPSC-MN functional rescue remains UNPROVEN_UNTESTED.",
+      "governance_disposition": "TIER_4_PARKED_INSUFFICIENT_EVIDENCE (KEEP_EXPLORATORY_UNPROVEN; UNPROVEN_UNTESTED)"
+    }
+  },
+  "upstream_parity_receipt": {
+    "mode": "full_workspace_upstream_leaf_parity_verified",
+    "upstream_leaf_parity_checked": true,
+    "upstream_sha256_prefix12": {
+      "hurdle1_genetics_coloc": "d44b7158cd90",
+      "hurdle1_alphagenome2_wt": "f9781e8bd22b",
+      "hurdle4_splicing_functional": "d97bb410d565"
+    }
+  },
+  "citation_lock_v2170": {
+    "schema_version": "2.17.0",
+    "total_pmids": 1281,
+    "total_dois": 1168,
+    "doi_case_duplicates": 0,
+    "retracted_v2170_pmids": 0,
+    "total_ctgov_ncts": 306,
+    "net_new_pmids_v2170": [
+      "31261387",
+      "31658403",
+      "33505021",
+      "33790472"
+    ],
+    "upgraded_existing_pmids_v2170": [
+      "36279431",
+      "37390818"
+    ],
+    "errata_noted_v2170": {
+      "33505021": [
+        "33790472"
+      ]
+    }
+  },
+  "citations_verified": {
+    "PMID_26317472": {
+      "pmid": "26317472",
+      "first_author": "Cang C",
+      "year": 2015,
+      "pubdate": "2015 Aug",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2015.08.002",
+      "title": "TMEM175 Is an Organelle K(+) Channel Regulating Lysosomal Function.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "PMID_27753622": {
+      "pmid": "27753622",
+      "first_author": "Papadopoulos C",
+      "year": 2017,
+      "pubdate": "2017 Jan 17",
+      "journal": "EMBO J",
+      "doi": "10.15252/embj.201695148",
+      "title": "VCP/p97 cooperates with YOD1, UBXD1 and PLAA to drive clearance of ruptured lysosomes by autophagy.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_28193887": {
+      "pmid": "28193887",
+      "first_author": "Jinn S",
+      "year": 2017,
+      "pubdate": "2017 Feb",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.1616332114",
+      "title": "TMEM175 deficiency impairs lysosomal and mitochondrial function and increases \u03b1-synuclein aggregation.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_31261387": {
+      "pmid": "31261387",
+      "first_author": "Jinn S",
+      "year": 2019,
+      "pubdate": "2019 Oct",
+      "journal": "Hum Mol Genet",
+      "doi": "10.1093/hmg/ddz136",
+      "title": "Functionalization of the TMEM175 p.M393T variant as a risk factor for Parkinson disease.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_31658403": {
+      "pmid": "31658403",
+      "first_author": "Krohn L",
+      "year": 2020,
+      "pubdate": "2020 Jan",
+      "journal": "Ann Neurol",
+      "doi": "10.1002/ana.25629",
+      "title": "Genetic, Structural, and Functional Evidence Link TMEM175 to Synucleinopathies.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "PMID_33505021": {
+      "pmid": "33505021",
+      "first_author": "Wie J",
+      "year": 2021,
+      "pubdate": "2021 Mar",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-021-03185-z",
+      "title": "A growth-factor-activated lysosomal K+ channel regulates Parkinson's pathology.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "corrections_noted": [
+        {
+          "pmid": "33790472",
+          "ref_type": "ErratumIn",
+          "source": "Nature. 2021 Apr;592(7855):E10. doi: 10.1038/s41586-021-03438-x."
+        }
+      ]
+    },
+    "PMID_34031600": {
+      "pmid": "34031600",
+      "first_author": "Tian R",
+      "year": 2021,
+      "pubdate": "2021 Jul",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-021-00862-0",
+      "title": "Genome-wide CRISPRi/a screens in human neurons link lysosomal failure to ferroptosis.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_34873335": {
+      "pmid": "34873335",
+      "first_author": "van Rheenen W",
+      "year": 2021,
+      "pubdate": "2021 Dec",
+      "journal": "Nat Genet",
+      "doi": "10.1038/s41588-021-00973-1",
+      "title": "Common and rare variant association analyses in amyotrophic lateral sclerosis identify 15 risk loci with distinct genetic architectures and neuron-specific biology.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_35197626": {
+      "pmid": "35197626",
+      "first_author": "Ma XR",
+      "year": 2022,
+      "pubdate": "2022 Mar",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-04424-7",
+      "title": "TDP-43 represses cryptic exon inclusion in the FTD-ALS gene UNC13A.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_35197628": {
+      "pmid": "35197628",
+      "first_author": "Brown AL",
+      "year": 2022,
+      "pubdate": "2022 Mar",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-04436-3",
+      "title": "TDP-43 loss and ALS-risk SNPs drive mis-splicing and depletion of UNC13A.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_35608336": {
+      "pmid": "35608336",
+      "first_author": "Oh S",
+      "year": 2022,
+      "pubdate": "2022 May",
+      "journal": "Elife",
+      "doi": "10.7554/elife.75122",
+      "title": "Differential ion dehydration energetics explains selectivity in the non-canonical lysosomal K+ channel TMEM175.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "PMID_35750034": {
+      "pmid": "35750034",
+      "first_author": "Hu M",
+      "year": 2022,
+      "pubdate": "2022 Jun 23",
+      "journal": "Cell",
+      "doi": "10.1016/j.cell.2022.05.021",
+      "title": "Parkinson's disease-risk protein TMEM175 is a proton-activated proton channel in lysosomes.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_36279431": {
+      "pmid": "36279431",
+      "first_author": "Oh S",
+      "year": 2022,
+      "pubdate": "2022 Nov",
+      "journal": "Proc Natl Acad Sci U S A",
+      "doi": "10.1073/pnas.2208882119",
+      "title": "Mechanism of 4-aminopyridine inhibition of the lysosomal channel TMEM175.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, N.I.H., Intramural",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    "PMID_36482247": {
+      "pmid": "36482247",
+      "first_author": "Humphrey J",
+      "year": 2023,
+      "pubdate": "2023 Jan",
+      "journal": "Nat Neurosci",
+      "doi": "10.1038/s41593-022-01205-3",
+      "title": "Integrative transcriptomic analysis of the amyotrophic lateral sclerosis spinal cord implicates glial activation and suggests new risk genes.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_36653562": {
+      "pmid": "36653562",
+      "first_author": "Kurki MI",
+      "year": 2023,
+      "pubdate": "2023 Jan",
+      "journal": "Nature",
+      "doi": "10.1038/s41586-022-05473-8",
+      "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_36731429": {
+      "pmid": "36731429",
+      "first_author": "Yadav A",
+      "year": 2023,
+      "pubdate": "2023 Feb 01",
+      "journal": "Neuron",
+      "doi": "10.1016/j.neuron.2023.01.007",
+      "title": "A cellular taxonomy of the adult human spinal cord.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_37390818": {
+      "pmid": "37390818",
+      "first_author": "Zhang J",
+      "year": 2023,
+      "pubdate": "2023 Jul",
+      "journal": "Mol Cell",
+      "doi": "10.1016/j.molcel.2023.06.004",
+      "title": "Lysosomal LAMP proteins regulate lysosomal pH by direct inhibition of the TMEM175 channel.",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "PMID_39593143": {
+      "pmid": "39593143",
+      "first_author": "Clarke BE",
+      "year": 2024,
+      "pubdate": "2024 Nov 26",
+      "journal": "Mol Neurodegener",
+      "doi": null,
+      "title": "Human VCP mutant ALS/FTD microglia display immune and lysosomal phenotypes independently of GPNMB.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_40157355": {
+      "pmid": "40157355",
+      "first_author": "Scial\u00f2 C",
+      "year": 2025,
+      "pubdate": "2025 May 21",
+      "journal": "Neuron",
+      "doi": null,
+      "title": "Seeded aggregation of TDP-43 induces its loss of function and reveals early pathological signatures.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_40478310": {
+      "pmid": "40478310",
+      "first_author": "Faura J",
+      "year": 2025,
+      "pubdate": "2025 Jun 06",
+      "journal": "Acta Neuropathol",
+      "doi": "10.1007/s00401-025-02901-7",
+      "title": "Analysis of the splicing landscape of the frontal cortex in FTLD-TDP reveals subtype specific patterns and cryptic splicing",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_40921788": {
+      "pmid": "40921788",
+      "first_author": "Wingo AP",
+      "year": 2025,
+      "pubdate": "2025 Sep",
+      "journal": "Nat Genet",
+      "doi": "10.1038/s41588-025-02291-2",
+      "title": "Multiancestry brain pQTL fine-mapping and integration with genome-wide association studies of 21 neurologic and psychiatric conditions.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_40970386": {
+      "pmid": "40970386",
+      "first_author": "Ryan VH",
+      "year": 2025,
+      "pubdate": "2025 Sep 19",
+      "journal": "Elife",
+      "doi": "10.7554/elife.104057",
+      "title": "Maintenance of neuronal TDP-43 expression requires axonal lysosome transport.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_41120750": {
+      "pmid": "41120750",
+      "first_author": "Zeng Y",
+      "year": 2025,
+      "pubdate": "2025 Nov",
+      "journal": "Nat Neurosci",
+      "doi": null,
+      "title": "TDP-43 nuclear loss in FTD/ALS causes widespread alternative polyadenylation changes.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_41120751": {
+      "pmid": "41120751",
+      "first_author": "Bryce-Smith S",
+      "year": 2025,
+      "pubdate": "2025 Nov",
+      "journal": "Nat Neurosci",
+      "doi": null,
+      "title": "TDP-43 loss induces cryptic polyadenylation in ALS/FTD.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_41832177": {
+      "pmid": "41832177",
+      "first_author": "K\u00f6nig LE",
+      "year": 2026,
+      "pubdate": "2026 Mar 14",
+      "journal": "Nat Commun",
+      "doi": "10.1038/s41467-026-70243-3",
+      "title": "TYK2 mediates neuroinflammation in Alzheimer's disease brains with TDP-43 pathology.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_41917433": {
+      "pmid": "41917433",
+      "first_author": "Hop PJ",
+      "year": 2026,
+      "pubdate": "2026 Apr",
+      "journal": "Nat Genet",
+      "doi": "10.1038/s41588-026-02535-9",
+      "title": "Large-scale exome analyses reveal new rare variant contributions in amyotrophic lateral sclerosis.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_42789089": {
+      "pmid": "42789089",
+      "first_author": "Spillman AM",
+      "year": 2026,
+      "pubdate": "2026 Sep 25",
+      "journal": "Acta Neuropathol",
+      "doi": null,
+      "title": "Integrative synaptosome multi-omics reveals disrupted synapse organization and localized cryptic transcripts in C9ORF72-frontotemporal dementia.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    },
+    "PMID_43161380": {
+      "pmid": "43161380",
+      "first_author": "Hilton JK",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "journal": "Nat Struct Mol Biol",
+      "doi": "10.1038/s41594-026-01954-w",
+      "title": "Mechanism of phosphoinositide regulation of lysosomal pH through inhibition of ClC7.",
+      "pub_types": [
+        "Journal Article"
+      ]
+    }
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Hurdle #1 sub-GWS & FinnGen R12 reversal: both van Rheenen 2021 EUR chr4p16.3 ALS GWAS signals stay sub-genome-wide (rs873786 p=1.257e-7, p.M393T rs34311866 p=5.844e-7), FinnGen R12 (n=667 ALS cases) is opposite sign on Signal 1 (rs873786 beta_T=+0.1897 vs EUR -0.1139, p_het=0.0189; p.Q65P rs34884217 beta_C=+0.2013 vs EUR -0.0995, p_het=0.0191), and core SuSiE-RSS excludes p.Q65P (PIP=0.0229) from the 95% CS by 38.2:1 behind rs873786 (PIP=0.8729, +3.92 SD Z-gap) while returning 0 CSs for Signal 2 (p.M393T PIP=0.0).",
+      "Hurdle #4 postmortem splicing, proteomics & CRISPR nulls: Faura 2025 S10 C9orf72 LeafCutter FDR=0.0243 is cluster-level across 11 introns where TMEM175 Ex1-to-Ex5 (+0.518%) ranks #7 and fails Table S20 cell-type adjustment, while absent in Ma 2022 FACS (3/3 positive controls), Humphrey spinal LeafCutter, and Conlon cerebellum (GTEx BA9 0.009%). Spillman C9-FTD Synaptosome (-0.363, MW p=0.57075), PXD031964 (1 unique peptide / 1 MS/MS), Scialo SH-SY5Y DIA (0/11 runs vs 11/11 for DGKQ/GAK/CPLX1/IDUA), Konig CRISPRko (LFC=-0.1725), and Ryan CRISPRi (FDR=1.0) show zero confirmed selective TMEM175 loss."
+    ],
+    "opposite_or_companion_arms": [
+      "chr4p16.3 QTL disambiguation vs remaining Signal 2 competitors: Wingo NHW DGKQ primary brain pQTL (rs3755958, p=1.061e-53) is retired on Signal 1 (PP.H3=0.8530, max CS PP.H4(1e-5)=0.1999) and collapses under p.M393T COJO (p=0.3989; joint p=0.4144), while Wingo NHW TMEM175 pQTL (5'-UTR c.-10C>T Kozak-proximal rs2290402, p=2.429e-9) is a distinct 3rd axis (PP.H3=0.8376), separate from synucleinopathy p.M393T/p.Q65P coding fine-mapping (Krohn 2020 PMID:31658403). However, Humphrey CSC GAK eQTL (rs11248057, S2 PP.H4=0.3221 > H3=0.1210; COJO tie 0.0173 vs 0.0648; FinnGen concordant p=0.0983) and LSC IDUA sQTL (1000989:1001285, 1 QTL credible set, S2 PP.H4=0.3155 > H3=0.2877) remain unresolved Signal 2 competitors.",
+      "ALS-vs-PD lysosomal alkalinization polarity hazard: PD p.M393T LoF (Jinn 2019 PMID:31261387; Krohn 2020 PMID:31658403; Wie 2021 PMID:33505021 [ErratumIn PMID:33790472]; Hu 2022 PMID:35750034) motivates TMEM175 activation in PD, whereas ALS/FTD neuronal and microglial models show marked lysosomal vulnerability (Papadopoulos 2017 PMID:27753622; Clarke 2024 PMID:39593143; Tian 2021 PMID:34031600; Ryan 2025 PMID:40970386; Hilton 2026 PMID:43161380), so blunt H+-leak agonism (under direct LAMP-1/2 braking in Zhang 2023 PMID:37390818) risks exacerbating hydrolase failure versus AKT-gated K+ stabilization (Wie 2021 PMID:33505021; pharmacological K+-over-H+ pore selectivity across shared Ile46/Ile271 remains unproven; non-selective activator DCPIB separated from pore blocker 4-AP in Oh 2022 PNAS PMID:36279431)."
+    ],
+    "unmeasured_denominators": [
+      "In-sample van Rheenen LD and per-SNP imputation INFO (required to resolve rs873786 vs p.Q65P and Signal 2 p.M393T vs GAK/IDUA), raw-BAM FACS single-neuron postmortem Ex1-to-Ex5 re-quantification, trans TDP-43-depleted x cis-SNP epistasis, translated 388-aa truncated channel ERAD/dominant-negative behavior, pharmacological K+-over-H+ pore selectivity, and functional human ALS/TDP-43 iPSC-MN rescue testing remain unmeasured (UNPROVEN_UNTESTED)."
+    ],
+    "status_downgrades": [
+      "EALS-062 (TMEM175) is parked from Tier 3 Exploratory Discovery to Tier 4 Parked Watchlist (TIER_4_PARKED_INSUFFICIENT_EVIDENCE) strictly preserving KEEP_EXPLORATORY_UNPROVEN, UNPROVEN_UNTESTED, and zero edits to frozen historical stage ledgers, with pre-registered genome-wide ALS GWAS or human ALS iPSC-MN functional reopen triggers."
+    ],
+    "confounding_notes": [
+      "Spillman 2026 C9-FTD Homogenate TMEM175 elevation (+1.359, MW p=0.0341) fails canonical neuronal-loss positive controls (STMN2 -0.167 p=0.7913, NEFL +0.033 p=0.3447) and co-rises with GFAP (+1.329), DGKQ (+1.123), and IDUA (+0.590), consistent with reactive astrogliosis / endolysosomal mass expansion rather than selective target biology.",
+      "E-MTAB-15653 whole-gene TPM difference-in-differences (+0.1364) is mathematically ceiling-blind to 10-15% minor-isoform NMD (max +0.2345), while Rummens GSE284828 is a non-neuronal aggregate-sorted n=3 vs 3 model (STMN2=0; exact permutation p=0.10). AlphaGenome 2 cis-splicing predictions (non-commercial research use only) operate strictly in the WT TDP-43-intact regime, where p.Q65P abolishes a minor ~1.94-2.58% MANE Ex3-to-Ex4 NAGNAG acceptor (1-based junction chr4:948154-950424(+), AlphaGenome 0-based intron 948154-950423) while altering 100% of translated protein on the C allele."
+    ]
+  }
+}
