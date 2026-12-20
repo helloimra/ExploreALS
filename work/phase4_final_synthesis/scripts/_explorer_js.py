@@ -342,13 +342,13 @@ function renderHomeContrastsPreview(){
         trayHtml = `<div id="home-contrast-tray" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--primary)] space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
-              <span class="font-mono font-bold text-[var(--primary)]">#${num}</span>
+              <span class="font-mono font-bold text-[var(--primary)]">Insight ${num}</span>
               <span class="font-semibold text-[var(--foreground)]">${esc(row.domain)}</span>
               <span class="flex flex-wrap gap-1">${pills}</span>
             </div>
             <button type="button" data-home-contrast-close="1" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer whitespace-nowrap shrink-0">Close &times;</button>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--muted-foreground)]">Field assumption:</strong> ${escLink(row.naive, ctx)}</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="font-mono text-[var(--muted-foreground)]">${String(row.naive || '').trim().endsWith('?') ? 'Key question:' : 'Field assumption:'}</strong> ${escLink(row.naive, ctx)}</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
             <div class="space-y-1.5">
               <div class="font-mono font-semibold text-[var(--primary)]">Verified evidence</div>
@@ -361,17 +361,21 @@ function renderHomeContrastsPreview(){
           </div>
         </div>`;
       }
+      const cp0 = row.ids && row.ids.length ? DATA_PORT.find(x => x.id === row.ids[0]) : null;
+      const leadVerdict = cp0 ? decBadge(cp0.dec, cp0.id, cp0.epi) : '';
+      const qLbl = String(naiveTxt || '').trim().endsWith('?') ? 'Question:' : 'Assumed:';
       return `<article class="p-2.5 rounded-lg border ${cardSurface} flex flex-col justify-between gap-2 text-xs transition">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <h3 class="font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] mr-1">#${num}</span>${esc(row.domain)}</h3>
+            <h3 class="font-semibold text-[var(--foreground)] leading-snug"><span class="font-mono text-[var(--primary)] mr-1">Insight ${num} &middot;</span>${esc(row.domain)}</h3>
             <div class="flex flex-wrap gap-1">${pills}</div>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-snug"><strong class="font-mono text-[var(--muted-foreground)]">Assumed:</strong> ${esc(naiveTxt)}</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-snug"><strong class="font-mono text-[var(--muted-foreground)]">${qLbl}</strong> ${esc(naiveTxt)}</p>
           <p class="text-xs text-[var(--foreground)] leading-snug"><strong class="font-mono text-[var(--primary)]">Verified:</strong> ${esc(findingTxt)}</p>
         </div>
-        <div class="pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
           <button type="button" data-home-contrast-toggle="${gIdx}" aria-expanded="${isOpen ? 'true' : 'false'}" class="font-mono text-xs ${isOpen ? 'text-[var(--primary)] font-semibold' : 'text-[var(--link)]'} hover:underline cursor-pointer">${isOpen ? '&#9662; Hide details' : '&#9656; Details &amp; validation rule'}</button>
+          ${leadVerdict}
         </div>
       </article>`;
     }).join('');
@@ -437,7 +441,17 @@ function renderPortfolio(){
   rows.sort((a, b) => qRaw ? (((matchMeta[a.id]||{}).tier||9) - ((matchMeta[b.id]||{}).tier||9)) || baseCmp(a, b) : baseCmp(a, b));
   const epiNote = activeEpi !== 'ALL' ? ` \u00b7 ${humanizeEnum(activeEpi)}` : '';
   const lensNote = lensObj ? ` \u00b7 ${lensObj.lbl.split(' \u00b7 ')[0]}` : '';
-  document.getElementById('p-count').textContent = `${rows.length} / ${DATA_PORT.length}${epiNote}${lensNote}`;
+  const countStr = `${rows.length} / ${DATA_PORT.length}${epiNote}${lensNote}`;
+  const pcMob = document.getElementById('p-count');
+  if(pcMob) pcMob.textContent = countStr;
+  const pcDesk = document.getElementById('p-count-desk');
+  if(pcDesk) pcDesk.textContent = countStr;
+  const mobFBtn = document.getElementById('p-mob-filters-btn');
+  if(mobFBtn){
+    const nAdv = [orig!=='ALL', dec!=='ALL', tier!=='ALL', ws!=='ALL', activeEpi!=='ALL', activeLens!=='ALL', sortBy!=='rank'].filter(Boolean).length;
+    const isExp = mobFBtn.getAttribute('aria-expanded') === 'true';
+    mobFBtn.innerHTML = (nAdv ? `Filters (${nAdv})` : 'Filters') + (isExp ? ' &#9652;' : ' &#9662;');
+  }
   if(!DATA_PORT.some(x=>x.id===selectedId)) selectedId = DATA_PORT[0].id;
   const selHidden = !rows.some(r=>r.id===selectedId);
   document.getElementById('p-tbody').innerHTML = rows.length ? rows.map(r => {
@@ -448,26 +462,30 @@ function renderPortfolio(){
     const topTier = isTopPriorityTier(r.tier);
     const bandTag = tierBandPrefix(r.tier);
     const wsShort = (typeof shortWhitespace === 'function') ? shortWhitespace(r.ws) : '';
+    const prioDisp = r.rkt ? `=${r.rkc}` : `#${r.rk}`;
+    const evidDisp = r.brkt ? `=${r.brkc}` : `#${r.brk}`;
     const rkPrimary = sortBy==='bio'
-      ? `#${r.brk}`
+      ? `${evidDisp}`
       : (sortBy==='whitespace'
           ? (wsShort ? `<span class="font-semibold text-[var(--foreground)]">${bandTag}<span class="md:hidden"> &middot; ${esc(wsShort)}</span></span>` : `<span>${bandTag}</span>`)
-          : (topTier ? `<span class="font-semibold text-[var(--foreground)]">#${r.rk}</span>` : `<span>${bandTag}</span>`));
+          : (topTier ? `<span class="font-semibold text-[var(--foreground)]">${prioDisp}</span>` : `<span>${bandTag}</span>`));
     const rkSecondary = sortBy==='trl'
       ? `<div class="text-xs font-semibold text-[var(--primary)]">${esc(shortTrl(r.trl))}</div>`
       : (sortBy==='whitespace'
-          ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid #${r.brk}</div>` : '')
+          ? (wsShort ? `<div class="text-xs font-semibold text-[var(--primary)]">Evid ${evidDisp}</div>` : '')
           : ((topTier || r.dec === 'KEEP_EXPLORATORY_UNPROVEN')
-              ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio #'+r.rk : bandTag) : 'Evid #'+r.brk}</div>`
+              ? `<div class="text-xs font-semibold text-[var(--primary)]">${sortBy==='bio' ? (topTier ? 'Prio '+prioDisp : bandTag) : 'Evid '+evidDisp}</div>`
               : ''));
     const wsMetaLbl = (typeof WHITESPACE_META !== 'undefined' && WHITESPACE_META[r.ws]) ? WHITESPACE_META[r.ws].label : 'Benchmarks & Excluded';
+    const tieNotePrio = r.rkt ? ` (tied at competition rank =${r.rkc}; accession-ordered row ${r.rk})` : '';
+    const tieNoteEvid = r.brkt ? ` (tied at Evidence =${r.brkc}; accession-ordered row ${r.brk})` : '';
     const rkTip = sortBy==='whitespace'
-      ? `Whitespace band: ${wsMetaLbl} · Hybrid-1 deterministic position ${r.wrk}/${DATA_PORT.length} (active discovery Tier 2-3 before Tier 4 Parked Watchlist; evidence-first ties) · Evidence #${r.brk}`
+      ? `Whitespace band: ${wsMetaLbl} · Hybrid-1 deterministic position ${r.wrk}/${DATA_PORT.length} (active discovery Tier 2-3 before Tier 4 Parked Watchlist; evidence-first ties) · Evidence #${r.brk}${tieNoteEvid}`
       : (sortBy==='trl'
-          ? `Development stage: ${humanizeEnum(r.trl)} · Priority #${r.rk} · Evidence #${r.brk} · ${wsMetaLbl}`
+          ? `Development stage: ${humanizeEnum(r.trl)} · Priority #${r.rk}${tieNotePrio} · Evidence #${r.brk}${tieNoteEvid} · ${wsMetaLbl}`
           : (topTier
-              ? `Tier 2 Validation Lead #${r.rk} · Evidence-First Priority · Deterministic Evidence #${r.brk} · ${wsMetaLbl}`
-              : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence #${r.brk} · ${wsMetaLbl}`));
+              ? `Tier 2 Validation Lead ${prioDisp}${tieNotePrio} · Evidence-First Priority · Deterministic Evidence ${evidDisp}${tieNoteEvid} · ${wsMetaLbl}`
+              : `${shortTier(r.tier)} evidence band (deterministic position ${r.rk}/${DATA_PORT.length}; sorted evidence-first by tier, Keep·Core, primary evidence basis, validation steps, and ID; not a cardinal probability score) · Evidence ${evidDisp}${tieNoteEvid} · ${wsMetaLbl}`));
     const wsCell = (typeof whitespaceBadge === 'function' && whitespaceBadge(r.ws, true))
       || '<span class="font-mono text-xs text-[var(--muted-foreground)]">N/A</span>';
     const mSub = (matchMeta[r.id] && matchMeta[r.id].sub) ? matchMeta[r.id].sub : '';
@@ -1138,15 +1156,17 @@ function switchTab(tab, historyMode='push', explicitHash='', fromBeforeMatch=fal
     btn.setAttribute('tabindex', on ? '0' : '-1');
     btn.className = 'tab-btn ' + layoutCls + 'px-2.5 py-1.5 rounded border font-medium text-xs whitespace-nowrap shrink-0 cursor-pointer ' + (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]');
   });
+  const mobTabSel = document.getElementById('mob-tab-select');
+  if(mobTabSel && mobTabSel.value !== tab) mobTabSel.value = tab;
   const hdrSub = document.getElementById('hdr-sub');
   if(hdrSub) hdrSub.classList.toggle('hidden', tab !== 'home');
   const mdEl = document.getElementById('methodology-drawer');
   if(mdEl) mdEl.classList.toggle('hidden', tab !== 'portfolio');
   const kpiEl = document.getElementById('kpi-bar');
   if(kpiEl){
-    kpiEl.className = tab === 'portfolio'
-      ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5'
-      : (tab === 'home' ? 'hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2.5' : 'hidden');
+    kpiEl.className = (tab === 'portfolio' || tab === 'home')
+      ? 'hidden sm:grid sm:grid-cols-3 xl:grid-cols-6 gap-2.5'
+      : 'hidden';
   }
   if(!fromBeforeMatch){
     if(tab==='home'){
@@ -1478,12 +1498,13 @@ document.addEventListener('click', e => {
     e.preventDefault();
     resetUpdatesFilters(false);
     if(typeof expandedUpdReleases !== 'undefined') Object.keys(expandedUpdReleases).forEach(k => delete expandedUpdReleases[k]);
-    if(typeof DATA_RELEASE_META !== 'undefined'){ DATA_RELEASE_META.slice(4).forEach(r => { expandedUpdReleases[r.tag] = true; }); }
-    const v20Row = (DATA_UPDATES || []).find(x => x.tag === 'v2.0.0');
-    if(v20Row) selectedUpdId = v20Row.id;
+    if(typeof DATA_RELEASE_META !== 'undefined'){ DATA_RELEASE_META.slice(1).forEach(r => { expandedUpdReleases[r.tag] = true; }); }
+    const prevRelTag = (typeof DATA_RELEASE_META !== 'undefined' && DATA_RELEASE_META.length > 1) ? DATA_RELEASE_META[1].tag : '';
+    const prevRow = prevRelTag ? (DATA_UPDATES || []).find(x => x.tag === prevRelTag) : null;
+    if(prevRow) selectedUpdId = prevRow.id;
     const isMobOld = (typeof window !== 'undefined' && window.innerWidth && window.innerWidth < 1024);
-    pendingScrollId = (isMobOld && v20Row) ? 'upd-detail' : 'upd-filter-bar';
-    switchTab('updates', 'push', v20Row ? ('#updates/' + encodeURIComponent(v20Row.id)) : '#updates');
+    pendingScrollId = (isMobOld && prevRow) ? 'upd-detail' : 'upd-filter-bar';
+    switchTab('updates', 'push', prevRow ? ('#updates/' + encodeURIComponent(prevRow.id)) : '#updates');
     return;
   }
   const ouidBtn = tgt.closest('[data-open-upd-id]');
@@ -1858,6 +1879,21 @@ function bindDebouncedSearch(el, fn, waitMs=80){
     if(tid) clearTimeout(tid);
     if(!el.value || typeof setTimeout !== 'function'){ tid = 0; fn(); return; }
     tid = setTimeout(() => { tid = 0; fn(); }, waitMs);
+  });
+}
+const mobTabEl = document.getElementById('mob-tab-select');
+if(mobTabEl) mobTabEl.addEventListener('change', e => { const dest = e.target.value; if(dest && dest !== activeTab){ dossierFromPortfolio = false; switchTab(dest, 'push'); } });
+const pMobFBtn = document.getElementById('p-mob-filters-btn');
+const pAdvF = document.getElementById('p-adv-filters');
+if(pMobFBtn && pAdvF){
+  pMobFBtn.addEventListener('click', () => {
+    const open = pAdvF.classList.contains('hidden');
+    pAdvF.classList.toggle('hidden', !open);
+    pAdvF.classList.toggle('flex', open);
+    pAdvF.classList.toggle('flex-wrap', open);
+    pAdvF.classList.toggle('items-center', open);
+    pMobFBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    renderPortfolio();
   });
 }
 bindDebouncedSearch(document.getElementById('p-search'), () => { activeQuick = ''; renderPortfolio(); applyCssSearchHighlights(['p-tbody', 'p-detail'], valOf('p-search')); commitHistory('replace'); });

@@ -489,6 +489,63 @@ def sanitize_public_prose(txt: str) -> str:
             "spared O60229-4 [row 5358, 144 kDa Kalirin-7:",
             "C-terminal DUET/TRAD isoform O60229-4 [row 5358, 144 kDa:",
         ),
+        # Prospective v2.18.0 active-projection sanitizers for frozen-CSV echoes (0 diffs on all 10 pre-living frozen CSVs)
+        (
+            "100% TDP-43-pathology cryptic exon specificity (Ma 2022 61/860 vs 0/246",
+            "high TDP-43-pathology cryptic exon enrichment (Ma 2022 61/860 TDP-43+ libraries vs 0/246 non-TDP comparator libraries and 1/45 ALS/AD mixed libraries across 1,151 multi-region libraries from 413 donors; NYGC ALS pathology unconfirmed",
+        ),
+        (
+            "Sironax oral allosteric inhibitor SIR2501 (CTR20253552 China ALS Ph1b/2a, NCT07765446 US paclitaxel CIPN Ph2 n=18",
+            "Sironax oral allosteric inhibitor SIR2501 (open-label ALS/CIPN ACTRN12626000441314 [distinct from NAMPT activator SIR4156 CTR20253552], NCT07765446 US paclitaxel CIPN Ph2 n=18",
+        ),
+        (
+            "SIR2501 CTR20253552/NCT07765446/WO2026086928A1",
+            "SIR2501 ACTRN12626000441314/NCT07765446/WO2026086928A1 (distinct from SIR4156 CTR20253552)",
+        ),
+        (
+            "SIR2501 [CTR20253552 ALS Ph1b/2a, NCT07765446 CIPN Ph2, SfN 2026 PSTR091]",
+            "SIR2501 [ACTRN12626000441314 open-label ALS/CIPN, NCT07765446 CIPN Ph2, SfN 2026 PSTR091; distinct from SIR4156 CTR20253552]",
+        ),
+        (
+            "SIR2501 (CTR20253552/NCT07765446/WO2026086928A1)",
+            "SIR2501 (ACTRN12626000441314/NCT07765446/WO2026086928A1; distinct from SIR4156 CTR20253552)",
+        ),
+        (
+            "Atomic explanation for 122/122 BEXi scaffolds activating WT SARM1 8.6x below IC50 (PMID:42380237) and causing 2x plasma NfL rebound at 48-72h trough (PMID:42156967)",
+            "Atomic explanation for 122/122 BEXi scaffolds showing sub-inhibitory cellular activation (median 8.6x [IQR 5.1-9.7] IC50/C_act separation in Leahey 2025, PMID:42380237) and separate sub-saturating NB-2 dosing elevating 48h mouse sciatic-ligation plasma NfL ~2x over untreated peak (Lundback 2026, PMID:42156967)",
+        ),
+        (
+            "Proves 4 mg oral Baricitinib acts in humans via partial JAK1/2-STAT1/3 inhibition (CXCL10 -38.1%) rather than AAK1",
+            "Modeled 3.80 nM ALS CSF (~8.7% whole-cell pSTAT1/3 occupancy) and uncontrolled single-group NADALS pre/post CSF CXCL10 reduction (-38.1%) are consistent with partial JAK1/2-STAT1/3 modulation rather than 2.5 uM AAK1 polypharmacology (uncontrolled CXCL10 alone does not prove direct CNS JAK occupancy)",
+        ),
+        (
+            "PSI 0->0.243 (FDR=1.16e-11)",
+            "dPSI=+0.215 (ctrl PSI 0.000 to TDP-43 KD PSI 0.243, source MAJIQ 'FDR'=1.16e-11)",
+        ),
+        (
+            "survival p=0.31; Witzel 2024 PMID:37975796 null longitudinal NfL; Schuster 2024 PMID:38240416 null MAOB SNP interaction), Statland et al. 2019 PMID:30192007 (NCT01786603, rasagiline 2 mg/d N=80 [60 vs 20] + 177 historical controls, ALSFRS-R -1.00 vs -1.26 pts/mo NS)",
+            "survival p=0.31; Schuster 2024 PMID:38240416 post-hoc MAOB SNP null alongside an unadjusted fast-progressor subgroup survival signal), Statland et al. 2019 PMID:30192007 (NCT01786603, rasagiline 2 mg/d N=80 [60 vs 20] + 177 historical controls, ALSFRS-R -1.00 vs -1.26 pts/mo NS; Witzel 2024 PMID:37975796 null plasma NfL across n=65 [48 active vs 17 placebo])",
+        ),
+        (
+            "[11C]-L-deprenyl PET-measured >85-90% human brain MAOB saturation in N=3 healthy volunteers",
+            "near-complete relative [11C]-L-deprenyl PET tracer blockade to nonspecific white-matter background in N=3 healthy volunteers",
+        ),
+        (
+            "(Kp,uu~0.72)",
+            "(1h Wk12 CSF/total-plasma ratio 0.00576; single-timepoint 1h lumbar proxy != steady-state AUC brain ISF Kp,uu; proxy ~0.72 assuming fu,p=0.008 [0.58-1.15 across fu,p=0.005-0.010] and fu,CSF=1.0)",
+        ),
+        (
+            ", Kp,uu~0.72)",
+            ", 1h Wk12 CSF/total-plasma ratio 0.00576; single-timepoint 1h lumbar proxy != steady-state AUC brain ISF Kp,uu; proxy ~0.72 assuming fu,p=0.008 [0.58-1.15] and fu,CSF=1.0)",
+        ),
+        (
+            "Supplementary Data 6 leucine-rich repeat domain P=0.00476",
+            "Supplementary Data 5 (file MOESM8) leucine-rich repeat domain P=0.00476",
+        ),
+        (
+            "Supplementary Data 6 domain TPR-like helical superfamily",
+            "Supplementary Data 5 (file MOESM8) domain TPR-like helical superfamily",
+        ),
     ):
         s = s.replace(old_em, new_em)
     assert "\u2014" not in s and "&mdash;" not in s, f"Unhandled em-dash in sanitize_public_prose: {s!r}"

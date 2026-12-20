@@ -251,16 +251,17 @@ function exportRegistryBlob(which){
       trial_id:t.nct, registry:t.reg || 'ClinicalTrials.gov', cross_registration:t.cross || '',
       registry_url:t.url || (/^NCT\d{8}$/i.test(t.nct) ? ('https://clinicaltrials.gov/study/' + t.nct) : ''),
       brief_title:t.btl || t.ttl, official_title:t.ttl, brief_summary:t.bsum || '', overall_status:t.st, phases:t.ph,
-      enrollment:t.enr, has_results:t.res, primary_completion_date:t.pcd,
-      completion_date:t.cd, last_update_post_date:t.lup, sponsor:t.sp,
+      enrollment:t.enr, enrollment_type:t.enrt || '', has_results:t.res,
+      primary_completion_date:t.pcd, primary_completion_date_type:t.pcdt || '',
+      completion_date:t.cd, completion_date_type:t.cdt || '', last_update_post_date:t.lup, sponsor:t.sp,
       affected_eals_ids:t.eals, trial_role:t.role,
       indication_scope:t.ind, verified_as_of_date:t.asof
     }))]
   };
   if(which === 'json_all'){
-    const outObj = {version:'2.17.0'};
+    const outObj = {version:'2.18.0'};
     Object.keys(builders).forEach(k => { outObj[k] = builders[k][1](); });
-    downloadBlob('exploreals_v2_17_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
+    downloadBlob('exploreals_v2_18_provenance_bundle.json', 'application/json', JSON.stringify(outObj, null, 2));
     return;
   }
   const hit = builders[which];
@@ -289,7 +290,7 @@ function initSandboxes(){
       <div class="font-mono font-semibold text-[var(--foreground)]">2. SARM1 Washout: Orthosteric BEXi vs T-Lock (${esc(rkLbl('EALS-030'))})</div>
       <select id="sb-s-mode" aria-label="STMN2-SARM1 interaction model" class="w-full bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-xs font-mono">
         <option value="bliss">Mode 1 (Default): Parallel Bliss Independence (Krus 2022)</option>
-        <option value="mwc">Mode 2: Hypothetical Indirect L_eff Shift (Unproven in Mice)</option>
+        <option value="mwc">Mode 2: Hypothetical Indirect effective L0 Shift (Unproven in Mice)</option>
       </select>
       <label class="block"><span>Oral Washout Ratio ([I]/K<sub>R</sub>): <strong id="sb-s-u-val" class="font-mono">0.66x</strong></span><input id="sb-s-u" aria-label="Inhibitor over KR washout ratio" aria-valuetext="0.66x KR" type="range" min="-2.0" max="2.0" step="0.01" value="-0.18" class="w-full mt-0.5"/></label>
       <label class="block"><span>Allosteric L<sub>0</sub>: <strong id="sb-s-l-val" class="font-mono">8.0 (ALS Axon Schematic)</strong></span><input id="sb-s-l" aria-label="Baseline SARM1 allosteric L0" type="range" min="0" max="120" step="1" value="8" class="w-full mt-0.5"/><span class="block text-[var(--muted-foreground)] mt-0.5">Single-K<sub>d</sub> 8-protomer MWC schematic (c=0.01; L<sub>0</sub>=0 monotonic control; L<sub>0</sub>=8 ALS peak 4.73x &amp; true 0.5x IC50=17.0x)</span></label>

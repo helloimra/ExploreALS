@@ -406,10 +406,10 @@
     }
   },
   "uncertainty_reason_when_blank": {
-    "EV-B1-001": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B1-001": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-B1-005": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-B1-010": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
-    "EV-B1-011": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B1-011": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-B1-015": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-B1-019": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
     "EV-B1-020": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
@@ -420,10 +420,10 @@
     "EV-B2-007": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
     "EV-B2-008": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-B2-010": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
-    "EV-B2-011": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B2-011": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-B2-012": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
     "EV-B2-013": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
-    "EV-B2-014": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B2-014": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-B2-015": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
     "EV-B2-016": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-B2-017": "Published author summary table (effect and adjusted p reported without SE in source workbook)",
@@ -448,7 +448,7 @@
     "EV-B4-002": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
     "EV-B4-003": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-B4-006": "Non-interval detection, classification, or multi-endpoint summary count",
-    "EV-B4-007": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-B4-007": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-B4-009": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-B4-011": "Population reference / genetic constraint catalog summary (gnomAD / GTEx / DepMap)",
     "EV-B4-013": "Published author covariate-regressed ANOVA summary (Trautwig 2025 Sheet 8-DIA ANOVA reports diff and p without SE)",
@@ -483,7 +483,7 @@
     "EV-B6-052": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-B6-054": "Non-interval detection, classification, or multi-endpoint summary count",
     "EV-LIV-002": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
-    "EV-LIV-003": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-LIV-003": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-LIV-004": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-LIV-006": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
     "EV-P2-T1-001": "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)",
@@ -514,11 +514,11 @@
     "EV-P3B-031": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-P3B-032": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-P4-001": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
-    "EV-P4-002": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)",
+    "EV-P4-002": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)",
     "EV-P4-004": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
     "EV-P4-005": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
     "EV-P4-006": "Deterministic biophysical or mechanistic model prior (not an empirical sampling interval)",
     "EV-P4-007": "Published study summary (point estimate and p-value reported without interval in the cited source summary)",
-    "EV-P4-008": "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)"
+    "EV-P4-008": "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)"
   }
 }

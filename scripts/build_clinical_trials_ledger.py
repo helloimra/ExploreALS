@@ -124,6 +124,7 @@ VERIFIED_DATE_OVERRIDES: dict[str, str] = {
     "NCT05299658": "2026-12-19",
     "NCT06201650": "2026-12-19",
     "NCT07017946": "2026-12-19",
+    "NCT07023835": "2026-12-19",
     "NCT07118319": "2026-12-19",
     "NCT07268833": "2026-12-19",
     "NCT07290062": "2026-12-19",
@@ -131,6 +132,11 @@ VERIFIED_DATE_OVERRIDES: dict[str, str] = {
     "NCT07987694": "2026-12-19",
     "NCT07989228": "2026-12-19",
     "NCT07990970": "2026-12-19",
+    "NCT03488524": "2026-12-19",
+    "NCT07396818": "2026-12-19",
+    "NCT07703462": "2026-12-19",
+    "NCT07834450": "2026-12-19",
+    "NCT07922031": "2026-12-19",
 }
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 LEDGER_COLS = [
@@ -140,9 +146,12 @@ LEDGER_COLS = [
     "overall_status",
     "phases",
     "enrollment",
+    "enrollment_type",
     "has_results",
     "primary_completion_date",
+    "primary_completion_date_type",
     "completion_date",
+    "completion_date_type",
     "last_update_post_date",
     "sponsor",
     "affected_eals_ids",
@@ -389,6 +398,11 @@ TRIAL_ROLE_OVERRIDES: dict[str, tuple[str, str]] = {
     "NCT07268833": ("NONE", "EXTERNAL_WATCHLIST"),
     "NCT06201650": ("EALS-017;EALS-031", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
     "NCT01925196": ("EALS-005;EALS-017", "PORTFOLIO_BENCHMARK_OR_HISTORY"),
+    "NCT03488524": ("NONE", "SAFETY_OR_FUTILITY_BENCHMARK"),
+    "NCT07396818": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07703462": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07834450": ("NONE", "EXTERNAL_WATCHLIST"),
+    "NCT07922031": ("NONE", "EXTERNAL_WATCHLIST"),
 }
 
 ACTIVE_STATUSES = {
@@ -508,9 +522,12 @@ def build_ledger() -> list[dict[str, str]]:
             "overall_status": status,
             "phases": phases or "NA",
             "enrollment": enrollment,
+            "enrollment_type": _clean_text(rec.get("enrollment_type")),
             "has_results": has_results,
             "primary_completion_date": _clean_text(rec.get("primary_completion_date")),
+            "primary_completion_date_type": _clean_text(rec.get("primary_completion_date_type")),
             "completion_date": _clean_text(rec.get("completion_date")),
+            "completion_date_type": _clean_text(rec.get("completion_date_type")),
             "last_update_post_date": _clean_text(rec.get("last_update_post_date")),
             "sponsor": _clean_text(rec.get("sponsor")),
             "affected_eals_ids": eals_str,

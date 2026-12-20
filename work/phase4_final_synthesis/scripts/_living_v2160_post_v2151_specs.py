@@ -393,9 +393,10 @@ V2160_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
     "S09": {
         "key_quantitative_anchor_append": (
             " Dec 2026 C9/sEV & LATE-AD Biomarker Guardrails (RUN-P4-045): Microglial C9orf72-SMCR8 RAB5 GAP "
-            "restraining RAB27A sEV release preprint (DOI:10.64898/2026.12.08.771807; canonical ARF/RAB8A/11A "
-            "GAP in Su 2020 Nature PMID:32848248) flags sporadic sEV confounding; WRAP AAIC 2026 conference "
-            "abstract (PMID:43184217; 29.0% preclinical-AD CSF HDGFL2) adds a LATE/AD specificity firewall "
+            "restraining RAB27A sEV release preprint (DOI:10.64898/2026.12.08.771807; primary ARF GAP with ~10x "
+            "weaker RAB8A in Su 2020/2021 PMID:32848248/PMID:34145292 vs RAB8A/11A GAP in Tang 2020 PMID:32303654) "
+            "flags sporadic sEV confounding; WRAP AAIC 2026 conference abstract (PMID:43184217; 32/112 [28.6%] "
+            "at-risk participants ever CSF HDGFL2 positive across 68/256 samples) adds a LATE/AD specificity firewall "
             "alongside Cas12a (PMID:43190383) and dCas9-Dnmt3a (DOI:10.64898/2026.12.11.773356) C9-editing watches."
         ),
     },
@@ -452,7 +453,7 @@ V2160_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
             "(Trautwig DIA -0.3332 p=4.60e-4) remains unproven for prognosis (Essen n=41/11 MDE80=0.97 SD, "
             "within-ALS slope MDE80 |r|=0.4179; Pan 2026 UKB ST7 pre-diagnostic plasma null p=0.1890, "
             "FDR=1.00, PMID:42698373; AAIC conference abstracts: CSF ALLFTD PMID:43183387 and blood-based "
-            "BIOMIND PMID:43203776), while KIF5A preprint (DOI:10.1101/2025.10.31.685813) adds a "
+            "BIOMIND DOI:10.1002/alz71967_000914 [PMC13879796]), while KIF5A preprint (DOI:10.1101/2025.10.31.685813) adds a "
             "non-TDP-43 excitability comparator."
         ),
     },
@@ -460,7 +461,7 @@ V2160_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
         "key_quantitative_anchor_append": (
             " Dec 2026 Cross-Biofluid Biomarker Firewall (RUN-P4-045): Quarantines Research Square "
             "rs-11874900 (DOI:10.21203/rs.3.rs-11874900/v1, opposite-sign CHI3L1 control failure), "
-            "logs Tear NULISA (PMID:43166386, paywalled) behind an ocular-surface/bulbar reverse-causation "
+            "logs Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) behind an ocular-surface/bulbar reverse-causation "
             "firewall, and links large-cohort NfL observational trial NCT06201650 (N=6,000)."
         ),
     },
@@ -480,7 +481,7 @@ V2160_PORTFOLIO_CELL_OVERRIDES: dict[str, dict[str, object]] = {
     },
     "DN-12": {
         "key_quantitative_anchor_append": (
-            " Dec 2026 Cross-Biofluid Firewall (RUN-P4-045): Gates paywalled Tear NULISA (PMID:43166386) "
+            " Dec 2026 Cross-Biofluid Firewall (RUN-P4-045): Gates Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) "
             "behind an ocular-surface/bulbar reverse-causation firewall relative to CSF CFL1."
         ),
     },

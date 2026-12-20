@@ -481,7 +481,7 @@ MONOGRAPH_SPECS_T1: dict[str, dict] = {
                 ],
                 "bullets": [
                     ("Physiological Hyperexcitability Stratification", "Cortical threshold-tracking TMS SICI (<=5.5% RMT; PMID:42592079) with median-nerve axonal SDTC fallback provides a non-invasive, same-day functional biomarker directly tied to Kv7.2/7.3 restoration and calibrated to ezogabine Phase 2 (PMID:33226425)."),
-                    ("Factorial Multiplex Co-Administration", "After standalone ICH M3(R2) GLP intrathecal toxicology, Phase 2 tests factorial 2-plex (KCNQ2 + STMN2) versus 3-plex (+UNC13A) across UNC13A rs12973192/rs12608932 genotypes. Dosing targets 6-9 mg total Q8W-Q12W, calibrated to ANQUR 3 mg versus 10 mg pNfH dissociation."),
+                    ("Factorial Multiplex Co-Administration", "After standalone ICH M3(R2) GLP intrathecal toxicology, Phase 2 tests factorial 2-plex (KCNQ2 + STMN2) versus 3-plex (+UNC13A) across UNC13A rs12973192/rs12608932 genotypes. Dosing uses a hypothetical 6-9 mg total Q8W-Q12W mass ceiling informed by sponsor-disclosed ANQUR interim 3 mg versus 10 mg pNfH dissociation (unposted as of Dec 2026)."),
                 ],
                 "audit_notes": [
                     ("Clinical Mass Precedent Citations", "Single-agent intrathecal benchmarks (nusinersen 12-50 mg, PMID:41634391; tofersen 100 mg, PMID:36129998) and shared divalent-cation and BA4-distribution stoichiometry are detailed in the Shared Platform Priors drawer below; unvalidated 24-48 mg 3-plex loads remain a radiculotoxicity hazard."),

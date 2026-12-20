@@ -622,8 +622,8 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         for tok in ("headline must be 1..14 words", "decision_impact must be 1..50 words", "exceeds 260-word atomic cap", "at most 2 sub-points", "internal sibling/plan token"):
             self.assertTrue(any(tok in e for e in e_optc), f"Missing {tok} in {e_optc}")
 
-        lock = {"ncts": {"NCT00000001": {"title": "T1", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "has_results": False, "enrollment": 40}}}
-        ok_tr = [{"nct_id": "NCT00000001", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "has_results": "false", "primary_completion_date": "2026-12", "completion_date": "2027-01", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"}]
+        lock = {"ncts": {"NCT00000001": {"title": "T1", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "has_results": False, "enrollment": 40, "enrollment_type": "ESTIMATED", "primary_completion_date_type": "ESTIMATED", "completion_date_type": "ESTIMATED"}}}
+        ok_tr = [{"nct_id": "NCT00000001", "brief_title": "T1", "official_title": "Official T1", "overall_status": "RECRUITING", "phases": "PHASE2", "enrollment": "40", "enrollment_type": "ESTIMATED", "has_results": "false", "primary_completion_date": "2026-12", "primary_completion_date_type": "ESTIMATED", "completion_date": "2027-01", "completion_date_type": "ESTIMATED", "last_update_post_date": "2026-11", "sponsor": "S1", "affected_eals_ids": "EALS-001", "trial_role": "ACTIVE_PORTFOLIO_READOUT", "indication_scope": "ALS_CLINICAL", "verified_as_of_date": "2026-12-03"}]
         self.assertEqual(verify_clinical_trials_ledger(ok_tr, lock, {"EALS-001"}), [])
         e_tr = verify_clinical_trials_ledger([dict(ok_tr[0], affected_eals_ids="EALS-999")], lock, {"EALS-001"})
         self.assertTrue(any("invalid affected_eals_ids" in e for e in e_tr))
@@ -3049,7 +3049,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             rd_txt = readme_fp.read_text(encoding="utf-8")
             self.assertRegex(rd_txt, r"`(?:14[5-9]|1[5-9]\d)`-entry Living Research Log")
             self.assertRegex(rd_txt, r"(?:27[7-9]|2[8-9]\d|3\d\d) verified ClinicalTrials\.gov records")
-            self.assertRegex(rd_txt, r"(?:30[2-9]|3[1-9]\d) verified studies total")
+            self.assertRegex(rd_txt, r"(?:30[2-9]|3[1-9]\d) (?:verified studies total|registry records)")
 
     def test_v21211_exploratory_tools_calibration_gates(self) -> None:
         """v2.12.11 gates: RUN-P4-040 LF-only/Tier-A parity, lock v2.12.11, UPD-2026-12-16-08..10 & zero internal/cache leaks."""
@@ -3847,7 +3847,7 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
             self.assertIn(pid, m_acc.group(1), f"PDB {pid} missing from dynamic ACC_TOKEN_RE auto-linkifier")
         sch_txt = (ROOT / "schemas" / "SCHEMAS.md").read_text(encoding="utf-8")
         self.assertRegex(sch_txt, r"`(?:9[0-9])` core computational")
-        self.assertRegex(sch_txt, r"`(?:16[0-9])` rows: `UPD-\*`")
+        self.assertRegex(sch_txt, r"`(?:16[0-9]|1[7-9]\d)` rows: `UPD-\*`")
         self.assertRegex(sch_txt, r"`(?:29[5-9]|3\d\d)` rows; `(?:32[0-9]|3[3-9]\d)` total trials")
 
     def test_v2160_dec2026_catalysts_tmem175_and_c1q_tier4_gates(self) -> None:
@@ -4334,6 +4334,121 @@ class TestProvenanceReleaseGovernanceAndSanitization(unittest.TestCase):
         self.assertEqual(rec["corrections_noted"][0]["pmid"], "33790472")
         self.assertEqual(find_unlocked_erratum_pmids(parsed, {"33505021"}), ["33790472"])
         self.assertEqual(find_unlocked_erratum_pmids(parsed, {"33505021", "33790472"}), [])
+
+    def test_v2180_audit_remediation_and_horizon_gates(self) -> None:
+        """v2.18.0 Packs A+B+C & Option-1 Errata gates: RUN-P4-047, CT.gov native types, live EU CTIS HALTED, ATG4B +0.215, BIOMIND retirement, UX & 7+5 horizon."""
+        import csv
+        import json
+        import re
+        import tempfile
+        from carbon_als.mmcif_parser import summarize_mmcif_entities
+
+        # 1. RUN-P4-047 JSON (LF-only, decoupled controls & benchmarks, zero >=15-nt oligo leaks)
+        r47_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_047_v2180_audit_remediation_and_horizon_eval.json"
+        self.assertTrue(r47_fp.is_file(), f"Missing RUN-P4-047 JSON: {r47_fp}")
+        raw_bytes = r47_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-047 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I))
+        r47 = json.loads(raw_txt)
+        self.assertTrue(r47.get("controls_passed"))
+        self.assertTrue(r47.get("published_benchmark_passed"))
+        self.assertEqual(r47["brown2022_atg4b_remediation"]["deltaPSI_3dp"], 0.215)
+        self.assertEqual(r47["brown2022_atg4b_remediation"]["tdp_kd_e_psi"], 0.243)
+        self.assertEqual(r47["ma2022_moesm6_unc13a_remediation"]["tdp_positive_libraries"], "61/860")
+        self.assertEqual(r47["ma2022_moesm6_unc13a_remediation"]["als_ad_libraries"], "1/45")
+        self.assertTrue(r47["pdb_32sr_a1kfl_verification"]["phenolic_pyridazine_a1kfl_verified"])
+
+        # 2. Citation lock v2.18.0 (1,288+ PMIDs, 43203776 retired, 1,179+ DOIs, 311+ NCTs) + native CT.gov types + EU CTIS HALTED
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 18, 0))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1288)
+        self.assertIn("PMID:43203776", lock.get("banned_mismatched_ids", []))
+        self.assertNotIn("43203776", lock.get("pmids", {}))
+        self.assertIn("10.1002/alz71967_000914", lock.get("dois", {}))
+        self.assertEqual(lock["pmids"]["43166386"].get("pmcid"), "PMC13885121")
+        for pid in ("31857710", "32303654", "34008857", "34145292", "40682810", "41171096", "41643661", "42223334"):
+            self.assertIn(pid, lock["pmids"], f"Missing v2.18.0 PMID:{pid}")
+        for doi in ("10.64898/2026.09.17.752342", "10.64898/2026.10.27.762172", "10.64898/2026.12.16.26369319"):
+            self.assertIn(doi, lock["dois"], f"Missing v2.18.0 preprint DOI:{doi}")
+        for nct in ("NCT03488524", "NCT07396818", "NCT07703462", "NCT07834450", "NCT07922031"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.18.0 NCT:{nct}")
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            tr_rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(tr_rows), 311)
+        for col in ("enrollment_type", "primary_completion_date_type", "completion_date_type"):
+            self.assertIn(col, tr_rows[0], f"Missing CT.gov native column {col}")
+        intl_obj = json.loads((ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json").read_text(encoding="utf-8"))
+        unite = next((t for t in intl_obj.get("trials", []) if t.get("nct") == "EUCT:2025-522580-15-00"), {})
+        self.assertEqual(unite.get("st"), "HALTED")
+        self.assertEqual(unite.get("cross"), "NCT07023835")
+        self.assertEqual(unite.get("sp"), "Zydus Therapeutics Inc.")
+        self.assertEqual(str(unite.get("cd", "")), "")
+
+        # 3. Living CSV parity (L10 Tier 4, EV-LIV-007/011 82913, UPD-2026-12-19-10..12)
+        with (ROOT / "registries" / "living_evidence_candidates.csv").open(encoding="utf-8-sig") as fh:
+            lc_by_id = {r["living_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(lc_by_id["L10"]["scientific_actionability_tier"], "TIER_4_PARKED_INSUFFICIENT_EVIDENCE")
+        with (ROOT / "registries" / "living_evidence_candidate_evidence.csv").open(encoding="utf-8-sig") as fh:
+            le_by_id = {r["evidence_id"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(le_by_id["EV-LIV-007"]["sample_size_n"], "82913")
+        self.assertEqual(le_by_id["EV-LIV-011"]["sample_size_n"], "82913")
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 172)
+        for uid in ("UPD-2026-12-19-10", "UPD-2026-12-19-11", "UPD-2026-12-19-12"):
+            self.assertIn(uid, lu_by_id)
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.18.0")
+            self.assertEqual(lu_by_id[uid]["verification_anchor"], "RUN-P4-047")
+
+        # 4. Compiled Explorer HTML, EALS-034 monograph & Pack B UX anchors
+        html_path = ROOT / "docs" / "index.html"
+        if not html_path.is_file():
+            html_path = ROOT / "reports" / "github_pages" / "docs" / "index.html"
+        html_txt = html_path.read_text(encoding="utf-8")
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.1[89]\.\d+\)")
+        for tok in (
+            'id="mob-tab-select"',
+            'id="p-mob-filters-btn"',
+            "How assumptions change the result",
+            "Print / Cite Report",
+            "Donor-Level Parsers",
+            "Halted (Temporary)",
+            "DATA_RELEASE_META.slice(1)",
+            "hidden sm:grid sm:grid-cols-3 xl:grid-cols-6 gap-2.5",
+            "decBadge(p.dec, p.id, p.epi)",
+            "['EALS-001','EALS-002','EALS-006','EALS-030','EALS-031','EALS-007','EALS-034','EALS-037']",
+            "label-reported 5.7%; raw 5.6%",
+            "UPD-2026-12-19-10",
+            "UPD-2026-12-19-11",
+            "UPD-2026-12-19-12",
+        ):
+            self.assertIn(tok, html_txt, f"Missing v2.18.0 UX/release token {tok!r}")
+        for banned in ("PMID:43203776", "Exon-10a dPSI = +0.243", "ctrl PSI 0.026", "UNITE-ALS safety early termination", "32SR (NLRP3 hERG)"):
+            self.assertNotIn(banned, html_txt, f"Retired v2.18.0 string leaked: {banned!r}")
+        m_port = re.search(r"^const DATA_PORT = (\[.*\]);$", html_txt, re.M)
+        self.assertIsNotNone(m_port)
+        port_js = json.loads(m_port.group(1))
+        self.assertTrue(all("rkc" in r and "rkt" in r for r in port_js), "Missing competition-rank tie metadata in DATA_PORT")
+        mono34 = html_path.parent / "monographs" / "EALS-034.html"
+        if mono34.is_file():
+            m34_txt = mono34.read_text(encoding="utf-8")
+            self.assertIn("+0.215", m34_txt)
+            self.assertNotIn("Exon-10a dPSI = +0.243", m34_txt)
+
+        # 5. Semicolon-multiline mmCIF _entity parser regression (PDB 32SR pattern)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ml_entity.cif"
+            p.write_text(
+                "data_ML\n#\nloop_\n_entity.id\n_entity.type\n_entity.pdbx_description\n_entity.pdbx_number_of_molecules\n"
+                "1 polymer\n;Multiline polymer\ndescription\n;\n1\n"
+                "2 non-polymer 'Phenolic-pyridazine A1KFL' 1\n#\n",
+                encoding="utf-8",
+            )
+            es = summarize_mmcif_entities(p)
+            self.assertEqual(len(es["polymer_entities"]), 1)
+            self.assertEqual(len(es["other_non_polymers"]), 1)
+            self.assertIn("A1KFL", es["other_non_polymers"][0]["description"])
 
 
 if __name__ == "__main__":

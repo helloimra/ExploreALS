@@ -440,19 +440,15 @@ function renderHomeReleaseDigest(){
   const cardCue = sc => homeDigestFilter === sc
     ? '<span class="font-mono text-xs text-[var(--primary)] font-semibold shrink-0">Active &times;</span>'
     : '<span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">Filter &#9662;</span>';
-  const topRels = DATA_RELEASE_META.slice(0, 2);
-  const olderRels = DATA_RELEASE_META.slice(2);
+  const topRels = DATA_RELEASE_META.slice(0, 1);
+  const olderRels = DATA_RELEASE_META.slice(1);
   const olderCount = olderRels.length;
-  const olderSpan = olderCount >= 2
-    ? (olderRels[olderRels.length - 1].tag + '&ndash;' + olderRels[0].tag)
-    : (olderCount === 1 ? olderRels[0].tag : '');
-  const hasV20 = olderRels.some(r => r.tag === 'v2.0.0');
   let bodyContent = '';
-  let liveMsg = `Showing latest ${topRels.length} releases (${DATA_UPDATES.length} total entries).`;
+  let liveMsg = `Showing latest release (${DATA_UPDATES.length} total entries).`;
   if(homeDigestFilter === 'ALL'){
     const relCards = topRels.map((rm, rIdx) => {
       const relRows = DATA_UPDATES.filter(u => u.tag === rm.tag);
-      const hiLimit = rIdx < 2 ? 2 : 1;
+      const hiLimit = rIdx === 0 ? 3 : 1;
       const sortedRows = relRows.slice().sort((a, b) => {
         const rankSc = sc => sc === 'PORTFOLIO_CHANGE' ? 0 : (sc === 'REGISTRY_GATE' ? 1 : 2);
         return rankSc(a.sc) - rankSc(b.sc);
@@ -558,7 +554,7 @@ function renderHomeReleaseDigest(){
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--border)] text-xs">
         <span role="status" aria-live="polite" class="font-mono text-[var(--foreground)]">Showing <strong>${scopeNames[homeDigestFilter]}</strong> (${shown.length < matched.length ? ('latest ' + shown.length + ' of ' + matched.length) : (matched.length + ' of ' + DATA_UPDATES.length)})</span>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-home-upd-filter="ALL" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--foreground)] cursor-pointer">&larr; Latest releases</button>
+          <button type="button" data-home-upd-filter="ALL" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-mono text-[var(--foreground)] cursor-pointer">&larr; Latest release</button>
           <button type="button" data-open-upd-scope="${esc(homeDigestFilter)}" class="font-mono font-semibold text-[var(--link)] hover:underline cursor-pointer">Open in Research Log &rarr;</button>
         </div>
       </div>
@@ -572,7 +568,7 @@ function renderHomeReleaseDigest(){
           <h2 class="text-sm font-semibold text-[var(--foreground)]">What&apos;s New &middot; Release Digest</h2>
           <span role="status" aria-live="polite" aria-label="${esc(liveMsg)}" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono tabular-nums text-xs text-[var(--muted-foreground)]">${DATA_UPDATES.length} Entries &middot; ${DATA_RELEASE_META.length} Releases</span>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">Latest releases at a glance. Pick a category to filter, or click any Research Log entry to inspect details.</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">Latest release at a glance. Pick a category to filter, or click any Research Log entry to inspect details.</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" data-dl-reg="updates" class="px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--link)] cursor-pointer">&darr; CSV</button>
@@ -598,7 +594,7 @@ function renderHomeReleaseDigest(){
     </div>
     ${bodyContent}
     <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--card-border)]">
-      ${olderCount ? `<button type="button" data-open-upd-older="1" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] font-mono cursor-pointer text-left">Earlier (${olderCount} releases${hasV20 ? ' incl. v2.0.0 Tier Reset' : ''}${olderSpan ? ' &middot; ' + olderSpan : ''}) &rarr;</button>` : ''}
+      ${olderCount ? `<button type="button" data-open-upd-older="1" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] font-mono cursor-pointer text-left">View release history (${olderCount} prior releases) &rarr;</button>` : ''}
       <button type="button" data-switch-tab="updates" class="px-3 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-mono font-semibold text-xs cursor-pointer ml-auto">Browse All ${DATA_UPDATES.length} Research Log Entries &rarr;</button>
     </div>`;
 }

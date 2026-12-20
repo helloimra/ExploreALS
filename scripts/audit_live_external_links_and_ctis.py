@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PATENT_RE = re.compile(r"\b(?:WO\d{10}[A-Z]\d|US\d{7,11}[A-Z]\d?|EP\d{6,8}[A-Z]\d?|CA\d{7}[A-Z]\d?)\b")
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
-USER_AGENT = "ExploreALS-Audit/2.17.0 (mailto:ricardo.agoga@proton.me)"
+USER_AGENT = "ExploreALS-Audit/2.18.0 (mailto:ricardo.agoga@proton.me)"
 
 
 def find_orphan_lock_dois(root: Path) -> list[str]:
@@ -128,10 +128,14 @@ def audit_estimated_enrollment_qualifiers(root: Path, min_release: tuple[int, in
         for row in csv.DictReader(fh):
             st = str(row.get("overall_status", "")).upper().strip()
             ecnt = str(row.get("enrollment", "")).strip()
-            if st in {"NOT_YET_RECRUITING", "RECRUITING", "ENROLLING_BY_INVITATION"} and ecnt.isdigit() and int(ecnt) > 0:
+            enrt = str(row.get("enrollment_type", "")).upper().strip()
+            if (enrt == "ESTIMATED" or st in {"NOT_YET_RECRUITING", "RECRUITING", "ENROLLING_BY_INVITATION"}) and ecnt.isdigit() and int(ecnt) > 0:
                 est_trials[row["nct_id"].strip().upper()] = int(ecnt)
     flags: list[dict[str, str]] = []
-    qual_re = re.compile(r"\b(?:planned|estimated|target|enrolling|recruiting|up\s+to|projected|not\s+yet\s+recruiting)\b", re.I)
+    qual_re = re.compile(
+        r"\b(?:planned|estimated|target|enrolling|recruiting|up\s+to|projected|not\s+yet\s+recruiting|published\s+N\s*=\s*\d+\s+completed)\b",
+        re.I,
+    )
     with lu_fp.open(encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
             m_ver = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", str(row.get("release_tag", "")).strip())
@@ -224,6 +228,25 @@ def parse_eu_ctis_payload(ct_number: str, payload: dict[str, object]) -> dict[st
     }
 
 
+def audit_intl_eu_ctis_snapshot(root: Path) -> list[str]:
+    """Verify UNITE-ALS EUCT:2025-522580-15-00 dual-registration cross-link, sponsor, and HALTED vs TERMINATED integrity."""
+    intl_fp = root / "cache" / "api_snapshots" / "international_trials_ledger.json"
+    if not intl_fp.is_file():
+        return []
+    intl = json.loads(intl_fp.read_text(encoding="utf-8-sig"))
+    errs: list[str] = []
+    unite = next((t for t in (intl.get("trials") or []) if str(t.get("nct", "")).strip() == "EUCT:2025-522580-15-00"), None)
+    if unite is None:
+        return ["INTL_EUCT_MISSING: EUCT:2025-522580-15-00 absent from international_trials_ledger.json"]
+    if "NCT07023835" not in str(unite.get("cross", "")):
+        errs.append("INTL_EUCT_CROSS: EUCT:2025-522580-15-00 must cross-link NCT07023835")
+    if "zydus" not in str(unite.get("sp", "")).lower():
+        errs.append(f"INTL_EUCT_SPONSOR: unexpected UNITE-ALS sponsor '{unite.get('sp')}'")
+    if str(unite.get("st", "")).upper() == "TERMINATED" and not str(unite.get("cd", "")).strip():
+        errs.append("INTL_EUCT_STATUS: EUCT:2025-522580-15-00 labeled TERMINATED without recorded end date")
+    return errs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="ExploreALS offline & opt-in live audit for orphan DOIs, patents, ESTIMATED N, and EU CTIS halts.")
     ap.add_argument("--live", action="store_true", help="Perform live HTTP checks against Google Patents and EU CTIS public API.")
@@ -238,6 +261,7 @@ def main() -> int:
     patents = collect_active_patents(ROOT)
     ctis_queue, tracked_euct = collect_ctis_priority_queue(ROOT)
     est_flags = audit_estimated_enrollment_qualifiers(ROOT)
+    intl_ctis_errs = audit_intl_eu_ctis_snapshot(ROOT)
 
     report: dict[str, object] = {
         "mode": "live" if args.live else "offline",
@@ -249,9 +273,10 @@ def main() -> int:
         "ctgov_dual_reg_ctis_priority_queue": ctis_queue[:25],
         "tracked_euct_ids": tracked_euct,
         "estimated_enrollment_unqualified_flags": est_flags,
+        "intl_eu_ctis_snapshot_errors": intl_ctis_errs,
     }
 
-    hard_failures: list[str] = []
+    hard_failures: list[str] = list(intl_ctis_errs)
     if args.strict_orphans and orphans:
         hard_failures.append(f"ORPHAN_LOCK_DOIS: {len(orphans)} zero-reference DOIs (sample: {orphans[:5]})")
 

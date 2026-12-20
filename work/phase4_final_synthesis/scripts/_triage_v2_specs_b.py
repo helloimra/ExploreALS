@@ -40,7 +40,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         ],
         "disproves_bullets": [
             ("Basal Media Noise & Zero Placebo-Controlled RCTs", "Fixed 2.5 uM addition shifts media serine by only 0.625% (FDR=0.171), open-label Phase 2a NCT03580616 posted 32.4% all-cause SAEs before IRB termination, and BMAA remains unconfirmed in sALS."),
-            ("Monogenic SPTLC1/SPTLC2 Ceramide Hazard & Downstream UGCG/GBA2 Bounds", "Gain-of-function SPTLC1/SPTLC2 ALS variants impair ORMDL feedback and overproduce canonical ceramides (PMID:34059824; PMID:43025655; IT SPTLC1 ASO LTX-002 NCT07660614), requiring prospective sequencing and sphingolipid safeguards. Downstream, the Nov 18, 2026 US FDA INFILBRAY (venglustat, NDA221144, LEAP2MONO NCT05222906) label warns of depression (28/362), suicidality (4/362 vs 0/340), and embryofetal lethality. Terminated MOVES-PD (NCT02906020), STAGED-PKD (NCT03523728), and AMETHIST (NCT04221451), active, not recruiting Fabry PERIDOT (NCT05206773, no posted results as of Dec 2026), and primate UGCG Tyr196 (PDB 26QI/26QH/26QJ; PMID:42649293) further bar naive repurposing. Critically, 52 ClinVar P/LP recessive SPG46 variants plus nominal (sub-Bonferroni) Hop 2026 GBA2 singleton LoF risk (OR=4.41, P=0.000729; ACAT P=0.00275, PMID:41917433) invert mouse GBA2-inhibition polarity on AMBALS (NCT05959850, no posted results as of Dec 2026)."),
+            ("Monogenic SPTLC1/SPTLC2 Ceramide Hazard & Downstream UGCG/GBA2 Bounds", "Gain-of-function SPTLC1/SPTLC2 ALS variants impair ORMDL feedback and overproduce canonical ceramides (PMID:34059824; PMID:43025655; IT SPTLC1 ASO LTX-002 NCT07660614), requiring prospective sequencing and sphingolipid safeguards. Downstream, the Nov 18, 2026 US FDA INFILBRAY label (venglustat, NDA221144, GD3 Study 1 / LEAP2MONO NCT05222906) carries Section 5.1 Suicidal Ideation and Behavior and Section 5.3 rat embryofetal toxicity warnings. Section 6.1 pooled adult unapproved-population data (another venglustat formulation 15 mg/d) report depression in 28/362 (7.7%) vs 19/340 (label-reported 5.7%; raw 5.6%) placebo. Suicidal ideation/behavior occurred in 4/362 vs 0/340, and GD3 Study 1 depression in 2/21 vs 0/22. Terminated MOVES-PD (NCT02906020), STAGED-PKD (NCT03523728), and AMETHIST (NCT04221451), active, not recruiting Fabry PERIDOT (NCT05206773, unposted), and primate UGCG Tyr196 (PDB 26QI/26QH/26QJ; PMID:42649293) further bar naive repurposing. Critically, 52 ClinVar P/LP recessive SPG46 variants plus nominal Hop 2026 GBA2 singleton LoF risk (OR=4.41, P=0.000729; ACAT P=0.00275, PMID:41917433) invert mouse GBA2-inhibition polarity on AMBALS (NCT05959850, unposted)."),
         ],
         "next_short": "Measure 1-deoxysphingolipid versus C18-C22 ceramide flux in physiological CSF-like low-serine (25-40 uM) sALS iPSC-MN media and mandate SPTLC1/SPTLC2 genetic screening before any placebo-controlled trial.",
     },
@@ -98,12 +98,12 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
             ("Pulsed Regime Split", "Decoupled osmotic vs coupled CASM"),
         ],
         "proves_bullets": [
-            ("C9orf72 Phase 2a CSF PK & Poly(GP) Engagement", "In C9orf72-ALS Phase 2a NCT05163886 (N=15; PMID:38606777), AIT-101 reached 3.89 nM CSF (Kp,uu ~0.72), reduced CSF poly(GP) by 73%, boosted plasma sGPNMB 2.31x, and had 0 drug-related SAEs."),
+            ("C9orf72 Phase 2a CSF PK & Poly(GP) Engagement", "In C9orf72-ALS Phase 2a NCT05163886 (N=15; PMID:38606777), AIT-101 reached 3.89 nM CSF at 1h Week 12 (CSF/total-plasma ratio 0.00576; proxy Kp,uu ~0.72 assuming fu,p=0.008 and fu,CSF=1.0). Across fu,p=0.005-0.010 this spans 0.58-1.15, alongside 73% CSF poly(GP) reduction, 2.31x plasma sGPNMB induction, and 0 drug-related SAEs."),
             ("Patient iPSC-MN Screen & Basal AP-MS Support", "Apilimod rescued Bye 2025 sALS iPSC-MNs (+1.84d, 12/16 lines, q=0.0173), following C9orf72 (PMID:29400714) and sporadic TDP-43 (PMID:36754049) discoveries."),
         ],
         "disproves_bullets": [
             ("Vacuolation, CASM Stress & Clinical NfL/SAE Signals", "Preclinical blockade triggers ClC-7 vacuolation and +PI(3)P-LRRK2/CASM stress (PIKFYVE i3Neuron CRISPRi -3.27), AIT-101 showed exploratory NfL rises with flat CSF sGPNMB (0.92x), and VRG50635 halted after 16% SAEs plus NfL/GFAP rises."),
-            ("Sporadic Biomarker Gap, Efflux-Model & Trafficking Bounds", "25% (4/16) of sALS lines worsened at 2.5 uM, Trautwig CSF GDI2 is null (p=0.504), and coupled kinetics narrow pulsed windows. TxGemma Pgp_Broccatelli (PMID:21341745) scores CNS-penetrant Apilimod (Kp,uu ~0.72, PMID:38606777) at 0.971 because that dataset measures P-gp inhibition rather than efflux. SwissADME (PMID:28256516) misses Apilimod (BBB=No/P-gp=No; BOILED-Egg TPSA 84.8 > 79 Å² boundary), while Pharos (PMID:36624666) recovers PIKFYVE pAct=7.85. Sortilin blockade in INFRONT-3 (NCT04374136, PMID:42934864; IGF2R/LRP1 bypass excluding M6PR PMID:26370502) and equilibrium Kd+Ki audits (CB-5083 PMID:30591537 vs PDE6 PMID:33931547) further bound lysosomal priors."),
+            ("Sporadic Biomarker Gap, Efflux-Model & Trafficking Bounds", "25% (4/16) of sALS lines worsened at 2.5 uM, Trautwig CSF GDI2 is null (p=0.504), and coupled kinetics narrow pulsed windows. TxGemma Pgp_Broccatelli (PMID:21341745) scores CNS-penetrant Apilimod (1h Wk12 CSF/plasma proxy Kp,uu ~0.72 assuming fu,p=0.008, PMID:38606777) at 0.971 because that dataset measures P-gp inhibition rather than efflux. SwissADME (PMID:28256516) misses Apilimod (BBB=No/P-gp=No; BOILED-Egg TPSA 84.8 > 79 Å² boundary), while Pharos (PMID:36624666) recovers PIKFYVE pAct=7.85. Sortilin blockade in INFRONT-3 (NCT04374136, PMID:42934864; IGF2R/LRP1 bypass excluding M6PR PMID:26370502) and equilibrium Kd+Ki audits (CB-5083 PMID:30591537 vs PDE6 PMID:33931547) further bound lysosomal priors."),
         ],
         "next_short": "Run a 14-day postmitotic human C9/sALS iPSC-MN q48h-q72h pulsed apilimod washout gate requiring <5% ClC-7 vacuolation, baseline CASM/pRab10 recovery (<24 h), net intracellular DPR clearance, and zero NfL/GFAP rise.",
     },
@@ -246,7 +246,7 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
             ("Companion Trials", "2 halted (AE & dropout) · screen null"),
         ],
         "proves_bullets": [
-            ("Confirmed Human Motor-Cortex TMS Engagement", "Perampanel potently blocks AMPA receptors (IC50 243-623 nM) and confirmed motor-cortex TMS threshold engagement in human ALS single-ascending-dose study NCT03793868 (N=22)."),
+            ("Acute Single-Dose Human Motor-Cortex TMS Engagement", "Perampanel blocks AMPA receptors (IC50 243-623 nM) and raised acute resting motor threshold after a single dose in exploratory ALS TMS study NCT03793868 (PMID:34008857; N=22 enrolled: 4 mg n=10 p=0.02, 8 mg n=5 p=0.10). That acute single-dose pharmacodynamic study is distinct from chronic 48-week Phase 2 NCT03019419 intolerance."),
         ],
         "disproves_bullets": [
             ("Randomized Functional Worsening & 67% Dropout", "Phase 2 NCT03019419 (N=65 ITT; PMID:34191081) showed significant 8 mg/d worsening (-17.4 vs -9.0 ALSFRS-R, p=0.0145; bulbar p=0.021), higher SAEs (p=0.048), and 67% discontinuation."),
@@ -280,8 +280,8 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
         "hyp_short": "Astroglial mitochondrial enzyme MAOB generates H2O2 and rises in postmortem ALS tissue, motivating irreversible MAO-B inhibition (rasagiline/selegiline) to curb glial oxidative stress.",
         "bluf": "Postmortem spatial and cortical MAOB elevation reflects reactive astrogliosis rather than causal neuronal drive. Irreversible MAO-B inhibitors with near-complete relative [11C]-L-deprenyl PET blockade (reduced to white-matter background in N=3 volunteers, PMID:16204711) failed three double-blind ALS RCTs (RAS-ALS N=251, Statland N=80, Lange N=133) plus one open-label study.",
         "kpis": [
-            ("RAS-ALS Ph2 (N=251)", "18-mo survival HR=0.91 (p=0.31; NfL null)"),
-            ("Additional RCTs", "Statland N=80 & Lange N=133 both null"),
+            ("RAS-ALS Ph2 (N=251)", "18-mo survival HR=0.91 (p=0.31)"),
+            ("Statland 2 mg & Lange", "N=80 (NfL null n=65) & N=133 null"),
             ("Human PET Blockade", "Relative tracer block to background (N=3)"),
             ("Biological Mechanism", "Reactive astroglial expansion marker"),
         ],
@@ -289,8 +289,8 @@ TRIAGE_V2_SPECS_B: dict[str, dict] = {
             ("Postmortem Spatial & Homogenate Elevation", "Cervical MN Visium (+1.18, BH=0.0024) and C9-FTD frontal homogenate DIA (+1.16, adj. p=0.028) show elevated MAOB consistent with reactive astrogliosis."),
         ],
         "disproves_bullets": [
-            ("Three Negative Double-Blind RCTs After PET Target Blockade", "In N=3 healthy volunteers, clinical MAO-B doses showed near-complete relative [11C]-L-deprenyl PET blockade, though absolute residual uptake was unquantified (PMID:16204711). Yet rasagiline 1 mg/d (RAS-ALS N=251 HR=0.91 p=0.31, null NfL; PMID:29934198), rasagiline 2 mg/d (N=80), selegiline 10 mg/d (N=133), and open-label Mazzini (N=111) all failed."),
-            ("Low & Discordant Glia-Free Neuronal Signal", "Glia-free cortical excitatory snRNA is discordant (Pineda -0.51, FDR=0.16 vs Edinburgh +0.21), confirming enzymatic MAOB blockade does not modify ALS progression."),
+            ("Three Negative Double-Blind RCTs After PET Target Blockade", "In N=3 healthy volunteers, clinical MAO-B doses showed near-complete relative [11C]-L-deprenyl PET blockade, though absolute residual uptake was unquantified (PMID:16204711). Yet rasagiline 1 mg/d missed primary survival in RAS-ALS (N=251, HR=0.91, p=0.31; PMID:29934198), with a null post-hoc MAOB SNP interaction beside an unadjusted fast-progressor subgroup signal (Schuster 2024 PMID:38240416). Rasagiline 2 mg/d (Statland N=80 null; Witzel 2024 PMID:37975796 plasma NfL null in n=65, 48 active vs 17 placebo), selegiline 10 mg/d (N=133), and open-label Mazzini (N=111) also missed primary endpoints."),
+            ("Low & Discordant Glia-Free Neuronal Signal", "Glia-free cortical excitatory snRNA is discordant (Pineda -0.51, FDR=0.16 vs Edinburgh +0.21), supporting astroglial reactivity rather than neuronal MAOB drive alongside the negative trials."),
         ],
         "next_short": "",
     },

@@ -35,7 +35,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Human Constraint", "gnomAD v4.1.1 LOEUF 1.449 (het-tolerant)"),
         ],
         "proves_bullets": [
-            ("Concordant GWAS & Rare Loss-of-Function Genetics", "European GWAS signal rs75087725 (p.V58L; PMID:34873335) aligns directionally with Hop 2026 ultra-rare pLoF enrichment (OR=7.17; PMID:41917433) and three-region NYGC CNS RNA loss (-0.35 to -0.46 log2)."),
+            ("Concordant GWAS & Rare Loss-of-Function Genetics", "European GWAS signal rs75087725 (p.V58L; PMID:34873335; Hop 2026 overlap-excluded sensitivity P_meta=1.34e-14) aligns directionally with Hop 2026 nominal discovery-stage ultra-rare pLoF enrichment (7 variants, OR=7.17, P=0.00169; PMID:41917433) and three-region NYGC CNS RNA loss (-0.35 to -0.46 log2)."),
             ("Compact ssAAV Fit & Motor-Neuron Biology", "Its 768-bp CDS fits CpG-free ssAAV (unlike 3.8-kb NEK1), backed by PDB 8AXR (1.50 Å), AF-O43822-F1 (Val58 pLDDT 94.0), and human iPSC-MN cilia and DNA-repair rescue (PMID:39227882; PMID:39703094)."),
             ("Empirical NEK1 Complex Grounding", "hu.MAP 3.0 (PMID:40425816; huMAP3_02277.1 tier-1 highest confidence) empirically recovers CFAP410-NEK1 (OmniPath echoes hu.MAP rather than independent CORUM). MobiDB (PMID:39470701) also maps 28.5% disorder across the 256-aa adaptor."),
         ],
@@ -58,7 +58,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("AAV Payload & Safety", "2,187-bp ssAAV · Pre-Safety (4 hurdles)"),
         ],
         "proves_bullets": [
-            ("Tier-1 Mendelian LoF & Dual Sporadic DLPFC Brain pQTL", "Hop 2026 exomes (17,919 ALS vs 200,703 controls; PMID:41917433: URV pLoF OR=18.47, singleton PTV OR=38.84; 104 ClinVar P/LP) align with van Rheenen rs61931525 (P=1.12e-8). In Wingo 2025 human DLPFC brain proteomics (PMID:40921788), TBK1 passes both Table S11 PWAS+SMR+HEIDI (PWAS Z=-7.32, P=2.54e-13; SMR beta=-0.225, p=0.000930, HEIDI p=0.745; separating TBK1 from neighbor XPOT Wingo PP.H4=0.0069) and Table S14 PMR-Egger (-0.141, FDR=2.81e-8)."),
+            ("Tier-1 Mendelian LoF & Dual Sporadic DLPFC Brain pQTL", "Hop 2026 discovery exomes (13,138 ALS vs 69,775 controls within 17,919 vs 200,703 study total; PMID:41917433: URV pLoF OR=18.47, singleton PTV OR=38.84; 104 ClinVar P/LP) align with van Rheenen rs61931525 (P=1.12e-8). In Wingo 2025 human DLPFC brain proteomics (PMID:40921788), TBK1 passes both Table S11 PWAS+SMR+HEIDI (PWAS Z=-7.32, P=2.54e-13; SMR beta=-0.225, p=0.000930, HEIDI p=0.745; separating TBK1 from neighbor XPOT Wingo PP.H4=0.0069) and Table S14 PMR-Egger (-0.141, FDR=2.81e-8)."),
             ("OPTN-TBK1 Structural Interface & Restoration Polarity", "Crystal structure PDB 5EOA (2.50 Å human OPTN E50K-TBK1 CCD2; PMID:27620379) and RIPK1-pT189 phosphorylation (PMID:30146158) anchor autophagy and necroptosis restraint. Tight constraint (gnomAD v4.1.1 pLI=0.978, LOEUF=0.487), MGI complete-penetrance embryonic/postnatal lethality, and biallelic TNF autoinflammation (PMID:34363755) confirm restoration polarity over kinase inhibition (BAY-985 / PDB 6RSU compound 35 analog KJB)."),
         ],
         "disproves_bullets": [
@@ -403,7 +403,7 @@ TRIAGE_V2_SPECS_A: dict[str, dict] = {
             ("Sporadic Single-MN MS", "Null (Guise q=0.797; rho=-0.02)"),
         ],
         "proves_bullets": [
-            ("Exome-Wide Rare LoF & NMR Mechanistic Proof", "Hop 2026 (17,919 cases; PMID:41917433) confirmed exome-wide ALS LoF burden (singleton high-impact OR=7.61), while NMR proved ALS variant E425K uncouples Hsp70 ATPase relay while keeping TPR holdase binding (PMID:41531269)."),
+            ("Exome-Wide Rare LoF & NMR Mechanistic Proof", "Hop 2026 discovery exomes confirmed exome-wide ALS LoF burden across 13,138 cases vs 69,775 controls (singleton high-impact OR=7.61; PMID:41917433; following Farhan 2019 PMID:31768050 / erratum PMID:31857710). Separately, NMR proved ALS variant E425K uncouples Hsp70 ATPase relay while keeping TPR holdase binding (PMID:41531269)."),
             ("Tight Constraint, ssAAV Tractability & Spatial Trend", "Strong LoF constraint (gnomAD v4.1.1 LOEUF 0.396) and non-essential dividing-line profile pair with a compact 1,485-bp CDS fitting CpG-free ssAAV and nominal Barretto M1 Layer-5 Visium decline (-0.163, perm p=0.020)."),
         ],
         "disproves_bullets": [

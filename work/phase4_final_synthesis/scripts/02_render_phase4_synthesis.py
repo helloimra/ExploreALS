@@ -19,6 +19,7 @@ from _explorer_template import render_explorer_html_shell  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     CROWDING_CLASS_MAP,
     biological_evidence_sort_key,
+    portfolio_sort_key,
     resolve_whitespace_tier,
     whitespace_novelty_sort_key,
 )
@@ -96,6 +97,23 @@ def main() -> None:
 
     bio_sorted = sorted(port_rows, key=biological_evidence_sort_key)
     bio_rk_map = {r["portfolio_id"]: i for i, r in enumerate(bio_sorted, 1)}
+    rk_tie_keys = {r["portfolio_id"]: portfolio_sort_key(r)[:-1] for r in port_rows}
+    rk_tie_counts: dict[tuple, int] = {}
+    rk_comp_first: dict[tuple, int] = {}
+    for r in port_rows:
+        tk = rk_tie_keys[r["portfolio_id"]]
+        rk_tie_counts[tk] = rk_tie_counts.get(tk, 0) + 1
+        rk_val = int(r["unified_rank"])
+        if tk not in rk_comp_first or rk_val < rk_comp_first[tk]:
+            rk_comp_first[tk] = rk_val
+    brk_tie_keys = {r["portfolio_id"]: biological_evidence_sort_key(r)[:-1] for r in bio_sorted}
+    brk_tie_counts: dict[tuple, int] = {}
+    brk_comp_first: dict[tuple, int] = {}
+    for i_b, r in enumerate(bio_sorted, 1):
+        tk = brk_tie_keys[r["portfolio_id"]]
+        brk_tie_counts[tk] = brk_tie_counts.get(tk, 0) + 1
+        if tk not in brk_comp_first:
+            brk_comp_first[tk] = i_b
     ws_tier_map = {r["portfolio_id"]: resolve_whitespace_tier(r) for r in port_rows}
     ws_annotated = [{**r, "whitespace_tier": ws_tier_map[r["portfolio_id"]]} for r in port_rows]
     ws_sorted = sorted(ws_annotated, key=whitespace_novelty_sort_key)
@@ -121,7 +139,13 @@ def main() -> None:
         sym, syn_list = PRIMARY_SYMBOL_AND_ALIASES[lid]
         coh_key = EVIDENCE_COHORT_BY_EALS[acc_id]
         js_port.append({
-            "rk": int(r["unified_rank"]), "brk": bio_rk_map[lid], "wrk": ws_rk_map[lid],
+            "rk": int(r["unified_rank"]),
+            "rkc": rk_comp_first[rk_tie_keys[lid]],
+            "rkt": rk_tie_counts[rk_tie_keys[lid]] > 1,
+            "brk": bio_rk_map[lid],
+            "brkc": brk_comp_first[brk_tie_keys[lid]],
+            "brkt": brk_tie_counts[brk_tie_keys[lid]] > 1,
+            "wrk": ws_rk_map[lid],
             "ws": ws_tier_map[lid],
             "id": acc_id, "sym": sym, "syn": syn_list,
             "o": coh_key, "sub": coh_key,
@@ -272,9 +296,12 @@ def main() -> None:
             "st": t["overall_status"],
             "ph": t["phases"],
             "enr": t["enrollment"],
+            "enrt": t.get("enrollment_type", ""),
             "res": t["has_results"],
             "pcd": t["primary_completion_date"],
+            "pcdt": t.get("primary_completion_date_type", ""),
             "cd": t["completion_date"],
+            "cdt": t.get("completion_date_type", ""),
             "lup": t["last_update_post_date"],
             "sp": t["sponsor"],
             "eals": t["affected_eals_ids"],
@@ -339,21 +366,22 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.17.0 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.18.0 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, "
-            f"EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including newly "
-            f"parked EALS-062 TMEM175 [retired Wingo DGKQ pQTL vs sub-GWS GWAS, FinnGen R12 Signal #1 flip, SuSiE p.Q65P exclusion, "
-            f"unresolved GAK/IDUA spinal QTLs, postmortem splicing/proteomics nulls, and ALS lysosomal alkalinization polarity hazard], "
-            f"symmetrically parked EALS-018 C1q beside EALS-047, and EALS-021 icerguastat under evidence-first deterministic sorting). "
+            f"EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including "
+            f"EALS-062 TMEM175, EALS-018 C1q beside EALS-047, and EALS-021 icerguastat under evidence-first deterministic sorting). "
             f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, incorporating "
-            f"v2.17.0 chr4p16.3 multi-signal dissection and EALS-062 Tier 4 parking (UPD-2026-12-19-08..09, RUN-P4-046; 1,280 PMIDs "
-            f"locking Wie 2021 PMID:33505021, Jinn 2019 PMID:31261387, Krohn 2020 PMID:31658403; 1,167 DOIs), v2.16.0 Dec 2026 clinical catalysts (peer-reviewed "
-            f"MERIDIAN PMID:43183117 N=249 completing 3/3 systemic complement failures, EUCT:2025-522580-15-00 UNITE-ALS safety early "
-            f"termination, DAZALS attrition, ASTRALS VHB937 PMID:43076885, 11 net-new CT.gov trials), Tier-A 3D structure staging "
-            f"(DS_PDB_TMEM175_LYPAP 7UNL/7UNM/AF-Q9BSA9-F1 and DS_PDB_DEC2026_IMMUNE 23QZ/32SR/47NH), van Zuiden Nature 2026 20-RBP "
+            f"v2.18.0 primary-source precision remediation, registry-native CT.gov v2 enrollment/date type columns, live EU CTIS "
+            f"UNITE-ALS HALTED sync (337 registry records / 336 unique protocols), UX upgrades, and Dec 2026 horizon watch "
+            f"(+7 papers/preprints, +5 CT.gov trials; UPD-2026-12-19-10..12, RUN-P4-047), v2.17.0 chr4p16.3 multi-signal "
+            f"dissection and EALS-062 Tier 4 parking (UPD-2026-12-19-08..09, RUN-P4-046; Wie 2021 PMID:33505021, Jinn 2019 "
+            f"PMID:31261387, Krohn 2020 PMID:31658403), v2.16.0 Dec 2026 clinical catalysts (peer-reviewed "
+            f"MERIDIAN PMID:43183117 N=249 completing 3/3 systemic complement failures, EUCT:2025-522580-15-00 UNITE-ALS temporary "
+            f"enrollment halt, DAZALS attrition, terminated ASTRALS NCT06643481 / Phase 1 Feuerbach PMID:43076885, 11 net-new CT.gov trials), Tier-A 3D structure staging "
+            f"(DS_PDB_TMEM175_LYPAP 7UNL/7UNM/AF-Q9BSA9-F1 and DS_PDB_DEC2026_IMMUNE 23QZ/32SR A1KFL/47NH), van Zuiden Nature 2026 20-RBP "
             f"sequestration (PMID:43199574), Hilton 2026 PI(3,5)P2-ClC-7 GoF vacuolation (PMID:43161380), cross-biofluid NPTX2/Tear "
-            f"NULISA/WRAP HDGFL2 firewalls, and 21 active-target card syncs (UPD-2026-12-19-01..07, RUN-P4-045), v2.15.1 living CSF AD "
+            f"NULISA PMC13885121/WRAP 32/112 HDGFL2 firewalls, and 21 active-target card syncs (UPD-2026-12-19-01..07, RUN-P4-045), v2.15.1 living CSF AD "
             f"specificity, PXD063188/MN survivorship, FDA INFILBRAY/GBA2 SPG46, IL6R/IL6ST, and NOPARK PD separation firewalls plus "
             f"UPD-2026-12-14-13 and UPD-2026-12-04-03 errata (UPD-2026-12-18-01..03, RUN-P4-044), v2.15.0 computational discriminating-test "
             f"evaluations across EALS-061 "
@@ -426,8 +454,8 @@ def main() -> None:
             f"Guo 2026 contrast, and sGC GC-2 Living Watch (RUN-P4-033), and v2.12.3 SARM1 pQTL paradox, Baricitinib "
             f"decoupling, and 5-cohort human phosphoproteomes (RUN-P4-032). Integrates "
             f"{_n_pmids:,} verified PMIDs, {_n_dois:,} DOIs, and {_n_ncts:,} ClinicalTrials.gov records (0 unexpected "
-            f"retractions; 1 flagged historical comparator PMID:28388050; {len(trials_rows) + len(js_intl_trials)} total "
-            f"studies including {len(js_intl_trials)} international trials), {len(stat_rows)}/{len(stat_rows)} 64-character "
+            f"retractions; 1 flagged historical comparator PMID:28388050; {len(trials_rows) + len(js_intl_trials)} registry "
+            f"records / {len(trials_rows) + len(js_intl_trials) - sum(1 for t in js_intl_trials if str(t.get('cross', '')).strip() in {r['nct_id'] for r in trials_rows})} unique protocols including {len(js_intl_trials)} international trials), {len(stat_rows)}/{len(stat_rows)} 64-character "
             f"SHA-256 contrast anchors, {len(ds_rows)} hash-verified open core datasets ({len(ds_rows) - 2} external, 2 "
             f"bundled), {len(ovl_rows)} participant-overlap donor groups, 3 sensitivity sandboxes, and {len(cis_rows)} "
             f"1-based GRCh38 cis-regulatory target windows."

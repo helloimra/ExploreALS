@@ -26,6 +26,7 @@ const TRIAL_STATUS_LABELS = {
   TERMINATED: 'Terminated',
   WITHDRAWN: 'Withdrawn',
   SUSPENDED: 'Suspended',
+  HALTED: 'Halted (Temporary)',
   UNKNOWN: 'Unknown status',
   AVAILABLE: 'Available',
   NO_LONGER_AVAILABLE: 'No longer available',
@@ -53,6 +54,24 @@ function fmtTrialPhase(ph){
     return 'Phase ' + parts[0].slice(6) + '/' + parts[1].slice(6);
   }
   return parts.join(' / ');
+}
+
+function fmtTrialTypeTag(tp){
+  const v = String(tp || '').toUpperCase().trim();
+  if(v === 'ESTIMATED') return ' (Est.)';
+  if(v === 'ACTUAL') return ' (Actual)';
+  if(v === 'CONTINUING_AT_HALT') return ' (continuing at halt)';
+  return '';
+}
+
+function fmtTrialDateBox(dt, tp){
+  if(!dt) return 'N/A';
+  return dt + fmtTrialTypeTag(tp);
+}
+
+function fmtTrialEnrBox(enr, tp){
+  if(!enr || enr === 'N/A') return 'N/A';
+  return 'N = ' + enr + fmtTrialTypeTag(tp);
 }
 
 function fmtTrialScope(ind){
@@ -231,7 +250,7 @@ function renderTrialInspector(isEmpty=false){
           <div class="flex flex-wrap items-center gap-1.5">
             <a href="${esc(ctUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-sm text-[var(--link)] underline decoration-dotted hover:decoration-solid break-all">${esc(t.nct)} &nearr;</a>
             ${regChip}
-            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>
+            <span class="px-1.5 py-0.5 rounded border ${t.st==='HALTED'||t.st==='SUSPENDED'?'border-[var(--warning)] text-[var(--warning)]':(t.st==='TERMINATED'||t.st==='WITHDRAWN'?'border-[var(--error)] text-[var(--error)]':(TRIAL_ACTIVE_STATUSES.has(t.st)?'border-[var(--success)] text-[var(--success)]':'border-[var(--border)]'))} font-mono text-xs">${esc(fmtTrialStatus(t.st))}</span>
             ${t.res === 'true' ? '<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>' : ''}
             ${scopeChip}
             ${crossChip}
@@ -254,11 +273,11 @@ function renderTrialInspector(isEmpty=false){
       </div>
       <div class="cq-2 gap-2">
         <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Lead Sponsor</div><div class="mt-0.5 leading-normal font-medium text-[var(--foreground)]">${esc(t.sp || 'Not specified')}</div></div>
-        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="kpi-val mt-0.5">N = ${esc(t.enr || 'N/A')} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] font-mono">Enrollment &amp; Results</div><div class="kpi-val mt-0.5">${esc(fmtTrialEnrBox(t.enr, t.enrt))} &middot; ${t.res === 'true' ? 'Results Posted' : 'No Results Posted'}</div></div>
       </div>
       <div class="cq-date-3 gap-2 font-mono">
-        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="kpi-val mt-0.5">${esc(t.pcd || 'N/A')}</div></div>
-        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="kpi-val mt-0.5">${esc(t.cd || 'N/A')}</div></div>
+        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Primary Completion</div><div class="kpi-val mt-0.5">${esc(fmtTrialDateBox(t.pcd, t.pcdt))}</div></div>
+        <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Study Completion</div><div class="kpi-val mt-0.5">${esc(fmtTrialDateBox(t.cd, t.cdt))}</div></div>
         <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${intl ? 'Registry Last Update' : 'CT.gov Last Update'}</div><div class="kpi-val mt-0.5">${esc(t.lup || 'N/A')}</div></div>
       </div>
       <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-2">
@@ -362,23 +381,36 @@ function renderTrialsWorkbench(){
   tb.innerHTML = items.length ? items.map(t => {
     const sel = t.nct === selectedTrialNct;
     const isAct = TRIAL_ACTIVE_STATUSES.has(t.st);
-    const stCls = isAct ? 'text-[var(--success)]' : (t.st === 'TERMINATED' || t.st === 'WITHDRAWN' ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]');
+    const stCls = isAct
+      ? 'text-[var(--success)]'
+      : ((t.st === 'HALTED' || t.st === 'SUSPENDED')
+        ? 'text-[var(--warning)]'
+        : ((t.st === 'TERMINATED' || t.st === 'WITHDRAWN') ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'));
     const rawDt = t.pcd || t.cd || '';
+    const rawDtType = String((t.pcd ? t.pcdt : t.cdt) || '').toUpperCase().trim();
     const asofCut = normDt((t.asof || '2026-12-05').slice(0, 7), false);
     const isFuture = Boolean(rawDt && normDt(rawDt, false) >= asofCut);
     const cdFuture = Boolean(t.cd && normDt(t.cd, false) >= asofCut);
-    const dtDisp = rawDt ? ((isAct && isFuture && t.res !== 'true') ? 'Est. ' + rawDt : rawDt) : (isAct ? 'TBD' : 'N/A');
-    const dtTip = `Primary completion: ${t.pcd || 'N/A'} · Study completion: ${t.cd || 'N/A'} · Snapshot verified: ${t.asof || '2026-12-05'}`;
+    const isEstDt = rawDtType === 'ESTIMATED' || (!rawDtType && isAct && isFuture && t.res !== 'true');
+    const dtDisp = rawDt ? (isEstDt ? 'Est. ' + rawDt : rawDt) : (isAct ? 'TBD' : 'N/A');
+    const dtTip = `Primary completion: ${fmtTrialDateBox(t.pcd, t.pcdt)} · Study completion: ${fmtTrialDateBox(t.cd, t.cdt)} · Enrollment: ${fmtTrialEnrBox(t.enr, t.enrt)} · Snapshot verified: ${t.asof || '2026-12-05'}`;
     let resSub = '<span class="text-[var(--muted-foreground)]">Unposted</span>';
     if(t.res === 'true'){
       resSub = '<span class="px-1 rounded border border-[var(--primary)] text-[var(--primary)] font-mono text-xs">Results Posted</span>';
+    } else if(t.st === 'HALTED'){
+      resSub = '<span class="text-[var(--warning)]">Temporary halt</span>';
+    } else if(t.st === 'SUSPENDED'){
+      resSub = '<span class="text-[var(--warning)]">Suspended</span>';
     } else if(t.st === 'WITHDRAWN'){
       resSub = '<span class="text-[var(--muted-foreground)]">Withdrawn</span>';
     } else if(isAct){
-      if(isFuture) resSub = `<span class="text-[var(--success)]">${t.pcd ? 'Primary est.' : 'Study est.'}</span>`;
+      if(isEstDt && isFuture) resSub = `<span class="text-[var(--success)]">${t.pcd ? 'Primary est.' : 'Study est.'}</span>`;
+      else if(isEstDt && rawDt) resSub = '<span class="text-[var(--warning)]">Est. past-due</span>';
       else if(cdFuture && t.cd !== rawDt) resSub = `<span class="text-[var(--success)]">Study est. ${esc(t.cd)}</span>`;
       else if(rawDt) resSub = '<span class="text-[var(--warning)]">Readout pending</span>';
       else resSub = '<span class="text-[var(--muted-foreground)]">Ongoing</span>';
+    } else if(rawDtType === 'ESTIMATED'){
+      resSub = '<span class="text-[var(--muted-foreground)]">Registry est.</span>';
     }
     const eLbl = (!t.eals || t.eals === 'NONE') ? '<span class="text-[var(--muted-foreground)]">Unlinked</span>' : `<span class="text-[var(--primary)]">${esc(t.eals.replace(/;/g, ', '))}</span>`;
     const rShort = t.role === 'ACTIVE_PORTFOLIO_READOUT' ? 'Readout' : (t.role === 'SAFETY_OR_FUTILITY_BENCHMARK' ? 'Futility/Safety' : (t.role === 'PORTFOLIO_BENCHMARK_OR_HISTORY' ? 'History' : (t.role === 'EXTERNAL_WATCHLIST' ? 'Watch' : 'Comparator')));

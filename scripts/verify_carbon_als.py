@@ -74,10 +74,12 @@ ALLOWED_UPDATE_CATEGORIES = {
     "CLINICAL_TRIAL", "LITERATURE_INGESTION", "MODEL_REVISION",
 }
 EXP_TRIALS_COLS = [
-    "nct_id", "brief_title", "official_title", "overall_status", "phases", "enrollment", "has_results",
-    "primary_completion_date", "completion_date", "last_update_post_date", "sponsor",
+    "nct_id", "brief_title", "official_title", "overall_status", "phases", "enrollment", "enrollment_type",
+    "has_results", "primary_completion_date", "primary_completion_date_type", "completion_date",
+    "completion_date_type", "last_update_post_date", "sponsor",
     "affected_eals_ids", "trial_role", "indication_scope", "verified_as_of_date",
 ]
+ALLOWED_TRIAL_VALUE_TYPES = {"", "ACTUAL", "ESTIMATED"}
 ALLOWED_TRIAL_ROLES = {
     "ACTIVE_PORTFOLIO_READOUT",
     "PORTFOLIO_BENCHMARK_OR_HISTORY",
@@ -213,6 +215,9 @@ def verify_clinical_trials_ledger(
         exp_status = re.sub(r"\s+", " ", str(rec.get("overall_status") or rec.get("status") or "")).strip()
         exp_res = "true" if rec.get("has_results") is True else ("false" if rec.get("has_results") is False else "")
         exp_enr = "" if rec.get("enrollment") is None else str(rec["enrollment"])
+        exp_enrt = re.sub(r"\s+", " ", str(rec.get("enrollment_type") or "")).strip()
+        exp_pcdt = re.sub(r"\s+", " ", str(rec.get("primary_completion_date_type") or "")).strip()
+        exp_cdt = re.sub(r"\s+", " ", str(rec.get("completion_date_type") or "")).strip()
         if r["brief_title"].strip() != exp_brief:
             errs.append(f"clinical_trials_ledger.csv {nid}: brief_title drift vs verified_citations_lock.json")
         if r["official_title"].strip() != exp_official:
@@ -223,6 +228,16 @@ def verify_clinical_trials_ledger(
             errs.append(f"clinical_trials_ledger.csv {nid}: has_results '{r['has_results']}' != lock '{exp_res}'")
         if r["enrollment"].strip() != exp_enr:
             errs.append(f"clinical_trials_ledger.csv {nid}: enrollment '{r['enrollment']}' != lock '{exp_enr}'")
+        for col_k, exp_v in (
+            ("enrollment_type", exp_enrt),
+            ("primary_completion_date_type", exp_pcdt),
+            ("completion_date_type", exp_cdt),
+        ):
+            got_v = r[col_k].strip()
+            if got_v not in ALLOWED_TRIAL_VALUE_TYPES:
+                errs.append(f"clinical_trials_ledger.csv {nid}: invalid {col_k} '{got_v}'")
+            elif got_v != exp_v:
+                errs.append(f"clinical_trials_ledger.csv {nid}: {col_k} '{got_v}' != lock '{exp_v}'")
         if r["trial_role"].strip() not in ALLOWED_TRIAL_ROLES:
             errs.append(f"clinical_trials_ledger.csv {nid}: invalid trial_role '{r['trial_role']}'")
         if r["trial_role"].strip() in {"ACTIVE_PORTFOLIO_READOUT", "EXTERNAL_WATCHLIST"} and r["overall_status"].strip() not in ACTIVE_TRIAL_STATUSES:

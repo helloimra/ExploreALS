@@ -3104,6 +3104,11 @@ _RETIRED_AUDIT_ACTIVE_PATS = (
     (r"\bULR_SMN_CY\b", "internal compound key 'ULR_SMN_CY' (use NMR tool compound SMN-CY, PDB 8CF2)"),
     (r"\bMarquez\s+2023\b", "misattributed author 'Marquez 2023' on PMID:36651622 (first author is Natera-de Benito D et al. 2023)"),
     (r"\bW40-QC-1\b", "internal wave label 'W40-QC-1' on active public surface (use RUN-P4-035)"),
+    (r"\bPMID:43203776\b", "retired unresolvable AAIC BIOMIND PubMed numeric ID (use DOI:10.1002/alz71967_000914 / PMC13879796)"),
+    (r"\bUNITE-ALS\s+(?:safety\s+early\s+termination|liver-toxicity\s+termination)\b", "retired UNITE-ALS termination claim (live EU CTIS 2025-522580-15-00 is temporary enrollment halt HALTED)"),
+    (r"\b32SR\s*\(NLRP3\s+hERG\)|Roche\s+pyridazino-indole\s+inhibitor\s*\(PDB\s+32SR", "retired PDB 32SR scaffold mislabel (bound ligand A1KFL is phenolic-pyridazine template)"),
+    (r"\bExon-10a\s+dPSI\s*=\s*\+0\.243\b", "retired ATG4B dPSI=+0.243 mislabel (Brown MOESM11 deltaPSI=+0.215, KD PSI=0.243)"),
+    (r"\bctrl\s+PSI\s+0\.026\b", "retired ATG4B ctrl PSI 0.026 mislabel (Brown MOESM11 control_e_psi=0.000)"),
 )
 
 _ACTIVE_NON_LOG_SUPERSEDED_PATS = (

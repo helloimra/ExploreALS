@@ -10,7 +10,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
             ("Promoted SSO", "Window #2 chr2:241668970-241668987(+) · Tier 3 Discovery"),
         ],
         "grades": [
-            ("C9-FTD Brain DIA, Spatial & Cord", "Spillman C9-FTD DIA -0.491 (p=0.023, PMID:42789089); Barretto LSC_VH -0.3064 (p=0.00173, neuron-adjusted p=0.00715); spinal 31.9 TPM; 6/8 neuronal cohorts null"),
+            ("C9-FTD Brain DIA, Spatial & Cord", "Spillman C9-FTD DIA -0.491 (p=0.023, PMID:42789089); Barretto lumbar ventral horn -0.3064 (p=0.00173, neuron-adjusted p=0.00715); GTEx v10 spinal 31.93 TPM; 6/8 neuronal cohorts null"),
             ("Ribo-seq, ASO 3J & 3D Crystals", "Ribo-seq -1.550 (PMID:35197628); WT 2CY7 + H280A 2Z0D (+1,281–1,316 Å² core exposure, 70–73% apolar); HeLa ASO 3J mRNA only (0 human neuronal ASO rescue)"),
             ("Discovery Gates & Off-Target", "Lead Window #2 clears spliced/SS/pLI 1-mm flags vs. ASO 3J; ENCODE eCLIP requires a formal wild-type native-TARDBP bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue) alongside autophagic-flux proof (Xie 2025/2026) & CSF PD scoping"),
         ],
@@ -48,7 +48,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
         },
         "ev_matrix": {
             "tracks": [
-                {"kind": "dpsi", "tone": "disease_gain", "lbl": "Brown i3Neuron CE dPSI (PMID:35197628)", "val": 0.243, "stat": "dPSI = +0.243", "p": "MAJIQ 'FDR'=1.16e-11", "tag": "MEASURED"},
+                {"kind": "dpsi", "tone": "disease_gain", "lbl": "Brown i3Neuron CE dPSI (PMID:35197628)", "val": 0.215, "stat": "dPSI = +0.215 (KD PSI 0.243)", "p": "MAJIQ 'FDR' (p_d_psi_0_05)=1.16e-11 · P(|dPSI|>=0.10)=0.998", "tag": "MEASURED"},
                 {"kind": "log2fc", "tone": "disease_loss", "lbl": "Brown i3Neuron Ribo-seq ATG4B (PMID:35197628)", "val": -1.550, "stat": "-1.550 log2FC", "p": "adj. p=5.78e-6", "tag": "MEASURED"},
                 {"kind": "log2fc", "tone": "disease_loss", "lbl": "Spillman C9-FTD Homogenate DIA (n=20, PMID:42789089)", "val": -0.491, "stat": "-0.491 log2FC", "p": "p=0.0227 · FDR=0.148", "tag": "MEASURED"},
                 {"kind": "log2fc", "tone": "disease_loss", "lbl": "NYGC Cervical ALS-Ox OLS (n=139, GSE153960)", "val": -0.270, "stat": "-0.270 log2CPM", "p": "p=1.14e-7", "tag": "MEASURED"},
@@ -78,7 +78,7 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
         "safety": [
             ("Het-pLoF Constraint & KO Context", "LOW", "gnomAD v4.1.1 MANE pLI = 0.0003, LOEUF = 0.699 (29/56.6 LoF; Atg4b-/- mice otoconia defects PMID:20577052 & accelerated SOD1 ALS PMID:39305312)"),
             ("Dividing-Line Paralog Buffering", "LOW", "DepMap median Chronos = -0.031 in dividing lines (ATG4A/C/D buffer mitosis, but do not prevent CNS LC3ylation pathology)"),
-            ("Proposed IT 2'-MOE vs IV Pip8b2-PMO", "GATE", "GTEx Cervical = 30.3 / BA9 = 41.8 TPM; naked IT 2'-MOE is proposed to mitigate systemic IV cationic Pip8b2-ATG4B 25-nt peptide-PMO transient Day-2 murine urinary KIM-1 exposure (PMID:39305312), requiring empirical IT safety testing"),
+            ("Proposed IT 2'-MOE vs IV Pip8b2-PMO", "GATE", "GTEx v10 Cervical = 31.93 / BA9 = 44.13 TPM; naked IT 2'-MOE is proposed to mitigate systemic IV cationic Pip8b2-ATG4B 25-nt peptide-PMO transient Day-2 murine urinary KIM-1 exposure (PMID:39305312), requiring empirical IT safety testing"),
             ("Head-to-Head vs ASO 3J & Wild-Type eCLIP Guard", "GATE", "Window #2 clears all 1-mm spliced, 50bp-SS, and pLI>=0.96 off-targets of ASO 3J, but overlaps a native TARDBP eCLIP repressor footprint requiring a formal wild-type bystander splicing and cis-5'SS shunting counter-screen (4 open hurdles; held in Tier 3 pending empirical human iPSC-MN rescue)."),
             ("In Vivo & ASO 3J Directionality Proof", "LOW", "Torres et al. 2024 (PMID:39305312) proved Atg4b-KO accelerates SOD1 ALS and RNAiMAX-transfected 16-nt 6-LNA ASO 3J rescues canonical mRNA in TARDBP-KD HeLa cells"),
         ],
@@ -111,13 +111,13 @@ MONOGRAPH_SPECS_T2B: dict[str, dict] = {
                 "tone": "strong",
                 "bluf": "TDP-43 depletion induces cryptic Exon-10a inclusion and deep translational loss of the autophagy protease ATG4B, converging with human sALS cord LC3ylation and accelerated mouse neurodegeneration on Atg4b knockout.",
                 "metrics": [
-                    ["i3Neuron Splicing", "Exon-10a dPSI = +0.243 (MAJIQ 1.16e-11)"],
+                    ["i3Neuron Splicing", "Exon-10a dPSI = +0.215 (KD PSI 0.243, ctrl 0.000; MAJIQ 'FDR' 1.16e-11)"],
                     ["i3Neuron Ribo-seq", "-1.550 log2FC (adj. p=5.78e-6)"],
                     ["Human Constraint", "gnomAD v4.1.1 LOEUF 0.699 (29/56.6 LoF)"],
                     ["In Vivo Directionality", "Atg4b-KO accelerates SOD1 ALS (Torres 2024)"],
                 ],
                 "bullets": [
-                    ("Cryptic Exon-10a & Translational Loss", "Nuclear TDP-43 depletion drives cryptic Exon-10a inclusion (+0.243 dPSI; PMID:26250685; PMID:29912613; DOI:10.1186/s44477-025-00013-w) and sharp Ribo-seq translational loss (-1.550 log2FC; PMID:35197628)."),
+                    ("Cryptic Exon-10a & Translational Loss", "Nuclear TDP-43 depletion drives cryptic Exon-10a inclusion (dPSI=+0.215, ctrl PSI 0.000 to KD PSI 0.243; Brown 2022 PMID:35197628) and sharp Ribo-seq translational loss (-1.550 log2FC). Independent studies confirm this cryptic splicing across models (PMID:26250685; PMID:29912613; DOI:10.1186/s44477-025-00013-w)."),
                     ("Human Spinal Pathology & In Vivo Causality", "Sporadic ALS spinal cords show ATG4B depletion and insoluble membrane protein LC3ylation, while Atg4b deletion accelerates motor neurodegeneration in mice (Torres et al. 2024, PMID:39305312)."),
                 ],
                 "audit_notes": [

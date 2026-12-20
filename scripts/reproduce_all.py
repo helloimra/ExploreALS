@@ -50,7 +50,7 @@ def main() -> None:
     rel_ver = _read_cff_version(ROOT)
     ap = argparse.ArgumentParser(description=f"Reproduce ExploreALS v{rel_ver} gates, 8 flagship claims, or all canonical runs.")
     ap.add_argument("--cached-gates", action="store_true", help="Level 1 (<10s): verify 21 CSVs, SHA-256s, & loaders.")
-    ap.add_argument("--flagship-only", action="store_true", help="Run all 8 Flagship Monograph Reproducers (6 Tier 2 + 2 Tier 3 Deep-Dive).")
+    ap.add_argument("--flagship-only", action="store_true", help="Run all 8 Flagship Monograph Reproducers.")
     ap.add_argument("--all-canonical", action="store_true", help="Execute all non-bootstrap canonical runs (requires staged data/).")
     args = ap.parse_args()
 

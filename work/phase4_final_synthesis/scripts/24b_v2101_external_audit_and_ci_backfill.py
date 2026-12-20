@@ -1033,7 +1033,7 @@ def build_exact_se_ci_backfill(
             continue
         cls = r["inference_class"]
         if cls == "PRIMARY_BAYESIAN_SPLICING_RECOMPUTE":
-            reasons[eid] = "Bayesian MAJIQ posterior distribution (dPSI / P(|dPSI|>=0.05) reported; no frequentist SE)"
+            reasons[eid] = "Bayesian MAJIQ posterior summary (source 'FDR' [p_d_psi_0_05_per_lsv_junction non-changing probability] and P(|dPSI|>=0.10) reported; no frequentist SE)"
         elif cls == "DESCRIPTIVE_PK_OR_3D_MEASUREMENT":
             reasons[eid] = "Descriptive 3D structural, binding, or PK measurement (not a frequentist population interval)"
         elif cls == "POPULATION_REFERENCE_METRIC":

@@ -1955,13 +1955,26 @@ def _parse_mmcif_entity_rows(mmcif_path: Path | str) -> list[dict[str, Any]]:
             while i < n and lines[i].strip().startswith("_entity."):
                 cols.append(lines[i].strip().split()[0])
                 i += 1
+            tok_buf: list[str] = []
             while i < n:
-                row_s = lines[i].strip()
+                raw_line = lines[i]
+                row_s = raw_line.strip()
                 if not row_s or row_s.startswith("#") or row_s.startswith("_") or row_s == "loop_":
                     break
-                toks = shlex.split(row_s, posix=True)
-                if len(toks) >= len(cols):
-                    rec = dict(zip(cols, toks))
+                if raw_line.startswith(";"):
+                    ml_parts = [raw_line[1:]]
+                    i += 1
+                    while i < n and not lines[i].startswith(";"):
+                        ml_parts.append(lines[i])
+                        i += 1
+                    tok_buf.append("\n".join(ml_parts).strip())
+                    i += 1
+                else:
+                    tok_buf.extend(_unquote(t) for t in CIF_TOKEN_RE.findall(row_s))
+                    i += 1
+                while len(tok_buf) >= len(cols):
+                    rec = dict(zip(cols, tok_buf[: len(cols)]))
+                    tok_buf = tok_buf[len(cols) :]
                     nm = rec.get("_entity.pdbx_number_of_molecules", "0")
                     entities.append({
                         "entity_id": rec.get("_entity.id", ""),
@@ -1969,7 +1982,6 @@ def _parse_mmcif_entity_rows(mmcif_path: Path | str) -> list[dict[str, Any]]:
                         "description": rec.get("_entity.pdbx_description", ""),
                         "num_molecules": int(nm) if str(nm).isdigit() else 0,
                     })
-                i += 1
             break
         if s.startswith("_entity."):
             kv: dict[str, str] = {}

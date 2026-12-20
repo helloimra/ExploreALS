@@ -223,7 +223,7 @@ MONOGRAPH_SPECS_T2A: dict[str, dict] = {
                 ],
                 "bullets": [
                     ("Genotype-Stratified Factorial Architecture", "Phase 2 enrolls both rs12973192-G / rs12608932-C risk carriers and A/A homozygotes to quantify marginal 3-plex benefit (+UNC13A EALS-001) over 2-plex KCNQ2 (EALS-006) + STMN2 (EALS-002). Prior co-targeting proposals include spherical nucleic acids spanning UNC13A, STMN2, and KCNQ2 (Chi et al. 2024, Les Turner ALS Symposium Poster 24)."),
-                    ("Multiplex Mass Ceiling & Preclinical Qualification", "This regimen targets EC80 <=3 mg/strand (6 mg 2-plex to 9.0 mg equimolar 18-bp 3-plex Q8W-Q12W, calibrated to ANQUR 3 mg vs 10 mg pNfH dissociation). Progression requires dedicated single-agent ICH M3(R2) GLP NHP IT toxicology, C3-C5/BA4 splice EC80 curves, and <1-2% endosomal-escape competition curves."),
+                    ("Multiplex Mass Ceiling & Preclinical Qualification", "This regimen uses a hypothetical EC80 <=3 mg/strand ceiling (6 mg 2-plex to 9.0 mg 3-plex Q8W-Q12W, informed by sponsor-disclosed ANQUR 3 mg vs 10 mg pNfH dissociation, unposted as of Dec 2026). Progression requires dedicated single-agent ICH M3(R2) GLP NHP IT toxicology, C3-C5/BA4 splice EC80 curves, and <1-2% endosomal-escape competition curves."),
                 ],
                 "audit_notes": [
                     ("Clinical Intrathecal Mass Citations & Window #2 CpG", "Single-agent intrathecal benchmarks (nusinersen 12-50 mg, PMID:41634391; NfL erratum PMID:42026265; tofersen 100 mg, PMID:36129998) and shared divalent-cation/BA4 stoichiometry are summarized in the Shared Platform Priors drawer below; Window #2 carries CpG=0."),

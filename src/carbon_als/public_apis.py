@@ -301,7 +301,9 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         "primary_outcomes": primary_outcomes,
         "start_date": (st.get("startDateStruct") or {}).get("date"),
         "primary_completion_date": (st.get("primaryCompletionDateStruct") or {}).get("date"),
+        "primary_completion_date_type": (st.get("primaryCompletionDateStruct") or {}).get("type"),
         "completion_date": (st.get("completionDateStruct") or {}).get("date"),
+        "completion_date_type": (st.get("completionDateStruct") or {}).get("type"),
         "last_update_post_date": (st.get("lastUpdatePostDateStruct") or {}).get("date"),
         "interventions": [_clean_api_text(iv.get("name")) for iv in (arms_m.get("interventions") or []) if iv.get("name")],
         "arm_groups": [

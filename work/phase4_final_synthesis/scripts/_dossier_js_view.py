@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 DOSSIER_JS_VIEW = """
-const MONOGRAPH_ORDER = ['EALS-001','EALS-030','EALS-002','EALS-006','EALS-031','EALS-007','EALS-034','EALS-037'];
+const MONOGRAPH_ORDER = ['EALS-001','EALS-002','EALS-006','EALS-030','EALS-031','EALS-007','EALS-034','EALS-037'];
 function dossierTierBand(t){
   if(t==='TIER_1_ACTIONABLE_NOW') return 'T1 Lead';
   if(t==='TIER_2_FOCUSED_GATE_FIRST') return 'T2 Validation';
@@ -1369,7 +1369,7 @@ function renderDossierMain(){
   const nextId = (!isFullExplorer && pIdx >= 0) ? MONOGRAPH_ORDER[(pIdx + 1) % MONOGRAPH_ORDER.length] : navPool[(poolIdx + 1) % navPool.length].id;
   const prevObj = DATA_PORT.find(x=>x.id===prevId) || r;
   const nextObj = DATA_PORT.find(x=>x.id===nextId) || r;
-  const _chipTag = o => isDossierTopTier(o.tier) ? `#${o.rk}` : (o.tier==='TIER_3_EXPLORATORY_DISCOVERY' ? 'T3 ·' : (o.tier==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE' ? 'T4 ·' : (o.tier==='COMPANION_PROTOCOL_ONLY' ? 'PD ·' : (o.tier==='BIOMARKER_BENCHMARK_ONLY' ? 'BM ·' : 'EX ·'))));
+  const _chipTag = o => isDossierTopTier(o.tier) ? (o.rkt ? `=${o.rkc}` : `#${o.rk}`) : (o.tier==='TIER_3_EXPLORATORY_DISCOVERY' ? 'T3 ·' : (o.tier==='TIER_4_PARKED_INSUFFICIENT_EVIDENCE' ? 'T4 ·' : (o.tier==='COMPANION_PROTOCOL_ONLY' ? 'PD ·' : (o.tier==='BIOMARKER_BENCHMARK_ONLY' ? 'BM ·' : 'EX ·'))));
   const prevLbl = `${_chipTag(prevObj)} ${prevObj.sym || prevObj.id}`;
   const nextLbl = `${_chipTag(nextObj)} ${nextObj.sym || nextObj.id}`;
   const mp = document.getElementById('d-mobile-prev'), mn = document.getElementById('d-mobile-next');
@@ -1755,7 +1755,7 @@ function renderDossierMain(){
           ${trialsPill}
           ${updPill}
           ${isFullExplorer ? `<button type="button" data-jump-rep-cand="${esc(r.id)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs cursor-pointer">Verify in Replication &rarr;</button>` : ''}
-          ${(typeof window !== 'undefined' && window.PUBLIC_WEB_EXPORT && isFullExplorer) ? `<a href="./monographs/${esc(r.id)}.html" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs" title="Open lightweight standalone monograph page">Standalone Page &nearr;</a>` : ''}
+          ${(typeof window !== 'undefined' && window.PUBLIC_WEB_EXPORT && isFullExplorer) ? `<a href="./monographs/${esc(r.id)}.html" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] font-mono text-xs" title="Open printable and citable standalone report">Print / Cite Report &nearr;</a>` : ''}
           <button type="button" data-open-dossier="${prevId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Previous candidate ([ key)' : 'Previous monograph ([ key)'}">&larr; ${esc(prevLbl)}</button>
           <button type="button" data-open-dossier="${nextId}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-mono text-xs cursor-pointer" title="${isFullExplorer ? 'Next candidate (] key)' : 'Next monograph (] key)'}">${esc(nextLbl)} &rarr;</button>
         </div>

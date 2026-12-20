@@ -88,7 +88,7 @@ CARD_SPLITS_B: dict[tuple[str, str], list[tuple[str, str]]] = {
         ("PMID:39960672), while antemortem CSF C3", "PMID:39960672).\n- Sub-FDR CSF C3 & Unmeasured BBB Penetration: Antemortem CSF C3"),
     ],
     ("EALS-046", "disproves"): [
-        ("Selective irreversible MAOB inhibitors", "- Three Negative ALS RCTs at >85% Brain Occupancy: Selective irreversible MAOB inhibitors"),
+        ("Selective irreversible MAOB inhibitors", "- Three Negative ALS RCTs After Relative PET Blockade: Selective irreversible MAOB inhibitors"),
         ("N=111); scoped strictly to MAOB", "N=111).\n- Enzymatic Scope Boundary: Scoped strictly to MAOB"),
     ],
     ("EALS-048", "disproves"): [

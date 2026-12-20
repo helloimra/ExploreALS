@@ -22,14 +22,26 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           </div>
           <div id="hdr-sub" class="mt-1.5 space-y-1">
             <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Independent computational triage of <strong class="font-medium text-[var(--foreground)]">__N_PORT__ ALS therapeutic and biomarker hypotheses</strong> across human and preclinical datasets, integrating rare and common human genetics, TDP-43 cryptic splicing and polyadenylation, single-cell and spatial omics, CSF proteomics, patient iPSC-motor neuron screens, brain pharmacokinetics, and global clinical trials.</p>
-            <p class="text-[var(--muted-foreground)] text-xs font-mono leading-relaxed"><span class="text-[var(--foreground)]">__N_DATASETS__</span> datasets &middot; <span class="text-[var(--foreground)]">__N_SUB__</span> pathway subunits &middot; <span class="text-[var(--foreground)]">__N_CIS__</span> GRCh38 splice windows &middot; <span class="text-[var(--foreground)]">__N_TRIALS_ALL__</span> clinical trials</p>
+            <p class="text-[var(--muted-foreground)] text-xs font-mono leading-relaxed"><span class="text-[var(--foreground)]">__N_DATASETS__</span> datasets &middot; <span class="text-[var(--foreground)]">__N_SUB__</span> pathway subunits &middot; <span class="text-[var(--foreground)]">__N_CIS__</span> GRCh38 splice windows &middot; <span class="text-[var(--foreground)]">__N_TRIALS_ALL__</span> clinical trial records (<span class="text-[var(--foreground)]">__N_TRIALS_UNIQUE__</span> unique)</p>
             <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; <span class="font-mono text-[var(--warning)]">Preclinical Research Only (Not Medical Advice)</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0"><!-- THEME_TOGGLE_SLOT --></div>
       </div>
-      <div class="pt-2 border-t border-[var(--card-border)]">
-        <div class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 w-full" id="tab-bar" role="tablist" aria-label="Explorer Views">
+      <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+        <div class="sm:hidden flex items-center gap-2">
+          <label for="mob-tab-select" class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">View:</label>
+          <select id="mob-tab-select" aria-label="Switch Explorer view" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs font-medium text-[var(--foreground)] flex-1">
+            <option value="home">Home</option>
+            <option value="portfolio">1. Triage Table (__N_PORT__)</option>
+            <option value="dossiers">2. Candidate Reports (__N_PORT__)</option>
+            <option value="intervals">3. Splice Windows (__N_CIS__)</option>
+            <option value="trials">4. Clinical Trials (__N_TRIALS_ALL__)</option>
+            <option value="replication">5. Replication</option>
+            <option value="updates">6. Research Log (__N_UPD__)</option>
+          </select>
+        </div>
+        <div class="hidden sm:flex sm:flex-wrap gap-1.5 w-full" id="tab-bar" role="tablist" aria-label="Explorer Views">
           <button id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="view-home" data-tab="home" class="tab-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs whitespace-nowrap shrink-0 cursor-pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
           <button id="tab-btn-portfolio" type="button" role="tab" aria-selected="false" aria-controls="view-portfolio" data-tab="portfolio" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs whitespace-nowrap shrink-0 cursor-pointer">1. Triage Table (__N_PORT__)</button>
           <button id="tab-btn-dossiers" type="button" role="tab" aria-selected="false" aria-controls="view-dossiers" data-tab="dossiers" class="tab-btn px-2.5 py-1.5 rounded border border-[var(--border)] font-medium text-xs whitespace-nowrap shrink-0 cursor-pointer">2. Candidate Reports (__N_PORT__)</button>
@@ -83,7 +95,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.17.0)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.18.0)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -132,7 +144,7 @@ __HOME_WS_OPEN_PILLS__
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
                 <button type="button" data-switch-tab="replication" class="w-full text-left px-2.5 py-2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 cursor-pointer transition">
-                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Replication &amp; Models</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">__N_PIPELINES__ pipelines &amp; 3 PK-PD models</div></div>
+                  <div class="min-w-0"><div class="font-mono font-semibold text-xs text-[var(--foreground)]">5. Replication</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">__N_PIPELINES__ pipelines &amp; 3 PK-PD models</div></div>
                   <span class="font-mono text-[var(--link)] shrink-0">&rarr;</span>
                 </button>
                 <button type="button" data-open-ws="OPEN_WHITESPACE" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] flex items-center justify-between gap-2 text-xs cursor-pointer transition">
@@ -154,11 +166,11 @@ __HOME_WS_OPEN_PILLS__
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2.5 mt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">
           <div class="prose-body"><strong class="text-[var(--foreground)]">1. Clinical Regimens &amp; Molecular Targets:</strong> Evaluates __N_PORT__ ALS therapeutic and biomarker hypotheses across 6 biological evidence sources (including __N_SUB__ pathway subunits and selectivity comparators) using donor-level statistics and unbound human CNS pharmacokinetics (<span class="font-mono">Cu,brain</span> / <span class="font-mono">Kp,uu</span>). Overlapping cohorts and multi-region NYGC/Pineda donors are analyzed per cohort or region without pooling.</div>
           <div class="prose-body"><strong class="text-[var(--foreground)]">2. Untested &ne; Falsified Triage Rule:</strong> Hypotheses are never discarded solely because bulk assays, fixed-dose screens, or unstratified cohorts could not resolve them. <span class="font-mono text-[var(--warning)]" title="Untested preclinical or biofluid triage queue; prospective Go/No-Go test required">Keep &middot; Exploratory (__N_EXPL__)</span> marks an untested queue paired with prospective Go/No-Go criteria (including <span class="font-mono">__N_T4__</span> Tier 4 Parked Watchlist hypotheses), whereas <span class="font-mono text-[var(--error)]" title="Deprioritized strictly for the tested population, regimen, exposure, and endpoint">Drop &middot; Excluded (__N_DROP__)</span> applies strictly to the tested population, regimen, exposure, and endpoint.</div>
-          <div class="prose-body"><strong class="text-[var(--foreground)]">3. Combinatorial Portfolio Thesis:</strong>
+          <div class="prose-body"><strong class="text-[var(--foreground)]">3. Exploratory Combinatorial Working Thesis:</strong>
             <ul class="list-disc pl-4 space-y-1 mt-1">
-              <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue:</strong> Genotype-stratified 2-plex (KCNQ2 EALS-006 + STMN2 EALS-002) or 3-plex (+ UNC13A EALS-001) at 6&ndash;9 mg (&le;3 mg/strand), avoiding unvalidated &ge;24&ndash;48 mg radiculotoxicity loads.</li>
-              <li><strong class="text-[var(--foreground)]">Oral axon stabilization:</strong> Non-covalent SARM1 octamer stabilizers (EALS-030) paired in parallel with splice rescue.</li>
-              <li><strong class="text-[var(--foreground)]">Biomarker-gated neuroimmune arms:</strong> Low-dose IL-2 in calibrated CSF pNfH &le;3,700 pg/mL (EALS-031), oximetry-verified sST2 (EALS-007), and high-chitinase glial stratification (EALS-019).</li>
+              <li><strong class="text-[var(--foreground)]">Intrathecal splice rescue (Tier 2):</strong> Genotype-stratified 2-plex (KCNQ2 <button type="button" data-open-dossier="EALS-006" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-006</button> + STMN2 <button type="button" data-open-dossier="EALS-002" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-002</button>) or 3-plex (+ UNC13A <button type="button" data-open-dossier="EALS-001" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-001</button>) modeled at a hypothetical 6&ndash;9 mg ceiling (&le;3 mg/strand; vs. 12&ndash;100 mg single-agent clinical ASOs) pending empirical multiplex safety against &ge;24&ndash;48 mg loads.</li>
+              <li><strong class="text-[var(--foreground)]">Oral axon stabilization (Tier 2):</strong> Non-covalent SARM1 octamer stabilizers (<button type="button" data-open-dossier="EALS-030" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-030</button>) paired in parallel with splice rescue.</li>
+              <li><strong class="text-[var(--foreground)]">Biomarker-gated neuroimmune arms:</strong> Low-dose IL-2 in calibrated CSF pNfH &le;3,700 pg/mL (<button type="button" data-open-dossier="EALS-031" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-031</button>, Tier 2), oximetry-verified sST2 (<button type="button" data-open-dossier="EALS-007" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-007</button>, Tier 3), and high-chitinase glial stratification (<button type="button" data-open-dossier="EALS-019" class="font-mono text-[var(--link)] hover:underline cursor-pointer">EALS-019</button>, Tier 4 Parked).</li>
             </ul>
           </div>
         </div>
@@ -170,8 +182,8 @@ __HOME_WS_OPEN_PILLS__
               <p>Rule-based work-queue order by (1) Priority Tier, (2) <span class="font-mono">Keep &middot; Core</span> first, (3) primary evidence basis, (4) fewest validation steps, and (5) EALS ID. Tier 3 and Tier 4 display deterministic evidence bands rather than cardinal probability scores; switch to <span class="font-mono">Genetic &amp; Pathology Evidence</span> to sort purely by evidence basis across all tiers.</p>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
-              <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #)</div>
-              <p>Orders candidates strictly by human ALS genetics and human CNS pathology strength first, with zero manual or editorial within-tier ID overrides.</p>
+              <div class="font-mono font-semibold text-[var(--primary)]">Evidence #Rk (Evid #) &amp; Ties (=N)</div>
+              <p>Orders candidates strictly by human ALS genetics and human CNS pathology strength first, with zero manual within-tier overrides. Shared competition ranks (<span class="font-mono">=N</span>) mark candidates tied on identical tier, verdict, evidence basis, and validation-step count (ordered deterministically by EALS accession ID).</p>
             </div>
             <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--card-border)] space-y-1">
               <div class="font-mono font-semibold text-[var(--success)]">Clinical &amp; Patent Whitespace</div>
@@ -191,7 +203,10 @@ __HOME_WS_OPEN_PILLS__
       </details>
       <search id="p-filter-bar" aria-label="Filter portfolio candidates" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-2">
         <label for="p-search" class="sr-only">Search candidates</label>
-        <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID, gene, drug, subunit..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[200px] text-[var(--foreground)]" />
+        <input id="p-search" aria-label="Search candidates" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search ID, gene, drug, subunit..." class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs flex-1 min-w-[160px] text-[var(--foreground)]" />
+        <button type="button" id="p-mob-filters-btn" data-toggle-p-filters="1" aria-expanded="false" aria-controls="p-adv-filters" class="sm:hidden px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono text-xs text-[var(--foreground)] cursor-pointer whitespace-nowrap">Filters &#9662;</button>
+        <span id="p-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs sm:hidden">__N_PORT__ / __N_PORT__</span>
+        <div id="p-adv-filters" class="hidden sm:flex sm:flex-wrap sm:items-center gap-2 w-full">
         <select id="p-origin" aria-label="Filter by biological evidence source" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1.5 text-xs text-[var(--foreground)] max-w-[220px]">
           <option value="ALL">Evidence Source: All (__N_PORT__)</option>
           <option value="GENETICS_MENDELIAN_GWAS">Human ALS Genetics: Mendelian &amp; GWAS (__N_ORIG_GEN__)</option>
@@ -241,10 +256,11 @@ __HOME_WS_OPEN_PILLS__
         </select>
         <button type="button" data-reset-filters="1" class="px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs cursor-pointer">Reset</button>
         <button type="button" data-open-method="1" class="px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-mono text-xs cursor-pointer" title="Open Methodology &amp; Rank Key">Rank Key</button>
-        <span id="p-count" role="status" aria-live="polite" class="font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PORT__ / __N_PORT__</span>
+        <span id="p-count-desk" role="status" aria-live="polite" class="hidden sm:inline font-mono tabular-nums text-[var(--muted-foreground)] text-xs ml-auto">__N_PORT__ / __N_PORT__</span>
         <div class="w-full pt-2 mt-0.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5">Pathway / Mechanism:</span>
           <div id="p-lens-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 w-full sm:w-auto"></div>
+        </div>
         </div>
       </search>
       <div id="p-split-pane" class="p-workbench grid grid-cols-1 lg:grid-cols-12 gap-3">
@@ -401,7 +417,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5 shrink-0">Quick Filter:</span>
           <div id="tr-subfilter-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 max-w-full"></div>
         </div>
-        <div class="w-full text-xs text-[var(--muted-foreground)]">Inclusion scope: __N_TRIALS__ ClinicalTrials.gov v2 + __N_TRIALS_INTL__ international non-CT.gov studies (EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026) linked to portfolio hypotheses, safety/futility benchmarks, and major 2024&ndash;2026 ALS comparators (curated subset of global ALS registries).</div>
+        <div class="w-full text-xs text-[var(--muted-foreground)]">Inclusion scope: __N_TRIALS__ ClinicalTrials.gov v2 + __N_TRIALS_INTL__ international non-CT.gov studies (__N_TRIALS_ALL__ registry records / __N_TRIALS_UNIQUE__ unique clinical protocols after deduplicating dual-registered UNITE-ALS NCT07023835 / EUCT:2025-522580-15-00; EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026) linked to portfolio hypotheses, safety/futility benchmarks, and major 2024&ndash;2026 ALS comparators (curated subset of global ALS registries).</div>
       </search>
       <div id="tr-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="tr-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
@@ -558,7 +574,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       <details id="sandbox-drawer" class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)] rounded-lg px-4 py-3 text-xs">
         <summary class="cursor-pointer font-semibold text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
           <span>Interactive Biophysical &amp; Trial-Power Models: Explore Channel Stoichiometry, Allostery &amp; Survival Power</span>
-          <span class="px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs">&#9671; Modeled Sensitivity Check &middot; Zero-Install</span>
+          <span class="px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs">&#9671; How assumptions change the result</span>
         </summary>
         <div id="sandbox-body" class="pt-3 mt-2.5 border-t border-[var(--card-border)] grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
       </details>
@@ -781,6 +797,9 @@ def render_explorer_html_shell(
     n_trials_actual = len(tr_list) if tr_list else n_trials
     n_trials_intl = len(intl_list)
     n_trials_all = n_trials_actual + n_trials_intl
+    ct_nct_set = {str(t.get("nct_id", "")).strip() for t in tr_list if t.get("nct_id")}
+    n_trials_dups = sum(1 for t in intl_list if str(t.get("cross", "")).strip() in ct_nct_set)
+    n_trials_unique = max(0, n_trials_all - n_trials_dups)
     combined_tr = [
         {"ind": t.get("indication_scope", ""), "st": t.get("overall_status", ""), "eals": t.get("affected_eals_ids", ""), "res": t.get("has_results", ""), "role": t.get("trial_role", "")}
         for t in tr_list
@@ -808,6 +827,7 @@ def render_explorer_html_shell(
         "__N_TRIALS__": str(n_trials_actual),
         "__N_TRIALS_INTL__": str(n_trials_intl),
         "__N_TRIALS_ALL__": str(n_trials_all),
+        "__N_TRIALS_UNIQUE__": str(n_trials_unique),
         "__N_TRIALS_ALS__": str(n_tr_als),
         "__N_TRIALS_OTHER__": str(n_tr_other),
         "__N_TRIALS_HV__": str(n_tr_hv),

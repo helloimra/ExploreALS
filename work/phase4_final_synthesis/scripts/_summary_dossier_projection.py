@@ -548,7 +548,7 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
             "Staged CSF NPTX2 reduction (Trautwig DIA -0.3332, p=4.60e-4) remains unproven for prognosis "
             "(Essen n=41/11 MDE80=0.97 SD, within-ALS slope MDE80 |r|=0.4179; Pan 2026 UKB ST7 pre-diagnostic "
             "plasma null p=0.1890, FDR=1.00, PMID:42698373; AAIC 2026 conference abstracts: CSF ALLFTD "
-            "PMID:43183387 and blood-based BIOMIND PMID:43203776), while KIF5A hyperexcitability preprint "
+            "PMID:43183387 and blood-based BIOMIND DOI:10.1002/alz71967_000914 [PMC13879796]), while KIF5A hyperexcitability preprint "
             "(DOI:10.1101/2025.10.31.685813) adds a non-TDP-43 excitability comparator."
         ),
         "EALS-006": (
@@ -570,7 +570,7 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
         ),
         "EALS-017": (
             "Research Square rs-11874900 (DOI:10.21203/rs.3.rs-11874900/v1, preprint) is quarantined on "
-            "opposite-sign CHI3L1 canonical positive-control failure; Tear NULISA (PMID:43166386, paywalled) "
+            "opposite-sign CHI3L1 canonical positive-control failure; Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) "
             "is gated behind an ocular-surface and bulbar reverse-causation firewall; and large-cohort NfL "
             "observational study NCT06201650 (N=6,000) expands longitudinal neurofilament reference context."
         ),
@@ -612,23 +612,23 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
         ),
         "EALS-033": (
             "A microglial C9orf72-SMCR8 RAB5 GAP preprint restraining RAB27A sEV release "
-            "(DOI:10.64898/2026.12.08.771807; canonical ARF/RAB8A/11A GAP in Su 2020 Nature PMID:32848248) "
-            "flags sporadic sEV confounding; WRAP AAIC 2026 conference abstract (PMID:43184217; 29.0% "
-            "preclinical-AD CSF HDGFL2) adds a LATE/AD TDP-43 co-pathology specificity firewall alongside "
+            "(DOI:10.64898/2026.12.08.771807; primary ARF GAP with ~10x weaker RAB8A in Su 2020/2021 PMID:32848248/PMID:34145292 vs RAB8A/11A GAP in Tang 2020 PMID:32303654) "
+            "flags sporadic sEV confounding; WRAP AAIC 2026 conference abstract (PMID:43184217; 32/112 [28.6%] "
+            "at-risk participants ever CSF HDGFL2 positive across 68/256 samples) adds a LATE/AD TDP-43 co-pathology specificity firewall alongside "
             "Cas12a (PMID:43190383) and dCas9-Dnmt3a (DOI:10.64898/2026.12.11.773356, preprint) C9-editing watches."
         ),
         "EALS-043": (
             "Research Square rs-11909606 (DOI:10.21203/rs.3.rs-11909606/v1, preprint, n=15) is a zero-new-donor "
-            "secondary reanalysis, and paywalled Tear NULISA (PMID:43166386) is gated behind an ocular-surface "
+            "secondary reanalysis, and Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) is gated behind an ocular-surface "
             "reverse-causation firewall."
         ),
         "EALS-044": (
             "Research Square rs-11909606 (DOI:10.21203/rs.3.rs-11909606/v1, preprint, n=15) is a zero-new-donor "
             "secondary reanalysis, unique DIA-NN protein group Q8N608 is verified in Dellar 2024 CSF, and "
-            "paywalled Tear NULISA (PMID:43166386) stays behind an ocular-surface reverse-causation firewall."
+            "Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) stays behind an ocular-surface reverse-causation firewall."
         ),
         "EALS-045": (
-            "Paywalled Tear NULISA (PMID:43166386) stays gated behind an ocular-surface and bulbar "
+            "Tear NULISA (PMID:43166386, PMC13885121 CC BY 4.0) stays gated behind an ocular-surface and bulbar "
             "reverse-causation firewall relative to CSF CFL1."
         ),
         "EALS-047": (
