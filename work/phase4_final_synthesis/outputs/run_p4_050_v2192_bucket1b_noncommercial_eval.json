@@ -1,0 +1,461 @@
+{
+  "_meta": {
+    "script": "51b_v2192_bucket1b_noncommercial_eval.py",
+    "generated_utc": "2026-12-20T13:03:09Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "all_7_manifest_datasets_sha256_verified": true,
+      "synthetic_mathematical_controls_passed": true,
+      "citation_lock_ge_v2192_and_zero_missing": true,
+      "neals_clean52_nptx2_and_vgf_match_ovl_neals_csf": true,
+      "slamseq_tardbp_and_stmn2_kd_down": true,
+      "scialo_tardbp_kd_down_and_p_lt_001": true,
+      "yadav_chat_mn_enrichment_mbp_mobp_and_tmem173_alias_verified": true,
+      "bye2025_riluzole_positive_control_verified": true
+    }
+  },
+  "analysis_run_id": "RUN-P4-050",
+  "release_tag": "v2.19.2",
+  "generated_utc": "2026-12-20T13:03:09Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "datasets_sha256": {
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+    "DS_PXD035026_NEALS_CSF": "d6bd0498adc05ed27b0ab15ce341811050620d0ff3fee8f852cf2ebeb889c2ec",
+    "DS_GSE296716_SLAMSEQ": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173",
+    "DS_PXD058981_SCIALO": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6",
+    "DS_PXD063188_NUCCYTO": "a62cb2aa73146c2af192b124acee9c1060913c872c3e378b4368c70ee831e875",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "DS005_BYE": "364e4368a1c560b83ebf6acc93822f4d704ba74fb0d68293ac097be1f0d7d71d"
+  },
+  "datasets_redistribution_tiers": {
+    "DS_GNOMAD_V41_CONSTRAINT": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_PXD035026_NEALS_CSF": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_GSE296716_SLAMSEQ": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_PXD058981_SCIALO": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_PXD063188_NUCCYTO": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_GSE190442_YADAV": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS005_BYE": "TIER_B_PUBLISHER_HTTPS_FETCH"
+  },
+  "non_empirical_controls": {
+    "all_7_manifest_datasets_sha256_verified": true,
+    "synthetic_mathematical_controls_passed": true,
+    "citation_lock_ge_v2192_and_zero_missing": true
+  },
+  "published_benchmarks": {
+    "neals_clean52_nptx2_and_vgf_match_ovl_neals_csf": true,
+    "slamseq_tardbp_and_stmn2_kd_down": true,
+    "scialo_tardbp_kd_down_and_p_lt_001": true,
+    "yadav_chat_mn_enrichment_mbp_mobp_and_tmem173_alias_verified": true,
+    "bye2025_riluzole_positive_control_verified": true
+  },
+  "synthetic_mathematical_controls": {
+    "shared_ref_null_sim": {
+      "theoretical_r": -0.5,
+      "observed_all_r": -0.4961,
+      "dual_p05_n": 44,
+      "dual_p05_r": -0.9395,
+      "independent_ref_r": 0.0158,
+      "passed": true
+    },
+    "zhang_6v6_0v4_fisher": {
+      "exact_two_sided_p": 0.004762,
+      "passed": true
+    },
+    "afr_sting1_haq_neutral_hwe": {
+      "allele_freq_q_approx": 0.0081,
+      "expected_hom_in_801": 0.0526,
+      "prob_0_of_801_under_hwe": 0.9488,
+      "passed": true
+    },
+    "takeuchi_df8_unshrunk_z_calibration": {
+      "exact_6v6_perm_floor": 0.002165,
+      "grm5_unshrunk_z": 6.4932,
+      "grm5_finite_df8_t_p": 0.0001895,
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "gnomad_v41_constraints": {
+    "CGAS": {
+      "transcript": "ENST00000370315",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 1.529,
+      "pli": 2.804e-10
+    },
+    "EHMT1": {
+      "transcript": "ENST00000460843",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.159,
+      "pli": 1.0
+    },
+    "GRM3": {
+      "transcript": "ENST00000361669",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.493,
+      "pli": 0.9829
+    },
+    "NUDT9": {
+      "transcript": "ENST00000302174",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 1.06,
+      "pli": 4.555e-06
+    },
+    "RPTOR": {
+      "transcript": "ENST00000306801",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.205,
+      "pli": 1.0
+    },
+    "SLC25A51": {
+      "transcript": "ENST00000242275",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.908,
+      "pli": 0.01468
+    },
+    "STING1": {
+      "transcript": "ENST00000330794",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.846,
+      "pli": 0.001481
+    },
+    "UNC13C": {
+      "transcript": "ENST00000260323",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.857,
+      "pli": 2.429e-34
+    }
+  },
+  "neals_clean52_longitudinal_csf": {
+    "n_clean_single_injection_visits": 52,
+    "n_unique_patients": 14,
+    "genes": {
+      "NPTX2": {
+        "n_patients": 14,
+        "n_visits": 52,
+        "within_patient_fe_slope_per_visit": -0.2673,
+        "visit_order_perm_p": 0.0009995
+      },
+      "VGF": {
+        "n_patients": 14,
+        "n_visits": 52,
+        "within_patient_fe_slope_per_visit": -0.1081,
+        "visit_order_perm_p": 0.002999
+      },
+      "GSN": {
+        "n_patients": 14,
+        "n_visits": 52,
+        "within_patient_fe_slope_per_visit": 0.0173,
+        "visit_order_perm_p": 0.3478
+      },
+      "CRTAC1": {
+        "n_patients": 14,
+        "n_visits": 52,
+        "within_patient_fe_slope_per_visit": -0.0371,
+        "visit_order_perm_p": 0.05097
+      },
+      "NEFL": {
+        "n_patients": 13,
+        "n_visits": 46,
+        "within_patient_fe_slope_per_visit": 0.1143,
+        "visit_order_perm_p": 0.3358
+      },
+      "CHIT1": {
+        "n_patients": 14,
+        "n_visits": 51,
+        "within_patient_fe_slope_per_visit": 0.0581,
+        "visit_order_perm_p": 0.6217
+      }
+    }
+  },
+  "slamseq_gse296716_tdpkd": {
+    "n_matched": 5,
+    "genes": {
+      "TARDBP": {
+        "n_ctrl": 11,
+        "n_tdpkd": 12,
+        "log2fc_tdpkd_vs_ctrl": -1.6192,
+        "welch_p": 5.456e-11
+      },
+      "STMN2": {
+        "n_ctrl": 11,
+        "n_tdpkd": 12,
+        "log2fc_tdpkd_vs_ctrl": -1.8027,
+        "welch_p": 4.84e-11
+      },
+      "EHMT1": {
+        "n_ctrl": 11,
+        "n_tdpkd": 12,
+        "log2fc_tdpkd_vs_ctrl": -0.5104,
+        "welch_p": 0.0009484
+      },
+      "RPTOR": {
+        "n_ctrl": 11,
+        "n_tdpkd": 12,
+        "log2fc_tdpkd_vs_ctrl": -0.6241,
+        "welch_p": 0.0002521
+      },
+      "UNC13A": {
+        "n_ctrl": 11,
+        "n_tdpkd": 12,
+        "log2fc_tdpkd_vs_ctrl": -0.9514,
+        "welch_p": 1.148e-06
+      }
+    }
+  },
+  "scialo_pxd058981_shsy5y": {
+    "EHMT1": {
+      "n_neg": 3,
+      "n_kd": 2,
+      "n_atto": 3,
+      "log2fc_kd_vs_neg": -0.4449,
+      "welch_p_kd_vs_neg": 0.03699,
+      "log2fc_atto_vs_neg": -0.0547,
+      "welch_p_atto_vs_neg": 0.6643
+    },
+    "RPTOR": {
+      "n_neg": 3,
+      "n_kd": 2,
+      "n_atto": 3,
+      "log2fc_kd_vs_neg": -0.2433,
+      "welch_p_kd_vs_neg": 0.01161,
+      "log2fc_atto_vs_neg": -0.1231,
+      "welch_p_atto_vs_neg": 0.5381
+    },
+    "STMN2": {
+      "n_neg": 3,
+      "n_kd": 2,
+      "n_atto": 3,
+      "log2fc_kd_vs_neg": -2.7708,
+      "welch_p_kd_vs_neg": 0.02554,
+      "log2fc_atto_vs_neg": -0.5611,
+      "welch_p_atto_vs_neg": 0.04579
+    },
+    "TARDBP": {
+      "n_neg": 3,
+      "n_kd": 2,
+      "n_atto": 3,
+      "log2fc_kd_vs_neg": -2.0119,
+      "welch_p_kd_vs_neg": 0.0008957,
+      "log2fc_atto_vs_neg": -0.261,
+      "welch_p_atto_vs_neg": 0.2174
+    }
+  },
+  "nuccyto_pxd063188": {
+    "cytoplasmic_TDP_C_vs_NES_C": {
+      "TARDBP": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": 3.098,
+        "welch_p": 1.94e-07
+      },
+      "STMN2": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": 0.1245,
+        "welch_p": 0.1496
+      },
+      "RPTOR": {
+        "n_nes": 4,
+        "n_tdp": 3,
+        "log2fc_tdp_vs_nes": -0.2069,
+        "welch_p": 0.1094
+      },
+      "EHMT1": null
+    },
+    "nuclear_TDP_N_vs_NES_N": {
+      "TARDBP": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": 1.55,
+        "welch_p": 8.315e-07
+      },
+      "STMN2": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": -0.3449,
+        "welch_p": 0.02824
+      },
+      "RPTOR": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": -0.3048,
+        "welch_p": 0.1811
+      },
+      "EHMT1": {
+        "n_nes": 4,
+        "n_tdp": 4,
+        "log2fc_tdp_vs_nes": 0.8034,
+        "welch_p": 4.715e-06
+      }
+    }
+  },
+  "yadav_spinal_controls_and_aliases": {
+    "n_motor_neurons": 1331,
+    "n_oligodendrocytes": 30907,
+    "genes": {
+      "MOBP": {
+        "mn_cpm": 170.31,
+        "non_neuronal_cpm": 770.4,
+        "oligo_cpm": 1221.67,
+        "oligo_enrichment": 19.18
+      },
+      "CLDN11": {
+        "mn_cpm": 0.0,
+        "non_neuronal_cpm": 0.07,
+        "oligo_cpm": 0.09,
+        "oligo_enrichment": 3.16
+      },
+      "TMEM173": {
+        "mn_cpm": 2.91,
+        "non_neuronal_cpm": 7.91,
+        "oligo_cpm": 1.01,
+        "oligo_enrichment": 0.07
+      },
+      "GRM3": {
+        "mn_cpm": 98.41,
+        "non_neuronal_cpm": 367.97,
+        "oligo_cpm": 581.79,
+        "oligo_enrichment": 9.83
+      },
+      "MNX1": {
+        "mn_cpm": 40.67,
+        "non_neuronal_cpm": 0.93,
+        "oligo_cpm": 0.84,
+        "oligo_enrichment": 0.47
+      },
+      "SLC25A51": {
+        "mn_cpm": 0.0,
+        "non_neuronal_cpm": 0.0,
+        "oligo_cpm": 0.0,
+        "oligo_enrichment": 0.0
+      },
+      "CHAT": {
+        "mn_cpm": 6.17,
+        "non_neuronal_cpm": 0.32,
+        "oligo_cpm": 0.34,
+        "oligo_enrichment": 0.43
+      },
+      "UNC13C": {
+        "mn_cpm": 120.56,
+        "non_neuronal_cpm": 22.33,
+        "oligo_cpm": 7.76,
+        "oligo_enrichment": 0.06
+      },
+      "MBP": {
+        "mn_cpm": 503.31,
+        "non_neuronal_cpm": 2389.28,
+        "oligo_cpm": 3699.86,
+        "oligo_enrichment": 11.95
+      }
+    }
+  },
+  "bye2025_screen_audit": {
+    "n_total_compounds": 107,
+    "riluzole_positive_control": {
+      "mean_paired_dmso_days": 3.9591,
+      "q_bh_107_ttest_2s": 1.324e-10
+    },
+    "matched_hdac_pikfyve_art_drugs": [
+      {
+        "drug": "Apilimod",
+        "mean_paired_dmso_days": 1.8367,
+        "q_bh_107_ttest_2s": 0.01732
+      },
+      {
+        "drug": "Valproic acid",
+        "mean_paired_dmso_days": 0.3125,
+        "q_bh_107_ttest_2s": 0.4847
+      },
+      {
+        "drug": "Abacavir",
+        "mean_paired_dmso_days": 0.1805,
+        "q_bh_107_ttest_2s": 0.7428
+      },
+      {
+        "drug": "Lamivudine",
+        "mean_paired_dmso_days": -0.3508,
+        "q_bh_107_ttest_2s": 0.4403
+      }
+    ]
+  },
+  "citations_lock_audit": {
+    "schema_version": "2.19.2",
+    "n_pmids": 1300,
+    "n_dois": 1195,
+    "n_ncts": 314,
+    "piepers_2009_pmid_19743466": {
+      "pmid": "19743466",
+      "title": "Randomized sequential trial of valproic acid in amyotrophic lateral sclerosis.",
+      "first_author": "Piepers S",
+      "journal": "Ann Neurol",
+      "year": 2009,
+      "pubdate": "2009 Aug",
+      "doi": "10.1002/ana.21620",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2192"
+    },
+    "nct00136110_locked": {
+      "brief_title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis",
+      "completion_date": "2007-02",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 165,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_update_post_date": "2007-05-01",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled Sequential Clinical Trial of Sodium Valproate in ALS",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "",
+      "primary_completion_date_type": "",
+      "sponsor": "UMC Utrecht",
+      "status": "COMPLETED",
+      "title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis"
+    },
+    "figshare_29628653_locked": {
+      "doi": "10.6084/m9.figshare.29628653.v1",
+      "title": "Single-Nucleus Multiome Analysis in Amyotrophic Lateral Sclerosis Reveals Pronounced Changes in Spinal Motor Neurons and Glutamate Overactivation",
+      "first_author": "Takeuchi E",
+      "journal": "Figshare (companion dataset; license=null, non-redistributable)",
+      "year": 2025,
+      "type": "dataset",
+      "verified_via": "figshare_v2_v2192"
+    },
+    "unlocked_errata_count": 0
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Strange 2026 blood-stage gelsolin (GSN) and CRTAC1 are non-significant in NEALS longitudinal CSF (n=14, 52 visits: GSN slope=0.0173, permutation p=0.3478; CRTAC1 slope=-0.0371, permutation p=0.05097) while synaptic NPTX2 (-0.2673, permutation p=0.0009995) and VGF (-0.1081, permutation p=0.002999) decline; NEFL and CHIT1 are also longitudinally flat in NEALS (n=14 finite-N MDE ceiling). In Scialo SH-SY5Y canonical PG.MaxLFQ proteomics, small-N TDP-43 KD (n=2 vs 3, exact permutation floor p_min=0.10) shows modest dips for RPTOR (log2FC=-0.2433, Welch p=0.01161) and EHMT1 (log2FC=-0.4449, Welch p=0.03699), whereas seeded TDP-43 fibril (atto, n=3 vs 3) is null for both RPTOR (log2FC=-0.1231, p=0.5381) and EHMT1 (log2FC=-0.0547, p=0.6643), and NucCyto PXD063188 is null for RPTOR (Nuc p=0.1811, Cyto p=0.1094) and opposite-sign nuclear for EHMT1 (log2FC=0.8034, p=4.715e-06).",
+      "Piepers et al. 2009 Ann Neurol sequential RCT (PMID:19743466, NCT00136110; 165 CT.gov enrolled / n=163 analyzed, 1,500 mg/day valproic acid) showed clinical futility on survival (12-mo 0.72+/-0.06 VPA vs 0.88+/-0.04 placebo; 16-mo 0.59+/-0.07 vs 0.68+/-0.08) and ALSFRS-R, contradicting presymptomatic-only Drosophila G4C2-36R VPA rescue in Smeele 2026."
+    ],
+    "opposite_or_companion_arms": [
+      "Opposite-sign biofluid compartment discordance: Strange 2026 circulating plasma gelsolin declines across blood stage (muscle-derived pGSN consumption/atrophy), whereas unpooled Oxford CSF DIA (Dellar 2025, n=29 ALS vs 39 ordinary mutation-negative CH_NEG) shows elevated CSF GSN (+0.1149, p=0.0175; locally synthesized by choroid plexus/oligodendrocytes). Similarly, GRM3 drops in cortical TDP-43-low M1 neurons (Ruf -1.5401, p=7.42e-6) but rises in Takeuchi spinal MNs (sc_MN_1 +0.294, p=0.0128).",
+      "Liu 2026 (PMID:41809005) split chemistry across species: human co-cultures used undisclosed-structure SS-1386 (10 uM, 1 donor/mutation) while mouse in vivo dosing used TDI-6570 (150 mg/kg, null in SOD1-G93A, Q331K obesity confounds rotarod); synthetic i.i.d. shared-reference null (C-B) vs (B-A) reproduces r=-0.4961 and dual p<0.05 r=-0.9395 vs independent r=0.0158."
+    ],
+    "unmeasured_denominators": [
+      "Lindamood 2026 (mouse CAD KO + human MDA-MB-231 iKO; 0 human neurons, 0 TDP-43) never tested whether SN-011 STING blockade rescues or worsens viability/aggregation alongside blunted UPR/ATF4 (prospective polarity correction on UPD-2026-12-19-05 to unproven/untested). Liu 2026 STING-independent CTSD clearance was never tested in STING1-/- or HAQ/HAQ iMGLs; Chang & Dubnau 2026 tested cis-genetic HERV-K PBS deletion without pharmacological NRTIs; Martin-Linares 2026 CLDN11 has 0 ALS cases and 0 endogenous protein validation; Zhang 2024 K82Ac identified 0 KAT/KDAC enzyme."
+    ],
+    "status_downgrades": [
+      "All 62 portfolio hypotheses stay unchanged (0 admissions, 0 tier/verdict shifts, 0 frozen-CSV diffs); all 7 therapeutic targets (SLC25A51 0/3, NUDT9 0/3, RPTOR 1/3, EHMT1 1/3, UNC13C 2/3, GRM3 2/3, TDP-43 K82 acetylation 2/3 admission criteria) and 3 candidate biomarkers (CLDN11 1/3, c-circRNA 4-panel 2/3, GSN/CRTAC1 blood-stage 2/3 criteria) remain off-portfolio exploratory watches."
+    ],
+    "confounding_notes": [
+      "Yadav GSE190442 shows 0-count SLC25A51 and 18-UMI CLDN11 reference-annotation discrepancies (contrasted with Takeuchi sc_Oligo_1 CLDN11 baseMean=2,172.09; STING1 resolves via legacy symbol TMEM173). Aybar-Torres & Jin 2026 AFR 0/801 HAQ/HAQ has neutral HWE P=0.9488 (expected 0.0526), and 1 off-indication pneumococcal vaccine study plus 3 oncology STING-agonist trials are excluded. Zero raw non-commercial or unspecified-license Figshare 29628653 files are redistributed."
+    ]
+  }
+}

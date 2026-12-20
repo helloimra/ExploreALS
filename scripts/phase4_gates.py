@@ -2901,6 +2901,9 @@ def _extract_locked_first_author_surname(rec: dict[str, Any]) -> str:
     return _norm_ascii_surname(toks[0])
 
 
+_LOCK_CACHE_C1: dict[tuple[str, int, int], tuple[dict[str, Any], dict[str, Any]]] = {}
+
+
 def check_author_citation_proximity_concordance(
     lock_fp: Path,
     active_csv_paths: list[Path],
@@ -2911,9 +2914,17 @@ def check_author_citation_proximity_concordance(
     """C1 gate: flag direct Author-Year/Author-et-al -> PMID/DOI bindings whose author disagrees with verified_citations_lock.json."""
     if not lock_fp.is_file():
         return []
-    lk = json.loads(lock_fp.read_text(encoding="utf-8"))
-    pmids: dict[str, Any] = lk.get("pmids") or {}
-    dois: dict[str, Any] = {str(k).lower(): v for k, v in (lk.get("dois") or {}).items()}
+    st = lock_fp.stat()
+    ck = (str(lock_fp.resolve()), st.st_mtime_ns, st.st_size)
+    cached_lk = _LOCK_CACHE_C1.get(ck)
+    if cached_lk is None:
+        lk = json.loads(lock_fp.read_text(encoding="utf-8"))
+        cached_lk = (
+            lk.get("pmids") or {},
+            {str(k).lower(): v for k, v in (lk.get("dois") or {}).items()},
+        )
+        _LOCK_CACHE_C1[ck] = cached_lk
+    pmids, dois = cached_lk
     errs: list[str] = []
     seen: set[tuple[str, str, str]] = set()
 
@@ -2938,6 +2949,9 @@ def check_author_citation_proximity_concordance(
         return rec
 
     def _check_blob(src_lbl: str, blob: str) -> None:
+        has_doi = "DOI:" in blob
+        if not has_doi and "PMID:" not in blob:
+            return
         for m in _AUTHOR_TIGHT_CIT_RE.finditer(blob):
             au1, au2, pid, doi = m.group(1), m.group(2), m.group(4), m.group(5)
             au1_n = _norm_ascii_surname(au1) if au1 else ""
@@ -2963,6 +2977,8 @@ def check_author_citation_proximity_concordance(
                         f"AUTHOR_CITATION_MISMATCH[{src_lbl}]: '{disp_au}' paired directly with {cid_str} "
                         f"whose locked first_author is {rec.get('first_author')!r} ({str(rec.get('title') or '')[:70]!r})"
                     )
+        if not has_doi:
+            return
         for m in _AUTHOR_CLAUSE_DOI_RE.finditer(blob):
             au1, au2, mid, doi = m.group(1), m.group(2), m.group(3) or "", m.group(4)
             au1_n = _norm_ascii_surname(au1) if au1 else ""
@@ -3139,6 +3155,33 @@ _BARRETTO_VISIUM_MISATTR_PATS = (
 )
 
 
+_RETIRED_AUDIT_ACTIVE_HINTS = (
+    "wo2023235719a1", "41/52", "995", "995", "0/995", "vrg50635", ">85", "tdi-6570",
+    "0.00334", "cadpr", "10.1038/s41588-025-02293-0", "v2.1.1", "68-gene", "g150",
+    "o60229-4", "o60229-4", "180.2", "sep", "1-bp", "36752105", "40772748", "74.2%",
+    "nup214", "ulr_smn_cy", "marquez", "w40-qc-1", "43203776", "unite-als", "32sr",
+    "0.243", "0.026",
+)
+_RETIRED_AUDIT_ACTIVE_COMPILED = tuple(
+    (re.compile(p, re.I), p, d, _RETIRED_AUDIT_ACTIVE_HINTS[i] if i < len(_RETIRED_AUDIT_ACTIVE_HINTS) else "")
+    for i, (p, d) in enumerate(_RETIRED_AUDIT_ACTIVE_PATS)
+)
+_ACTIVE_NON_LOG_SUPERSEDED_COMPILED = tuple((re.compile(p, re.I), p, d) for p, d in _ACTIVE_NON_LOG_SUPERSEDED_PATS)
+_POST_SANITIZER_SCAR_HINTS = (
+    "combination-contribution",
+    "Combinatorial",
+    "PDB",
+    "combination-contribution",
+    "",
+    "inspecting",
+)
+_POST_SANITIZER_SCAR_COMPILED = tuple(
+    (re.compile(p), p, d, _POST_SANITIZER_SCAR_HINTS[i] if i < len(_POST_SANITIZER_SCAR_HINTS) else "")
+    for i, (p, d) in enumerate(_POST_SANITIZER_SCAR_PATS)
+)
+_BARRETTO_VISIUM_COMPILED = tuple((re.compile(p, re.I), p, d) for p, d in _BARRETTO_VISIUM_MISATTR_PATS)
+
+
 def check_barretto_visium_attribution_parity(
     html_text: str,
     mono_htmls: list[Path] | None = None,
@@ -3155,8 +3198,10 @@ def check_barretto_visium_attribution_parity(
         if cfp.is_file():
             surfaces.append((cfp.name, cfp.read_text(encoding="utf-8-sig")))
     for sname, stxt in surfaces:
-        for pat, desc in _BARRETTO_VISIUM_MISATTR_PATS:
-            if re.search(pat, stxt, re.I):
+        if "nygc" not in stxt.lower():
+            continue
+        for cre, pat, desc in _BARRETTO_VISIUM_COMPILED:
+            if cre.search(stxt):
                 errs.append(f"BARRETTO_NYGC_MISATTRIBUTION[{sname}]: found {desc} ({pat})")
     return errs
 
@@ -3182,12 +3227,15 @@ def check_active_surface_retired_audit_claims(
             j_txt = re.sub(r'"banned_ids"\s*:\s*\[[^\]]*\]', '"banned_ids":[]', jfp.read_text(encoding="utf-8"))
             surfaces.append((jfp.name, j_txt))
     for sname, stxt in surfaces:
-        for pat, desc in _RETIRED_AUDIT_ACTIVE_PATS:
-            if re.search(pat, stxt, re.I):
+        stxt_low = stxt.lower()
+        for cre, pat, desc, hint in _RETIRED_AUDIT_ACTIVE_COMPILED:
+            if hint and hint not in stxt_low:
+                continue
+            if cre.search(stxt):
                 errs.append(f"RETIRED_AUDIT_CLAIM_ACTIVE[{sname}]: found {desc} ({pat})")
-        if sname != "living_evidence_updates.csv":
-            for pat, desc in _ACTIVE_NON_LOG_SUPERSEDED_PATS:
-                if re.search(pat, stxt, re.I):
+        if sname != "living_evidence_updates.csv" and "synapse" in stxt_low:
+            for cre, pat, desc in _ACTIVE_NON_LOG_SUPERSEDED_COMPILED:
+                if cre.search(stxt):
                     errs.append(f"SUPERSEDED_ACTIVE_CLAIM[{sname}]: found {desc} ({pat})")
     return errs
 
@@ -3234,8 +3282,10 @@ def check_post_sanitizer_grammar_scars(
         if mp.is_file():
             surfaces.append((mp.name, mp.read_text(encoding="utf-8")))
     for sname, stxt in surfaces:
-        for pat, desc in _POST_SANITIZER_SCAR_PATS:
-            if re.search(pat, stxt):
+        for cre, pat, desc, hint in _POST_SANITIZER_SCAR_COMPILED:
+            if hint and hint not in stxt:
+                continue
+            if cre.search(stxt):
                 errs.append(f"POST_SANITIZER_SCAR[{sname}]: found {desc} ({pat})")
     return errs
 

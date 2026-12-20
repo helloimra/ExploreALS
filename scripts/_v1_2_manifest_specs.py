@@ -213,7 +213,19 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "TIER_A_OPEN_REDISTRIBUTABLE",
         "https://files.rcsb.org/download/{6M22,6M23,7D14,7D8Z,7D90,7S1X,7VR8,7XR4,7XR6,8CTC,8CV2,8CV3,9JVV,9JVW,9JVX,9RNJ}.cif.gz",
         "CC0 1.0 Public Domain",
-        "Experimental 16-structure cryo-EM reference panel for human EAAT2/SLC1A2 (7VR8, 7XR4, 7XR6, 9JVV, 9JVW, 9JVX) and paralog EAAT3/SLC1A1 (8CTC, 8CV2, 8CV3), paired with human KCC2/SLC12A5 (6M22, 6M23, 7D14, 7D8Z, 7D90, 9RNJ) and comparator NKCC1/SLC12A2 (7S1X)",
+        "Experimental 16-structure cryo-EM reference panel for human EAAT2/SLC1A2 (7VR8, 7XR4, 7XR6, 9JVV, 9JVW, 9JVX) and paralog EAAT3/SLC1A1 (8CTC, 8CV2, 8CV3), paired with human KCC2/SLC12A5 (6M23, 7D8Z, 9RNJ), human KCC3/SLC12A6 paralog comparators (6M22, 7D90), mouse Kcc2/Slc12a5 ortholog comparator (7D14), and human NKCC1/SLC12A2 comparator (7S1X)",
+    ),
+    "DS_ZENODO_18931240_ZFHX3": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://zenodo.org/records/18931240/files/ZFHX3_Genotypes_Motif_Comp_MinE_ALS_Controls_2026-04-08.csv?download=1 ; https://zenodo.org/records/18931240/files/ZFHX3_Genotypes_Motif_Comp_Australian_ALS_2026-03-09.csv?download=1",
+        "CC BY-NC 4.0 (Direct HTTPS Fetch; non-commercial research use only, never redistributed)",
+        "Zussa et al. 2026 Zenodo ZFHX3 GGC repeat genotypes and motif composition across 7,552 unique samples (Project MinE 4,983 ALS vs 1,767 Controls plus Australian ALS 802 cases / 0 controls; 0/5,785 ALS carriers >=42 repeats; 100% country/phenotype motif separation quarantined; DOI:10.5281/zenodo.18931240)",
+    ),
+    "DS_SHIBATA2026_SETD5_ESM": (
+        "TIER_B_PUBLISHER_HTTPS_FETCH",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-026-11466-4/MediaObjects/42003_2026_11466_MOESM3_ESM.xlsx",
+        "CC BY-NC-ND 4.0 (Direct HTTPS Fetch; non-commercial research use only, never redistributed)",
+        "Shibata et al. 2026 Communications Biology SETD5 97-nt cryptic-exon source-data workbook (42 numeric sheets / 43 tabs including Caption; 17/17 author p-values reproduced; DOI:10.1038/s42003-026-11466-4)",
     ),
 }
 
@@ -223,7 +235,7 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "cluster_name": "NYGC ALS Consortium Postmortem Brain & Spinal Cord Pool",
         "datasets_involved": "DS001_COUNTS;DS001_META;DS001_FLAGSHIP;DS001_ONEILL;DS001_TAM;DS_CRYPTIC:Ma2022;DS_BRYCE_APA;DS_NYGC_9REG_QTL;DS_GSE315972_ISOSEQ;DS_GSE116622_CONLON;DS_PMID41986690_ZHOU_SOMATIC;DS_GSE313918_PETRESCU;EXT:GSE308462_NYGC_CSF_CNS",
         "overlap_mechanism": "SHARED_POSTMORTEM_DONOR_BIOBANK_AND_MULTI_REGION_SAMPLING",
-        "donor_accounting_and_anti_pseudoreplication_rule": "1,659 RNA-seq libraries in GSE153960 span 5 CNS regions (Motor, Frontal, Cervical, Lumbar, Thoracic) from shared NYGC donors: all regressions fit strictly WITHIN each CNS region with 1 row per unique ExternalSubjectId (assert_unique_donors) and exclude_pure_ftd=True for motor-ALS subtype rates. Tam 2019 (GSE124439), Humphrey 2023, O'Neill 2025 subtypes, Ma 2022 cryptic validation, Bryce-Smith 2025 NYGC ALE counts, NYGC 9-Region QTL slices (Zenodo 2026), BA46 Iso-Seq (GSE315972, 8 NYGC donors, 5 overlapping GSE313918), Conlon 2018 cerebellum splicing (GSE116622, 77 NYGC libraries, unpooled pure Control n=6), Zhou 2026 Table 9/10 RNA (PMID:41986690, paired with 13-biobank MIP somatic cohort), Petrescu 2026 spatial Visium (GSE313918, 19 NYGC donors including 13 also in Edinburgh), GSE308462 (182/232 duplicate NYGC CNS libraries plus 28 CSF libraries closed on 3,082x depth ceiling), and Barretto GSE330130 lumbar spinal multiome (verbatim shared donor NEUDM397JGD, PMI=6.0 h) draw from overlapping NYGC biobank donors and must be deduplicated rather than treated as independent participant replications.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "1,659 RNA-seq libraries in GSE153960 span 5 CNS regions (Motor, Frontal, Cervical, Lumbar, Thoracic) from shared NYGC donors: all regressions fit strictly WITHIN each CNS region with 1 row per unique ExternalSubjectId (assert_unique_donors) and exclude_pure_ftd=True for motor-ALS subtype rates. Tam 2019 (GSE124439), Humphrey 2023, O'Neill 2025 subtypes, Ma 2022 cryptic validation, Bryce-Smith 2025 NYGC ALE counts, NYGC 9-Region QTL slices (Zenodo 2026), BA46 Iso-Seq (GSE315972, 8 NYGC donors, 5 overlapping GSE313918), Conlon 2018 cerebellum splicing (GSE116622, 77 NYGC libraries, unpooled pure Control n=6), Zhou 2026 Table 9/10 RNA (PMID:41986690, paired with 13-biobank MIP somatic cohort), Petrescu 2026 spatial Visium (GSE313918, 19 NYGC donors including 13 also in Edinburgh), GSE308462 (182/232 duplicate NYGC CNS libraries plus 28 CSF libraries closed on 3,082x depth ceiling), and Barretto GSE330130 lumbar spinal multiome (verbatim shared donor NEUDM397JGD, PMI=6.0 h) draw from overlapping NYGC biobank donors and must be deduplicated rather than treated as independent participant replications. Secondary NYGC reanalyses in Dattilo 2026 (1,863 samples), Talukder & Kaplan 2026 (1,254 cervical sQTLs), Saravanan 2026 (468 donors), and Zhao & Belzil 2026 (2,235 samples / 609 donors) contribute zero independent human postmortem donors beyond NYGC.",
         "canonical_model_formula": "HC3 OLS per region: log2(CPM+1) ~ group + RIN + platform + sex + age + gc_z + prop_neuron + prop_glia",
     },
     {
@@ -231,7 +243,7 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "cluster_name": "MIT / Pineda Primary Motor (BA4) & Prefrontal (BA9) snRNA-seq Cohort",
         "datasets_involved": "DS003_PB;DS003_SUPP;EXT:Liao2026_PMC13660197_PinedaCortex",
         "overlap_mechanism": "SHARED_DONORS_ACROSS_BA4_BA9_REGIONS_AND_REANALYZED_SUPPLEMENTS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Single nuclei are collapsed to donor-by-lineage pseudobulk prior to regression (never cell-level pseudoreplication); BA4 and BA9 libraries share MIT donors and are analyzed separately per region, while Pineda mmc2 and Liao 2026 (PMID:42864685, PMC13660197) cortical endothelial reanalysis of syn51105515 draw on the same MIT/Pineda cortex donors and are never double-counted against Pineda 2024.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Single nuclei are collapsed to donor-by-lineage pseudobulk prior to regression (never cell-level pseudoreplication); BA4 and BA9 libraries share MIT donors and are analyzed separately per region, while Pineda mmc2 and Liao 2026 (PMID:42864685, PMC13660197) cortical endothelial reanalysis of syn51105515 draw on the same MIT/Pineda cortex donors and are never double-counted against Pineda 2024. van Dijk & Kenna 2026 (DOI:10.64898/2026.08.07.743523, preprint) also reanalyzes syn51105515 alongside Li, Gittings, and Bonsall (PRJNA1468995) and receives zero independent donor credit for MIT/Pineda cortex.",
         "canonical_model_formula": "Donor-pseudobulk OLS per lineage/region: log2(CPM+1) ~ diagnosis + sex + pmi + donor_gc_tilt_z (Holm / BH-FDR protein-coding)",
     },
     {
@@ -269,9 +281,9 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     {
         "overlap_group_id": "OVL_ANSWERALS_IPSC",
         "cluster_name": "Patient iPSC-MN Screen & Multi-Omic Biobanks (ID-MND Bye 2025 & Answer ALS)",
-        "datasets_involved": "DS005_BYE;DS_CONS2026:Tsitkov_AALS594;EXT:GSE255606_Lall2025_OrganChip",
+        "datasets_involved": "DS005_BYE;DS_CONS2026:Tsitkov_AALS594;EXT:GSE255606_Lall2025_OrganChip;EXT:Strange2026_AnswerALS_SomaScan",
         "overlap_mechanism": "SHARED_IDMND_DONOR_IPSC_LINES_AND_ANSWERALS_SUPER_SERIES_SUBCOHORTS",
-        "donor_accounting_and_anti_pseudoreplication_rule": "In the Australian ID-MND study (Bye 2025, DS005_BYE), all 107 compounds are screened at 2.5 uM across the same 15-16 sALS patient iPSC-MN lines (paired within-donor Drug minus DMSO difference + exact Wilcoxon + leave-one-donor-out sensitivity + 107-drug BH-FDR), whereas Bye Table 6 LeafCutter splicing compares 65 sALS vs 12 Control unpaired Day-49 ID-MND lines (N=77, sex-adjusted LRT); the US Answer ALS multi-omic repository profiled in Tsitkov 2026 (N=594) and the GSE255606 SuperSeries (Lall 2025 PMID:40562033: GSE255602 bulk + GSE255605 snRNA across 16 unique Answer ALS / Cedars-Sinai Male iPSC lines) are linked so bulk and snRNA organ-chip subseries are never double-counted as independent donor cohorts.",
+        "donor_accounting_and_anti_pseudoreplication_rule": "In the Australian ID-MND study (Bye 2025, DS005_BYE), all 107 compounds are screened at 2.5 uM across the same 15-16 sALS patient iPSC-MN lines (paired within-donor Drug minus DMSO difference + exact Wilcoxon + leave-one-donor-out sensitivity + 107-drug BH-FDR), whereas Bye Table 6 LeafCutter splicing compares 65 sALS vs 12 Control unpaired Day-49 ID-MND lines (N=77, sex-adjusted LRT); the US Answer ALS multi-omic repository profiled in Tsitkov 2026 (N=594) and the GSE255606 SuperSeries (Lall 2025 PMID:40562033: GSE255602 bulk + GSE255605 snRNA across 16 unique Answer ALS / Cedars-Sinai Male iPSC lines) are linked so bulk and snRNA organ-chip subseries are never double-counted as independent donor cohorts. Strange 2026 AnswerALS SomaScan plasma subcohort (n=129 deceased / 431 draws) also draws from Answer ALS participants.",
         "canonical_model_formula": "Paired 1-sample t & exact Wilcoxon on within-donor (Drug - DMSO) survival days (n=15-16 ID-MND lines, BH-FDR m=107)",
     },
     {
@@ -348,10 +360,10 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
     },
     {
         "overlap_group_id": "OVL_OXFORD_AMBROSIA_UK_CSF",
-        "cluster_name": "UK AMBRoSIA & Oxford CSF Proteomics Pool (Sheffield PXD053927 & Oxford PXD044274 / PXD051859)",
-        "datasets_involved": "EXT:Pham2025_PXD053927_Sheffield_AMBRoSIA;EXT:Dellar2024_PXD044274_Oxford;EXT:Dellar2025_PXD051859_Oxford",
-        "overlap_mechanism": "SHARED_UK_AMBROSIA_AND_OXFORD_CLINICAL_CSF_NETWORK",
-        "donor_accounting_and_anti_pseudoreplication_rule": "Sheffield NRF2 Biomarkers / MND Association AMBRoSIA longitudinal Agilent Human-14 depleted CSF proteomics (Pham 2025 PMID:40624572 [Letter], PXD053927, Visit 1 n=24 ALS vs 20 HC; 4-month attrition 37.5% ALS [24 to 15] and 45.0% HC [20 to 11] in published Letter text vs 40.0% HC [20 to 12] in the raw proteomics matrix) and Oxford DIA CSF cohorts (Dellar 2024 PMID:38087504, PXD044274, n=63 unique donors: 40 ALS, 15 HC, 8 mimics, 8 QC runs excluded; Dellar 2025 PMID:39548852, PXD051859, n=29 ALS vs 39 ordinary mutation-negative controls + 48 asymptomatic C9orf72 carriers) draw from the overlapping UK AMBRoSIA / Oxford clinical CSF network and count as one UK biobank cluster (not three independent national cohorts), unpooling ordinary mutation-negative controls from asymptomatic C9orf72 carriers in PXD051859.",
+        "cluster_name": "UK AMBRoSIA & Oxford Biofluid Proteomics Pool (Sheffield PXD053927, Oxford CSF PXD044274/PXD051859 & Oxford Serum Olink)",
+        "datasets_involved": "EXT:Pham2025_PXD053927_Sheffield_AMBRoSIA;EXT:Dellar2024_PXD044274_Oxford;EXT:Dellar2025_PXD051859_Oxford;EXT:Klimovski2026_Oxford_Serum_Olink;EXT:Strange2026_Sheffield_Oxford_OlinkHT",
+        "overlap_mechanism": "SHARED_UK_AMBROSIA_AND_OXFORD_CLINICAL_BIOFLUID_NETWORK",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Sheffield NRF2 Biomarkers / MND Association AMBRoSIA longitudinal Agilent Human-14 depleted CSF proteomics (Pham 2025 PMID:40624572 [Letter], PXD053927, Visit 1 n=24 ALS vs 20 HC; 4-month attrition 37.5% ALS [24 to 15] and 45.0% HC [20 to 11] in published Letter text vs 40.0% HC [20 to 12] in the raw proteomics matrix), Oxford DIA CSF cohorts (Dellar 2024 PMID:38087504, PXD044274, n=63 unique donors: 40 ALS, 15 HC, 8 mimics, 8 QC runs excluded; Dellar 2025 PMID:39548852, PXD051859, n=29 ALS vs 39 ordinary mutation-negative controls + 48 asymptomatic C9orf72 carriers), and Klimovski 2026 Oxford serum Olink Explore HT survival cohort (DOI:10.64898/2026.07.20.26354798, n=380 ALS serum; cross-matrix serum vs CSF) draw from the overlapping UK AMBRoSIA / Oxford clinical biofluid network and count as one UK clinical center cluster rather than independent national cohorts, unpooling ordinary mutation-negative controls from asymptomatic C9orf72 carriers in PXD051859. Strange 2026 Sheffield AMBRoSIA Olink HT (DOI:10.64898/2026.11.18.26368465, n=94 ALS) and Oxford Olink HT (n=381, including 106 Oxford-site AMBRoSIA; duplicating Klimovski 2026 n=380 Oxford and Tel Aviv n=349/350, yielding 0 independent survival credit) belong to this same UK AMBRoSIA/Oxford biofluid network.",
         "canonical_model_formula": "Donor-level HC3 OLS / Welch t within UK cluster with unpooled ordinary mutation-negative controls (n=39), Human-14 depletion exclusions (C3/IGHM), and cytosolic-lysis sensitivity",
     },
     {
@@ -369,5 +381,37 @@ COHORT_OVERLAP_CLUSTERS: list[dict[str, str]] = [
         "overlap_mechanism": "SHARED_POSTMORTEM_CERVICAL_SPINAL_DONORS_REANALYZED_ACROSS_PUBLICATIONS",
         "donor_accounting_and_anti_pseudoreplication_rule": "Zelic et al. 2025 cervical spinal cord snRNA-seq (GSE287257, PMID:40132594, n=8 ALS vs 4 Ctrl NIH donors; exact permutation floor p_min=0.00202, MDE80=2.0593 SD) and the spinal endothelial reanalysis in Liao et al. 2026 (PMID:42864685, PMC13660197) analyze the exact same 12 NIH donors and must never be counted as two independent spinal cohorts.",
         "canonical_model_formula": "Donor-pseudobulk Welch t, exact permutation, and sex-adjusted HC3 OLS (n=8 ALS vs 4 Ctrl unique NIH donors; never cell-level FindMarkers pseudoreplication)",
+    },
+    {
+        "overlap_group_id": "OVL_PROJECT_MINE_WGS_EXOME",
+        "cluster_name": "Project MinE & International ALS WGS / Exome Genetics Pool (Zussa 2026, Hop 2026 & van Rheenen 2021)",
+        "datasets_involved": "DS_ZENODO_18931240_ZFHX3;EXT:Hop2026_PMID41917433;EXT:vanRheenen2021_PMID34873335",
+        "overlap_mechanism": "SHARED_PROJECT_MINE_WGS_AND_GWAS_PARTICIPANTS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Zussa et al. 2026 Zenodo 18931240 ZFHX3 GGC repeat genotypes (Project MinE 4,983 ALS vs 1,767 Controls, separated strictly from Australian ALS 802 cases / 0 controls; 7,552 unique IDs, 0 overlap between tables), Hop et al. 2026 rare-variant exome/WGS burden (PMID:41917433, 13,138 ALS vs 69,775 controls), and van Rheenen et al. 2021 ALS GWAS (PMID:34873335) draw heavily from the same Project MinE whole-genome sequencing consortium and must never be double-counted as independent genetic cohorts; Hop 2026 short-read exome calling is STR-blind for GC-rich repeats such as ZFHX3 GGC.",
+        "canonical_model_formula": "Cohort-stratified exact Fisher + Holm-Bonferroni & exact-Fisher Monte Carlo MDE80 within Project MinE (4,983 vs 1,767); zero pooled Aus-vs-MinE contrasts",
+    },
+    {
+        "overlap_group_id": "OVL_UKB_OLINK_PLASMA",
+        "cluster_name": "UK Biobank Pharma Proteomics Project (UKB-PPP) EDTA Plasma Olink Pool",
+        "datasets_involved": "EXT:Pan2026_PMID42698373_UKB_Olink;EXT:Chia2025_PMID40830661_UKB_Olink;EXT:Klimovski2026_UKB_EDTA_Plasma_Olink",
+        "overlap_mechanism": "SHARED_UK_BIOBANK_PPP_OLINK_EDTA_PLASMA_INCIDENT_MND_COHORT",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Pan et al. 2026 UKB-PPP pre-diagnostic plasma proteomics (PMID:42698373), Chia et al. 2025 UKB-PPP plasma ALS proteomic signatures (PMID:40830661), and Klimovski et al. 2026 pre-diagnostic UKB MND sub-cohort (DOI:10.64898/2026.07.20.26354798, n=259 pre-diagnostic MND vs 4,567 controls, EDTA plasma Olink) draw from the exact same UK Biobank Pharma Proteomics Project (~53,000 participants) and count as one correlated UKB-PPP plasma cluster rather than three independent replications; Gao et al. 2025 (PMID:40682810) analyzes UK Biobank whole-genome sequencing (490,331 participants) rather than Olink plasma proteomics and is tracked separately.",
+        "canonical_model_formula": "Pre-diagnostic UKB-PPP EDTA-plasma Olink incidence & survival cross-checks treated as one correlated biobank cluster",
+    },
+    {
+        "overlap_group_id": "OVL_UCSF_ALLFTD_CSF",
+        "cluster_name": "UCSF / ALLFTD & ARTFL-LEFFTDS Multi-Platform CSF Proteomics Pool (NCT04363684, Saloner 2026 & Oh 2023)",
+        "datasets_involved": "DS046_OH_XML;EXT:Saloner2026_ALLFTD_UCSF_CSF;EXT:NCT04363684_ALLFTD",
+        "overlap_mechanism": "SHARED_UCSF_MAC_AND_ALLFTD_ARTFL_CSF_BIOREPOSITORY",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Saloner et al. 2026 ALLFTD/UCSF Memory and Aging Center multi-platform CSF study (DOI:10.64898/2026.09.29.755483, N=566: 274 FTLD, 171 AD, 95 CTL, 26 Other; SomaScan v4.1 n=498 + Olink Explore HT; 19/44 [43.18%] genetic GRN/C9orf72 among subtyped A/B/C autopsy FTLD-TDP) and the UCSF/ARTFL arm of Oh et al. 2023 CSF proteomics (DS046_OH_XML, PMC10215566, also linked in OVL_NEALS_CSF) draw from overlapping UCSF/ARTFL-ALLFTD (NCT04363684) CSF repositories and must not be double-counted as independent clinical CSF cohorts.",
+        "canonical_model_formula": "Cross-platform SomaScan v4.1 / Olink Explore HT CSF validation stratified by genetic vs sporadic FTLD-TDP and checked against passive intracellular cytolysis markers (ATP5PF/NEFL)",
+    },
+    {
+        "overlap_group_id": "OVL_UNC_DUKE_CYTOF_PBMC",
+        "cluster_name": "UNC / Duke Peripheral Blood CyTOF Cohort (Dhawka 2025/2026 v2 & Zenodo 21287609)",
+        "datasets_involved": "EXT:Zenodo21287609_CyTOF;EXT:Dhawka2025_v2_MIT_CyTOF",
+        "overlap_mechanism": "IDENTICAL_49_DONOR_PBMC_CYTOF_MATRIX_ACROSS_PREPRINT_VERSIONS",
+        "donor_accounting_and_anti_pseudoreplication_rule": "Dhawka & Stanley 2025/2026 v2 discovery CyTOF PBMC table (DOI:10.1101/2025.08.26.672381, preprint, 38 ALS + 11 HC = 49 samples, 9.1M cells across 29 PBMC populations, MIT GitHub companion) is 100% identical to the Zenodo 21287609 table (exact 8 numeric ALS/HC ID collisions 4, 8, 9, 843, 854, 857, 858, 860 disambiguated by HC suffix, yielding 0 independent CyTOF donors). Exact compositional simplex closure (row sums = 1.0000) and n=11 HC < 29 PBMC types require regularization and permutation-null gating (200-permutation null mean AUC=0.493, 95th percentile 0.730; donor-level MWU+BH re-audit finds 0/29 cell types at FDR<0.05, Treg BH-FDR q=0.554, fast-vs-non-fast minimum BH-FDR q=0.764).",
+        "canonical_model_formula": "Donor-level MWU+BH & LOO Ridge with 200-perm label null across 29 simplex-closed PBMC types (38 ALS vs 11 HC)",
     },
 ]

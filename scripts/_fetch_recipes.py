@@ -36,6 +36,7 @@ DIRECT_SINGLE_FILE_HTTPS: dict[str, str] = {
     "DS_PXD043641_KONIG": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70243-3/MediaObjects/41467_2026_70243_MOESM3_ESM.xlsx",
     "DS_PMID41986690_ZHOU_SOMATIC": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-026-02570-6/MediaObjects/41588_2026_2570_MOESM4_ESM.xlsx",
     "DS_GSE296716_SLAMSEQ": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296716/suppl/GSE296716_grandslam_exp1_grandR.geo_sample_names.tsv.gz",
+    "DS_SHIBATA2026_SETD5_ESM": "https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-026-11466-4/MediaObjects/42003_2026_11466_MOESM3_ESM.xlsx",
 }
 
 DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
@@ -117,5 +118,9 @@ DIRECT_MULTI_FILE_HTTPS: dict[str, list[tuple[str, str]]] = {
     "DS_GSE190442_YADAV": [
         ("GSE190442_aggregated_counts_postqc.csv.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190442/suppl/GSE190442_aggregated_counts_postqc.csv.gz"),
         ("GSE190442_aggregated_metadata_postqc.csv.gz", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190442/suppl/GSE190442_aggregated_metadata_postqc.csv.gz"),
+    ],
+    "DS_ZENODO_18931240_ZFHX3": [
+        ("ZFHX3_Genotypes_Motif_Comp_MinE_ALS_Controls_2026-04-08.csv", "https://zenodo.org/records/18931240/files/ZFHX3_Genotypes_Motif_Comp_MinE_ALS_Controls_2026-04-08.csv?download=1"),
+        ("ZFHX3_Genotypes_Motif_Comp_Australian_ALS_2026-03-09.csv", "https://zenodo.org/records/18931240/files/ZFHX3_Genotypes_Motif_Comp_Australian_ALS_2026-03-09.csv?download=1"),
     ],
 }

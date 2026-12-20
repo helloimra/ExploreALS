@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import csv
+import functools
 import importlib.util
+import json
 import shutil
 import sys
 import unittest
@@ -58,3 +60,39 @@ def load_csv(filename: str) -> list[dict[str, str]]:
     """Load a UTF-8 registry CSV from ROOT/registries/."""
     with (ROOT / "registries" / filename).open("r", encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
+
+
+@functools.lru_cache(maxsize=None)
+def resolve_explorer_html_path() -> Path:
+    """Resolve the active compiled Explorer index.html (public export or workspace)."""
+    for cand in (
+        ROOT / "docs" / "index.html",
+        ROOT / "reports" / "github_pages" / "docs" / "index.html",
+        ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html",
+    ):
+        if cand.is_file():
+            return cand
+    return ROOT / "docs" / "index.html"
+
+
+@functools.lru_cache(maxsize=None)
+def cached_explorer_html() -> tuple[Path, str]:
+    """Read and cache the compiled Explorer HTML text once per test process."""
+    p = resolve_explorer_html_path()
+    return (p, p.read_text(encoding="utf-8")) if p.is_file() else (p, "")
+
+
+@functools.lru_cache(maxsize=None)
+def cached_monograph_paths() -> tuple[Path, ...]:
+    """Return sorted standalone monograph HTML paths once per test process."""
+    for mdir in (ROOT / "docs" / "monographs", ROOT / "reports" / "github_pages" / "docs" / "monographs"):
+        if mdir.is_dir():
+            return tuple(sorted(mdir.glob("EALS-*.html")))
+    return ()
+
+
+@functools.lru_cache(maxsize=None)
+def cached_citations_lock() -> dict[str, Any]:
+    """Load schemas/verified_citations_lock.json once per test process."""
+    fp = ROOT / "schemas" / "verified_citations_lock.json"
+    return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}

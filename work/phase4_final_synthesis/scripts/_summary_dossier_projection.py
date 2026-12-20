@@ -605,8 +605,7 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
             "Leahey 2025 122/122 sub-inhibitory BEXi activation, PMID:42380237)."
         ),
         "EALS-031": (
-            "Secondary RAP-ALS immune analyses (following Mandrioli PMID:37591957), peripheral Treg/HLA-DR "
-            "CyTOF/scRNA profiling (DOI:10.1101/2025.08.26.672381, preprint), and Kasper 2026 Alzheimer Abeta "
+            "Secondary RAP-ALS immune analyses (following Mandrioli PMID:37591957) and Kasper 2026 Alzheimer Abeta "
             "co-pathology stratification (PMID:42112660) leave the pre-Phase-3 CLSI EP09c CSF pNfH bridging "
             "hurdle unchanged."
         ),
@@ -638,8 +637,9 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
         ),
         "EALS-053": (
             "Cryo-EM PDB 23QZ C92 (Banerjee 2026 PMID:42336656) is a proton-channel-blocking STING agonist "
-            "(opposite in polarity to cGAS inhibition), while PFN1-regulated protective cGAS-STING ER-phagy "
-            "(DOI:10.64898/2026.12.10.773009, preprint) bounds chronic pathway suppression."
+            "(opposite in polarity to cGAS inhibition), while PFN1-regulated cGAS-STING ER-phagy "
+            "(DOI:10.64898/2026.12.10.773009, preprint; polarity unproven since SN-011 viability was untested "
+            "in mouse CAD/MDA-MB-231 cells, 0 human neurons) marks an unresolved mechanistic boundary."
         ),
         "EALS-055": (
             "Kanagawa et al. 2026 (PMID:43166555) WRC partner NCKAP1 (DepMap -0.4662; 0 Brown cryptic junctions) "
@@ -651,9 +651,156 @@ def _apply_v2160_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
         ),
         "EALS-058": (
             "Cryo-EM PDB 23QZ C92 proton-channel-blocking STING agonist (Banerjee 2026 PMID:42336656), "
-            "PFN1-regulated protective cGAS-STING ER-phagy (DOI:10.64898/2026.12.10.773009, preprint), and UBQLN2 "
+            "PFN1-regulated cGAS-STING ER-phagy (DOI:10.64898/2026.12.10.773009, preprint; polarity unproven "
+            "without SN-011 viability testing in human neurons), and UBQLN2 "
             "mtDNA mitophagy (DOI:10.64898/2026.12.11.773339, preprint) tighten the neuron-versus-microglia TBK1 "
             "autophagy-inflammation polarity boundary."
+        ),
+    }
+    if acc_id in p_add:
+        proves = f"{proves} {p_add[acc_id]}"
+    if acc_id in d_add:
+        disproves = f"{disproves} {d_add[acc_id]}"
+    return proves, disproves
+
+
+def _apply_v2192_dossier_updates(acc_id: str, proves: str, disproves: str) -> tuple[str, str]:
+    """Synchronize non-commercial primary full-text and empirical cohort guardrails across active cards."""
+    p_add: dict[str, str] = {
+        "EALS-022": (
+            "In immortalized lines (0 human motor neurons), Chang & Dubnau 2026 (DOI:10.64898/2026.11.16.767080, "
+            "preprint) show endogenous Hsp70 is absent from HERV-K RNA nuclear pTDP-43 spheres (PETANS) while "
+            "50 uM Hsp70 inhibitor VER155008 increases PETANS +56% (p<0.05), consistent with chaperone opposition."
+        ),
+        "EALS-036": (
+            "van Dijk 2026 (DOI:10.64898/2026.08.07.743523, preprint; 140 donors across 4 cortical snRNA "
+            "cohorts) validates PTPRT downregulation across all 6 cortical and cellular TDP-43 models alongside "
+            "STMN2-CE+ nuclei (exploratory >=3 nuclei/donor floor) even as case-control DEG Jaccard drops to 0.00-0.02."
+        ),
+    }
+    d_add: dict[str, str] = {
+        "EALS-001": (
+            "Dattilo 2026 (DOI:10.64898/2026.09.17.752342, preprint; Trace Neuroscience COI) reports 0.99 AUC "
+            "for a 4-marker postmortem FTD frontal-cortex TaqMan panel (0 ALS spinal cords, 0 antemortem CSF) "
+            "and slow cryptic circular UNC13A (c-circUNC13A) washout (80% retained 24 h after TDP-43 rescue "
+            "vs. 40% for linear cryptic exon, though UNC13A ASOs reduce c-circUNC13A by up to 80%), defining "
+            "a kinetic PD bound for NCT07674667."
+        ),
+        "EALS-002": (
+            "Barbar 2026 (PMID:42926506, preprint) shows SLC25A51 mitochondrial NAD+ rescue fails after "
+            "complete axotomy while rescuing hypomorphic Nmnat2 neuropathy, defining a residual-NMNAT2 "
+            "threshold; Zhang 2024 (DOI:10.1101/2024.09.04.611121, preprint) ties TDP-43 K82 acetylation to "
+            "STMN2 truncation at 20 nM bortezomib (BTZ) cytotoxicity with 0 lysine acetyltransferase or "
+            "deacetylase (KAT/KDAC) enzyme identified."
+        ),
+        "EALS-007": (
+            "Talukder & Kaplan 2026 (DOI:10.64898/2026.10.01.756029, preprint) report ~60% cerebellar tissue "
+            "leakage and Spearman r=0.041 across 1,254 NYGC cervical sQTL lead SNPs in zero-shot PyTorch "
+            "AlphaGenome (qualified by un-fine-mapped LD proxies), reinforcing direct primary human endothelial "
+            "RNA verification."
+        ),
+        "EALS-017": (
+            "Strange 2026 (DOI:10.64898/2026.11.18.26368465, preprint) separates NfL rate from muscle-derived "
+            "circulating gelsolin (GSN) blood stage (Sheffield 68-protein stage score LRT P=0.089 over "
+            "clinical+NfL; Oxford/Tel Aviv duplicate Klimovski 2026; non-significant in UKB pre-symptomatic "
+            "plasma p=0.610, Trautwig CSF p=0.619, NEALS longitudinal CSF [n=14, 52 visits] permutation "
+            "p=0.348, and opposite-sign elevated in unpooled Dellar Oxford CSF +0.115 p=0.0175); Zhao 2026 "
+            "(DOI:10.64898/2026.11.19.26368520, preprint; NYGC 0 new donors) shows RNAAgeCalc CHIT1 (-4.33) "
+            "artifactually lowers bulk spinal ALS clock age."
+        ),
+        "EALS-019": (
+            "Full-text review of Lindamood 2026 (DOI:10.64898/2026.12.10.773009, preprint; mouse CAD KO and "
+            "human MDA-MB-231 iKO, 0 human neurons) shows SN-011 STING blockade was never tested on viability "
+            "or aggregation alongside blunted UPR/ATF4 (NES=-1.92), leaving PFN1 STING ER-phagy polarity unproven."
+        ),
+        "EALS-020": (
+            "Smeele 2026 (DOI:10.64898/2026.11.09.765393, preprint) shows NH4Cl lysosomal alkalinization "
+            "increases extracellular dipeptide-repeat (DPR) polyGA, p62, and LC3 release in NSC-34 cells, "
+            "sharpening secretory DPR checks; Saravanan 2026 (DOI:10.64898/2026.11.30.26368931, preprint) "
+            "ranks FIG4 c.1434G>A in silico among synonymous variants of uncertain significance (VUS)."
+        ),
+        "EALS-023": (
+            "Smeele 2026 (DOI:10.64898/2026.11.09.765393, preprint; Drosophila G4C2-36R) corroborates "
+            "protective Ykt6 polarity (knockdown enhances eye necrosis) while separating opposing secretory "
+            "R-SNARE comparator Sec22 and Rab8 knockdowns that suppress dipeptide-repeat (DPR) egress."
+        ),
+        "EALS-030": (
+            "Barbar 2026 (PMID:42926506, preprint) shows SLC25A51 overexpression preserves axonal NAD+ "
+            "despite sustained SARM1 catalytic activity (cADPR unchanged, p=0.87) in chronic hypomorphic "
+            "Nmnat2 neuropathy mice (non-ALS; pending patent COI), fails complete axotomy, and requires "
+            "GAPDH glycolytic flux."
+        ),
+        "EALS-031": (
+            "In Dhawka 2025/2026 v2 peripheral blood CyTOF (DOI:10.1101/2025.08.26.672381, preprint; identical "
+            "to Zenodo 21287609 with 8 numeric ID collisions and 0 new donors), 0/29 PBMC populations pass "
+            "donor-level MWU BH-FDR < 0.05 (Treg BH-FDR q=0.554; fast-vs-non-fast minimum q=0.764; "
+            "200-permutation null AUC=0.493 [95th percentile 0.730]), while blood-stage gelsolin in Strange "
+            "2026 (DOI:10.64898/2026.11.18.26368465, preprint) diverges from CSF (NEALS longitudinal CSF "
+            "[n=14, 52 visits] permutation p=0.348; unpooled Dellar Oxford CSF +0.115, p=0.0175)."
+        ),
+        "EALS-033": (
+            "Chang & Dubnau 2026 (DOI:10.64898/2026.11.16.767080, preprint; immortalized lines, 0 human motor "
+            "neurons) report non-RT HERV-K RNA toxicity in which cis primer-binding-site (PBS) deletion "
+            "increased nuclear pTDP-43 spheres (PETANS) while RNA-degrading Dicer-substrate siRNAs (DsiRNAs) "
+            "suppressed them without testing any pharmacological NRTI, framing a direct human iPSC-MN "
+            "NRTI-versus-DsiRNA test; Roychowdhury 2026 (DOI:10.64898/2026.11.20.26368383, preprint) notes "
+            "1/73 (1.37%) C9orf72 prevalence in North Indian ALS (0 controls)."
+        ),
+        "EALS-034": (
+            "Smeele 2026 (DOI:10.64898/2026.11.09.765393, preprint) shows early Atg1/5/7/8a RNAi suppresses "
+            "Drosophila G4C2-36R dipeptide-repeat (DPR) secretion toxicity, yet Atg7 knockdown impairs "
+            "healthy G4C2-3R control climbing and late-stage Atg1 sign reversal tightens therapeutic window "
+            "bounds on ATG4B modulation."
+        ),
+        "EALS-035": (
+            "van Dijk 2026 (DOI:10.64898/2026.08.07.743523, preprint; 140 donors across 4 cortical snRNA "
+            "cohorts) detects the KALRN cryptic junction (chr3:124701255-124702038) in controls with null "
+            "cortical ALS enrichment (P=0.31 Pineda, 0.49 Bonsall, 0.39 Li), adding a cortical specificity "
+            "check alongside spinal motor-neuron evaluations."
+        ),
+        "EALS-039": (
+            "Barbar 2026 (PMID:42926506, preprint; non-ALS hypomorphic Nmnat2 neuropathy mice) shows axonal "
+            "resilience from mitochondrial NAD+ import (SLC25A51) depends on intact GAPDH glycolytic flux, "
+            "reinforcing metabolic coupling between glycolysis and axonal NAD+ buffering."
+        ),
+        "EALS-049": (
+            "Chang & Dubnau 2026 (DOI:10.64898/2026.11.16.767080, preprint; immortalized lines, 0 human motor "
+            "neurons) show non-coding HERV-K LTR R-domain RNA nucleates nuclear pTDP-43 spheres (PETANS) that "
+            "increase after cis primer-binding-site (PBS) deletion and drop with RNA-degrading DsiRNAs "
+            "(no integrase or RT inhibitor tested), underscoring that integrase blockade does not clear "
+            "existing HERV-K RNA transcripts."
+        ),
+        "EALS-053": (
+            "Liu 2026 (PMID:41809005, preprint) separates undisclosed-structure human SS-1386 (10 uM, 1 "
+            "donor/mutation) from mouse TDI-6570 (150 mg/kg, null in SOD1-G93A, Q331K obesity rotarod "
+            "confounder; i.i.d. shared-reference null r=-0.496, dual p<0.05 r=-0.940 vs independent r=0.016; "
+            "STING-independent CTSD untested in STING1-/-); Aybar-Torres & Jin 2026 "
+            "(DOI:10.64898/2026.09.04.749500, preprint) document 51.61% Native American HAQ/HAQ (AFR 0/801 "
+            "neutral Hardy-Weinberg equilibrium P=0.949; 40.1% AQ), mandating pan-ancestry HAQ/AQ genotyping "
+            "and DNA-virus surveillance."
+        ),
+        "EALS-054": (
+            "Barbar 2026 (PMID:42926506, preprint; non-ALS hypomorphic Nmnat2 neuropathy mice) shows "
+            "mitochondrial NAD+ importer SLC25A51 fails complete axotomy and requires residual NMNAT2 "
+            "and GAPDH flux (0/3 admission criteria), contrasting mechanistically with NMN-bypassing "
+            "Preiss-Handler NADSYN1 synthesis."
+        ),
+        "EALS-057": (
+            "Saravanan 2026 (DOI:10.64898/2026.11.30.26368931, preprint; 344 MANE Select synonymous variants "
+            "of uncertain significance [VUS]) finds 0/65 NYGC allele-specific expression (ASE) tests surviving "
+            "FDR (NEK1 c.642G>A n=1, q=0.20; HEK293T minigene -34.8 pp), yet shows <=25-nt internal exon "
+            "boundary depletion in gnomAD v4 even at SpliceAI<0.2 (P=0.023), refining NEK1 variant triage."
+        ),
+        "EALS-058": (
+            "Liu 2026 (PMID:41809005, preprint) shows SS-1386 lowers herring-testes DNA (HT-DNA)-stimulated "
+            "microglial pTBK1 Ser172, requiring direct basal neuronal TBK1 substrate (pOPTN-S177/p62-S403) "
+            "verification rather than inferring neuronal haploinsufficiency toxicity from stimulated microglia."
+        ),
+        "EALS-062": (
+            "Smeele 2026 (DOI:10.64898/2026.11.09.765393, preprint) documents 20-40% presymptomatic Mitf "
+            "and v-ATPase loss before motor decline in Drosophila G4C2-36R; presymptomatic valproate rescue "
+            "contrasts with human ALS clinical futility in Piepers 2009 (PMID:19743466, NCT00136110; "
+            "165 CT.gov enrolled / n=163 analyzed)."
         ),
     }
     if acc_id in p_add:
@@ -874,7 +1021,7 @@ def build_summary_dossiers(
                 "octamer refit across 48 modeled parameter regimes yield 0 h paradoxical dwell for T-lock and state-neutral c=1.0 "
                 "(algebraic property of pure 2-state MWC, human washout unmeasured; ~3% n=2 catastrophic 1:1 floor compresses to 0% at n=8) "
                 "versus ~160 h BEXi median full-curve dwell across 28 viable regimes (distinct from illustrative ~40-80 h 10x sub-IC50 band at t1/2=12-24 h). "
-                "Mitochondrial NAD+ importer SLC25A51 confers resilience despite active SARM1 (PMID:42926506). Across 9 NYGC regions, "
+                "Across 9 NYGC regions, "
                 "an apparent lateral motor cortex SARM1 cis-eQTL colocalization (PP.H4=0.9712) fails the initial cis-eQTL FDR threshold "
                 "(q=0.2099, 0 SuSiE QTL credible sets); across 5 regionally FDR-passing chr17q11.2 locus genes, 3/5 (SARM1, POLDIP2, TMEM199) are spinal "
                 "PP.H3-distinct, 2/5 (VTN, NLK) are spinal low/null, and 0/5 colocalize in spinal cord. "
@@ -1046,8 +1193,7 @@ def build_summary_dossiers(
                 "GSE272624 NYGC motor cortex (n=123 ALS donors) confirms tightly correlated L1HS and HERVK_int "
                 "(r=0.8315, p=1.10e-32; motor ALS-TE vs ALS-Ox L1HS +0.709, HML-2 +0.392) with continuous unimodal "
                 "distributions rather than a discrete bimodal cluster (Hartigan dip raw p=0.990 and "
-                "technical-residualized p=0.619 for L1HS; raw p=0.710 and residualized p=0.930 for HERVK_int), "
-                "alongside non-RT HERV-K RNA toxicity (Chang & Dubnau 2026, 10.64898/2026.11.16.767080, preprint). "
+                "technical-residualized p=0.619 for L1HS; raw p=0.710 and residualized p=0.930 for HERVK_int). "
                 "Phase 3 LIGHTHOUSE II (NCT05193994, N=419, terminated for unstratified Triumeq survival futility) "
                 "and single-arm NIH 4-drug cART (NCT02437110, Garcia-Montojo et al. 2026, PMID:43104703: 30 treated, "
                 "33.3% on-drug attrition, -30.7% peripheral HML-2 drop p=0.0001 with null serum NfL, GFAP, and "
@@ -1337,6 +1483,7 @@ def build_summary_dossiers(
         proves, disproves = _apply_v280_dossier_updates(acc_id, proves, disproves)
         proves, disproves = _apply_v2160_dossier_updates(acc_id, proves, disproves)
         proves, disproves = _apply_v2170_dossier_updates(acc_id, proves, disproves)
+        proves, disproves = _apply_v2192_dossier_updates(acc_id, proves, disproves)
         item = {
             "hyp": polish_evergreen_prose(hyp),
             "sub": polish_evergreen_prose(sub),

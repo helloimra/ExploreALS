@@ -1,0 +1,251 @@
+{
+  "_meta": {
+    "script": "49b_v2190_noncommercial_evidence_eval.py",
+    "generated_utc": "2026-12-20T10:55:56Z",
+    "controls_passed": true,
+    "strict_rfc8259": true
+  },
+  "analysis_run_id": "RUN-P4-048",
+  "release_tag": "v2.19.0",
+  "generated_utc": "2026-12-20T10:55:56Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "datasets_sha256": {
+    "DS_ZENODO_18931240_ZFHX3": "099732a9c34b962205cbf087b871ff29c72e0b468e92830ebdb46becfe0119dd",
+    "DS_SHIBATA2026_SETD5_ESM": "2276d7d2176a3573898ab7ab12e1b0633ef6cf9bd7f2a375a88e4719a9679f1b",
+    "DS_CRYPTIC": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563",
+    "DS_GSE296716_SLAMSEQ": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173",
+    "DS_PXD058981_SCIALO": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6",
+    "DS045_TRAUT": "e2ec5fc1f6415fc3147fb391d171611fb53a49ee410c66ea762eecf20c62f586",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "DS_PDB_EAAT2_KCC2": "d0e5b9fca5e344a68b92ecb3b51738388d61868c852ad699a9afe11a433034b4"
+  },
+  "datasets_redistribution_tiers": {
+    "DS_ZENODO_18931240_ZFHX3": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_SHIBATA2026_SETD5_ESM": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_CRYPTIC": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS_GSE296716_SLAMSEQ": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_PXD058981_SCIALO": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "DS045_TRAUT": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_GSE190442_YADAV": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_PDB_EAAT2_KCC2": "TIER_A_OPEN_REDISTRIBUTABLE"
+  },
+  "non_empirical_controls": {
+    "sanitization_selftest_ok": true,
+    "synthetic_3v3_perm_floor_0_10_ok": true,
+    "synthetic_kcc2_ko_equilibrium_ok": true,
+    "synthetic_bh_fdr_ok": true,
+    "datasets_sha256_all_matched": true,
+    "datasets_sha256": {
+      "DS_ZENODO_18931240_ZFHX3": "099732a9c34b962205cbf087b871ff29c72e0b468e92830ebdb46becfe0119dd",
+      "DS_SHIBATA2026_SETD5_ESM": "2276d7d2176a3573898ab7ab12e1b0633ef6cf9bd7f2a375a88e4719a9679f1b",
+      "DS_CRYPTIC": "5eabe94a79c3b691e3fde86861d72bf633d6d793c8308f4ead43f18f9ecc6563",
+      "DS_GSE296716_SLAMSEQ": "755537eea93dd33b367597e3d66fcb2f73047c376eac3d56a21bb13dc1a8e173",
+      "DS_PXD058981_SCIALO": "7a743c4857fce31720d9f810dd9a38af8fed7f744ab29ec43297aaaab957b0c6",
+      "DS045_TRAUT": "e2ec5fc1f6415fc3147fb391d171611fb53a49ee410c66ea762eecf20c62f586",
+      "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+      "DS_PDB_EAAT2_KCC2": "d0e5b9fca5e344a68b92ecb3b51738388d61868c852ad699a9afe11a433034b4"
+    },
+    "datasets_redistribution_tiers": {
+      "DS_ZENODO_18931240_ZFHX3": "TIER_B_PUBLISHER_HTTPS_FETCH",
+      "DS_SHIBATA2026_SETD5_ESM": "TIER_B_PUBLISHER_HTTPS_FETCH",
+      "DS_CRYPTIC": "TIER_B_PUBLISHER_HTTPS_FETCH",
+      "DS_GSE296716_SLAMSEQ": "TIER_A_OPEN_REDISTRIBUTABLE",
+      "DS_PXD058981_SCIALO": "TIER_B_PUBLISHER_HTTPS_FETCH",
+      "DS045_TRAUT": "TIER_A_OPEN_REDISTRIBUTABLE",
+      "DS_GSE190442_YADAV": "TIER_A_OPEN_REDISTRIBUTABLE",
+      "DS_PDB_EAAT2_KCC2": "TIER_A_OPEN_REDISTRIBUTABLE"
+    },
+    "datasets_mismatches": []
+  },
+  "zenodo_18931240_zfhx3": {
+    "project_mine_als_n": 4983,
+    "project_mine_ctrl_n": 1767,
+    "australian_als_n": 802,
+    "total_unique_samples": 7552,
+    "sample_id_overlap": 0,
+    "als_ge42_sca4_carriers": 0,
+    "ctrl_ge42_sca4_carriers": 0,
+    "max_observed_allele_repeats": 30,
+    "mine_ge23_als_carriers": 88,
+    "mine_ge23_ctrl_carriers": 31,
+    "mine_ge23_fisher_p": 1.0,
+    "mine_cutoffs_ge23_to_ge28_holm_p": {
+      "ge27": 1.0,
+      "ge25": 1.0,
+      "ge24": 1.0,
+      "ge26": 1.0,
+      "ge23": 1.0,
+      "ge28": 1.0
+    },
+    "mine_cutoffs_min_holm_p": 1.0,
+    "motif_non_na_mine_als": 0,
+    "motif_non_na_mine_ctrl": 800,
+    "motif_non_na_australian_als": 802,
+    "motif_country_separation_quarantined": true,
+    "verified_ok": true
+  },
+  "shibata2026_setd5_and_multiomics": {
+    "shibata_moesm3_total_tabs": 43,
+    "shibata_suppl_fig_4c_wt_oe_prerRNA": {
+      "fc": 1.4544,
+      "p_student": 0.01203,
+      "p_welch": 0.02442,
+      "exact_perm_p_3v3": 0.1
+    },
+    "brown2022_setd5_canonical_loss_signed_dpsi": -0.3908,
+    "brown2022_setd5_dpsi_note": "Negative sign reflects canonical-junction loss under TDP-43 knockdown",
+    "brown2022_riboseq_setd5_log2fc": 0.2023,
+    "brown2022_riboseq_setd5_padj": 0.983,
+    "brown2022_riboseq_stmn2_log2fc": -2.9241,
+    "slamseq_setd5_log2fc": 0.0422,
+    "slamseq_stmn2_log2fc": -1.5219,
+    "scialo_shsy5y_setd5": {
+      "log2fc": -0.1451,
+      "p_welch": 0.7727
+    },
+    "scialo_shsy5y_stmn2": {
+      "log2fc": -2.7708,
+      "p_welch": 0.02554
+    },
+    "verified_ok": true
+  },
+  "trautwig2025_dia_center_ols_and_saloner_ceiling": {
+    "genes": {
+      "GSN": {
+        "detected": true,
+        "pooled_p_welch": 0.1247,
+        "center_ols_n": 187,
+        "center_ols_beta": -0.0204,
+        "center_ols_p": 0.6189
+      },
+      "IGFBP2": {
+        "detected": true,
+        "pooled_p_welch": 0.001887,
+        "center_ols_n": 187,
+        "center_ols_beta": 0.0964,
+        "center_ols_p": 0.2268
+      },
+      "MEGF10": {
+        "detected": true,
+        "pooled_p_welch": 0.3671,
+        "center_ols_n": 187,
+        "center_ols_beta": 0.0151,
+        "center_ols_p": 0.7713
+      },
+      "CHIT1": {
+        "detected": true,
+        "pooled_p_welch": 9.085e-22,
+        "center_ols_n": 178,
+        "center_ols_beta": 2.1324,
+        "center_ols_p": 1.706e-14
+      },
+      "NPTX2": {
+        "detected": true,
+        "pooled_p_welch": 0.0001543,
+        "center_ols_n": 187,
+        "center_ols_beta": -0.2015,
+        "center_ols_p": 0.03453
+      },
+      "HOMER1": {
+        "detected": false
+      },
+      "DLG4": {
+        "detected": true,
+        "pooled_p_welch": 0.1924,
+        "center_ols_n": 82,
+        "center_ols_beta": 0.0624,
+        "center_ols_p": 0.8696
+      },
+      "SHANK3": {
+        "detected": false
+      },
+      "DLGAP1": {
+        "detected": false
+      },
+      "MMP10": {
+        "detected": false
+      }
+    },
+    "saloner_postsynaptic_and_mmp10_detected_raw_of_5": 1,
+    "saloner_4_core_markers_absent_raw_dia": true,
+    "dlg4_sparse_raw_dia_below_50pct_anova_qc_and_null": true,
+    "verified_ok": true
+  },
+  "yadav_spinal_mn_and_kcc2_cryoem": {
+    "yadav_mn_count": 1331,
+    "yadav_genes": {
+      "SLC12A2": {
+        "mn_cpm": 107.851,
+        "non_neuronal_cpm": 257.856,
+        "mn_to_non_ratio": 0.418
+      },
+      "MNX1": {
+        "mn_cpm": 40.671,
+        "non_neuronal_cpm": 0.931,
+        "mn_to_non_ratio": 43.701
+      },
+      "CHAT": {
+        "mn_cpm": 6.173,
+        "non_neuronal_cpm": 0.321,
+        "mn_to_non_ratio": 19.228
+      },
+      "SLC12A5": {
+        "mn_cpm": 230.955,
+        "non_neuronal_cpm": 3.028,
+        "mn_to_non_ratio": 76.28
+      }
+    },
+    "slc12a5_to_slc12a2_mn_ratio": 2.141,
+    "cl_loaded_mn_ko_reversal_mm_range": [
+      16.8,
+      28.0
+    ],
+    "kcc2_ko_reversal_assumptions": {
+      "ki_mm": 140.0,
+      "clo_mm": 125.0,
+      "cli_mm_range": [
+        15.0,
+        25.0
+      ]
+    },
+    "cryoem_resolutions_angstrom": {
+      "9RNJ": 3.86,
+      "6M22": 2.7,
+      "7D90": 3.6
+    },
+    "verified_ok": true
+  },
+  "citations_trials_and_overlaps": {
+    "schema_version": "2.19.0",
+    "n_pmids": 1289,
+    "n_dois": 1182,
+    "n_ncts_ctgov": 313,
+    "n_trials_ledger": 313,
+    "n_intl_trials": 26,
+    "n_registry_records": 339,
+    "n_unique_protocols": 338,
+    "n_overlap_clusters": 22,
+    "shibata_crossref_license": "CC BY-NC-ND 4.0",
+    "all_registry_checks_passed": true
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Trautwig 2025 living ALS CSF DIA (PMID:40375307; OVL_TRAUTWIG_CSF): pooled IGFBP2 elevation (p=0.001887) collapses to null under center+age+sex HC3 OLS (beta=0.0964, p=0.2268), alongside null GSN (p=0.6189) and MEGF10 (p=0.7713); case-control CSF null does not test within-ALS survival prognosis.",
+      "Zussa 2026 Zenodo 18931240 ZFHX3 GGC genotypes (7,552 unique samples): 0/5,785 ALS and 0/1,767 controls carry >=42 SCA4 expansions (max 30), and all Project MinE intermediate cutoffs are null (min Holm p=1.0), while short-read >=42 sensitivity remains unverified without SCA4 positive controls.",
+      "Shibata 2026 SETD5 97-nt cryptic exon: genuine splicing occurs in Brown 2022 (canonical-junction loss dPSI=-0.3908), yet Brown Ribo-seq (padj=0.983), Bryce-Smith SLAM-seq (log2FC=0.0422), and Scialo SH-SY5Y proteomics (p=0.7727) are all null."
+    ],
+    "opposite_or_companion_arms": [
+      "Khademullah 2023 bioRxiv probed human CSF/plasma on a mouse ELISA kit (LS-F65788), uncorroborated by native human CSF peptidomics (Muqaku 2025 PXD062419 PMID:40681694; sandwich ELISA and <30 kDa native endopeptidomics probe distinct proteoform windows), while Kokes ACE-339 hexamer disruption sits in mechanistic tension with Zbinden 2026 NTD-oligomerization requirements across dispersed UG repeats."
+    ],
+    "unmeasured_denominators": [
+      "Khademullah 2026 Sci Transl Med (PMID:43159451) main text is paywalled, Shibata 2026 Commun Biol main text is botwalled, Klimovski PRIDE PXD088390 returns HTTP 404, Kokes 2026 ACE-339 omits SMILES/Kp,uu/fibril/NTD data, and 0/5 Saloner postsynaptic/MMP10 markers pass Trautwig DIA ANOVA QC (raw 5-DIA detects only sparse DLG4 in n=82/187 samples, null p=0.8696; HOMER1/SHANK3/DLGAP1/MMP10 0/4 absent)."
+    ],
+    "status_downgrades": [
+      "Held all 3 standalone-target candidates (SLC12A5 1/3, SETD5 1/3, ZFHX3 0/3) off-portfolio under uniform 3-gate criteria, closed empty Mendeley SALSPPD as 1987-1989 pre-riluzole interview context, and kept all 10 pre-living frozen historical CSVs at exact 0 diffs."
+    ],
+    "confounding_notes": [
+      "Zenodo 18931240 motif interruption columns exhibit 100% country/phenotype separation (0/4,983 MinE ALS vs 800/1,767 MinE controls vs 802/802 Australian ALS; quarantined); Klimovski omits BMI from primary clinical models; non-commercial DS_ZENODO_18931240_ZFHX3 (CC BY-NC 4.0) and DS_SHIBATA2026_SETD5_ESM (CC BY-NC-ND 4.0) are registered strictly as direct HTTPS fetch datasets and never redistributed."
+    ]
+  }
+}

@@ -80,7 +80,7 @@ LF_REQUIRED_WORK_RE = re.compile(
     r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_0(?:01|0[6-9]|[1-9]\d))_.*\.json$"
 )
 FORBIDDEN_WORK_BIN_EXTS = frozenset({".xlsx", ".xls", ".docx", ".pptx", ".pdf", ".npz", ".h5ad", ".xml", ".parquet", ".feather"})
-EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/(?:phase(?:[5-9]|\d{2,})[a-z0-9_]*_|\.private_cc_by_nc_cache/)")
+EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/(?:phase(?:[5-9]|\d{2,})[a-z0-9_]*_|\.private_cc_by_nc_cache/|campaign_stop_als/)")
 MAX_PUBLIC_FILE_BYTES = 10_000_000
 
 

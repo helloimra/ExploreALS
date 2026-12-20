@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (172 rows, 50 releases).
+"""Clean display projection for Living Research Log entries (181 rows, 53 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,45 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.19.2",
+        "dt": "2026-12-20",
+        "scope": "REGISTRY_GATE",
+        "badge": "Preprints & Cohorts · 181 Log",
+        "digest": "Completed full primary-source evaluations across 18 non-commercial or unspecified-license preprints and companion tables backed by 7 SHA-256-verified datasets (RUN-P4-050, UPD-2026-12-20-06..09; 0 portfolio admissions, 62 hypotheses unchanged, historical archive tables unchanged, and 0 raw non-commercial or Figshare files redistributed). Added prospective PFN1 ER-phagy polarity correction on UPD-2026-12-19-05 (unproven), Barbar SLC25A51 (0/3 admission criteria) and Liu SS-1386 vs TDI-6570 chemistry/shared-reference guardrails, pan-ancestry STING1 HAQ trial stratification (51.61% Native American HAQ/HAQ), Smeele secretory-autophagy modifiers paired with failed human valproate trial NCT00136110 (PMID:19743466), Chang HERV-K PETANS (VER155008 +56%), Yang/Breen Iso-Seq donor counts, Dattilo 24h c-circUNC13A lag, van Dijk KALRN control-positivity (EALS-035) and pan-model EALS-036 (PTPRT) validation plus GRM3/UNC13C watches (2/3 criteria), Talukder AlphaGenome sQTL Spearman r=0.041 and Martin-Linares CLDN11 (1/3 criteria), Zhang TDP-43 K82 acetylation cytotoxicity/0-enzyme audit (2/3 criteria), Saravanan synonymous VUS, Strange blood-stage gelsolin vs 4-cohort CSF discordance, Dhawka MIT CyTOF (23rd overlap group), Zhao aging-clock CHIT1 confounding, Roychowdhury North India genetics, and local, unredistributed Figshare 29628653 Takeuchi df=8 Wald audit (1,300 PMIDs / 1,195 DOIs / 314 NCTs / 340 trial records).",
+        "summary": "Completed ExploreALS v2.19.2 full primary-source evaluation across 18 non-commercial or unspecified-license preprints and companion datasets backed by 7 SHA-256-verified datasets (3 Tier A plus 4 Tier B; offline clean-clone reproducible; RUN-P4-050, UPD-2026-12-20-06..09; 181 Living Research Log entries across 53 releases; 62 hypotheses with 0 portfolio admissions, 0 tier or verdict changes, historical archive tables unchanged, and 0 raw non-commercial or Figshare files redistributed). Registry updates bring totals to 1,300 verified PMIDs (+1: Piepers 2009 Ann Neurol failed valproic acid sequential ALS trial PMID:19743466; 0 retractions; 0 unlocked errata), 1,195 canonical lowercase DOIs (+2: Piepers DOI and Takeuchi Figshare 29628653 DOI:10.6084/m9.figshare.29628653.v1, plus clean bioRxiv/medRxiv metadata backfills on 9 preprints), 314 ClinicalTrials.gov records (+1: NCT00136110; 340 registry records / 339 unique protocols), and 23 participant-overlap groups (+1: UNC/Duke PBMC CyTOF pool, plus Sheffield AMBRoSIA/Oxford, AnswerALS, NYGC, and MIT/Pineda deduplication notes). Four atomic log entries cover (1) Barbar SLC25A51 (0/3 admission criteria), Liu cGAS SS-1386 vs TDI-6570 chemistry and shared-reference null (r=-0.496, dual p<0.05 r=-0.940 vs independent r=0.016), Lindamood PFN1 polarity correction to unproven, and Aybar-Torres & Jin pan-ancestry STING1 HAQ (51.61% Native American; AFR neutral Hardy-Weinberg equilibrium P=0.949; 1 off-indication vaccine + 3 oncology trials excluded); (2) Smeele Drosophila/NSC-34 secretory autophagy (Ykt6 vs Sec22 under EALS-023, Atg7 healthy control toxicity, NH4Cl polyGA release, failed VPA trial NCT00136110, 165 CT.gov enrolled / n=163 analyzed) and Chang HERV-K RNA PETANS (VER155008 +56% on EALS-022; cis primer-binding-site deletion NRTI-vs-DsiRNA test hypothesis); (3) Yang/Breen Iso-Seq donor N (3 DLPFC/4 OFC), Dattilo 4-marker postmortem FTD panel and 24h c-circUNC13A lag (RPTOR/EHMT1 SLAM-seq -0.62/-0.51 and modest small-N SH-SY5Y KD MaxLFQ dips -0.24/-0.44 [n=2 vs 3, p_min=0.10] vs null seeded-fibril protein p=0.54/0.66 and null/opposite-sign NucCyto; 1/3 criteria), van Dijk 0.00-0.02 DEG Jaccard, KALRN control-positivity (EALS-035), and EALS-036 validation plus GRM3/UNC13C watches (2/3 criteria), Talukder AlphaGenome sQTL Spearman r=0.041 and Martin-Linares CLDN11 (1/3 criteria; Takeuchi baseMean=2,172 vs Yadav 0.09 CPM discrepancy), Zhang TDP-43 K82 acetylation (2 vs 20 nM bortezomib, Fig. 5B 6/6 ALS vs 0/4 control Fisher p=0.00476, Fig. 5C n=1 vs 1, 0 KAT/KDAC enzyme; 2/3 criteria), Saravanan 344 synonymous VUS, and local, unredistributed Takeuchi Figshare df=8 unshrunk-z Wald audit; and (4) Strange blood-stage gelsolin deduplicated against Klimovski and reconciled across UKB pre-symptomatic plasma, Trautwig CSF, NEALS longitudinal CSF (n=14, 52 visits: NPTX2 -0.2673 permutation p=0.0010, VGF -0.1081 p=0.0030, GSN +0.0173 p=0.348, CRTAC1 -0.0371 p=0.051), and unpooled Dellar Oxford CSF (GSN +0.1149), Dhawka CyTOF (8 ID collisions, 0/29 MWU+BH FDR<0.05), Zhao CHIT1 (-4.33) spinal clock inversion, and Roychowdhury North India n=73.",
+        "bullets": [
+            "SARM1, cGAS, PFN1 & STING1 HAQ (UPD-2026-12-20-06): Corrects UPD-2026-12-19-05 PFN1 ER-phagy polarity to unproven, separates Liu SS-1386 vs TDI-6570 with shared-reference null (r=-0.496 / -0.940), logs Barbar SLC25A51 residual-NMNAT2 watch (0/3 admission criteria), and extends EALS-053 STING1 HAQ trial genotyping to 51.61% Native American HAQ/HAQ.",
+            "Secretory Autophagy, VPA & HERV-K (UPD-2026-12-20-07): Maps Smeele Ykt6 vs Sec22 under EALS-023, Atg7 control toxicity on EALS-034, NH4Cl polyGA release on EALS-020, locks failed VPA trial NCT00136110 (PMID:19743466), and logs Chang VER155008 +56% PETANS (EALS-022) and cis primer-binding-site (PBS)-deletion NRTI-vs-DsiRNA test hypothesis.",
+            "snRNA, Splicing, K82Ac & Takeuchi (UPD-2026-12-20-08): Closes Yang/Breen donor N, adds Dattilo 24h c-circUNC13A lag (EALS-001), van Dijk KALRN control-positivity (EALS-035) and EALS-036 validation (GRM3/UNC13C 2/3 criteria), AlphaGenome sQTL Spearman r=0.041 (EALS-007), CLDN11 (1/3), Zhang TDP-43 K82 acetylation (2/3), Saravanan 344 VUS, and local, unredistributed Figshare 29628653 df=8 Wald audit.",
+            "Blood GSN, CyTOF, Clocks & India (UPD-2026-12-20-09): Reconciles Strange blood-stage GSN against 4 CSF/pre-symptomatic cohorts (NEALS longitudinal CSF NPTX2 -0.267 vs GSN +0.017 permutation p=0.348; unpooled Dellar GSN +0.115), registers UNC/Duke CyTOF overlap (23 groups, 0/29 FDR<0.05), Zhao CHIT1 clock inversion, and Roychowdhury North India n=73.",
+        ],
+    },
+    {
+        "tag": "v2.19.1",
+        "dt": "2026-12-20",
+        "scope": "REGISTRY_GATE",
+        "badge": "PAV & CircRNA Gates · 177 Log",
+        "digest": "Added two primary-source methodological and multi-omic firewalls backed by 5 SHA-256-verified datasets (RUN-P4-049, UPD-2026-12-20-04..05; 0 portfolio admissions, 0 tier or verdict changes, historical archive tables unchanged): replicated the SRL rs58255304 NMD-rescue isoform switch (486/932/857/473 aa; GTEx v10 Muscle_Skeletal lead sQTL p=2.43e-305; Suhre 2025 MS I3L4D6 p=6e-38; exact gnomAD v4.1 within-ancestry HWE; complete ALS nullity across GWAS, exome, and PXD060425 muscle) as an affinity-proteomics PAV counter-screen benchmark, installed a CIRI2 canonical GT-AG firewall around Dattilo 2026 UNC13A cryptic circRNAs (PMID:28334140), mapped composition-adjusted human ALS MITD1/VPS4A/RNASEL/OAS/RTCB/RLIG1 retrotransposon boundaries, and corrected Brown 2022 RLIG1 Exon-2 skipping to a 118-nt frameshift 38-aa NMD truncation (1,299 PMIDs / 1,193 DOIs).",
+        "summary": "Completed ExploreALS v2.19.1 primary-source replication and human ALS multi-omic firewall audit backed by 5 SHA-256-verified datasets (3 Tier A plus 2 Tier B; offline clean-clone reproducible; RUN-P4-049, UPD-2026-12-20-04..05; 177 Living Research Log entries across 52 releases; 62 hypotheses with 0 portfolio admissions, 0 tier or verdict changes, and historical archive tables unchanged). Citation lock updates bring totals to 1,299 verified PMIDs (+10 net-new: Gao 2018 CIRI2 PMID:28334140, Young 2022 PMID:36050321 plus author correction PMID:43132787, Karasik 2024/2026 PMID:38823018/41748288, Schlor 2025 PMID:39845873, Tadros 2025 PMID:39966646, Zoladek 2025 PMID:40112111, Suhre 2025 PMID:41310232, Koprulu 2026 PMID:42097137; 0 retractions; 0 unlocked errata) and 1,193 canonical lowercase DOIs (+11 incl. Yoon 2026 preprint DOI:10.64898/2026.12.17.774882). First, offline GENCODE v46 verification replicates SRL rs58255304 (16-4206754-TC-T) NMD rescue (486-aa TGA PTC 80 nt upstream of Exon 3-4 EEJ vs 932-aa rescue vs 857-aa chr16:4206953 GT bypass vs 473-aa MANE_Select) alongside GTEx v10 Muscle_Skeletal lead sQTL (NES=+1.399, p=2.43e-305; bypass NES=-1.116, p=8.40e-169), exact gnomAD v4.1 within-ancestry HWE (N=228,276; NFE p=0.912), Suhre 2025 MS I3L4D6 pQTL (p=6e-38), Tadros 2025 HCM protection (p=7.98e-10), and trans-ITGB6 Olink vs Koprulu 2026 sign flip while proving complete ALS genetic and PXD060425 skeletal-muscle proteome nullity (PAV benchmark on EALS-017). Second, establishes a CIRI2 canonical GT-AG firewall shielding Dattilo 2026 UNC13A c-circRNAs (EALS-001) from speculative pre-experimental non-canonical UU|UA or [G/U]|[A/C] excision-ligation circles, maps composition-adjusted NYGC/Visium/Ruf/Spillman and same-BAM GSE272626/GSE272624 L1HS/HERVK-int boundaries beside EALS-019 and EALS-033 (MITD1 tracks L1HS not ISG15; OAS1-3 rise while RTCB and RLIG1 plunge in TE-high donors; RNASEL drops in paired TDP-43-low M1 neurons with null Spillman protein and quarantined Spiteri PXD062542 excluded; Spillman RTCB homogenate protein +0.355 padj=0.0491), and corrects Brown 2022 RLIG1 Exon-2 skipping from off-by-one 117 nt to a 118-nt frameshift 38-aa NMD PTC.",
+        "bullets": [
+            "SRL rs58255304 PAV Benchmark (UPD-2026-12-20-04): Replicates SRL 486/932/857/473-aa NMD rescue, GTEx v10 Muscle_Skeletal lead sQTL (p=2.43e-305), exact gnomAD v4.1 HWE (N=228,276), Suhre 2025 MS I3L4D6 pQTL (PMID:41310232), and trans-ITGB6 Olink vs Koprulu 2026 flip as an affinity-proteomics PAV counter-screen while confirming complete ALS genetic and PXD060425 muscle nullity.",
+            "CIRI2 Firewall & ALS MITD1/RNASEL Bounds (UPD-2026-12-20-05): Verifies CIRI2 (PMID:28334140) GT-AG shielding on Dattilo 2026 UNC13A c-circRNAs (EALS-001), maps composition-adjusted MITD1/OAS/RNASEL/RTCB/RLIG1 L1HS polarization beside EALS-019/EALS-033 (pre-experimental excision conjectures stay unproven), and corrects Brown 2022 RLIG1 Exon-2 skipping to a 118-nt frameshift 38-aa NMD PTC.",
+        ],
+    },
+    {
+        "tag": "v2.19.0",
+        "dt": "2026-12-20",
+        "scope": "REGISTRY_GATE",
+        "badge": "Non-Commercial Sync · 175 Log",
+        "digest": "Completed full primary-source evaluations of 10 previously deferred non-commercial ALS datasets, preprints, and publications (0 portfolio admissions; 62 hypotheses with 0 tier or verdict changes and historical archive tables unchanged). Registered direct-fetch non-commercial Zussa 2026 ZFHX3 genotypes (CC BY-NC 4.0; 7,552 samples; 0/5,785 ALS >=42 SCA4 carriers; 100% motif country confounding quarantined) and Shibata 2026 SETD5 source data (CC BY-NC-ND 4.0; 42 numeric sheets, 17/17 author p-values matched; null Ribo-seq, SLAM-seq, and SH-SY5Y proteomics), bringing the registry to 72 locked datasets (never redistributed). Reviewed Khademullah 2023/2026 KCC2, Kokes ACE-339, Wu circT3, Zbinden, Choi, Saloner ALLFTD CSF (N=566), and Klimovski serum survival plus MIT code, added 3 overlap clusters (22 total), and locked PMID:22895718, NCT04363684, and NCT05184569 (1,289 PMIDs / 339 trial records).",
+        "summary": "Completed ExploreALS v2.19.0 full primary-source evaluations across 10 previously deferred non-commercial ALS datasets, preprints, and publications backed by 8 SHA-256-verified datasets (RUN-P4-048, UPD-2026-12-20-01..03; 175 Living Research Log entries across 51 releases; 62 hypotheses with 0 portfolio admissions, 0 tier or verdict changes, and historical archive tables unchanged). Registry updates bring totals to 72 datasets (+2 direct-fetch non-commercial sets never redistributed in public archives: Zussa 2026 ZFHX3 CC BY-NC 4.0 and Shibata 2026 SETD5 CC BY-NC-ND 4.0), 22 cohort-overlap groups (+3 net-new: Project MinE WGS/exome, UKB-PPP Olink plasma, and UCSF/ALLFTD CSF, plus an Oxford serum Olink cross-matrix link in the UK AMBRoSIA/Oxford biofluid pool), 1,289 verified PMIDs (+1: Puskarjov 2012 calpain KCC2 cleavage PMID:22895718), 1,182 canonical lowercase DOIs (+3: Puskarjov DOI, Zenodo DOI:10.5281/zenodo.18931240, and Mendeley DOI:10.17632/stcztggnnp.3; Shibata DOI:10.1038/s42003-026-11466-4 refreshed with Crossref CC BY-NC-ND 4.0 and confirmed not yet indexed in PubMed), and 313 ClinicalTrials.gov records (+2: ALLFTD NCT04363684 and Veri-T NCT05184569) plus 26 international trials (339 registry records / 338 unique clinical protocols). First, separated open Khademullah 2023 bioRxiv full text (DOI:10.1101/2023.08.24.554410) from paywalled Sci Transl Med 2026 (PMID:43159451; meets 1/3 admission criteria, watch-only): the 2023 preprint ran a mouse ELISA (LS-F65788) on human plasma and CSF (uncorroborated by native PXD062419 peptidomics PMID:40681694) plus calpain-cleavable Millipore 07-432; prochlorperazine carries an FDA Boxed Warning at 5-10 uM (1,386-2,772x ChEMBL DRD2 Ki=3.608 nM), CLP290 carries a GABA_A caveat (PMID:29216042), intravenous OV350 was retired for oral OV4071 alongside oral AXN-027, and ATP-bound human KCC2b PDB 9RNJ (3.86 A) highlights paralog KCC3 gain-of-function neuropathy caution despite 76.28x adult spinal motor-neuron SLC12A5 enrichment (KCC2:NKCC1 2.141x; chloride-loaded export equilibrium [K+]o,rev=16.8-28.0 mM). In parallel, recomputed all 42 numeric sheets of Shibata 2026 SETD5 MOESM3 (17/17 author p-values matched; wild-type overexpression pre-rRNA fold change=1.454, Welch p=0.0244, exact permutation p=0.10) against null Brown Ribo-seq (adjusted p=0.983), Bryce-Smith SLAM-seq (PMID:41120751, log2FC=+0.042), and Scialo SH-SY5Y proteomics (p=0.773; meets 1/3 criteria, rRNA link on EALS-060); confirmed 0/5,785 ALS >=42 SCA4 ZFHX3 GGC carriers across 7,552 Zenodo samples (max allele 30; short-read >=42 sensitivity unverified; Project MinE cutoffs null Holm p=1.0; 100% motif country confounding quarantined; meets 0/3 criteria; gnomAD v4.1 LOEUF=0.189); and logged metadata-only Mendeley SALSPPD as 1987-1989 pre-riluzole context on EALS-013. Second, reviewed full texts of Kokes 2026 ACE-339 (10-100 uM arsenite splicing rescue and rNLS8 survival, with no disclosed SMILES/IUPAC, unbound Kp,uu, randomization, PDB 7PY2/8CG3 fibril checks, or NTD checks), Wu 2026 circT3 (116-nt RRM1 aptamer at 11.6 nt/protein, matching ~1:1 tandem RRM1-RRM2 footprint; no UNC13A, RIG-I/MDA5/TLR3/7/8, cytoplasmic sink, or intrathecal delivery data; no oligonucleotide sequences disclosed), Zbinden 2026 (dispersed-UG NTD oligomerization bridging EALS-006 KCNQ2), and Choi 2026 (yeast/U2OS polyampholyte motif [PAM] charge amyloid decoupling) across all 16 active splicing loci. Third, reviewed Saloner 2026 ALLFTD CSF (N=566; MMP10 Pick's AUC=0.98; HOMER1 AUC=0.89 and DLG4/SHANK3 passive-cytolysis rival beside ATP5PF and NEFL vs sub-FDR Spillman synaptosome adjusted p=0.28-0.33; 0/5 pass Trautwig ANOVA QC with raw sparse null DLG4 n=82/187 p=0.870; NPTX2 severity kME=0.83 SomaScan / 0.70 Olink) and Klimovski 2026 serum survival plus MIT GitHub code (Tel Aviv serum DIA n=350 with PRIDE PXD088390 unavailable [HTTP 404] and NfL unmeasured, Oxford serum Olink n=380 with 630 shared proteins and 37.4% ALSFRS-R missing, UKB EDTA plasma n=259 MND; GSN/IGFBP2/MEGF10 Oxford C-index gain +0.038 [95% CI 0.016-0.058] over clinical plus serum NfL; omitted BMI and pre-resampling bootstrap z-scoring; Trautwig center-adjusted HC3 OLS shifts IGFBP2 from p=0.0019 to p=0.227 beside null GSN p=0.619 and MEGF10 p=0.771, noting cross-sectional CSF nulls do not test within-ALS survival).",
+        "bullets": [
+            "KCC2, SETD5, ZFHX3 & SALSPPD Reviews (UPD-2026-12-20-01): Registers direct-fetch Zussa 2026 ZFHX3 (7,552 samples, 0/5,785 >=42 SCA4 carriers, 100% motif confounding quarantined) and Shibata 2026 SETD5 (42 sheets, 17/17 p-values, null Ribo-seq/SLAM-seq/proteomics; 72 datasets), separates Khademullah 2023 bioRxiv (mouse LS-F65788 ELISA, prochlorperazine 1,386-2,772x DRD2 Ki) from paywalled Sci Transl Med 2026, and holds all 3 targets off-portfolio (0 tier changes).",
+            "Upstream TDP-43 Full-Text Benchmarks (UPD-2026-12-20-02): Reviews Kokes ACE-339 (undisclosed structure, Kp,uu, fibril, and NTD checks), Wu circT3 (11.6 nt/protein tandem RRM1-RRM2 footprint; no UNC13A, innate-immune, or sequestration-sink checks; no oligonucleotide sequences disclosed), Zbinden NTD oligomerization (EALS-006 KCNQ2), and Choi yeast/U2OS polyampholyte amyloid models across 16 active splicing loci.",
+            "ALLFTD CSF & Circulating Survival Proteomics (UPD-2026-12-20-03): Reviews Saloner ALLFTD CSF (N=566; MMP10 Pick's AUC=0.98; HOMER1/DLG4 passive-cytolysis rival; NPTX2 kME=0.83/0.70) and Klimovski serum survival plus MIT code (Oxford C-index gain +0.038 over clinical plus NfL; omitted BMI; Trautwig center-adjusted OLS CSF nulls do not test within-ALS survival), adds UCSF/ALLFTD CSF and UKB-PPP Olink plasma overlap groups (22 total), and locks NCT04363684 and NCT05184569 (339 trial records).",
+        ],
+    },
     {
         "tag": "v2.18.0",
         "dt": "2026-12-19",
@@ -586,6 +625,114 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-20-09": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Blood-Stage Gelsolin vs CSF Discordance, PBMC Coordination, Aging Clocks & Indian Genetics",
+        "dlt": ["GSN Blood vs CSF Flip", "23 Overlaps · CyTOF 0/29 FDR", "CHIT1 Clock & India n=73"],
+        "htk": "Separated Strange 2026 muscle-derived blood-stage gelsolin from CNS/CSF compartments across 4 independent cohorts, registered the UNC/Duke CyTOF PBMC overlap cluster (23 total; 0/29 donor-level FDR<0.05), and added Zhao NYGC CHIT1 clock-inversion and Roychowdhury North India prevalence bounds.",
+        "tk": "Deduplicates Strange Oxford (n=381) and Tel Aviv (n=349) against Klimovski 2026, finds GSN (+0.017, permutation p=0.348) and CRTAC1 (-0.037, p=0.051) non-significant in UKB plasma and NEALS longitudinal CSF (n=14, 52 visits; NPTX2 -0.267, VGF -0.108) while GSN rises in unpooled Dellar CSF (+0.115), and flags 8 CyTOF collisions.",
+        "plbl": "Prior Biofluid, PBMC & Aging-Clock Notes Before Overlap Deduplication & Longitudinal CSF Audits",
+        "sv": [
+            "Strange 2026 Blood-Stage Gelsolin Deduplication & Four-Cohort CSF / Pre-Symptomatic Plasma Firewall",
+            "Dhawka MIT CyTOF Simplex/FDR Re-Audit, Zhao CHIT1 Aging-Clock Inversion & Roychowdhury North India Cohort",
+        ],
+    },
+    "UPD-2026-12-20-08": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Cortical snRNA Reproducibility, Splicing Models, K82 Acetylation & Takeuchi Wald",
+        "dlt": ["KALRN Ctrl+ · PTPRT 6/6", "AlphaGenome sQTL r=0.041", "K82Ac 0 Enzyme · Figshare df=8"],
+        "htk": "Completed full-text and empirical audits of 8 non-commercial or unspecified-license splicing, single-nucleus, genomic foundation model, K82 acetylation, synonymous-variant, and Figshare companion resources, holding GRM3, UNC13C, RPTOR, EHMT1, TDP-43 K82 acetylation, and CLDN11 off-portfolio with zero redistributed third-party files.",
+        "tk": "Closes Yang/Breen donor counts (3 DLPFC/4 OFC), adds Dattilo 24h c-circUNC13A lag (EALS-001), van Dijk KALRN control-positivity (EALS-035) and EALS-036 validation (GRM3 spinal MN +0.294), Talukder AlphaGenome sQTL Spearman r=0.041 (EALS-007), CLDN11 0-ALS ceiling, Zhang 20 nM BTZ/0-enzyme K82Ac, Saravanan <=25-nt gap, and Takeuchi df=8 Wald inflation.",
+        "plbl": "Prior Splicing, snRNA & Foundation-Model Notes Before Full-Text & Empirical Reconciliation",
+        "sv": [
+            "Yang/Breen Donor N, van Dijk Cortical snRNA Reproducibility (KALRN/PTPRT/GRM3/UNC13C) & Dattilo CircRNAs",
+            "AlphaGenome sQTL & Fine-Tuned CLDN11, Zhang K82Ac PDF, Saravanan Synonymous VUS & Local Figshare df=8 Audit",
+        ],
+    },
+    "UPD-2026-12-20-07": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Secretory Autophagy Modifiers, Failed Valproate Trial & HERV-K RNA Condensates",
+        "dlt": ["YKT6 vs SEC22B (EALS-023)", "VPA RCT NCT00136110 Futile", "VER155008 +56% PETANS"],
+        "htk": "Separated opposing Drosophila/NSC-34 secretory-autophagy modifiers across EALS-023 (YKT6/SEC22B), EALS-034 (Atg7 healthy-control toxicity), EALS-020 (NH4Cl polyGA release), and EALS-062 (v-ATPase), locked failed human valproate trial NCT00136110 (PMID:19743466), and framed human motor-neuron HERV-K NRTI-vs-DsiRNA tests.",
+        "tk": "Contrasts presymptomatic-only Drosophila G4C2-36R valproate rescue against clinical futility in Piepers 2009 Ann Neurol (165 enrolled / n=163 analyzed, 12-mo survival 0.72 vs 0.88 placebo), separates EALS-016 from SEC22B, and logs Chang & Dubnau Hsp70-negative nuclear pTDP-43 spheres (PETANS; +56% under VER155008) after cis primer-binding-site (PBS) deletion.",
+        "plbl": "Prior Autophagy & Antiretroviral Cards Before Secretory-DPR, Valproate RCT & HERV-K Audits",
+        "sv": [
+            "Smeele Secretory-Autophagy Genetics Across EALS-023/034/020/062 & Failed Human Valproate Trial NCT00136110",
+            "Chang & Dubnau HERV-K LTR R-Domain PETANS, VER155008 +56% Surge & Human iPSC-MN NRTI-vs-DsiRNA Hypothesis",
+        ],
+    },
+    "UPD-2026-12-20-06": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "SLC25A51 SARM1 Modifier, cGAS Chemistry Split, PFN1 Polarity Correction & STING1 HAQ",
+        "dlt": ["PFN1 Polarity: Unproven", "SS-1386 vs TDI-6570 Split", "Native American 51.61% HAQ"],
+        "htk": "Completed full-text mechanistic audits of Barbar SLC25A51, Liu cGAS inhibitors, Lindamood PFN1 ER-phagy, and Aybar-Torres & Jin STING1 HAQ, prospectively correcting UPD-2026-12-19-05 PFN1 polarity to unproven, adding species/chemistry and shared-reference bounds on EALS-053, and holding SLC25A51/NUDT9 off-portfolio (0/3 admission criteria).",
+        "tk": "Documents SLC25A51 residual-NMNAT2/GAPDH thresholds in non-ALS neuropathy mice, separates human SS-1386 (10 uM, undisclosed structure) from mouse TDI-6570 (SOD1-G93A null; shared-reference i.i.d. null r=-0.496 / -0.940), confirms SN-011 viability was never tested in PFN1 KO, and extends EALS-053 STING1 HAQ/AQ trial genotyping to Native American populations (AFR neutral HWE P=0.949).",
+        "plbl": "Prior Abstract-Only SARM1 & cGAS-STING Notes Including UPD-2026-12-19-05 PFN1 Polarity",
+        "sv": [
+            "Barbar SLC25A51 SARM1 Modifier (0/3 Criteria) & Liu SS-1386 vs TDI-6570 Chemistry / Shared-Reference Audit",
+            "Lindamood PFN1 ER-Phagy Polarity Correction (Unproven) & Aybar-Torres Pan-Ancestry STING1 HAQ Guardrail",
+        ],
+    },
+    "UPD-2026-12-20-05": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "CIRI2 GT-AG Cryptic-CircRNA Firewall & Human ALS MITD1, RNASEL & RLIG1 Boundaries",
+        "dlt": ["CIRI2 GT-AG Shield", "L1HS: OAS Up / RTCB-RLIG1 Down", "RLIG1 118-nt 38-aa NMD"],
+        "htk": "Installed a CIRI2 canonical GT-AG firewall around Dattilo 2026 UNC13A cryptic circRNAs (EALS-001) and mapped composition-adjusted human ALS MITD1, VPS4A, RNASEL, OAS1-3, RTCB, and RLIG1 retrotransposon boundaries beside EALS-019 and EALS-033 while keeping speculative excision-religation conjectures pre-experimental.",
+        "tk": "Verifies CIRI2 (PMID:28334140) filters non-canonical UU|UA and [G/U]|[A/C] circles by default; shows ALS MITD1 tracks L1HS (comp p=7.6e-7) not ISG15 with null UKB Olink ST7, OAS1-3 rise while RTCB/RLIG1 plunge, neuronal RNASEL drops, and RLIG1 Exon-2 skipping yields a 38-aa NMD PTC.",
+        "plbl": "Prior Cryptic-CircRNA & Retrotransposon Watches Before CIRI2 & Composition Audits",
+        "sv": [
+            "CIRI2 Canonical GT-AG Shielding on Dattilo 2026 UNC13A Cryptic CircRNAs (Pre-Experimental Conjectures Unproven)",
+            "Human ALS MITD1, OAS1-3, RNASEL, RTCB & RLIG1 Composition-Adjusted TE & 118-nt Exon-2 NMD Boundaries",
+        ],
+    },
+    "UPD-2026-12-20-04": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "SRL rs58255304 Isoform-Switch Benchmark & Affinity-Proteomics PAV Counter-Screen",
+        "dlt": ["SRL 486/932/857/473 aa", "GTEx v10 sQTL p=2.4e-305", "ALS GWAS/Exome/Muscle Null"],
+        "htk": "Replicated the SRL rs58255304 NMD-rescue isoform switch across GENCODE v46, GTEx v10/v8, gnomAD v4.1, and GWAS Catalog v2 as a primary-verified affinity-proteomics PAV counter-screen benchmark beside EALS-017/043/044/045 while proving complete human ALS genetic and skeletal-muscle proteome nullity.",
+        "tk": "Confirms ENST00000572111.1 486-aa NMD PTC vs 932-aa rs58255304 rescue (Muscle_Skeletal sQTL p=2.43e-305) vs 857-aa GT bypass, exact gnomAD v4.1 within-ancestry HWE (N=228,276), Suhre 2025 MS I3L4D6 pQTL (p=6e-38), and trans-ITGB6 Olink vs Koprulu 2026 flip alongside null ALS GWAS, exome, and PXD060425 muscle.",
+        "plbl": "Prior Biofluid Proteomics Counter-Screens Without a Reference-Frameshift PAV Benchmark",
+        "sv": [
+            "Primary GENCODE v46, GTEx v10, gnomAD v4.1 & Cross-Platform pQTL Replication of SRL rs58255304",
+            "Complete Human ALS Genetic, Skeletal-Muscle Proteome (PXD060425) & CNS/Biofluid Nullity",
+        ],
+    },
+    "UPD-2026-12-20-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ALLFTD Multi-Platform CSF & Circulating ALS Survival Proteomics Full-Text Reviews",
+        "dlt": ["Saloner N=566 · MMP10 Pick's", "Klimovski C-index +0.038 · BMI Gap", "+2 Overlaps · 339 Trials"],
+        "htk": "Completed full-text and MIT code reviews of Saloner 2026 ALLFTD CSF (N=566) and Klimovski 2026 circulating ALS survival proteomics, registering UCSF/ALLFTD CSF and UKB-PPP Olink plasma overlap groups (22 clusters), linking NCT04363684 and NCT05184569 (339 trial records), and adding passive-cytolysis and Trautwig CSF checks.",
+        "tk": "Verifies Saloner MMP10 Pick's specificity (AUC=0.98), NPTX2 severity (kME=0.83/0.70), and HOMER1/DLG4 passive-cytolysis vs LC-MS/Spillman bounds, plus Klimovski Oxford serum C-index gain +0.038 over clinical plus NfL bounded by omitted BMI, UKB IGFBP2 null, and cross-sectional Trautwig center-adjusted CSF nulls.",
+        "plbl": "Prior Abstract-Only Notes Before Full-Text, MIT Code & Antemortem ALS CSF Reviews",
+        "sv": [
+            "Saloner 2026 ALLFTD/UCSF CSF (N=566): Pick's MMP10, NPTX2 Severity & Passive-Cytolysis Check",
+            "Klimovski 2026 Serum Survival & MIT Code Review: Omitted BMI, Overlaps & Trautwig Center-Adjusted CSF Nulls",
+        ],
+    },
+    "UPD-2026-12-20-02": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Full-Text Upstream TDP-43 Analysis: ACE-339, circT3, NTD Oligomerization & Phase-Separation",
+        "dlt": ["ACE-339: No Structure/Kp,uu", "circT3 11.6 nt/Protein", "Zbinden NTD · Choi Yeast"],
+        "htk": "Completed full-text reviews of four upstream TDP-43 mechanism preprints (Kokes ACE-339, Wu circT3, Zbinden NTD oligomerization, Choi polyampholyte amyloid decoupling), routing all four strictly as exploratory benchmarks across 16 active splicing loci with no oligonucleotide sequence disclosures and 0 tier changes.",
+        "tk": "Reviews Kokes ACE-339 (10-100 uM arsenite rescue with no SMILES, Kp,uu, PDB 7PY2/8CG3 fibril, or NTD checks), Wu circT3 (11.6 nt/protein tandem RRM1-RRM2 footprint; no UNC13A, RIG-I/TLR, sequestration-sink, or intrathecal checks), Zbinden dispersed-UG NTD oligomerization (EALS-006 KCNQ2), and Choi yeast/U2OS polyampholyte models.",
+        "plbl": "Prior Abstract-Level Preprint Notes Without Full-Text Assay or Disclosure Reviews",
+        "sv": [
+            "ACE-339 Small Molecule & circT3 Circular Aptamer Full-Text Disclosure & Stoichiometry Benchmarks",
+            "Zbinden Dispersed-UG NTD Oligomerization (EALS-006 KCNQ2) & Choi Polyampholyte Amyloid-Decoupling Models",
+        ],
+    },
+    "UPD-2026-12-20-01": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Full Non-Commercial Evaluation of KCC2 (SLC12A5), SETD5, ZFHX3 GGC & SALSPPD",
+        "dlt": ["+2 Direct-Fetch Datasets (72)", "0/3 Portfolio Admissions", "KCC2 · SETD5 · ZFHX3 Held"],
+        "htk": "Registered direct-fetch non-commercial Zussa 2026 ZFHX3 (CC BY-NC 4.0) and Shibata 2026 SETD5 (CC BY-NC-ND 4.0) datasets (72 total; never redistributed), reviewed Khademullah 2023/2026 KCC2, held KCC2, SETD5, and ZFHX3 off-portfolio under uniform three-criterion admission rules, added the Project MinE WGS/exome overlap cluster, and logged SALSPPD.",
+        "tk": "Separates Khademullah 2023 bioRxiv (mouse LS-F65788 ELISA, prochlorperazine 1,386-2,772x DRD2 Ki, CLP290 GABA_A caveat) from paywalled Sci Transl Med 2026; verifies Shibata SETD5 MOESM3 (42 sheets, 17/17 p-values) against null Ribo-seq/SLAM-seq/proteomics; confirms 0/5,785 ALS >=42 ZFHX3 carriers with 100% motif confounding quarantined.",
+        "plbl": "Prior Abstract/Metadata Holds on Four Non-Commercial ALS Datasets & Preprints",
+        "sv": [
+            "KCC2 (SLC12A5) 2023 Preprint vs Paywalled 2026 Assay, Pharmacology, Cryo-EM & Equilibrium Review",
+            "SETD5 MOESM3 (42 Sheets), ZFHX3 Zenodo (7,552 Samples, Motif Confounding) & Empty SALSPPD Archive",
+        ],
+    },
     "UPD-2026-12-19-12": {
         "sc": "CONFIRMED_AUDIT",
         "shdr": "Dec 2026 Horizon Watch: 7 Verified ALS Papers & 5 Net-New CT.gov Trials",
@@ -675,7 +822,7 @@ UPDATES_DISPLAY: dict[str, dict[str, object]] = {
         "shdr": "Dec 2026 3D Structures (23QZ, 32SR, 47NH) & cGAS-TBK1-TIA1 Firewall",
         "dlt": ["PDB 23QZ/32SR/47NH Staged", "23QZ Opposite Polarity", "TIA1->cGAS Derepression"],
         "htk": "Staged Dec 2026 RCSB PDB structures 23QZ (STING agonist C92), 32SR (NLRP3 phenolic-pyridazine A1KFL template), and 47NH (1.90 A JAK1+Zemprocitinib), tightening opposite-polarity STING, PFN1-regulated ER-phagy, and TIA1 translational-derepression firewalls across EALS-019, EALS-053, and EALS-058.",
-        "tk": "Verifies PDB 23QZ C92 (PMID:42336656) is a proton-channel-blocking STING agonist opposite to EALS-053 inhibition, logs NLRP3 phenolic-pyridazine template 32SR (distinct from Roche's hERG-flagged pyridazino-indole series) and JAK1 47NH (Wager MPO 5.411), and balances Zhao 2026 TIA1 p.P362L cGAS derepression (PMID:43199567) against PFN1-regulated protective cGAS-STING ER-phagy.",
+        "tk": "Verifies PDB 23QZ C92 (PMID:42336656) is a proton-channel-blocking STING agonist opposite to EALS-053 inhibition, logs NLRP3 phenolic-pyridazine template 32SR (distinct from Roche's hERG-flagged pyridazino-indole series) and JAK1 47NH (Wager MPO 5.411), and balances Zhao 2026 TIA1 p.P362L cGAS derepression (PMID:43199567) against PFN1-regulated cGAS-STING ER-phagy (revised unproven, UPD-2026-12-20-06).",
         "plbl": "Prior EALS-019/053/058 Bounds Before Dec 2026 PDB & TIA1/ER-Phagy Releases",
         "sv": [
             "Dec 2026 Experimental 3D Structures (23QZ STING, 32SR NLRP3 & 47NH JAK1)",

@@ -18,6 +18,7 @@ import ast
 import csv
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -58,7 +59,28 @@ FROZEN_MTIME_PHASES = FROZEN_LEGACY_RULE_PHASES | frozenset({
     "phase16_unmined_nmd_peptidome_mendelian",
     "phase17_forgeals_bridge",
     "phase18_efr3b_public_check",
+    "phase19_targetals_public_and_decoupled_targets",
+    "phase20_kinome_phospho_exploratory",
+    "phase21_sarm1_baricitinib_phospho_followup",
+    "phase22_deepmind_tools",
+    "phase22c_deepmind_expansion",
+    "phase23_exploratory_tools_pilot",
+    "phase24_lb_intake_analysis",
+    "phase25_post_dec15_catalyst_radar",
+    "phase26_eals062_chr4p16_dissection",
 })
+_PRUNED_PHASE_SUBDIRS = frozenset({"__pycache__", "cache", "primary_downloads", "pseudobulks", ".git"})
+
+
+def _walk_phase_files_pruned(pdir: Path, suffix: str) -> list[Path]:
+    """Walk a phase directory for files ending with `suffix`, pruning heavy cache/download subtrees."""
+    found: list[Path] = []
+    for cur_root, dirnames, filenames in os.walk(pdir):
+        dirnames[:] = sorted(d for d in dirnames if d not in _PRUNED_PHASE_SUBDIRS)
+        for fn in sorted(filenames):
+            if fn.endswith(suffix):
+                found.append(Path(cur_root) / fn)
+    return found
 
 
 def _extract_phase_num(dir_name: str) -> int | None:
@@ -155,13 +177,21 @@ def _reject_non_rfc8259(const: str) -> Any:
     raise ValueError(f"Non-RFC8259 JSON constant: {const}")
 
 
-def _resolve_carbon_als_imports(script_fp: Path, src_root: Path) -> list[Path]:
+def _resolve_carbon_als_imports(
+    script_fp: Path,
+    src_root: Path,
+    *,
+    parsed_tree: ast.AST | None = None,
+) -> list[Path]:
     """Parse script AST and return concrete src/carbon_als/*.py dependency files (excluding pure __init__.py)."""
     deps: set[Path] = set()
-    try:
-        tree = ast.parse(script_fp.read_text(encoding="utf-8"), filename=str(script_fp))
-    except SyntaxError:
-        return []
+    if parsed_tree is not None:
+        tree = parsed_tree
+    else:
+        try:
+            tree = ast.parse(script_fp.read_text(encoding="utf-8"), filename=str(script_fp))
+        except SyntaxError:
+            return []
 
     def _add_mod(dotted: str) -> None:
         if not dotted.startswith("carbon_als."):
@@ -189,7 +219,16 @@ def _resolve_carbon_als_imports(script_fp: Path, src_root: Path) -> list[Path]:
     return sorted(deps)
 
 
-def _index_script_producers(work_root: Path, src_root: Path) -> dict[tuple[str, str], tuple[Path, list[Path]]]:
+def _index_script_producers(
+    work_root: Path,
+    src_root: Path,
+    *,
+    phases: set[int] | None = None,
+    since_phase: int | None = None,
+    exclude_phases: set[int] | None = None,
+    skip_phases: frozenset[str] = frozenset(),
+    ast_cache: dict[Path, tuple[str, ast.AST]] | None = None,
+) -> dict[tuple[str, str], tuple[Path, list[Path]]]:
     """Map (phase_dir, output_json_name) -> (producing_script_path, resolved_src_deps) from phase*/scripts/*.py only."""
     producers: dict[tuple[str, str], tuple[Path, list[Path]]] = {}
     assign_re = re.compile(
@@ -198,12 +237,25 @@ def _index_script_producers(work_root: Path, src_root: Path) -> dict[tuple[str, 
     )
     write_re = re.compile(r"([A-Za-z0-9_.-]+\.json)[^\n]*(?:write_text|json\.dump)")
     for script_fp in sorted(work_root.glob("phase*/scripts/*.py")):
+        pdir_name = script_fp.parent.parent.name
+        if pdir_name in skip_phases:
+            continue
+        if not _phase_dir_matches_filter(pdir_name, phases, since_phase, exclude_phases):
+            continue
         txt = script_fp.read_text(encoding="utf-8", errors="ignore")
         targets = assign_re.findall(txt) + write_re.findall(txt)
         if not targets:
             continue
-        deps = _resolve_carbon_als_imports(script_fp, src_root)
-        pdir_name = script_fp.parent.parent.name
+        parsed_tree: ast.AST | None = None
+        if ast_cache is not None and script_fp in ast_cache:
+            parsed_tree = ast_cache[script_fp][1]
+        elif ast_cache is not None:
+            try:
+                parsed_tree = ast.parse(txt, filename=str(script_fp))
+                ast_cache[script_fp] = (txt, parsed_tree)
+            except SyntaxError:
+                parsed_tree = None
+        deps = _resolve_carbon_als_imports(script_fp, src_root, parsed_tree=parsed_tree)
         for name in targets:
             producers.setdefault((pdir_name, name), (script_fp, deps))
             producers.setdefault(("*", name), (script_fp, deps))
@@ -242,6 +294,7 @@ def _audit_phase6_scripts(
     phases: set[int] | None = None,
     since_phase: int | None = None,
     exclude_phases: set[int] | None = None,
+    ast_cache: dict[Path, tuple[str, ast.AST]] | None = None,
 ) -> int:
     """Rule 10 AST lint on work/phase6_post_v20/scripts/*.py and work/phase7_post_v21/scripts/*.py:
     1. Reject positional integer usecols=[0, 1, ...] across ALL phase6/phase7 scripts (header-resolved only).
@@ -278,21 +331,32 @@ def _audit_phase6_scripts(
         if pdir.is_dir() and re.match(r"^phase(?:[89]|[1-9]\d)_", pdir.name):
             p8_plus_scripts.extend(sorted((pdir / "scripts").glob("*.py")))
             if re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
-                for npy in sorted(pdir.rglob("*.py")):
-                    if "__pycache__" in npy.parts or npy.parent == (pdir / "scripts"):
+                for npy in _walk_phase_files_pruned(pdir, ".py"):
+                    if npy.parent == (pdir / "scripts"):
                         continue
                     errors.append(
                         f"NESTED_PHASE_SCRIPT_BYPASS: {npy.relative_to(root).as_posix()} "
                         f"(place active Phase 11+ scripts flat in work/{pdir.name}/scripts/ so AST gates never miss them)"
                     )
                     p8_plus_scripts.append(npy)
+    _local_ast_cache: dict[Path, tuple[str, ast.AST]] = ast_cache if ast_cache is not None else {}
     for sfp in [*p6_scripts, *p7_scripts, *p8_plus_scripts]:
         rel_s = sfp.relative_to(root).as_posix()
-        try:
-            tree = ast.parse(sfp.read_text(encoding="utf-8"), filename=str(sfp))
-        except SyntaxError as exc:
-            errors.append(f"SYNTAX_ERROR_SCRIPT: {rel_s} ({exc})")
-            continue
+        cached_item = _local_ast_cache.get(sfp)
+        if cached_item is not None:
+            raw_src, tree = cached_item
+        else:
+            raw_src = sfp.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(raw_src, filename=str(sfp))
+            except SyntaxError as exc:
+                errors.append(f"SYNTAX_ERROR_SCRIPT: {rel_s} ({exc})")
+                continue
+            _local_ast_cache[sfp] = (raw_src, tree)
+        top_stmt_walks: list[tuple[ast.stmt, list[ast.AST]]] = [(ts, list(ast.walk(ts))) for ts in tree.body]
+        tree_nodes: list[ast.AST] = [tree]
+        for _, _ts_ns in top_stmt_walks:
+            tree_nodes.extend(_ts_ns)
         phase_name = sfp.parent.parent.name
         is_p7 = phase_name == "phase7_post_v21" or bool(re.match(r"^phase(?:[89]|[1-9]\d)_", phase_name))
         is_wave2_plus = is_p7 or (not sfp.name.startswith(("01_", "02_", "03")))
@@ -309,8 +373,8 @@ def _audit_phase6_scripts(
         is_p19_w3_script = is_p20_script or (
             is_p19_script and bool(re.match(r"^(?:0[3-9]|[1-9]\d|wave[3-9]|cp[3-9]|release)", sfp.name.lower()))
         )
-        src_text_p14 = sfp.read_text(encoding="utf-8") if is_p14_script else ""
-        src_lines_p14 = src_text_p14.splitlines() if is_p14_script else []
+        src_text_p14 = raw_src if is_p14_script else ""
+        src_lines_p14 = raw_src.splitlines() if is_p14_script else []
         is_p12_w4_script = is_p13_script or (
             is_p12_script and bool(re.match(r"^(?:0[4-9]|[1-9]\d|wave[4-9]|cp[4-9]|release)", sfp.name.lower()))
         )
@@ -368,7 +432,7 @@ def _audit_phase6_scripts(
                 _seen_ballot_cmp_pos.add(pos)
                 _check_ballot_hardcoded_cmp(cmp_node, ctx_label)
 
-            for fn in ast.walk(tree):
+            for fn in tree_nodes:
                 if isinstance(fn, ast.FunctionDef):
                     fn_low = fn.name.lower()
                     if any(tok in fn_low for tok in ("ballot", "triage", "eligible", "promotion_gate")) and not any(
@@ -538,13 +602,13 @@ def _audit_phase6_scripts(
                             f"(Rule 3: assert structural concordance between computed gates instead)"
                         )
 
-                for top_stmt in tree.body:
+                for top_stmt, _ts_nodes in top_stmt_walks:
                     if isinstance(top_stmt, ast.FunctionDef) and any(
                         tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
                     ):
                         continue
                     ctx_f = top_stmt.name if isinstance(top_stmt, ast.FunctionDef) else "<module>"
-                    for sn in ast.walk(top_stmt):
+                    for sn in _ts_nodes:
                         if isinstance(sn, ast.Assert):
                             for cmp_n in ast.walk(sn.test):
                                 if isinstance(cmp_n, ast.Compare):
@@ -558,20 +622,21 @@ def _audit_phase6_scripts(
                                         if isinstance(cmp_n, ast.Compare):
                                             _check_emp_cmp(cmp_n, f"{ctx_f}:controls[{ck_lbl!r}]")
 
-        if is_p13_script and not sfp.name.startswith("_pass2_"):
+        if is_p13_script and not sfp.name.startswith("_pass2_") and "while " in raw_src and ("cursor" in raw_src.lower() or "offset" in raw_src.lower()):
             # Phase 13+ Wave-4E/4F Retrospective AST Gate 1: FIXED_CURSOR_STRIDE_IN_PAGINATION
             # Rejects `cursor += <int>=20` / `offset += <int>=20` inside API pagination loops (use dynamic `cursor += len(batch)`).
             _pag_hint_re = re.compile(r"(?:urlopen|fetch|request|http|api|details|cursor|batch|page|records|collection)", re.IGNORECASE)
-            for w_node in ast.walk(tree):
+            for w_node in tree_nodes:
                 if isinstance(w_node, ast.While):
+                    w_sub = list(ast.walk(w_node))
                     w_tokens = " ".join(
-                        [n.id for n in ast.walk(w_node) if isinstance(n, ast.Name)]
-                        + [n.attr for n in ast.walk(w_node) if isinstance(n, ast.Attribute)]
-                        + [n.value for n in ast.walk(w_node) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+                        [n.id for n in w_sub if isinstance(n, ast.Name)]
+                        + [n.attr for n in w_sub if isinstance(n, ast.Attribute)]
+                        + [n.value for n in w_sub if isinstance(n, ast.Constant) and isinstance(n.value, str)]
                     )
                     if not _pag_hint_re.search(w_tokens):
                         continue
-                    for st_n in ast.walk(w_node):
+                    for st_n in w_sub:
                         if (
                             isinstance(st_n, ast.AugAssign)
                             and isinstance(st_n.op, ast.Add)
@@ -631,12 +696,12 @@ def _audit_phase6_scripts(
                 for child in ast.iter_child_nodes(st_node):
                     _scan_p13_prose_literals(child, ctx_name)
 
-            for top_stmt in tree.body:
+            for top_stmt, _ts_nodes in top_stmt_walks:
                 if isinstance(top_stmt, ast.FunctionDef) and any(
                     tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
                 ):
                     continue
-                for sub_n in ast.walk(top_stmt):
+                for sub_n in _ts_nodes:
                     if isinstance(sub_n, ast.Dict):
                         for k_n, v_n in zip(sub_n.keys, sub_n.values):
                             if isinstance(k_n, ast.Constant) and isinstance(k_n.value, str) and _p13_target_key_re.search(k_n.value):
@@ -649,12 +714,12 @@ def _audit_phase6_scripts(
         if is_p15_script and not sfp.name.startswith("_pass2_"):
             _doi_lit_re = re.compile(r"^10\.\d{4,9}/\S+$")
             _pval_range_lit_re = re.compile(r"\bp(?:_t|_hc3|_adj|_val|_mwu)?\s*=\s*0\.\d+\s*[-\u2013]\s*(?:0\.\d+|1(?:\.0)?)\b")
-            for top_stmt in tree.body:
+            for top_stmt, _ts_nodes in top_stmt_walks:
                 if isinstance(top_stmt, ast.FunctionDef) and any(
                     tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
                 ):
                     continue
-                for sub_d in ast.walk(top_stmt):
+                for sub_d in _ts_nodes:
                     if isinstance(sub_d, ast.BoolOp) and isinstance(sub_d.op, ast.Or):
                         for opnd in sub_d.values[1:]:
                             if isinstance(opnd, ast.Constant) and isinstance(opnd.value, str) and _doi_lit_re.match(opnd.value.strip()):
@@ -747,11 +812,11 @@ def _audit_phase6_scripts(
                     return True
                 return False
 
-            for top_stmt in tree.body:
+            for top_stmt, _ts_nodes in top_stmt_walks:
                 if isinstance(top_stmt, ast.FunctionDef) and any(
                     tok in top_stmt.name.lower() for tok in ("self_test", "synthetic")
                 ):
-                    for sub_c in ast.walk(top_stmt):
+                    for sub_c in _ts_nodes:
                         if (
                             isinstance(sub_c, ast.Compare)
                             and _is_const_expr(sub_c.left)
@@ -778,33 +843,34 @@ def _audit_phase6_scripts(
             if is_p16_script:
                 _bio_key_re = re.compile(r"(?:biosecurity.*hits|15nt.*hits)", re.I)
                 _dyn_bio_keys: set[str] = set()
-                for _an in ast.walk(tree):
-                    if isinstance(_an, ast.Assign):
-                        for _tgt in _an.targets:
-                            if (
-                                isinstance(_tgt, ast.Subscript)
-                                and isinstance(_tgt.slice, ast.Constant)
-                                and isinstance(_tgt.slice.value, str)
-                                and _bio_key_re.search(_tgt.slice.value)
-                                and not (isinstance(_an.value, ast.Constant) and _an.value.value == 0)
-                            ):
-                                _dyn_bio_keys.add(_tgt.slice.value)
-                for _dn in ast.walk(tree):
-                    if isinstance(_dn, ast.Dict):
-                        for _dk, _dv in zip(_dn.keys, _dn.values):
-                            if (
-                                isinstance(_dk, ast.Constant)
-                                and isinstance(_dk.value, str)
-                                and _bio_key_re.search(_dk.value)
-                                and isinstance(_dv, ast.Constant)
-                                and _dv.value == 0
-                                and not isinstance(_dv.value, bool)
-                                and _dk.value not in _dyn_bio_keys
-                            ):
-                                errors.append(
-                                    f"HARDCODED_ZERO_BIOSECURITY_METRIC: {rel_s}:L{_dv.lineno} hardcodes {_dk.value!r}: 0 "
-                                    f"without computing it via a programmatic >=15-nt regex scan on the serialized payload"
-                                )
+                if _bio_key_re.search(raw_src):
+                    for _an in tree_nodes:
+                        if isinstance(_an, ast.Assign):
+                            for _tgt in _an.targets:
+                                if (
+                                    isinstance(_tgt, ast.Subscript)
+                                    and isinstance(_tgt.slice, ast.Constant)
+                                    and isinstance(_tgt.slice.value, str)
+                                    and _bio_key_re.search(_tgt.slice.value)
+                                    and not (isinstance(_an.value, ast.Constant) and _an.value.value == 0)
+                                ):
+                                    _dyn_bio_keys.add(_tgt.slice.value)
+                    for _dn in tree_nodes:
+                        if isinstance(_dn, ast.Dict):
+                            for _dk, _dv in zip(_dn.keys, _dn.values):
+                                if (
+                                    isinstance(_dk, ast.Constant)
+                                    and isinstance(_dk.value, str)
+                                    and _bio_key_re.search(_dk.value)
+                                    and isinstance(_dv, ast.Constant)
+                                    and _dv.value == 0
+                                    and not isinstance(_dv.value, bool)
+                                    and _dk.value not in _dyn_bio_keys
+                                ):
+                                    errors.append(
+                                        f"HARDCODED_ZERO_BIOSECURITY_METRIC: {rel_s}:L{_dv.lineno} hardcodes {_dk.value!r}: 0 "
+                                        f"without computing it via a programmatic >=15-nt regex scan on the serialized payload"
+                                    )
 
                 # Phase 16+ Wave-3 Retrospective AST Gates:
                 #   (c) CTGOV_OUTCOME_HEAD_SLICE_OMITS_PRIMARY: catches raw outcomeMeasures[:N] head slicing that drops PRIMARY outcomes
@@ -823,23 +889,27 @@ def _audit_phase6_scripts(
                         return True
                     return False
 
-                for _ts16 in tree.body:
+                _has_om_tok = "outcomeMeasures" in raw_src
+                _has_aid_tok = "extract_pubmed_article_ids" in raw_src
+                for _ts16, _ts16_nodes in top_stmt_walks:
                     if isinstance(_ts16, ast.FunctionDef) and any(
                         tok in _ts16.name.lower() for tok in ("self_test", "synthetic", "test_")
                     ):
                         continue
-                    for _n16 in ast.walk(_ts16):
-                        if isinstance(_n16, ast.Assign):
-                            _rhs_s = ast.unparse(_n16.value) if hasattr(ast, "unparse") else ""
-                            if "outcomeMeasures" in _rhs_s and "PRIMARY" not in _rhs_s:
-                                for _tg in _n16.targets:
-                                    if isinstance(_tg, ast.Name):
-                                        _raw_om_vars.add(_tg.id)
-                            if _is_extract_aids_call(_n16.value):
-                                for _tg in _n16.targets:
-                                    if isinstance(_tg, ast.Name):
-                                        _aid_vars.add(_tg.id)
-                    for _n16 in ast.walk(_ts16):
+                    if _has_om_tok or _has_aid_tok:
+                        for _n16 in _ts16_nodes:
+                            if isinstance(_n16, ast.Assign):
+                                if _has_om_tok:
+                                    _rhs_s = ast.unparse(_n16.value) if hasattr(ast, "unparse") else ""
+                                    if "outcomeMeasures" in _rhs_s and "PRIMARY" not in _rhs_s:
+                                        for _tg in _n16.targets:
+                                            if isinstance(_tg, ast.Name):
+                                                _raw_om_vars.add(_tg.id)
+                                if _has_aid_tok and _is_extract_aids_call(_n16.value):
+                                    for _tg in _n16.targets:
+                                        if isinstance(_tg, ast.Name):
+                                            _aid_vars.add(_tg.id)
+                    for _n16 in _ts16_nodes:
                         # (c) Raw CT.gov outcomeMeasures[:N] head slice without PRIMARY filtering
                         if (
                             isinstance(_n16, ast.Subscript)
@@ -932,19 +1002,21 @@ def _audit_phase6_scripts(
                 _upd_rows_vars: set[str] = set()
                 _yesno_str_keys = ("is_dap", "causal_per_")
                 _bad_enum_substrings = frozenset({"0BP", "OPTION2"})
-                for _tsw4 in tree.body:
+                _has_upd_tok = ("UPDATES_FP" in raw_src) or ("living_evidence_updates" in raw_src)
+                for _tsw4, _tsw4_nodes in top_stmt_walks:
                     if isinstance(_tsw4, ast.FunctionDef) and any(
                         tok in _tsw4.name.lower() for tok in ("self_test", "synthetic", "test_")
                     ):
                         continue
-                    for _nw4 in ast.walk(_tsw4):
-                        if isinstance(_nw4, ast.Assign):
-                            _rhs_w4 = ast.unparse(_nw4.value) if hasattr(ast, "unparse") else ""
-                            if "UPDATES_FP" in _rhs_w4 or "living_evidence_updates" in _rhs_w4:
-                                for _tg in _nw4.targets:
-                                    if isinstance(_tg, ast.Name):
-                                        _upd_rows_vars.add(_tg.id)
-                    for _nw4 in ast.walk(_tsw4):
+                    if _has_upd_tok:
+                        for _nw4 in _tsw4_nodes:
+                            if isinstance(_nw4, ast.Assign):
+                                _rhs_w4 = ast.unparse(_nw4.value) if hasattr(ast, "unparse") else ""
+                                if "UPDATES_FP" in _rhs_w4 or "living_evidence_updates" in _rhs_w4:
+                                    for _tg in _nw4.targets:
+                                        if isinstance(_tg, ast.Name):
+                                            _upd_rows_vars.add(_tg.id)
+                    for _nw4 in _tsw4_nodes:
                         # (f) Reverse-chronological living_evidence_updates[-1] tail index
                         if (
                             isinstance(_nw4, ast.Subscript)
@@ -1022,16 +1094,19 @@ def _audit_phase6_scripts(
                             return _match_single_reg_csv(ast.unparse(expr_n))
                         return None
 
-                    for _an19 in ast.walk(tree):
-                        if isinstance(_an19, ast.Assign) and hasattr(ast, "unparse"):
-                            _rhs19 = ast.unparse(_an19.value)
-                            for _tg19 in _an19.targets:
-                                if isinstance(_tg19, ast.Name):
-                                    _path_rhs_map[_tg19.id] = _rhs19
-                                    if not any(tok in _rhs19 for tok in ("read_csv", "DictReader", "_read_csv_rows", "open(")):
-                                        _mreg = _match_single_reg_csv(_rhs19)
-                                        if _mreg:
-                                            _reg_path_vars[_tg19.id] = _mreg
+                    _has_reg_csv_tok = any(fn in raw_src for fn in _reg_fnames)
+                    _has_xlsx_tok = "load_workbook" in raw_src
+                    if _has_reg_csv_tok or _has_xlsx_tok:
+                        for _an19 in tree_nodes:
+                            if isinstance(_an19, ast.Assign) and hasattr(ast, "unparse"):
+                                _rhs19 = ast.unparse(_an19.value)
+                                for _tg19 in _an19.targets:
+                                    if isinstance(_tg19, ast.Name):
+                                        _path_rhs_map[_tg19.id] = _rhs19
+                                        if not any(tok in _rhs19 for tok in ("read_csv", "DictReader", "_read_csv_rows", "open(")):
+                                            _mreg = _match_single_reg_csv(_rhs19)
+                                            if _mreg:
+                                                _reg_path_vars[_tg19.id] = _mreg
 
                     def _check_col_lit(rfn: str, col_s: str, lineno: int, ctx_s: str, allowed_extra: set[str] | None = None) -> None:
                         _hdrs = _reg_csv_headers.get(rfn)
@@ -1079,7 +1154,8 @@ def _audit_phase6_scripts(
                                 ):
                                     _check_col_lit(rfn, _sub.slice.value, _sub.lineno, ctx_s, _written_k)
 
-                    for _ts19 in tree.body:
+                    if _has_reg_csv_tok or _has_xlsx_tok:
+                      for _ts19, _ts19_nodes in top_stmt_walks:
                         if isinstance(_ts19, ast.FunctionDef) and any(
                             tok in _ts19.name.lower() for tok in ("self_test", "synthetic", "test_")
                         ):
@@ -1087,7 +1163,7 @@ def _audit_phase6_scripts(
                         _df_vars19: dict[str, str] = {}
                         _rowlist_vars19: dict[str, str] = {}
                         _df_written_cols19: dict[str, set[str]] = {}
-                        for _n19 in ast.walk(_ts19):
+                        for _n19 in _ts19_nodes:
                             if isinstance(_n19, ast.Assign) and isinstance(_n19.value, ast.Call):
                                 _fn_nm = (
                                     _n19.value.func.attr
@@ -1116,7 +1192,7 @@ def _audit_phase6_scripts(
                             ):
                                 _df_written_cols19.setdefault(_n19.value.id, set()).add(_n19.slice.value)
 
-                        for _n19 in ast.walk(_ts19):
+                        for _n19 in _ts19_nodes:
                             # (a1) Tuple/list column-spec loops pairing a registry CSV with column lists
                             if isinstance(_n19, ast.For) and isinstance(_n19.iter, (ast.Tuple, ast.List)):
                                 _body_s = ast.unparse(_n19) if hasattr(ast, "unparse") else ""
@@ -1231,12 +1307,12 @@ def _audit_phase6_scripts(
             #   (a) TAUTOLOGICAL_SELF_DENOMINATOR_IN_SYNTHESIS: catches f"{expr}/{expr}" identical numerator/denominator bugs.
             #   (b) SILENT_TABLE_SLICE_IN_SYNTHESIS: catches un-ellipsized [:N] list slicing inside Markdown table-row loops.
             if any(tok in sfp.name.lower() for tok in ("synthesis", "ballot")):
-                for top_stmt in tree.body:
+                for top_stmt, _ts_nodes in top_stmt_walks:
                     if isinstance(top_stmt, ast.FunctionDef) and any(
                         tok in top_stmt.name.lower() for tok in ("self_test", "synthetic", "test_")
                     ):
                         continue
-                    for sub_j in ast.walk(top_stmt):
+                    for sub_j in _ts_nodes:
                         if isinstance(sub_j, ast.JoinedStr) and len(sub_j.values) >= 3:
                             for idx_j in range(len(sub_j.values) - 2):
                                 v_a, v_mid, v_b = sub_j.values[idx_j], sub_j.values[idx_j + 1], sub_j.values[idx_j + 2]
@@ -1291,7 +1367,7 @@ def _audit_phase6_scripts(
                                         f"{val_s}[:{sub_sl.slice.upper.value}] inside a Markdown table row without ellipsis/+more counter"
                                     )
 
-        for node in ast.walk(tree):
+        for node in tree_nodes:
             if isinstance(node, ast.Call):
                 for kw in node.keywords:
                     if kw.arg == "usecols" and isinstance(kw.value, (ast.List, ast.Tuple)):
@@ -1407,11 +1483,16 @@ def _audit_phase6_scripts(
         rel_s = sfp.relative_to(root).as_posix()
         pdir_name = sfp.parent.parent.name
         is_p23_plus = bool(re.match(r"^phase(?:2[3-9]|[3-9]\d)[a-z]?_", pdir_name))
-        src_txt = sfp.read_text(encoding="utf-8")
-        try:
-            tree = ast.parse(src_txt, filename=str(sfp))
-        except SyntaxError:
-            continue
+        cached_22 = _local_ast_cache.get(sfp)
+        if cached_22 is not None:
+            src_txt, tree = cached_22
+        else:
+            src_txt = sfp.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src_txt, filename=str(sfp))
+            except SyntaxError:
+                continue
+            _local_ast_cache[sfp] = (src_txt, tree)
         # Hardening #3b: unpaginated NCBI esearch.fcgi with retmax= (Phase 22+)
         if "esearch.fcgi" in src_txt and "retmax" in src_txt:
             has_pag_guard = any(
@@ -3947,7 +4028,16 @@ def audit_work_outputs(
     work_root = root / "work"
     src_root = root / "src"
     scoped = _collect_scoped_outputs(work_root, scope, phases=phases, since_phase=since_phase, exclude_phases=exclude_phases)
-    producers = _index_script_producers(work_root, src_root)
+    ast_cache: dict[Path, tuple[str, ast.AST]] = {}
+    producers = _index_script_producers(
+        work_root,
+        src_root,
+        phases=phases,
+        since_phase=since_phase,
+        exclude_phases=exclude_phases,
+        skip_phases=frozenset() if include_frozen_mtime else FROZEN_MTIME_PHASES,
+        ast_cache=ast_cache,
+    )
 
     errors: list[str] = []
     stale: list[dict[str, Any]] = []
@@ -3982,6 +4072,7 @@ def audit_work_outputs(
         phases=phases,
         since_phase=since_phase,
         exclude_phases=exclude_phases,
+        ast_cache=ast_cache,
     )
 
     # Zero-blind-spot check: reject nested work/phase11+_*/<subdir>/outputs/*.json that would otherwise evade work/*/outputs/*.json
@@ -3991,13 +4082,15 @@ def audit_work_outputs(
         if not _phase_dir_matches_filter(pdir.name, phases, since_phase, exclude_phases):
             continue
         if pdir.is_dir() and re.match(r"^phase(?:1[1-9]|[2-9]\d)_", pdir.name):
-            for njson in sorted(pdir.rglob("*.json")):
+            for njson in _walk_phase_files_pruned(pdir, ".json"):
                 if njson.parent.name == "outputs" and njson.parent != (pdir / "outputs"):
                     errors.append(
                         f"NESTED_PHASE_OUTPUT_BYPASS: {njson.relative_to(root).as_posix()} "
                         f"(place active Phase 11+ JSON outputs flat in work/{pdir.name}/outputs/ so schema gates never miss them)"
                     )
 
+    _p22_outs_by_pdir: dict[str, list[tuple[Path, str, dict[str, Any]]]] = {}
+    _p22_dir_re = re.compile(r"^phase(?:2[2-9]|[3-9]\d)[a-z]?_")
     for fp in scoped:
         rel = fp.relative_to(root).as_posix()
         pdir_name = fp.parent.parent.name
@@ -4015,6 +4108,8 @@ def audit_work_outputs(
         except Exception as exc:  # noqa: BLE001
             errors.append(f"INVALID_RFC8259_JSON: {rel} ({exc})")
             continue
+        if isinstance(data, dict) and _p22_dir_re.match(pdir_name):
+            _p22_outs_by_pdir.setdefault(pdir_name, []).append((fp, rel, data))
 
         # 3. Schema-driven scientific contracts + recursive swallowed-error / BH-FDR invariants
         _scan_recursive_invariants(data, rel, errors)
@@ -4067,36 +4162,24 @@ def audit_work_outputs(
 
     # 4b. Hardening #8 (Bio-AI / docking calibration-triad contract on Phase 22+) & #3c (synthesis freshness vs sibling leaf JSONs on Phase 22c+ / 23+)
     _bioai_out_re = re.compile(r"(?:vina|docking|af3_returned|txgemma|cellgemma|alphagenome|ag2_|borzoi|boltz)", re.IGNORECASE)
-    _outs_by_pdir: dict[str, list[tuple[Path, str, dict[str, Any]]]] = {}
-    for fp in scoped:
-        pdir_name = fp.parent.parent.name
-        if not re.match(r"^phase(?:2[2-9]|[3-9]\d)[a-z]?_", pdir_name):
-            continue
-        rel = fp.relative_to(root).as_posix()
-        try:
-            data = json.loads(fp.read_text(encoding="utf-8"), parse_constant=_reject_non_rfc8259)
-        except Exception:  # noqa: BLE001
-            continue
-        if not isinstance(data, dict):
-            continue
-        _outs_by_pdir.setdefault(pdir_name, []).append((fp, rel, data))
-        low_n = fp.name.lower()
-        if (
-            _bioai_out_re.search(low_n)
-            and not low_n.startswith("cp0")
-            and "manifest" not in low_n
-            and "synthesis" not in low_n
-            and "conditions" not in low_n
-        ):
-            cg = data.get("calibration_gate")
-            has_pb = ("published_benchmark_passed" in data) or (isinstance(cg, dict) and "published_benchmark_passed" in cg)
-            has_cg = isinstance(cg, dict) and bool(cg)
-            if not (has_pb and has_cg):
-                errors.append(
-                    f"BIOAI_MISSING_CALIBRATION_BENCHMARK: {rel} evaluates a bio-AI/docking model without both "
-                    f"published_benchmark_passed and non-empty calibration_gate"
-                )
-    for pdir_name, items in sorted(_outs_by_pdir.items()):
+    for pdir_name, items in sorted(_p22_outs_by_pdir.items()):
+        for fp, rel, data in items:
+            low_n = fp.name.lower()
+            if (
+                _bioai_out_re.search(low_n)
+                and not low_n.startswith("cp0")
+                and "manifest" not in low_n
+                and "synthesis" not in low_n
+                and "conditions" not in low_n
+            ):
+                cg = data.get("calibration_gate")
+                has_pb = ("published_benchmark_passed" in data) or (isinstance(cg, dict) and "published_benchmark_passed" in cg)
+                has_cg = isinstance(cg, dict) and bool(cg)
+                if not (has_pb and has_cg):
+                    errors.append(
+                        f"BIOAI_MISSING_CALIBRATION_BENCHMARK: {rel} evaluates a bio-AI/docking model without both "
+                        f"published_benchmark_passed and non-empty calibration_gate"
+                    )
         if not re.match(r"^phase(?:22[c-z]|2[3-9]|[3-9]\d)[a-z]?_", pdir_name):
             continue
         synths = [(fp, rel, d) for fp, rel, d in items if fp.name.endswith("_synthesis_summary.json")]

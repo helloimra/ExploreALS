@@ -329,6 +329,14 @@
       "type": "conference-abstract",
       "doc_class_3tier": "CONFERENCE_ABSTRACT_ONLY"
     },
+    "10.1002/ana.21620": {
+      "doi": "10.1002/ana.21620",
+      "pmid": "19743466",
+      "title": "Randomized sequential trial of valproic acid in amyotrophic lateral sclerosis.",
+      "first_author": "Piepers S",
+      "journal": "Ann Neurol",
+      "year": 2009
+    },
     "10.1002/ana.21743": {
       "doi": "10.1002/ana.21743",
       "first_author": "Kaufmann P",
@@ -1366,6 +1374,15 @@
       "title": "PIKFYVE inhibition mitigates disease in models of diverse forms of ALS.",
       "year": "2026"
     },
+    "10.1016/j.cell.2026.03.049": {
+      "doi": "10.1016/j.cell.2026.03.049",
+      "pmid": "42097137",
+      "title": "Multi-cohort proteogenomic analyses reveal genetic effects across the proteome and diseasome.",
+      "first_author": "Koprulu M",
+      "journal": "Cell",
+      "year": 2026,
+      "pmcid": "PMC13343581"
+    },
     "10.1016/j.cell.2026.05.047": {
       "doi": "10.1016/j.cell.2026.05.047",
       "pmid": "42335888",
@@ -1459,6 +1476,15 @@
       "doi": "10.1016/j.celrep.2023.113636",
       "first_author": "Guise AJ",
       "year": 2024
+    },
+    "10.1016/j.celrep.2024.114287": {
+      "doi": "10.1016/j.celrep.2024.114287",
+      "pmid": "38823018",
+      "title": "Endonucleolytic RNA cleavage drives changes in gene expression during the innate immune response.",
+      "first_author": "Karasik A",
+      "journal": "Cell Rep",
+      "year": 2024,
+      "pmcid": "PMC11251458"
     },
     "10.1016/j.celrep.2025.115402": {
       "doi": "10.1016/j.celrep.2025.115402",
@@ -3388,6 +3414,15 @@
       "year": 2022,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "10.1038/s41467-022-32821-z": {
+      "doi": "10.1038/s41467-022-32821-z",
+      "pmid": "36050321",
+      "title": "Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "first_author": "Young WJ",
+      "journal": "Nat Commun",
+      "year": 2022,
+      "pmcid": "PMC9436946"
+    },
     "10.1038/s41467-022-34331-4": {
       "doi": "10.1038/s41467-022-34331-4",
       "first_author": "Taylor R",
@@ -3575,6 +3610,15 @@
       "journal": "Nat Commun",
       "title": "SLITRK2 knockdown rescues axonal and functional neuromuscular junction deficits in human iPSC-derived mutant FUS-ALS motor neurons.",
       "year": "2026"
+    },
+    "10.1038/s41467-026-80240-1": {
+      "doi": "10.1038/s41467-026-80240-1",
+      "pmid": "43132787",
+      "title": "Author Correction: Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "first_author": "Young WJ",
+      "journal": "Nat Commun",
+      "year": 2026,
+      "pmcid": "PMC13834211"
     },
     "10.1038/s41525-020-00143-y": {
       "title": "Pharmacogenomics of COVID-19 therapies.",
@@ -3905,6 +3949,15 @@
       "year": 2025,
       "verified_via": "ncbi_efetch_v2129"
     },
+    "10.1038/s41588-025-02087-4": {
+      "doi": "10.1038/s41588-025-02087-4",
+      "pmid": "39966646",
+      "title": "Large-scale genome-wide association analyses identify novel genetic loci and mechanisms in hypertrophic cardiomyopathy.",
+      "first_author": "Tadros R",
+      "journal": "Nat Genet",
+      "year": 2025,
+      "pmcid": "PMC11906354"
+    },
     "10.1038/s41588-025-02291-2": {
       "first_author": "Wingo AP",
       "journal": "Nat Genet",
@@ -3917,6 +3970,15 @@
       "journal": "Nat Genet",
       "title": "Pathogenic UNC13A variants cause a neurodevelopmental syndrome by impairing synaptic function.",
       "year": 2025
+    },
+    "10.1038/s41588-025-02413-w": {
+      "doi": "10.1038/s41588-025-02413-w",
+      "pmid": "41310232",
+      "title": "A genome-wide association study of mass spectrometry proteomics using a nanoparticle enrichment platform.",
+      "first_author": "Suhre K",
+      "journal": "Nat Genet",
+      "year": 2025,
+      "pmcid": "PMC12695657"
     },
     "10.1038/s41588-026-02535-9": {
       "doi": "10.1038/s41588-026-02535-9",
@@ -4430,10 +4492,19 @@
       "year": 2026
     },
     "10.1038/s42003-026-11466-4": {
+      "doi": "10.1038/s42003-026-11466-4",
+      "title": "TDP-43-dependent repression of SETD5 cryptic exon inclusion preserves translational capacity and neuronal viability",
       "first_author": "Shibata R",
       "journal": "Communications Biology",
-      "title": "TDP-43-dependent repression of SETD5 cryptic exon inclusion preserves translational capacity and neuronal viability",
-      "year": 2026
+      "year": 2026,
+      "type": "journal-article",
+      "license": "CC BY-NC-ND 4.0",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by-nc-nd/4.0",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0"
+      ],
+      "not_indexed_in_pubmed": true,
+      "verified_via": "crossref_v2190"
     },
     "10.1038/s42004-025-01481-7": {
       "first_author": "Skeldon AM",
@@ -4598,6 +4669,15 @@
       "first_author": "Daina A",
       "year": 2017,
       "verified_via": "ncbi_efetch_v21211"
+    },
+    "10.1039/d4sc06542e": {
+      "doi": "10.1039/d4sc06542e",
+      "pmid": "39845873",
+      "title": "Potent inhibitors of the human RNA ligase Rlig1 highlights its role in RNA integrity maintenance under oxidative cellular stress.",
+      "first_author": "Schlor LA",
+      "journal": "Chem Sci",
+      "year": 2025,
+      "pmcid": "PMC11747885"
     },
     "10.1042/bcj20200937_cor": {
       "first_author": "Malik AU",
@@ -4785,6 +4865,15 @@
       "title": "Stepwise activation of SARM1 for cell death and axon degeneration revealed by a biosynthetic NMN mimic.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2025
+    },
+    "10.1073/pnas.2502064122": {
+      "doi": "10.1073/pnas.2502064122",
+      "pmid": "40112111",
+      "title": "MITD1 is a brain-specific interferon-inducible factor that inhibits flavivirus replication.",
+      "first_author": "Zoladek J",
+      "journal": "Proc Natl Acad Sci U S A",
+      "year": 2025,
+      "pmcid": "PMC11962514"
     },
     "10.1073/pnas.2507707123": {
       "doi": "10.1073/pnas.2507707123",
@@ -5253,6 +5342,14 @@
       "journal": "Ann Am Thorac Soc",
       "title": "Home mechanical ventilation for amyotrophic lateral sclerosis-a national study of survival and treatment trends across 27 years.",
       "year": 2026
+    },
+    "10.1093/bib/bbx014": {
+      "doi": "10.1093/bib/bbx014",
+      "pmid": "28334140",
+      "title": "Circular RNA identification based on multiple seed matching.",
+      "first_author": "Gao Y",
+      "journal": "Brief Bioinform",
+      "year": 2018
     },
     "10.1093/bioinformatics/bty060": {
       "doi": "10.1093/bioinformatics/bty060",
@@ -5873,10 +5970,14 @@
     },
     "10.1101/2025.11.25.690524": {
       "doi": "10.1101/2025.11.25.690524",
+      "title": "Long-read transcriptomics of purified human cortical cell types exposes glial isoform complexity and disease-relevant transcript architecture",
       "first_author": "Yang A",
       "journal": "bioRxiv (preprint)",
-      "title": "Cell type-resolved long-read transcriptomics of the human cortex reveals pervasive alternative splicing and disease-relevant isoforms",
-      "year": "2025"
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "2",
+      "verified_via": "biorxiv_api_v2192"
     },
     "10.1101/2025.11.26.690143": {
       "doi": "10.1101/2025.11.26.690143",
@@ -7028,6 +7129,15 @@
       "title": "Caspase cleavage of Atg4D stimulates GABARAP-L1 processing and triggers mitochondrial targeting and apoptosis.",
       "year": "2009"
     },
+    "10.1261/rna.080699.125": {
+      "doi": "10.1261/rna.080699.125",
+      "pmid": "41748288",
+      "title": "Stalled translation on transcripts cleaved by RNase L activates signaling important for innate immunity.",
+      "first_author": "Karasik A",
+      "journal": "RNA",
+      "year": 2026,
+      "pmcid": "PMC13182608"
+    },
     "10.1371/journal.pdig.0001096": {
       "journal": "PLOS Digit Health",
       "title": "PREFER-IT: A transdisciplinary co-created framework to realise inclusive health AI.",
@@ -7191,6 +7301,15 @@
       "year": 2018,
       "verified_via": "ncbi_efetch_v2103"
     },
+    "10.1523/jneurosci.6265-11.2012": {
+      "doi": "10.1523/jneurosci.6265-11.2012",
+      "pmid": "22895718",
+      "title": "Activity-dependent cleavage of the K-Cl cotransporter KCC2 mediated by calcium-activated protease calpain.",
+      "first_author": "Puskarjov M",
+      "journal": "J Neurosci",
+      "year": 2012,
+      "pmcid": "PMC6621186"
+    },
     "10.15252/embj.201695148": {
       "doi": "10.15252/embj.201695148",
       "journal": "EMBO J",
@@ -7278,6 +7397,16 @@
       "journal": "Mendeley Data",
       "title": "Trancriptional profile of iGNs and iMNs after TDP-43 knockdown",
       "year": 2026
+    },
+    "10.17632/stcztggnnp.3": {
+      "doi": "10.17632/stcztggnnp.3",
+      "title": "Seattle ALS Patient Profile Database (SALSPPD)",
+      "first_author": "Segerstrom S",
+      "journal": "Mendeley Data",
+      "year": 2026,
+      "type": "dataset",
+      "license": "cc-by-nc-3.0",
+      "verified_via": "datacite_v2190"
     },
     "10.18632/aging.204450": {
       "first_author": "Tsitsipatis D",
@@ -7800,6 +7929,16 @@
       "type": "dataset",
       "year": 2026
     },
+    "10.5281/zenodo.18931240": {
+      "doi": "10.5281/zenodo.18931240",
+      "title": "Characterising the motif composition and allele length distribution of ZFHX3 GGC repeat expansions in amyotrophic lateral sclerosis",
+      "first_author": "Zussa Z",
+      "journal": "Zenodo",
+      "year": 2026,
+      "type": "dataset",
+      "license": "cc-by-nc-4.0",
+      "verified_via": "datacite_v2190"
+    },
     "10.5281/zenodo.19135141": {
       "first_author": "ter Kuile, Abigail",
       "journal": "Zenodo",
@@ -7867,6 +8006,15 @@
       "title": "Efficacy and Safety of Edaravone in Amyotrophic Lateral Sclerosis: It is Safe but Does Not Stop Progression.",
       "year": 2025
     },
+    "10.6084/m9.figshare.29628653.v1": {
+      "doi": "10.6084/m9.figshare.29628653.v1",
+      "title": "Single-Nucleus Multiome Analysis in Amyotrophic Lateral Sclerosis Reveals Pronounced Changes in Spinal Motor Neurons and Glutamate Overactivation",
+      "first_author": "Takeuchi E",
+      "journal": "Figshare (companion dataset; license=null, non-redistributable)",
+      "year": 2025,
+      "type": "dataset",
+      "verified_via": "figshare_v2_v2192"
+    },
     "10.62438/tunismed.v102i10.5154": {
       "title": "Incidence and risk factors of venous thromboembolism in patients with amyotrophic lateral sclerosis: a systematic review and meta-analysis.",
       "type": "journal-article"
@@ -7893,12 +8041,17 @@
       "year": 2026
     },
     "10.64898/2026.02.24.707791": {
-      "title": "cGAS inhibition delays TDP-43-driven ALS Pathogenesis.",
-      "type": "posted-content",
-      "pmid": "41809005",
       "doi": "10.64898/2026.02.24.707791",
+      "title": "cGAS inhibition delays TDP-43-driven ALS Pathogenesis",
       "first_author": "Liu Y",
-      "year": 2026
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192",
+      "pmid": "41809005",
+      "pmcid": "PMC12970331"
     },
     "10.64898/2026.06.01.729436": {
       "first_author": "Wu H",
@@ -7923,8 +8076,15 @@
       "type": "posted-content"
     },
     "10.64898/2026.08.07.743523": {
+      "doi": "10.64898/2026.08.07.743523",
       "title": "Pathology-defined cell states reveal reproducible transcriptomic signatures across ALS cortical single-nucleus RNA-seq studies",
-      "type": "posted-content"
+      "first_author": "van Dijk CH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
     },
     "10.64898/2026.08.28.747944": {
       "doi": "10.64898/2026.08.28.747944",
@@ -8029,8 +8189,15 @@
       "type": "posted-content"
     },
     "10.64898/2026.11.09.765393": {
-      "title": "Pharmaco-genetic evidence of presymptomatic lysosomal dysfunction coupled to detrimental DPR secretion in\n                  <i>Drosophila</i>\n                  Models of C9orf72-linked ALS/FTD",
-      "type": "posted-content"
+      "doi": "10.64898/2026.11.09.765393",
+      "title": "Pharmaco-genetic evidence of presymptomatic lysosomal dysfunction coupled to detrimental DPR secretion in Drosophila Models of C9orf72-linked ALS/FTD.",
+      "first_author": "Smeele PH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
     },
     "10.64898/2026.11.14.766688": {
       "first_author": "Kokes M",
@@ -8048,27 +8215,59 @@
       "verified_via": "crossref_v2121"
     },
     "10.64898/2026.11.16.767080": {
+      "doi": "10.64898/2026.11.16.767080",
       "title": "Human Endogenous Retrovirus K RNA triggers cytoplasmic TDP-43 aggregation by initiating pathological nuclear condensates",
-      "type": "posted-content"
+      "first_author": "Chang YH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
     },
     "10.64898/2026.11.18.26368465": {
+      "doi": "10.64898/2026.11.18.26368465",
       "title": "Circulating gelsolin tracks disease stage in amyotrophic lateral sclerosis across four cohorts",
-      "type": "posted-content"
+      "first_author": "Strange A",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
     },
     "10.64898/2026.11.19.26368520": {
+      "doi": "10.64898/2026.11.19.26368520",
       "title": "Transcriptional aging across CNS tissues in the ALS-FTD spectrum reflects clock architecture and disease-associated cellular signatures",
-      "type": "posted-content"
+      "first_author": "Zhao T",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
     },
     "10.64898/2026.11.20.26368383": {
+      "doi": "10.64898/2026.11.20.26368383",
       "title": "Exploring the genetic determinants of ALS in a North Indian cohort using a genomic screening approach",
-      "type": "posted-content"
+      "first_author": "Roychowdhury S",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
     },
     "10.64898/2026.11.30.26368931": {
       "doi": "10.64898/2026.11.30.26368931",
-      "first_author": "Saravanan, U. B.",
-      "journal": "medrxiv",
       "title": "Synonymous variants alter splicing, RNA structure and miRNA binding in ALS genes",
-      "year": "2026"
+      "first_author": "Saravanan UB",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
     },
     "10.64898/2026.12.01.770603": {
       "first_author": "Jiang R",
@@ -8162,6 +8361,15 @@
       "type": "posted-content",
       "preprint_status": "UNREFEREED_PREPRINT",
       "verified_via": "crossref_v2180"
+    },
+    "10.64898/2026.12.17.774882": {
+      "doi": "10.64898/2026.12.17.774882",
+      "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+      "first_author": "Yoon PH",
+      "journal": "bioRxiv",
+      "year": 2026,
+      "type": "posted-content",
+      "verified_via": "crossref_v2191"
     },
     "10.7150/thno.85356": {
       "doi": "10.7150/thno.85356",
@@ -8366,6 +8574,25 @@
       "sponsor": "Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD)",
       "status": "UNKNOWN",
       "title": "Evaluating the Effectiveness of a Dichloroacetate in MELAS Syndrome"
+    },
+    "NCT00136110": {
+      "brief_title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis",
+      "completion_date": "2007-02",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 165,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_update_post_date": "2007-05-01",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled Sequential Clinical Trial of Sodium Valproate in ALS",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "",
+      "primary_completion_date_type": "",
+      "sponsor": "UMC Utrecht",
+      "status": "COMPLETED",
+      "title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis"
     },
     "NCT00214110": {
       "brief_title": "Tamoxifen Therapy in Amyotrophic Lateral Sclerosis [ALS]",
@@ -10354,6 +10581,23 @@
       "title": "Trial of Safety, Tolerability and Efficacy of Trametinib (SNR1611) in Patients With Amyotrophic Lateral Sclerosis (ALS)",
       "why_stopped": "Terminated as it is considered that necessary data have been collected"
     },
+    "NCT04363684": {
+      "brief_title": "ARTFL LEFFTDS Longitudinal Frontotemporal Lobar Degeneration (ALLFTD)",
+      "completion_date": "2030-08-31",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 2100,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2026-12-02",
+      "official_title": "ARTFL LEFFTDS Longitudinal Frontotemporal Lobar Degeneration (ALLFTD)",
+      "overall_status": "RECRUITING",
+      "phases": [],
+      "primary_completion_date": "2030-08-31",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Mayo Clinic",
+      "status": "RECRUITING",
+      "title": "ARTFL LEFFTDS Longitudinal Frontotemporal Lobar Degeneration (ALLFTD)"
+    },
     "NCT04374136": {
       "brief_title": "A Phase 3 Study to Evaluate Efficacy and Safety of AL001 in Frontotemporal Dementia (INFRONT-3)",
       "completion_date": "2026-01-06",
@@ -11400,6 +11644,25 @@
       "sponsor": "Ferrer Internacional S.A.",
       "status": "COMPLETED",
       "title": "Study to Investigate the Efficacy and Safety of FAB122 (Daily Oral Edaravone) in Patients With Amyotrophic Lateral Sclerosis"
+    },
+    "NCT05184569": {
+      "brief_title": "Veri-T: A Trial of Verdiperstat in Patients With svPPA Due to TDP-43 Pathology",
+      "completion_date": "2027-01-31",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 64,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2026-07-06",
+      "official_title": "Phase 1, Randomized, Double-Blind, Placebo-Controlled, Safety, Tolerability, Pharmacokinetics, Pharmacodynamics and Preliminary Efficacy Study of Oral Verdiperstat (BHV-3241) in Patients With Semantic Variant Primary Progressive Aphasia (svPPA) Due to TDP-43 Pathology",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "primary_completion_date": "2027-01-31",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Peter Ljubenkov, MD",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "title": "Veri-T: A Trial of Verdiperstat in Patients With svPPA Due to TDP-43 Pathology"
     },
     "NCT05186051": {
       "brief_title": "A Clinical Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of ZYIL1 in Subjects With Cryopyrin Associated Periodic Syndromes (CAPS)",
@@ -14861,6 +15124,22 @@
       "pubdate": "2009 Aug",
       "title": "Phase II trial of CoQ10 for ALS finds insufficient evidence to justify phase III."
     },
+    "19743466": {
+      "pmid": "19743466",
+      "title": "Randomized sequential trial of valproic acid in amyotrophic lateral sclerosis.",
+      "first_author": "Piepers S",
+      "journal": "Ann Neurol",
+      "year": 2009,
+      "pubdate": "2009 Aug",
+      "doi": "10.1002/ana.21620",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2192"
+    },
     "19816407": {
       "first_author": "Lim SH",
       "journal": "EMBO J",
@@ -15247,6 +15526,22 @@
       "journal": "Sci Rep",
       "pubdate": "2012",
       "title": "The potential of GPNMB as novel neuroprotective factor in amyotrophic lateral sclerosis."
+    },
+    "22895718": {
+      "pmid": "22895718",
+      "title": "Activity-dependent cleavage of the K-Cl cotransporter KCC2 mediated by calcium-activated protease calpain.",
+      "first_author": "Puskarjov M",
+      "journal": "J Neurosci",
+      "year": 2012,
+      "pubdate": "2012 Aug",
+      "doi": "10.1523/jneurosci.6265-11.2012",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2190",
+      "pmcid": "PMC6621186"
     },
     "22900096": {
       "pmid": "22900096",
@@ -16349,6 +16644,23 @@
       "journal": "Autophagy",
       "pubdate": "2017 May 4",
       "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8."
+    },
+    "28334140": {
+      "pmid": "28334140",
+      "title": "Circular RNA identification based on multiple seed matching.",
+      "first_author": "Gao Y",
+      "journal": "Brief Bioinform",
+      "year": 2018,
+      "pubdate": "2018 Sep",
+      "doi": "10.1093/bib/bbx014",
+      "pub_types": [
+        "Comparative Study",
+        "Evaluation Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191"
     },
     "28334607": {
       "pmid": "28334607",
@@ -19369,6 +19681,30 @@
       "pubdate": "2022 Aug 30",
       "title": "Selective inhibitors of SARM1 targeting an allosteric cysteine in the autoregulatory ARM domain."
     },
+    "36050321": {
+      "pmid": "36050321",
+      "title": "Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "first_author": "Young WJ",
+      "journal": "Nat Commun",
+      "year": 2022,
+      "pubdate": "2022 Sep",
+      "doi": "10.1038/s41467-022-32821-z",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC9436946",
+      "corrections_noted": [
+        {
+          "pmid": "43132787",
+          "ref_type": "ErratumIn",
+          "source": "Nat Commun. 2026 Dec 3;17(1):12212. doi: 10.1038/s41467-026-80240-1."
+        }
+      ]
+    },
     "36059459": {
       "pmid": "36059459",
       "title": "SCD2-mediated cooperative activation of IRF3-IRF9 regulatory circuit controls type I interferon transcriptome in CD4+ T cells.",
@@ -20848,6 +21184,21 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2140"
     },
+    "38823018": {
+      "pmid": "38823018",
+      "title": "Endonucleolytic RNA cleavage drives changes in gene expression during the innate immune response.",
+      "first_author": "Karasik A",
+      "journal": "Cell Rep",
+      "year": 2024,
+      "pubdate": "2024 Jun",
+      "doi": "10.1016/j.celrep.2024.114287",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC11251458"
+    },
     "38837572": {
       "first_author": "Esposito A",
       "journal": "Acta Physiol (Oxf)",
@@ -21437,6 +21788,21 @@
       "pubdate": "2025 Mar",
       "title": "Genomics yields biological and phenotypic insights into bipolar disorder."
     },
+    "39845873": {
+      "pmid": "39845873",
+      "title": "Potent inhibitors of the human RNA ligase Rlig1 highlights its role in RNA integrity maintenance under oxidative cellular stress.",
+      "first_author": "Schlor LA",
+      "journal": "Chem Sci",
+      "year": 2025,
+      "pubdate": "2025 Feb",
+      "doi": "10.1039/d4sc06542e",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC11747885"
+    },
     "39845951": {
       "doi": "10.3389/fimmu.2024.1508974",
       "first_author": "Zucchi E",
@@ -21536,6 +21902,21 @@
       "title": "Stepwise activation of SARM1 for cell death and axon degeneration revealed by a biosynthetic NMN mimic.",
       "verified_via": "ncbi_efetch_v291",
       "year": 2025
+    },
+    "39966646": {
+      "pmid": "39966646",
+      "title": "Large-scale genome-wide association analyses identify novel genetic loci and mechanisms in hypertrophic cardiomyopathy.",
+      "first_author": "Tadros R",
+      "journal": "Nat Genet",
+      "year": 2025,
+      "pubdate": "2025 Mar",
+      "doi": "10.1038/s41588-025-02087-4",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC11906354"
     },
     "39976286": {
       "doi": "10.1002/ana.27208",
@@ -21646,6 +22027,21 @@
       "journal": "Muscle Nerve",
       "pubdate": "2025 Jun",
       "title": "Akt Activation With IPL344 Treatment for Amyotrophic Lateral Sclerosis: First in Human, Open-Label Study."
+    },
+    "40112111": {
+      "pmid": "40112111",
+      "title": "MITD1 is a brain-specific interferon-inducible factor that inhibits flavivirus replication.",
+      "first_author": "Zoladek J",
+      "journal": "Proc Natl Acad Sci U S A",
+      "year": 2025,
+      "pubdate": "2025 Mar",
+      "doi": "10.1073/pnas.2502064122",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC11962514"
     },
     "40121343": {
       "pmid": "40121343",
@@ -22657,6 +23053,21 @@
       "pubdate": "2025",
       "title": "Tuina combined with Riluzole in amyotrophic lateral sclerosis: protocol for a randomized controlled trial with clinical outcomes and synaptic PET biomarkers."
     },
+    "41310232": {
+      "pmid": "41310232",
+      "title": "A genome-wide association study of mass spectrometry proteomics using a nanoparticle enrichment platform.",
+      "first_author": "Suhre K",
+      "journal": "Nat Genet",
+      "year": 2025,
+      "pubdate": "2025 Dec",
+      "doi": "10.1038/s41588-025-02413-w",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC12695657"
+    },
     "41330895": {
       "pmid": "41330895",
       "title": "Understanding interspecies drug response variations between human and rodent P2X7 receptors.",
@@ -23089,6 +23500,23 @@
       "pubdate": "2026 Feb 26",
       "title": "Safety profile of tofersen in amyotrophic lateral sclerosis: a systematic review and meta-analysis."
     },
+    "41748288": {
+      "pmid": "41748288",
+      "title": "Stalled translation on transcripts cleaved by RNase L activates signaling important for innate immunity.",
+      "first_author": "Karasik A",
+      "journal": "RNA",
+      "year": 2026,
+      "pubdate": "2026 May",
+      "doi": "10.1261/rna.080699.125",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, N.I.H., Intramural"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC13182608"
+    },
     "41762671": {
       "first_author": "Gaur N",
       "journal": "Brain",
@@ -23481,6 +23909,21 @@
       "pmcid": "PMC13155378",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2110"
+    },
+    "42097137": {
+      "pmid": "42097137",
+      "title": "Multi-cohort proteogenomic analyses reveal genetic effects across the proteome and diseasome.",
+      "first_author": "Koprulu M",
+      "journal": "Cell",
+      "year": 2026,
+      "pubdate": "2026 May",
+      "doi": "10.1016/j.cell.2026.03.049",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC13343581"
     },
     "42112660": {
       "pmid": "42112660",
@@ -24981,6 +25424,21 @@
       "pubdate": "2026 Dec 02",
       "title": "TDP43 dysfunction and mitochondrial ATAD3A loss form a neurodegenerative feedback loop in amyotrophic lateral sclerosis."
     },
+    "43132787": {
+      "pmid": "43132787",
+      "title": "Author Correction: Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "first_author": "Young WJ",
+      "journal": "Nat Commun",
+      "year": 2026,
+      "pubdate": "2026 Dec",
+      "doi": "10.1038/s41467-026-80240-1",
+      "pub_types": [
+        "Published Erratum"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2191",
+      "pmcid": "PMC13834211"
+    },
     "43132976": {
       "doi": "10.1038/s41594-026-01959-5",
       "first_author": "von Loeffelholz O",
@@ -25558,5 +26016,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.18.0"
+  "schema_version": "2.19.2"
 }

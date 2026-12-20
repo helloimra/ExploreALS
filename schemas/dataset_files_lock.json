@@ -3028,5 +3028,36 @@
         "sha256": "74d8c4997cf7b55fad7ad67a2875f4b3068f84e684c120ef8dec14ac33825011"
       }
     ]
+  },
+  "DS_ZENODO_18931240_ZFHX3": {
+    "local_relpath": "data/expansion_2026_12_p27/zenodo_18931240_zfhx3",
+    "is_dir": true,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "099732a9c34b962205cbf087b871ff29c72e0b468e92830ebdb46becfe0119dd",
+    "files": [
+      {
+        "rel": "ZFHX3_Genotypes_Motif_Comp_Australian_ALS_2026-03-09.csv",
+        "size_bytes": 98040,
+        "sha256": "12ec0ba8c936241029384830cb8bd3d2db56843aeef26062b7b6549df3015333"
+      },
+      {
+        "rel": "ZFHX3_Genotypes_Motif_Comp_MinE_ALS_Controls_2026-04-08.csv",
+        "size_bytes": 335208,
+        "sha256": "0307efc893347c9a74cfd47290864fdfcf8499acd178718ac5b28b64966b0ac3"
+      }
+    ]
+  },
+  "DS_SHIBATA2026_SETD5_ESM": {
+    "local_relpath": "data/expansion_2026_12_p27/shibata2026_setd5/42003_2026_11466_MOESM3_ESM.xlsx",
+    "is_dir": false,
+    "tier": "TIER_B_PUBLISHER_HTTPS_FETCH",
+    "sha256": "2276d7d2176a3573898ab7ab12e1b0633ef6cf9bd7f2a375a88e4719a9679f1b",
+    "files": [
+      {
+        "rel": ".",
+        "size_bytes": 73018,
+        "sha256": "2276d7d2176a3573898ab7ab12e1b0633ef6cf9bd7f2a375a88e4719a9679f1b"
+      }
+    ]
   }
 }

@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.19.0",
+  "fetched_at_utc": "2026-12-20T10:27:36Z",
+  "efetch_xml_sha256": "9da08d0269d454419792b7c93f816fb8326e78ca57811f22ddc8b25f6f8255e4",
+  "added_pmids": [
+    "22895718"
+  ],
+  "added_datacite_dois": [
+    "10.17632/stcztggnnp.3",
+    "10.5281/zenodo.18931240"
+  ],
+  "refreshed_crossref_doi": {
+    "doi": "10.1038/s42003-026-11466-4",
+    "title": "TDP-43-dependent repression of SETD5 cryptic exon inclusion preserves translational capacity and neuronal viability",
+    "first_author": "Shibata R",
+    "journal": "Communications Biology",
+    "year": 2026,
+    "type": "journal-article",
+    "license": "CC BY-NC-ND 4.0",
+    "license_urls": [
+      "https://creativecommons.org/licenses/by-nc-nd/4.0",
+      "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    ],
+    "not_indexed_in_pubmed": true,
+    "verified_via": "crossref_v2190"
+  },
+  "added_ncts": {
+    "NCT04363684": {
+      "title": "ARTFL LEFFTDS Longitudinal Frontotemporal Lobar Degeneration (ALLFTD)",
+      "overall_status": "RECRUITING",
+      "phases": [],
+      "enrollment": 2100,
+      "enrollment_type": "ESTIMATED",
+      "sponsor": "Mayo Clinic"
+    },
+    "NCT05184569": {
+      "title": "Veri-T: A Trial of Verdiperstat in Patients With svPPA Due to TDP-43 Pathology",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "enrollment": 64,
+      "enrollment_type": "ESTIMATED",
+      "sponsor": "Peter Ljubenkov, MD"
+    }
+  },
+  "n_pmids_total": 1289,
+  "n_dois_total": 1182,
+  "n_ncts_total": 313
+}

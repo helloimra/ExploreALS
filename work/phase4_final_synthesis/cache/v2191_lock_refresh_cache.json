@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.19.1",
+  "fetched_at_utc": "2026-12-20T11:00:27Z",
+  "efetch_xml_sha256": "4b1d2b9d0ade77b4ff1c331128b476072d18dcb5e00e4947fdd074b889de68c3",
+  "added_pmids": {
+    "28334140": {
+      "first_author": "Gao Y",
+      "year": 2018,
+      "journal": "Brief Bioinform",
+      "title": "Circular RNA identification based on multiple seed matching.",
+      "doi": "10.1093/bib/bbx014"
+    },
+    "36050321": {
+      "first_author": "Young WJ",
+      "year": 2022,
+      "journal": "Nat Commun",
+      "title": "Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "doi": "10.1038/s41467-022-32821-z"
+    },
+    "38823018": {
+      "first_author": "Karasik A",
+      "year": 2024,
+      "journal": "Cell Rep",
+      "title": "Endonucleolytic RNA cleavage drives changes in gene expression during the innate immune response.",
+      "doi": "10.1016/j.celrep.2024.114287"
+    },
+    "39845873": {
+      "first_author": "Schlor LA",
+      "year": 2025,
+      "journal": "Chem Sci",
+      "title": "Potent inhibitors of the human RNA ligase Rlig1 highlights its role in RNA integrity maintenance under oxidative cellular stress.",
+      "doi": "10.1039/d4sc06542e"
+    },
+    "39966646": {
+      "first_author": "Tadros R",
+      "year": 2025,
+      "journal": "Nat Genet",
+      "title": "Large-scale genome-wide association analyses identify novel genetic loci and mechanisms in hypertrophic cardiomyopathy.",
+      "doi": "10.1038/s41588-025-02087-4"
+    },
+    "40112111": {
+      "first_author": "Zoladek J",
+      "year": 2025,
+      "journal": "Proc Natl Acad Sci U S A",
+      "title": "MITD1 is a brain-specific interferon-inducible factor that inhibits flavivirus replication.",
+      "doi": "10.1073/pnas.2502064122"
+    },
+    "41310232": {
+      "first_author": "Suhre K",
+      "year": 2025,
+      "journal": "Nat Genet",
+      "title": "A genome-wide association study of mass spectrometry proteomics using a nanoparticle enrichment platform.",
+      "doi": "10.1038/s41588-025-02413-w"
+    },
+    "41748288": {
+      "first_author": "Karasik A",
+      "year": 2026,
+      "journal": "RNA",
+      "title": "Stalled translation on transcripts cleaved by RNase L activates signaling important for innate immunity.",
+      "doi": "10.1261/rna.080699.125"
+    },
+    "42097137": {
+      "first_author": "Koprulu M",
+      "year": 2026,
+      "journal": "Cell",
+      "title": "Multi-cohort proteogenomic analyses reveal genetic effects across the proteome and diseasome.",
+      "doi": "10.1016/j.cell.2026.03.049"
+    },
+    "43132787": {
+      "first_author": "Young WJ",
+      "year": 2026,
+      "journal": "Nat Commun",
+      "title": "Author Correction: Genetic analyses of the electrocardiographic QT interval and its components identify additional loci and pathways.",
+      "doi": "10.1038/s41467-026-80240-1"
+    }
+  },
+  "added_preprint_dois": {
+    "10.64898/2026.12.17.774882": {
+      "doi": "10.64898/2026.12.17.774882",
+      "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+      "first_author": "Yoon PH",
+      "journal": "bioRxiv",
+      "year": 2026,
+      "type": "posted-content",
+      "verified_via": "crossref_v2191"
+    }
+  },
+  "n_pmids_total": 1299,
+  "n_dois_total": 1193,
+  "n_ncts_total": 313
+}

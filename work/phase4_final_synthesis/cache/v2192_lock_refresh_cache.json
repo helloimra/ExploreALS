@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.19.2",
+  "fetched_at_utc": "2026-12-20T13:02:49Z",
+  "efetch_xml_sha256": "89705b82c571e99217fbdd229d17769b849d28fd67fa527833c2c68b69f60ea5",
+  "added_pmids": {
+    "19743466": {
+      "first_author": "Piepers S",
+      "year": 2009,
+      "journal": "Ann Neurol",
+      "title": "Randomized sequential trial of valproic acid in amyotrophic lateral sclerosis.",
+      "doi": "10.1002/ana.21620"
+    }
+  },
+  "added_ncts": {
+    "NCT00136110": {
+      "brief_title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis",
+      "completion_date": "2007-02",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 165,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_update_post_date": "2007-05-01",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled Sequential Clinical Trial of Sodium Valproate in ALS",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "",
+      "primary_completion_date_type": "",
+      "sponsor": "UMC Utrecht",
+      "status": "COMPLETED",
+      "title": "Trial of Sodium Valproate in Amyotrophic Lateral Sclerosis"
+    }
+  },
+  "added_figshare_doi": {
+    "doi": "10.6084/m9.figshare.29628653.v1",
+    "title": "Single-Nucleus Multiome Analysis in Amyotrophic Lateral Sclerosis Reveals Pronounced Changes in Spinal Motor Neurons and Glutamate Overactivation",
+    "first_author": "Takeuchi E",
+    "journal": "Figshare (companion dataset; license=null, non-redistributable)",
+    "year": 2025,
+    "type": "dataset",
+    "verified_via": "figshare_v2_v2192"
+  },
+  "backfilled_preprints": {
+    "10.1101/2025.11.25.690524": {
+      "doi": "10.1101/2025.11.25.690524",
+      "title": "Long-read transcriptomics of purified human cortical cell types exposes glial isoform complexity and disease-relevant transcript architecture",
+      "first_author": "Yang A",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "2",
+      "verified_via": "biorxiv_api_v2192"
+    },
+    "10.64898/2026.02.24.707791": {
+      "doi": "10.64898/2026.02.24.707791",
+      "title": "cGAS inhibition delays TDP-43-driven ALS Pathogenesis",
+      "first_author": "Liu Y",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192",
+      "pmid": "41809005",
+      "pmcid": "PMC12970331"
+    },
+    "10.64898/2026.11.09.765393": {
+      "doi": "10.64898/2026.11.09.765393",
+      "title": "Pharmaco-genetic evidence of presymptomatic lysosomal dysfunction coupled to detrimental DPR secretion in Drosophila Models of C9orf72-linked ALS/FTD.",
+      "first_author": "Smeele PH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
+    },
+    "10.64898/2026.11.16.767080": {
+      "doi": "10.64898/2026.11.16.767080",
+      "title": "Human Endogenous Retrovirus K RNA triggers cytoplasmic TDP-43 aggregation by initiating pathological nuclear condensates",
+      "first_author": "Chang YH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
+    },
+    "10.64898/2026.08.07.743523": {
+      "doi": "10.64898/2026.08.07.743523",
+      "title": "Pathology-defined cell states reveal reproducible transcriptomic signatures across ALS cortical single-nucleus RNA-seq studies",
+      "first_author": "van Dijk CH",
+      "journal": "bioRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "biorxiv_api_v2192"
+    },
+    "10.64898/2026.11.18.26368465": {
+      "doi": "10.64898/2026.11.18.26368465",
+      "title": "Circulating gelsolin tracks disease stage in amyotrophic lateral sclerosis across four cohorts",
+      "first_author": "Strange A",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
+    },
+    "10.64898/2026.11.19.26368520": {
+      "doi": "10.64898/2026.11.19.26368520",
+      "title": "Transcriptional aging across CNS tissues in the ALS-FTD spectrum reflects clock architecture and disease-associated cellular signatures",
+      "first_author": "Zhao T",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
+    },
+    "10.64898/2026.11.20.26368383": {
+      "doi": "10.64898/2026.11.20.26368383",
+      "title": "Exploring the genetic determinants of ALS in a North Indian cohort using a genomic screening approach",
+      "first_author": "Roychowdhury S",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
+    },
+    "10.64898/2026.11.30.26368931": {
+      "doi": "10.64898/2026.11.30.26368931",
+      "title": "Synonymous variants alter splicing, RNA structure and miRNA binding in ALS genes",
+      "first_author": "Saravanan UB",
+      "journal": "medRxiv (preprint)",
+      "year": 2026,
+      "type": "posted-content",
+      "license": "cc_by_nc_nd",
+      "version": "1",
+      "verified_via": "medrxiv_api_v2192"
+    }
+  },
+  "n_pmids_total": 1300,
+  "n_dois_total": 1195,
+  "n_ncts_total": 314
+}
