@@ -1583,7 +1583,218 @@ def _audit_phase6_scripts(
                                 f"NAIVE_GENOTYPE_SUBSTRING_MATCH: {rel_s}:L{_n25.lineno} checks {_n25.left.value!r} in {_rhs_s} "
                                 "without negation-aware clause parsing (use carbon_als.loaders.parse_nygc_reported_mutation_genotype)"
                             )
+        is_p27_plus = bool(re.match(r"^phase(?:2[7-9]|[3-9]\d)[a-z]?_", pdir_name))
+        if is_p27_plus and not sfp.name.startswith("_pass2_"):
+            _audit_ena_rnaseq_ast(tree, src_txt, rel_s, errors)
     return len(p6_scripts) + len(p7_scripts) + len(p8_plus_scripts)
+
+
+_MOLLICUTE_EXEMPT_REASONS = frozenset({
+    "nanopore_direct_rna",
+    "nanopore_cdna",
+    "pacbio_isoseq",
+    "pacbio_hifi_rna",
+    "non_cell_culture_dna",
+})
+
+
+def _audit_ena_rnaseq_ast(tree: ast.AST, src_txt: str, rel_s: str, errors: list[str]) -> None:
+    """Gate 1 (Phase 27+ & exploratory): block blind fastq_ftp[0] R1 picks and unfiltered ENA FASTQ fetches."""
+    if "ebi.ac.uk/ena/portal/api" not in src_txt or "fastq_ftp" not in src_txt:
+        return
+    uses_pick_helper = "pick_ena_fastq_url" in src_txt
+    uses_filter_helper = "filter_ena_rnaseq_runs" in src_txt
+
+    def _scope_has_mate_guard(scope_src: str) -> bool:
+        return any(
+            tok in scope_src
+            for tok in ("pick_ena_fastq_url", "_1.fastq.gz", "_2.fastq.gz", '"SINGLE"', "'SINGLE'")
+        )
+
+    scopes: list[tuple[ast.AST, str]] = []
+    mod_non_func: list[ast.stmt] = []
+    for stmt in getattr(tree, "body", []):
+        if isinstance(stmt, ast.FunctionDef):
+            if any(tok in stmt.name.lower() for tok in ("self_test", "synthetic", "test_")):
+                continue
+            f_src = ast.get_source_segment(src_txt, stmt) or ""
+            scopes.append((stmt, f_src))
+        else:
+            mod_non_func.append(stmt)
+    if mod_non_func:
+        scopes.append((ast.Module(body=mod_non_func, type_ignores=[]), src_txt))
+
+    # 1a. Blind fastq_ftp.split(";")[0] or assigned-variable ftps[0] without R1/R2/SINGLE guard
+    if not uses_pick_helper:
+        for sc_node, sc_src in scopes:
+            if _scope_has_mate_guard(sc_src):
+                continue
+            ftp_vars: set[str] = set()
+            for n in ast.walk(sc_node):
+                if isinstance(n, ast.Assign):
+                    rhs = ast.unparse(n.value) if hasattr(ast, "unparse") else ""
+                    if "fastq_ftp" in rhs and "split" in rhs:
+                        for tgt in n.targets:
+                            if isinstance(tgt, ast.Name):
+                                ftp_vars.add(tgt.id)
+            for n in ast.walk(sc_node):
+                if (
+                    isinstance(n, ast.Subscript)
+                    and isinstance(n.slice, ast.Constant)
+                    and n.slice.value == 0
+                ):
+                    val_s = ast.unparse(n.value) if hasattr(ast, "unparse") else ""
+                    is_direct = ("fastq_ftp" in val_s and "split" in val_s)
+                    is_var = isinstance(n.value, ast.Name) and n.value.id in ftp_vars
+                    if is_direct or is_var:
+                        errors.append(
+                            f"ENA_BLIND_FASTQ_FTP_INDEX0: {rel_s}:L{n.lineno} indexes {val_s}[0] without "
+                            f"_1.fastq.gz / _2.fastq.gz or SINGLE guard (use carbon_als.public_apis.pick_ena_fastq_url)"
+                        )
+                        break
+
+    # 1b. Downloading/assigning ENA FASTQ URLs without programmatically checking library_strategy & library_source
+    fetches_fastq = any(
+        tok in src_txt for tok in ("fastq_url", "download", "slice_mb", "Range", ".fastq.gz")
+    )
+    if fetches_fastq and not uses_filter_helper:
+        checked_keys: set[str] = set()
+        for sc_node, _ in scopes:
+            for n in ast.walk(sc_node):
+                if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
+                    if n.slice.value in ("library_strategy", "library_source"):
+                        checked_keys.add(n.slice.value)
+                elif (
+                    isinstance(n, ast.Call)
+                    and isinstance(n.func, ast.Attribute)
+                    and n.func.attr == "get"
+                    and n.args
+                    and isinstance(n.args[0], ast.Constant)
+                    and isinstance(n.args[0].value, str)
+                    and n.args[0].value in ("library_strategy", "library_source")
+                ):
+                    checked_keys.add(n.args[0].value)
+        missing = sorted({"library_strategy", "library_source"} - checked_keys)
+        if missing:
+            errors.append(
+                f"ENA_UNFILTERED_RNASEQ_STRATEGY: {rel_s} fetches ENA fastq_ftp slices without checking "
+                f"{missing} programmatically (use carbon_als.public_apis.filter_ena_rnaseq_runs)"
+            )
+
+
+def _scan_spearman_and_fastq_hygiene(
+    obj: Any,
+    rel: str,
+    errors: list[str],
+    *,
+    enforce_fastq_hygiene: bool = True,
+    path: str = "",
+) -> None:
+    """Gates 2 & 3 (Phase 27+ & exploratory): small-N Spearman exact-floor check + FASTQ slice hygiene contract."""
+    pl = path.lower()
+    if any(tok in pl for tok in ("self_check", "self_test", "synthetic", "calibration_gate", "controls_summary")):
+        return
+    if isinstance(obj, dict):
+        ks = set(obj.keys())
+        # Gate 2: Small-N Spearman exact permutation floor (3 <= n <= 12; two-sided 2/n!, one-sided 1/n!, rounding-safe tol)
+        is_spear_dict = ("spearman" in pl) or bool(ks & {"spearman_rho", "spearman_r", "rho_spearman"})
+        if is_spear_dict:
+            n_val: int | None = None
+            for nk in ("n_pairs", "spearman_n", "n_samples", "n_donors"):
+                v_n = obj.get(nk)
+                if isinstance(v_n, int) and not isinstance(v_n, bool):
+                    n_val = v_n
+                    break
+            if n_val is None and not (ks & {"n_genes", "n_cohorts", "n_slices", "n_runs", "n_checks_total", "n_tests"}):
+                v_n = obj.get("n")
+                if isinstance(v_n, int) and not isinstance(v_n, bool):
+                    n_val = v_n
+            if n_val is not None and 3 <= n_val <= 12:
+                alt_s = str(obj.get("alternative") or "").strip().lower()
+                p_keys = (
+                    "p", "p_value", "spearman_p", "p_spearman",
+                    "p_two_sided", "p_asymptotic", "p_exact", "p_one_sided", "spearman_p_value",
+                )
+                for pk in p_keys:
+                    pv = obj.get(pk)
+                    if isinstance(pv, (int, float)) and not isinstance(pv, bool) and math.isfinite(float(pv)):
+                        one_s = ("one_sided" in pk.lower()) or (alt_s in ("less", "greater", "one-sided", "one_sided"))
+                        floor = (1.0 / math.factorial(n_val)) if one_s else min(1.0, 2.0 / math.factorial(n_val))
+                        tol = 5e-5 if n_val <= 6 else 1e-9
+                        if float(pv) < floor - tol:
+                            errors.append(
+                                f"SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR: {rel}@{path}.{pk}={pv} < exact "
+                                f"{'1/n!' if one_s else '2/n!'} floor {floor:.6g} for n={n_val} "
+                                f"(use carbon_als.io_guards.exact_spearman_two_sided_p)"
+                            )
+
+        # Gate 3: Per-run FASTQ slice audit hygiene & Mollicute contract (never triggers on bare ENA metadata manifests)
+        if enforce_fastq_hygiene:
+            has_run = isinstance(obj.get("run_accession"), str) and bool(str(obj.get("run_accession")).strip())
+            has_slice = ("slice_sha256" in ks) or any(
+                isinstance(k, str) and ("fastq_slice" in k or k == "slice_mb") for k in ks
+            )
+            has_reads = any(
+                isinstance(obj.get(rk), int) and not isinstance(obj.get(rk), bool)
+                for rk in ("n_reads_total", "reads_screened", "n_reads_checked", "n_reads_screened")
+            )
+            if has_run and has_slice and has_reads:
+                hyg = obj.get("library_hygiene")
+                hyg_ok = False
+                if isinstance(hyg, dict):
+                    has_adap = any(
+                        isinstance(hyg.get(ak), (int, float)) and not isinstance(hyg.get(ak), bool)
+                        for ak in ("adapter_frac", "adapter_dimer_frac")
+                    )
+                    has_chr = any(
+                        isinstance(hyg.get(ck), int) and not isinstance(hyg.get(ck), bool)
+                        for ck in ("n_chroms_hit", "n_chroms_hit_30k")
+                    )
+                    has_rl = (
+                        isinstance(hyg.get("read_len_mean"), (int, float)) and not isinstance(hyg.get("read_len_mean"), bool)
+                    ) or (
+                        isinstance(obj.get("read_len_mean"), (int, float)) and not isinstance(obj.get("read_len_mean"), bool)
+                    )
+                    hyg_ok = bool(has_adap and has_chr and has_rl)
+                mol_nested = obj.get("mollicute") if isinstance(obj.get("mollicute"), dict) else {}
+                has_mol = (
+                    isinstance(obj.get("mollicute_rpm"), (int, float)) and not isinstance(obj.get("mollicute_rpm"), bool)
+                ) or (
+                    isinstance(mol_nested.get("mollicute_rpm"), (int, float))
+                    and not isinstance(mol_nested.get("mollicute_rpm"), bool)
+                )
+                exempt_r = str(obj.get("mollicute_screen_exempt_reason") or "").strip().lower()
+                mol_ok = bool(has_mol or exempt_r in _MOLLICUTE_EXEMPT_REASONS)
+                if not hyg_ok or not mol_ok:
+                    missing_parts = []
+                    if not hyg_ok:
+                        missing_parts.append("library_hygiene(adapter_frac,n_chroms_hit,read_len_mean)")
+                    if not mol_ok:
+                        missing_parts.append("mollicute_rpm_or_valid_exempt_reason")
+                    errors.append(
+                        f"FASTQ_AUDIT_MISSING_HYGIENE: {rel}@{path or '<root>'} ({obj.get('run_accession')}) "
+                        f"missing {', '.join(missing_parts)}"
+                    )
+
+        for kk, vv in obj.items():
+            if isinstance(vv, (dict, list)):
+                _scan_spearman_and_fastq_hygiene(
+                    vv,
+                    rel,
+                    errors,
+                    enforce_fastq_hygiene=enforce_fastq_hygiene,
+                    path=f"{path}.{kk}" if path else str(kk),
+                )
+    elif isinstance(obj, list):
+        for ii, vv in enumerate(obj):
+            if isinstance(vv, (dict, list)):
+                _scan_spearman_and_fastq_hygiene(
+                    vv,
+                    rel,
+                    errors,
+                    enforce_fastq_hygiene=enforce_fastq_hygiene,
+                    path=f"{path}[{ii}]",
+                )
 
 
 def _audit_phase6_output_contracts(
@@ -4001,6 +4212,8 @@ def _audit_phase6_output_contracts(
                                         _walk_p25_w2_guards(vv, f"{pth_25}[{ii}]")
 
                         _walk_p25_w2_guards(data)
+        if re.match(r"^phase(?:2[7-9]|[3-9]\d)[a-z]?_", phase_name):
+            _scan_spearman_and_fastq_hygiene(data, rel, errors, enforce_fastq_hygiene=True)
         jargon_re = re.compile(r"\b(?:Rule\s*[0-9]+|Guard\s*[A-Z])\b")
         sd = data.get("status_digest")
         dig_jargon_ok = True
@@ -4332,6 +4545,8 @@ def audit_exploratory_dir(
                         errors.append(
                             f"HARDCODED_BENCHMARK_PASS_TRUE: {rel_s}:L{node.lineno} assigns literal True to ['published_benchmark_passed']"
                         )
+        if not sfp.name.startswith("_pass2_"):
+            _audit_ena_rnaseq_ast(tree, src, rel_s, errors)
 
     out_jsons: list[Path] = []
     if (tdir / "outputs").is_dir():
@@ -4352,6 +4567,7 @@ def audit_exploratory_dir(
             continue
         _scan_recursive_invariants(data, rel, errors)
         _scan_universal_double_neg(data, rel, errors)
+        _scan_spearman_and_fastq_hygiene(data, rel, errors, enforce_fastq_hygiene=True)
         if isinstance(data, dict):
             meta = data.get("_meta")
             if (isinstance(meta, dict) and meta.get("controls_passed") is False) or data.get("controls_passed") is False:

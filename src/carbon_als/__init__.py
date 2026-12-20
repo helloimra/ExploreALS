@@ -9,6 +9,7 @@ __all__ = [
     "accessions",
     "allostery_pkpd",
     "alphagenome_polarity",
+    "fastq_forensics",
     "finemapping",
     "gtf_splice_index",
     "io_guards",

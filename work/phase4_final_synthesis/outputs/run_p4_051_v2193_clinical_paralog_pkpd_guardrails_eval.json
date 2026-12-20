@@ -1,0 +1,699 @@
+{
+  "_meta": {
+    "script": "52b_v2193_clinical_paralog_pkpd_guardrails_eval.py",
+    "generated_utc": "2026-12-20T15:20:10Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "all_5_tier_a_datasets_sha256_verified": true,
+      "non_empirical_math_controls_passed": true,
+      "citation_and_trial_registry_parity_passed": true,
+      "yadav_canonical_compartment_positive_controls": true,
+      "yadav_target_lineage_profiles_verified": true,
+      "nygc_canonical_spinal_gliosis_positive_controls": true,
+      "nygc_s1pr5_bio7_collapses_with_mog": true,
+      "nygc_il34_schwann_and_atp1a2_aqp4_confounding_verified": true,
+      "gnomad_v41_key_constraints_verified": true
+    }
+  },
+  "analysis_run_id": "RUN-P4-051",
+  "release_tag": "v2.19.3",
+  "generated_utc": "2026-12-20T15:20:10Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "datasets_sha256": {
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "DS001_COUNTS": "458e332c859832f586676a0502357191b6dc39404ae298ab0299f3420282b805",
+    "DS001_META": "c05a4864b37c1a2f0963a6a8ebc321212f243b7136b50d9e604ff11c7583b238",
+    "DS001_FEAT": "c9e3dfba8ed6eaf418aa1075d2bc6c314300c48e1bd77bd08c6d0d2b9f52df13"
+  },
+  "datasets_redistribution_tiers": {
+    "DS_GNOMAD_V41_CONSTRAINT": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_GSE190442_YADAV": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS001_COUNTS": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS001_META": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS001_FEAT": "TIER_A_OPEN_REDISTRIBUTABLE"
+  },
+  "non_empirical_controls": {
+    "all_5_tier_a_datasets_sha256_verified": true,
+    "non_empirical_math_controls_passed": true,
+    "citation_and_trial_registry_parity_passed": true
+  },
+  "published_benchmarks": {
+    "yadav_canonical_compartment_positive_controls": true,
+    "yadav_target_lineage_profiles_verified": true,
+    "nygc_canonical_spinal_gliosis_positive_controls": true,
+    "nygc_s1pr5_bio7_collapses_with_mog": true,
+    "nygc_il34_schwann_and_atp1a2_aqp4_confounding_verified": true,
+    "gnomad_v41_key_constraints_verified": true
+  },
+  "mathematical_and_pkpd_controls": {
+    "nct01786174_4wk_mde80": {
+      "n_fingolimod": 18,
+      "n_placebo": 10,
+      "df": 26,
+      "alsfrs_r_se_from_ci95": 0.866,
+      "alsfrs_r_mde80_pts_4wk": 2.52,
+      "svc_se_from_ci95": 2.1868,
+      "svc_mde80_pct_4wk": 6.3647,
+      "passed": true
+    },
+    "zunsemetinib_hs_ci_inversion": {
+      "endpoint": "AN_count_change_vs_placebo_positive_is_worsening",
+      "ls_diff": 3.01,
+      "ci90": [
+        1.5,
+        4.52
+      ],
+      "posted_one_sided_p": ">0.999",
+      "implied_se_normal": 0.918,
+      "asymptotic_z": 3.2788,
+      "posthoc_two_sided_z_p": 0.001042,
+      "implied_se_t_df93": 0.9089,
+      "posthoc_finite_df93_t_p": 0.001321,
+      "passed": true
+    },
+    "unbound_cns_pk_margins": {
+      "digoxin_upper_csf_nM": 0.64,
+      "digoxin_ki_range_nM": [
+        42.8,
+        58.7
+      ],
+      "digoxin_deficit_fold_at_upper_csf": [
+        66.9,
+        91.7
+      ],
+      "telmisartan_nhp_pet_unbound_brain_nM": [
+        0.39,
+        0.67
+      ],
+      "telmisartan_sonustun_assay_nM": 5000.0,
+      "telmisartan_deficit_fold": [
+        7463.0,
+        12821.0
+      ],
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "gnomad_v41_constraints": {
+    "ACE": {
+      "transcript": "ENST00000290866",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.88,
+      "pli": 6.238e-32
+    },
+    "AGTR1": {
+      "transcript": "ENST00000349243",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 1.113,
+      "pli": 7.219e-05
+    },
+    "ATP1A1": {
+      "transcript": "ENST00000295598",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.188,
+      "pli": 1.0
+    },
+    "ATP1A2": {
+      "transcript": "ENST00000361216",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.598,
+      "pli": 1.659e-05
+    },
+    "ATP1A3": {
+      "transcript": "ENST00000648268",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.173,
+      "pli": 1.0
+    },
+    "CD40": {
+      "transcript": "ENST00000372285",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.677,
+      "pli": 0.0308
+    },
+    "CSF1": {
+      "transcript": "ENST00000329608",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.338,
+      "pli": 1.0
+    },
+    "CSF1R": {
+      "transcript": "ENST00000675795",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.485,
+      "pli": 0.9754
+    },
+    "IL34": {
+      "transcript": "ENST00000288098",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 1.311,
+      "pli": 5.454e-06
+    },
+    "KIT": {
+      "transcript": "ENST00000288135",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.24,
+      "pli": 1.0
+    },
+    "MAPK14": {
+      "transcript": "ENST00000229794",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.564,
+      "pli": 0.9056
+    },
+    "MAPKAPK2": {
+      "transcript": "ENST00000367103",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.303,
+      "pli": 1.0
+    },
+    "MAPKAPK3": {
+      "transcript": "ENST00000621469",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.943,
+      "pli": 9.444e-09
+    },
+    "PDGFRA": {
+      "transcript": "ENST00000257290",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.264,
+      "pli": 1.0
+    },
+    "PPARG": {
+      "transcript": "ENST00000651735",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.628,
+      "pli": 0.2144
+    },
+    "PTPRZ1": {
+      "transcript": "ENST00000393386",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.497,
+      "pli": 0.1549
+    },
+    "S1PR1": {
+      "transcript": "ENST00000305352",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.322,
+      "pli": 0.9987
+    },
+    "S1PR3": {
+      "transcript": "ENST00000358157",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 1.267,
+      "pli": 0.0001686
+    },
+    "S1PR5": {
+      "transcript": "ENST00000590601",
+      "mane_select": false,
+      "canonical": false,
+      "loeuf": 1.286,
+      "pli": 0.4372
+    },
+    "SLC1A2": {
+      "transcript": "ENST00000278379",
+      "mane_select": true,
+      "canonical": true,
+      "loeuf": 0.569,
+      "pli": 0.8371
+    }
+  },
+  "yadav_spinal_atlas": {
+    "lineage_nuclei_counts": {
+      "Motoneurons": 1331,
+      "Microglia": 9863,
+      "Schwann": 221,
+      "OPCs": 2411,
+      "Meninges": 1095,
+      "Pericytes": 145,
+      "Astrocytes": 6682,
+      "Oligodendrocytes": 30907
+    },
+    "genes": {
+      "S1PR1": {
+        "Motoneurons": 2.18,
+        "Microglia": 1.24,
+        "Schwann": 0.0,
+        "OPCs": 0.45,
+        "Meninges": 1.69,
+        "Pericytes": 32.42,
+        "Astrocytes": 9.3,
+        "Oligodendrocytes": 0.78
+      },
+      "CSF1": {
+        "Motoneurons": 10.17,
+        "Microglia": 5.19,
+        "Schwann": 15.89,
+        "OPCs": 14.11,
+        "Meninges": 62.7,
+        "Pericytes": 28.37,
+        "Astrocytes": 39.39,
+        "Oligodendrocytes": 29.38
+      },
+      "ATP1A1": {
+        "Motoneurons": 1200.17,
+        "Microglia": 73.15,
+        "Schwann": 157.45,
+        "OPCs": 118.87,
+        "Meninges": 54.61,
+        "Pericytes": 47.28,
+        "Astrocytes": 60.82,
+        "Oligodendrocytes": 75.7
+      },
+      "ATP1A2": {
+        "Motoneurons": 49.75,
+        "Microglia": 22.8,
+        "Schwann": 160.34,
+        "OPCs": 118.87,
+        "Meninges": 333.91,
+        "Pericytes": 409.33,
+        "Astrocytes": 670.26,
+        "Oligodendrocytes": 15.98
+      },
+      "FCGR2A": {
+        "Motoneurons": 12.35,
+        "Microglia": 178.71,
+        "Schwann": 33.22,
+        "OPCs": 4.79,
+        "Meninges": 6.41,
+        "Pericytes": 4.05,
+        "Astrocytes": 4.03,
+        "Oligodendrocytes": 5.08
+      },
+      "PPARG": {
+        "Motoneurons": 21.06,
+        "Microglia": 143.76,
+        "Schwann": 17.33,
+        "OPCs": 16.6,
+        "Meninges": 21.74,
+        "Pericytes": 54.04,
+        "Astrocytes": 11.8,
+        "Oligodendrocytes": 3.74
+      },
+      "AGTR1": {
+        "Motoneurons": 0.73,
+        "Microglia": 0.28,
+        "Schwann": 0.0,
+        "OPCs": 0.06,
+        "Meninges": 16.35,
+        "Pericytes": 13.51,
+        "Astrocytes": 0.19,
+        "Oligodendrocytes": 0.35
+      },
+      "CSF1R": {
+        "Motoneurons": 14.53,
+        "Microglia": 378.91,
+        "Schwann": 10.11,
+        "OPCs": 6.19,
+        "Meninges": 11.46,
+        "Pericytes": 47.28,
+        "Astrocytes": 5.48,
+        "Oligodendrocytes": 5.19
+      },
+      "AIF1": {
+        "Motoneurons": 10.53,
+        "Microglia": 34.01,
+        "Schwann": 10.11,
+        "OPCs": 3.38,
+        "Meninges": 4.55,
+        "Pericytes": 6.75,
+        "Astrocytes": 3.82,
+        "Oligodendrocytes": 4.57
+      },
+      "PTPRZ1": {
+        "Motoneurons": 135.09,
+        "Microglia": 62.65,
+        "Schwann": 332.23,
+        "OPCs": 2874.88,
+        "Meninges": 34.39,
+        "Pericytes": 29.72,
+        "Astrocytes": 839.17,
+        "Oligodendrocytes": 41.33
+      },
+      "MNX1": {
+        "Motoneurons": 40.67,
+        "Microglia": 0.43,
+        "Schwann": 1.44,
+        "OPCs": 1.15,
+        "Meninges": 1.01,
+        "Pericytes": 0.0,
+        "Astrocytes": 1.69,
+        "Oligodendrocytes": 0.84
+      },
+      "CD40LG": {
+        "Motoneurons": 0.0,
+        "Microglia": 0.22,
+        "Schwann": 0.0,
+        "OPCs": 0.06,
+        "Meninges": 0.0,
+        "Pericytes": 0.0,
+        "Astrocytes": 0.03,
+        "Oligodendrocytes": 0.01
+      },
+      "SLC1A2": {
+        "Motoneurons": 98.77,
+        "Microglia": 45.73,
+        "Schwann": 93.89,
+        "OPCs": 842.44,
+        "Meninges": 66.24,
+        "Pericytes": 75.65,
+        "Astrocytes": 1720.09,
+        "Oligodendrocytes": 31.46
+      },
+      "CHAT": {
+        "Motoneurons": 6.17,
+        "Microglia": 0.22,
+        "Schwann": 1.44,
+        "OPCs": 0.13,
+        "Meninges": 0.51,
+        "Pericytes": 0.0,
+        "Astrocytes": 0.35,
+        "Oligodendrocytes": 0.34
+      },
+      "IL34": {
+        "Motoneurons": 11.62,
+        "Microglia": 3.63,
+        "Schwann": 421.79,
+        "OPCs": 5.23,
+        "Meninges": 38.43,
+        "Pericytes": 36.48,
+        "Astrocytes": 4.92,
+        "Oligodendrocytes": 4.34
+      },
+      "MBP": {
+        "Motoneurons": 503.31,
+        "Microglia": 602.81,
+        "Schwann": 1011.15,
+        "OPCs": 412.16,
+        "Meninges": 185.92,
+        "Pericytes": 320.17,
+        "Astrocytes": 181.81,
+        "Oligodendrocytes": 3699.86
+      },
+      "CD40": {
+        "Motoneurons": 6.17,
+        "Microglia": 18.11,
+        "Schwann": 7.22,
+        "OPCs": 1.85,
+        "Meninges": 13.32,
+        "Pericytes": 18.91,
+        "Astrocytes": 6.43,
+        "Oligodendrocytes": 0.96
+      },
+      "S1PR5": {
+        "Motoneurons": 2.91,
+        "Microglia": 1.77,
+        "Schwann": 8.67,
+        "OPCs": 1.47,
+        "Meninges": 1.01,
+        "Pericytes": 2.7,
+        "Astrocytes": 0.89,
+        "Oligodendrocytes": 12.6
+      },
+      "ATP1A3": {
+        "Motoneurons": 0.0,
+        "Microglia": 0.0,
+        "Schwann": 0.0,
+        "OPCs": 0.06,
+        "Meninges": 0.0,
+        "Pericytes": 0.0,
+        "Astrocytes": 0.0,
+        "Oligodendrocytes": 0.0
+      }
+    }
+  },
+  "nygc_spinal_deconvolution": {
+    "Lumbar": {
+      "posctrl_AIF1_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.8193,
+        "se_hc3": 0.1551,
+        "p_hc3": 3.102e-07
+      },
+      "posctrl_GFAP_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.0779,
+        "se_hc3": 0.0692,
+        "p_hc3": 0.2618
+      },
+      "S1PR5_bio7": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": -0.4189,
+        "se_hc3": 0.1309,
+        "p_hc3": 0.001584
+      },
+      "S1PR5_bio7_plus_MOG": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.0639,
+        "se_hc3": 0.1056,
+        "p_hc3": 0.5459
+      },
+      "FCGR2A_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 1.1455,
+        "se_hc3": 0.1688,
+        "p_hc3": 1.11e-10
+      },
+      "CSF1R_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.521,
+        "se_hc3": 0.1324,
+        "p_hc3": 0.0001121
+      },
+      "CSF1R_plus_AIF1": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.0696,
+        "se_hc3": 0.1006,
+        "p_hc3": 0.49
+      },
+      "IL34_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.2921,
+        "se_hc3": 0.158,
+        "p_hc3": 0.06583
+      },
+      "IL34_plus_PMP22": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": -0.0456,
+        "se_hc3": 0.1146,
+        "p_hc3": 0.6912
+      },
+      "IL34_corr_MPZ": 0.8545,
+      "IL34_corr_PMP22": 0.7747,
+      "ATP1A2_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.3035,
+        "se_hc3": 0.0849,
+        "p_hc3": 0.0004314
+      },
+      "ATP1A2_plus_AQP4": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.0517,
+        "se_hc3": 0.083,
+        "p_hc3": 0.5345
+      },
+      "SLC1A2_base": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": 0.0039,
+        "se_hc3": 0.1385,
+        "p_hc3": 0.9773
+      },
+      "SLC1A2_plus_AQP4": {
+        "n_donors": 220,
+        "n_als": 179,
+        "n_ctl": 41,
+        "beta": -0.3873,
+        "se_hc3": 0.1512,
+        "p_hc3": 0.01112
+      }
+    },
+    "Cervical": {
+      "posctrl_AIF1_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.7288,
+        "se_hc3": 0.1659,
+        "p_hc3": 1.709e-05
+      },
+      "posctrl_GFAP_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.3891,
+        "se_hc3": 0.063,
+        "p_hc3": 2.915e-09
+      },
+      "S1PR5_bio7": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.3854,
+        "se_hc3": 0.1406,
+        "p_hc3": 0.006636
+      },
+      "S1PR5_bio7_plus_MOG": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.0428,
+        "se_hc3": 0.0859,
+        "p_hc3": 0.619
+      },
+      "FCGR2A_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 1.0961,
+        "se_hc3": 0.1561,
+        "p_hc3": 2.45e-11
+      },
+      "CSF1R_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.2865,
+        "se_hc3": 0.1355,
+        "p_hc3": 0.03562
+      },
+      "CSF1R_plus_AIF1": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.128,
+        "se_hc3": 0.0898,
+        "p_hc3": 0.1557
+      },
+      "IL34_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.1937,
+        "se_hc3": 0.155,
+        "p_hc3": 0.2128
+      },
+      "IL34_plus_PMP22": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.2906,
+        "se_hc3": 0.1266,
+        "p_hc3": 0.02262
+      },
+      "IL34_corr_MPZ": 0.8276,
+      "IL34_corr_PMP22": 0.604,
+      "ATP1A2_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.3557,
+        "se_hc3": 0.0743,
+        "p_hc3": 3.013e-06
+      },
+      "ATP1A2_plus_AQP4": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": 0.0436,
+        "se_hc3": 0.0718,
+        "p_hc3": 0.5439
+      },
+      "SLC1A2_base": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.0476,
+        "se_hc3": 0.1119,
+        "p_hc3": 0.6708
+      },
+      "SLC1A2_plus_AQP4": {
+        "n_donors": 235,
+        "n_als": 196,
+        "n_ctl": 39,
+        "beta": -0.5156,
+        "se_hc3": 0.1527,
+        "p_hc3": 0.0008633
+      }
+    }
+  },
+  "citations_and_trials_audit": {
+    "schema_version": "2.19.3",
+    "n_pmids": 1329,
+    "n_dois": 1224,
+    "n_ncts": 319,
+    "n_ctgov_ledger_rows": 319,
+    "n_intl_trials": 28,
+    "n_dual_registered_euct_nct": 3,
+    "n_total_registry_records": 347,
+    "n_unique_clinical_protocols": 344,
+    "unlocked_errata_count": 0,
+    "nct01786174_eals": "EALS-031",
+    "nct04322149_eals": "EALS-031",
+    "euct_ab23005_status": "SUSPENDED",
+    "euct_ab19001_status": "HALTED"
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "NYGC postmortem spinal cord S1PR5 negative shifts under 7-lineage covariates (Lumbar beta=-0.4189 p=0.001584; Cervical beta=-0.3854 p=0.006636) collapse completely upon adding mature-myelin MOG (Lumbar beta=0.0639 p=0.5459; Cervical beta=0.0428 p=0.619).",
+      "NYGC Lumbar CSF1R collapses on +AIF1 (p=0.49), Lumbar IL34 tracks Schwann MPZ (r=0.8545) and PMP22 (r=0.7747) and collapses on +PMP22 (p=0.6912), and spinal ATP1A2 collapses on +AQP4 (Lumbar p=0.5345, Cervical p=0.5439) even while astrocytic SLC1A2 retains significant Cervical loss (beta=-0.5156, p=0.0008633)."
+    ],
+    "opposite_or_companion_arms": [
+      "EALS-031 monograph separation: opposite-polarity non-depleting 4-class/5-drug anti-CD25 basiliximab regimen (NCT01884571: basiliximab IV + methylprednisolone IV Day 1 + prednisone taper + tacrolimus + MMF, PMID:29308669) and Fc-silenced non-depleting anti-CD40LG tegoprubart (NCT04322149, PMID:39480764) are non-depleting, distinct from B-cell-depleting rituximab (DRKS00030948, PMID:42902402) and lymphoid-sequestering fingolimod (NCT01786174, PMID:28662296).",
+      "ATP1A paralog polarity split: Gallardo 2014 (PMID:25344630) tested astrocytic ATP1A2 inhibition with 0.5-1.0 uM digoxin in vitro only, whereas Iyer 2023 (PMID:38015828) Atp1a2 ASO knockdown shortened SOD1-G93A survival (genetic knockdown differs from reversible partial inhibition), and Ruegsegger 2016 (PMID:26619836) implicates neuronal ATP1A3 loss of function (with 20/20 ouabain-pocket identity hATP1A2==hATP1A3 in PDB 9WAJ PMID:42377349 and a ~1,000x mouse Atp1a1 resistance trap)."
+    ],
+    "unmeasured_denominators": [
+      "Fingolimod NCT01786174 (4-week safety trial, CT.gov OM[1] Weeks 0-4 ALSFRS-R MDE80=2.52 pts/4wk), tegoprubart NCT04322149 (0 CSF/BBB sampling; uncontrolled 12-week exploratory NfL), EXPERTS-ALS neflamapimod (live ISRCTN15525855 XML does not yet list neflamapimod as of 2026-12-20; EALS-058 TBK1/OPTN MK2->RIPK1 interaction untested in ALS), Acacia digoxin NCT07047209 (N=41 completed without posted results), ligand-selective anti-CSF1, and C9orf72-stratified ARB/PPARG remain unproven/untested rather than falsified."
+    ],
+    "status_downgrades": [
+      "All 62 portfolio hypotheses stay unchanged (0 admissions, 0 tier/rank/verdict shifts, 0 diffs on all 10 pre-living frozen historical CSVs); all evaluated off-portfolio mechanisms (S1PR5/S1PR3, p38a-MK2 glues, anti-CD40LG, anti-CSF1, ATP1A3, and pericytic AT1R/C9orf72 PPARG) remain external watches."
+    ],
+    "confounding_notes": [
+      "EU CTIS AB23005 (EUCT:2024-511244-12-01, Suspended, 5 Article 77 corrective measures incl. Germany CM-DE-0001 unanswered critical safety issues and ES/GR/LV/SI FR-0000000179) and AB19001 (EUCT:2024-516671-33-00, Halted, 2026-04-02 FR/NO/GR/DK notices) reflect sponsor-wide AB Science regulatory conduct and unanswered systemic safety procedures rather than proven ALS CNS CSF1R toxicity. In Sonustun 2025 (PMID:40541176) raw PXD057067 secretome, exogenous blood/tear contaminants (HBB, IGLL5, LACRT, PRB4, HBA2/HBA1) are elevated in telmisartan-treated conditioned medium (untreated-vs-treated ALS secretome 299/1,149 = 26.02% q<0.05; log2(untreated/treated) +0.587 = lower apparent STMN2), while non-MS viability and ELISA assays remain separately scoped. In Yadav GSE190442 snRNA, ATP1A3=0.0 CPM across Motoneurons reflects snRNA capture/annotation dropout rather than biological absence; in DS_GNOMAD_V41_CONSTRAINT (v4.1.0 TSV), S1PR5 MANE Select ENST00000333430 has NA lof.exp (fallback non-MANE ENST00000590601), and NYGC +AQP4 models test per-astrocyte shifts alongside unadjusted ATP1A2_base and SLC1A2_base models."
+    ]
+  }
+}

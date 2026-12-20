@@ -1,7 +1,7 @@
 {
   "source": "ExploreALS verified non-ClinicalTrials.gov international trial ledger (EMA EU CTIS API, ISRCTN XML API, NCBI PubMed efetch, ANZCTR/NMPA/jRCT Research Log records)",
-  "fetched_at_utc": "2026-12-19T23:16:01Z",
-  "n_trials": 26,
+  "fetched_at_utc": "2026-12-20T15:00:00Z",
+  "n_trials": 28,
   "trials": [
     {
       "nct": "ACTRN12621000514808",
@@ -365,6 +365,32 @@
       "asof": "2026-12-05"
     },
     {
+      "nct": "EUCT:2024-511244-12-01",
+      "reg": "EU CTIS",
+      "cross": "NCT07174492",
+      "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-511244-12-01",
+      "btl": "AB23005: Phase 3 Study of Masitinib Plus Standard of Care in ALS (EU CTIS Suspended)",
+      "ttl": "A prospective, multicenter, randomised, double-blind, placebo-controlled, parallel groups, phase 3 Trial to compare the efficacy and safety of masitinib in combination with standard of care versus placebo in combination with standard of care in the treatment of patients suffering from Amyotrophic Lateral Sclerosis (ALS)",
+      "bsum": "EU CTIS Phase 3 randomized, double-blind, placebo-controlled confirmatory study of oral multi-RTK inhibitor masitinib (protocol AB23005, WHO UTN U1111-1303-6775, dual-registered as NCT07174492). Live EU CTIS status is Suspended (5 Article 77 corrective measures: Germany CM-DE-0001 on 2026-03-09 noting unanswered critical safety issues, plus precautionary temporary suspensions in Spain CM-ES-0001 and Greece CM-GR-0001 on 2026-04-20 and Latvia CM-LV-0001 and Slovenia CM-SI-0001 on 2026-04-22). Per CM-ES/GR/LV/SI-0001, the trial had not yet been initiated in the EU and was temporarily suspended as part of sponsor-wide AB Science regulatory conduct procedures (FR-0000000179, spanning mastocytosis, MCAS, MS, and ALS trials) pending resolution of ongoing compliance investigations, rather than proven ALS CNS CSF1R toxicity.",
+      "bsum_src": "Live EU CTIS Public API (Parsed 2026-12-20)",
+      "st": "SUSPENDED",
+      "ph": "PHASE3",
+      "enr": "N/A",
+      "res": "false",
+      "pcd": "",
+      "cd": "",
+      "lup": "2026-07-08",
+      "sp": "AB Science",
+      "eals": "NONE",
+      "role": "SAFETY_OR_FUTILITY_BENCHMARK",
+      "ind": "ALS_CLINICAL",
+      "cits": [
+        "PMID:31280619",
+        "PMID:37861274"
+      ],
+      "asof": "2026-12-20"
+    },
+    {
       "nct": "EUCT:2024-513927-18-00",
       "reg": "EU CTIS",
       "cross": "",
@@ -386,6 +412,32 @@
       "ind": "ALS_CLINICAL",
       "cits": [],
       "asof": "2026-12-05"
+    },
+    {
+      "nct": "EUCT:2024-516671-33-00",
+      "reg": "EU CTIS",
+      "cross": "NCT03127267",
+      "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2024-516671-33-00",
+      "btl": "AB19001: Phase 3 Study of Masitinib Plus Riluzole in ALS (EU CTIS Halted)",
+      "ttl": "A prospective, multicenter, randomised, double-blind, placebo-controlled, parallel groups, phase 3 study to compare the efficacy and safety of masitinib in combination with Riluzole versus placebo in combination with Riluzole in the treatment of patients suffering from Amyotrophic Lateral Sclerosis (ALS)",
+      "bsum": "EU CTIS Phase 3 randomized, double-blind, placebo-controlled study of oral multi-RTK inhibitor masitinib plus riluzole (protocol AB19001, WHO UTN U1111-1312-2656, dual-registered as NCT03127267). Live EU CTIS status is Halted (5 temporary halt notices: France TH-77701 on 2023-03-13 plus synchronized 2026-04-02 halts in Norway TH-127360, Greece TH-127362, France TH-127364, and Denmark TH-127366; isTreatmentStopped=false, isBenefitRiskBalanceChange=false; 5 participants continuing treatment across the April 2026 notices). Listed EU CTIS halt reasons cite sponsor decision and trial reprioritization aligned with sponsor-wide AB Science regulatory corrective measures across programs rather than proven ALS CNS CSF1R toxicity.",
+      "bsum_src": "Live EU CTIS Public API (Parsed 2026-12-20)",
+      "st": "HALTED",
+      "ph": "PHASE3",
+      "enr": "N/A",
+      "res": "false",
+      "pcd": "",
+      "cd": "",
+      "lup": "2026-08-21",
+      "sp": "AB Science",
+      "eals": "NONE",
+      "role": "SAFETY_OR_FUTILITY_BENCHMARK",
+      "ind": "ALS_CLINICAL",
+      "cits": [
+        "PMID:31280619",
+        "PMID:37861274"
+      ],
+      "asof": "2026-12-20"
     },
     {
       "nct": "EUCT:2024-516954-24-00",
@@ -510,8 +562,8 @@
       "url": "https://www.isrctn.com/ISRCTN15525855",
       "btl": "EXPErimental medicine Route To Success in Amyotrophic Lateral Sclerosis (EXPERTS-ALS)",
       "ttl": "A multi-centre, Bayesian phase II, open label, randomised drug prioritisation platform trial using blood neurofilament light (NFL) chain levels as a surrogate outcome for biological efficacy in patients with ALS",
-      "bsum": "Background and study aims\nAmyotrophic lateral sclerosis (ALS), the most common form of motor neuron disease (MND), is a fatal disease affecting 1 in 300 people. ALS causes muscle wastage that gets worse over time, leading to loss of the ability to walk, talk, eat and eventually breathe. There is no cure or highly effective disease-slowing therapy for ALS.\nHistorically, drug trials for ALS have been unsuccessful. A process that can quickly screen drugs in people with ALS, rather than in cells or animal models, is believed will be better at selecting treatments for the large Phase III trials that are needed. EXPERTS-ALS is a UK multicentre study that will screen drugs for their potential to slow the progression of ALS, by looking at changes in blood test markers. Higher blood levels of a marker known as neurofilament light chain (NFL), a building block of nerve cells, are associated with faster rates of ALS disability. A drug will be recommended to go forward into Phase III trials if a large and important reduction in blood NFL levels is seen.\n\nPlatform arm updates (Oct 2026): Metformin and nifedipine arms closed to new recruitment on 4 Aug 2026 and ropinirole (EALS-010) closed on 6 Oct 2026 after failing to lower blood NfL; active arms narrowed to doxycycline and salbutamol.",
-      "bsum_src": "Plain English Summary (ISRCTN)",
+      "bsum": "Background and study aims\nAmyotrophic lateral sclerosis (ALS), the most common form of motor neuron disease (MND), is a fatal disease affecting 1 in 300 people. ALS causes muscle wastage that gets worse over time, leading to loss of the ability to walk, talk, eat and eventually breathe. There is no cure or highly effective disease-slowing therapy for ALS.\nHistorically, drug trials for ALS have been unsuccessful. A process that can quickly screen drugs in people with ALS, rather than in cells or animal models, is believed will be better at selecting treatments for the large Phase III trials that are needed. EXPERTS-ALS is a UK multicentre study that will screen drugs for their potential to slow the progression of ALS, by looking at changes in blood test markers. Higher blood levels of a marker known as neurofilament light chain (NFL), a building block of nerve cells, are associated with faster rates of ALS disability. A drug will be recommended to go forward into Phase III trials if a large and important reduction in blood NFL levels is seen.\n\nPlatform arm updates (2026): Metformin and nifedipine arms closed to new recruitment on 4 Aug 2026 and ropinirole (EALS-010) closed on 6 Oct 2026 after failing to lower blood NfL; active arms narrowed to doxycycline and salbutamol. In Feb 2026, UK-MNDRI and CervoMed announced selection of the oral p38-alpha inhibitor neflamapimod (VX-745) as a planned platform arm (sponsor-anticipated Q1 2027 first-patient dosing; live ISRCTN XML as of 2026-12-20 does not yet list neflamapimod).",
+      "bsum_src": "Plain English Summary (ISRCTN) + Editorial Horizon Update",
       "st": "RECRUITING",
       "ph": "PHASE2",
       "enr": "700",
@@ -524,7 +576,7 @@
       "role": "SAFETY_OR_FUTILITY_BENCHMARK",
       "ind": "ALS_CLINICAL",
       "cits": [],
-      "asof": "2026-12-05"
+      "asof": "2026-12-20"
     },
     {
       "nct": "ISRCTN15580445",

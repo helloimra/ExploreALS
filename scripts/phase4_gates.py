@@ -88,6 +88,7 @@ SELF_DUP_ACC_RE = re.compile(r"\b(EALS-\d{3}(?:\.\d+)?)\s*/\s*\1\b")
 UNEXPANDED_DS_TOKEN_RE = re.compile(r"\bDS\d{3}\b")
 UNIT_REGEX_CORRUPTION_RE = re.compile(r"(?:Å³|°C|\\u00c5\\u00b3|\\u00b0C)[A-Za-z0-9]")
 CIT_ID_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}")
+CIT_ID_WITH_DOI_RE = re.compile(r"PMID:\d{6,9}|NCT\d{8}|DOI:10\.\d{4,9}/[^\s,;)\]`\"']+")
 _ENGLISH_SHORT_HURDLE_WORDS = frozenset({
     "VS", "OF", "IN", "TO", "OR", "BY", "ON", "AT", "AS", "NO", "AN", "IS", "BE", "UP", "DO", "GO", "IF", "SO", "DE",
     "ALL", "AND", "ANY", "ARE", "ART", "BUT", "CAN", "DAY", "END", "FOR", "GAP", "HAS", "KEY", "LOW", "MAX", "MAY",
@@ -385,35 +386,161 @@ def check_modality_and_next_test_js_rendering(
     return errs
 
 
+def _extract_cits(text: str, *, include_dois: bool = False) -> set[str]:
+    pat = CIT_ID_WITH_DOI_RE if include_dois else CIT_ID_RE
+    return {m.rstrip(".,;") for m in pat.findall(str(text or ""))}
+
+
+def _cit_present_in_blob(cit: str, blob: str) -> bool:
+    if cit in blob:
+        return True
+    if cit.upper().startswith("DOI:"):
+        bare = cit[4:]
+        if bare in blob or bare.lower() in blob.lower():
+            return True
+    return False
+
+
+def _ver_tag_tuple(tag: str) -> tuple[int, ...]:
+    nums = [int(x) for x in re.findall(r"\d+", str(tag or ""))]
+    while len(nums) < 3:
+        nums.append(0)
+    return tuple(nums[:3])
+
+
 def check_portfolio_override_dossier_parity(
     htxt: str,
     latest_overrides: dict[str, dict],
     prior_overrides: dict[str, dict],
     src_anchors: dict[str, str],
     lbl: str,
+    *,
+    include_dois: bool = False,
+    check_monographs: bool = False,
+    monograph_htmls: dict[str, str] | None = None,
 ) -> list[str]:
-    """Fail loud if any new PMID/NCT added via latest portfolio cell overrides is missing from DATA_SUM[acc_id]."""
+    """Fail loud if any new PMID/NCT (and optionally DOI) added via portfolio overrides is missing from DATA_SUM or flagship monographs."""
     errs: list[str] = []
     dsum = _extract_inline_json(htxt, "DATA_SUM") or {}
-    for legacy_pid, ov in latest_overrides.items():
-        acc_id = legacy_to_accession(legacy_pid)
+    dmono = (_extract_inline_json(htxt, "DATA_MONOGRAPHS") or {}) if check_monographs else {}
+    for raw_pid, ov in latest_overrides.items():
+        if str(raw_pid).startswith("EALS-"):
+            acc_id = str(raw_pid)
+            legacy_pid = accession_to_legacy(acc_id)
+        else:
+            legacy_pid = str(raw_pid)
+            acc_id = legacy_to_accession(legacy_pid)
         new_cits: set[str] = set()
         if "key_quantitative_anchor_replacements" in ov:
             for old_s, new_s in ov["key_quantitative_anchor_replacements"]:
-                new_cits |= set(CIT_ID_RE.findall(str(new_s))) - set(CIT_ID_RE.findall(str(old_s)))
+                new_cits |= _extract_cits(str(new_s), include_dois=include_dois) - _extract_cits(str(old_s), include_dois=include_dois)
         if "key_quantitative_anchor" in ov:
             prior_txt = str(prior_overrides.get(legacy_pid, {}).get("key_quantitative_anchor") or src_anchors.get(legacy_pid, ""))
-            new_cits |= set(CIT_ID_RE.findall(str(ov["key_quantitative_anchor"]))) - set(CIT_ID_RE.findall(prior_txt))
+            new_cits |= _extract_cits(str(ov["key_quantitative_anchor"]), include_dois=include_dois) - _extract_cits(prior_txt, include_dois=include_dois)
         if "key_quantitative_anchor_append" in ov:
-            new_cits |= set(CIT_ID_RE.findall(str(ov["key_quantitative_anchor_append"])))
+            new_cits |= _extract_cits(str(ov["key_quantitative_anchor_append"]), include_dois=include_dois)
         if not new_cits:
             continue
         sum_blob = json.dumps(dsum.get(acc_id, {}))
-        missing = sorted(c for c in new_cits if c not in sum_blob)
+        missing = sorted(c for c in new_cits if not _cit_present_in_blob(c, sum_blob))
         if missing:
             errs.append(
                 f"{lbl} DATA_SUM[{acc_id}] missing citation(s) newly introduced in portfolio override: {missing}"
             )
+        if check_monographs and acc_id in dmono:
+            mono_blob = json.dumps(dmono.get(acc_id, {}))
+            m_miss = sorted(c for c in new_cits if not _cit_present_in_blob(c, mono_blob))
+            if m_miss:
+                errs.append(
+                    f"{lbl} DATA_MONOGRAPHS[{acc_id}] missing citation(s) newly introduced in portfolio override: {m_miss}"
+                )
+        if check_monographs and monograph_htmls and acc_id in monograph_htmls:
+            mh_txt = monograph_htmls[acc_id]
+            mh_miss = sorted(c for c in new_cits if not _cit_present_in_blob(c, mh_txt))
+            if mh_miss:
+                errs.append(
+                    f"{lbl} standalone monograph[{acc_id}] missing citation(s) newly introduced in portfolio override: {mh_miss}"
+                )
+    return errs
+
+
+def check_override_affected_ids_parity(
+    release_tag: str,
+    overrides: dict[str, dict],
+    upd_rows: list[dict[str, str]],
+    lbl: str = "living_evidence_updates.csv",
+) -> list[str]:
+    """Fail loud if a release override map touches an accession absent from that release's UPD-* affected_ids."""
+    rel_clean = str(release_tag).strip()
+    rel_upds = [r for r in upd_rows if str(r.get("release_tag", "")).strip() == rel_clean]
+    if not rel_upds or not overrides:
+        return []
+    aff_ids: set[str] = set()
+    for r in rel_upds:
+        for tok in str(r.get("affected_ids", "")).split(";"):
+            t = tok.strip()
+            if t:
+                aff_ids.add(t)
+    errs: list[str] = []
+    for raw_k in sorted(overrides):
+        acc_id = str(raw_k) if str(raw_k).startswith("EALS-") else legacy_to_accession(str(raw_k))
+        if acc_id not in aff_ids:
+            errs.append(
+                f"OVERRIDE_AFFECTED_ID_MISMATCH[{release_tag}]: override key {raw_k!r} ({acc_id}) "
+                f"is absent from {lbl} affected_ids for release_tag={rel_clean!r}"
+            )
+    return errs
+
+
+def check_license_data_section_parity(
+    pub_root: Path,
+    *,
+    monograph_htmls: dict[str, str] | None = None,
+) -> list[str]:
+    """Assert highest LICENSE-DATA.md section number N stays synchronized across README, CITATION.cff, Explorer, and monographs."""
+    lic_fp = pub_root / "LICENSE-DATA.md"
+    if not lic_fp.is_file():
+        return []
+    lic_txt = lic_fp.read_text(encoding="utf-8")
+    sec_nums = [int(m) for m in re.findall(r"^##\s+(\d+)\.", lic_txt, re.M)]
+    if not sec_nums:
+        return []
+    max_sec = max(sec_nums)
+    if max_sec < 3:
+        return []
+    errs: list[str] = []
+    range_re = re.compile(r"Sections\s+3(?:\s*(?:-|–|&ndash;)\s*)(\d+)", re.I)
+
+    def _check_surface(name: str, txt: str, *, require_range: bool) -> None:
+        for m in range_re.finditer(txt):
+            hi = int(m.group(1))
+            if hi < max_sec:
+                errs.append(
+                    f"LICENSE_SECTION_DRIFT[{name}]: stale '{m.group(0)}' (LICENSE-DATA.md defines up to Section {max_sec})"
+                )
+        has_max = bool(
+            re.search(rf"Sections\s+3(?:\s*(?:-|–|&ndash;)\s*){max_sec}\b", txt, re.I)
+            or re.search(rf"LICENSE-DATA\.md\s+Section\s+{max_sec}\b", txt, re.I)
+        )
+        if require_range and not has_max:
+            errs.append(
+                f"LICENSE_SECTION_MISSING[{name}]: missing reference to LICENSE-DATA.md Section {max_sec} / Sections 3-{max_sec}"
+            )
+
+    for fname in ("README.md", "CITATION.cff"):
+        fp = pub_root / fname
+        if fp.is_file():
+            _check_surface(fname, fp.read_text(encoding="utf-8"), require_range=True)
+    idx_fp = pub_root / "docs" / "index.html"
+    if idx_fp.is_file():
+        _check_surface("docs/index.html", idx_fp.read_text(encoding="utf-8"), require_range=True)
+    if monograph_htmls is not None:
+        m_items = sorted(monograph_htmls.items())
+    else:
+        mdir = pub_root / "docs" / "monographs"
+        m_items = [(p.stem, p.read_text(encoding="utf-8")) for p in sorted(mdir.glob("*.html"))] if mdir.is_dir() else []
+    for aid, mtxt in m_items:
+        _check_surface(f"docs/monographs/{aid}.html", mtxt, require_range=True)
     return errs
 
 
@@ -1517,6 +1644,36 @@ def verify_phase4_gates(
                     htxt, V2170_PORTFOLIO_CELL_OVERRIDES, prior_p_ovs_v217, src_anchors, lbl
                 )
             )
+            import importlib as _imp_ov
+
+            _b01_mod = _imp_ov.import_module("01_build_phase4_unified_portfolio")
+            _ov_chain = getattr(_b01_mod, "PORTFOLIO_OVERRIDE_CHAIN", ())
+            _mono_map_cur = {
+                p.stem: p.read_text(encoding="utf-8")
+                for p in (gh_mono_htmls if is_public_export else mono_htmls)
+                if p.is_file()
+            }
+            _cum_ov: dict[str, dict] = {}
+            for _ov_tag, _ov_map in _ov_chain:
+                if _ver_tag_tuple(_ov_tag) >= (2, 19, 2):
+                    errors.extend(
+                        check_portfolio_override_dossier_parity(
+                            htxt,
+                            _ov_map,
+                            _cum_ov,
+                            src_anchors,
+                            lbl,
+                            include_dois=True,
+                            check_monographs=True,
+                            monograph_htmls=_mono_map_cur,
+                        )
+                    )
+                    errors.extend(
+                        check_override_affected_ids_parity(_ov_tag, _ov_map, upd_rows_cur)
+                    )
+                for _ck, _cv in _ov_map.items():
+                    _lck = accession_to_legacy(_ck) if str(_ck).startswith("EALS-") else str(_ck)
+                    _cum_ov[_lck] = {**_cum_ov.get(_lck, {}), **_cv}
             errors.extend(check_hurdle_token_coverage(htxt, port_rows, lbl))
             errors.extend(check_modality_and_next_test_js_rendering(htxt, lbl))
             errors.extend(check_active_portfolio_tier_prose_parity(port_rows, lbl=f"phase4_unified_portfolio.csv@{lbl}"))
@@ -1997,6 +2154,7 @@ def check_public_doc_release_parity(
         lic_txt = lic_fp.read_text(encoding="utf-8")
         if not re.search(rf"`?{n_ds - 2}`?\s+External\s+Datasets", lic_txt) or f"{n_ds} SHA-256-locked" not in lic_txt:
             errs.append(f"PUBLIC_DOC_PARITY[LICENSE-DATA.md]: missing '{n_ds - 2} External Datasets' / '{n_ds} SHA-256-locked'")
+    errs.extend(check_license_data_section_parity(pub_root))
     sch_fp = pub_root / "schemas" / "SCHEMAS.md"
     if sch_fp.is_file():
         sch_txt = sch_fp.read_text(encoding="utf-8")
@@ -2692,6 +2850,9 @@ def check_citation_lock_doi_hygiene(lock_fp: Path) -> list[str]:
             errs.append(
                 f"CITATION_LOCK_DUPLICATE_TITLE_SAME_JOURNAL_YEAR_DOI: {uniq} share identical title ({t_norm[:60]!r}) in {j_norm} ({yr})"
             )
+    from carbon_als.citation_lock import validate_citation_lock_integrity
+
+    errs.extend(validate_citation_lock_integrity(lk))
     return errs
 
 

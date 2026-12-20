@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (181 rows, 53 releases).
+"""Clean display projection for Living Research Log entries (184 rows, 54 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,19 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.19.3",
+        "dt": "2026-12-20",
+        "scope": "REGISTRY_GATE",
+        "badge": "Trials, PKPD & EU CTIS · 184 Log",
+        "digest": "Added three thematic active-trial, paralog-selectivity, unbound CNS PK-PD, secretome, and EU CTIS regulatory guardrails backed by 5 SHA-256-verified Tier-A open datasets (RUN-P4-051, UPD-2026-12-20-10..12; 0 portfolio admissions, 62 hypotheses unchanged, 0 tier or verdict changes, and historical archive tables unchanged). Added completed 4-week ALS Phase 2a fingolimod trial NCT01786174 (Berry 2017 PMID:28662296; PAXgene FOXP3/CD3E FC ratio=0.875 lymphoid-sequestration artifact; Weeks 0-4 MDE80=2.52 pts/4wk unproven), linked tegoprubart NCT04322149 to EALS-031, separated opposite-polarity non-depleting 4-class/5-drug anti-CD25 basiliximab and Fc-silenced non-depleting tegoprubart from B-cell-depleting rituximab and lymphoid-sequestering fingolimod on the EALS-031 monograph, updated EXPERTS-ALS ISRCTN15525855 with Feb 2026 neflamapimod selection (noting live XML lag) and an EALS-058 TBK1/OPTN MK2-RIPK1 watch, added dual-registered EU CTIS masitinib Suspended AB23005 (EUCT:2024-511244-12-01) and Halted AB19001 (EUCT:2024-516671-33-00) records alongside CSF1R/RTK safety bounds, and equipped Acacia digoxin (NCT07047209) and Sonustun 2025 telmisartan (PXD057067) with paralog, secretome-contaminant, and unbound CNS PKPD bounds (1,329 PMIDs / 1,224 DOIs / 319 NCTs / 347 trial records / 344 unique protocols).",
+        "summary": "Completed ExploreALS v2.19.3 active ALS clinical-trial, paralog-selectivity, unbound CNS PK-PD, secretome, and EU CTIS regulatory guardrail sync backed by 5 SHA-256-verified Tier-A open datasets (offline clean-clone reproducible; RUN-P4-051, UPD-2026-12-20-10..12; 184 Living Research Log entries across 54 releases; 62 hypotheses with 0 portfolio admissions, 0 tier or verdict changes, and historical archive tables unchanged). Registry updates bring totals to 1,329 verified PMIDs (+29 net-new: 26 primary publications plus 3 auto-locked ErratumIn PMIDs 30496099, 32268078, and 37861274; 0 retractions; 0 unlocked errata), 1,224 canonical lowercase DOIs (+29 PMID-linked DOIs), 319 ClinicalTrials.gov records (+5: NCT01786174, NCT01665144, NCT06141486, NCT03435861, NCT02646982; plus linking existing NCT04322149 to EALS-031), and 28 international trials (+2 dual-registered EU CTIS masitinib records: EUCT:2024-511244-12-01 Suspended and EUCT:2024-516671-33-00 Halted; 347 registry records / 344 unique clinical protocols after deduplicating 3 dual-registered EUCT/NCT pairs). Three atomic log entries cover (1) S1PR1/5 lymphoid sequestration (NCT01786174 Berry 2017 PMID:28662296, EXPAND NCT01665144 PMID:29576505, 4/4 FDA S1PR class warnings, NYGC S1PR5 +MOG myelin collapse) paired with non-depleting anti-CD40LG tegoprubart (NCT04322149 PMID:39480764; 0 CSF/BBB sampling), frexalimab nrSPMS NCT06141486, Hyper-IgM and PDB 6PE8/6PE9 Fab agonist cliffs, and EALS-031 monograph comparator pharmacology separation; (2) EXPERTS-ALS ISRCTN15525855 Feb 2026 neflamapimod selection (noting live ISRCTN XML lag), VIP NCT03435861 CSF GFAP/sTREM2/pleocytosis (PMID:41287056), EALS-058 TBK1/OPTN MK2-RIPK1 genotyping watch (PMID:28920954), PDB 9Z3L zunsemetinib HS outcomes (PMID:43095974), and dual-registered EU CTIS masitinib AB23005/AB19001 sponsor-wide regulatory suspensions/halts (FR-0000000179) alongside ALSP/HDLS CSF1R, 3-drug FDA CSF1R safety, BLZ945, and lumbar Schwann IL34/PMP22 confounding; and (3) pre-readout Acacia digoxin (NCT07047209) ATP1A2/ATP1A3/ATP1A1 paralog, rodent-translation, 0-0.64 nM CSF, PDB 9WAJ/9ROG, and NYGC +AQP4 bounds beside EALS-004 SLC1A2, paired with Sonustun 2025 PXD057067 telmisartan secretome contaminant forensics (299/1,149 = 26.02%), 0.39-0.67 nM NHP-PET unbound CNS PK, CEDAR NCT02646982 / RADAR CNS ARB RCTs, pericytic AGTR1, and PDB 3VN2/4ZUD walls.",
+        "bullets": [
+            "S1PR1/5 & CD40LG Boundaries (UPD-2026-12-20-10): Adds ALS Phase 2a fingolimod NCT01786174 (Berry 2017 PMID:28662296; MDE80=2.52 pts/4wk), EXPAND NCT01665144, and frexalimab nrSPMS NCT06141486, links tegoprubart NCT04322149 to EALS-031, and separates opposite-polarity non-depleting basiliximab and tegoprubart from B-cell-depleting rituximab on EALS-031.",
+            "EXPERTS-ALS & EU CTIS Masitinib (UPD-2026-12-20-11): Updates ISRCTN15525855 with Feb 2026 neflamapimod selection (noting live XML lag), adds VIP NCT03435861 and EALS-058 TBK1/OPTN MK2-RIPK1 watch, and adds dual-registered EU CTIS AB23005 Suspended and AB19001 Halted records (sponsor-wide FR-0000000179) plus CSF1R/RTK bounds.",
+            "Acacia Digoxin & Telmisartan PKPD (UPD-2026-12-20-12): Equips Acacia NCT07047209 with ATP1A paralog (PDB 9WAJ/9ROG), 0-0.64 nM CSF, and NYGC +AQP4 vs EALS-004 SLC1A2 bounds, and adds Sonustun 2025 PXD057067 secretome contaminant forensics (26.02%), 0.39-0.67 nM NHP-PET PK, and CEDAR NCT02646982 / RADAR bounds.",
+        ],
+    },
     {
         "tag": "v2.19.2",
         "dt": "2026-12-20",
@@ -625,6 +638,42 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-20-12": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "Acacia Digoxin ATP1A Paralog & Sonustun Telmisartan Secretome PKPD Bounds",
+        "dlt": ["Acacia CSF 67-92x Below Ki", "PXD057067 26.02% Contam", "CEDAR NCT02646982 Added"],
+        "htk": "Equipped pre-readout Acacia digoxin (NCT07047209) with ATP1A2/ATP1A3/ATP1A1 paralog, rodent-translation, and 0-0.64 nM human CSF bounds, and added Sonustun 2025 PXD057067 telmisartan secretome contaminant forensics plus NHP-PET and CEDAR/RADAR CNS ARB PKPD bounds while keeping all repurposed axes unproven.",
+        "tk": "Notes Gallardo 2014 in-vitro-only digoxin, Iyer 2023 Atp1a2 ASO survival reversal, Ruegsegger 2016 ATP1A3 polarity, PDB 9WAJ pocket identity, and NYGC ATP1A2 +AQP4 null vs EALS-004 SLC1A2 loss (-0.516, p=8.6e-4). Raw PXD057067 (299/1,149 = 26.02%) shows elevated HBB/IGLL5/LACRT/PRB4/HBA in treated medium beside a 7,500-12,800x brain PK gap.",
+        "plbl": "Prior Bare Acacia Watchlist & Telmisartan/Pioglitazone Notes",
+        "sv": [
+            "Acacia Digoxin (NCT07047209): ATP1A Paralog Polarity, 9WAJ/9ROG Geometry, 0-0.64 nM CSF & NYGC +AQP4",
+            "Sonustun 2025 Raw PXD057067 Secretome Contaminants, NHP-PET Unbound PK & CEDAR/RADAR CNS ARB Bounds",
+        ],
+    },
+    "UPD-2026-12-20-11": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "EXPERTS-ALS Neflamapimod Selection, MK2-RIPK1 Watch & EU CTIS Masitinib Sync",
+        "dlt": ["EXPERTS-ALS Neflamapimod", "EALS-058 MK2-RIPK1 Watch", "EUCT AB23005/AB19001 Sync"],
+        "htk": "Synced EXPERTS-ALS (ISRCTN15525855) with Feb 2026 neflamapimod selection (noting live XML lag) and an unproven EALS-058 TBK1/OPTN MK2-RIPK1 genotyping watch, added VIP comparator NCT03435861, and added dual-registered EU CTIS masitinib Suspended and Halted records plus CSF1R/RTK safety bounds.",
+        "tk": "Links VIP CSF GFAP/sTREM2/pleocytosis (PMID:41287056) and PDB 9Z3L zunsemetinib HS outcomes (one-sided p>0.999, LS diff +3.01, post-hoc two-sided p=0.00104). EUCT:2024-511244-12-01 (AB23005 Suspended) and EUCT:2024-516671-33-00 (AB19001 Halted) reflect sponsor-wide AB Science regulatory measures (FR-0000000179), paired with ALSP/HDLS and lumbar Schwann IL34/PMP22 bounds.",
+        "plbl": "Prior EXPERTS-ALS Arm Text & Unsynced EU CTIS Masitinib Records",
+        "sv": [
+            "EXPERTS-ALS Neflamapimod Selection, VIP CSF GFAP Watch, EALS-058 MK2-RIPK1 & PDB 9Z3L Zunsemetinib",
+            "Dual-Registered EU CTIS Masitinib Sync (AB23005/AB19001) & ALSP/HDLS, FDA & Schwann IL34 CSF1R Bounds",
+        ],
+    },
+    "UPD-2026-12-20-10": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "S1PR1/5 Lymphoid Sequestration & CD40LG Costimulatory ALS Clinical Boundaries",
+        "dlt": ["NCT01786174 Added (EALS-031)", "EALS-031 Monograph Fix", "NCT04322149 \u2192 EALS-031"],
+        "htk": "Added completed 4-week ALS Phase 2a fingolimod trial NCT01786174 and CNS comparators EXPAND (NCT01665144) and frexalimab nrSPMS (NCT06141486), linked tegoprubart NCT04322149 to EALS-031, and corrected EALS-031 monograph prose to separate non-depleting basiliximab and tegoprubart from B-cell-depleting rituximab.",
+        "tk": "Berry 2017 (PMID:28662296; N=30, 0 SAEs) shows whole-blood PAXgene FOXP3/CD3E FC ratio=0.875 lymphoid sequestration orthogonal to Treg expansion (MDE80=2.52 pts/4wk unproven), while EXPAND fails non-relapsing progression (HR=0.87) and NYGC S1PR5 collapses on +MOG. Tegoprubart (PMID:39480764; 0 CSF) pairs with Hyper-IgM and PDB 6PE8/6PE9 cliffs.",
+        "plbl": "Prior Missing NCT01786174, Unlinked NCT04322149 & Bundled EALS-031 Prose",
+        "sv": [
+            "ALS Phase 2a Fingolimod (NCT01786174), EXPAND SPMS, 4/4 FDA S1PR Labels & NYGC S1PR5 +MOG Collapse",
+            "EALS-031 Non-Depleting Comparator Fix (Basiliximab/Tegoprubart vs Rituximab), Frexalimab & PDB 6PE8/6PE9",
+        ],
+    },
     "UPD-2026-12-20-09": {
         "sc": "REGISTRY_GATE",
         "shdr": "Blood-Stage Gelsolin vs CSF Discordance, PBMC Coordination, Aging Clocks & Indian Genetics",

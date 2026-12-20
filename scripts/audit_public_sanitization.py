@@ -10,6 +10,7 @@ directory (default: `reports/github_pages`) to block:
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import io
 import re
@@ -41,6 +42,12 @@ FORBIDDEN_SYNAPSE_PATH_RE = re.compile(
     r"(?:^|/)(?:synapse_wingo_fujita|synapse_22c)/|(?:^|/).*(?:syn52363777|syn64600176).*\.(?:tsv|csv|txt|gz|rds|xlsx|parquet)$",
     re.IGNORECASE,
 )
+FORBIDDEN_NONCOMM_PATH_RE = re.compile(
+    r"(?:^|/)(?:zenodo_18931240_zfhx3|shibata2026_setd5|figshare_29628653|p27b_fulltexts|p27_noncomm)/|"
+    r"(?:^|/).*(?:42003_2026_11466_MOESM3_ESM|figshare[_-]?29628653|29628653\.v\d+|oneill2025_mmc2|Tam2019_mmc2|Zhang2026_Spatial_MOESM8).*\.(?:xlsx|xls|csv|tsv|pdf|zip|gz|xml)$",
+    re.IGNORECASE,
+)
+NONCOMM_LICENSE_RE = re.compile(r"BY-NC|NC-ND|non-?commercial|unspecified", re.IGNORECASE)
 AF3_NONCOMMERCIAL_PAYLOAD_RE = re.compile(
     r'(?:"token_chain_ids"\s*:\s*\[.*"pae"\s*:\s*\[|data_fold_af3_|_ma_model_list.*AlphaFold\s*3)',
     re.IGNORECASE | re.DOTALL,
@@ -130,15 +137,40 @@ def _should_scan_archive_member(member_name: str) -> bool:
     return Path(low).suffix in TEXT_EXTS
 
 
+def _load_noncommercial_manifest_guards(target_dir: Path) -> tuple[set[str], set[str]]:
+    """Return (relpath_prefixes, leaf_filenames) for non-commercial/unspecified Tier B datasets in datasets_manifest.csv."""
+    prefixes: set[str] = set()
+    leaf_files: set[str] = set()
+    for mf in (target_dir / "registries" / "datasets_manifest.csv", ROOT / "registries" / "datasets_manifest.csv"):
+        if not mf.is_file():
+            continue
+        with mf.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                tier = str(row.get("redistribution_tier") or "").strip().upper()
+                lic = str(row.get("license_or_access") or "").strip()
+                loc = str(row.get("local_relpath") or "").strip().replace("\\", "/").lstrip("./")
+                if not loc or tier == "TIER_A_BUNDLED":
+                    continue
+                if NONCOMM_LICENSE_RE.search(lic):
+                    prefixes.add(loc.rstrip("/").lower())
+                    leaf = Path(loc).name.lower()
+                    if "." in leaf:
+                        leaf_files.add(leaf)
+        break
+    return prefixes, leaf_files
+
+
 def audit_directory(target_dir: Path) -> list[str]:
     errors: list[str] = []
     if not target_dir.is_dir():
         return [f"Target directory missing: {target_dir}"]
+    nc_prefixes, nc_leaves = _load_noncommercial_manifest_guards(target_dir)
     for p in sorted(target_dir.rglob("*")):
         # Skip VCS metadata and gitignored local environments/caches (never published).
         if not p.is_file() or {".git", ".venv", "__pycache__"} & set(p.relative_to(target_dir).parts):
             continue
         rel = p.relative_to(target_dir).as_posix()
+        rel_low = rel.lower()
         name_low = p.name.lower()
         if name_low == ".synapseconfig":
             errors.append(f"[SECRET_CONFIG_LEAK] {rel}: .synapseConfig credential file must never be exported to public repo")
@@ -148,6 +180,11 @@ def audit_directory(target_dir: Path) -> list[str]:
             continue
         if FORBIDDEN_SYNAPSE_PATH_RE.search(rel):
             errors.append(f"[RESTRICTED_SYNAPSE_EXPORT] {rel}: Terms-of-Use Synapse raw dataset file must not be exported to public repo")
+            continue
+        if FORBIDDEN_NONCOMM_PATH_RE.search(rel) or any(
+            rel_low == pref or rel_low.startswith(pref + "/") for pref in nc_prefixes
+        ) or name_low in nc_leaves:
+            errors.append(f"[NONCOMMERCIAL_THIRD_PARTY_EXPORT] {rel}: non-commercial or unspecified-license third-party raw file must not be redistributed in public repo")
             continue
         if EXPLORATORY_WORK_DIR_RE.match(rel):
             errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: exploratory phase5+ workspace must not be exported to public repo")
@@ -213,6 +250,10 @@ def _run_selftest() -> None:
     assert FORBIDDEN_AF3_PATH_RE.search("cache/fold_af3_22c_02_summary_confidences_0.json"), "Must block AF3 summary_confidences JSON"
     assert FORBIDDEN_SYNAPSE_PATH_RE.search("cache/synapse_wingo_fujita/Wingo_NHW.tsv.gz"), "Must block synapse_wingo_fujita path"
     assert FORBIDDEN_SYNAPSE_PATH_RE.search("data/syn52363777_fujita_mic.tsv.gz"), "Must block raw syn52363777 file"
+    assert FORBIDDEN_NONCOMM_PATH_RE.search("data/expansion_2026_12_p27/zenodo_18931240_zfhx3/table.tsv"), "Must block non-commercial Zenodo ZFHX3 archive"
+    assert FORBIDDEN_NONCOMM_PATH_RE.search("data/figshare_29628653/wald.csv"), "Must block unspecified-license Takeuchi Figshare CSV"
+    assert FORBIDDEN_NONCOMM_PATH_RE.search("cache/42003_2026_11466_MOESM3_ESM.xlsx"), "Must block CC BY-NC-ND Shibata ESM"
+    assert not FORBIDDEN_NONCOMM_PATH_RE.search("work/phase4_final_synthesis/outputs/run_p4_050_v2192_bucket1b_noncommercial_eval.json"), "Must allow derived summary JSON"
     assert not FORBIDDEN_AF3_PATH_RE.search("work/phase4_final_synthesis/cache/nov2026_retrospective/pdb_00004kc3.cif"), "Must allow CC0 RCSB PDB .cif"
     assert _should_scan_archive_member("cache/site_Q9UHD2.json.gz"), "Must scan .json.gz archive members"
     assert EXPLORATORY_WORK_DIR_RE.match("work/.private_cc_by_nc_cache/site.json"), "Must block private CC BY-NC cache"

@@ -2410,6 +2410,157 @@ def select_diann_protein_group_row(
     return None
 
 
+def load_scialo_pxd058981_maxlfq(
+    path: Path | None = None,
+    targets: tuple[str, ...] | set[str] | list[str] = ("TARDBP", "STMN2", "RPTOR", "EHMT1"),
+) -> dict[str, Any]:
+    """Canonical DIA-NN PG.MaxLFQ loader for DS_PXD058981_SCIALO (SH-SY5Y TDP-43 KD & seeded-fibril 'atto' arms).
+
+    Enforces `PG.MaxLFQ` (never raw `PG.Quantity`) and returns per-gene run-median log2 group contrasts.
+    """
+    tsv_path = Path(path) if path is not None else (ROOT / "data" / "expansion_2026_12_v27" / "pxd058981_seeded_tdp43" / "report.tsv")
+    if not tsv_path.is_file():
+        raise FileNotFoundError(f"Missing DS_PXD058981_SCIALO DIA-NN report: {tsv_path}")
+    target_set = {str(g).strip().upper() for g in targets if str(g).strip()}
+    by_g: dict[str, dict[str, list[float]]] = {g: {} for g in target_set}
+    with tsv_path.open("r", encoding="utf-8", errors="replace") as fh:
+        hdr = fh.readline().rstrip("\r\n").split("\t")
+        if "PG.MaxLFQ" not in hdr:
+            raise ValueError(f"DS_PXD058981_SCIALO report missing mandatory 'PG.MaxLFQ' column (refusing PG.Quantity fallback): {tsv_path}")
+        g_idx = hdr.index("Genes")
+        r_idx = hdr.index("Run")
+        p_idx = hdr.index("PG.MaxLFQ")
+        for line in fh:
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) <= max(g_idx, r_idx, p_idx):
+                continue
+            gval = parts[g_idx].strip().upper()
+            if gval in target_set:
+                vs = parts[p_idx]
+                if vs and vs not in ("NA", "NaN", "0"):
+                    val = float(vs)
+                    if val > 0.0:
+                        by_g[gval].setdefault(parts[r_idx], []).append(val)
+
+    genes_out: dict[str, Any] = {}
+    for g in sorted(target_set):
+        rm = {r: math.log2(float(np.median(v))) for r, v in by_g[g].items()}
+        neg = [v for r, v in rm.items() if "_neg_" in r.lower()]
+        kd = [v for r, v in rm.items() if "_kd_" in r.lower()]
+        atto = [v for r, v in rm.items() if "_atto_" in r.lower()]
+        genes_out[g] = {
+            "n_neg": len(neg),
+            "n_kd": len(kd),
+            "n_atto": len(atto),
+            "log2fc_kd_vs_neg": round(float(np.mean(kd) - np.mean(neg)), 4) if (neg and kd) else None,
+            "welch_p_kd_vs_neg": float(f"{stats.ttest_ind(kd, neg, equal_var=False).pvalue:.4g}") if (len(neg) >= 2 and len(kd) >= 2) else None,
+            "log2fc_atto_vs_neg": round(float(np.mean(atto) - np.mean(neg)), 4) if (neg and atto) else None,
+            "welch_p_atto_vs_neg": float(f"{stats.ttest_ind(atto, neg, equal_var=False).pvalue:.4g}") if (len(neg) >= 2 and len(atto) >= 2) else None,
+        }
+    return {
+        "dataset_id": "DS_PXD058981_SCIALO",
+        "quant_column": "PG.MaxLFQ",
+        "genes": genes_out,
+    }
+
+
+def load_neals_pxd035026_longitudinal(
+    path: Path | None = None,
+    targets: tuple[str, ...] | list[str] = ("NPTX2", "VGF", "GSN", "CRTAC1", "NEFL", "CHIT1"),
+    *,
+    seed: int = 20261220,
+    n_perm: int = 2000,
+) -> dict[str, Any]:
+    """Canonical longitudinal CSF loader for DS_PXD035026_NEALS_CSF (clean single-injection visits, exact within-patient FE slope).
+
+    Excludes Reverse/Contaminant/Only-identified-by-site rows, MasterMix QC runs, and double-injection runs (`844009V4`, `RB0440`),
+    applies log2 run-median normalization, and computes deterministic visit-order permutation p-values.
+    """
+    pg_path = Path(path) if path is not None else (ROOT / "data" / "expansion_2026_12_v27" / "pxd035026_neals_csf" / "proteinGroups.txt")
+    if not pg_path.is_file():
+        raise FileNotFoundError(f"Missing DS_PXD035026_NEALS_CSF proteinGroups.txt: {pg_path}")
+    df = pd.read_csv(pg_path, sep="\t", low_memory=False)
+    for flag_col in ("Reverse", "Potential contaminant", "Only identified by site"):
+        if flag_col in df.columns:
+            df = df[df[flag_col].fillna("") != "+"]
+    lfq_cols = [c for c in df.columns if c.startswith("LFQ intensity ")]
+    if not lfq_cols:
+        raise ValueError(f"DS_PXD035026_NEALS_CSF missing 'LFQ intensity ' columns: {pg_path}")
+    mat_raw = df[lfq_cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    mat_log = np.where(mat_raw > 0, np.log2(np.where(mat_raw > 0, mat_raw, 1.0)), np.nan)
+    run_meds = np.nanmedian(mat_log, axis=0)
+    mat_norm = mat_log + (float(np.nanmedian(run_meds)) - run_meds)[None, :]
+    col_to_idx = {c: i for i, c in enumerate(lfq_cols)}
+
+    dbl_set = {"844009V4", "RB0440"}
+    clean_meta: list[tuple[str, str, int]] = []
+    for c in lfq_cols:
+        exp = c.replace("LFQ intensity ", "").strip()
+        if exp.startswith("MasterMix") or exp in dbl_set:
+            continue
+        m8 = re.match(r"^(844\d{3})V(\d+)$", exp)
+        mrb = re.match(r"^(RB\d{4})([A-D]?)$", exp)
+        if m8:
+            clean_meta.append((c, m8.group(1), int(m8.group(2))))
+        elif mrb:
+            clean_meta.append((c, mrb.group(1), {"": 0, "A": 1, "B": 2, "C": 3, "D": 4}[mrb.group(2)]))
+
+    gene_primary = df["Gene names"].fillna("").astype(str).str.split(";").str[0].str.strip().str.upper().values
+    rng = np.random.default_rng(seed)
+    genes_out: dict[str, Any] = {}
+    for g_raw in targets:
+        g = str(g_raw).strip().upper()
+        idxs = np.where(gene_primary == g)[0]
+        if len(idxs) == 0:
+            genes_out[g] = None
+            continue
+        best_pos = idxs[int(np.argmax(np.sum(np.isfinite(mat_norm[idxs]), axis=1)))]
+        row_vals = mat_norm[best_pos]
+        by_pat: dict[str, list[tuple[int, float]]] = {}
+        for c, pid, vis in clean_meta:
+            val = row_vals[col_to_idx[c]]
+            if math.isfinite(val):
+                by_pat.setdefault(pid, []).append((vis, float(val)))
+        pt_t, pt_y = [], []
+        for pid, pts in sorted(by_pat.items()):
+            if len(pts) >= 2:
+                pts_s = sorted(pts, key=lambda x: x[0])
+                xs = np.arange(len(pts_s), dtype=float)
+                xs_c = xs - float(np.mean(xs))
+                ys = np.array([p[1] for p in pts_s], dtype=float)
+                ys_c = ys - float(np.mean(ys))
+                if np.dot(xs_c, xs_c) > 1e-12:
+                    pt_t.append(xs_c)
+                    pt_y.append(ys_c)
+        if not pt_t:
+            genes_out[g] = {"n_patients": 0, "n_visits": 0, "within_patient_fe_slope_per_visit": None, "visit_order_perm_p": None}
+            continue
+        den = sum(float(np.dot(ti, ti)) for ti in pt_t)
+        fe_slope = sum(float(np.dot(ti, yi)) for ti, yi in zip(pt_t, pt_y)) / den
+        ge = le = 0
+        for _ in range(n_perm):
+            sp = sum(float(np.dot(rng.permutation(ti), yi)) for ti, yi in zip(pt_t, pt_y)) / den
+            if sp >= fe_slope - 1e-12:
+                ge += 1
+            if sp <= fe_slope + 1e-12:
+                le += 1
+        perm_p = min(1.0, 2.0 * min(ge + 1, le + 1) / (n_perm + 1))
+        genes_out[g] = {
+            "n_patients": len(pt_t),
+            "n_visits": sum(len(v) for v in by_pat.values()),
+            "within_patient_fe_slope_per_visit": round(fe_slope, 4),
+            "visit_order_perm_p": float(f"{perm_p:.4g}"),
+        }
+    return {
+        "dataset_id": "DS_PXD035026_NEALS_CSF",
+        "seed": seed,
+        "n_perm": n_perm,
+        "n_clean_single_injection_visits": len(clean_meta),
+        "n_unique_patients": len({pid for _, pid, _ in clean_meta}),
+        "genes": genes_out,
+    }
+
+
 __all__ = [
     "ASSAY_PHYSICS_CAPABILITIES",
     "EXPANSION_ALLOWED_MODALITIES",
@@ -2440,6 +2591,7 @@ __all__ = [
     "load_miga_microglia_eqtl",
     "load_munich2025_ba6_proteomics",
     "load_muscle2025_proteome",
+    "load_neals_pxd035026_longitudinal",
     "load_nygc_te_subfamilies",
     "load_omar2025_capillary",
     "load_paired_strata_pseudobulk",
@@ -2449,6 +2601,7 @@ __all__ = [
     "load_ruf2026_paired_tdp43",
     "load_rummens2025_tdp43_agg",
     "load_ryan2025_tdp43_crispri",
+    "load_scialo_pxd058981_maxlfq",
     "load_smeyers2025_tbk1_detection",
     "load_spiteri2025_4region_proteomics",
     "load_zelic2025_cervical_bulk",

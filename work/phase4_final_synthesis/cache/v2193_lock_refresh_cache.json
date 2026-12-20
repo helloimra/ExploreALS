@@ -1,0 +1,313 @@
+{
+  "schema_version": "2.19.3",
+  "fetched_at_utc": "2026-12-20T15:00:36Z",
+  "efetch_xml_sha256": "5a77ffcf079d5a617a63eb12d172e651161f813f2779bd2a0b41fb91e6eff5a6",
+  "errata_efetch_xml_sha256": "",
+  "auto_fetched_errata_pmids": [],
+  "added_pmids_count": 29,
+  "added_pmids": {
+    "19789626": {
+      "first_author": "Dubreuil P",
+      "year": 2009,
+      "journal": "PLoS One",
+      "title": "Masitinib (AB1010), a potent and selective tyrosine kinase inhibitor targeting KIT.",
+      "doi": "10.1371/journal.pone.0007258"
+    },
+    "22357520": {
+      "first_author": "Amano Y",
+      "year": 2012,
+      "journal": "Hypertens Res",
+      "title": "Structural basis for telmisartan-mediated partial activation of PPAR gamma.",
+      "doi": "10.1038/hr.2012.17"
+    },
+    "22483114": {
+      "first_author": "Ma X",
+      "year": 2012,
+      "journal": "Structure",
+      "title": "Structural basis for the dual recognition of helical cytokines IL-34 and CSF-1 by CSF-1R.",
+      "doi": "10.1016/j.str.2012.02.010"
+    },
+    "22890047": {
+      "first_author": "Noda A",
+      "year": 2012,
+      "journal": "Nucl Med Biol",
+      "title": "Brain penetration of telmisartan, a unique centrally acting angiotensin II type 1 receptor blocker, studied by PET in conscious rhesus macaques.",
+      "doi": "10.1016/j.nucmedbio.2012.06.012"
+    },
+    "25344630": {
+      "first_author": "Gallardo G",
+      "year": 2014,
+      "journal": "Nat Neurosci",
+      "title": "An α2-Na/K ATPase/α-adducin complex in astrocytes triggers non-cell autonomous neurodegeneration.",
+      "doi": "10.1038/nn.3853"
+    },
+    "26235028": {
+      "first_author": "Felix J",
+      "year": 2015,
+      "journal": "Structure",
+      "title": "Structure and Assembly Mechanism of the Signaling Complex Mediated by Human CSF-1.",
+      "doi": "10.1016/j.str.2015.06.019"
+    },
+    "26420482": {
+      "first_author": "Zhang H",
+      "year": 2015,
+      "journal": "J Biol Chem",
+      "title": "Structural Basis for Ligand Recognition and Functional Selectivity at Angiotensin Receptor.",
+      "doi": "10.1074/jbc.m115.689000"
+    },
+    "26619836": {
+      "first_author": "Ruegsegger C",
+      "year": 2016,
+      "journal": "Acta Neuropathol",
+      "title": "Aberrant association of misfolded SOD1 with Na(+)/K(+)ATPase-α3 impairs its activity and contributes to motor neuron vulnerability in ALS.",
+      "doi": "10.1007/s00401-015-1510-4"
+    },
+    "27400786": {
+      "first_author": "Trias E",
+      "year": 2016,
+      "journal": "J Neuroinflammation",
+      "title": "Post-paralysis tyrosine kinase inhibition with masitinib abrogates neuroinflammation and slows disease progression in inherited amyotrophic lateral sclerosis.",
+      "doi": "10.1186/s12974-016-0620-9"
+    },
+    "28662296": {
+      "first_author": "Berry JD",
+      "year": 2017,
+      "journal": "Muscle Nerve",
+      "title": "Phase IIa trial of fingolimod for amyotrophic lateral sclerosis demonstrates acceptable acute safety and tolerability.",
+      "doi": "10.1002/mus.25733"
+    },
+    "28920954": {
+      "first_author": "Menon MB",
+      "year": 2017,
+      "journal": "Nat Cell Biol",
+      "title": "p38MAPK/MK2-dependent phosphorylation controls cytotoxic RIPK1 signalling in inflammation and infection.",
+      "doi": "10.1038/ncb3614"
+    },
+    "29576505": {
+      "first_author": "Kappos L",
+      "year": 2018,
+      "journal": "Lancet",
+      "title": "Siponimod versus placebo in secondary progressive multiple sclerosis (EXPAND): a double-blind, randomised, phase 3 study.",
+      "doi": "10.1016/s0140-6736(18)30475-6"
+    },
+    "30496099": {
+      "first_author": "Lancet Editorial",
+      "year": 2018,
+      "journal": "Lancet",
+      "title": "Department of Error.",
+      "doi": "10.1016/s0140-6736(18)32834-4"
+    },
+    "31229240": {
+      "first_author": "Tap WD",
+      "year": 2019,
+      "journal": "Lancet",
+      "title": "Pexidartinib versus placebo for advanced tenosynovial giant cell tumour (ENLIVEN): a randomised phase 3 trial.",
+      "doi": "10.1016/s0140-6736(19)30764-0"
+    },
+    "31280619": {
+      "first_author": "Mora JS",
+      "year": 2020,
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "title": "Masitinib as an add-on therapy to riluzole in patients with amyotrophic lateral sclerosis: a randomized clinical trial.",
+      "doi": "10.1080/21678421.2019.1632346"
+    },
+    "31382872": {
+      "first_author": "Argiriadi MA",
+      "year": 2019,
+      "journal": "BMC Mol Cell Biol",
+      "title": "CD40/anti-CD40 antibody complexes which illustrate agonist and antagonist structural switches.",
+      "doi": "10.1186/s12860-019-0213-4"
+    },
+    "32268078": {
+      "first_author": "Felix J",
+      "year": 2020,
+      "journal": "Structure",
+      "title": "Structure and Assembly Mechanism of the Signaling Complex Mediated by Human CSF-1.",
+      "doi": "10.1016/j.str.2020.02.006"
+    },
+    "34526663": {
+      "first_author": "Yuan Y",
+      "year": 2021,
+      "journal": "Cell Res",
+      "title": "Structures of signaling complexes of lipid receptors S1PR1 and S1PR5 reveal mechanisms of activation and drug recognition.",
+      "doi": "10.1038/s41422-021-00566-x"
+    },
+    "34687634": {
+      "first_author": "Kehoe PG",
+      "year": 2021,
+      "journal": "Lancet Neurol",
+      "title": "Safety and efficacy of losartan for the reduction of brain atrophy in clinically diagnosed Alzheimer's disease (the RADAR trial): a double-blind, randomised, placebo-controlled, phase 2 trial.",
+      "doi": "10.1016/s1474-4422(21)00263-5"
+    },
+    "36440097": {
+      "first_author": "Hajjar I",
+      "year": 2022,
+      "journal": "Brain Commun",
+      "title": "Safety and biomarker effects of candesartan in non-hypertensive adults with prodromal Alzheimer's disease.",
+      "doi": "10.1093/braincomms/fcac270"
+    },
+    "37861274": {
+      "first_author": "Amyotroph Lateral Scler Frontotemporal Degener Editorial",
+      "year": 2024,
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "title": "Correction.",
+      "doi": "10.1080/21678421.2023.2273111"
+    },
+    "38015828": {
+      "first_author": "Iyer AK",
+      "year": 2023,
+      "journal": "PLoS One",
+      "title": "Targeted ASO-mediated Atp1a2 knockdown in astrocytes reduces SOD1 aggregation and accelerates disease onset in mutant SOD1 mice.",
+      "doi": "10.1371/journal.pone.0294731"
+    },
+    "38354138": {
+      "first_author": "Vermersch P",
+      "year": 2024,
+      "journal": "N Engl J Med",
+      "title": "Inhibition of CD40L with Frexalimab in Multiple Sclerosis.",
+      "doi": "10.1056/nejmoa2309439"
+    },
+    "38843860": {
+      "first_author": "Gelderblom H",
+      "year": 2024,
+      "journal": "Lancet",
+      "title": "Vimseltinib versus placebo for tenosynovial giant cell tumour (MOTION): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial.",
+      "doi": "10.1016/s0140-6736(24)00885-7"
+    },
+    "40541176": {
+      "first_author": "Sonustun B",
+      "year": 2025,
+      "journal": "Stem Cell Reports",
+      "title": "Telmisartan is neuroprotective in a hiPSC-derived spinal microtissue model for C9orf72 ALS via inhibition of neuroinflammation.",
+      "doi": "10.1016/j.stemcr.2025.102535"
+    },
+    "41287056": {
+      "first_author": "Gouilly D",
+      "year": 2025,
+      "journal": "J Neuroinflammation",
+      "title": "Inhibition of p38α MAPK increases short-term astrocyte reactivity: the exploratory VIP trial in early Alzheimer's disease.",
+      "doi": "10.1186/s12974-025-03625-x"
+    },
+    "42377349": {
+      "first_author": "Colmano N",
+      "year": 2026,
+      "journal": "J Gen Physiol",
+      "title": "On the mechanism of hypomagnesemia with treatment-resistant seizures caused by variants of the Na+,K+-ATPase α1 subunit (ATP1A1).",
+      "doi": "10.1085/jgp.202513959"
+    },
+    "42669691": {
+      "first_author": "Christensen ME",
+      "year": 2026,
+      "journal": "Nat Commun",
+      "title": "Active conformations of neuronal Na+, K+-ATPase isoforms and a disease-causing mutant.",
+      "doi": "10.1038/s41467-026-75997-4"
+    },
+    "43095974": {
+      "first_author": "Wang G",
+      "year": 2026,
+      "journal": "J Med Chem",
+      "title": "Diverse Computational Strategies Enable the Discovery of p38α-MK2 Molecular Glues.",
+      "doi": "10.1021/acs.jmedchem.6c01912"
+    }
+  },
+  "added_ncts": {
+    "NCT01786174": {
+      "brief_title": "Gilenya in Amyotrophic Lateral Sclerosis (ALS)",
+      "completion_date": "2015-05",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 30,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2016-07-01",
+      "official_title": "Phase IIa Double-Blind, Placebo-Controlled Study to Evaluate the Safety of Oral Fingolimod in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2014-09",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Massachusetts General Hospital",
+      "status": "COMPLETED",
+      "title": "Gilenya in Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT01665144": {
+      "brief_title": "Exploring the Efficacy and Safety of Siponimod in Patients With Secondary Progressive Multiple Sclerosis (EXPAND)",
+      "completion_date": "2023-03-31",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 1651,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2024-06-05",
+      "official_title": "A Multicenter, Randomized, Double-blind, Parallel-group, Placebo-controlled Variable Treatment Duration Study Evaluating the Efficacy and Safety of Siponimod (BAF312) in Patients With Secondary Progressive Multiple Sclerosis Followed by Extended Treatment With Open-label BAF312.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2016-04-29",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Novartis Pharmaceuticals",
+      "status": "COMPLETED",
+      "title": "Exploring the Efficacy and Safety of Siponimod in Patients With Secondary Progressive Multiple Sclerosis (EXPAND)"
+    },
+    "NCT06141486": {
+      "brief_title": "Efficacy and Safety Study of Frexalimab (SAR441344) in Adults With Nonrelapsing Secondary Progressive Multiple Sclerosis",
+      "completion_date": "2028-03-24",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 943,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_update_post_date": "2026-11-09",
+      "official_title": "A Randomized, Double-blind, Phase 3 Study Comparing Efficacy and Safety of Frexalimab (SAR441344) to Placebo in Adult Participants With Nonrelapsing Secondary Progressive Multiple Sclerosis",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2028-03-24",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Sanofi",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "title": "Efficacy and Safety Study of Frexalimab (SAR441344) in Adults With Nonrelapsing Secondary Progressive Multiple Sclerosis"
+    },
+    "NCT03435861": {
+      "brief_title": "Effect of Neflamapimod on Brain Inflammation in Alzheimer's Disease Patients",
+      "completion_date": "2021-06-30",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 34,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_update_post_date": "2023-06-22",
+      "official_title": "Effect of Neflamapimod (VX-745) on Brain Inflammation Using Positron Emission Tomography (PET) Scan in Alzheimer's Disease (AD) Patients",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2021-04-30",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "University Hospital, Toulouse",
+      "status": "COMPLETED",
+      "title": "Effect of Neflamapimod on Brain Inflammation in Alzheimer's Disease Patients"
+    },
+    "NCT02646982": {
+      "brief_title": "Candesartan's Effects on Alzheimer's Disease And Related Biomarkers",
+      "completion_date": "2020-08-17",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 77,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2022-12-01",
+      "official_title": "Candesartan's Effects on Alzheimer's Disease And Related Biomarkers",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2020-08-17",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Emory University",
+      "status": "COMPLETED",
+      "title": "Candesartan's Effects on Alzheimer's Disease And Related Biomarkers"
+    }
+  },
+  "n_pmids_total": 1329,
+  "n_dois_total": 1224,
+  "n_ncts_total": 319
+}

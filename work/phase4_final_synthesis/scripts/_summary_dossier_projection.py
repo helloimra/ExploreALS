@@ -810,6 +810,44 @@ def _apply_v2192_dossier_updates(acc_id: str, proves: str, disproves: str) -> tu
     return proves, disproves
 
 
+def _apply_v2193_dossier_updates(acc_id: str, proves: str, disproves: str) -> tuple[str, str]:
+    """Synchronize active clinical-trial, paralog-selectivity, and unbound CNS PK-PD guardrails."""
+    d_add: dict[str, str] = {
+        "EALS-031": (
+            "Completed 4-week ALS Phase 2a fingolimod trial NCT01786174 (Berry 2017 PMID:28662296; "
+            "N=30 randomized, 28 analyzed; 0/18 vs 0/10 SAEs; Weeks 0-4 ALSFRS-R MDE80=2.52 pts/4wk unproven) "
+            "shows a whole-blood PAXgene FOXP3/CD3E FC ratio=0.875 (0.196/0.224) lymphoid-sequestration "
+            "artifact orthogonal to active Treg expansion, alongside EXPAND SPMS NCT01665144 (PMID:29576505, "
+            "erratum PMID:30496099; non-relapsing HR=0.87, T25W p=0.44), PDB 7EVY/7EW1 (PMID:34526663), and "
+            "NYGC spinal S1PR5 collapse on mature-myelin MOG (Lumbar p=0.546, Cervical p=0.619). "
+            "Fc-silenced non-depleting anti-CD40LG tegoprubart (NCT04322149, PMID:39480764; 0 CSF/BBB "
+            "sampling) and opposite-polarity non-depleting 4-class/5-drug anti-CD25 basiliximab "
+            "(NCT01884571, PMID:29308669) are distinct from B-cell-depleting rituximab (DRKS00030948, "
+            "PMID:42902402) and are tracked beside frexalimab Phase 3 nrSPMS NCT06141486 (RMS "
+            "PMID:38354138) and anti-CD40 Fab agonist cliffs (PDB 6PE8/6PE9, PMID:31382872)."
+        ),
+        "EALS-058": (
+            "UK-MNDRI and CervoMed announced selection of oral p38-alpha inhibitor neflamapimod "
+            "(VX-745) for EXPERTS-ALS (ISRCTN15525855; live ISRCTN XML lag noted as of Dec 2026; "
+            "VIP AD NCT03435861 PMID:41287056 CSF GFAP/sTREM2/pleocytosis; PDB 9Z3L zunsemetinib "
+            "PMID:43095974); because p38-alpha/MK2 blockade lowers TNF-alpha synthesis while removing "
+            "the inhibitory MK2 brake on RIPK1 (Menon 2017 PMID:28920954) parallel to TBK1, TBK1/OPTN "
+            "carrier genotyping remains an unproven clinical monitoring watch."
+        ),
+        "EALS-004": (
+            "In NYGC postmortem spinal cord adjusted for AQP4 (testing per-astrocyte shifts beyond "
+            "unadjusted bulk homogenate), pre-readout Acacia digoxin (NCT07047209; Gallardo 2014 "
+            "PMID:25344630; Iyer 2023 PMID:38015828; Ruegsegger 2016 PMID:26619836; PDB 9WAJ "
+            "PMID:42377349; PDB 9ROG PMID:42669691) target ATP1A2 is null (Lumbar p=0.535, Cervical "
+            "p=0.544) while astrocytic EAAT2 (SLC1A2) shows per-astrocyte spinal loss (Lumbar "
+            "p=0.011, Cervical beta=-0.516, p=8.6e-4)."
+        ),
+    }
+    if acc_id in d_add:
+        disproves = f"{disproves} {d_add[acc_id]}"
+    return proves, disproves
+
+
 def build_summary_dossiers(
     port_rows: list[dict[str, str]],
     cdec_rows: list[dict[str, str]],
@@ -1051,8 +1089,9 @@ def build_summary_dossiers(
                 "blood-NfL vs. CSF-pNfH firewall. Modeled mixture sensitivity (assuming independent prevalence and non-response; "
                 "PMID:42990486 preprint; MIROCALS did not exclude co-pathology) bounds Phase 3 event inflation at +39.3% "
                 "(14% amyloid-beta non-responsive), +65.2% (combined 18.6% non-responsive), or +30.0% (partial response HR=0.85), "
-                "with opposite-polarity 4-class / 5-drug immunosuppression comparator basiliximab (NCT01884571), tegoprubart "
-                "(NCT04322149, PMID:39480764), and rituximab (DRKS00030948/EUCT:2022-502743-35-00, PMID:42902402) providing "
+                "with opposite-polarity non-depleting 4-class/5-drug anti-CD25 comparator basiliximab (NCT01884571, PMID:29308669), "
+                "Fc-silenced non-depleting anti-CD40LG tegoprubart (NCT04322149, PMID:39480764; blood-only PD with 0 CSF/BBB sampling), "
+                "and B-cell-depleting rituximab (DRKS00030948/EUCT:2022-502743-35-00, PMID:42902402) providing "
                 "clinical context. The baseline CSF pNfH >3,700 pg/mL stratum (HR=1.37) remains an open mechanistic risk: all five "
                 "candidate mechanisms (H1 sCD25 sink, H2 sST2, H3 Treg/NK/Teff skew, H4 CNS myeloid load, H5 axonal-velocity ceiling) "
                 "remain unproven pending stratum-stratified on-treatment Treg/CCL2/sCD25/NK tables (Emory TMT n=51 continuous "
@@ -1484,6 +1523,7 @@ def build_summary_dossiers(
         proves, disproves = _apply_v2160_dossier_updates(acc_id, proves, disproves)
         proves, disproves = _apply_v2170_dossier_updates(acc_id, proves, disproves)
         proves, disproves = _apply_v2192_dossier_updates(acc_id, proves, disproves)
+        proves, disproves = _apply_v2193_dossier_updates(acc_id, proves, disproves)
         item = {
             "hyp": polish_evergreen_prose(hyp),
             "sub": polish_evergreen_prose(sub),

@@ -44,6 +44,7 @@ from _living_v2180_post_v2170_specs import V2180_PORTFOLIO_CELL_OVERRIDES  # noq
 from _living_v2190_post_v2180_specs import V2190_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v2191_post_v2190_specs import V2191_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v2192_post_v2191_specs import V2192_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+from _living_v2193_post_v2192_specs import V2193_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     DROP_MODEL_PRIOR_MAP,
     EXPLORE_BENCHMARK_SPECS,
@@ -55,7 +56,77 @@ from _phase4_helpers import (  # noqa: E402
     sha12,
 )
 from _public_taxonomy import sanitize_active_csv_prose  # noqa: E402
-from carbon_als.accessions import PRIMARY_SYMBOL_AND_ALIASES, legacy_to_accession, translate_legacy_tokens_in_prose  # noqa: E402
+from carbon_als.accessions import (  # noqa: E402
+    PRIMARY_SYMBOL_AND_ALIASES,
+    accession_to_legacy,
+    legacy_to_accession,
+    translate_legacy_tokens_in_prose,
+)
+
+PORTFOLIO_OVERRIDE_CHAIN: tuple[tuple[str, dict[str, dict]], ...] = (
+    ("v2.1.0", V21_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.2.0", V22_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.3.0", V23_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.4.0", V24_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.5.0", V25_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.6.0", V26_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.7.0", V27_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.7.1", V271_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.7.2", V272_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.8.0", V280_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.11.0", V2110_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.0", V2120_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.1", V2121_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.3", V2123_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.4", V2124_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.5", V2125_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.6", V2126_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.7", V2127_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.8", V2128_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.9", V2129_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.10", V21210_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.12.11", V21211_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.15.0", V2150_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.15.1", V2151_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.16.0", V2160_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.17.0", V2170_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.18.0", V2180_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.19.0", V2190_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.19.1", V2191_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.19.2", V2192_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.19.3", V2193_PORTFOLIO_CELL_OVERRIDES),
+)
+
+
+def normalize_override_map(
+    ov_map: dict[str, dict],
+    valid_legacy_pids: set[str],
+    label: str = "override_map",
+) -> dict[str, dict]:
+    """Normalize an override dict accepting canonical EALS-NNN or legacy IDs; fail closed on collisions or unknowns."""
+    out: dict[str, dict] = {}
+    bad_keys: list[str] = []
+    for raw_k, val in ov_map.items():
+        k_str = str(raw_k).strip()
+        if k_str.startswith("EALS-"):
+            try:
+                lpid = accession_to_legacy(k_str)
+            except KeyError:
+                bad_keys.append(k_str)
+                continue
+        else:
+            lpid = k_str
+        if lpid not in valid_legacy_pids:
+            bad_keys.append(k_str)
+            continue
+        if lpid in out:
+            raise AssertionError(
+                f"Duplicate target in {label}: key {k_str!r} collides with already-mapped legacy ID {lpid!r}"
+            )
+        out[lpid] = val
+    if bad_keys:
+        raise AssertionError(f"Unknown candidate ID(s) in {label}: {sorted(bad_keys)}")
+    return out
 
 SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", re.IGNORECASE)
 ACCESSION_COLS = [
@@ -295,25 +366,14 @@ def main() -> None:
             "source_registry_ref": "living_evidence_candidates.csv", "analysis_run_id": "RUN-P4-001",
         })
 
-    _all_ov_maps = (
-        V21_PORTFOLIO_CELL_OVERRIDES, V22_PORTFOLIO_CELL_OVERRIDES, V23_PORTFOLIO_CELL_OVERRIDES,
-        V24_PORTFOLIO_CELL_OVERRIDES, V25_PORTFOLIO_CELL_OVERRIDES, V26_PORTFOLIO_CELL_OVERRIDES,
-        V27_PORTFOLIO_CELL_OVERRIDES, V271_PORTFOLIO_CELL_OVERRIDES, V272_PORTFOLIO_CELL_OVERRIDES,
-        V280_PORTFOLIO_CELL_OVERRIDES, V2110_PORTFOLIO_CELL_OVERRIDES, V2120_PORTFOLIO_CELL_OVERRIDES,
-        V2121_PORTFOLIO_CELL_OVERRIDES, V2123_PORTFOLIO_CELL_OVERRIDES, V2124_PORTFOLIO_CELL_OVERRIDES,
-        V2125_PORTFOLIO_CELL_OVERRIDES, V2126_PORTFOLIO_CELL_OVERRIDES, V2127_PORTFOLIO_CELL_OVERRIDES,
-        V2128_PORTFOLIO_CELL_OVERRIDES, V2129_PORTFOLIO_CELL_OVERRIDES, V21210_PORTFOLIO_CELL_OVERRIDES,
-        V21211_PORTFOLIO_CELL_OVERRIDES, V2150_PORTFOLIO_CELL_OVERRIDES, V2151_PORTFOLIO_CELL_OVERRIDES,
-        V2160_PORTFOLIO_CELL_OVERRIDES, V2170_PORTFOLIO_CELL_OVERRIDES, V2180_PORTFOLIO_CELL_OVERRIDES,
-        V2190_PORTFOLIO_CELL_OVERRIDES, V2191_PORTFOLIO_CELL_OVERRIDES, V2192_PORTFOLIO_CELL_OVERRIDES,
-    )
     _valid_pids = {r["portfolio_id"] for r in rows}
-    for _ov_idx, _ov_m in enumerate(_all_ov_maps):
-        _bad_pids = sorted(set(_ov_m.keys()) - _valid_pids)
-        assert not _bad_pids, f"Unknown legacy portfolio_id(s) in override map #{_ov_idx}: {_bad_pids}"
+    _norm_ov_maps = [
+        normalize_override_map(_ov_m, _valid_pids, label=f"PORTFOLIO_OVERRIDE_CHAIN[{_ov_tag}]")
+        for _ov_tag, _ov_m in PORTFOLIO_OVERRIDE_CHAIN
+    ]
 
     for row in rows:
-        for ov_map in _all_ov_maps:
+        for ov_map in _norm_ov_maps:
             ov = ov_map.get(row["portfolio_id"])
             if ov:
                 for k_ov, v_ov in ov.items():

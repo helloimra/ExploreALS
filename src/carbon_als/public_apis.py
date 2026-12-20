@@ -1469,3 +1469,228 @@ def find_unlocked_erratum_pmids(
                 if ep and ep not in locked:
                     missing.add(ep)
     return sorted(missing)
+
+
+ENA_RNASEQ_DEFAULT_FIELDS: tuple[str, ...] = (
+    "run_accession",
+    "experiment_title",
+    "library_name",
+    "library_strategy",
+    "library_source",
+    "library_selection",
+    "library_layout",
+    "instrument_platform",
+    "instrument_model",
+    "read_count",
+    "fastq_bytes",
+    "fastq_ftp",
+    "submitted_ftp",
+    "submitted_format",
+)
+
+_ENA_CROSSLINK_OR_ASSAY_RE = re.compile(
+    r"\b(?:cross[\s_-]?link\w*|eclip|iclip|par[\s_-]?clip|hits[\s_-]?clip|clip[\s_-]?seq|"
+    r"rip[\s_-]?seq|pro[\s_-]?seq|gro[\s_-]?seq|atac[\s_-]?seq|chip[\s_-]?seq)\b",
+    re.IGNORECASE,
+)
+_ENA_RIBOSEQ_RE = re.compile(r"\bribo[\s_-]?seq\b", re.IGNORECASE)
+
+
+def query_ena_runs(
+    accession: str,
+    *,
+    fields: tuple[str, ...] = ENA_RNASEQ_DEFAULT_FIELDS,
+    live_api: bool = False,
+    payload: list[dict[str, Any]] | str | None = None,
+    _http_get_text: Any | None = None,
+    timeout: int = 25,
+) -> list[dict[str, Any]]:
+    """Query ENA Portal API `filereport` for read_run records (offline-first with dependency injection).
+
+    Never uses `ftp://` or personal email User-Agents; returns a normalized list of dicts.
+    """
+    if payload is not None:
+        raw_obj = json.loads(payload) if isinstance(payload, str) else payload
+        if not isinstance(raw_obj, list):
+            raise ValueError(f"ENA payload must be a JSON list, got {type(raw_obj).__name__}")
+        return [dict(r) for r in raw_obj if isinstance(r, dict)]
+    if not live_api and _http_get_text is None:
+        raise ValueError("query_ena_runs requires payload=... or live_api=True (offline-first default)")
+    url = "https://www.ebi.ac.uk/ena/portal/api/filereport?" + urllib.parse.urlencode(
+        {
+            "accession": str(accession).strip(),
+            "result": "read_run",
+            "fields": ",".join(fields),
+            "format": "json",
+        }
+    )
+    if _http_get_text is not None:
+        raw_txt = str(_http_get_text(url))
+        raw_obj = json.loads(raw_txt) if raw_txt.strip() else []
+    else:
+        raw_obj = _http_get_json(url, timeout=timeout)
+    if not isinstance(raw_obj, list):
+        raise ValueError(f"Unexpected ENA filereport response type for {accession}: {type(raw_obj).__name__}")
+    return [dict(r) for r in raw_obj if isinstance(r, dict)]
+
+
+def filter_ena_rnaseq_runs(
+    runs: list[dict[str, Any]],
+    *,
+    allowed_strategies: tuple[str, ...] = ("RNA-Seq",),
+    allowed_sources: tuple[str, ...] = ("TRANSCRIPTOMIC",),
+    allow_single_cell: bool = False,
+    allow_riboseq: bool = False,
+    allow_atac: bool = False,
+    forbid_crosslinked: bool = True,
+    forbidden_selections: tuple[str, ...] = (
+        "CHIP",
+        "MNASE",
+        "DNASE",
+        "HYBRID SELECTION",
+        "MDA",
+    ),
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Filter ENA read_run records strictly to target RNA-Seq (or opt-in Ribo-seq/ATAC-seq) modality.
+
+    Separates genomic ATAC-seq/ChIP-seq, single-cell libraries (unless allow_single_cell=True),
+    Ribo-seq (unless allow_riboseq=True), and crosslinked eCLIP/RIP runs (via word-boundary matching
+    so words like 'transcript' or gene 'RIPK1' never false-trigger) into `(kept, excluded)`.
+    """
+    strat_set = {s.strip().upper() for s in allowed_strategies if s.strip()}
+    src_set = {s.strip().upper() for s in allowed_sources if s.strip()}
+    if allow_single_cell:
+        src_set.add("TRANSCRIPTOMIC SINGLE CELL")
+    if allow_riboseq:
+        strat_set.update({"RNA-SEQ", "OTHER", "NCRNA-SEQ"})
+    if allow_atac:
+        strat_set.add("ATAC-SEQ")
+        src_set.add("GENOMIC")
+    bad_sel = {s.strip().upper() for s in forbidden_selections if s.strip()}
+
+    kept: list[dict[str, Any]] = []
+    excluded: list[dict[str, Any]] = []
+    for run in runs:
+        acc = str(run.get("run_accession") or "").strip()
+        strat = str(run.get("library_strategy") or "").strip()
+        src = str(run.get("library_source") or "").strip()
+        sel = str(run.get("library_selection") or "").strip()
+        title = str(run.get("experiment_title") or "")
+        lib_name = str(run.get("library_name") or "")
+
+        reasons: list[str] = []
+        if not strat or strat.upper() not in strat_set:
+            reasons.append(f"library_strategy={strat or 'MISSING'}")
+        if not src or src.upper() not in src_set:
+            reasons.append(f"library_source={src or 'MISSING'}")
+        if sel and sel.upper() in bad_sel:
+            reasons.append(f"library_selection={sel}")
+        if forbid_crosslinked:
+            combined = f"{title} {lib_name}"
+            m = _ENA_CROSSLINK_OR_ASSAY_RE.search(combined)
+            if m is not None and not (allow_atac and "atac" in m.group(0).lower()):
+                reasons.append(f"crosslink_or_nonbulk_token={m.group(0)}")
+            if not allow_riboseq:
+                mr = _ENA_RIBOSEQ_RE.search(combined)
+                if mr is not None:
+                    reasons.append(f"riboseq_token={mr.group(0)}")
+        if reasons:
+            excluded.append({
+                "run_accession": acc,
+                "reasons": reasons,
+                "experiment_title": title[:160],
+            })
+        else:
+            kept.append(dict(run))
+    return kept, excluded
+
+
+def pick_ena_fastq_url(
+    fastq_ftp: str | None,
+    library_layout: str = "PAIRED",
+    *,
+    read_mate: int = 1,
+    fastq_bytes: str | None = None,
+    raise_on_missing: bool = False,
+) -> dict[str, Any]:
+    """Select an HTTPS FASTQ URL from ENA's semicolon-delimited `fastq_ftp` field safely.
+
+    Avoids the ENA 3-file PAIRED orphan-singleton trap (`orphan.fastq.gz;..._1.fastq.gz;..._2.fastq.gz`),
+    supports `read_mate=2` for 10x/Drop-seq cDNA reads, never emits `ftp://`, and never crashes on empty FTPs.
+    """
+    if read_mate not in (1, 2):
+        raise ValueError(f"read_mate must be 1 or 2, got {read_mate}")
+    raw_ftps = [u.strip() for u in str(fastq_ftp or "").split(";") if u.strip()]
+    raw_bytes: list[int | None] = []
+    if fastq_bytes is not None:
+        for btok in str(fastq_bytes).split(";"):
+            btok = btok.strip()
+            raw_bytes.append(int(btok) if btok.isdigit() else None)
+    while len(raw_bytes) < len(raw_ftps):
+        raw_bytes.append(None)
+
+    def _to_https(u: str) -> str:
+        low = u.lower()
+        if low.startswith("https://"):
+            return u
+        if low.startswith("http://"):
+            return "https://" + u[7:]
+        if low.startswith("ftp://"):
+            return "https://" + u[6:]
+        return "https://" + u.lstrip("/")
+
+    if not raw_ftps:
+        if raise_on_missing:
+            raise ValueError("ENA record has empty fastq_ftp field")
+        return {
+            "url": None,
+            "bytes": None,
+            "status": "MISSING_FASTQ_FTP",
+            "mate_selected": None,
+            "n_files_in_record": 0,
+        }
+
+    layout_up = str(library_layout or "").strip().upper()
+    suffix = f"_{read_mate}.fastq.gz"
+    if layout_up == "PAIRED":
+        for idx, u in enumerate(raw_ftps):
+            if u.endswith(suffix):
+                return {
+                    "url": _to_https(u),
+                    "bytes": raw_bytes[idx],
+                    "status": f"MATCHED_PAIRED_R{read_mate}",
+                    "mate_selected": read_mate,
+                    "n_files_in_record": len(raw_ftps),
+                }
+        if raise_on_missing:
+            raise ValueError(f"PAIRED ENA record lacks *{suffix} entry: {raw_ftps}")
+        return {
+            "url": None,
+            "bytes": None,
+            "status": f"PAIRED_MISSING_R{read_mate}",
+            "mate_selected": None,
+            "n_files_in_record": len(raw_ftps),
+        }
+
+    # SINGLE or unspecified layout: pick the largest non-mate file (or sole file)
+    if len(raw_ftps) == 1:
+        return {
+            "url": _to_https(raw_ftps[0]),
+            "bytes": raw_bytes[0],
+            "status": "MATCHED_SINGLE",
+            "mate_selected": 1,
+            "n_files_in_record": 1,
+        }
+    best_idx = 0
+    best_b = raw_bytes[0] if raw_bytes[0] is not None else -1
+    for idx, bval in enumerate(raw_bytes):
+        if bval is not None and bval > best_b:
+            best_b = bval
+            best_idx = idx
+    return {
+        "url": _to_https(raw_ftps[best_idx]),
+        "bytes": raw_bytes[best_idx],
+        "status": "MATCHED_SINGLE_LARGEST",
+        "mate_selected": 1,
+        "n_files_in_record": len(raw_ftps),
+    }

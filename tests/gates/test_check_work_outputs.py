@@ -1325,6 +1325,93 @@ class TestPhase9to15DurableGates(unittest.TestCase):
             ):
                 self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
 
+    def test_phase27_fastq_ena_and_spearman_gates(self) -> None:
+        """Verify Phase 27+ & exploratory ENA AST, small-N Spearman exact-floor, and FASTQ hygiene gates."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase27_fastq_demo",
+                output_name="fastq_demo.json",
+                script_name="01_fetch_demo.py",
+                script_src=(
+                    "from carbon_als.public_apis import filter_ena_rnaseq_runs, pick_ena_fastq_url\n"
+                    "URL = 'https://www.ebi.ac.uk/ena/portal/api/filereport'\n"
+                    "def run(rows):\n"
+                    "    kept, _ = filter_ena_rnaseq_runs(rows)\n"
+                    "    return [pick_ena_fastq_url(r['fastq_ftp'], r['library_layout']) for r in kept]\n"
+                ),
+            )
+            clean = copy.deepcopy(payload)
+            for cv in clean["citations_verified"].values():
+                if isinstance(cv, dict):
+                    cv["pub_types"] = ["Journal Article"]
+            # Valid 4-decimal rounded exact two-sided Spearman at n=3 (2/6=0.333333 -> 0.3333) & n=5 (2/120=0.0167)
+            clean["spearman_n3_rounded"] = {"rho": 1.0, "p": 0.3333, "n_pairs": 3}
+            clean["spearman_n5_exact"] = {"rho": 1.0, "p_exact": 0.0167, "n_pairs": 5}
+            clean["spearman_n4_onesided"] = {"rho": 1.0, "p_one_sided": 0.0417, "n_pairs": 4}
+            # Clean FASTQ slice records (one with nested read_len_mean, one with sibling read_len_mean + exempt enum)
+            clean["runs"] = {
+                "illumina_1": {
+                    "run_accession": "SRR111",
+                    "slice_sha256": "abc123",
+                    "n_reads_total": 500000,
+                    "library_hygiene": {"adapter_dimer_frac": 0.01, "n_chroms_hit": 23, "read_len_mean": 150.0},
+                    "mollicute_rpm": 4.0,
+                },
+                "ont_1": {
+                    "run_accession": "SRR222",
+                    "slice_sha256": "def456",
+                    "reads_screened": 100000,
+                    "read_len_mean": 820.0,
+                    "library_hygiene": {"adapter_frac": 0.0, "n_chroms_hit_30k": 22},
+                    "mollicute_screen_exempt_reason": "nanopore_direct_rna",
+                },
+            }
+            # Bare ENA metadata manifest (no reads_screened/n_reads_total) must NEVER trigger Gate 3
+            clean["ena_manifest"] = [{"run_accession": "SRR333", "slice_mb": 45, "fastq_ftp": "ftp.sra.ebi.ac.uk/x"}]
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            res_clean = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_clean["passed"], f"Clean Phase 27 FASTQ fixture failed: {res_clean['errors']}")
+
+            # Mutate script (variable-assigned ftps[0] + omitted library_strategy/source) & JSON (below floor + missing hygiene)
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "URL = 'https://www.ebi.ac.uk/ena/portal/api/filereport'\n"
+                "def download_one(r):\n"
+                "    ftps = r['fastq_ftp'].split(';')\n"
+                "    fastq_url = 'https://' + ftps[0]\n"
+                "    return fastq_url\n",
+                encoding="utf-8",
+            )
+            bad = copy.deepcopy(clean)
+            bad["spearman_n5_asymp"] = {"rho": 1.0, "p": 1.4e-24, "n_pairs": 5}
+            bad["spearman_n10_zero"] = {"rho": 1.0, "p_two_sided": 0.0, "n_pairs": 10}
+            bad["runs"]["illumina_bad"] = {
+                "run_accession": "SRR999",
+                "slice_sha256": "zzz999",
+                "n_reads_total": 400000,
+            }
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "ENA_BLIND_FASTQ_FTP_INDEX0",
+                "ENA_UNFILTERED_RNASEQ_STRATEGY",
+                "SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR",
+                "FASTQ_AUDIT_MISSING_HYGIENE",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+            # Verify identical enforcement inside audit_exploratory_dir (covers work/wave_* directories!)
+            exp_res = cwo.audit_exploratory_dir(root, root / "work" / "phase27_fastq_demo")
+            self.assertFalse(exp_res["passed"])
+            for tag in (
+                "ENA_BLIND_FASTQ_FTP_INDEX0",
+                "ENA_UNFILTERED_RNASEQ_STRATEGY",
+                "SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR",
+                "FASTQ_AUDIT_MISSING_HYGIENE",
+            ):
+                self.assertTrue(any(tag in e for e in exp_res["errors"]), f"Missing exploratory {tag} in {exp_res['errors']}")
+
 
 if __name__ == "__main__":
     unittest.main()

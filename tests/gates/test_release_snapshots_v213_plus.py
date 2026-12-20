@@ -1224,5 +1224,76 @@ class TestReleaseSnapshotsV213Plus(unittest.TestCase):
         for tok in ("UPD-2026-12-20-06", "UPD-2026-12-20-07", "UPD-2026-12-20-08", "UPD-2026-12-20-09", "PMID:19743466", "NCT00136110"):
             self.assertIn(tok, html_txt, f"Missing v2.19.2 token {tok!r} in Explorer HTML")
 
+    def test_v2193_clinical_paralog_pkpd_guardrails_gates(self) -> None:
+        """v2.19.3 Option-1 gates: RUN-P4-051 (5 Tier-A SHA-256 datasets), EALS-031 non-depleting comparator fix,
+        1,329+ PMIDs / 1,224+ DOIs / 319+ NCTs / 28+ international trials (347 records / 344 unique protocols),
+        EU CTIS AB23005 SUSPENDED & AB19001 HALTED, EXPERTS-ALS ISRCTN15525855, UPD-2026-12-20-10..12, and HTML parity."""
+        import csv
+        import json
+        import re
+
+        r51_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_051_v2193_clinical_paralog_pkpd_guardrails_eval.json"
+        self.assertTrue(r51_fp.is_file(), f"Missing RUN-P4-051 JSON: {r51_fp}")
+        raw_bytes = r51_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-051 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I))
+        r51 = json.loads(raw_txt)
+        self.assertTrue(r51.get("controls_passed"))
+        self.assertTrue(r51.get("published_benchmark_passed"))
+        self.assertEqual(len(r51.get("datasets_sha256", {})), 5)
+        self.assertAlmostEqual(r51["mathematical_and_pkpd_controls"]["nct01786174_4wk_mde80"]["alsfrs_r_mde80_pts_4wk"], 2.52, places=2)
+        self.assertIn("ATP1A2_base", r51["nygc_spinal_deconvolution"]["Lumbar"])
+        self.assertIn("SLC1A2_base", r51["nygc_spinal_deconvolution"]["Cervical"])
+        self.assertGreater(r51["nygc_spinal_deconvolution"]["Lumbar"]["S1PR5_bio7_plus_MOG"]["p_hc3"], 0.40)
+        self.assertGreater(r51["nygc_spinal_deconvolution"]["Lumbar"]["IL34_plus_PMP22"]["p_hc3"], 0.50)
+        self.assertGreater(r51["nygc_spinal_deconvolution"]["Lumbar"]["ATP1A2_plus_AQP4"]["p_hc3"], 0.40)
+        self.assertLess(r51["nygc_spinal_deconvolution"]["Cervical"]["SLC1A2_plus_AQP4"]["p_hc3"], 0.01)
+
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 19, 3))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1329)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1224)
+        self.assertGreaterEqual(len(lock.get("ncts", {})), 319)
+        for pm in ("28662296", "29576505", "30496099", "41287056", "28920954", "43095974", "25344630", "40541176"):
+            self.assertIn(pm, lock["pmids"], f"Missing v2.19.3 PMID:{pm}")
+        for nct in ("NCT01786174", "NCT01665144", "NCT06141486", "NCT03435861", "NCT02646982"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.19.3 {nct}")
+
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            ct_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(ct_by_id), 319)
+        self.assertEqual(ct_by_id["NCT01786174"]["affected_eals_ids"], "EALS-031")
+        self.assertEqual(ct_by_id["NCT04322149"]["affected_eals_ids"], "EALS-031")
+
+        intl_obj = json.loads((ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json").read_text(encoding="utf-8-sig"))
+        intl_by_id = {t["nct"]: t for t in intl_obj.get("trials", [])}
+        self.assertGreaterEqual(len(intl_by_id), 28)
+        self.assertEqual(intl_by_id["EUCT:2024-511244-12-01"]["st"], "SUSPENDED")
+        self.assertEqual(intl_by_id["EUCT:2024-511244-12-01"]["cross"], "NCT07174492")
+        self.assertEqual(intl_by_id["EUCT:2024-516671-33-00"]["st"], "HALTED")
+        self.assertEqual(intl_by_id["EUCT:2024-516671-33-00"]["cross"], "NCT03127267")
+        self.assertIn("neflamapimod", intl_by_id["ISRCTN15525855"]["bsum"].lower())
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 184)
+        for uid in ("UPD-2026-12-20-10", "UPD-2026-12-20-11", "UPD-2026-12-20-12"):
+            self.assertIn(uid, lu_by_id)
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.19.3")
+            self.assertEqual(lu_by_id[uid]["verification_anchor"], "RUN-P4-051")
+
+        html_path, html_txt = cached_explorer_html()
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.19\.[3-9]\d*\)")
+        self.assertNotIn("immune depletion trials (basiliximab, tegoprubart", html_txt)
+        for tok in ("UPD-2026-12-20-10", "UPD-2026-12-20-11", "UPD-2026-12-20-12", "NCT01786174", "EUCT:2024-511244-12-01", "EUCT:2024-516671-33-00", "PMID:28662296", "PMID:40541176"):
+            self.assertIn(tok, html_txt, f"Missing v2.19.3 token {tok!r} in Explorer HTML")
+        mono31 = html_path.parent / "monographs" / "EALS-031.html"
+        if mono31.is_file():
+            m31_txt = mono31.read_text(encoding="utf-8")
+            self.assertNotIn("immune depletion trials (basiliximab, tegoprubart", m31_txt)
+            self.assertIn("Fc-silenced non-depleting anti-CD40LG", m31_txt)
+            self.assertIn("NCT01786174", m31_txt)
+
 if __name__ == "__main__":
     unittest.main()

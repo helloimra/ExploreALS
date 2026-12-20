@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PATENT_RE = re.compile(r"\b(?:WO\d{10}[A-Z]\d|US\d{7,11}[A-Z]\d?|EP\d{6,8}[A-Z]\d?|CA\d{7}[A-Z]\d?)\b")
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
-USER_AGENT = "ExploreALS-Audit/2.19.2 (mailto:ricardo.agoga@proton.me)"
+USER_AGENT = "ExploreALS-Audit/2.19.3 (mailto:ricardo.agoga@proton.me)"
 
 
 def find_orphan_lock_dois(root: Path) -> list[str]:
@@ -229,21 +229,37 @@ def parse_eu_ctis_payload(ct_number: str, payload: dict[str, object]) -> dict[st
 
 
 def audit_intl_eu_ctis_snapshot(root: Path) -> list[str]:
-    """Verify UNITE-ALS EUCT:2025-522580-15-00 dual-registration cross-link, sponsor, and HALTED vs TERMINATED integrity."""
+    """Verify dual-registered EU CTIS halt/suspension snapshot records (UNITE-ALS, AB23005, AB19001)."""
     intl_fp = root / "cache" / "api_snapshots" / "international_trials_ledger.json"
     if not intl_fp.is_file():
         return []
     intl = json.loads(intl_fp.read_text(encoding="utf-8-sig"))
     errs: list[str] = []
-    unite = next((t for t in (intl.get("trials") or []) if str(t.get("nct", "")).strip() == "EUCT:2025-522580-15-00"), None)
+    by_id = {str(t.get("nct", "")).strip(): t for t in (intl.get("trials") or [])}
+    unite = by_id.get("EUCT:2025-522580-15-00")
     if unite is None:
-        return ["INTL_EUCT_MISSING: EUCT:2025-522580-15-00 absent from international_trials_ledger.json"]
-    if "NCT07023835" not in str(unite.get("cross", "")):
-        errs.append("INTL_EUCT_CROSS: EUCT:2025-522580-15-00 must cross-link NCT07023835")
-    if "zydus" not in str(unite.get("sp", "")).lower():
-        errs.append(f"INTL_EUCT_SPONSOR: unexpected UNITE-ALS sponsor '{unite.get('sp')}'")
-    if str(unite.get("st", "")).upper() == "TERMINATED" and not str(unite.get("cd", "")).strip():
-        errs.append("INTL_EUCT_STATUS: EUCT:2025-522580-15-00 labeled TERMINATED without recorded end date")
+        errs.append("INTL_EUCT_MISSING: EUCT:2025-522580-15-00 absent from international_trials_ledger.json")
+    else:
+        if "NCT07023835" not in str(unite.get("cross", "")):
+            errs.append("INTL_EUCT_CROSS: EUCT:2025-522580-15-00 must cross-link NCT07023835")
+        if "zydus" not in str(unite.get("sp", "")).lower():
+            errs.append(f"INTL_EUCT_SPONSOR: unexpected UNITE-ALS sponsor '{unite.get('sp')}'")
+        if str(unite.get("st", "")).upper() == "TERMINATED" and not str(unite.get("cd", "")).strip():
+            errs.append("INTL_EUCT_STATUS: EUCT:2025-522580-15-00 labeled TERMINATED without recorded end date")
+    for euct_id, exp_nct, exp_st in (
+        ("EUCT:2024-511244-12-01", "NCT07174492", "SUSPENDED"),
+        ("EUCT:2024-516671-33-00", "NCT03127267", "HALTED"),
+    ):
+        rec = by_id.get(euct_id)
+        if rec is None:
+            errs.append(f"INTL_EUCT_MISSING: {euct_id} absent from international_trials_ledger.json")
+            continue
+        if exp_nct not in str(rec.get("cross", "")):
+            errs.append(f"INTL_EUCT_CROSS: {euct_id} must cross-link {exp_nct}")
+        if "ab science" not in str(rec.get("sp", "")).lower():
+            errs.append(f"INTL_EUCT_SPONSOR: unexpected sponsor '{rec.get('sp')}' on {euct_id}")
+        if str(rec.get("st", "")).upper() != exp_st:
+            errs.append(f"INTL_EUCT_STATUS: {euct_id} expected {exp_st}, got {rec.get('st')}")
     return errs
 
 

@@ -366,12 +366,19 @@ def main() -> None:
         "tools_and_skills_used": "generative_ui;tooluniverse-gene-liability;alphagenome-atlas-website-links;scripts.phase4_gates;uv-python",
         "reproduced_verified": "yes", "run_timestamp_utc": p4_2_ts,
         "summary": (
-            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.19.2 Explorer and self-contained static web bundle "
+            f"Compiled the unified {len(port_rows)}-hypothesis ExploreALS v2.19.3 Explorer and self-contained static web bundle "
             f"(0 Tier 1, {t2_cnt} Tier 2 Validation Leads plus 3 Tier 3 Deep-Dive Monographs including EALS-034 ATG4B, "
             f"{t3_cnt} Tier 3 Discovery including EALS-060 ACTL6B, EALS-061 INSR, EALS-059 KCNMA1, EALS-058 TBK1, EALS-039 PFKP, "
             f"EALS-040 TRAPPC12, and EALS-015/EALS-014 subunit de-bundling, and {t4_cnt} Tier 4 Parked Watchlist including "
             f"EALS-062 TMEM175, EALS-018 C1q beside EALS-047, and EALS-021 icerguastat under evidence-first deterministic sorting). "
             f"Includes the 9-row Mechanistic Contrasts matrix and {len(js_updates)} Living Research Log entries, incorporating "
+            f"v2.19.3 active ALS clinical-trial, paralog-selectivity, unbound CNS PK-PD, secretome, and EU CTIS regulatory guardrails "
+            f"(5 SHA-256-verified Tier-A datasets; +29 PMIDs incl. 3 auto-locked errata to {_n_pmids}, +29 PMID-linked DOIs to {_n_dois}, "
+            f"+5 CT.gov NCTs NCT01786174/NCT01665144/NCT06141486/NCT03435861/NCT02646982 to {_n_ncts} plus 28 international trials incl. "
+            f"dual-registered EUCT:2024-511244-12-01 Suspended AB23005 and EUCT:2024-516671-33-00 Halted AB19001 = 347 registry records / "
+            f"344 unique protocols; EALS-031 non-depleting comparator monograph fix, EXPERTS-ALS ISRCTN15525855 neflamapimod & EALS-058 "
+            f"MK2-RIPK1 watch, Acacia digoxin ATP1A/CSF bounds, and Sonustun 2025 PXD057067 telmisartan secretome/NHP-PET bounds; "
+            f"UPD-2026-12-20-10..12, RUN-P4-051), "
             f"v2.19.2 full primary-source evaluation of all 18 previously deferred non-commercial or null-license preprints and companion tables "
             f"(0 raw non-commercial or Figshare files redistributed; +1 PMID:19743466 Piepers 2009 failed valproate ALS trial to {_n_pmids}, "
             f"+2 DOIs incl. Figshare 29628653 to {_n_dois}, +1 NCT00136110 to {_n_ncts} = 340 registry records / 339 unique protocols, "
@@ -592,17 +599,18 @@ def main() -> None:
         )
         for r in js_port
     }
+    _n_dual_reg = sum(1 for t in js_intl_trials if str(t.get("cross", "")).strip() in {r["nct_id"] for r in trials_rows})
     if public_docs_only:
         with tempfile.TemporaryDirectory() as tmp_d:
             mono_tmp = write_standalone_monographs(Path(tmp_d), sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts, extra_pdb_ids=discovered_pdb_ids)
-            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
+            pub_written = export_public_web_bundle(ROOT, html_text, mono_tmp, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates), n_dual_reg=_n_dual_reg)
         print(f"PUBLIC DOCS REBUILD OK: {len(pub_written)} files written to {ROOT / 'docs'}")
         return
 
     html_fp = ROOT / "reports" / "CARBON_ALS_INTERACTIVE_EXPLORER.html"
     html_fp.write_text(html_text, encoding="utf-8", newline="\n")
     mono_written = write_standalone_monographs(ROOT / "reports" / "monographs", sha_stamp, js_port, js_cis, mono_map, ev_by_id, js_sum, js_lenses, n_datasets=len(ds_rows), ds_tier_counts=ds_tier_counts, upd_counts=upd_counts, extra_pdb_ids=discovered_pdb_ids)
-    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates))
+    pub_written = export_public_web_bundle(ROOT / "reports" / "github_pages", html_text, mono_written, sha_stamp=sha_stamp, port_rows=port_rows, n_cis=len(cis_rows), n_trials_total=len(js_trials) + len(js_intl_trials), n_trials_ctgov=len(js_trials), n_living=len(js_updates), n_dual_reg=_n_dual_reg)
 
     with (REG_DIR / "analysis_runs.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=run_cols, lineterminator="\r\n")
