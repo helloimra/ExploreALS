@@ -11,10 +11,13 @@ from pathlib import Path
 from typing import Any
 
 
+SINGLE_EXON_SENTINEL_NT: int = 999_999
+
+
 def min_dist_to_sorted_points(lo: int, hi: int, pts: list[int]) -> int:
     """Minimum distance in bp/nt from closed interval [lo, hi] to sorted coordinate list pts."""
     if not pts:
-        return 999_999
+        return SINGLE_EXON_SENTINEL_NT
     i = bisect.bisect_left(pts, lo)
     if i < len(pts) and pts[i] <= hi:
         return 0
@@ -23,7 +26,7 @@ def min_dist_to_sorted_points(lo: int, hi: int, pts: list[int]) -> int:
         cand.append(abs(pts[i] - hi))
     if i > 0:
         cand.append(abs(lo - pts[i - 1]))
-    return min(cand) if cand else 999_999
+    return min(cand) if cand else SINGLE_EXON_SENTINEL_NT
 
 
 def _parse_gtf_attrs(attrs: str) -> tuple[str, str, str, str]:

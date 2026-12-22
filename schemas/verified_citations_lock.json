@@ -146,6 +146,24 @@
       "title": "Effect of Ezogabine on Cortical and Spinal Motor Neuron Excitability in Amyotrophic Lateral Sclerosis: A Randomized Clinical Trial.",
       "year": "2021"
     },
+    "10.1001/jamaneurol.2020.4725": {
+      "doi": "10.1001/jamaneurol.2020.4725",
+      "pmid": "33315105",
+      "title": "Efficacy of Nilotinib in Patients With Moderately Advanced Parkinson Disease: A Randomized Clinical Trial.",
+      "first_author": "Simuni T",
+      "journal": "JAMA Neurol",
+      "year": 2021,
+      "pmcid": "PMC7737147"
+    },
+    "10.1001/jamaneurol.2021.0103": {
+      "doi": "10.1001/jamaneurol.2021.0103",
+      "pmid": "33616612",
+      "title": "Error in Author Name and Change to Open Access.",
+      "first_author": "JAMA Neurol Editorial",
+      "journal": "JAMA Neurol",
+      "year": 2021,
+      "pmcid": "PMC7900920"
+    },
     "10.1001/jamaneurol.2021.2598": {
       "doi": "10.1001/jamaneurol.2021.2598",
       "journal": "JAMA Neurol",
@@ -609,6 +627,15 @@
       "year": 2014,
       "pubdate": "2014-10-18",
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1002/jcph.70018": {
+      "doi": "10.1002/jcph.70018",
+      "pmid": "40145677",
+      "title": "In Vitro and Clinical Evaluations of UGT1A1-, P-gp-, OATP1B1-, and BCRP-Mediated Drug-Drug Interactions of Belumosudil, a Potent ROCK2 Inhibitor.",
+      "first_author": "Schueller O",
+      "journal": "J Clin Pharmacol",
+      "year": 2025,
+      "pmcid": "PMC12309868"
     },
     "10.1002/jcph.70208": {
       "doi": "10.1002/jcph.70208",
@@ -1108,6 +1135,15 @@
       "title": "Evaluation of NUN-004, a Novel Engineered Ephrin Antagonist, in Healthy Volunteers and Patients with Amyotrophic Lateral Sclerosis: A Phase I/Ib, Open-Label, Escalating Dose and Extended Access Study.",
       "year": 2025
     },
+    "10.1007/s40263-024-01070-7": {
+      "doi": "10.1007/s40263-024-01070-7",
+      "pmid": "38416402",
+      "title": "SAFE-ROCK: A Phase I Trial of an Oral Application of the ROCK Inhibitor Fasudil to Assess Bioavailability, Safety, and Tolerability in Healthy Participants.",
+      "first_author": "Wolff AW",
+      "journal": "CNS Drugs",
+      "year": 2024,
+      "pmcid": "PMC10980656"
+    },
     "10.1007/s40263-024-01155-3": {
       "first_author": "Perucca E",
       "journal": "CNS Drugs",
@@ -1128,6 +1164,15 @@
     "10.1016/j.ajhg.2011.06.008": {
       "title": "A mutation in VPS35, encoding a subunit of the retromer complex, causes late-onset Parkinson disease.",
       "type": "journal-article"
+    },
+    "10.1016/j.ajhg.2012.03.003": {
+      "doi": "10.1016/j.ajhg.2012.03.003",
+      "pmid": "22464250",
+      "title": "Exome sequencing identifies PDE4D mutations as another cause of acrodysostosis.",
+      "first_author": "Michot C",
+      "journal": "Am J Hum Genet",
+      "year": 2012,
+      "pmcid": "PMC3322219"
     },
     "10.1016/j.ajhg.2013.06.019": {
       "doi": "10.1016/j.ajhg.2013.06.019",
@@ -1939,6 +1984,14 @@
       "title": "Evaluating metformin efficacy in ALS using real-world data: A causal inference approach.",
       "year": "2026"
     },
+    "10.1016/j.jstrokecerebrovasdis.2004.10.006": {
+      "doi": "10.1016/j.jstrokecerebrovasdis.2004.10.006",
+      "pmid": "17903999",
+      "title": "Chronologic changes of fasudil hydrochloride and hydroxyfasudil in cerebrospinal fluid of patients with aneurysmal subarachnoid hemorrhage.",
+      "first_author": "Hanada Y",
+      "journal": "J Stroke Cerebrovasc Dis",
+      "year": 2005
+    },
     "10.1016/j.landig.2025.100963": {
       "doi": "10.1016/j.landig.2025.100963",
       "first_author": "Reimer R",
@@ -2339,6 +2392,15 @@
       "title": "Corrigendum to 'Nicotinamide riboside, pterostilbene and ibudilast protect motor neurons and extend survival in ALS mice'.",
       "year": 2026
     },
+    "10.1016/j.nicl.2021.102672": {
+      "doi": "10.1016/j.nicl.2021.102672",
+      "pmid": "34016561",
+      "title": "Ibudilast (MN-166) in amyotrophic lateral sclerosis- an open label, safety and pharmacodynamic trial.",
+      "first_author": "Babu S",
+      "journal": "Neuroimage Clin",
+      "year": 2021,
+      "pmcid": "PMC8102622"
+    },
     "10.1016/j.nucmedbio.2012.06.012": {
       "doi": "10.1016/j.nucmedbio.2012.06.012",
       "pmid": "22890047",
@@ -2501,6 +2563,15 @@
       "first_author": "Jarvis R",
       "year": 2023,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "10.1016/j.xcrm.2024.101546": {
+      "doi": "10.1016/j.xcrm.2024.101546",
+      "pmid": "38703766",
+      "title": "Targeting low levels of MIF expression as a potential therapeutic strategy for ALS.",
+      "first_author": "Alfahel L",
+      "journal": "Cell Rep Med",
+      "year": 2024,
+      "pmcid": "PMC11148722"
     },
     "10.1016/j.xcrm.2026.102648": {
       "doi": "10.1016/j.xcrm.2026.102648",
@@ -3143,6 +3214,14 @@
       "title": "Crystal structure of the human σ1 receptor.",
       "year": "2016"
     },
+    "10.1038/nature21702": {
+      "doi": "10.1038/nature21702",
+      "pmid": "28329763",
+      "title": "The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1.",
+      "first_author": "Wylie AA",
+      "journal": "Nature",
+      "year": 2017
+    },
     "10.1038/ncb1881": {
       "first_author": "Herrero-Mendez A",
       "journal": "Nat Cell Biol",
@@ -3245,6 +3324,15 @@
       "pmid": "27455347",
       "title": "NEK1 variants confer susceptibility to amyotrophic lateral sclerosis.",
       "year": 2016
+    },
+    "10.1038/ng.3815": {
+      "doi": "10.1038/ng.3815",
+      "pmid": "28288113",
+      "title": "Germline mutations in ABL1 cause an autosomal dominant syndrome characterized by congenital heart defects and skeletal malformations.",
+      "first_author": "Wang X",
+      "journal": "Nat Genet",
+      "year": 2017,
+      "pmcid": "PMC5373987"
     },
     "10.1038/nm.2107": {
       "doi": "10.1038/nm.2107",
@@ -3358,6 +3446,15 @@
       "first_author": "Lukavsky PJ",
       "year": 2013,
       "verified_via": "ncbi_efetch_v21210"
+    },
+    "10.1038/s41386-018-0178-6": {
+      "doi": "10.1038/s41386-018-0178-6",
+      "pmid": "30131563",
+      "title": "Memory enhancing effects of BPN14770, an allosteric inhibitor of phosphodiesterase-4D, in wild-type and humanized mice.",
+      "first_author": "Zhang C",
+      "journal": "Neuropsychopharmacology",
+      "year": 2018,
+      "pmcid": "PMC6135860"
     },
     "10.1038/s41392-023-01713-z": {
       "first_author": "Wei J",
@@ -3783,6 +3880,15 @@
       "title": "Coding and non-coding variants in the ciliopathy gene CFAP410 cause early-onset non-syndromic retinal degeneration.",
       "year": 2024
     },
+    "10.1038/s41531-026-01275-1": {
+      "doi": "10.1038/s41531-026-01275-1",
+      "pmid": "41634026",
+      "title": "Evaluation of c-Abl inhibitor vodobatinib in subjects with early Parkinson's disease: a phase 2, randomized, double-blind, placebo-controlled study.",
+      "first_author": "Sarva H",
+      "journal": "NPJ Parkinsons Dis",
+      "year": 2026,
+      "pmcid": "PMC12976294"
+    },
     "10.1038/s41556-025-01789-5": {
       "first_author": "Lu S",
       "journal": "Nat Cell Biol",
@@ -4020,6 +4126,15 @@
       "journal": "Nature",
       "year": 2026,
       "type": "journal-article"
+    },
+    "10.1038/s41588-017-0004-9": {
+      "doi": "10.1038/s41588-017-0004-9",
+      "pmid": "29229983",
+      "title": "Annotation-free quantification of RNA splicing using LeafCutter.",
+      "first_author": "Li YI",
+      "journal": "Nat Genet",
+      "year": 2018,
+      "pmcid": "PMC5742080"
     },
     "10.1038/s41588-018-0070-7": {
       "doi": "10.1038/s41588-018-0070-7",
@@ -4679,6 +4794,15 @@
       "year": 2026,
       "type": "journal-article"
     },
+    "10.1038/s43587-026-01084-4": {
+      "doi": "10.1038/s43587-026-01084-4",
+      "pmid": "41721133",
+      "title": "The 201 Trial: a placebo-controlled randomized phase 2 study of safety and tolerance of the c-Abl kinase inhibitor risvodetinib in untreated Parkinson's disease.",
+      "first_author": "Werner MH",
+      "journal": "Nat Aging",
+      "year": 2026,
+      "pmcid": "PMC13004677"
+    },
     "10.1038/s43587-026-01166-3": {
       "doi": "10.1038/s43587-026-01166-3",
       "journal": "Nat Aging",
@@ -4831,6 +4955,15 @@
       "year": 2025,
       "pmcid": "PMC11747885"
     },
+    "10.1042/0264-6021:3510095": {
+      "doi": "10.1042/0264-6021:3510095",
+      "pmid": "10998351",
+      "title": "Specificity and mechanism of action of some commonly used protein kinase inhibitors.",
+      "first_author": "Davies SP",
+      "journal": "Biochem J",
+      "year": 2000,
+      "pmcid": "PMC1221339"
+    },
     "10.1042/bcj20200937_cor": {
       "first_author": "Malik AU",
       "journal": "Biochem J",
@@ -4868,6 +5001,15 @@
       "first_author": "Mercuri E",
       "year": 2018,
       "verified_via": "ncbi_efetch_v2128"
+    },
+    "10.1056/nejmoa1803583": {
+      "doi": "10.1056/nejmoa1803583",
+      "pmid": "30157388",
+      "title": "Phase 2 Trial of Ibudilast in Progressive Multiple Sclerosis.",
+      "first_author": "Fox RJ",
+      "journal": "N Engl J Med",
+      "year": 2018,
+      "pmcid": "PMC6172944"
     },
     "10.1056/nejmoa1916945": {
       "journal": "N Engl J Med",
@@ -4907,6 +5049,22 @@
       "journal": "N Engl J Med",
       "year": 2024
     },
+    "10.1056/nejmoa2414108": {
+      "doi": "10.1056/nejmoa2414108",
+      "pmid": "40387033",
+      "title": "Nerandomilast in Patients with Idiopathic Pulmonary Fibrosis.",
+      "first_author": "Richeldi L",
+      "journal": "N Engl J Med",
+      "year": 2025
+    },
+    "10.1056/nejmoa2503643": {
+      "doi": "10.1056/nejmoa2503643",
+      "pmid": "40388329",
+      "title": "Nerandomilast in Patients with Progressive Pulmonary Fibrosis.",
+      "first_author": "Maher TM",
+      "journal": "N Engl J Med",
+      "year": 2025
+    },
     "10.1056/nejmoa2508681": {
       "first_author": "Muenzer J",
       "journal": "N Engl J Med",
@@ -4920,6 +5078,15 @@
       "first_author": "Rehm HL",
       "year": 2015,
       "verified_via": "ncbi_efetch_v21211"
+    },
+    "10.1073/pnas.1002716107": {
+      "doi": "10.1073/pnas.1002716107",
+      "pmid": "20534506",
+      "title": "Allosteric inhibition of macrophage migration inhibitory factor revealed by ibudilast.",
+      "first_author": "Cho Y",
+      "journal": "Proc Natl Acad Sci U S A",
+      "year": 2010,
+      "pmcid": "PMC2895110"
     },
     "10.1073/pnas.1216204109": {
       "doi": "10.1073/pnas.1216204109",
@@ -5127,6 +5294,14 @@
       "title": "HsAtg4B/HsApg4B/autophagin-1 cleaves the carboxyl termini of three human Atg8 homologues and delipidates microtubule-associated protein light chain 3- and GABAA",
       "year": "2004"
     },
+    "10.1074/jbc.m508847200": {
+      "doi": "10.1074/jbc.m508847200",
+      "pmid": "16249185",
+      "title": "The structure of dimeric ROCK I reveals the mechanism for ligand selectivity.",
+      "first_author": "Jacobs M",
+      "journal": "J Biol Chem",
+      "year": 2006
+    },
     "10.1074/jbc.m509158200": {
       "doi": "10.1074/jbc.m509158200",
       "first_author": "Sugawara K",
@@ -5177,6 +5352,14 @@
       "journal": "N Z Vet J",
       "title": "Host pharmacokinetics and drug accumulation of anthelmintics within target helminth parasites of ruminants.",
       "year": 2017
+    },
+    "10.1080/00498254.2017.1292016": {
+      "doi": "10.1080/00498254.2017.1292016",
+      "pmid": "28166443",
+      "title": "Aldehyde oxidase-dependent species difference in hepatic metabolism of fasudil to hydroxyfasudil.",
+      "first_author": "Mao Z",
+      "journal": "Xenobiotica",
+      "year": 2018
     },
     "10.1080/13543784.2023.2252738": {
       "journal": "Expert opinion on investigational drugs",
@@ -5370,6 +5553,14 @@
       "first_author": "Kim S",
       "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "title": "Types and frequencies of adverse events across clinical trials for patients with amyotrophic lateral sclerosis: an analysis of the Pooled Resource Open-Access ALS Clinical Trials (PRO-ACT) database.",
+      "year": 2026
+    },
+    "10.1080/21678421.2026.2694507": {
+      "doi": "10.1080/21678421.2026.2694507",
+      "pmid": "42372734",
+      "title": "An open-label Phase 2a study of fasudil in amyotrophic lateral sclerosis: safety and exploratory endpoints.",
+      "first_author": "Pena C",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
       "year": 2026
     },
     "10.1080/21678421.2026.2732361": {
@@ -6246,6 +6437,15 @@
       "title": "Safety, pharmacokinetics, and target engagement of a brain penetrant RIPK1 inhibitor, SAR443820 (DNL788), in healthy adult participants.",
       "year": 2024
     },
+    "10.1111/cts.70265": {
+      "doi": "10.1111/cts.70265",
+      "pmid": "40614122",
+      "title": "Pharmacokinetics of Belumosudil and Its Metabolites in Individuals With Hepatic Impairment.",
+      "first_author": "Schueller O",
+      "journal": "Clin Transl Sci",
+      "year": 2025,
+      "pmcid": "PMC12227017"
+    },
     "10.1111/cts.70790": {
       "doi": "10.1111/cts.70790",
       "first_author": "Busman IAM",
@@ -6348,6 +6548,15 @@
       "journal": "Genes to cells : devoted to molecular & cellular mechanisms",
       "title": "Functional and Structural Insights Into Complex Formation Between OPTN Leucine Zipper Domain and RAB8A.",
       "year": "2025"
+    },
+    "10.1111/j.1365-2125.2008.03270.x": {
+      "doi": "10.1111/j.1365-2125.2008.03270.x",
+      "pmid": "19032723",
+      "title": "Ibudilast in healthy volunteers: safety, tolerability and pharmacokinetics with single and multiple doses.",
+      "first_author": "Rolan P",
+      "journal": "Br J Clin Pharmacol",
+      "year": 2008,
+      "pmcid": "PMC2675769"
     },
     "10.1111/j.1471-4159.2011.07208.x": {
       "title": "Quantitative targeted absolute proteomics of human blood-brain barrier transporters and receptors.",
@@ -7002,8 +7211,12 @@
       "type": "journal-article"
     },
     "10.1186/s12916-026-05410-w": {
+      "doi": "10.1186/s12916-026-05410-w",
       "title": "Safety and exploratory efficacy of bosutinib in amyotrophic lateral sclerosis: a phase 2 trial using external controls",
-      "type": "journal-article"
+      "first_author": "Imamura K",
+      "journal": "BMC Medicine",
+      "year": 2026,
+      "verified_via": "crossref_v2194"
     },
     "10.1186/s12920-026-02535-y": {
       "doi": "10.1186/s12920-026-02535-y",
@@ -7422,6 +7635,15 @@
       "title": "Metformin treatment has no beneficial effect in a dose-response survival study in the SOD1(G93A) mouse model of ALS and is harmful in female mice.",
       "year": "2011"
     },
+    "10.1371/journal.pone.0029828": {
+      "doi": "10.1371/journal.pone.0029828",
+      "pmid": "22493660",
+      "title": "Structural and spectroscopic analysis of the kinase inhibitor bosutinib and an isomer of bosutinib binding to the Abl tyrosine kinase domain.",
+      "first_author": "Levinson NM",
+      "journal": "PLoS One",
+      "year": 2012,
+      "pmcid": "PMC3320885"
+    },
     "10.1371/journal.pone.0037885": {
       "doi": "10.1371/journal.pone.0037885",
       "pmid": "22715372",
@@ -7548,6 +7770,15 @@
       "first_author": "Maimon R",
       "year": 2018,
       "verified_via": "ncbi_efetch_v2103"
+    },
+    "10.1523/jneurosci.4092-15.2016": {
+      "doi": "10.1523/jneurosci.4092-15.2016",
+      "pmid": "27335408",
+      "title": "Disruption of Coordinated Presynaptic and Postsynaptic Maturation Underlies the Defects in Hippocampal Synapse Stability and Plasticity in Abl2/Arg-Deficient Mice.",
+      "first_author": "Xiao X",
+      "journal": "J Neurosci",
+      "year": 2016,
+      "pmcid": "PMC4916252"
     },
     "10.1523/jneurosci.6265-11.2012": {
       "doi": "10.1523/jneurosci.6265-11.2012",
@@ -7958,6 +8189,24 @@
       "journal": "Front Pharmacol",
       "title": "New developments and opportunities in drugs being trialed for amyotrophic lateral sclerosis from 2020 to 2022.",
       "year": 2022
+    },
+    "10.3389/fphar.2022.838449": {
+      "doi": "10.3389/fphar.2022.838449",
+      "pmid": "35517783",
+      "title": "BI 1015550 is a PDE4B Inhibitor and a Clinical Drug Candidate for the Oral Treatment of Idiopathic Pulmonary Fibrosis.",
+      "first_author": "Herrmann FE",
+      "journal": "Front Pharmacol",
+      "year": 2022,
+      "pmcid": "PMC9065678"
+    },
+    "10.3389/fphar.2023.1219760": {
+      "doi": "10.3389/fphar.2023.1219760",
+      "pmid": "37324497",
+      "title": "Corrigendum: BI 1015550 is a PDE4B inhibitor and a clinical drug candidate for the oral treatment of idiopathic pulmonary fibrosis.",
+      "first_author": "Herrmann FE",
+      "journal": "Front Pharmacol",
+      "year": 2023,
+      "pmcid": "PMC10263364"
     },
     "10.3389/fphar.2026.1706211": {
       "journal": "Frontiers in pharmacology",
@@ -9224,6 +9473,44 @@
       "status": "COMPLETED",
       "title": "Natural History and Biomarkers of Amyotrophic Lateral Sclerosis and Frontotemporal Dementia Caused by the C9ORF72 Gene Mutation"
     },
+    "NCT01935518": {
+      "brief_title": "A Clinical Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "completion_date": "2015-05",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 10,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2013-09-06",
+      "official_title": "A Historical Placebo Controlled Screening Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2015-03",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Peking University Third Hospital",
+      "status": "UNKNOWN",
+      "title": "A Clinical Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT01982942": {
+      "brief_title": "Safety, Tolerability and Activity Study of Ibudilast in Subjects With Progressive Multiple Sclerosis",
+      "completion_date": "2017-12",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 255,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2020-07-28",
+      "official_title": "A Phase 2 Randomized, Double-blind, Placebo-controlled Study to Evaluate the Safety, Tolerability and Activity of Ibudilast (MN-166) in Subjects With Progressive Multiple Sclerosis",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2017-05",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "Safety, Tolerability and Activity Study of Ibudilast in Subjects With Progressive Multiple Sclerosis"
+    },
     "NCT01999803": {
       "brief_title": "A Safety Study of sNN0029 Administration Via Intracerebroventricular Route to Patients With ALS",
       "completion_date": "2015-10",
@@ -9361,6 +9648,25 @@
       "status": "TERMINATED",
       "title": "A Phase 1 Study Evaluating CB-5083 in Subjects With Lymphoid Hematological Malignancies",
       "why_stopped": "MTD determined"
+    },
+    "NCT02238626": {
+      "brief_title": "Ibudilast (MN-166) in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "completion_date": "2017-12",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 70,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2021-11-05",
+      "official_title": "A Single-center, Randomized, Double-blind, Placebo-controlled, 6-month Trial Followed by an Open-label Extension to Evaluate the Safety, Tolerability and Clinical Endpoint Responsiveness of Ibudilast (MN-166) in Subjects With (ALS)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2017-08",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "Ibudilast (MN-166) in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
     },
     "NCT02243917": {
       "brief_title": "A Phase 1 Study Evaluating CB-5083 in Subjects With Advanced Solid Tumors",
@@ -9629,6 +9935,26 @@
       "status": "COMPLETED",
       "title": "Conservative Iron Chelation as a Disease-modifying Strategy in Parkinson's Disease"
     },
+    "NCT02714036": {
+      "brief_title": "A Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)",
+      "completion_date": "2020-06-30",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 35,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2024-09-24",
+      "official_title": "A Multi-Center, Open-Label Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "primary_completion_date": "2019-12-31",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "A Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)"
+    },
     "NCT02868580": {
       "brief_title": "Safety and Tolerability of Antiretroviral (Triumeq) in Patients With Amyotrophic Lateral Sclerosis (ALS).",
       "completion_date": "2018-12",
@@ -9879,6 +10205,25 @@
       "sponsor": "Ionis Pharmaceuticals, Inc.",
       "status": "COMPLETED",
       "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of IONIS-MAPTRx in Patients With Mild Alzheimer's Disease"
+    },
+    "NCT03205488": {
+      "brief_title": "Nilotinib in Parkinson's Disease",
+      "completion_date": "2019-09-28",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 76,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2020-07-22",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, Phase IIa, Parallel Group, Two Cohort Study to Define the Safety, Tolerability, Clinical and Exploratory Biological Activity of the Chronic Administration of Nilotinib in Participants With Parkinson's Disease",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2019-08-26",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Northwestern University",
+      "status": "COMPLETED",
+      "title": "Nilotinib in Parkinson's Disease"
     },
     "NCT03235752": {
       "brief_title": "Safety and Efficacy of TJ301 IV in Participants With Active Ulcerative Colitis",
@@ -10267,6 +10612,25 @@
       "title": "A Study of IPL344 in the Treatment of ALS Patients",
       "why_stopped": "Study was suspended due to IPL344 shortage and may resume once drug supply is available."
     },
+    "NCT03655236": {
+      "brief_title": "PROSEEK: A Phase 2 Study In Early Parkinson's Disease Patients Evaluating The Safety And Efficacy Of Abl Tyrosine Kinase Inhibition Using K0706",
+      "completion_date": "2024-06-06",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 513,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-07-25",
+      "official_title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study of K0706 in Subjects With Early Parkinson's Disease",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2024-04-08",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Sun Pharma Advanced Research Company Limited",
+      "status": "TERMINATED",
+      "title": "PROSEEK: A Phase 2 Study In Early Parkinson's Disease Patients Evaluating The Safety And Efficacy Of Abl Tyrosine Kinase Inhibition Using K0706"
+    },
     "NCT03666988": {
       "brief_title": "First Time in Humans (FTIH) Study of GSK3368715 in Participants With Solid Tumors and Diffuse Large B-cell Lymphoma (DLBCL)",
       "completion_date": "2021-03-04",
@@ -10459,6 +10823,25 @@
       "sponsor": "Danish Headache Center",
       "status": "COMPLETED",
       "title": "The Effects of Maxipost (BMS 204352) on Cerebral Hemodynamic and Headache in Healthy Volunteers and Migraine Patients"
+    },
+    "NCT03888222": {
+      "brief_title": "Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies",
+      "completion_date": "2021-08-27",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 26,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2026-07-10",
+      "official_title": "A Randomized, Double Blind, Placebo-controlled Study to Evaluate the Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies (DLB)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2021-08-27",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Georgetown University",
+      "status": "COMPLETED",
+      "title": "Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies"
     },
     "NCT03912987": {
       "brief_title": "TRIAL READY (Clinical Trial Readiness)",
@@ -12066,6 +12449,25 @@
       "status": "ACTIVE_NOT_RECRUITING",
       "title": "A Study to Evaluate the Effect of Venglustat Tablets on Neuropathic and Abdominal Pain in Male and Female Participants ≥16 Years of Age With Fabry Disease"
     },
+    "NCT05218668": {
+      "brief_title": "Rho Kinase Inhibitor in Amyotrophic Lateral Sclerosis (REAL)",
+      "completion_date": "2029-01",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 40,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2025-04-08",
+      "official_title": "A Phase 2a Open-Label Preliminary Safety, Efficacy, and Biomarker Study of WP-0512 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2026-07",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Woolsey Pharmaceuticals",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "title": "Rho Kinase Inhibitor in Amyotrophic Lateral Sclerosis (REAL)"
+    },
     "NCT05222906": {
       "brief_title": "Study to Evaluate the Efficacy and Safety of Venglustat in Adult and Pediatric Patients With Gaucher Disease Type 3",
       "completion_date": "2027-02-26",
@@ -12198,6 +12600,44 @@
       "sponsor": "Cedars-Sinai Medical Center",
       "status": "ACTIVE_NOT_RECRUITING",
       "title": "CNS10-NPC-GDNF Delivered to the Motor Cortex for ALS"
+    },
+    "NCT05321069": {
+      "brief_title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Idiopathic Pulmonary Fibrosis (IPF)",
+      "completion_date": "2024-12-17",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 1177,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-10-20",
+      "official_title": "A Double Blind, Randomized, Placebo-controlled Trial Evaluating the Efficacy and Safety of BI 1015550 Over at Least 52 Weeks in Patients With Idiopathic Pulmonary Fibrosis (IPF)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2024-08-16",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Boehringer Ingelheim",
+      "status": "COMPLETED",
+      "title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    "NCT05321082": {
+      "brief_title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)",
+      "completion_date": "2025-04-14",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 1178,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2026-01-09",
+      "official_title": "A Double Blind, Randomized, Placebo-controlled Trial Evaluating the Efficacy and Safety of BI 1015550 Over at Least 52 Weeks in Patients With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2024-12-18",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Boehringer Ingelheim",
+      "status": "COMPLETED",
+      "title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)"
     },
     "NCT05349721": {
       "brief_title": "Study to Assess the Effects of PTC857 Treatment in Participants With Amyotrophic Lateral Sclerosis ALS",
@@ -12352,6 +12792,25 @@
       "sponsor": "NeuraLight",
       "status": "COMPLETED",
       "title": "A Prospective Study to Evaluate the Correlation Between Oculometric Measurements and Clinical Endpoints in ALS Patients"
+    },
+    "NCT05424276": {
+      "brief_title": "A Randomized, Double-Blind, Placebo-Controlled Trial of IkT-148009 in Untreated Parkinson's Disease",
+      "completion_date": "2025-09-13",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 137,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-11-19",
+      "official_title": "A Phase 2 Study of IkT-148009 in Untreated Parkinson's Disease",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2024-10-25",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "ABLi Therapeutics, Inc.",
+      "status": "COMPLETED",
+      "title": "A Randomized, Double-Blind, Placebo-Controlled Trial of IkT-148009 in Untreated Parkinson's Disease"
     },
     "NCT05492201": {
       "brief_title": "A Study of LY3873862 in Healthy Participants",
@@ -14904,6 +15363,22 @@
       "pubdate": "2000",
       "title": "CD147 is tightly associated with lactate transporters MCT1 and MCT4 and facilitates their cell surface expression."
     },
+    "10998351": {
+      "pmid": "10998351",
+      "title": "Specificity and mechanism of action of some commonly used protein kinase inhibitors.",
+      "first_author": "Davies SP",
+      "journal": "Biochem J",
+      "year": 2000,
+      "pubdate": "2000 Oct",
+      "doi": "10.1042/0264-6021:3510095",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC1221339"
+    },
     "11090982": {
       "pmid": "11090982",
       "title": "The expression of ion channel mRNAs in skeletal muscles from patients with myotonic muscular dystrophy.",
@@ -15163,6 +15638,21 @@
       "pubdate": "2005 Oct",
       "title": "In vivo measurement of brain monoamine oxidase B occupancy by rasagiline, using (11)C-l-deprenyl and PET."
     },
+    "16249185": {
+      "pmid": "16249185",
+      "title": "The structure of dimeric ROCK I reveals the mechanism for ligand selectivity.",
+      "first_author": "Jacobs M",
+      "journal": "J Biol Chem",
+      "year": 2006,
+      "pubdate": "2006 Jan",
+      "doi": "10.1074/jbc.m508847200",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
+    },
     "16261134": {
       "pmid": "16261134",
       "title": "BK channel beta4 subunit reduces dentate gyrus excitability and protects against temporal lobe seizures.",
@@ -15351,6 +15841,20 @@
       "pubdate": "2008 May",
       "title": "An association study of riluzole serum concentration and survival and disease progression in patients with ALS."
     },
+    "17903999": {
+      "pmid": "17903999",
+      "title": "Chronologic changes of fasudil hydrochloride and hydroxyfasudil in cerebrospinal fluid of patients with aneurysmal subarachnoid hemorrhage.",
+      "first_author": "Hanada Y",
+      "journal": "J Stroke Cerebrovasc Dis",
+      "year": 2005,
+      "pubdate": "2005",
+      "doi": "10.1016/j.jstrokecerebrovasdis.2004.10.006",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
+    },
     "18084291": {
       "first_author": "van Es MA",
       "journal": "Nat Genet",
@@ -15419,6 +15923,23 @@
       "pmcid": "PMC2617770",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2126"
+    },
+    "19032723": {
+      "pmid": "19032723",
+      "title": "Ibudilast in healthy volunteers: safety, tolerability and pharmacokinetics with single and multiple doses.",
+      "first_author": "Rolan P",
+      "journal": "Br J Clin Pharmacol",
+      "year": 2008,
+      "pubdate": "2008 Dec",
+      "doi": "10.1111/j.1365-2125.2008.03270.x",
+      "pub_types": [
+        "Clinical Trial, Phase I",
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC2675769"
     },
     "19118816": {
       "doi": "10.1016/j.ajhg.2008.12.010",
@@ -15589,6 +16110,23 @@
       "pubdate": "2010 May 13",
       "title": "Mutations of optineurin in amyotrophic lateral sclerosis.",
       "year": "2010"
+    },
+    "20534506": {
+      "pmid": "20534506",
+      "title": "Allosteric inhibition of macrophage migration inhibitory factor revealed by ibudilast.",
+      "first_author": "Cho Y",
+      "journal": "Proc Natl Acad Sci U S A",
+      "year": 2010,
+      "pubdate": "2010 Jun",
+      "doi": "10.1073/pnas.1002716107",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC2895110"
     },
     "20565333": {
       "doi": "10.3109/17482968.2010.498521",
@@ -15783,6 +16321,21 @@
       "pubdate": "2012 Mar 18",
       "title": "Conditional and joint multiple-SNP analysis of GWAS summary statistics identifies additional variants influencing complex traits."
     },
+    "22464250": {
+      "pmid": "22464250",
+      "title": "Exome sequencing identifies PDE4D mutations as another cause of acrodysostosis.",
+      "first_author": "Michot C",
+      "journal": "Am J Hum Genet",
+      "year": 2012,
+      "pubdate": "2012 Apr",
+      "doi": "10.1016/j.ajhg.2012.03.003",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC3322219"
+    },
     "22483114": {
       "pmid": "22483114",
       "title": "Structural basis for the dual recognition of helical cytokines IL-34 and CSF-1 by CSF-1R.",
@@ -15798,6 +16351,22 @@
       ],
       "retracted": false,
       "verified_via": "ncbi_efetch_v2193"
+    },
+    "22493660": {
+      "pmid": "22493660",
+      "title": "Structural and spectroscopic analysis of the kinase inhibitor bosutinib and an isomer of bosutinib binding to the Abl tyrosine kinase domain.",
+      "first_author": "Levinson NM",
+      "journal": "PLoS One",
+      "year": 2012,
+      "pubdate": "2012",
+      "doi": "10.1371/journal.pone.0029828",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC3320885"
     },
     "22522930": {
       "pmid": "22522930",
@@ -16899,6 +17468,23 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2140"
     },
+    "27335408": {
+      "pmid": "27335408",
+      "title": "Disruption of Coordinated Presynaptic and Postsynaptic Maturation Underlies the Defects in Hippocampal Synapse Stability and Plasticity in Abl2/Arg-Deficient Mice.",
+      "first_author": "Xiao X",
+      "journal": "J Neurosci",
+      "year": 2016,
+      "pubdate": "2016 Jun",
+      "doi": "10.1523/jneurosci.4092-15.2016",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC4916252"
+    },
     "27379008": {
       "pmid": "27379008",
       "title": "Major Histocompatibility Complex I Expression by Motor Neurons and Its Implication in Amyotrophic Lateral Sclerosis.",
@@ -17095,6 +17681,20 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2126"
     },
+    "28166443": {
+      "pmid": "28166443",
+      "title": "Aldehyde oxidase-dependent species difference in hepatic metabolism of fasudil to hydroxyfasudil.",
+      "first_author": "Mao Z",
+      "journal": "Xenobiotica",
+      "year": 2018,
+      "pubdate": "2018 Feb",
+      "doi": "10.1080/00498254.2017.1292016",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
+    },
     "28193887": {
       "pmid": "28193887",
       "title": "TMEM175 deficiency impairs lysosomal and mitochondrial function and increases α-synuclein aggregation.",
@@ -17134,6 +17734,35 @@
       "journal": "Autophagy",
       "pubdate": "2017 May 4",
       "title": "ATG4B contains a C-terminal LIR motif important for binding and efficient cleavage of mammalian orthologs of yeast Atg8."
+    },
+    "28288113": {
+      "pmid": "28288113",
+      "title": "Germline mutations in ABL1 cause an autosomal dominant syndrome characterized by congenital heart defects and skeletal malformations.",
+      "first_author": "Wang X",
+      "journal": "Nat Genet",
+      "year": 2017,
+      "pubdate": "2017 Apr",
+      "doi": "10.1038/ng.3815",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC5373987"
+    },
+    "28329763": {
+      "pmid": "28329763",
+      "title": "The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1.",
+      "first_author": "Wylie AA",
+      "journal": "Nature",
+      "year": 2017,
+      "pubdate": "2017 Mar",
+      "doi": "10.1038/nature21702",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
     },
     "28334140": {
       "pmid": "28334140",
@@ -17456,6 +18085,23 @@
       "pmcid": null,
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "29229983": {
+      "pmid": "29229983",
+      "title": "Annotation-free quantification of RNA splicing using LeafCutter.",
+      "first_author": "Li YI",
+      "journal": "Nat Genet",
+      "year": 2018,
+      "pubdate": "2018 Jan",
+      "doi": "10.1038/s41588-017-0004-9",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC5742080"
     },
     "29232556": {
       "doi": "10.1016/j.ccell.2017.11.005",
@@ -17784,6 +18430,23 @@
       "pubdate": "2018 Oct",
       "title": "Modeling sporadic ALS in iPSC-derived motor neurons identifies a potential therapeutic agent."
     },
+    "30131563": {
+      "pmid": "30131563",
+      "title": "Memory enhancing effects of BPN14770, an allosteric inhibitor of phosphodiesterase-4D, in wild-type and humanized mice.",
+      "first_author": "Zhang C",
+      "journal": "Neuropsychopharmacology",
+      "year": 2018,
+      "pubdate": "2018 Oct",
+      "doi": "10.1038/s41386-018-0178-6",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC6135860"
+    },
     "30146158": {
       "doi": "10.1016/j.cell.2018.07.041",
       "first_author": "Xu D",
@@ -17792,6 +18455,25 @@
       "pubdate": "2018 Sep 6",
       "title": "TBK1 Suppresses RIPK1-Driven Apoptosis and Inflammation during Development and in Aging.",
       "year": "2018"
+    },
+    "30157388": {
+      "pmid": "30157388",
+      "title": "Phase 2 Trial of Ibudilast in Progressive Multiple Sclerosis.",
+      "first_author": "Fox RJ",
+      "journal": "N Engl J Med",
+      "year": 2018,
+      "pubdate": "2018 Aug",
+      "doi": "10.1056/nejmoa1803583",
+      "pub_types": [
+        "Clinical Trial, Phase II",
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC6172944"
     },
     "30166313": {
       "pmid": "30166313",
@@ -19318,6 +20000,31 @@
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
     },
+    "33315105": {
+      "pmid": "33315105",
+      "title": "Efficacy of Nilotinib in Patients With Moderately Advanced Parkinson Disease: A Randomized Clinical Trial.",
+      "first_author": "Simuni T",
+      "journal": "JAMA Neurol",
+      "year": 2021,
+      "pubdate": "2021 Mar",
+      "doi": "10.1001/jamaneurol.2020.4725",
+      "pub_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC7737147",
+      "corrections_noted": [
+        {
+          "pmid": "33616612",
+          "ref_type": "ErratumIn",
+          "source": "JAMA Neurol. 2021 Apr 1;78(4):497. doi: 10.1001/jamaneurol.2021.0103."
+        }
+      ]
+    },
     "33316216": {
       "doi": "10.1016/j.cca.2020.12.002",
       "first_author": "Reiber H",
@@ -19405,6 +20112,22 @@
       "pmcid": "PMC7889885",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2100"
+    },
+    "33616612": {
+      "pmid": "33616612",
+      "title": "Error in Author Name and Change to Open Access.",
+      "first_author": "JAMA Neurol Editorial",
+      "journal": "JAMA Neurol",
+      "year": 2021,
+      "pubdate": "2021 Apr",
+      "doi": "10.1001/jamaneurol.2021.0103",
+      "pub_types": [
+        "Journal Article",
+        "Published Erratum"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC7900920"
     },
     "33628204": {
       "pmid": "33628204",
@@ -19546,6 +20269,22 @@
       "pmid": "34014397",
       "pubdate": "2021",
       "title": "Mavoglurant (AFQ056) for the treatment of levodopa-induced dyskinesia in patients with Parkinson's disease: a meta-analysis."
+    },
+    "34016561": {
+      "pmid": "34016561",
+      "title": "Ibudilast (MN-166) in amyotrophic lateral sclerosis- an open label, safety and pharmacodynamic trial.",
+      "first_author": "Babu S",
+      "journal": "Neuroimage Clin",
+      "year": 2021,
+      "pubdate": "2021",
+      "doi": "10.1016/j.nicl.2021.102672",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC8102622"
     },
     "34031600": {
       "doi": "10.1038/s41593-021-00862-0",
@@ -20101,6 +20840,28 @@
       "pmcid": "PMC7613247",
       "retracted": false,
       "verified_via": "ncbi_efetch_v21211"
+    },
+    "35517783": {
+      "pmid": "35517783",
+      "title": "BI 1015550 is a PDE4B Inhibitor and a Clinical Drug Candidate for the Oral Treatment of Idiopathic Pulmonary Fibrosis.",
+      "first_author": "Herrmann FE",
+      "journal": "Front Pharmacol",
+      "year": 2022,
+      "pubdate": "2022",
+      "doi": "10.3389/fphar.2022.838449",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC9065678",
+      "corrections_noted": [
+        {
+          "pmid": "37324497",
+          "ref_type": "ErratumIn",
+          "source": "Front Pharmacol. 2023 May 30;14:1219760. doi: 10.3389/fphar.2023.1219760."
+        }
+      ]
     },
     "35532908": {
       "doi": "10.1001/jamaneurol.2022.0901",
@@ -20985,6 +21746,21 @@
       "pubdate": "2023 Aug",
       "title": "Treatment with the copper compound CuATSM has no significant effect on motor neuronal pathology in patients with ALS."
     },
+    "37324497": {
+      "pmid": "37324497",
+      "title": "Corrigendum: BI 1015550 is a PDE4B inhibitor and a clinical drug candidate for the oral treatment of idiopathic pulmonary fibrosis.",
+      "first_author": "Herrmann FE",
+      "journal": "Front Pharmacol",
+      "year": 2023,
+      "pubdate": "2023",
+      "doi": "10.3389/fphar.2023.1219760",
+      "pub_types": [
+        "Published Erratum"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC10263364"
+    },
     "37384704": {
       "pmid": "37384704",
       "title": "Metabolic orchestration of cell death by AMPK-mediated phosphorylation of RIPK1.",
@@ -21623,6 +22399,24 @@
       "title": "Association between DPP6 gene rs10260404 polymorphism and increased risk of sporadic amyotrophic lateral sclerosis (sALS): a meta-analysis",
       "year": 2024
     },
+    "38416402": {
+      "pmid": "38416402",
+      "title": "SAFE-ROCK: A Phase I Trial of an Oral Application of the ROCK Inhibitor Fasudil to Assess Bioavailability, Safety, and Tolerability in Healthy Participants.",
+      "first_author": "Wolff AW",
+      "journal": "CNS Drugs",
+      "year": 2024,
+      "pubdate": "2024 Apr",
+      "doi": "10.1007/s40263-024-01070-7",
+      "pub_types": [
+        "Randomized Controlled Trial",
+        "Clinical Trial, Phase I",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC10980656"
+    },
     "38428880": {
       "first_author": "Hu CJ",
       "journal": "Medicine (Baltimore)",
@@ -21853,6 +22647,22 @@
       "journal": "PLoS One",
       "pubdate": "2024",
       "title": "Small peptide CSF fingerprint of amyotrophic lateral sclerosis."
+    },
+    "38703766": {
+      "pmid": "38703766",
+      "title": "Targeting low levels of MIF expression as a potential therapeutic strategy for ALS.",
+      "first_author": "Alfahel L",
+      "journal": "Cell Rep Med",
+      "year": 2024,
+      "pubdate": "2024 May",
+      "doi": "10.1016/j.xcrm.2024.101546",
+      "pub_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC11148722"
     },
     "38718835": {
       "pmid": "38718835",
@@ -22850,6 +23660,23 @@
       "pubdate": "2025 Mar 12",
       "title": "Phosphorylated neurofilament heavy chain (pNfH) concentration in cerebrospinal fluid predicts overall disease aggressiveness (D50) in amyotrophic lateral sclerosis."
     },
+    "40145677": {
+      "pmid": "40145677",
+      "title": "In Vitro and Clinical Evaluations of UGT1A1-, P-gp-, OATP1B1-, and BCRP-Mediated Drug-Drug Interactions of Belumosudil, a Potent ROCK2 Inhibitor.",
+      "first_author": "Schueller O",
+      "journal": "J Clin Pharmacol",
+      "year": 2025,
+      "pubdate": "2025 Aug",
+      "doi": "10.1002/jcph.70018",
+      "pub_types": [
+        "Clinical Trial, Phase I",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC12309868"
+    },
     "40147578": {
       "pmid": "40147578",
       "title": "Discovery of the first isoform-specific sGC activator: Selective activation of GC-1 by runcaciguat.",
@@ -22976,6 +23803,40 @@
       "journal": "Mol Neurodegener",
       "pubdate": "2025 May 15",
       "title": "Network analysis of the cerebrospinal fluid proteome reveals shared and unique differences between sporadic and familial forms of amyotrophic lateral sclerosis."
+    },
+    "40387033": {
+      "pmid": "40387033",
+      "title": "Nerandomilast in Patients with Idiopathic Pulmonary Fibrosis.",
+      "first_author": "Richeldi L",
+      "journal": "N Engl J Med",
+      "year": 2025,
+      "pubdate": "2025 Jun",
+      "doi": "10.1056/nejmoa2414108",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Multicenter Study",
+        "Clinical Trial, Phase III"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
+    },
+    "40388329": {
+      "pmid": "40388329",
+      "title": "Nerandomilast in Patients with Progressive Pulmonary Fibrosis.",
+      "first_author": "Maher TM",
+      "journal": "N Engl J Med",
+      "year": 2025,
+      "pubdate": "2025 Jun",
+      "doi": "10.1056/nejmoa2503643",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Multicenter Study",
+        "Clinical Trial, Phase III"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
     },
     "40392845": {
       "first_author": "Beccari MS",
@@ -23176,6 +24037,23 @@
       "pmcid": "PMC12226019",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2130"
+    },
+    "40614122": {
+      "pmid": "40614122",
+      "title": "Pharmacokinetics of Belumosudil and Its Metabolites in Individuals With Hepatic Impairment.",
+      "first_author": "Schueller O",
+      "journal": "Clin Transl Sci",
+      "year": 2025,
+      "pubdate": "2025 Jul",
+      "doi": "10.1111/cts.70265",
+      "pub_types": [
+        "Journal Article",
+        "Clinical Trial, Phase I",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC12227017"
     },
     "40619099": {
       "pmid": "40619099",
@@ -24121,6 +24999,21 @@
       "pubdate": "2026 Jan 22",
       "title": "Transient acute neuronal activation response caused by high concentrations of oligonucleotides in the cerebral spinal fluid."
     },
+    "41634026": {
+      "pmid": "41634026",
+      "title": "Evaluation of c-Abl inhibitor vodobatinib in subjects with early Parkinson's disease: a phase 2, randomized, double-blind, placebo-controlled study.",
+      "first_author": "Sarva H",
+      "journal": "NPJ Parkinsons Dis",
+      "year": 2026,
+      "pubdate": "2026 Feb",
+      "doi": "10.1038/s41531-026-01275-1",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC12976294"
+    },
     "41634391": {
       "pmid": "41634391",
       "title": "High-dose nusinersen for spinal muscular atrophy: a phase 3 randomized trial.",
@@ -24238,6 +25131,23 @@
       "pmcid": "PMC13035944",
       "retracted": false,
       "verified_via": "ncbi_efetch_v2128"
+    },
+    "41721133": {
+      "pmid": "41721133",
+      "title": "The 201 Trial: a placebo-controlled randomized phase 2 study of safety and tolerance of the c-Abl kinase inhibitor risvodetinib in untreated Parkinson's disease.",
+      "first_author": "Werner MH",
+      "journal": "Nat Aging",
+      "year": 2026,
+      "pubdate": "2026 Mar",
+      "doi": "10.1038/s43587-026-01084-4",
+      "pub_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Clinical Trial, Phase II"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194",
+      "pmcid": "PMC13004677"
     },
     "41728998": {
       "first_author": "Chiang TS",
@@ -25011,6 +25921,20 @@
       "pmcid": "PMC13428392",
       "pubdate": "2026 Aug",
       "title": "Neuropathological and Molecular Features Associated With a Heterozygous DNAJC7 Mutation in Amyotrophic Lateral Sclerosis."
+    },
+    "42372734": {
+      "pmid": "42372734",
+      "title": "An open-label Phase 2a study of fasudil in amyotrophic lateral sclerosis: safety and exploratory endpoints.",
+      "first_author": "Pena C",
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "year": 2026,
+      "pubdate": "2026 Jun",
+      "doi": "10.1080/21678421.2026.2694507",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "retracted": false,
+      "verified_via": "ncbi_efetch_v2194"
     },
     "42377349": {
       "pmid": "42377349",
@@ -26845,5 +27769,5 @@
       "title": "Intron function in the nonsense-mediated decay of beta-globin mRNA: indications that pre-mRNA splicing in the nucleus can influence mRNA translation in the cytoplasm."
     }
   },
-  "schema_version": "2.19.3"
+  "schema_version": "2.19.4"
 }

@@ -1,7 +1,7 @@
 {
   "source": "ExploreALS verified non-ClinicalTrials.gov international trial ledger (EMA EU CTIS API, ISRCTN XML API, NCBI PubMed efetch, ANZCTR/NMPA/jRCT Research Log records)",
-  "fetched_at_utc": "2026-12-20T15:00:00Z",
-  "n_trials": 28,
+  "fetched_at_utc": "2026-12-22T02:51:46Z",
+  "n_trials": 30,
   "trials": [
     {
       "nct": "ACTRN12621000514808",
@@ -623,6 +623,56 @@
       "ind": "ALS_CLINICAL",
       "cits": [],
       "asof": "2026-12-05"
+    },
+    {
+      "nct": "jRCT2051190001",
+      "reg": "jRCT",
+      "cross": "NCT04744532",
+      "url": "https://jrct.mhlw.go.jp/en-latest-detail/jRCT2051190001",
+      "btl": "iDReAM Phase 1 Open-Label Dose-Escalation Study of Bosutinib in ALS",
+      "ttl": "An open-label, multi-center, phase 1 dose-escalation study of bosutinib in patients with amyotrophic lateral sclerosis (iDReAM Study Phase 1)",
+      "bsum": "Japanese multicenter open-label Phase 1 dose-escalation study of oral Src/c-Abl inhibitor bosutinib (100, 200, 300, or 400 mg/day for 12 weeks; dual-registered under umbrella NCT04744532) in patients with ALS (Imamura et al., EClinicalMedicine 2022, PMID:36467452, PMC9716331). Among 13 treated participants (12 completed), gastrointestinal adverse events occurred in 92.3%, liver-function AEs in 53.8%, and 400 mg/day hit dose-limiting hepatic/rash toxicity, establishing 100-300 mg/day for Phase 2 without direct human ALS CSF PK measurement.",
+      "bsum_src": "Published Primary Trial & Registry Record (PMID:36467452 / jRCT2051190001)",
+      "st": "COMPLETED",
+      "ph": "PHASE1",
+      "enr": "13",
+      "res": "true",
+      "pcd": "2021-03-31",
+      "cd": "2021-03-31",
+      "lup": "2026-12-22",
+      "sp": "Kyoto University",
+      "eals": "NONE",
+      "role": "HISTORICAL_OR_COMPARATOR_REFERENCE",
+      "ind": "ALS_CLINICAL",
+      "cits": [
+        "PMID:36467452"
+      ],
+      "asof": "2026-12-22"
+    },
+    {
+      "nct": "jRCT2051220002",
+      "reg": "jRCT",
+      "cross": "NCT04744532",
+      "url": "https://jrct.mhlw.go.jp/en-latest-detail/jRCT2051220002",
+      "btl": "iDReAM Phase 2 Open-Label Study of Bosutinib in ALS Using External Controls",
+      "ttl": "Safety and exploratory efficacy of bosutinib in amyotrophic lateral sclerosis: a multicenter, open-label phase 2 trial using external controls (iDReAM Study Phase 2)",
+      "bsum": "Japanese multicenter open-label Phase 2 study of oral Src/c-Abl inhibitor bosutinib (200 or 300 mg/day for 24 weeks; dual-registered under umbrella NCT04744532) in ALS patients using external historical controls (MCI186-19 placebo and JaCALS registry; Imamura et al., BMC Medicine, 2026-11-14, DOI:10.1186/s12916-026-05410-w). Lacks an internal randomized placebo arm and direct human ALS CSF PK measurement; manageable diarrhea, hepatic transaminase elevations, and rash mirrored CML labeling, leaving randomized placebo-controlled ALS efficacy strictly unproven.",
+      "bsum_src": "Published Primary Trial & Registry Record (DOI:10.1186/s12916-026-05410-w / jRCT2051220002)",
+      "st": "COMPLETED",
+      "ph": "PHASE2",
+      "enr": "26",
+      "res": "true",
+      "pcd": "2024-01-16",
+      "cd": "2024-07-31",
+      "lup": "2026-12-22",
+      "sp": "Kyoto University",
+      "eals": "NONE",
+      "role": "HISTORICAL_OR_COMPARATOR_REFERENCE",
+      "ind": "ALS_CLINICAL",
+      "cits": [
+        "DOI:10.1186/s12916-026-05410-w"
+      ],
+      "asof": "2026-12-22"
     },
     {
       "nct": "jRCT2061210031",

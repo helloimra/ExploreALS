@@ -6,20 +6,25 @@ from collections import defaultdict
 import csv
 import gzip
 from pathlib import Path
+import re
 from typing import Any
 
 from carbon_als.gtf_splice_index import (
+    SINGLE_EXON_SENTINEL_NT,
     load_gencode_comprehensive_index,
     load_gencode_gtf_index,
     min_dist_to_sorted_points,
 )
 
 __all__ = [
+    "SINGLE_EXON_SENTINEL_NT",
+    "analyze_ortholog_oligo_mismatches",
     "classify_oligo_offtarget_status",
     "classify_spliced_hit_region",
     "count_mismatch_and_wobble",
     "deduplicate_sub18_0mm_hits",
     "detect_internal_1nt_bulge",
+    "format_eej_distance",
     "load_gencode_comprehensive_index",
     "load_gencode_gtf_index",
     "load_kozareva_clip_index",
@@ -29,6 +34,22 @@ __all__ = [
     "score_kozareva_clip",
     "split_pigeonhole_3seeds",
 ]
+
+
+def format_eej_distance(dist_nt: int | None, *, layer: str = "spliced") -> str:
+    """Format an EEJ or splice-boundary distance without leaking raw 999_999 single-exon sentinels.
+
+    On `premRNA` hits, only the exact `SINGLE_EXON_SENTINEL_NT` (999_999) renders as `"NA_SINGLE_EXON"`
+    so genuine megabase neuronal introns (1.1-2.3 Mb) preserve their exact nucleotide distance.
+    """
+    if dist_nt is None:
+        return "NA_SINGLE_EXON"
+    if isinstance(dist_nt, bool):
+        raise ValueError(f"INVALID_BOOL_EEJ_DISTANCE: {dist_nt!r}")
+    d_val = int(dist_nt)
+    if str(layer or "").strip().lower() == "premrna":
+        return "NA_SINGLE_EXON" if d_val == SINGLE_EXON_SENTINEL_NT else f"{d_val}nt"
+    return "NA_SINGLE_EXON" if d_val >= 999_000 else f"{d_val}nt"
 
 
 def split_pigeonhole_3seeds(seq_dna: str) -> list[tuple[int, str]]:
@@ -279,15 +300,23 @@ def classify_oligo_offtarget_status(
     constraint_map: dict[str, dict[str, Any]] | None = None,
     is_gapmer: bool = False,
     collapse_sub18_to_4enum: bool = False,
+    premRNA_scanned: bool | None = None,
 ) -> dict[str, Any]:
-    """Unified steric-SSO and RNase H1 gapmer off-target classifier (v0.6.0).
+    """Unified steric-SSO and RNase H1 gapmer off-target classifier (v0.7.0).
 
     - Hard-fails any exact 0-mm spliced or full-length pre-mRNA hit (FAIL_EXACT_0MM_OFFTARGET),
       and any unrestricted protein-coding 18-mer 0-mm core (FAIL_SUB18_0MM_PC_CORE, or
       FAIL_EXACT_0MM_OFFTARGET when collapse_sub18_to_4enum=True).
-    - For RNase H1 gapmers (is_gapmer=True), evaluates constrained CNS genes at ANY intronic/exonic
-      distance (including <=2-mm within 1,000 nt), rather than restricting to <=50 bp splice proximity.
+    - For RNase H1 gapmers (is_gapmer=True), evaluates constrained CNS genes across all spliced
+      exons (including single-exon genes with sentinel distance 999_999) and pre-mRNA <=1,000 nt,
+      rather than restricting to <=50 bp splice proximity.
+    - Emits `caution_trigger_genes` (exact union of all non-PASS branches) and non-null
+      `scan_scope_audit` metadata so spliced-only or unannotated runs are never mistaken for full scans.
     """
+    if premRNA_scanned is False and bool(premRNA_hits):
+        raise ValueError(
+            "PREMRNA_SCAN_CONTRADICTION: premRNA_scanned=False cannot be paired with non-empty premRNA_hits"
+        )
     sp_vals = list(spliced_hits.values())
     pm_vals = list(premRNA_hits.values())
     sp_pc = [x for x in sp_vals if x.get("biotype") == "protein_coding"]
@@ -297,19 +326,19 @@ def classify_oligo_offtarget_status(
     sp_wob0 = [x for x in sp_pc if int(x.get("gu_wobble_pairs", 0)) > 0 and int(x.get("destabilizing_mismatches", 99)) == 0]
     pm_0 = [x for x in pm_vals if int(x.get("total_mismatches", 99)) == 0]
     pm_1 = [x for x in pm_vals if int(x.get("total_mismatches", 99)) == 1]
-    pm_1_ss = [x for x in pm_1 if int(x.get("dist_to_splice_boundary_bp", 999999)) <= 50]
+    pm_1_ss = [x for x in pm_1 if int(x.get("dist_to_splice_boundary_bp", SINGLE_EXON_SENTINEL_NT)) <= 50]
     pm_wob0 = [
         x for x in pm_vals
         if x.get("biotype") == "protein_coding"
         and int(x.get("gu_wobble_pairs", 0)) > 0
         and int(x.get("destabilizing_mismatches", 99)) == 0
-        and int(x.get("dist_to_splice_boundary_bp", 999999)) <= 50
+        and int(x.get("dist_to_splice_boundary_bp", SINGLE_EXON_SENTINEL_NT)) <= 50
     ]
     pm_2_ss = [
         x for x in pm_vals
         if x.get("biotype") == "protein_coding"
         and int(x.get("total_mismatches", 99)) == 2
-        and int(x.get("dist_to_splice_boundary_bp", 999999)) <= 25
+        and int(x.get("dist_to_splice_boundary_bp", SINGLE_EXON_SENTINEL_NT)) <= 25
     ]
     bg_pc = {
         k: v for k, v in (bulge_hits or {}).items()
@@ -326,6 +355,7 @@ def classify_oligo_offtarget_status(
     cns_expr = cns_expr_map or {}
     c_map = constraint_map or {}
     flagged: list[str] = []
+    flagged_syms: set[str] = set()
     for layer, items in (
         ("spliced", sp_0 + sp_1 + sp_wob0 + (sp_2_pc if is_gapmer else [])),
         ("premRNA", pm_0 + pm_1 + pm_wob0 + pm_2_eval),
@@ -344,12 +374,14 @@ def classify_oligo_offtarget_status(
                 mm_v <= 1
                 or int(x.get("destabilizing_mismatches", 0)) == 0
                 or layer in ("bulge_1nt", "sub18_core")
-                or (is_gapmer and mm_v == 2 and d_v <= 1000)
+                or (is_gapmer and mm_v == 2 and (layer == "spliced" or d_v <= 1000))
             )
             if act and x.get("biotype") == "protein_coding" and float(est.get("max_cns_ctrl_log2cpm", 0.0) or 0.0) >= 1.0 and is_c and mm_qual:
                 pli_s = f"{float(pli):.2f}" if pli is not None else "none"
                 loe_s = f"{float(loeuf):.3f}" if loeuf is not None else "none"
-                flagged.append(f"{gsym}({layer}:{mm_v}mm,d={d_v}nt,pLI={pli_s},LOEUF={loe_s})")
+                d_str = format_eej_distance(d_v, layer=layer)
+                flagged.append(f"{gsym}({layer}:{mm_v}mm,d={d_str},pLI={pli_s},LOEUF={loe_s})")
+                flagged_syms.add(gsym)
     flagged = sorted(set(flagged))
 
     if sp_0 or pm_0:
@@ -363,9 +395,44 @@ def classify_oligo_offtarget_status(
     else:
         status = "PASS_CLEAN_GE2MM"
 
+    trigger_syms: set[str] = set(flagged_syms)
+    for grp in (
+        sp_0,
+        pm_0,
+        unres_s18_pc,
+        sp_1,
+        pm_1_ss,
+        sp_wob0,
+        pm_wob0,
+        pm_2_ss,
+        list(bg_pc.values()),
+        list(s18_pc.values()),
+        unres_s18,
+    ):
+        for rec in grp:
+            sym_t = str(rec.get("gene_symbol") or "").strip() or "UNKNOWN"
+            trigger_syms.add(sym_t)
+
+    if premRNA_scanned is True:
+        pm_scan_status = "SCANNED_DECLARED"
+    elif premRNA_scanned is False:
+        pm_scan_status = "NOT_SCANNED"
+    elif premRNA_hits:
+        pm_scan_status = "INFERRED_FROM_HITS"
+    else:
+        pm_scan_status = "UNDECLARED_EMPTY"
+
     return {
         "offtarget_safety_status": status,
         "flagged_constrained_neuronal_hits": flagged,
+        "caution_trigger_genes": sorted(trigger_syms),
+        "scan_scope_audit": {
+            "premRNA_scan_status": pm_scan_status,
+            "premRNA_scanned_explicit": premRNA_scanned is not None,
+            "cns_expr_map_provided": bool(cns_expr_map),
+            "constraint_map_provided": bool(constraint_map),
+            "cns_constraint_filter_enabled": bool(cns_expr_map) and bool(constraint_map),
+        },
         "spliced_0mm": len(sp_0),
         "spliced_1mm": len(sp_1),
         "spliced_2mm_pc": len(sp_2_pc),
@@ -380,6 +447,180 @@ def classify_oligo_offtarget_status(
         "unrestricted_sub18_0mm_count": len(unres_s18),
         "unrestricted_sub18_0mm_pc_count": len(unres_s18_pc),
     }
+
+
+def analyze_ortholog_oligo_mismatches(
+    query_sense_dna: str,
+    ortholog_sense_dna: str,
+    *,
+    intended_modality: str = "STERIC_SSO",
+    wing_len: int = 5,
+) -> dict[str, Any]:
+    """Coordinate/biophysics-only cross-species ortholog alignment for oligo/NHP translational gating.
+
+    Never emits any >=15-nt raw nucleotide sequence literal (enforcing CarbonALS biosecurity invariants).
+    Delegates G:U/U:G wobble vs destabilizing mismatch counting to `count_mismatch_and_wobble`, flags
+    ortholog assembly gaps (`N`) as `UNRESOLVED_ASSEMBLY_GAP`, classifies mismatch positions by modality
+    (`STERIC_SSO`, `RNASE_H1_GAPMER`, `AAV_U7_SNRNA`), and checks 1-nt internal indel bulges via
+    `detect_internal_1nt_bulge` whenever `min_mismatches >= 2`.
+    """
+    mod = str(intended_modality or "").strip().upper()
+    if mod not in ("STERIC_SSO", "RNASE_H1_GAPMER", "AAV_U7_SNRNA"):
+        raise ValueError(
+            f"INVALID_INTENDED_MODALITY: expected STERIC_SSO, RNASE_H1_GAPMER, or AAV_U7_SNRNA, got {intended_modality!r}"
+        )
+    q = str(query_sense_dna or "").strip().upper().replace("U", "T")
+    o = str(ortholog_sense_dna or "").strip().upper().replace("U", "T")
+    if not re.fullmatch(r"[ACGT]{15,}", q):
+        raise ValueError(f"INVALID_QUERY_SENSE_DNA: expected >=15 unambiguous [ACGTU] bases (got len={len(q)})")
+    if not re.fullmatch(r"[ACGTN]+", o) or len(o) < len(q):
+        raise ValueError(f"INVALID_ORTHOLOG_SENSE_DNA: expected [ACGTUN]+ with len >= {len(q)} (got len={len(o)})")
+    q_len = len(q)
+    if mod == "RNASE_H1_GAPMER":
+        if isinstance(wing_len, bool) or int(wing_len) < 1 or 2 * int(wing_len) >= q_len:
+            raise ValueError(f"INVALID_GAPMER_WING_LEN: wing_len={wing_len!r} incompatible with query_len={q_len}")
+        w_len = int(wing_len)
+    else:
+        w_len = 0
+
+    def _pos_class(idx0: int) -> tuple[str, bool]:
+        if mod == "RNASE_H1_GAPMER":
+            if idx0 < w_len:
+                return "5P_WING", False
+            if idx0 >= q_len - w_len:
+                return "3P_WING", False
+            return "CENTRAL_GAP", True
+        if mod == "AAV_U7_SNRNA":
+            edge = max(3, q_len // 6)
+            return ("TERMINAL_EDGE", False) if (idx0 < edge or idx0 >= q_len - edge) else ("INTERNAL_CORE", True)
+        return ("TERMINAL_1_3", False) if (idx0 < 3 or idx0 >= q_len - 3) else ("INTERNAL_CORE", True)
+
+    best_score: tuple[int, int, int, int] | None = None
+    best_off = 0
+    best_stats: dict[str, Any] = {}
+    n_tied = 0
+    strict_min_mm = q_len + 1
+
+    for off in range(len(o) - q_len + 1):
+        sub = o[off : off + q_len]
+        q_unamb_chars: list[str] = []
+        s_unamb_chars: list[str] = []
+        n_ambig = 0
+        for qb, sb in zip(q, sub, strict=True):
+            if sb == "N":
+                n_ambig += 1
+            else:
+                q_unamb_chars.append(qb)
+                s_unamb_chars.append(sb)
+        nm_unamb, ngu, nd_unamb = count_mismatch_and_wobble("".join(q_unamb_chars), "".join(s_unamb_chars))
+        tot_mm = nm_unamb + n_ambig
+        destab_mm = nd_unamb + n_ambig
+        if tot_mm < strict_min_mm:
+            strict_min_mm = tot_mm
+
+        details: list[dict[str, Any]] = []
+        n_int_destab = 0
+        n_term_destab = 0
+        n_wing_mm = 0
+        n_gap_mm = 0
+        for i, (qb, sb) in enumerate(zip(q, sub, strict=True)):
+            if qb == sb:
+                continue
+            p_cls, is_int = _pos_class(i)
+            if sb == "N":
+                p_type = "ASSEMBLY_GAP_N"
+                is_destab = True
+            elif (qb == "C" and sb == "T") or (qb == "A" and sb == "G"):
+                p_type = "GU_WOBBLE"
+                is_destab = False
+            else:
+                p_type = "DESTABILIZING_MM"
+                is_destab = True
+            if is_destab:
+                if is_int:
+                    n_int_destab += 1
+                else:
+                    n_term_destab += 1
+            if mod == "RNASE_H1_GAPMER":
+                if p_cls == "CENTRAL_GAP":
+                    n_gap_mm += 1
+                else:
+                    n_wing_mm += 1
+            details.append({
+                "pos_1based": i + 1,
+                "query_base": qb,
+                "ortholog_base": sb,
+                "pair_type": p_type,
+                "position_class": p_cls,
+            })
+
+        sc_key = (destab_mm, tot_mm, n_int_destab, n_ambig)
+        if best_score is None or sc_key < best_score:
+            best_score = sc_key
+            best_off = off
+            n_tied = 1
+            best_stats = {
+                "total_mismatches": tot_mm,
+                "gu_wobble_pairs": ngu,
+                "destabilizing_mismatches": destab_mm,
+                "n_ambiguous_n_bases": n_ambig,
+                "n_internal_destabilizing": n_int_destab,
+                "n_terminal_destabilizing": n_term_destab,
+                "n_gap_mismatches": n_gap_mm if mod == "RNASE_H1_GAPMER" else 0,
+                "n_wing_mismatches": n_wing_mm if mod == "RNASE_H1_GAPMER" else 0,
+                "mismatch_details": details,
+            }
+        elif sc_key == best_score:
+            n_tied += 1
+
+    has_bulge = False
+    bulge_type: str | None = None
+    bulge_off: int | None = None
+    if strict_min_mm >= 2:
+        for s0 in range(len(o)):
+            bres = detect_internal_1nt_bulge(q, o, s0)
+            if bres is not None:
+                has_bulge = True
+                bulge_type = bres[0]
+                bulge_off = s0
+                break
+
+    if best_stats["n_ambiguous_n_bases"] > 0:
+        cs_status = "UNRESOLVED_ASSEMBLY_GAP"
+    elif best_stats["total_mismatches"] == 0:
+        cs_status = "EXACT_0MM_CONSERVED"
+    elif best_stats["destabilizing_mismatches"] == 0:
+        cs_status = "WOBBLE_ONLY_CONSERVED"
+    elif best_stats["destabilizing_mismatches"] == 1:
+        cs_status = "SINGLE_DESTABILIZING_MM"
+    elif has_bulge:
+        cs_status = "CONSERVED_1NT_BULGE_MATCH"
+    else:
+        cs_status = "DIVERGENT_GE2_DESTABILIZING_MM"
+
+    out_ortho: dict[str, Any] = {
+        "intended_modality": mod,
+        "query_len_nt": q_len,
+        "ortholog_len_nt": len(o),
+        "best_offset_0b": best_off,
+        "n_tied_best_sites": n_tied,
+        "min_mismatches": strict_min_mm,
+        "total_mismatches": best_stats["total_mismatches"],
+        "gu_wobble_pairs": best_stats["gu_wobble_pairs"],
+        "destabilizing_mismatches": best_stats["destabilizing_mismatches"],
+        "n_ambiguous_n_bases": best_stats["n_ambiguous_n_bases"],
+        "n_internal_destabilizing": best_stats["n_internal_destabilizing"],
+        "n_terminal_destabilizing": best_stats["n_terminal_destabilizing"],
+        "has_1nt_indel_bulge_match": has_bulge,
+        "bulge_match_type": bulge_type,
+        "bulge_match_offset_0b": bulge_off,
+        "cross_species_status": cs_status,
+        "mismatch_details": best_stats["mismatch_details"],
+    }
+    if mod == "RNASE_H1_GAPMER":
+        out_ortho["n_gap_mismatches"] = best_stats["n_gap_mismatches"]
+        out_ortho["n_wing_mismatches"] = best_stats["n_wing_mismatches"]
+    return out_ortho
 
 
 def load_kozareva_clip_index(clip_path: str | Path) -> dict[tuple[str, str], dict[str, Any]]:

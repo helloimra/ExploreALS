@@ -87,8 +87,20 @@ LF_REQUIRED_WORK_RE = re.compile(
     r"^work/[^/]+/scripts/.*\.py$|^work/phase(?:3a_execution_safety|3b_denovo_discovery|4_final_synthesis)/outputs/run_p(?:3a_003|3b_003|4_0(?:01|0[6-9]|[1-9]\d))_.*\.json$"
 )
 FORBIDDEN_WORK_BIN_EXTS = frozenset({".xlsx", ".xls", ".docx", ".pptx", ".pdf", ".npz", ".h5ad", ".xml", ".parquet", ".feather"})
-EXPLORATORY_WORK_DIR_RE = re.compile(r"^work/(?:phase(?:[5-9]|\d{2,})[a-z0-9_]*_|\.private_cc_by_nc_cache/|campaign_stop_als/)")
+CANONICAL_PUBLIC_WORK_DIRS = frozenset({
+    "phase1_batches",
+    "phase2",
+    "phase3a_execution_safety",
+    "phase3b_denovo_discovery",
+    "phase4_final_synthesis",
+})
 MAX_PUBLIC_FILE_BYTES = 10_000_000
+
+
+def _is_noncanonical_work_path(rel: str) -> bool:
+    """Return True if a public-repo relative path under work/ falls outside CANONICAL_PUBLIC_WORK_DIRS."""
+    parts = Path(rel).parts
+    return len(parts) >= 2 and parts[0] == "work" and parts[1] not in CANONICAL_PUBLIC_WORK_DIRS
 
 
 def _is_af_kinome_exempt(inner_label: str) -> bool:
@@ -186,8 +198,8 @@ def audit_directory(target_dir: Path) -> list[str]:
         ) or name_low in nc_leaves:
             errors.append(f"[NONCOMMERCIAL_THIRD_PARTY_EXPORT] {rel}: non-commercial or unspecified-license third-party raw file must not be redistributed in public repo")
             continue
-        if EXPLORATORY_WORK_DIR_RE.match(rel):
-            errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: exploratory phase5+ workspace must not be exported to public repo")
+        if _is_noncanonical_work_path(rel):
+            errors.append(f"[EXPLORATORY_WORK_LEAK] {rel}: non-canonical work/ directory outside CANONICAL_PUBLIC_WORK_DIRS must not be exported to public repo")
             continue
         if rel.startswith(FORBIDDEN_LOCAL_TEST_PREFIXES):
             errors.append(f"[FORBIDDEN_LOCAL_TEST_EXPORT] {rel}: workspace/integration test directory must not be exported to public repo")
@@ -256,8 +268,10 @@ def _run_selftest() -> None:
     assert not FORBIDDEN_NONCOMM_PATH_RE.search("work/phase4_final_synthesis/outputs/run_p4_050_v2192_bucket1b_noncommercial_eval.json"), "Must allow derived summary JSON"
     assert not FORBIDDEN_AF3_PATH_RE.search("work/phase4_final_synthesis/cache/nov2026_retrospective/pdb_00004kc3.cif"), "Must allow CC0 RCSB PDB .cif"
     assert _should_scan_archive_member("cache/site_Q9UHD2.json.gz"), "Must scan .json.gz archive members"
-    assert EXPLORATORY_WORK_DIR_RE.match("work/.private_cc_by_nc_cache/site.json"), "Must block private CC BY-NC cache"
-    assert EXPLORATORY_WORK_DIR_RE.match("work/phase20a_exploratory/cache/x.json"), "Must block letter-suffixed phase5+ dirs"
+    assert _is_noncanonical_work_path("work/.private_cc_by_nc_cache/site.json"), "Must block private CC BY-NC cache"
+    assert _is_noncanonical_work_path("work/phase20a_exploratory/cache/x.json"), "Must block non-canonical phase5+ dirs"
+    assert _is_noncanonical_work_path("work/private_scratch/notes.md"), "Must block arbitrary private work/ dirs"
+    assert not _is_noncanonical_work_path("work/phase4_final_synthesis/outputs/run_p4_001_unified_portfolio.json"), "Must allow canonical work/ dir"
     clean: list[str] = []
     _scan_text_blob("selftest_protein_ok", "Hepatic:\\n\\n* MAGAGAGAGAGAGAGAGAGA protein", clean)
     _scan_text_blob("src/carbon_als/public_apis.py", 'ALPHAFOLD_KINOME_LICENSE_TAG = "CC BY-NC 4.0"', clean)

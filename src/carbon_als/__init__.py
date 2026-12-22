@@ -21,6 +21,7 @@ __all__ = [
     "release_guards",
     "skill_cli",
     "splice_design",
+    "stats_utils",
 ]
 
 

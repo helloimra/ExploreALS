@@ -10,11 +10,16 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Mapping, Sequence
 
 
 def repo_root_from_here() -> Path:
@@ -36,6 +41,130 @@ def _http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int
     req = urllib.request.Request(url, headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+_PREPRINT_DOI_RE = re.compile(
+    r"^10\.(?:1101/(?:(?:19|20)\d{2}\.\d{2}\.\d{2}\.\d+|\d{5,8})(?:v\d+)?$|64898/|21203/rs\.3|31219/|26434/|31234/)",
+    re.IGNORECASE,
+)
+
+_PREPRINT_SERVER_CANON: tuple[tuple[str, str], ...] = (
+    ("medrxiv", "medRxiv"),
+    ("biorxiv", "bioRxiv"),
+    ("research square", "Research Square"),
+    ("researchsquare", "Research Square"),
+    ("chemrxiv", "ChemRxiv"),
+    ("psyarxiv", "PsyArXiv"),
+    ("osf preprints", "OSF Preprints"),
+    ("osf.io", "OSF Preprints"),
+    ("arxiv", "arXiv"),
+    ("preprints.org", "Preprints.org"),
+    ("ssrn", "SSRN"),
+)
+
+
+def resolve_preprint_server(
+    crossref_msg: Mapping[str, Any] | None = None,
+    *,
+    doi: str | None = None,
+    biorxiv_collection: Sequence[Mapping[str, Any]] | None = None,
+) -> str | None:
+    """Resolve canonical preprint server from Crossref `institution`/URLs, bioRxiv/medRxiv collection, and DOI prefix.
+
+    Never guesses bioRxiv vs. medRxiv from shared CSHL/openRxiv prefixes (`10.1101/`, `10.64898/`) or `group-title`
+    (which is a subject category like 'Neurology'), and returns `None` for non-preprint peer-reviewed journal articles.
+    """
+    cr = crossref_msg or {}
+
+    def _match_token(raw: str | None) -> str | None:
+        low = str(raw or "").strip().lower()
+        if not low:
+            return None
+        for tok, canon in _PREPRINT_SERVER_CANON:
+            if tok in low:
+                return canon
+        return None
+
+    # 1. Crossref `institution` (may be a list[dict] or a single dict)
+    inst_raw = cr.get("institution")
+    inst_items = inst_raw if isinstance(inst_raw, list) else ([inst_raw] if isinstance(inst_raw, dict) else [])
+    for it in inst_items:
+        if isinstance(it, dict):
+            hit = _match_token(it.get("name"))
+            if hit:
+                return hit
+
+    # 2. bioRxiv/medRxiv API collection metadata
+    coll = [x for x in (biorxiv_collection or []) if isinstance(x, Mapping)]
+    if coll:
+        hit = _match_token(coll[-1].get("server"))
+        if hit:
+            return hit
+
+    # 3. Crossref URLs (`resource.primary.URL`, `URL`, `link[*].URL`)
+    url_candidates: list[str] = []
+    res_p = (cr.get("resource") or {}).get("primary") if isinstance(cr.get("resource"), Mapping) else None
+    if isinstance(res_p, Mapping) and res_p.get("URL"):
+        url_candidates.append(str(res_p["URL"]))
+    if cr.get("URL"):
+        url_candidates.append(str(cr["URL"]))
+    for lk in cr.get("link") or []:
+        if isinstance(lk, Mapping) and lk.get("URL"):
+            url_candidates.append(str(lk["URL"]))
+    for u in url_candidates:
+        hit = _match_token(u)
+        if hit:
+            return hit
+
+    # 4. Unambiguous non-CSHL preprint DOI prefixes
+    norm = normalize_doi(doi or (cr.get("DOI") if isinstance(cr, Mapping) else None)).lower()
+    if norm.startswith("10.21203/rs.3"):
+        return "Research Square"
+    if norm.startswith("10.26434/"):
+        return "ChemRxiv"
+    if norm.startswith("10.31234/"):
+        return "PsyArXiv"
+    if norm.startswith("10.31219/"):
+        return "OSF Preprints"
+    if norm.startswith("10.48550/"):
+        return "arXiv"
+
+    # 5. Crossref container-title / publisher if explicitly naming a single server (skip ambiguous CSHL)
+    for raw_c in ((cr.get("container-title") or [""])[0], cr.get("publisher")):
+        hit = _match_token(raw_c)
+        if hit:
+            return hit
+
+    is_pp = is_preprint_doi(norm) or str(cr.get("type") or "").strip().lower() == "posted-content"
+    return "Preprint" if is_pp else None
+
+
+def normalize_doi(doi: str | None) -> str:
+    """Normalize a DOI string by stripping whitespace and URL or `doi:` prefixes."""
+    s = str(doi or "").strip()
+    s = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", s, flags=re.IGNORECASE).strip()
+    return s
+
+
+def is_preprint_doi(doi: str | None) -> bool:
+    """Return True iff `doi` matches a preprint server pattern (sparing CSHL Press journals & ISBN books)."""
+    norm = normalize_doi(doi)
+    return bool(norm and _PREPRINT_DOI_RE.match(norm))
+
+
+def is_preprint_record(rec: Mapping[str, Any]) -> bool:
+    """Recompute preprint status cleanly from DOI, pub_types, Crossref type, and journal without stale-flag ORs."""
+    if is_preprint_doi(rec.get("doi")):
+        return True
+    pts = rec.get("pub_types") or rec.get("publication_types") or []
+    if any(str(t).strip().lower() == "preprint" for t in pts):
+        return True
+    if str(rec.get("crossref_type") or rec.get("type") or "").strip().lower() == "posted-content":
+        return True
+    j_low = str(rec.get("journal") or "").strip().lower()
+    if any(tok in j_low for tok in ("biorxiv", "medrxiv", "research square", "preprint")):
+        return True
+    return False
 
 
 def load_or_check_snapshot(
@@ -244,6 +373,16 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
             for o in (om_mod.get("outcomeMeasures") or [])
             if isinstance(o, dict) and _clean_api_text(o.get("title"))
         ]
+        outcome_measures = [
+            {
+                "type": _clean_api_text(o.get("type")) or None,
+                "title": _clean_api_text(o.get("title")),
+                "description": _clean_api_text(o.get("description")) or None,
+                "time_frame": _clean_api_text(o.get("timeFrame")) or None,
+            }
+            for o in (om_mod.get("outcomeMeasures") or [])
+            if isinstance(o, dict) and _clean_api_text(o.get("title"))
+        ]
         ae_groups = [
             {
                 "title": _clean_api_text(g.get("title")),
@@ -274,6 +413,7 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         results_highlights = {
             "n_outcome_measures": len(om_titles),
             "outcome_measure_titles": om_titles,
+            "outcome_measures": outcome_measures,
             "ae_event_groups": ae_groups,
             "total_serious_affected": tot_s_aff,
             "total_serious_at_risk": tot_s_risk,
@@ -306,6 +446,16 @@ def normalize_ctgov_study(raw_study: dict[str, Any], *, nct_id: str | None = Non
         "completion_date_type": (st.get("completionDateStruct") or {}).get("type"),
         "last_update_post_date": (st.get("lastUpdatePostDateStruct") or {}).get("date"),
         "interventions": [_clean_api_text(iv.get("name")) for iv in (arms_m.get("interventions") or []) if iv.get("name")],
+        "intervention_details": [
+            {
+                "name": _clean_api_text(iv.get("name")),
+                "type": _clean_api_text(iv.get("type")) or None,
+                "description": _clean_api_text(iv.get("description")) or None,
+            }
+            for iv in (arms_m.get("interventions") or [])
+            if isinstance(iv, dict) and _clean_api_text(iv.get("name"))
+        ],
+        "intervention_count": len([iv for iv in (arms_m.get("interventions") or []) if isinstance(iv, dict) and _clean_api_text(iv.get("name"))]),
         "arm_groups": [
             {
                 "label": _clean_api_text(ag.get("label")),
@@ -664,14 +814,18 @@ def resolve_live_citations(
         pubdate = " ".join(x for x in (y, m, d) if x)
         pubtypes = [pt.text.strip() for pt in art.findall(".//PublicationTypeList/PublicationType") if pt.text]
         retraction_in = [
-            (cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()
+            val
             for cc in art.findall(".//CommentsCorrectionsList/CommentsCorrections")
             if cc.attrib.get("RefType") in ("RetractionIn", "PartialRetractionIn")
+            for val in [(cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()]
+            if val
         ]
         erratum_in = [
-            (cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()
+            val
             for cc in art.findall(".//CommentsCorrectionsList/CommentsCorrections")
             if cc.attrib.get("RefType") == "ErratumIn"
+            for val in [(cc.findtext("PMID") or cc.findtext("RefSource") or "").strip()]
+            if val
         ]
         art_ids = extract_pubmed_article_ids(art)
         is_preprint = any(pt.lower() == "preprint" for pt in pubtypes) or "biorxiv" in journal.lower() or "medrxiv" in journal.lower()
@@ -699,8 +853,15 @@ def resolve_live_citations(
                 out_rec["peer_reviewed_journal_doi"] = (
                     (p_list[0] or {}).get("id") if isinstance(p_list, list) and p_list else None
                 )
+                srv_p = resolve_preprint_server(cr, doi=out_rec["doi"])
+                if srv_p:
+                    out_rec["preprint_server"] = srv_p
             except Exception:
                 out_rec["peer_reviewed_journal_doi"] = None
+                if "medrxiv" in journal.lower():
+                    out_rec["preprint_server"] = "medRxiv"
+                elif "biorxiv" in journal.lower():
+                    out_rec["preprint_server"] = "bioRxiv"
         return out_rec
 
     def _fetch_zenodo(rid: str) -> dict[str, Any]:
@@ -746,13 +907,24 @@ def resolve_live_citations(
 
     def _fetch_doi_crossref(doi: str) -> dict[str, Any]:
         cr = _get_json(f"https://api.crossref.org/works/{urllib.parse.quote(doi)}").get("message") or {}
+        is_pp = is_preprint_doi(doi) or str(cr.get("type") or "").lower() == "posted-content"
+        pre_srv = resolve_preprint_server(cr, doi=doi) if is_pp else None
         bx_coll: list[dict[str, Any]] = []
-        if doi.startswith(("10.1101/", "10.64898/")):
-            try:
-                bx_js = _get_json(f"https://api.biorxiv.org/details/biorxiv/{urllib.parse.quote(doi)}")
-                bx_coll = bx_js.get("collection") or []
-            except Exception:
-                bx_coll = []
+        if is_preprint_doi(doi) and normalize_doi(doi).lower().startswith(("10.1101/", "10.64898/")):
+            probe_order = ("medrxiv", "biorxiv") if pre_srv == "medRxiv" else ("biorxiv", "medrxiv")
+            for srv_slug in probe_order:
+                try:
+                    bx_js = _get_json(f"https://api.biorxiv.org/details/{srv_slug}/{urllib.parse.quote(doi)}")
+                    cand_coll = bx_js.get("collection") or []
+                    if cand_coll:
+                        bx_coll = cand_coll
+                        if not pre_srv or pre_srv == "Preprint":
+                            pre_srv = "medRxiv" if srv_slug == "medrxiv" else "bioRxiv"
+                        break
+                except Exception:
+                    continue
+        if is_pp:
+            pre_srv = resolve_preprint_server(cr, doi=doi, biorxiv_collection=bx_coll) or pre_srv or "Preprint"
         canon = resolve_preprint_canonical_author(crossref_msg=cr, biorxiv_collection=bx_coll)
         title = (cr.get("title") or [""])[0] or (bx_coll[-1].get("title") if bx_coll else "")
         date_parts = (cr.get("posted") or cr.get("published") or cr.get("created") or {}).get("date-parts", [[None]])[0]
@@ -760,12 +932,10 @@ def resolve_live_citations(
         pubdate = canon.get("latest_date") or cr_date
         year = (pubdate or "")[:4]
         peer_doi = canon.get("peer_reviewed_journal_doi") or None
-        is_pp = doi.startswith(("10.1101/", "10.64898/")) or str(cr.get("type") or "").lower() == "posted-content"
-        journal_val = (
-            "bioRxiv (preprint)"
-            if is_pp
-            else str(((cr.get("container-title") or [""])[0]) or cr.get("publisher") or "Crossref")
-        )
+        if is_pp:
+            journal_val = f"{pre_srv} (preprint)" if (pre_srv and pre_srv != "Preprint") else "Preprint"
+        else:
+            journal_val = str(((cr.get("container-title") or [""])[0]) or cr.get("publisher") or "Crossref")
         first_author = str(canon.get("first_author") or "").strip()
         author_source = canon.get("author_source")
         if not first_author and not is_pp and not (cr.get("author") or []):
@@ -780,6 +950,11 @@ def resolve_live_citations(
             if not first_author and str(title).strip() and journal_val.strip() and journal_val.strip() != "Crossref":
                 first_author = f"{journal_val.strip()} (Supplement)"
                 author_source = "crossref_container_no_author"
+        src_api = (
+            f"Crossref_{pre_srv.replace(' ', '')}_REST"
+            if (is_pp and pre_srv and pre_srv != "Preprint")
+            else ("Crossref_Preprint_REST" if is_pp else "Crossref_REST_API")
+        )
         return {
             "doi": doi,
             "title": require_hit(str(title).strip(), f"doi_title_{doi}"),
@@ -790,9 +965,10 @@ def resolve_live_citations(
             "pubdate": require_hit(pubdate, f"doi_pubdate_{doi}"),
             "v1_date": canon.get("v1_date") if is_pp else None,
             "preprint_version": canon.get("preprint_version") if is_pp else None,
+            "preprint_server": pre_srv if is_pp else None,
             "peer_reviewed_journal_doi": peer_doi,
             "is_preprint": bool(is_pp and not peer_doi),
-            "source_api": "Crossref_bioRxiv_REST" if is_pp else "Crossref_REST_API",
+            "source_api": src_api,
         }
 
     cache_fp = Path(cache_path) if cache_path is not None else None
@@ -812,11 +988,13 @@ def resolve_live_citations(
     out: dict[str, dict[str, Any]] = {}
     for key in keys:
         rec_c = cache.get(key)
+        is_pp_doi_key = key.startswith("DOI:") and is_preprint_doi(key.split(":", 1)[1])
         cache_ok = (
             isinstance(rec_c, dict)
             and bool(rec_c.get("title"))
             and bool(rec_c.get("pubdate"))
             and (not key.startswith("PMID:") or "has_retraction_notice" in rec_c)
+            and (not is_pp_doi_key or bool(rec_c.get("preprint_server")))
         )
         if cache_ok:
             cleaned_c = _clean_rec(rec_c)
@@ -948,7 +1126,7 @@ def upsert_verified_citations_lock(
             if doi_val.lower() not in existing_doi_lower:
                 added_dois.append(doi_val)
                 existing_doi_lower[doi_val.lower()] = doi_val
-            dois_map[doi_val] = {
+            doi_lock_entry: dict[str, Any] = {
                 "doi": doi_val,
                 "title": str(rec.get("title") or "").strip(),
                 "first_author": str(rec.get("first_author") or "").strip(),
@@ -957,6 +1135,9 @@ def upsert_verified_citations_lock(
                 "pubdate": pubdate,
                 "verified_via": verified_via,
             }
+            if rec.get("preprint_server"):
+                doi_lock_entry["preprint_server"] = str(rec["preprint_server"]).strip()
+            dois_map[doi_val] = doi_lock_entry
 
     lock_obj["pmids"] = dict(sorted(pmids_map.items()))
     lock_obj["dois"] = dict(sorted(dois_map.items()))
@@ -1434,6 +1615,12 @@ def parse_pubmed_efetch_xml(
                 c_src = str(cc.findtext("RefSource") or "").strip()
                 if c_pmid or c_src:
                     corrections_noted.append({"pmid": c_pmid, "ref_type": rt, "source": c_src})
+        is_editorial_or_erratum = any(
+            any(tok in pt.lower() for tok in ("published erratum", "erratum", "editorial"))
+            for pt in pub_types
+        )
+        if not first_author and is_editorial_or_erratum:
+            first_author = f"{journal} Editorial" if journal else "Published Erratum"
         via_tag = f"{verified_via}_backfill" if pmid in bf_set else verified_via
         rec: dict[str, Any] = {
             "pmid": pmid,
@@ -1475,6 +1662,8 @@ ENA_RNASEQ_DEFAULT_FIELDS: tuple[str, ...] = (
     "run_accession",
     "experiment_title",
     "library_name",
+    "scientific_name",
+    "tax_id",
     "library_strategy",
     "library_source",
     "library_selection",
@@ -1610,16 +1799,18 @@ def pick_ena_fastq_url(
     library_layout: str = "PAIRED",
     *,
     read_mate: int = 1,
+    select_largest_mate: bool = False,
     fastq_bytes: str | None = None,
     raise_on_missing: bool = False,
 ) -> dict[str, Any]:
     """Select an HTTPS FASTQ URL from ENA's semicolon-delimited `fastq_ftp` field safely.
 
     Avoids the ENA 3-file PAIRED orphan-singleton trap (`orphan.fastq.gz;..._1.fastq.gz;..._2.fastq.gz`),
-    supports `read_mate=2` for 10x/Drop-seq cDNA reads, never emits `ftp://`, and never crashes on empty FTPs.
+    supports `read_mate in (1, 2, 3)` and `select_largest_mate=True` for 10x/Visium 2- or 3-file cDNA
+    uploads (`I1/R1/R2`), never emits `ftp://`, and never crashes on empty FTPs.
     """
-    if read_mate not in (1, 2):
-        raise ValueError(f"read_mate must be 1 or 2, got {read_mate}")
+    if read_mate not in (1, 2, 3):
+        raise ValueError(f"read_mate must be 1, 2, or 3, got {read_mate}")
     raw_ftps = [u.strip() for u in str(fastq_ftp or "").split(";") if u.strip()]
     raw_bytes: list[int | None] = []
     if fastq_bytes is not None:
@@ -1648,6 +1839,27 @@ def pick_ena_fastq_url(
             "status": "MISSING_FASTQ_FTP",
             "mate_selected": None,
             "n_files_in_record": 0,
+        }
+
+    if select_largest_mate and any(b is not None for b in raw_bytes):
+        best_idx = 0
+        best_key: tuple[int, int] = (-1, -1)
+        for idx, (u, bval) in enumerate(zip(raw_ftps, raw_bytes)):
+            m_mate = re.search(r"_([123])\.fastq\.gz$", u)
+            m_num = int(m_mate.group(1)) if m_mate else 0
+            key = (bval if bval is not None else -1, m_num)
+            if key > best_key:
+                best_key = key
+                best_idx = idx
+        chosen_u = raw_ftps[best_idx]
+        m_chosen = re.search(r"_([123])\.fastq\.gz$", chosen_u)
+        mate_sel = int(m_chosen.group(1)) if m_chosen else 1
+        return {
+            "url": _to_https(chosen_u),
+            "bytes": raw_bytes[best_idx],
+            "status": f"MATCHED_LARGEST_MATE_R{mate_sel}" if m_chosen else "MATCHED_LARGEST_MATE",
+            "mate_selected": mate_sel,
+            "n_files_in_record": len(raw_ftps),
         }
 
     layout_up = str(library_layout or "").strip().upper()
@@ -1694,3 +1906,896 @@ def pick_ena_fastq_url(
         "mate_selected": 1,
         "n_files_in_record": len(raw_ftps),
     }
+
+
+def _verify_fastq_gz_integrity(path: Path, *, require_eof: bool = False) -> tuple[bool, str]:
+    """Verify gzip magic bytes, non-empty decompressed FASTQ `@` header, and optional clean multi-member EOF."""
+    if not path.is_file() or path.stat().st_size < 18:
+        return False, "FILE_MISSING_OR_TOO_SMALL"
+    with path.open("rb") as fh:
+        head = fh.read(2)
+        if head != b"\x1f\x8b":
+            return False, f"BAD_GZIP_MAGIC:{head!r}"
+        fh.seek(0)
+        dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        saw_header = False
+        first_byte: bytes | None = None
+        last_member_eof = False
+        while True:
+            chunk = fh.read(262144)
+            if not chunk:
+                break
+            pending = chunk
+            while pending:
+                last_member_eof = False
+                try:
+                    out = dec.decompress(pending)
+                except zlib.error as exc:
+                    if not require_eof and saw_header:
+                        return True, "OK_TRUNCATED_SLICE"
+                    return False, f"ZLIB_ERROR:{exc}"
+                if out and first_byte is None:
+                    stripped = out.lstrip(b"\r\n")
+                    if stripped:
+                        first_byte = stripped[:1]
+                        if first_byte != b"@":
+                            return False, f"NOT_FASTQ_HEADER:{first_byte!r}"
+                        saw_header = True
+                        if not require_eof:
+                            return True, "OK_SLICE_HEADER"
+                if dec.eof:
+                    last_member_eof = True
+                    tail = dec.unused_data
+                    dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                    pending = tail
+                else:
+                    pending = b""
+        if not saw_header:
+            return False, "EMPTY_DECOMPRESSED_STREAM"
+        if require_eof and not last_member_eof:
+            return False, "GZIP_PREMATURE_EOF"
+    return True, "OK_FULL_EOF"
+
+
+def _default_open_range_stream(
+    url: str,
+    start: int,
+    end: int | None,
+    timeout: int,
+    extra_headers: Mapping[str, str] | None = None,
+) -> tuple[int, dict[str, str], Any | None]:
+    hdrs = {
+        "User-Agent": "ExploreALS-Reproducibility/1.2",
+        "Accept-Encoding": "identity",
+        "Range": f"bytes={start}-{end}" if end is not None else f"bytes={start}-",
+    }
+    if extra_headers:
+        hdrs.update(extra_headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    try:
+        resp = urllib.request.urlopen(req, timeout=timeout)
+        status = int(getattr(resp, "status", 200))
+        resp_hdrs = {k.lower(): v for k, v in resp.headers.items()}
+        return status, resp_hdrs, resp
+    except urllib.error.HTTPError as err:
+        resp_hdrs = {k.lower(): v for k, v in (err.headers.items() if err.headers else ())}
+        if int(err.code) in (404, 416):
+            return int(err.code), resp_hdrs, None
+        raise
+
+
+def _default_fetch_range(
+    url: str,
+    start: int,
+    end: int | None,
+    timeout: int,
+    extra_headers: Mapping[str, str] | None = None,
+) -> tuple[int, dict[str, str], bytes]:
+    status, resp_hdrs, resp = _default_open_range_stream(url, start, end, timeout, extra_headers=extra_headers)
+    if resp is None:
+        return status, resp_hdrs, b""
+    max_read = (end - start + 1) if end is not None else None
+    try:
+        buf = bytearray()
+        while True:
+            want = 262144 if max_read is None else min(262144, max_read - len(buf))
+            if want <= 0:
+                break
+            blk = resp.read(want)
+            if not blk:
+                break
+            buf.extend(blk)
+        return status, resp_hdrs, bytes(buf)
+    finally:
+        resp.close()
+
+
+def download_ena_fastq_slice(
+    url: str,
+    dest_path: Path,
+    *,
+    target_mb: float | None = 58.0,
+    full_file: bool = False,
+    chunk_mb: float = 32.0,
+    min_completeness: float = 0.85,
+    disk_floor_gib: float = 50.0,
+    expected_bytes: int | None = None,
+    fallback_url: str | None = None,
+    max_retries_per_chunk: int = 5,
+    timeout: int = 60,
+    live_api: bool = False,
+    stream_single_range: bool | None = None,
+    _fetch_range_fn: Callable[[str, int, int | None, int], tuple[int, dict[str, str], bytes]] | None = None,
+    _open_stream_fn: Callable[[str, int, int | None, int], tuple[int, dict[str, str], Any | None]] | None = None,
+    _disk_free_fn: Callable[[Path], int] | None = None,
+    _sleep_fn: Callable[[float], None] | None = None,
+) -> dict[str, Any]:
+    """Download an HTTPS ENA `.fastq.gz` slice or full file using resumable HTTP Range chunks.
+
+    Enforces HTTPS-only URLs (including optional `fallback_url`), strict HTTP 206 `Content-Range`
+    offset/length matching (never appending a byte-0 HTTP 200 fallback onto a non-empty `.part` file),
+    fail-fast HTTP 404 / `BAD_GZIP_MAGIC` handling, HTTP 416 EOF handling, gzip decompression
+    validation (`@` FASTQ header + clean EOF for `full_file=True`), exact 100% completeness for
+    `full_file=True` vs `min(target_bytes, remote_total)` completeness for slices, pre- and per-chunk
+    disk-floor checks, and Windows-safe atomic `os.replace()` commit.
+
+    Optional `fallback_url` (e.g., paired R2 mate when ENA serves a corrupt HTML directory index or 404
+    at R1) triggers ONLY at byte offset 0 on `BAD_GZIP_MAGIC`, `HTTP_404_NOT_FOUND`, or `NOT_FASTQ_HEADER`
+    — NEVER on `HTTP_200_ON_RANGE_RESUME`, disk-floor violations, or transient 5xx/timeouts. Callers
+    performing strand-specific or barcode-mate (10x/UMI) analyses MUST inspect `used_fallback`.
+    """
+    url_s = str(url or "").strip()
+    if not url_s.lower().startswith("https://"):
+        raise ValueError(f"HTTPS_REQUIRED: refusing non-HTTPS FASTQ URL {url_s!r}")
+    fb_s: str | None = None
+    if fallback_url is not None and str(fallback_url).strip():
+        fb_cand = str(fallback_url).strip()
+        if not fb_cand.lower().startswith("https://"):
+            raise ValueError(f"HTTPS_REQUIRED: refusing non-HTTPS fallback FASTQ URL {fb_cand!r}")
+        if fb_cand != url_s:
+            fb_s = fb_cand
+    if isinstance(full_file, bool) is False:
+        raise ValueError(f"full_file must be bool, got {full_file!r}")
+    chunk_bytes = int(round(float(chunk_mb) * 1024 * 1024))
+    if chunk_bytes < 1024:
+        raise ValueError(f"chunk_mb too small ({chunk_mb!r})")
+    if not (0.0 < float(min_completeness) <= 1.0):
+        raise ValueError(f"min_completeness must be in (0, 1], got {min_completeness!r}")
+    if float(disk_floor_gib) < 0.0:
+        raise ValueError(f"disk_floor_gib must be >= 0, got {disk_floor_gib!r}")
+    if expected_bytes is not None and (isinstance(expected_bytes, bool) or int(expected_bytes) <= 0):
+        raise ValueError(f"expected_bytes must be positive int or None, got {expected_bytes!r}")
+
+    target_bytes: int | None = None
+    if not full_file:
+        if target_mb is None or float(target_mb) <= 0.0:
+            raise ValueError(f"target_mb must be > 0 when full_file=False, got {target_mb!r}")
+        target_bytes = int(round(float(target_mb) * 1024 * 1024))
+
+    dest = Path(dest_path)
+    fb_meta_fp = dest.parent / f"{dest.name}.fallback.json"
+    disk_floor_bytes = int(round(float(disk_floor_gib) * (1024 ** 3)))
+
+    def _free_bytes_for(p: Path) -> int:
+        if _disk_free_fn is not None:
+            return int(_disk_free_fn(p))
+        cur = p
+        while not cur.exists() and cur != cur.parent:
+            cur = cur.parent
+        return int(shutil.disk_usage(cur).free)
+
+    def _assert_disk_room(additional_needed: int) -> None:
+        free_b = _free_bytes_for(dest.parent)
+        projected = free_b - max(0, int(additional_needed))
+        if projected < disk_floor_bytes:
+            raise RuntimeError(
+                f"DISK_BELOW_SAFETY_FLOOR: free={free_b / (1024 ** 3):.2f} GiB, "
+                f"needed={max(0, additional_needed) / (1024 ** 3):.3f} GiB, floor={disk_floor_gib} GiB"
+            )
+
+    # 1. Re-validate existing cached destination (never fabricate primary provenance or loop on fallback size!)
+    if dest.is_file():
+        sz = dest.stat().st_size
+        fb_meta: dict[str, Any] | None = None
+        if fb_meta_fp.is_file():
+            try:
+                cand_meta = json.loads(fb_meta_fp.read_text(encoding="utf-8"))
+                if isinstance(cand_meta, dict) and cand_meta.get("used_fallback") is True:
+                    fb_meta = cand_meta
+            except Exception:  # noqa: BLE001
+                fb_meta = None
+
+        eff_exp_bytes = (
+            int(fb_meta["bytes_written"])
+            if (fb_meta is not None and isinstance(fb_meta.get("bytes_written"), int) and fb_meta["bytes_written"] > 0)
+            else expected_bytes
+        )
+        if full_file:
+            ok_gz, _ = _verify_fastq_gz_integrity(dest, require_eof=True)
+            size_ok = (eff_exp_bytes is None) or (sz == int(eff_exp_bytes))
+            if ok_gz and size_ok:
+                rec_c: dict[str, Any] = {
+                    "path": str(dest),
+                    "url": url_s,
+                    "source_url_used": fb_meta.get("source_url_used") if fb_meta else (url_s if fb_s is None else None),
+                    "used_fallback": True if fb_meta else (False if fb_s is None else None),
+                    "status": "CACHED_VALID",
+                    "full_file": True,
+                    "bytes_written": sz,
+                    "expected_bytes": eff_exp_bytes or sz,
+                    "remote_total_bytes": fb_meta.get("remote_total_bytes") if fb_meta else expected_bytes,
+                    "completeness_frac": 1.0,
+                    "n_chunks": 0,
+                    "resumed_from_bytes": 0,
+                    "gzip_magic_ok": True,
+                }
+                if fb_meta is not None and fb_meta.get("primary_failure_reason"):
+                    rec_c["primary_failure_reason"] = str(fb_meta["primary_failure_reason"])
+                elif fb_meta is None and fb_s is not None:
+                    rec_c["cache_provenance_unknown"] = True
+                return rec_c
+        else:
+            assert target_bytes is not None
+            slice_exp = min(target_bytes, int(eff_exp_bytes)) if eff_exp_bytes is not None else target_bytes
+            if sz >= int(slice_exp * float(min_completeness)):
+                ok_gz, _ = _verify_fastq_gz_integrity(dest, require_eof=False)
+                if ok_gz:
+                    rec_s: dict[str, Any] = {
+                        "path": str(dest),
+                        "url": url_s,
+                        "source_url_used": fb_meta.get("source_url_used") if fb_meta else (url_s if fb_s is None else None),
+                        "used_fallback": True if fb_meta else (False if fb_s is None else None),
+                        "status": "CACHED_VALID",
+                        "full_file": False,
+                        "bytes_written": sz,
+                        "expected_bytes": slice_exp,
+                        "remote_total_bytes": fb_meta.get("remote_total_bytes") if fb_meta else expected_bytes,
+                        "completeness_frac": round(min(1.0, sz / max(slice_exp, 1)), 4),
+                        "n_chunks": 0,
+                        "resumed_from_bytes": 0,
+                        "gzip_magic_ok": True,
+                    }
+                    if fb_meta is not None and fb_meta.get("primary_failure_reason"):
+                        rec_s["primary_failure_reason"] = str(fb_meta["primary_failure_reason"])
+                    elif fb_meta is None and fb_s is not None:
+                        rec_s["cache_provenance_unknown"] = True
+                    return rec_s
+
+    if _fetch_range_fn is None and _open_stream_fn is None and not live_api:
+        raise RuntimeError(
+            "OFFLINE_GUARD: download_ena_fastq_slice requires live_api=True (or _fetch_range_fn/_open_stream_fn for offline tests)"
+        )
+
+    use_stream = bool(stream_single_range) if stream_single_range is not None else (_fetch_range_fn is None)
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.parent / f"{dest.name}.part"
+    sleep_fn = _sleep_fn or time.sleep
+    cr_re = re.compile(r"^bytes\s+(\d+)-(\d+)/(\d+|\*)$", re.IGNORECASE)
+    cr416_re = re.compile(r"^bytes\s+\*/(\d+)$", re.IGNORECASE)
+
+    def _download_once(active_url: str, active_expected_bytes: int | None, *, allow_resume: bool) -> dict[str, Any]:
+        got = 0
+        resumed_from = 0
+        if allow_resume and part.is_file() and part.stat().st_size > 0:
+            ok_part, _ = _verify_fastq_gz_integrity(part, require_eof=False)
+            if ok_part:
+                got = part.stat().st_size
+                resumed_from = got
+            else:
+                part.unlink()
+        elif part.is_file():
+            part.unlink()
+
+        remote_total: int | None = int(active_expected_bytes) if active_expected_bytes is not None else None
+        server_total_seen = False
+        first_etag: str | None = None
+        n_chunks = 0
+
+        # Pre-check disk floor BEFORE creating/opening `.part` so floor stops never leave 0-byte `.part` litter.
+        if not full_file:
+            assert target_bytes is not None
+            pre_goal = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+            if got < pre_goal:
+                _assert_disk_room(pre_goal - got)
+        elif remote_total is None or got < remote_total:
+            _assert_disk_room((remote_total - got) if remote_total is not None else chunk_bytes)
+
+        with part.open("ab" if got > 0 else "wb") as out_fh:
+            if use_stream:
+                stalled_retries = 0
+                total_resumes = 0
+                max_resumes = max(25, int(max_retries_per_chunk) * 5)
+                last_err = ""
+                while True:
+                    if not full_file:
+                        assert target_bytes is not None
+                        goal = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+                        if got >= goal:
+                            break
+                        req_end: int | None = goal - 1
+                        _assert_disk_room(goal - got)
+                    else:
+                        if remote_total is not None and got >= remote_total:
+                            break
+                        req_end = (remote_total - 1) if remote_total is not None else None
+                        rem_need = (remote_total - got) if remote_total is not None else chunk_bytes
+                        _assert_disk_room(rem_need)
+
+                    resp = None
+                    read_this_stream = 0
+                    stop_download = False
+                    try:
+                        if _open_stream_fn is not None:
+                            status, hdrs, resp = _open_stream_fn(active_url, got, req_end, timeout)
+                            hdrs = {str(k).lower(): str(v) for k, v in (hdrs or {}).items()}
+                        else:
+                            ex_h = {"If-Range": first_etag} if first_etag else None
+                            status, hdrs, resp = _default_open_range_stream(active_url, got, req_end, timeout, extra_headers=ex_h)
+
+                        if status == 404:
+                            raise ValueError(f"HTTP_404_NOT_FOUND: {active_url}")
+
+                        if status == 416:
+                            m416 = cr416_re.match(hdrs.get("content-range", "").strip())
+                            if m416 and got >= int(m416.group(1)) and got > 0:
+                                remote_total = int(m416.group(1))
+                                break
+                            raise RuntimeError(f"HTTP_416_RANGE_UNSATISFIABLE at offset={got} ({hdrs.get('content-range')})")
+
+                        want_total: int | None = None
+                        if status == 206:
+                            cr_raw = hdrs.get("content-range", "").strip()
+                            mcr = cr_re.match(cr_raw)
+                            if not mcr:
+                                raise RuntimeError(f"MALFORMED_CONTENT_RANGE: {cr_raw!r}")
+                            cr_s, cr_e, cr_tot_s = int(mcr.group(1)), int(mcr.group(2)), mcr.group(3)
+                            if cr_s != got:
+                                raise RuntimeError(f"RANGE_OFFSET_MISMATCH: expected start={got}, got {cr_s}")
+                            want_total = cr_e - cr_s + 1
+                            etag = hdrs.get("etag", "").strip()
+                            if etag:
+                                if first_etag is None:
+                                    first_etag = etag
+                                elif etag != first_etag:
+                                    raise ValueError(f"ETAG_CHANGED_MID_DOWNLOAD: {first_etag!r} -> {etag!r}")
+                            if cr_tot_s != "*":
+                                cr_tot = int(cr_tot_s)
+                                if server_total_seen and remote_total is not None and cr_tot != remote_total:
+                                    raise ValueError(f"REMOTE_SIZE_CHANGED: {remote_total} -> {cr_tot}")
+                                remote_total = cr_tot
+                                server_total_seen = True
+                        elif status == 200:
+                            if got > 0:
+                                raise ValueError(
+                                    f"HTTP_200_ON_RANGE_RESUME: server ignored Range at offset={got} (refusing corruption)"
+                                )
+                            cl = hdrs.get("content-length", "").strip()
+                            if cl.isdigit():
+                                remote_total = int(cl)
+                            if not full_file:
+                                assert target_bytes is not None
+                                want_total = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+                            else:
+                                want_total = remote_total
+                            stop_download = True
+                        else:
+                            raise IOError(f"UNEXPECTED_HTTP_STATUS: {status}")
+
+                        if resp is None:
+                            raise IOError(f"EMPTY_STREAM_RESPONSE: status={status}")
+
+                        magic_buf = bytearray()
+                        last_disk_chk = 0
+                        while want_total is None or read_this_stream < want_total:
+                            want_blk = 262144 if want_total is None else min(262144, want_total - read_this_stream)
+                            blk = resp.read(want_blk)
+                            if not blk:
+                                break
+                            if got == 0:
+                                magic_buf.extend(blk)
+                                if len(magic_buf) < 2:
+                                    continue
+                                if bytes(magic_buf[:2]) != b"\x1f\x8b":
+                                    raise ValueError(f"BAD_GZIP_MAGIC: {bytes(magic_buf[:8])!r}")
+                                blk = bytes(magic_buf)
+                                magic_buf.clear()
+                            out_fh.write(blk)
+                            out_fh.flush()
+                            got += len(blk)
+                            read_this_stream += len(blk)
+                            if read_this_stream - last_disk_chk >= 16_777_216:
+                                _assert_disk_room(chunk_bytes)
+                                last_disk_chk = read_this_stream
+
+                        if got == 0 and magic_buf:
+                            raise ValueError(f"BAD_GZIP_MAGIC: {bytes(magic_buf[:8])!r}")
+
+                        if read_this_stream > 0:
+                            n_chunks += 1
+                            stalled_retries = 0
+                        if stop_download:
+                            if want_total is not None and read_this_stream < want_total:
+                                last_err = f"SHORT_STREAM_READ: got {read_this_stream} < {want_total}"
+                                stop_download = False
+                            else:
+                                break
+                        if full_file and remote_total is not None and got >= remote_total:
+                            break
+                        if not full_file:
+                            assert target_bytes is not None
+                            goal_now = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+                            if got >= goal_now:
+                                break
+                        # Mid-stream server drop: keep all flushed bytes in .part and resume from exact `got`!
+                        if read_this_stream == 0:
+                            stalled_retries += 1
+                            last_err = last_err or f"EMPTY_STREAM_DROP at offset={got}"
+                        else:
+                            total_resumes += 1
+                            if total_resumes > max_resumes:
+                                raise RuntimeError(f"MAX_STREAM_RESUMES_EXCEEDED ({max_resumes}) at offset={got}")
+                            continue
+                    except ValueError:
+                        out_fh.close()
+                        if part.is_file():
+                            part.unlink()
+                        raise
+                    except RuntimeError as r_exc:
+                        if "DISK_BELOW_SAFETY_FLOOR" in str(r_exc) or "MAX_STREAM_RESUMES_EXCEEDED" in str(r_exc):
+                            raise
+                        if read_this_stream > 0:
+                            n_chunks += 1
+                            stalled_retries = 0
+                            total_resumes += 1
+                            if total_resumes > max_resumes:
+                                raise RuntimeError(f"MAX_STREAM_RESUMES_EXCEEDED ({max_resumes}) at offset={got}: {r_exc}") from r_exc
+                            sleep_fn(0.5)
+                            continue
+                        stalled_retries += 1
+                        last_err = f"{type(r_exc).__name__}: {r_exc}"
+                    except Exception as exc:  # noqa: BLE001
+                        if read_this_stream > 0:
+                            n_chunks += 1
+                            stalled_retries = 0
+                            total_resumes += 1
+                            if total_resumes > max_resumes:
+                                raise RuntimeError(f"MAX_STREAM_RESUMES_EXCEEDED ({max_resumes}) at offset={got}: {exc}") from exc
+                            sleep_fn(0.5)
+                            continue
+                        stalled_retries += 1
+                        last_err = f"{type(exc).__name__}: {exc}"
+                    finally:
+                        if resp is not None:
+                            try:
+                                resp.close()
+                            except Exception:  # noqa: BLE001
+                                pass
+
+                    if stalled_retries >= max(1, int(max_retries_per_chunk)):
+                        raise RuntimeError(f"CHUNK_DOWNLOAD_FAILED at offset={got}: {last_err}")
+                    sleep_fn(min(5.0, 0.5 * stalled_retries))
+            else:
+                while True:
+                    if not full_file:
+                        assert target_bytes is not None
+                        goal = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+                        if got >= goal:
+                            break
+                        req_end = min(goal - 1, got + chunk_bytes - 1)
+                        _assert_disk_room(goal - got)
+                    else:
+                        if remote_total is not None and got >= remote_total:
+                            break
+                        req_end = (
+                            min(remote_total - 1, got + chunk_bytes - 1)
+                            if remote_total is not None
+                            else (got + chunk_bytes - 1)
+                        )
+                        rem_need = (remote_total - got) if remote_total is not None else chunk_bytes
+                        _assert_disk_room(rem_need)
+
+                    chunk_done = False
+                    last_err = ""
+                    stop_download = False
+                    for att in range(max(1, int(max_retries_per_chunk))):
+                        try:
+                            if _fetch_range_fn is not None:
+                                status, hdrs, data = _fetch_range_fn(active_url, got, req_end, timeout)
+                                hdrs = {str(k).lower(): str(v) for k, v in (hdrs or {}).items()}
+                            else:
+                                ex_h = {"If-Range": first_etag} if first_etag else None
+                                status, hdrs, data = _default_fetch_range(active_url, got, req_end, timeout, extra_headers=ex_h)
+
+                            if status == 404:
+                                raise ValueError(f"HTTP_404_NOT_FOUND: {active_url}")
+
+                            if status == 416:
+                                m416 = cr416_re.match(hdrs.get("content-range", "").strip())
+                                if m416 and got >= int(m416.group(1)) and got > 0:
+                                    remote_total = int(m416.group(1))
+                                    chunk_done = True
+                                    stop_download = True
+                                    break
+                                raise RuntimeError(f"HTTP_416_RANGE_UNSATISFIABLE at offset={got} ({hdrs.get('content-range')})")
+
+                            if status == 206:
+                                cr_raw = hdrs.get("content-range", "").strip()
+                                mcr = cr_re.match(cr_raw)
+                                if not mcr:
+                                    raise RuntimeError(f"MALFORMED_CONTENT_RANGE: {cr_raw!r}")
+                                cr_s, cr_e, cr_tot_s = int(mcr.group(1)), int(mcr.group(2)), mcr.group(3)
+                                if cr_s != got:
+                                    raise RuntimeError(f"RANGE_OFFSET_MISMATCH: expected start={got}, got {cr_s}")
+                                exp_chunk_len = cr_e - cr_s + 1
+                                if len(data) != exp_chunk_len:
+                                    raise IOError(f"SHORT_CHUNK_READ: got {len(data)} != expected {exp_chunk_len}")
+                                etag = hdrs.get("etag", "").strip()
+                                if etag:
+                                    if first_etag is None:
+                                        first_etag = etag
+                                    elif etag != first_etag:
+                                        raise ValueError(f"ETAG_CHANGED_MID_DOWNLOAD: {first_etag!r} -> {etag!r}")
+                                if cr_tot_s != "*":
+                                    cr_tot = int(cr_tot_s)
+                                    if server_total_seen and remote_total is not None and cr_tot != remote_total:
+                                        raise ValueError(f"REMOTE_SIZE_CHANGED: {remote_total} -> {cr_tot}")
+                                    remote_total = cr_tot
+                                    server_total_seen = True
+                                if got == 0 and data[:2] != b"\x1f\x8b":
+                                    raise ValueError(f"BAD_GZIP_MAGIC: {data[:8]!r}")
+                                out_fh.write(data)
+                                out_fh.flush()
+                                got += len(data)
+                                n_chunks += 1
+                                chunk_done = True
+                                if remote_total is not None and got >= remote_total:
+                                    stop_download = True
+                                break
+
+                            if status == 200:
+                                if got > 0:
+                                    raise ValueError(
+                                        f"HTTP_200_ON_RANGE_RESUME: server ignored Range at offset={got} (refusing corruption)"
+                                    )
+                                cl = hdrs.get("content-length", "").strip()
+                                if cl.isdigit():
+                                    remote_total = int(cl)
+                                if not full_file:
+                                    assert target_bytes is not None
+                                    data = data[:target_bytes]
+                                if data[:2] != b"\x1f\x8b":
+                                    raise ValueError(f"BAD_GZIP_MAGIC: {data[:8]!r}")
+                                out_fh.write(data)
+                                out_fh.flush()
+                                got += len(data)
+                                n_chunks += 1
+                                chunk_done = True
+                                stop_download = True
+                                break
+
+                            raise IOError(f"UNEXPECTED_HTTP_STATUS: {status}")
+                        except ValueError:
+                            out_fh.close()
+                            if part.is_file():
+                                part.unlink()
+                            raise
+                        except Exception as exc:  # noqa: BLE001
+                            last_err = f"{type(exc).__name__}: {exc}"
+                            if att + 1 < max(1, int(max_retries_per_chunk)):
+                                sleep_fn(min(5.0, 0.5 * (att + 1)))
+
+                    if not chunk_done:
+                        raise RuntimeError(f"CHUNK_DOWNLOAD_FAILED at offset={got}: {last_err}")
+                    if stop_download:
+                        break
+
+        # 2. Final completeness & gzip content verification before atomic commit
+        if full_file:
+            if remote_total is not None and got != remote_total:
+                raise RuntimeError(f"FULL_FILE_TRUNCATED: got={got} != remote_total={remote_total}")
+            ok_gz, gz_reason = _verify_fastq_gz_integrity(part, require_eof=True)
+            if not ok_gz:
+                if gz_reason.startswith(("BAD_GZIP_MAGIC", "NOT_FASTQ_HEADER", "ZLIB_ERROR")):
+                    part.unlink()
+                raise RuntimeError(f"FULL_FILE_GZIP_INVALID: {gz_reason}")
+            exp_final = remote_total if remote_total is not None else got
+            comp_frac = round(got / max(exp_final, 1), 4)
+        else:
+            assert target_bytes is not None
+            exp_final = min(target_bytes, remote_total) if remote_total is not None else target_bytes
+            min_req = int(exp_final * float(min_completeness))
+            if got < min_req:
+                raise RuntimeError(f"SLICE_INCOMPLETE: got={got} < min_required={min_req} (expected={exp_final})")
+            ok_gz, gz_reason = _verify_fastq_gz_integrity(part, require_eof=False)
+            if not ok_gz:
+                part.unlink()
+                raise ValueError(f"INVALID_FASTQ_GZIP_CONTENT: {gz_reason}")
+            comp_frac = round(min(1.0, got / max(exp_final, 1)), 4)
+
+        os.replace(part, dest)
+        return {
+            "path": str(dest),
+            "url": url_s,
+            "source_url_used": active_url,
+            "used_fallback": False,
+            "status": "DOWNLOADED_FULL" if full_file else "DOWNLOADED_SLICE",
+            "full_file": full_file,
+            "bytes_written": got,
+            "expected_bytes": exp_final,
+            "remote_total_bytes": remote_total,
+            "completeness_frac": comp_frac,
+            "n_chunks": n_chunks,
+            "resumed_from_bytes": resumed_from,
+            "gzip_magic_ok": True,
+        }
+
+    had_valid_primary_part = bool(
+        part.is_file() and part.stat().st_size > 0 and _verify_fastq_gz_integrity(part, require_eof=False)[0]
+    )
+    try:
+        res_primary = _download_once(url_s, expected_bytes, allow_resume=True)
+        if fb_meta_fp.is_file():
+            fb_meta_fp.unlink()
+        return res_primary
+    except (ValueError, RuntimeError) as exc:
+        msg = str(exc)
+        fallback_eligible = (
+            fb_s is not None
+            and not had_valid_primary_part
+            and (
+                "BAD_GZIP_MAGIC" in msg
+                or "HTTP_404_NOT_FOUND" in msg
+                or "NOT_FASTQ_HEADER" in msg
+            )
+        )
+        if not fallback_eligible:
+            raise
+        if part.is_file():
+            part.unlink()
+        res_fb = _download_once(fb_s, None, allow_resume=False)
+        res_fb["used_fallback"] = True
+        res_fb["primary_failure_reason"] = msg
+        fb_meta_fp.write_text(
+            json.dumps(
+                {
+                    "used_fallback": True,
+                    "primary_url": url_s,
+                    "source_url_used": fb_s,
+                    "bytes_written": res_fb["bytes_written"],
+                    "remote_total_bytes": res_fb["remote_total_bytes"],
+                    "primary_failure_reason": msg,
+                },
+                sort_keys=True,
+            ) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        return res_fb
+
+
+def audit_sra_native_filetypes(
+    bioproject: str,
+    *,
+    live_api: bool = False,
+    esearch_payload: dict[str, Any] | None = None,
+    xml_payload: str | None = None,
+    max_runs_inspect: int = 100,
+    timeout: int = 30,
+    _http_get_text: Callable[[str], str] | None = None,
+) -> dict[str, Any]:
+    """Query native NCBI SRA XML (`supertype="Original"`) to verify submitted file formats (POD5/FAST5/MM-BAM/FASTQ).
+
+    Bypasses blank ENA `submitted_format: []` fields on NCBI `PRJNA*` BioProjects, supports strict
+    offline-first dependency injection (`live_api=False`, `xml_payload=...`, or `_http_get_text=...`),
+    and reports exact `n_runs_total` vs `n_runs_inspected` without silent truncation.
+    """
+    bp = str(bioproject or "").strip().upper()
+    if not re.match(r"^PRJ[EDN][A-Z]\d+$", bp):
+        raise ValueError(f"INVALID_BIOPROJECT: {bioproject!r}")
+
+    def _get(u: str) -> str:
+        if _http_get_text is not None:
+            return _http_get_text(u)
+        if not live_api:
+            raise ValueError(f"audit_sra_native_filetypes({bp!r}) requires xml_payload, _http_get_text, or live_api=True")
+        req = urllib.request.Request(u, headers={"User-Agent": "CarbonALS-PublicAPIs/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+
+    xml_chunks: list[str] = []
+    n_sra_uids_total = 0
+    n_sra_uids_inspected = 0
+    if xml_payload is not None:
+        xml_chunks.append(xml_payload)
+    else:
+        if esearch_payload is not None:
+            es_js = esearch_payload
+        else:
+            u_es = (
+                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
+                f"db=sra&term={urllib.parse.quote(bp + '[BioProject]')}&retmax={int(max_runs_inspect)}&retmode=json"
+            )
+            es_js = json.loads(_get(u_es))
+            if live_api and _http_get_text is None:
+                time.sleep(0.35)
+        chk = assert_ncbi_esearch_translation_clean(es_js, require_tags=("[bioproject]",))
+        n_sra_uids_total = chk["count"]
+        ids = [str(x) for x in (es_js.get("esearchresult", {}).get("idlist") or []) if str(x).strip()]
+        ids_use = ids[: int(max_runs_inspect)]
+        n_sra_uids_inspected = len(ids_use)
+        for i in range(0, len(ids_use), 100):
+            batch = ids_use[i : i + 100]
+            u_ef = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id={','.join(batch)}&retmode=xml"
+            xml_chunks.append(_get(u_ef))
+            if live_api and _http_get_text is None:
+                time.sleep(0.35)
+
+    orig_filetypes: set[str] = set()
+    orig_semantics: set[str] = set()
+    all_supertypes: set[str] = set()
+    orig_filenames: list[str] = []
+    n_runs_parsed = 0
+    has_controlled = False
+
+    for xtxt in xml_chunks:
+        if not xtxt.strip():
+            continue
+        root = ET.fromstring(xtxt)
+        for run_el in root.findall(".//RUN_SET/RUN"):
+            n_runs_parsed += 1
+            if str(run_el.attrib.get("access") or "").lower() == "controlled":
+                has_controlled = True
+            for sf in run_el.findall(".//SRAFiles/SRAFile"):
+                st = str(sf.attrib.get("supertype") or "").strip()
+                if st:
+                    all_supertypes.add(st)
+                if st and st.lower() != "original":
+                    continue
+                ft = str(sf.attrib.get("filetype") or "").strip()
+                sem = str(sf.attrib.get("semantic_name") or "").strip()
+                fn = str(sf.attrib.get("filename") or "").strip()
+                if ft:
+                    orig_filetypes.add(ft)
+                if sem:
+                    orig_semantics.add(sem)
+                if fn and fn not in orig_filenames:
+                    orig_filenames.append(fn)
+                for alt in sf.findall(".//Alternatives"):
+                    if str(alt.attrib.get("free_egress") or "").lower() == "false" or str(alt.attrib.get("access_type") or "").lower() == "controlled":
+                        has_controlled = True
+
+    sig_tokens = ("POD5", "FAST5", "BLOW5", "MODBAM", "DORADO_MM")
+    has_signal = any(
+        tok in s.upper()
+        for s in (list(orig_filetypes) + list(orig_semantics) + orig_filenames)
+        for tok in sig_tokens
+    )
+    return {
+        "bioproject": bp,
+        "n_sra_uids_total": n_sra_uids_total if xml_payload is None else n_runs_parsed,
+        "n_sra_uids_inspected": n_sra_uids_inspected if xml_payload is None else n_runs_parsed,
+        "n_runs_parsed": n_runs_parsed,
+        "truncated": bool(xml_payload is None and n_sra_uids_total > n_sra_uids_inspected),
+        "all_supertypes_seen": sorted(all_supertypes),
+        "original_filetypes": sorted(orig_filetypes),
+        "original_semantic_names": sorted(orig_semantics),
+        "sample_original_filenames": orig_filenames[:12],
+        "has_controlled_access": has_controlled,
+        "has_signal_pod5_fast5_or_mm_bam": has_signal,
+    }
+
+
+def search_geo_gds(
+    query: str,
+    *,
+    entry_type: str | None = "gse",
+    retmax: int = 20,
+    live_api: bool = False,
+    payload: dict[str, Any] | None = None,
+    strict_no_all_fields: bool = False,
+    timeout: int = 25,
+    _http_get_text: Callable[[str], str] | None = None,
+) -> dict[str, Any]:
+    """Offline-first NCBI GEO GDS `esearch` defaulting to `"gse"[Entry Type]` with translation & truncation guards."""
+    q_clean = str(query or "").strip()
+    if not q_clean:
+        raise ValueError("search_geo_gds requires a non-empty query")
+    eff_q = q_clean
+    if entry_type and "[entry type]" not in q_clean.lower():
+        eff_q = f'({q_clean}) AND "{entry_type}"[Entry Type]'
+
+    if payload is not None:
+        js = payload
+    else:
+        url = (
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
+            f"db=gds&term={urllib.parse.quote(eff_q)}&retmax={int(retmax)}&retmode=json"
+        )
+        if _http_get_text is not None:
+            js = json.loads(_http_get_text(url))
+        elif live_api:
+            req = urllib.request.Request(url, headers={"User-Agent": "CarbonALS-PublicAPIs/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                js = json.loads(resp.read().decode("utf-8"))
+        else:
+            raise ValueError("search_geo_gds requires payload, _http_get_text, or live_api=True")
+
+    chk = assert_ncbi_esearch_translation_clean(
+        js,
+        forbidden_fallback="[All Fields]" if strict_no_all_fields else "",
+        require_tags=("[entry type]",) if (entry_type and payload is None) else (),
+    )
+    idlist = [str(x) for x in (js.get("esearchresult", {}).get("idlist") or []) if str(x).strip()]
+    total_cnt = chk["count"]
+    return {
+        "query_effective": eff_q,
+        "querytranslation": chk["querytranslation"],
+        "total_count": total_cnt,
+        "returned_count": len(idlist),
+        "truncated": total_cnt > len(idlist),
+        "gds_ids": idlist,
+    }
+
+
+def format_external_live_citations(
+    resolved_citations: dict[str, dict[str, Any]],
+    key_to_cit_id: dict[str, str],
+) -> dict[str, dict[str, Any]]:
+    """Format live-API-resolved external methodological citations with int `year`/`pub_year`, `pub_types`, and erratum flag.
+
+    Fails loud if any requested key is missing, maps `publication_types` -> `pub_types`, preserves
+    `is_preprint`/`preprint_status`, and sets `live_api_erratum_notice_present` to `None` (not `False`)
+    on non-PubMed entries where PubMed `CommentsCorrectionsList` was not queried.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for alias, cid in key_to_cit_id.items():
+        rec = resolved_citations.get(cid)
+        if not isinstance(rec, dict):
+            raise KeyError(f"MISSING_RESOLVED_CITATION: alias={alias!r}, cid={cid!r}")
+        m_yr = re.search(r"\b((?:19|20)\d{2})\b", str(rec.get("pubdate") or rec.get("year") or ""))
+        yr_int = int(m_yr.group(1)) if m_yr else None
+        pts = list(rec.get("pub_types") or rec.get("publication_types") or [])
+        doi = str(rec.get("doi") or "").strip() or None
+        is_prep = is_preprint_record(rec)
+        has_pmid = bool(str(rec.get("pmid") or "").strip())
+        err_list: list[str] = []
+        if has_pmid:
+            raw_err = rec.get("erratum_in_pmids") or []
+            if isinstance(raw_err, (list, tuple)):
+                for item in raw_err:
+                    s_item = str(item or "").strip()
+                    if s_item and s_item not in err_list:
+                        err_list.append(s_item)
+            raw_corr = rec.get("corrections_noted") or []
+            if isinstance(raw_corr, (list, tuple)):
+                for item in raw_corr:
+                    if isinstance(item, dict) and str(item.get("ref_type") or "").strip() == "ErratumIn":
+                        s_item = str(item.get("pmid") or item.get("ref_source") or "").strip()
+                        if s_item and s_item not in err_list:
+                            err_list.append(s_item)
+        err_flag: bool | None = bool(err_list) if has_pmid else None
+        rec_out: dict[str, Any] = {
+            "pmid": str(rec["pmid"]).strip() if has_pmid else None,
+            "doi": doi,
+            "pmcid": rec.get("pmcid"),
+            "first_author": rec.get("first_author"),
+            "senior_author": rec.get("senior_author"),
+            "journal": rec.get("journal"),
+            "pubdate": rec.get("pubdate"),
+            "year": yr_int,
+            "pub_year": yr_int,
+            "pub_types": pts,
+            "is_preprint": is_prep,
+            "preprint_status": "UNREFEREED_PREPRINT" if is_prep else "PEER_REVIEWED_OR_OTHER",
+            "title": rec.get("title"),
+            "has_retraction_notice": bool(rec.get("has_retraction_notice", False)),
+            "live_api_erratum_notice_present": err_flag,
+            "source_api": rec.get("source_api"),
+        }
+        if has_pmid:
+            rec_out["erratum_in_pmids"] = err_list
+        if rec.get("preprint_server"):
+            rec_out["preprint_server"] = str(rec["preprint_server"]).strip()
+        out[alias] = rec_out
+    return out

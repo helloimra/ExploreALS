@@ -26,6 +26,47 @@ from typing import Any
 import unicodedata
 
 SEQ_GUARD_RE = re.compile(r"(?<![A-Za-z0-9_])[ACGTUacgtu]{15,}(?![A-Za-z0-9_])")
+_PREPRINT_DOI_RE = re.compile(
+    r"^10\.(?:1101/(?:(?:19|20)\d{2}\.\d{2}\.\d{2}\.\d+|\d{5,8})(?:v\d+)?$|64898/|21203/rs\.3|31219/|26434/|31234/)",
+    re.IGNORECASE,
+)
+_PERM_POWERED_KEY_RE = re.compile(r"^(?:(?:.*_)?(?:exact_)?(?:perm_)?powered)$", re.IGNORECASE)
+_LINEAR_DELTA_KEY_RE = re.compile(r"^delta_(?:rpm|cpm|tpm|psi|frac)(?:_.*)?$", re.IGNORECASE)
+_EXACT_PERM_PROSE_RE = re.compile(
+    r"\bexact[\s_-]+perm(?:utation)?[\s_-]*p\s*=\s*([0-9]+(?:\.[0-9]+)?(?:e[+-]?\d+)?)",
+    re.IGNORECASE,
+)
+_INLINE_PY_REPR_RE = re.compile(
+    r"\[\s*\(\s*['\"]|\[\s*\[\s*['\"]|\[\s*\{\s*['\"][A-Za-z0-9_.-]+['\"]\s*:|\{\s*['\"][A-Za-z0-9_.-]+['\"]\s*:|\[\s*'[^'\n]{1,120}'(?:\s*,\s*'[^'\n]{1,120}')+\s*\]"
+)
+
+
+def _scan_inline_py_repr_prose(data: Any, rel: str, errors: list[str]) -> None:
+    """Detect leaked inline Python container reprs (`[('...'`, `['a', 'b']`, `{'k': ...}`) inside prose narrative blocks."""
+    if not isinstance(data, dict):
+        return
+    def _walk(node: Any, spath: str) -> None:
+        if isinstance(node, str):
+            if _INLINE_PY_REPR_RE.search(node) or "\u2a09" in node:
+                errors.append(
+                    f"RAW_PYTHON_REPR_LEAK: {rel}@{spath}={node[:80]!r} "
+                    f"(format prose cleanly without raw Python container reprs or raw Unicode operators)"
+                )
+        elif isinstance(node, list):
+            for i, it in enumerate(node):
+                _walk(it, f"{spath}[{i}]")
+        elif isinstance(node, dict):
+            for k, v in node.items():
+                _walk(v, f"{spath}.{k}")
+
+    for root_k in ("contradictions_and_exclusions", "status_digest", "study_design_context"):
+        if root_k in data:
+            _walk(data[root_k], root_k)
+
+
+def _is_preprint_doi(doi: str | None) -> bool:
+    s = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", str(doi or "").strip(), flags=re.IGNORECASE).strip()
+    return bool(s and _PREPRINT_DOI_RE.match(s))
 ARCHIVED_PREFIXES = ("phase1_", "phase1c_", "phase1d_", "phase2_")
 ARCHIVED_WORK_DIRS = frozenset({
     "phase11_v26_discovery",
@@ -118,59 +159,948 @@ def _parse_phase_arg(raw_vals: list[str] | None) -> set[int] | None:
     return out or None
 
 
-def _scan_recursive_invariants(obj: Any, rel: str, errors: list[str], path: str = "") -> None:
-    """Catch swallowed try/except {'error': '...'} payloads, BH-FDR (q < p) inversions, and permutation p < p_min floor violations."""
+_BH_P_SIB_KEYS = frozenset({
+    "welch_p", "p_welch", "p_hc3", "did_welch_p", "spearman_p", "p_spearman",
+    "p_fe", "p_ols", "p_adj", "p_perm", "exact_perm_p", "perm_p", "p_paired_t",
+    "p_fisher_two_sided", "auto_fisher_p", "fusion_fisher_p", "p_mwu",
+    "fwd_binom_p_vs_50_50_het_only", "p_two_sided",
+    "wk16_p_nominal_from_ci", "p_nominal_from_ci",
+    "p_value", "p_val", "nominal_p", "covariate_adjusted_nominal_p", "p_primary",
+})
+_BH_FAM_TOKS = (
+    "auto", "fusion", "did", "hc3", "welch", "spearman", "ols", "fe",
+    "wk16", "perm", "fisher", "mwu", "binom", "exact", "paired",
+)
+_BH_NON_PROB_TOKS = (
+    "n_", "count_", "_n_", "_count", "_hits", "_pass", "_passed", "_sig",
+    "_alpha", "_threshold", "_cutoff", "_flag", "_method", "_mode", "_status",
+    "_frac", "_rate", "_pairs", "_audited", "total_",
+    "_m_tested", "_for_bh_fdr", "_tested_for", "_denom", "_family_size",
+)
+_BH_GENERIC_STEMS = frozenset({
+    "", "panel", "global", "cohort", "all", "adjusted", "adj", "bh", "q", "fdr", "q_bh", "bh_fdr", "fdr_bh",
+})
+
+
+def _bh_prefix_stem(qk: str) -> str:
+    """Return non-empty stem only when qk carries a leading prefix before `_bh_fdr`/`_q_bh`/`_fdr` (not `q_bh_<suffix>`)."""
+    kl = str(qk).lower()
+    for suf in ("_bh_fdr_q", "_bh_fdr", "_fdr_bh", "_q_bh", "_fdr", "_q_value"):
+        if kl.endswith(suf):
+            return kl[: -len(suf)].strip("_")
+    return ""
+
+
+def _is_nonbool_num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _is_prob_bh_key(k: str, *, broad_q_keys: bool = False) -> bool:
+    kl = str(k).lower()
+    if any(kl.startswith(p) for p in ("n_", "count_", "total_", "max_", "min_", "mean_", "median_")):
+        return False
+    if any(tok in kl for tok in _BH_NON_PROB_TOKS):
+        return False
+    if kl.startswith(("q_bh", "bh_fdr")) or kl.endswith(("_bh_fdr", "_q_bh")) or kl in ("fdr_bh", "bh_fdr", "q_bh"):
+        return True
+    if broad_q_keys and (kl.endswith("_fdr") or kl in ("fdr", "q_value")):
+        return True
+    return False
+
+
+def _check_bh_fdr_monotonicity_dict(
+    obj: dict[str, Any],
+    rel: str,
+    path: str,
+    errors: list[str],
+    *,
+    broad_q_keys: bool = False,
+    err_code: str = "BH_FDR_LESS_THAN_P",
+) -> list[str]:
+    """Consolidated family-aware BH-FDR monotonicity checker (strictly bool-safe, stem-aware, and metadata-key-safe)."""
+    q_keys = [k for k in obj if _is_prob_bh_key(k, broad_q_keys=broad_q_keys) and _is_nonbool_num(obj[k])]
+    if not q_keys:
+        return []
+    p_present = [k for k in _BH_P_SIB_KEYS if k in obj and _is_nonbool_num(obj[k])]
+    for qk in q_keys:
+        qv = float(obj[qk])
+        if not math.isfinite(qv):
+            continue
+        if not broad_q_keys and (qv < -1e-12 or qv > 1.0 + 1e-12):
+            errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} out of [0, 1])")
+            continue
+        q_low = str(qk).lower()
+        pref_stem = _bh_prefix_stem(q_low)
+        q_fams = [t for t in _BH_FAM_TOKS if t in q_low]
+
+        # 1. If qk carries a non-generic prefix stem (e.g. continuous_nf_bh_fdr -> continuous_nf_hc3_ols.p_hc3),
+        #    validate against the matching sibling sub-dict's p-value(s) without cross-family collision.
+        if pref_stem and pref_stem not in _BH_GENERIC_STEMS:
+            sub_ps: list[tuple[str, float]] = []
+            for sk, sv in obj.items():
+                if isinstance(sv, dict) and str(sk).lower().startswith(pref_stem):
+                    for spk in _BH_P_SIB_KEYS:
+                        if spk in sv and _is_nonbool_num(sv[spk]):
+                            spv = float(sv[spk])
+                            if math.isfinite(spv):
+                                sub_ps.append((f"{sk}.{spk}", spv))
+            if sub_ps:
+                for sp_lbl, spv in sub_ps:
+                    if qv < spv - 1e-12:
+                        errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} < {sp_lbl}={spv})")
+                continue
+            _bh_scalar_sufs = (
+                "_exact_perm_p", "_perm_p", "_fisher_p", "_welch_p", "_hc3_p",
+                "_ols_p", "_spearman_p", "_mwu_p", "_p_val", "_p_value", "_nominal_p", "_p",
+            )
+            scalar_ps: list[tuple[str, float]] = []
+            for sk, sv in obj.items():
+                if not _is_nonbool_num(sv):
+                    continue
+                sk_low = str(sk).lower()
+                if any(sk_low == f"{pref_stem}{suf}" for suf in _bh_scalar_sufs):
+                    spv = float(sv)
+                    if math.isfinite(spv):
+                        scalar_ps.append((str(sk), spv))
+            if scalar_ps:
+                if q_fams:
+                    fam_scalar = [(sk, spv) for sk, spv in scalar_ps if any(t in sk.lower() for t in q_fams)]
+                    if fam_scalar:
+                        scalar_ps = fam_scalar
+                min_sk, min_sv = min(scalar_ps, key=lambda t: t[1])
+                if qv < min_sv - 1e-12:
+                    errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} < {min_sk}={min_sv})")
+                continue
+
+        if not p_present:
+            continue
+        if q_fams:
+            matched_ps = [pk for pk in p_present if any(t in str(pk).lower() for t in q_fams)]
+            for pk in matched_ps:
+                pv = float(obj[pk])
+                if math.isfinite(pv) and qv < pv - 1e-12:
+                    errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} < {pk}={pv})")
+        elif len(p_present) == 1:
+            pk = p_present[0]
+            pk_fams = [t for t in _BH_FAM_TOKS if t in str(pk).lower()]
+            if pref_stem and pref_stem not in _BH_GENERIC_STEMS and pk_fams:
+                # Non-generic prefixed q (e.g. top_quartile_bh_fdr) must not cross-collide with an unrelated named method p (e.g. spearman_p)
+                continue
+            pv = float(obj[pk])
+            if math.isfinite(pv) and qv < pv - 1e-12:
+                errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} < {pk}={pv})")
+        else:
+            if pref_stem and pref_stem not in _BH_GENERIC_STEMS:
+                cand_ps = [pk for pk in p_present if str(pk).lower().startswith(pref_stem)]
+            else:
+                cand_ps = p_present
+            finite_ps = [(pk, float(obj[pk])) for pk in cand_ps if math.isfinite(float(obj[pk]))]
+            if finite_ps:
+                min_pk, min_pv = min(finite_ps, key=lambda t: t[1])
+                if qv < min_pv - 1e-12:
+                    errors.append(f"{err_code}: {rel}@{path} ({qk}={qv} < min_p({min_pk})={min_pv})")
+    return q_keys
+
+
+def _check_zero_marginal_haldane_dict(obj: dict[str, Any], rel: str, path: str, errors: list[str]) -> None:
+    """Fail loud if a 2x2 table with a zero row/column marginal emits a non-null Haldane/exact OR or CI."""
+    pth_low = path.lower()
+    if any(tok in pth_low for tok in ("self_test", "self_check", "synthetic", "calibration_gate")):
+        return
+    tbl = obj.get("table_2x2")
+    if (
+        isinstance(tbl, list)
+        and len(tbl) == 2
+        and all(isinstance(r, list) and len(r) == 2 and all(_is_nonbool_num(x) for x in r) for r in tbl)
+    ):
+        a, b = float(tbl[0][0]), float(tbl[0][1])
+        c, d = float(tbl[1][0]), float(tbl[1][1])
+        if (a + b == 0.0) or (c + d == 0.0) or (a + c == 0.0) or (b + d == 0.0):
+            bad_fields = [
+                fk for fk in ("odds_ratio_haldane", "odds_ratio_exact", "ci95_haldane")
+                if obj.get(fk) is not None
+            ]
+            if bad_fields:
+                errors.append(
+                    f"ZERO_MARGINAL_HALDANE_OR: {rel}@{path} has zero-marginal table_2x2={tbl} "
+                    f"with non-null {bad_fields} (must be null when any row/col marginal is 0)"
+                )
+
+
+_SINGLE_EXON_SENTINEL_STR_RE = re.compile(r"\b999[_,]?999\s*(?:nt|bp)\b", re.IGNORECASE)
+_FTP_URL_HOST_RE = re.compile(r"\bftp://[A-Za-z0-9._-]+", re.IGNORECASE)
+_FTP_PREFIX_END_RE = re.compile(r"\bftp://$", re.IGNORECASE)
+_WAVE_TAG_PREFIX_RE = re.compile(r"^(?:w|wave|cp)([a-z0-9]+)_", re.IGNORECASE)
+_CP_AUDIT_SUMMARY_RE = re.compile(r"^cp([a-z0-9]+)_hostile_audit_summary\.json$", re.IGNORECASE)
+_POSITIVE_PROMOTION_STRONG_RE = re.compile(
+    r"\b(?:PORTFOLIO_UPGRADE_CANDIDATE|PROMOTE_TO_[A-Z0-9_]+|PROMOTE_CANDIDATE|KEEP_CORE|UPGRADE_TO_CORE)\b"
+)
+_CONFIRMED_TOKEN_RE = re.compile(r"\bCONFIRMED_[A-Z0-9_]+\b")
+_NEGATIVE_CONFIRM_MODIFIER_RE = re.compile(
+    r"(?:NULL|NEG|ARTIFACT|FALSIF|CONFOUND|HOLD|DROP|UNPROVEN|FAIL|NO_|CEILING|INERT|EMPTY|ZERO|ABSENT|UNCONFIRMED)",
+    re.IGNORECASE,
+)
+
+
+def _is_positive_promotion_verdict(val: Any) -> bool:
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    if not s:
+        return False
+    if _POSITIVE_PROMOTION_STRONG_RE.search(s):
+        return True
+    for m in _CONFIRMED_TOKEN_RE.finditer(s):
+        tok = m.group(0)
+        if not _NEGATIVE_CONFIRM_MODIFIER_RE.search(tok):
+            return True
+    return False
+
+
+def _audit_ftp_url_ast(tree: ast.AST, rel_s: str, errors: list[str]) -> None:
+    """AST-level ftp:// URL check ignoring docstrings and self_test/test_ helpers while catching JoinedStr/BinOp."""
+    parent_map: dict[int, ast.AST] = {}
+    docstring_ids: set[int] = set()
+    for parent in ast.walk(tree):
+        if isinstance(parent, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if (
+                parent.body
+                and isinstance(parent.body[0], ast.Expr)
+                and isinstance(parent.body[0].value, ast.Constant)
+                and isinstance(parent.body[0].value.value, str)
+            ):
+                docstring_ids.add(id(parent.body[0].value))
+        for child in ast.iter_child_nodes(parent):
+            parent_map[id(child)] = parent
+
+    def _inside_exempt_fn(n: ast.AST) -> bool:
+        cur: ast.AST | None = n
+        while cur is not None:
+            if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                nm = cur.name.lower()
+                if any(tok in nm for tok in ("self_test", "self_check", "synthetic", "test_")):
+                    return True
+            cur = parent_map.get(id(cur))
+        return False
+
+    reported_lines: set[int] = set()
+    joined_child_ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.JoinedStr):
+            if _inside_exempt_fn(node):
+                continue
+            for v in node.values:
+                joined_child_ids.add(id(v))
+            hit = False
+            for idx, part in enumerate(node.values):
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    if _FTP_URL_HOST_RE.search(part.value):
+                        hit = True
+                        break
+                    if _FTP_PREFIX_END_RE.search(part.value) and idx + 1 < len(node.values) and isinstance(node.values[idx + 1], ast.FormattedValue):
+                        hit = True
+                        break
+            if hit and node.lineno not in reported_lines:
+                reported_lines.add(node.lineno)
+                errors.append(f"FTP_URL_IN_SCRIPT: {rel_s}:L{node.lineno} builds ftp:// URL in f-string (use https://)")
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            if _inside_exempt_fn(node):
+                continue
+            if (
+                isinstance(node.left, ast.Constant)
+                and isinstance(node.left.value, str)
+                and _FTP_PREFIX_END_RE.search(node.left.value)
+                and node.lineno not in reported_lines
+            ):
+                reported_lines.add(node.lineno)
+                errors.append(f"FTP_URL_IN_SCRIPT: {rel_s}:L{node.lineno} concatenates ftp:// URL (use https://)")
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if id(node) in docstring_ids or id(node) in joined_child_ids or _inside_exempt_fn(node):
+                continue
+            if _FTP_URL_HOST_RE.search(node.value) and node.lineno not in reported_lines:
+                reported_lines.add(node.lineno)
+                errors.append(f"FTP_URL_IN_SCRIPT: {rel_s}:L{node.lineno} contains ftp:// URL (use https://)")
+
+
+def _scan_single_exon_sentinel_leaks(data: Any, rel: str, errors: list[str], path: str = "") -> None:
+    """Reject raw single-exon sentinel strings ('999999nt', '999,999 bp', '999_999nt') leaked into output JSONs."""
+    pl = path.lower()
+    if any(tok in pl for tok in ("self_test", "self_check", "synthetic", "calibration_gate")):
+        return
+    if isinstance(data, str):
+        m = _SINGLE_EXON_SENTINEL_STR_RE.search(data)
+        if m is not None:
+            errors.append(
+                f"SINGLE_EXON_SENTINEL_STRING_LEAK: {rel}@{path or '<root>'} leaks raw single-exon sentinel "
+                f"{m.group(0)!r} (render via carbon_als.offtarget_scanner.format_eej_distance)"
+            )
+    elif isinstance(data, dict):
+        for k, v in data.items():
+            nxt = f"{path}.{k}" if path else str(k)
+            if isinstance(v, (dict, list, str)):
+                _scan_single_exon_sentinel_leaks(v, rel, errors, nxt)
+    elif isinstance(data, list):
+        for i, v in enumerate(data):
+            if isinstance(v, (dict, list, str)):
+                _scan_single_exon_sentinel_leaks(v, rel, errors, f"{path}[{i}]")
+
+
+def _check_synthesis_promotion_and_cp_integrity(
+    items: list[tuple[Path, str, dict[str, Any]]],
+    errors: list[str],
+) -> None:
+    """Enforce synthesis-level Rule-3 promotion honesty and ban circular same-wave cp* self-inclusion or null check counts."""
+    failed_leaf_names: set[str] = set()
+    failed_leaf_stems: set[str] = set()
+    for fp, _rel, data in items:
+        if not isinstance(data, dict):
+            continue
+        cg = data.get("calibration_gate") if isinstance(data.get("calibration_gate"), dict) else {}
+        if data.get("published_benchmark_passed") is False or cg.get("published_benchmark_passed") is False:
+            failed_leaf_names.add(fp.name.lower())
+            failed_leaf_stems.add(fp.stem.lower())
+
+    verdict_keys = frozenset({
+        "verdict",
+        "decision",
+        "recommendation",
+        "portfolio_action",
+        "tier",
+        "status",
+        "epistemic_verdict",
+        "proposed_action",
+        "synthesis_verdict",
+        "promotion_status",
+    })
+    leaf_ref_keys = frozenset({
+        "source_leaves",
+        "leaf_files",
+        "included_leaves",
+        "audited_leaves",
+        "inputs",
+        "upstream_files",
+        "upstream_leaves",
+        "source_files",
+    })
+    cp_count_keys = frozenset({
+        "checks_passed",
+        "n_checks_passed",
+        "total_checks",
+        "n_checks",
+        "checks_total",
+        "passed",
+        "all_passed",
+    })
+
+    for fp, rel, data in items:
+        if not isinstance(data, dict) or "synthesis" not in fp.name.lower():
+            continue
+        m_w = _WAVE_TAG_PREFIX_RE.match(fp.name)
+        synth_tag = m_w.group(1).lower() if m_w else None
+        same_wave_cp_name = f"cp{synth_tag}_hostile_audit_summary.json" if synth_tag else None
+
+        def _walk_synth(node: Any, pth: str = "", in_leaf_ref: bool = False, in_cp_block: bool = False) -> None:
+            pl = pth.lower()
+            if any(
+                tok in pl
+                for tok in (
+                    "self_test",
+                    "self_check",
+                    "synthetic",
+                    "calibration_gate",
+                    "contradictions_and_exclusions",
+                    "expected_next_step",
+                    "downstream_audit",
+                )
+            ):
+                return
+            if isinstance(node, dict):
+                # 1. Intra-dict or cross-leaf failed-benchmark positive promotion check
+                nd_cg = node.get("calibration_gate") if isinstance(node.get("calibration_gate"), dict) else {}
+                local_failed = (
+                    node.get("published_benchmark_passed") is False
+                    or nd_cg.get("published_benchmark_passed") is False
+                )
+                ref_failed = False
+                for rk in ("leaf_file", "source_json", "output_json", "source_file", "leaf_json"):
+                    rv = node.get(rk)
+                    if isinstance(rv, str) and rv.strip():
+                        rlow = Path(rv.strip()).name.lower()
+                        if rlow in failed_leaf_names or Path(rlow).stem in failed_leaf_stems:
+                            ref_failed = True
+                            break
+                if local_failed or ref_failed:
+                    for vk in verdict_keys:
+                        if vk in node and _is_positive_promotion_verdict(node.get(vk)):
+                            errors.append(
+                                f"FAILED_BENCHMARK_PROMOTED_IN_SYNTHESIS: {rel}@{pth or '<root>'}.{vk}="
+                                f"{node.get(vk)!r} promotes a task whose published_benchmark_passed is False"
+                            )
+
+                # 2. Same-wave cp* self-inclusion & null cp-check summary guard
+                if in_cp_block:
+                    null_cks = [ck for ck in cp_count_keys if ck in node and node.get(ck) is None]
+                    if null_cks:
+                        errors.append(
+                            f"SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS: {rel}@{pth} has null checkpoint-audit "
+                            f"check field(s) {sorted(null_cks)} (do not read unbuilt cp* summaries into synthesis)"
+                        )
+                for k, v in node.items():
+                    ks = str(k)
+                    kl = ks.lower()
+                    nxt = f"{pth}.{ks}" if pth else ks
+                    child_leaf_ref = in_leaf_ref or (kl in leaf_ref_keys)
+                    child_cp_blk = in_cp_block or any(
+                        tok in kl for tok in ("cp_audit", "cp_hostile", "hostile_audit", "checkpoint_audit")
+                    )
+                    if same_wave_cp_name and child_leaf_ref and kl == same_wave_cp_name:
+                        errors.append(
+                            f"SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS: {rel}@{nxt} lists same-wave "
+                            f"{same_wave_cp_name} as an input leaf"
+                        )
+                    if same_wave_cp_name and child_leaf_ref and isinstance(v, str) and Path(v.strip()).name.lower() == same_wave_cp_name:
+                        errors.append(
+                            f"SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS: {rel}@{nxt} lists same-wave "
+                            f"{same_wave_cp_name} as an input leaf"
+                        )
+                    if isinstance(v, (dict, list)):
+                        _walk_synth(v, nxt, in_leaf_ref=child_leaf_ref, in_cp_block=child_cp_blk)
+            elif isinstance(node, list):
+                for i, v in enumerate(node):
+                    nxt = f"{pth}[{i}]"
+                    if same_wave_cp_name and in_leaf_ref and isinstance(v, str) and Path(v.strip()).name.lower() == same_wave_cp_name:
+                        errors.append(
+                            f"SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS: {rel}@{nxt} lists same-wave "
+                            f"{same_wave_cp_name} as an input leaf"
+                        )
+                    elif isinstance(v, (dict, list)):
+                        _walk_synth(v, nxt, in_leaf_ref=in_leaf_ref, in_cp_block=in_cp_block)
+
+        _walk_synth(data)
+
+
+def _check_cp_benchmark_rollup(items: list[tuple[Path, str, dict[str, Any]]], errors: list[str]) -> None:
+    """Fail loud if cp<tag>_hostile_audit_summary.json reports published_benchmark_passed=True while a same-wave sibling is False."""
+    cp_re = re.compile(r"^cp([a-z0-9]+)_hostile_audit_summary\.json$", re.IGNORECASE)
+    for fp, rel, data in items:
+        m = cp_re.match(fp.name)
+        if not m or not isinstance(data, dict):
+            continue
+        tag = m.group(1).lower()
+        cg = data.get("calibration_gate") if isinstance(data.get("calibration_gate"), dict) else {}
+        cp_pb = data.get("published_benchmark_passed")
+        if cp_pb is None and "published_benchmark_passed" in cg:
+            cp_pb = cg.get("published_benchmark_passed")
+        if cp_pb is not True:
+            continue
+        # 1. Check same-wave sibling outputs (strict tag prefix match so cp0 never collides with w1..w4 or cp3a with w3b!)
+        wave_prefixes = (f"cp{tag}_", f"w{tag}_", f"wave{tag}_")
+        failed_sibs: list[str] = []
+        for s_fp, s_rel, s_data in items:
+            if s_fp.name == fp.name or not isinstance(s_data, dict):
+                continue
+            s_low = s_fp.name.lower()
+            if not s_low.startswith(wave_prefixes):
+                continue
+            s_cg = s_data.get("calibration_gate") if isinstance(s_data.get("calibration_gate"), dict) else {}
+            if s_data.get("published_benchmark_passed") is False or s_cg.get("published_benchmark_passed") is False:
+                failed_sibs.append(s_fp.name)
+        if failed_sibs:
+            errors.append(
+                f"CP_BENCHMARK_ROLLUP_MISMATCH: {rel} claims published_benchmark_passed=True while "
+                f"same-wave sibling(s) {failed_sibs} report published_benchmark_passed=False"
+            )
+        # 2. Check intra-summary per-moonshot benchmark maps if present
+        for mk in ("empirical_benchmarks_by_moonshot", "published_benchmark_map"):
+            mp = data.get(mk)
+            if isinstance(mp, dict) and any(v is False for v in mp.values()):
+                errors.append(
+                    f"CP_BENCHMARK_ROLLUP_MISMATCH: {rel} claims published_benchmark_passed=True while {mk} contains False"
+                )
+
+
+_PVAL_OR_NAME_RE = re.compile(
+    r"(?:^|_)(?:p_?val(?:ue)?|p_?adj|padj|bh_?fdr|fdr_?bh|q_?val(?:ue)?|q_?bh|welch_?p|p_?welch|"
+    r"p_?fisher|fisher_?p|p_?mwu|mwu_?p|exact_?perm_?p|perm_?p|p_?hc3|p_?ols|p_?spearman|spearman_?p|p_?two_?sided)(?:$|_)",
+    re.IGNORECASE,
+)
+
+
+def _audit_float_pval_or_fallback_ast(tree: ast.AST, rel_s: str, errors: list[str]) -> None:
+    """Catch `(pval_or_fdr_expr or <nonzero_numeric>)` truthy fallbacks where 0.0 underflow flips a gate."""
+    # Map child -> parent so we skip `float(row.get("p_val") or ...)` string parsing and self_test/test_ functions
+    parent_map: dict[int, ast.AST] = {}
+    for parent in ast.walk(tree):
+        for child in ast.iter_child_nodes(parent):
+            parent_map[id(child)] = parent
+
+    def _inside_exempt_fn(n: ast.AST) -> bool:
+        cur: ast.AST | None = n
+        while cur is not None:
+            if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                nm = cur.name.lower()
+                if any(tok in nm for tok in ("self_test", "self_check", "synthetic", "test_")):
+                    return True
+            cur = parent_map.get(id(cur))
+        return False
+
+    def _is_direct_float_cast_arg(n: ast.AST) -> bool:
+        par = parent_map.get(id(n))
+        return (
+            isinstance(par, ast.Call)
+            and isinstance(par.func, ast.Name)
+            and par.func.id == "float"
+        )
+
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or) and len(node.values) >= 2):
+            continue
+        if _inside_exempt_fn(node) or _is_direct_float_cast_arg(node):
+            continue
+        # Rightmost constant must be a non-zero numeric literal (e.g. `or 1.0`, `or 1`)
+        rhs = node.values[-1]
+        if not (isinstance(rhs, ast.Constant) and _is_nonbool_num(rhs.value) and float(rhs.value) != 0.0):
+            continue
+        lhs_src = ast.unparse(node.values[0]) if hasattr(ast, "unparse") else ""
+        if _PVAL_OR_NAME_RE.search(lhs_src):
+            errors.append(
+                f"FLOAT_PVAL_OR_TRUTHY_FALLBACK: {rel_s}:L{node.lineno} uses truthy fallback "
+                f"`{lhs_src} or {rhs.value!r}` (0.0 underflow is falsy in Python; use explicit `is not None`)"
+            )
+
+
+_ALL_NULL_SKIP_PATHS = (
+    "self_check",
+    "self_test",
+    "synthetic",
+    "sanity_checks",
+    "citations_verified",
+    "ct_gov",
+    "contradictions_and_exclusions",
+    "study_design_context",
+    "calibration_gate",
+    "_meta",
+)
+_ALL_NULL_OPTIONAL_KEYS = frozenset({
+    "why_stopped",
+    "error",
+    "note",
+    "notes",
+    "alias",
+    "pmid",
+    "pmcid",
+    "acronym",
+    "results_summary",
+    "curated_mendelian_liability",
+    "warning",
+    "warnings",
+    "caveat",
+    "caveats",
+    "exclusion_reason",
+    "censored_reason",
+    "failure_reason",
+    "blocked_reason",
+})
+_ALL_NULL_OPTIONAL_SUFFIXES = (
+    "_note",
+    "_notes",
+    "_error",
+    "_warning",
+    "_caveat",
+    "_reason",
+    "_expected_null",
+    "_optional",
+    "_unmeasured",
+)
+_ALL_NULL_SMALL_REG_COL_RE = re.compile(r"^(?:beta|p_value|beta_.*|p_.*|.*_beta|.*_p)$", re.IGNORECASE)
+_ALL_NULL_BOOL_JOIN_COL_RE = re.compile(
+    r"(?:^|_)(?:detected|matched|found|present|populated|joined|overlap|in_proteome|in_dataset|in_cohort|in_panel)(?:_|$)",
+    re.IGNORECASE,
+)
+_ALL_NULL_BOOL_JOIN_EXEMPT_SUFFIXES = ("_expected_all_false", "_sentinel", "_negative_control")
+_COND_NULL_STAT_KEYS = frozenset({
+    "welch_p", "p_welch", "df", "mde80", "mde80_linear", "se", "log2fc", "delta_mean",
+    "p_primary", "p_primary_source", "perm_p", "min_possible_p",
+    "bh_fdr", "bh_fdr_q", "fdr", "q_bh", "min_possible_fdr_single_hit",
+})
+_COND_NULL_STAT_STATUS_PREFIXES = ("BLOCKED_", "UNDERPOWERED_", "INSUFFICIENT_", "UNMEASURED_", "ZERO_VARIANCE_")
+_COND_NULL_FISHER_KEYS = frozenset({"odds_ratio_exact", "odds_ratio_haldane", "ci95_haldane"})
+_PREPRINT_SERVER_TOKENS = (
+    ("medrxiv", "medRxiv"),
+    ("biorxiv", "bioRxiv"),
+    ("research square", "Research Square"),
+    ("chemrxiv", "ChemRxiv"),
+    ("psyarxiv", "PsyArXiv"),
+    ("osf preprints", "OSF Preprints"),
+    ("arxiv", "arXiv"),
+    ("preprints.org", "Preprints.org"),
+    ("ssrn", "SSRN"),
+)
+
+
+def _check_table_all_null_rows(
+    rows: list[dict[str, Any]],
+    rel: str,
+    tpath: str,
+    errors: list[str],
+    *,
+    min_rows: int = 8,
+    small_reg_min: int | None = 4,
+    check_bool_join: bool = False,
+    require_uniform_frac: float = 0.0,
+) -> None:
+    """Shared all-null table column check supporting both `list[dict]` and `dict[str, dict]` across all audit modes."""
+    small_reg_mode = bool(small_reg_min is not None and small_reg_min <= len(rows) < min_rows)
+    if len(rows) < min_rows and not small_reg_mode:
+        return
+    tpath_low = tpath.lower()
+    if any(tok in tpath_low for tok in _ALL_NULL_SKIP_PATHS):
+        return
+    eff_min = int(small_reg_min) if (small_reg_mode and small_reg_min is not None) else int(min_rows)
+    if require_uniform_frac > 0.0:
+        eff_min = max(eff_min, math.ceil(require_uniform_frac * len(rows)))
+
+    key_counts: dict[str, int] = {}
+    non_null_counts: dict[str, int] = {}
+    for r in rows:
+        for rk, rv in r.items():
+            key_counts[rk] = key_counts.get(rk, 0) + 1
+            if rv is not None:
+                non_null_counts[rk] = non_null_counts.get(rk, 0) + 1
+
+    blocked_statuses = {"BLOCKED_HIGH_VIF", "BLOCKED_RANK_DEFICIENT", "ZERO_VARIANCE_RESPONSE"}
+    for rk, n_present in key_counts.items():
+        if n_present < eff_min or non_null_counts.get(rk, 0) > 0:
+            continue
+        rk_low = str(rk).lower()
+        if rk_low in _ALL_NULL_OPTIONAL_KEYS or rk_low.endswith(_ALL_NULL_OPTIONAL_SUFFIXES):
+            continue
+        rows_with_k = [r for r in rows if rk in r]
+        # Conditional null exemptions for valid statistical/FASTQ sentinel states
+        if rk_low == "exact_perm_p" and all(r.get("is_exact") is False or r.get("is_exact_perm") is False for r in rows_with_k):
+            continue
+        if rk_low in _COND_NULL_FISHER_KEYS and all(r.get("zero_marginal") is True for r in rows_with_k):
+            continue
+        if rk_low == "adapter_readthrough_warn" and all(r.get("adapter_readthrough_expected") is True for r in rows_with_k):
+            continue
+        if rk_low == "top1_chrom" and all(r.get("n_panel_hits") == 0 for r in rows_with_k):
+            continue
+        if rk_low in _COND_NULL_STAT_KEYS and all(
+            r.get("fitted") is False
+            or any(
+                isinstance(sv, str) and sv.startswith(_COND_NULL_STAT_STATUS_PREFIXES)
+                for sk, sv in r.items()
+                if sk in ("status", "welch_status") or str(sk).endswith("_status")
+            )
+            for r in rows_with_k
+        ):
+            continue
+        if small_reg_mode:
+            if not _ALL_NULL_SMALL_REG_COL_RE.match(str(rk)):
+                continue
+            has_blocked = all(
+                any(
+                    isinstance(sv, str) and sv in blocked_statuses
+                    for sk, sv in r.items()
+                    if sk == "status" or str(sk).endswith("_status") or str(sk).startswith("status_")
+                )
+                for r in rows_with_k
+            )
+            if has_blocked:
+                continue
+            errors.append(
+                f"ALL_NULL_SMALL_REGRESSION_TABLE: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
+                f"without an explicit BLOCKED_HIGH_VIF/BLOCKED_RANK_DEFICIENT status (emit VIF-clean fallback or remove dead column)"
+            )
+        else:
+            errors.append(
+                f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
+                f"(dead/unwired feature column; fix upstream loader/key or remove column)"
+            )
+
+    if check_bool_join and len(rows) >= 5:
+        for rk, n_present in key_counts.items():
+            if n_present < 5:
+                continue
+            rk_low = str(rk).lower()
+            if rk_low.endswith(_ALL_NULL_BOOL_JOIN_EXEMPT_SUFFIXES) or not _ALL_NULL_BOOL_JOIN_COL_RE.search(rk_low):
+                continue
+            vals_b = [r.get(rk) for r in rows if rk in r]
+            if all(v is False for v in vals_b):
+                errors.append(
+                    f"ALL_FALSE_BOOLEAN_JOIN_COL: {rel}@{tpath}.{rk} is False across all {n_present}/{len(rows)} rows "
+                    f"(dead/unwired join or detection column; assert >=1 hit or tag *_expected_all_false)"
+                )
+
+
+def _scan_all_null_tables_recursive(
+    obj: Any,
+    rel: str,
+    errors: list[str],
+    path: str = "",
+    *,
+    min_rows: int = 5,
+    small_reg_min: int | None = 4,
+) -> None:
+    """Recursive all-null table scanner used by `audit_exploratory_dir` (--dir parity with `_audit_phase6_output_contracts`)."""
+    min_tbl_n = min(min_rows, small_reg_min) if small_reg_min is not None else min_rows
+    if isinstance(obj, dict):
+        dict_rows = [v for v in obj.values() if isinstance(v, dict)]
+        if len(dict_rows) >= min_tbl_n:
+            u_frac = 0.8 if len(dict_rows) < len(obj) else 0.0
+            _check_table_all_null_rows(
+                dict_rows, rel, path, errors,
+                min_rows=min_rows, small_reg_min=small_reg_min,
+                check_bool_join=False, require_uniform_frac=u_frac,
+            )
+        for k, v in obj.items():
+            if isinstance(v, (dict, list)):
+                _scan_all_null_tables_recursive(
+                    v, rel, errors, f"{path}.{k}" if path else str(k),
+                    min_rows=min_rows, small_reg_min=small_reg_min,
+                )
+    elif isinstance(obj, list):
+        if len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj):
+            _check_table_all_null_rows(
+                obj, rel, path, errors,
+                min_rows=min_rows, small_reg_min=small_reg_min,
+                check_bool_join=False, require_uniform_frac=0.0,
+            )
+        for i, v in enumerate(obj):
+            if isinstance(v, (dict, list)):
+                _scan_all_null_tables_recursive(
+                    v, rel, errors, f"{path}[{i}]",
+                    min_rows=min_rows, small_reg_min=small_reg_min,
+                )
+
+
+def _check_citations_preprint_server_parity(
+    data: Any,
+    rel: str,
+    errors: list[str],
+    *,
+    check_non_cshl_doi_prefixes: bool = True,
+) -> None:
+    """Detect contradictory preprint server labels in `citations_verified` while exempting peer-reviewed VoR upgrades."""
+    if not isinstance(data, dict):
+        return
+    cits = data.get("citations_verified")
+    if not isinstance(cits, dict):
+        return
+
+    def _norm_srv(val: Any) -> str | None:
+        if val is None or isinstance(val, bool):
+            return None
+        low = str(val).strip().lower()
+        if not low or low in ("none", "n/a", "preprint"):
+            return None
+        for tok, canon in _PREPRINT_SERVER_TOKENS:
+            if tok in low:
+                return canon
+        return None
+
+    for ck, cv in cits.items():
+        if not isinstance(cv, dict):
+            continue
+        s1 = _norm_srv(cv.get("preprint_server"))
+        s2 = _norm_srv(cv.get("preprint_server_verified"))
+        if s1 and s2 and s1 != s2:
+            errors.append(
+                f"PREPRINT_SERVER_LABEL_MISMATCH: {rel}@citations_verified.{ck} has conflicting "
+                f"preprint_server={s1!r} vs preprint_server_verified={s2!r}"
+            )
+            continue
+        srv = s2 or s1
+        j_str = str(cv.get("journal") or "").strip()
+        j_low = j_str.lower()
+        j_srv = _norm_srv(j_str)
+        is_vor_upgraded = bool(
+            cv.get("is_preprint") is False
+            and (cv.get("peer_reviewed_journal_doi") or cv.get("pmid"))
+            and j_srv is None
+            and "preprint" not in j_low
+        )
+        if srv:
+            if j_srv and j_srv != srv:
+                errors.append(
+                    f"PREPRINT_SERVER_LABEL_MISMATCH: {rel}@citations_verified.{ck} server={srv!r} "
+                    f"contradicts journal={j_str!r}"
+                )
+            elif (not is_vor_upgraded) and (cv.get("is_preprint") is True or "preprint" in j_low) and srv.lower() not in j_low:
+                errors.append(
+                    f"PREPRINT_SERVER_LABEL_MISMATCH: {rel}@citations_verified.{ck} server={srv!r} "
+                    f"is missing from preprint journal={j_str!r}"
+                )
+        if check_non_cshl_doi_prefixes and j_srv in ("bioRxiv", "medRxiv"):
+            doi_norm = re.sub(
+                r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", str(cv.get("doi") or "").strip(), flags=re.IGNORECASE
+            ).lower()
+            expected_prefix_srv = (
+                "Research Square" if doi_norm.startswith("10.21203/rs.3") else
+                "ChemRxiv" if doi_norm.startswith("10.26434/") else
+                "PsyArXiv" if doi_norm.startswith("10.31234/") else
+                "OSF Preprints" if doi_norm.startswith("10.31219/") else
+                "arXiv" if doi_norm.startswith("10.48550/") else None
+            )
+            if expected_prefix_srv:
+                errors.append(
+                    f"PREPRINT_SERVER_LABEL_MISMATCH: {rel}@citations_verified.{ck} DOI:{doi_norm} "
+                    f"belongs to {expected_prefix_srv!r} but journal={j_str!r}"
+                )
+
+
+def _scan_recursive_invariants(
+    obj: Any,
+    rel: str,
+    errors: list[str],
+    path: str = "",
+    *,
+    enforce_zero_marginal_haldane: bool = False,
+    enforce_small_n_fdr_floor: bool = False,
+    enforce_p30_accounting: bool = False,
+) -> None:
+    """Catch swallowed try/except {'error': '...'} payloads, family-aware BH-FDR (q < p) inversions,
+    zero-marginal Haldane ORs, permutation p < p_min floor violations, small-N parametric FDR < 0.05 below floor,
+    SHIFT_POSITIVE_TIER1 per-unit/BH-FDR gate bypasses, and unresolved unit-accounting or coord-sort counts."""
     if isinstance(obj, dict):
         err_val = obj.get("error")
         if isinstance(err_val, str) and err_val.strip():
             errors.append(f"SWALLOWED_ERROR_KEY: {rel}@{path or '<root>'} ({err_val[:80]})")
-        q_keys = [k for k in obj if (k.startswith("q_bh") or k == "fdr_bh") and isinstance(obj[k], (int, float))]
-        if q_keys:
-            p_val = next(
-                (float(obj[pk]) for pk in ("p_value", "covariate_adjusted_nominal_p", "p_paired_t", "p_welch") if isinstance(obj.get(pk), (int, float))),
-                None,
+        path_low = path.lower()
+        in_test_path = any(tok in path_low for tok in ("self_test", "synthetic", "self_check", "calibration_gate"))
+        in_synth_test = any(tok in path_low for tok in ("self_test", "synthetic", "self_check"))
+        # Positive invariant: SHIFT_POSITIVE_TIER1 MUST clear per-unit floor AND bh_fdr_q < 0.05 (and perm_p < 0.05 if present)!
+        if not in_test_path and str(obj.get("call_status") or "").strip() == "SHIFT_POSITIVE_TIER1":
+            q_val = obj.get("bh_fdr_q")
+            if not _is_nonbool_num(q_val):
+                q_val = next(
+                    (obj[qk] for qk in obj if _is_nonbool_num(obj[qk]) and (_is_prob_bh_key(qk, broad_q_keys=True) or str(qk).lower() in ("bh_fdr_q", "fdr_q"))),
+                    None,
+                )
+            p_ok = (
+                "perm_p" not in obj
+                or (_is_nonbool_num(obj.get("perm_p")) and math.isfinite(float(obj["perm_p"])) and float(obj["perm_p"]) < 0.05)
             )
-            for qk in q_keys:
-                qv = float(obj[qk])
-                if qv < -1e-12 or qv > 1.0 + 1e-12 or (p_val is not None and qv < p_val - 1e-12):
-                    errors.append(f"BH_FDR_LESS_THAN_P: {rel}@{path} ({qk}={qv} < p={p_val})")
-            if any(mk in obj and isinstance(obj.get(mk), (int, float)) for mk in ("raw_min_p_in_window", "locus_min_p", "window_min_p")):
+            q_ok = _is_nonbool_num(q_val) and math.isfinite(float(q_val)) and float(q_val) < 0.05
+            if obj.get("clears_per_unit_floor") is not True or obj.get("clears_pooled_floor") is False or not q_ok or not p_ok:
+                errors.append(
+                    f"TIER1_BYPASS_PER_UNIT_OR_FDR: {rel}@{path} emits SHIFT_POSITIVE_TIER1 with "
+                    f"clears_per_unit_floor={obj.get('clears_per_unit_floor')!r}, bh_fdr_q={q_val!r}, perm_p={obj.get('perm_p')!r}"
+                )
+        # Decoupled non-empirical accounting invariants (Phase 30+ & --dir; note checked inside calibration_gate too!)
+        if enforce_p30_accounting and not in_synth_test:
+            if _is_nonbool_num(obj.get("n_unaccounted_units")) and float(obj["n_unaccounted_units"]) > 0:
+                errors.append(
+                    f"UNACCOUNTED_UNITS_DETECTED: {rel}@{path or '<root>'} has n_unaccounted_units={obj['n_unaccounted_units']}"
+                )
+            if _is_nonbool_num(obj.get("n_unexpected_coord_sorted_suspects")) and float(obj["n_unexpected_coord_sorted_suspects"]) > 0:
+                errors.append(
+                    f"UNRESOLVED_COORD_SORTED_SUSPECTS: {rel}@{path or '<root>'} has n_unexpected_coord_sorted_suspects={obj['n_unexpected_coord_sorted_suspects']}"
+                )
+        if not any(tok in path_low for tok in ("self_test", "synthetic", "self_check")):
+            q_keys = _check_bh_fdr_monotonicity_dict(obj, rel, path, errors, broad_q_keys=False, err_code="BH_FDR_LESS_THAN_P")
+            if q_keys and any(mk in obj and _is_nonbool_num(obj.get(mk)) for mk in ("raw_min_p_in_window", "locus_min_p", "window_min_p")):
                 errors.append(
                     f"POST_SELECTION_GWAS_BH_FDR: {rel}@{path} pairs post-selection window min-p with BH-FDR {q_keys} "
                     f"(use within-window Bonferroni p_bonf_window_variants only; never apply cross-gene BH-FDR to locus min-p)"
                 )
+        if enforce_zero_marginal_haldane:
+            _check_zero_marginal_haldane_dict(obj, rel, path, errors)
         # Permutation floor guard: p must NEVER fall below exact achievable floor p_min (catches asymmetric |diff| 2v3 bugs!)
         perm_p_k = next(
-            (pk for pk in ("exact_replicate_perm_p", "exact_perm_p", "perm_p") if isinstance(obj.get(pk), (int, float)) and not isinstance(obj.get(pk), bool)),
+            (pk for pk in ("exact_replicate_perm_p", "exact_perm_p", "perm_p") if _is_nonbool_num(obj.get(pk))),
             None,
         )
         perm_min_k = next(
-            (mk for mk in ("exact_replicate_perm_min_p", "exact_permutation_min_p", "perm_min_p") if isinstance(obj.get(mk), (int, float)) and not isinstance(obj.get(mk), bool)),
+            (mk for mk in ("exact_replicate_perm_min_p", "exact_permutation_min_p", "perm_min_p", "min_possible_p") if _is_nonbool_num(obj.get(mk))),
             None,
         )
         if perm_p_k and perm_min_k:
             pp_v, pm_v = float(obj[perm_p_k]), float(obj[perm_min_k])
-            if pp_v < pm_v - 1e-9:
+            if pp_v < pm_v - 1e-6:
                 errors.append(f"PERM_P_BELOW_MIN_FLOOR: {rel}@{path} ({perm_p_k}={pp_v} < {perm_min_k}={pm_v})")
-        if perm_min_k and isinstance(obj.get("genes"), dict):
-            pm_parent = float(obj[perm_min_k])
-            for g_k, g_v in obj["genes"].items():
-                if isinstance(g_v, dict):
-                    gp_k = next(
-                        (pk for pk in ("exact_perm_p", "exact_replicate_perm_p", "perm_p") if isinstance(g_v.get(pk), (int, float)) and not isinstance(g_v.get(pk), bool)),
-                        None,
-                    )
-                    if gp_k and float(g_v[gp_k]) < pm_parent - 1e-9:
+        if perm_min_k and not any(tok in path_low for tok in ("self_test", "synthetic", "self_check")):
+            pm_v_pow = float(obj[perm_min_k])
+            if pm_v_pow >= 0.05 - 1e-12:
+                for pw_k, pw_v in obj.items():
+                    if pw_v is True and _PERM_POWERED_KEY_RE.match(str(pw_k)):
                         errors.append(
-                            f"PERM_P_BELOW_MIN_FLOOR: {rel}@{path}.genes.{g_k} ({gp_k}={float(g_v[gp_k])} < parent {perm_min_k}={pm_parent})"
+                            f"IMPOSSIBLE_PERM_POWER_CLAIM: {rel}@{path} claims {pw_k}=True "
+                            f"despite {perm_min_k}={pm_v_pow} >= 0.05"
                         )
+        # Small-N parametric FDR below nonparametric permutation floor guard (catches zero-var Welch q<0.05 when min_p>=0.05!)
+        if enforce_small_n_fdr_floor and not in_test_path:
+            eff_pm_k = perm_min_k
+            eff_pm_v: float | None = float(obj[perm_min_k]) if perm_min_k else None
+            if eff_pm_v is None:
+                for child_pk in ("perm", "exact_perm", "permutation_test"):
+                    ch_d = obj.get(child_pk)
+                    if isinstance(ch_d, dict):
+                        c_mk = next(
+                            (mk for mk in ("exact_replicate_perm_min_p", "exact_permutation_min_p", "perm_min_p", "min_possible_p") if _is_nonbool_num(ch_d.get(mk))),
+                            None,
+                        )
+                        if c_mk:
+                            eff_pm_k = f"{child_pk}.{c_mk}"
+                            eff_pm_v = float(ch_d[c_mk])
+                            break
+            if eff_pm_v is not None and math.isfinite(eff_pm_v) and eff_pm_v >= 0.05 - 1e-12:
+                pm_stem = _bh_prefix_stem(eff_pm_k.rsplit(".", 1)[-1]) if eff_pm_k else ""
+                for qk, qv in obj.items():
+                    if not _is_nonbool_num(qv):
+                        continue
+                    qk_l = str(qk).lower()
+                    if not (_is_prob_bh_key(qk, broad_q_keys=True) or qk_l in ("bh_fdr_q", "fdr_q", "q_primary")):
+                        continue
+                    q_stem = _bh_prefix_stem(qk)
+                    if pm_stem and q_stem and q_stem not in _BH_GENERIC_STEMS and pm_stem != q_stem:
+                        continue
+                    q_f = float(qv)
+                    if math.isfinite(q_f) and q_f < 0.05:
+                        errors.append(
+                            f"SMALL_N_PARAMETRIC_FDR_BELOW_PERM_FLOOR: {rel}@{path} emits {qk}={q_f} < 0.05 "
+                            f"despite {eff_pm_k}={eff_pm_v} >= 0.05 (gate small-N BH-FDR on exact permutation p, not parametric Welch)"
+                        )
+        if perm_min_k:
+            pm_parent = float(obj[perm_min_k])
+            for sub_tbl_k in ("genes", "features", "panel"):
+                sub_tbl = obj.get(sub_tbl_k)
+                if isinstance(sub_tbl, dict):
+                    for g_k, g_v in sub_tbl.items():
+                        if isinstance(g_v, dict):
+                            gp_k = next(
+                                (pk for pk in ("exact_perm_p", "exact_replicate_perm_p", "perm_p") if _is_nonbool_num(g_v.get(pk))),
+                                None,
+                            )
+                            if gp_k and float(g_v[gp_k]) < pm_parent - 1e-6:
+                                errors.append(
+                                    f"PERM_P_BELOW_MIN_FLOOR: {rel}@{path}.{sub_tbl_k}.{g_k} ({gp_k}={float(g_v[gp_k])} < parent {perm_min_k}={pm_parent})"
+                                )
+                            if enforce_small_n_fdr_floor and not in_test_path and pm_parent >= 0.05 - 1e-12:
+                                for qk, qv in g_v.items():
+                                    if _is_nonbool_num(qv) and (_is_prob_bh_key(qk, broad_q_keys=True) or str(qk).lower() in ("bh_fdr_q", "fdr_q", "q_primary")):
+                                        if math.isfinite(float(qv)) and float(qv) < 0.05:
+                                            errors.append(
+                                                f"SMALL_N_PARAMETRIC_FDR_BELOW_PERM_FLOOR: {rel}@{path}.{sub_tbl_k}.{g_k} emits {qk}={float(qv)} < 0.05 "
+                                                f"despite parent {perm_min_k}={pm_parent} >= 0.05"
+                                            )
         for k, v in obj.items():
             if isinstance(v, (dict, list)):
-                _scan_recursive_invariants(v, rel, errors, f"{path}.{k}" if path else str(k))
+                _scan_recursive_invariants(
+                    v, rel, errors, f"{path}.{k}" if path else str(k),
+                    enforce_zero_marginal_haldane=enforce_zero_marginal_haldane,
+                    enforce_small_n_fdr_floor=enforce_small_n_fdr_floor,
+                    enforce_p30_accounting=enforce_p30_accounting,
+                )
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             if isinstance(v, (dict, list)):
-                _scan_recursive_invariants(v, rel, errors, f"{path}[{i}]")
+                _scan_recursive_invariants(
+                    v, rel, errors, f"{path}[{i}]",
+                    enforce_zero_marginal_haldane=enforce_zero_marginal_haldane,
+                    enforce_small_n_fdr_floor=enforce_small_n_fdr_floor,
+                    enforce_p30_accounting=enforce_p30_accounting,
+                )
 
 
 def _reject_non_rfc8259(const: str) -> Any:
@@ -1064,6 +1994,13 @@ def _audit_phase6_scripts(
                                 f"(collides with '50BP' or misses underscored 'OPTION_2'; use exact enum set or boundary regex)"
                             )
 
+                is_p29_w5_or_p30_plus = (
+                    bool(re.match(r"^phase[3-9]\d_", phase_name))
+                    or (bool(re.match(r"^phase29_", phase_name)) and bool(re.match(r"^(?:3\d|[4-9]\d)[a-z]?_", sfp.name)))
+                )
+                if is_p29_w5_or_p30_plus and not sfp.name.startswith("_pass2_"):
+                    _audit_float_pval_or_fallback_ast(tree, rel_s, errors)
+
                 # Phase 19+ Wave-1 Retrospective AST Gates (scoped to phase19 Wave 1+ and all phase20+ scripts):
                 #   (a) REGISTRY_CSV_NONEXISTENT_COL_REF: catches non-existent column string literals on portfolio/subnode/trials CSVs.
                 #   (b) EXCEL_READ_ONLY_ON_SUPPLEMENT: catches openpyxl.load_workbook(..., read_only=True) on MOESM/Supplementary .xlsx files.
@@ -1776,6 +2713,30 @@ def _scan_spearman_and_fastq_hygiene(
                         f"missing {', '.join(missing_parts)}"
                     )
 
+        # Gate 3b: Mollicute CDS subset conservation invariant (catches stride-mismatched 2-pass bugs)
+        cds_r = obj.get("mollicute_cds_reads")
+        tot_r = obj.get("mollicute_reads") if "mollicute_reads" in obj else obj.get("mollicute_total_reads")
+        if (
+            isinstance(cds_r, int) and not isinstance(cds_r, bool)
+            and isinstance(tot_r, int) and not isinstance(tot_r, bool)
+            and cds_r > tot_r
+        ):
+            errors.append(
+                f"MOLLICUTE_CDS_GT_TOTAL: {rel}@{path or '<root>'} "
+                f"mollicute_cds_reads={cds_r} > mollicute_total={tot_r}"
+            )
+        cds_k = obj.get("n_distinct_mollicute_cds_kmers")
+        tot_k = obj.get("n_distinct_mollicute_kmers")
+        if (
+            isinstance(cds_k, int) and not isinstance(cds_k, bool)
+            and isinstance(tot_k, int) and not isinstance(tot_k, bool)
+            and cds_k > tot_k
+        ):
+            errors.append(
+                f"MOLLICUTE_CDS_GT_TOTAL: {rel}@{path or '<root>'} "
+                f"n_distinct_mollicute_cds_kmers={cds_k} > n_distinct_mollicute_kmers={tot_k}"
+            )
+
         for kk, vv in obj.items():
             if isinstance(vv, (dict, list)):
                 _scan_spearman_and_fastq_hygiene(
@@ -1918,98 +2879,23 @@ def _audit_phase6_output_contracts(
         is_p8_w4_plus = (phase_name != "phase8_post_v22" and is_p8) or (
             phase_name == "phase8_post_v22" and not fp.name.startswith(("wave0_", "cp1_"))
         )
-        all_null_skip_paths = (
-            "self_check",
-            "self_test",
-            "synthetic",
-            "sanity_checks",
-            "citations_verified",
-            "ct_gov",
-            "contradictions_and_exclusions",
-            "study_design_context",
+        is_p29_local = bool(re.match(r"^phase(?:29|[3-9]\d)[a-z]?_", phase_name))
+        is_p30_or_w6b = bool(re.match(r"^phase[3-9]\d[a-z]?_", phase_name)) or (
+            is_p29_local and not fp.name.lower().startswith(("cp0_", "w0_", "w1_", "cp1_", "w2_", "cp2_", "w3", "cp3", "w4_", "cp4_", "w5_", "cp5_", "w6a_", "cp6a_"))
         )
-        all_null_optional_keys = {
-            "why_stopped",
-            "error",
-            "note",
-            "notes",
-            "alias",
-            "pmid",
-            "pmcid",
-            "acronym",
-            "results_summary",
-            "curated_mendelian_liability",
-            "warning",
-            "warnings",
-            "caveat",
-            "caveats",
-            "exclusion_reason",
-            "censored_reason",
-            "failure_reason",
-            "blocked_reason",
-        }
-        all_null_optional_suffixes = ("_note", "_notes", "_error", "_warning", "_caveat", "_reason")
         is_w4 = is_w4_plus
 
-        def _check_table_all_null(rows: list[dict[str, Any]], tpath: str) -> None:
-            min_rows = 8 if is_p8 else 20
-            small_reg_mode = bool(is_p9 and 4 <= len(rows) < min_rows)
-            if not is_p7 or (len(rows) < min_rows and not small_reg_mode):
+        def _check_table_all_null(rows: list[dict[str, Any]], tpath: str, *, require_uniform_frac: float = 0.0) -> None:
+            if not is_p7:
                 return
-            if any(tok in tpath for tok in all_null_skip_paths):
-                return
-            eff_min = 4 if small_reg_mode else min_rows
-            key_counts: dict[str, int] = {}
-            non_null_counts: dict[str, int] = {}
-            for r in rows:
-                for rk, rv in r.items():
-                    key_counts[rk] = key_counts.get(rk, 0) + 1
-                    if rv is not None:
-                        non_null_counts[rk] = non_null_counts.get(rk, 0) + 1
-            blocked_statuses = {"BLOCKED_HIGH_VIF", "BLOCKED_RANK_DEFICIENT", "ZERO_VARIANCE_RESPONSE"}
-            for rk, n_present in key_counts.items():
-                if n_present < eff_min or non_null_counts.get(rk, 0) > 0:
-                    continue
-                rk_low = str(rk).lower()
-                if rk_low in all_null_optional_keys or rk_low.endswith(all_null_optional_suffixes):
-                    continue
-                if small_reg_mode:
-                    if not small_reg_col_re.match(str(rk)):
-                        continue
-                    # Exempt blocked regression columns when rows explicitly emit a blocked status
-                    has_blocked = all(
-                        any(
-                            isinstance(sv, str) and sv in blocked_statuses
-                            for sk, sv in r.items()
-                            if sk == "status" or str(sk).endswith("_status") or str(sk).startswith("status_")
-                        )
-                        for r in rows
-                        if rk in r
-                    )
-                    if has_blocked:
-                        continue
-                    errors.append(
-                        f"ALL_NULL_SMALL_REGRESSION_TABLE: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
-                        f"without an explicit BLOCKED_HIGH_VIF/BLOCKED_RANK_DEFICIENT status (emit VIF-clean fallback or remove dead column)"
-                    )
-                else:
-                    errors.append(
-                        f"ALL_NULL_EMITTED_COLUMN: {rel}@{tpath}.{rk} is null across all {n_present}/{len(rows)} rows "
-                        f"(dead/unwired feature column; fix upstream loader/key or remove column)"
-                    )
-            if is_p10 and len(rows) >= 5:
-                for rk, n_present in key_counts.items():
-                    if n_present < 5:
-                        continue
-                    rk_low = str(rk).lower()
-                    if rk_low.endswith(bool_join_exempt_suffixes) or not bool_join_col_re.search(rk_low):
-                        continue
-                    vals_b = [r.get(rk) for r in rows if rk in r]
-                    if all(v is False for v in vals_b):
-                        errors.append(
-                            f"ALL_FALSE_BOOLEAN_JOIN_COL: {rel}@{tpath}.{rk} is False across all {n_present}/{len(rows)} rows "
-                            f"(dead/unwired join or detection column; assert >=1 hit or tag *_expected_all_false)"
-                        )
+            min_rows = 5 if is_p30_or_w6b else (8 if is_p8 else 20)
+            _check_table_all_null_rows(
+                rows, rel, tpath, errors,
+                min_rows=min_rows,
+                small_reg_min=4 if is_p9 else None,
+                check_bool_join=is_p10,
+                require_uniform_frac=require_uniform_frac,
+            )
 
         def _check_str_hygiene(val: str, spath: str) -> None:
             if not is_p7:
@@ -2154,7 +3040,11 @@ def _audit_phase6_output_contracts(
                         )
                 if is_p7:
                     min_tbl_n = 4 if is_p9 else (8 if is_p8 else 20)
-                    if len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj.values()):
+                    if is_p30_or_w6b:
+                        dict_rows = [v for v in obj.values() if isinstance(v, dict)]
+                        if len(dict_rows) >= min_tbl_n:
+                            _check_table_all_null(dict_rows, path, require_uniform_frac=0.8 if len(dict_rows) < len(obj) else 0.0)
+                    elif len(obj) >= min_tbl_n and all(isinstance(v, dict) for v in obj.values()):
                         _check_table_all_null(list(obj.values()), path)
                     # Hard VIF >= 5.0 refusal invariant + separated zero-variance p_welch==1.0 guard (CP-4 Rule 10)
                     if not any(tok in path for tok in ("self_check", "self_test", "synthetic")):
@@ -2280,13 +3170,38 @@ def _audit_phase6_output_contracts(
             errors.append(f"MISSING_STUDY_DESIGN_CONTEXT: {rel} (Wave 3+ requires non-empty {list(req_sdc)})")
 
         cg = data.get("calibration_gate")
-        cg_ok = (
+        cg_calibrated = (
             isinstance(cg, dict)
             and cg.get("synthetic_self_test_passed") is True
             and cg.get("published_benchmark_passed") is True
         )
+        # Rule 3 (Canonical Compartment Positive-Control / Sensitivity-Ceiling Quarantine):
+        # Allow honest published_benchmark_passed=False ONLY when synthetic_self_test_passed=True,
+        # root published_benchmark_passed is not True, epistemic_verdict explicitly starts with
+        # UNPROVEN_UNTESTED, and a concrete (>=30-char) discriminating upgrade specification is present.
+        cg_upgrade = (
+            (cg.get("discriminating_upgrade_if_uncalibrated") or cg.get("discriminating_upgrade") or "")
+            if isinstance(cg, dict)
+            else ""
+        )
+        cg_honest_ceiling = (
+            isinstance(cg, dict)
+            and cg.get("synthetic_self_test_passed") is True
+            and cg.get("published_benchmark_passed") is False
+            and data.get("published_benchmark_passed") is not True
+            and isinstance(cg.get("epistemic_verdict"), str)
+            and cg["epistemic_verdict"].strip().upper().startswith("UNPROVEN_UNTESTED")
+            and isinstance(cg_upgrade, str)
+            and len(cg_upgrade.strip()) >= 30
+        )
+        cg_ok = cg_calibrated or cg_honest_ceiling
         if not cg_ok:
-            errors.append(f"MISSING_CALIBRATION_GATE: {rel} (Wave 3+ requires calibration_gate with synthetic_self_test_passed=True and published_benchmark_passed=True)")
+            errors.append(
+                f"MISSING_CALIBRATION_GATE: {rel} (Wave 3+ requires calibration_gate with "
+                f"synthetic_self_test_passed=True and published_benchmark_passed=True, or an explicit "
+                f"Rule-3 UNPROVEN_UNTESTED sensitivity-ceiling quarantine with published_benchmark_passed=False, "
+                f"epistemic_verdict='UNPROVEN_UNTESTED*', and a >=30-char discriminating_upgrade_if_uncalibrated)"
+            )
         elif is_p9 and isinstance(cg.get("published_benchmark_summary"), dict):
             leaked_syn = [
                 str(k) for k in cg["published_benchmark_summary"]
@@ -2673,7 +3588,7 @@ def _audit_phase6_output_contracts(
                             for sk, n_sk in sk_seen.items():
                                 if n_sk >= 4 and sk_nonnull.get(sk, 0) == 0:
                                     sk_low = str(sk).lower()
-                                    if sk_low in all_null_optional_keys or sk_low.endswith(_sub_null_exempt_suffixes):
+                                    if sk_low in _ALL_NULL_OPTIONAL_KEYS or sk_low.endswith(_sub_null_exempt_suffixes):
                                         continue
                                     errors.append(
                                         f"ALL_NULL_NESTED_SUBFIELD: {rel}@{tpath}[*].{rk}.{sk} is null across all "
@@ -3129,7 +4044,6 @@ def _audit_phase6_output_contracts(
             is_p12_w4_plus = is_p13 or bool(re.match(r"^(?:wave|cp)(?:[4-9]|[1-9]\d)", fp.name.lower()))
             if is_p12_w4_plus and isinstance(cits, dict):
                 _non_journal_doi_prefixes = (
-                    "10.1101/",
                     "10.64898/",
                     "10.21203/",
                     "10.31219/",
@@ -3142,7 +4056,7 @@ def _audit_phase6_output_contracts(
                     if not isinstance(cv, dict) or cv.get("not_indexed_in_pubmed") is True:
                         continue
                     doi_s = str(cv.get("doi") or "").strip().lower()
-                    if not doi_s.startswith("10.") or doi_s.startswith(_non_journal_doi_prefixes):
+                    if not doi_s.startswith("10.") or _is_preprint_doi(doi_s) or doi_s.startswith(_non_journal_doi_prefixes):
                         continue
                     has_num_pmid = any(
                         str(cv.get(pf) or "").strip().isdigit()
@@ -3488,63 +4402,20 @@ def _audit_phase6_output_contracts(
 
                         _walk_acc_parity(data)
 
-                    # Phase 14+ Track-2 Retrospective Gates:
-                    #   (a) GENERIC_BH_FDR_MONOTONICITY_VIOLATION: catches q < p across sibling p/bh_fdr keys (estimator-family matched)
+                    # Phase 14+ Track-2 Retrospective Gates (delegates BH-FDR to consolidated _check_bh_fdr_monotonicity_dict!):
+                    #   (a) GENERIC_BH_FDR_MONOTONICITY_VIOLATION: broad q-keys (fdr / *_fdr / q_value) on Phase 14+
                     #   (b) SMALL_N_SPEARMAN_BELOW_EXACT_FLOOR: catches asymptotic Spearman underflow on n=3..8
-                    _p_sib_keys = frozenset({
-                        "welch_p", "p_welch", "p_hc3", "did_welch_p", "spearman_p", "p_spearman",
-                        "p_fe", "p_ols", "p_adj", "p_perm", "p_paired_t",
-                        "wk16_p_nominal_from_ci", "p_nominal_from_ci",
-                        "p_value", "p_val", "nominal_p",
-                    })
-                    _fam_toks = ("did", "hc3", "welch", "spearman", "ols", "fe", "wk16", "perm")
                     _n_sib_keys = ("n_proteins", "n_pairs", "n_donors", "n_samples", "n")
 
                     def _walk_p14_stats_gates(node_s: Any, spath: str = "") -> None:
                         if any(tok in spath for tok in ("self_test", "synthetic", "self_check")):
                             return
                         if isinstance(node_s, dict):
-                            p_present = [k for k in _p_sib_keys if k in node_s and isinstance(node_s[k], (int, float)) and not isinstance(node_s[k], bool)]
-                            q_present = [
-                                k for k in node_s
-                                if (
-                                    "bh_fdr" in str(k).lower()
-                                    or str(k).lower().endswith(("_fdr", "_q_bh"))
-                                    or str(k).lower() in ("fdr", "q_bh", "q_value")
-                                )
-                                and not str(k).lower().startswith(("n_", "count_"))
-                                and isinstance(node_s[k], (int, float)) and not isinstance(node_s[k], bool)
-                            ]
-                            if p_present and q_present:
-                                for qk in q_present:
-                                    qv = float(node_s[qk])
-                                    if not math.isfinite(qv):
-                                        continue
-                                    q_low = str(qk).lower()
-                                    q_fams = [t for t in _fam_toks if t in q_low]
-                                    if q_fams:
-                                        matched_ps = [pk for pk in p_present if any(t in str(pk).lower() for t in q_fams)]
-                                        for pk in matched_ps:
-                                            pv = float(node_s[pk])
-                                            if math.isfinite(pv) and qv < pv - 1e-12:
-                                                errors.append(
-                                                    f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < {pk}={pv}"
-                                                )
-                                    elif len(p_present) == 1:
-                                        pk = p_present[0]
-                                        pv = float(node_s[pk])
-                                        if math.isfinite(pv) and qv < pv - 1e-12:
-                                            errors.append(
-                                                f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < {pk}={pv}"
-                                            )
-                                    else:
-                                        finite_ps = [(pk, float(node_s[pk])) for pk in p_present if math.isfinite(float(node_s[pk]))]
-                                        if finite_ps:
-                                            min_pk, min_pv = min(finite_ps, key=lambda t: t[1])
-                                            if qv < min_pv - 1e-12:
-                                                errors.append(
-                                                    f"GENERIC_BH_FDR_MONOTONICITY_VIOLATION: {rel}@{spath}: {qk}={qv} < min_p({min_pk})={min_pv}"
-                                                )
+                            _check_bh_fdr_monotonicity_dict(
+                                node_s, rel, spath, errors,
+                                broad_q_keys=True,
+                                err_code="GENERIC_BH_FDR_MONOTONICITY_VIOLATION",
+                            )
                             for sp_k in ("spearman_p", "p_spearman"):
                                 sp_p = node_s.get(sp_k)
                                 if isinstance(sp_p, (int, float)) and not isinstance(sp_p, bool) and math.isfinite(float(sp_p)):
@@ -4063,7 +4934,6 @@ def _audit_phase6_output_contracts(
                             r"(?<![A-Za-z0-9_])(?:p|q|fdr|padj|beta|or|hr|rr|rho|drr|l2fc)\s*=\s*null\b|\(\s*null\s*\)",
                             re.I,
                         )
-                        _preprint_doi_re = re.compile(r"^10\.(?:1101|64898|21203/rs\.3)\S*", re.I)
                         _conf_abs_doi_re = re.compile(r"^10\.1002/alz\d+_", re.I)
 
                         if is_p25_w3_plus and isinstance(cits, dict):
@@ -4175,7 +5045,7 @@ def _audit_phase6_output_contracts(
                                 if is_p25_w3_plus and "citations_verified" not in pl and "study_design_context" not in pl:
                                     for d_k in ("doi", "preprint_doi", "green_preprint_doi"):
                                         dv_raw = node_25.get(d_k)
-                                        if isinstance(dv_raw, str) and _preprint_doi_re.match(dv_raw.strip()):
+                                        if isinstance(dv_raw, str) and _is_preprint_doi(dv_raw.strip()):
                                             has_pre_tag = any(
                                                 (isinstance(k2, str) and "preprint_status" in k2.lower() and bool(node_25.get(k2)))
                                                 or (isinstance(v2, str) and "UNREFEREED_PREPRINT" in v2)
@@ -4324,8 +5194,22 @@ def audit_work_outputs(
         if isinstance(data, dict) and _p22_dir_re.match(pdir_name):
             _p22_outs_by_pdir.setdefault(pdir_name, []).append((fp, rel, data))
 
-        # 3. Schema-driven scientific contracts + recursive swallowed-error / BH-FDR invariants
-        _scan_recursive_invariants(data, rel, errors)
+        # 3. Schema-driven scientific contracts + recursive swallowed-error / BH-FDR / zero-marginal Haldane / small-N FDR floor
+        is_p29_plus = bool(re.match(r"^phase(?:29|[3-9]\d)[a-z]?_", pdir_name))
+        is_p30_plus = bool(re.match(r"^phase[3-9]\d[a-z]?_", pdir_name))
+        _scan_recursive_invariants(
+            data, rel, errors,
+            enforce_zero_marginal_haldane=is_p29_plus,
+            enforce_small_n_fdr_floor=is_p29_plus,
+            enforce_p30_accounting=is_p30_plus,
+        )
+        is_legacy_p30_w0_w1 = fp.name.lower().startswith(("cp30_0_", "p30_wave0_", "p30_wave1_", "cp30_1_"))
+        if is_p30_plus and not is_legacy_p30_w0_w1:
+            _scan_inline_py_repr_prose(data, rel, errors)
+        if is_p29_plus:
+            _scan_scale_and_perm_provenance(data, rel, errors)
+            _scan_single_exon_sentinel_leaks(data, rel, errors)
+            _check_citations_preprint_server_parity(data, rel, errors, check_non_cshl_doi_prefixes=True)
         if isinstance(data, dict):
             _audit_phase6_output_contracts(fp, data, rel, errors, contracts_checked, citations_lock=citations_lock)
             meta = data.get("_meta")
@@ -4393,10 +5277,18 @@ def audit_work_outputs(
                         f"BIOAI_MISSING_CALIBRATION_BENCHMARK: {rel} evaluates a bio-AI/docking model without both "
                         f"published_benchmark_passed and non-empty calibration_gate"
                     )
+        if re.match(r"^phase(?:2[7-9]|[3-9]\d)[a-z]?_", pdir_name):
+            _check_cp_benchmark_rollup(items, errors)
+        if re.match(r"^phase(?:29|[3-9]\d)[a-z]?_", pdir_name):
+            _check_synthesis_promotion_and_cp_integrity(items, errors)
         if not re.match(r"^phase(?:22[c-z]|2[3-9]|[3-9]\d)[a-z]?_", pdir_name):
             continue
         synths = [(fp, rel, d) for fp, rel, d in items if fp.name.endswith("_synthesis_summary.json")]
-        leaves = [(fp, rel, d) for fp, rel, d in items if not fp.name.endswith("_synthesis_summary.json")]
+        leaves = [
+            (fp, rel, d)
+            for fp, rel, d in items
+            if not fp.name.endswith("_synthesis_summary.json") and not _CP_AUDIT_SUMMARY_RE.match(fp.name)
+        ]
         for s_fp, s_rel, s_d in synths:
             s_ts = str((s_d.get("_meta") or {}).get("generated_utc") or "")
             for l_fp, l_rel, l_d in leaves:
@@ -4441,6 +5333,113 @@ _UNIVERSAL_DBL_NEG_RE = re.compile(
 )
 
 
+def _scan_scale_and_perm_provenance(data: Any, rel: str, errors: list[str]) -> None:
+    """Catch linear-unit deltas mislabeled as `log2fc` and Monte Carlo perm p-values mislabeled as exact in digests."""
+    mc_ps: set[float] = set()
+    exact_ps: set[float] = set()
+
+    def _walk(node: Any, pth: str = "") -> None:
+        pl = pth.lower()
+        if any(tok in pl for tok in ("self_test", "self_check", "synthetic", "calibration_gate")):
+            return
+        if isinstance(node, dict):
+            # 2A: LINEAR_UNIT_MISLABELED_LOG2FC
+            if _is_nonbool_num(node.get("log2fc")):
+                l2v = float(node["log2fc"])
+                scale_tag = str(
+                    node.get("input_scale") or node.get("scale") or node.get("effect_scale") or ""
+                ).strip().lower()
+                if scale_tag == "linear":
+                    errors.append(
+                        f"LINEAR_UNIT_MISLABELED_LOG2FC: {rel}@{pth or '<root>'} emits log2fc={l2v} "
+                        f"with explicit linear scale tag"
+                    )
+                else:
+                    lin_cands: list[tuple[str, float]] = []
+                    for lk, lv in node.items():
+                        if _LINEAR_DELTA_KEY_RE.match(str(lk)) and _is_nonbool_num(lv):
+                            lin_cands.append((str(lk), float(lv)))
+                    for ak, bk in (("mean_rpm_a", "mean_rpm_b"), ("mean_cpm_a", "mean_cpm_b")):
+                        if _is_nonbool_num(node.get(ak)) and _is_nonbool_num(node.get(bk)):
+                            lin_cands.append((f"{ak}-{bk}", float(node[ak]) - float(node[bk])))
+                    mean_pair: tuple[float, float] | None = None
+                    for ak, bk in (
+                        ("mean_rpm_a", "mean_rpm_b"),
+                        ("mean_cpm_a", "mean_cpm_b"),
+                        ("mean_a", "mean_b"),
+                        ("mean_case", "mean_ctrl"),
+                        ("case_mean", "ctrl_mean"),
+                    ):
+                        if _is_nonbool_num(node.get(ak)) and _is_nonbool_num(node.get(bk)):
+                            ma, mb = float(node[ak]), float(node[bk])
+                            if ma >= 0.0 and mb >= 0.0:
+                                mean_pair = (ma, mb)
+                                break
+                    for lbl, dv in lin_cands:
+                        if abs(dv) > 0.1 and abs(l2v - dv) <= 1e-4:
+                            if mean_pair is not None:
+                                ma, mb = mean_pair
+                                true_l2s = [math.log2((ma + pc) / (mb + pc)) for pc in (0.01, 0.1, 0.5, 1.0)]
+                                if min(abs(l2v - tl) for tl in true_l2s) <= 0.05:
+                                    continue
+                            errors.append(
+                                f"LINEAR_UNIT_MISLABELED_LOG2FC: {rel}@{pth or '<root>'} has log2fc={l2v} "
+                                f"identical to linear {lbl}={dv}"
+                            )
+                            break
+
+            # 2B: Collect Monte Carlo vs Exact permutation p-values
+            meth_up = str(node.get("method") or "").strip().upper()
+            if meth_up.startswith("MONTE_CARLO"):
+                for pk in ("perm_p", "exact_perm_p", "mc_perm_p", "p_value", "p"):
+                    if _is_nonbool_num(node.get(pk)):
+                        mc_ps.add(round(float(node[pk]), 6))
+            elif meth_up.startswith("EXACT"):
+                for pk in ("exact_perm_p", "perm_p", "exact_replicate_perm_p"):
+                    if _is_nonbool_num(node.get(pk)):
+                        exact_ps.add(round(float(node[pk]), 6))
+            elif node.get("is_exact") is not False and _is_nonbool_num(node.get("exact_perm_p")):
+                exact_ps.add(round(float(node["exact_perm_p"]), 6))
+
+            for kk, vv in node.items():
+                if isinstance(vv, (dict, list)):
+                    _walk(vv, f"{pth}.{kk}" if pth else str(kk))
+        elif isinstance(node, list):
+            for ii, vv in enumerate(node):
+                if isinstance(vv, (dict, list)):
+                    _walk(vv, f"{pth}[{ii}]")
+
+    _walk(data)
+    mc_only_ps = mc_ps - exact_ps
+    if not mc_only_ps or not isinstance(data, dict):
+        return
+
+    def _scan_prose_block(blk: Any, bpth: str) -> None:
+        if isinstance(blk, str):
+            for m in _EXACT_PERM_PROSE_RE.finditer(blk):
+                try:
+                    vf = float(m.group(1))
+                except ValueError:
+                    continue
+                if any(abs(vf - ep) <= 5e-4 for ep in exact_ps):
+                    continue
+                if any(abs(vf - mp) <= 5e-4 for mp in mc_only_ps):
+                    errors.append(
+                        f"MONTE_CARLO_MISLABELED_EXACT_PERM: {rel}@{bpth} labels Monte Carlo p={vf} "
+                        f"as exact perm ({m.group(0)!r})"
+                    )
+        elif isinstance(blk, dict):
+            for bk, bv in blk.items():
+                _scan_prose_block(bv, f"{bpth}.{bk}")
+        elif isinstance(blk, list):
+            for bi, bv in enumerate(blk):
+                _scan_prose_block(bv, f"{bpth}[{bi}]")
+
+    for top_k in ("status_digest", "epistemic_verdict_summary"):
+        if top_k in data:
+            _scan_prose_block(data[top_k], top_k)
+
+
 def _scan_universal_double_neg(obj: Any, rel: str, errors: list[str], path: str = "") -> None:
     pth_low = path.lower()
     if any(tok in pth_low for tok in ("self_check", "self_test", "synthetic")):
@@ -4477,18 +5476,32 @@ def audit_exploratory_dir(
     *,
     require_lf: bool = True,
     include_probes: bool = False,
+    outputs_only: bool = False,
 ) -> dict[str, Any]:
     """H3 universal exploratory campaign audit: AST invariants + RFC-8259/LF/biosecurity/recursive JSON invariants without phase4/6 schema coupling."""
     tdir = target_dir if target_dir.is_absolute() else (root / target_dir)
     if not tdir.is_dir():
         return {
             "target_dir": str(tdir),
+            "auto_expanded_from_outputs": False,
             "n_scripts_checked": 0,
             "n_outputs_checked": 0,
             "n_caches_checked": 0,
             "errors": [f"EXPLORATORY_DIR_MISSING: {tdir}"],
             "passed": False,
         }
+
+    auto_expanded = False
+    tdir_res = tdir.resolve()
+    root_res = root.resolve()
+    if (
+        not outputs_only
+        and tdir_res.name == "outputs"
+        and tdir_res.parent != root_res
+        and (tdir_res.parent / "scripts").is_dir()
+    ):
+        tdir = tdir_res.parent
+        auto_expanded = True
 
     errors: list[str] = []
     scripts: list[Path] = sorted(tdir.glob("*.py"))
@@ -4500,13 +5513,12 @@ def audit_exploratory_dir(
     for sfp in scripts:
         rel_s = sfp.relative_to(root).as_posix() if sfp.is_relative_to(root) else str(sfp)
         src = sfp.read_text(encoding="utf-8", errors="ignore")
-        if re.search(r"""['"]ftp://""", src, re.I):
-            errors.append(f"FTP_URL_IN_SCRIPT: {rel_s} contains ftp:// URL (use https://)")
         try:
             tree = ast.parse(src, filename=str(sfp))
         except SyntaxError as exc:
             errors.append(f"SYNTAX_ERROR_IN_SCRIPT: {rel_s} ({exc})")
             continue
+        _audit_ftp_url_ast(tree, rel_s, errors)
         for node in ast.walk(tree):
             if (
                 isinstance(node, ast.Call)
@@ -4547,11 +5559,17 @@ def audit_exploratory_dir(
                         )
         if not sfp.name.startswith("_pass2_"):
             _audit_ena_rnaseq_ast(tree, src, rel_s, errors)
+            is_p29_legacy_w0_w4 = bool(re.match(r"^phase29_", tdir.name)) and not bool(
+                re.match(r"^(?:3\d|[4-9]\d)[a-z]?_", sfp.name)
+            )
+            if not is_p29_legacy_w0_w4:
+                _audit_float_pval_or_fallback_ast(tree, rel_s, errors)
 
     out_jsons: list[Path] = []
     if (tdir / "outputs").is_dir():
         out_jsons.extend(sorted((tdir / "outputs").glob("*.json")))
     out_jsons.extend(sorted(tdir.glob("*.json")))
+    exp_items: list[tuple[Path, str, dict[str, Any]]] = []
     for fp in out_jsons:
         rel = fp.relative_to(root).as_posix() if fp.is_relative_to(root) else str(fp)
         raw_bytes = fp.read_bytes()
@@ -4565,10 +5583,25 @@ def audit_exploratory_dir(
         except Exception as exc:  # noqa: BLE001
             errors.append(f"INVALID_RFC8259_JSON: {rel} ({exc})")
             continue
-        _scan_recursive_invariants(data, rel, errors)
+        is_p30_dir = bool(re.match(r"^phase[3-9]\d[a-z]?_", tdir.name)) or not bool(re.match(r"^phase(?:1\d|2\d)[a-z]?_", tdir.name))
+        _scan_recursive_invariants(
+            data, rel, errors,
+            enforce_zero_marginal_haldane=True,
+            enforce_small_n_fdr_floor=True,
+            enforce_p30_accounting=is_p30_dir,
+        )
+        is_legacy_p30_w0_w1 = fp.name.lower().startswith(("cp30_0_", "p30_wave0_", "p30_wave1_", "cp30_1_"))
+        if is_p30_dir and not is_legacy_p30_w0_w1:
+            _scan_inline_py_repr_prose(data, rel, errors)
+        _scan_scale_and_perm_provenance(data, rel, errors)
+        _scan_single_exon_sentinel_leaks(data, rel, errors)
         _scan_universal_double_neg(data, rel, errors)
         _scan_spearman_and_fastq_hygiene(data, rel, errors, enforce_fastq_hygiene=True)
+        is_legacy_w0_w6a = fp.name.lower().startswith(("cp0_", "w0_", "w1_", "cp1_", "w2_", "cp2_", "w3", "cp3", "w4_", "cp4_", "w5_", "cp5_", "w6a_", "cp6a_"))
+        _scan_all_null_tables_recursive(data, rel, errors, min_rows=8 if is_legacy_w0_w6a else 5, small_reg_min=4)
+        _check_citations_preprint_server_parity(data, rel, errors, check_non_cshl_doi_prefixes=True)
         if isinstance(data, dict):
+            exp_items.append((fp, rel, data))
             meta = data.get("_meta")
             if (isinstance(meta, dict) and meta.get("controls_passed") is False) or data.get("controls_passed") is False:
                 errors.append(f"CONTROLS_FAILED: {rel} (controls_passed=False)")
@@ -4577,6 +5610,8 @@ def audit_exploratory_dir(
                 ce = data.get("contradictions_and_exclusions")
                 if not ce or (isinstance(ce, dict) and not any(bool(v) for v in ce.values())):
                     errors.append(f"EMPTY_CONTRADICTIONS_BLOCK: {rel} has empty contradictions_and_exclusions")
+    _check_cp_benchmark_rollup(exp_items, errors)
+    _check_synthesis_promotion_and_cp_integrity(exp_items, errors)
 
     cache_jsons = sorted((tdir / "cache").glob("*.json")) if (tdir / "cache").is_dir() else []
     for cfp in cache_jsons:
@@ -4586,6 +5621,7 @@ def audit_exploratory_dir(
 
     return {
         "target_dir": tdir.relative_to(root).as_posix() if tdir.is_relative_to(root) else str(tdir),
+        "auto_expanded_from_outputs": auto_expanded,
         "n_scripts_checked": len(scripts),
         "n_outputs_checked": len(out_jsons),
         "n_caches_checked": len(cache_jsons),
@@ -4605,6 +5641,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dir", action="append", dest="exploratory_dirs", default=None, help="Audit exploratory campaign dir(s) (e.g. --dir work/orbital_followup_2026_12_17) with universal AST & JSON invariants.")
     parser.add_argument("--allow-crlf", action="store_true", help="When used with --dir, do not fail on legacy CRLF line endings in exploratory JSON outputs.")
     parser.add_argument("--include-probes", action="store_true", help="When used with --dir, also lint scripts under <dir>/probes/.")
+    parser.add_argument("--outputs-only", action="store_true", help="When used with --dir .../outputs, disable automatic parent campaign-dir expansion.")
     parser.add_argument("--print-digest", action="append", default=None, help="Print exact status_digest key-value tables for work/phase6_post_v20/outputs/<prefix>*.json (repeatable).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args(argv)
@@ -4617,6 +5654,7 @@ def main(argv: list[str] | None = None) -> int:
                 Path(d_raw),
                 require_lf=not args.allow_crlf,
                 include_probes=args.include_probes,
+                outputs_only=args.outputs_only,
             )
             if d_rep["errors"]:
                 print(

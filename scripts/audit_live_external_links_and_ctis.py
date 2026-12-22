@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PATENT_RE = re.compile(r"\b(?:WO\d{10}[A-Z]\d|US\d{7,11}[A-Z]\d?|EP\d{6,8}[A-Z]\d?|CA\d{7}[A-Z]\d?)\b")
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
-USER_AGENT = "ExploreALS-Audit/2.19.3 (mailto:ricardo.agoga@proton.me)"
+USER_AGENT = "ExploreALS-Audit/2.19.4 (mailto:ricardo.agoga@proton.me)"
 
 
 def find_orphan_lock_dois(root: Path) -> list[str]:

@@ -1,0 +1,440 @@
+{
+  "_meta": {
+    "script": "53b_v2194_conlon_rock_pde4_abl_guardrails_eval.py",
+    "generated_utc": "2026-12-22T03:25:04Z",
+    "controls_passed": true,
+    "strict_rfc8259": true,
+    "controls_summary": {
+      "all_4_tier_a_datasets_sha256_verified": true,
+      "conlon_77_of_77_bijection_and_schema_complete": true,
+      "pkpd_bounds_finite_and_reproduced": true,
+      "citation_lock_and_trial_ledgers_synced": true,
+      "conlon_alphabetical_inversion_and_sod1_pooling_reproduced": true,
+      "conlon_kcnq2_intron15_raw_sign_reconciled": true,
+      "yadav_canonical_mn_positive_controls_pass": true,
+      "trautwig_canonical_csf_controls_pass": true
+    }
+  },
+  "analysis_run_id": "RUN-P4-052",
+  "release_tag": "v2.19.4",
+  "generated_utc": "2026-12-22T03:25:04Z",
+  "controls_passed": true,
+  "published_benchmark_passed": true,
+  "non_empirical_controls": {
+    "all_4_tier_a_datasets_sha256_verified": true,
+    "conlon_77_of_77_bijection_and_schema_complete": true,
+    "pkpd_bounds_finite_and_reproduced": true,
+    "citation_lock_and_trial_ledgers_synced": true
+  },
+  "published_benchmarks": {
+    "conlon_alphabetical_inversion_and_sod1_pooling_reproduced": true,
+    "conlon_kcnq2_intron15_raw_sign_reconciled": true,
+    "yadav_canonical_mn_positive_controls_pass": true,
+    "trautwig_canonical_csf_controls_pass": true
+  },
+  "datasets_sha256": {
+    "DS_GSE116622_CONLON": "c98c3ba315d7869e4c9a57ceba842017390e4ed81d2c61cb7d067871130c2e36",
+    "DS045_TRAUT": "e2ec5fc1f6415fc3147fb391d171611fb53a49ee410c66ea762eecf20c62f586",
+    "DS_GSE190442_YADAV": "b6ef1f359b994741571fa7f8355fa7dda780a0fd4368217249593a2a22d736a9",
+    "DS_GNOMAD_V41_CONSTRAINT": "68d8abdb7fc48f570869b02dfaa74b9fecaece7fcc5f301ddca40ec1ce12da00"
+  },
+  "datasets_tiers": {
+    "DS_GSE116622_CONLON": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS045_TRAUT": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_GSE190442_YADAV": "TIER_A_OPEN_REDISTRIBUTABLE",
+    "DS_GNOMAD_V41_CONSTRAINT": "TIER_A_OPEN_REDISTRIBUTABLE"
+  },
+  "conlon_2018_audit": {
+    "n_samples_matched": 77,
+    "group_counts": {
+      "ALShigh": 14,
+      "ALSlow": 8,
+      "C9": 13,
+      "Control": 6,
+      "FTD": 8,
+      "SOD1": 5,
+      "ungrouped ALS": 17,
+      "ungrouped FTD": 6
+    },
+    "internal_k_samples": [
+      {
+        "sample_id": "EC22-internal-k",
+        "group": "ungrouped ALS"
+      },
+      {
+        "sample_id": "EC34-internal-k",
+        "group": "ALSlow"
+      }
+    ],
+    "n_ratio_junctions": 109608,
+    "n_sig_junctions_total": 50397,
+    "n_sig_missing_from_ratios": 604,
+    "sign_audit": {
+      "ALShigh": {
+        "n_nonzero_sig": 19352,
+        "pearson_r_vs_case_minus_pure_ctl": -0.936488,
+        "opposite_sign_vs_pure_ctl_count": 17621,
+        "opposite_sign_vs_pure_ctl_pct": 91.06,
+        "published_orientation": "INVERTED_REF_MINUS_CASE",
+        "pearson_r_vs_case_minus_ctl_plus_sod1": -0.965256,
+        "opposite_sign_vs_ctl_plus_sod1_pct": 94.98
+      },
+      "ALSlow": {
+        "n_nonzero_sig": 53,
+        "pearson_r_vs_case_minus_pure_ctl": -0.945897,
+        "opposite_sign_vs_pure_ctl_count": 51,
+        "opposite_sign_vs_pure_ctl_pct": 96.23,
+        "published_orientation": "INVERTED_REF_MINUS_CASE",
+        "pearson_r_vs_case_minus_ctl_plus_sod1": -0.989789,
+        "opposite_sign_vs_ctl_plus_sod1_pct": 98.11
+      },
+      "C9": {
+        "n_nonzero_sig": 20240,
+        "pearson_r_vs_case_minus_pure_ctl": -0.934927,
+        "opposite_sign_vs_pure_ctl_count": 18330,
+        "opposite_sign_vs_pure_ctl_pct": 90.56,
+        "published_orientation": "INVERTED_REF_MINUS_CASE",
+        "pearson_r_vs_case_minus_ctl_plus_sod1": -0.974139,
+        "opposite_sign_vs_ctl_plus_sod1_pct": 95.71
+      },
+      "FTD": {
+        "n_nonzero_sig": 45948,
+        "pearson_r_vs_case_minus_pure_ctl": 0.949793,
+        "opposite_sign_vs_pure_ctl_count": 3582,
+        "opposite_sign_vs_pure_ctl_pct": 7.8,
+        "published_orientation": "CONCORDANT_CASE_MINUS_REF",
+        "pearson_r_vs_case_minus_ctl_plus_sod1": 0.967363,
+        "opposite_sign_vs_ctl_plus_sod1_pct": 4.58
+      }
+    },
+    "kcnq2_intron15_reconciliation": {
+      "present_in_ratios": true,
+      "published_sig": {
+        "gene": "KCNQ2",
+        "ALShigh": -0.001026951,
+        "ALSlow": 0.0,
+        "C9": 0.0,
+        "FTD": 0.0
+      },
+      "published_sign_orientation": {
+        "ALShigh": "INVERTED_REF_MINUS_CASE",
+        "ALSlow": "INVERTED_REF_MINUS_CASE",
+        "C9": "INVERTED_REF_MINUS_CASE",
+        "FTD": "CONCORDANT_CASE_MINUS_REF"
+      },
+      "raw_groups": {
+        "Control": {
+          "n": 6,
+          "mean_psi": 0.021065,
+          "raw_dpsi_case_minus_pure_ctl": 0.0
+        },
+        "SOD1": {
+          "n": 5,
+          "mean_psi": 0.0223,
+          "raw_dpsi_case_minus_pure_ctl": 0.001236,
+          "mwu_p_vs_pure_ctl": 1.0
+        },
+        "ALShigh": {
+          "n": 14,
+          "mean_psi": 0.022113,
+          "raw_dpsi_case_minus_pure_ctl": 0.001048,
+          "mwu_p_vs_pure_ctl": 0.5911836616094237,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 0.000486
+        },
+        "ALSlow": {
+          "n": 8,
+          "mean_psi": 0.024758,
+          "raw_dpsi_case_minus_pure_ctl": 0.003694,
+          "mwu_p_vs_pure_ctl": 0.9479582550113652,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 0.003132
+        },
+        "C9": {
+          "n": 13,
+          "mean_psi": 0.034423,
+          "raw_dpsi_case_minus_pure_ctl": 0.013358,
+          "mwu_p_vs_pure_ctl": 0.33231954815557263,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 0.012797
+        },
+        "FTD": {
+          "n": 8,
+          "mean_psi": 0.027814,
+          "raw_dpsi_case_minus_pure_ctl": 0.006749,
+          "mwu_p_vs_pure_ctl": 0.7958140661441787,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 0.006187
+        },
+        "ungrouped ALS": {
+          "n": 17,
+          "mean_psi": 0.022317,
+          "raw_dpsi_case_minus_pure_ctl": 0.001252,
+          "mwu_p_vs_pure_ctl": 0.8054741770018831,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 0.00069
+        },
+        "ungrouped FTD": {
+          "n": 6,
+          "mean_psi": 0.021677,
+          "raw_dpsi_case_minus_pure_ctl": 0.000613,
+          "mwu_p_vs_pure_ctl": 0.6868382188662738,
+          "raw_dpsi_case_minus_ctl_plus_sod1": 5.1e-05
+        }
+      }
+    }
+  },
+  "gnomad_v41_constraints": {
+    "ABL1": {
+      "loeuf": 0.19,
+      "pli": 1.0,
+      "source_version": "v4.1.0_tsv"
+    },
+    "ABL2": {
+      "loeuf": 0.578,
+      "pli": 0.001004,
+      "source_version": "v4.1.0_tsv"
+    },
+    "MIF": {
+      "loeuf": 1.961,
+      "pli": 2.268e-08,
+      "source_version": "v4.1.0_tsv"
+    },
+    "PDE4A": {
+      "loeuf": 0.434,
+      "pli": 0.9998,
+      "source_version": "v4.1.0_tsv"
+    },
+    "PDE4B": {
+      "loeuf": 0.374,
+      "pli": 1.0,
+      "source_version": "v4.1.0_tsv"
+    },
+    "PDE4C": {
+      "loeuf": 1.044,
+      "pli": 6.609e-15,
+      "source_version": "v4.1.0_tsv"
+    },
+    "PDE4D": {
+      "loeuf": 0.403,
+      "pli": 0.9999,
+      "source_version": "v4.1.0_tsv"
+    },
+    "PKN1": {
+      "loeuf": 0.746,
+      "pli": 9.696e-11,
+      "source_version": "v4.1.0_tsv"
+    },
+    "ROCK1": {
+      "loeuf": 0.293,
+      "pli": 1.0,
+      "source_version": "v4.1.0_tsv"
+    },
+    "ROCK2": {
+      "loeuf": 0.346,
+      "pli": 1.0,
+      "source_version": "v4.1.0_tsv"
+    }
+  },
+  "trautwig_2025_csf": {
+    "tmt_anova": {
+      "CHIT1": {
+        "F-Value": 5.602033,
+        "Pr(>F)": 0.000144,
+        "Sporadic-Control": 6.9e-05,
+        "Control-ALS.C9": 8e-06
+      },
+      "MIF": {
+        "F-Value": 4.005007,
+        "Pr(>F)": 0.002431,
+        "Sporadic-Control": 0.000613,
+        "Control-ALS.C9": 0.003838
+      },
+      "NEFL": {
+        "F-Value": 17.78605,
+        "Pr(>F)": 0.0,
+        "Sporadic-Control": 0.0,
+        "Control-ALS.C9": 1e-06
+      }
+    },
+    "dia_anova": {
+      "CHIT1": {
+        "F-Value": 32.090015,
+        "Pr(>F)": 0.0,
+        "ALS-Control": 0.0,
+        "C9orf72-Control": 0.0
+      },
+      "MIF": {
+        "F-Value": 3.43639,
+        "Pr(>F)": 0.00506,
+        "ALS-Control": 0.309204,
+        "C9orf72-Control": 0.012707
+      },
+      "NEFL": {
+        "F-Value": 5.569044,
+        "Pr(>F)": 7.5e-05,
+        "ALS-Control": 0.02316,
+        "C9orf72-Control": 0.005884
+      },
+      "ROCK2": {
+        "F-Value": 0.25358,
+        "Pr(>F)": 0.9374,
+        "ALS-Control": 0.387368,
+        "C9orf72-Control": 0.378326
+      }
+    }
+  },
+  "yadav_2023_spinal": {
+    "n_cells_matched": 55289,
+    "genes": {
+      "PDE4B": {
+        "motoneurons_cpm": 683.42,
+        "microglia_cpm": 706.22,
+        "pericytes_cpm": 487.69,
+        "endothelial_cpm": 491.92,
+        "oligodendrocytes_cpm": 3304.82
+      },
+      "PDE4D": {
+        "motoneurons_cpm": 594.09,
+        "microglia_cpm": 258.42,
+        "pericytes_cpm": 1437.4,
+        "endothelial_cpm": 2577.48,
+        "oligodendrocytes_cpm": 842.86
+      },
+      "PDE4A": {
+        "motoneurons_cpm": 23.97,
+        "microglia_cpm": 47.12,
+        "pericytes_cpm": 24.32,
+        "endothelial_cpm": 12.51,
+        "oligodendrocytes_cpm": 1.96
+      },
+      "PDE4C": {
+        "motoneurons_cpm": 0.0,
+        "microglia_cpm": 0.0,
+        "pericytes_cpm": 0.0,
+        "endothelial_cpm": 0.0,
+        "oligodendrocytes_cpm": 0.0
+      },
+      "MIF": {
+        "motoneurons_cpm": 0.0,
+        "microglia_cpm": 0.06,
+        "pericytes_cpm": 0.0,
+        "endothelial_cpm": 0.31,
+        "oligodendrocytes_cpm": 0.04
+      },
+      "ABL1": {
+        "motoneurons_cpm": 68.63,
+        "microglia_cpm": 256.02,
+        "pericytes_cpm": 360.7,
+        "endothelial_cpm": 299.9,
+        "oligodendrocytes_cpm": 181.48
+      },
+      "ABL2": {
+        "motoneurons_cpm": 80.62,
+        "microglia_cpm": 203.93,
+        "pericytes_cpm": 141.85,
+        "endothelial_cpm": 297.09,
+        "oligodendrocytes_cpm": 100.81
+      },
+      "ROCK1": {
+        "motoneurons_cpm": 91.51,
+        "microglia_cpm": 363.63,
+        "pericytes_cpm": 308.01,
+        "endothelial_cpm": 242.67,
+        "oligodendrocytes_cpm": 190.27
+      },
+      "ROCK2": {
+        "motoneurons_cpm": 152.88,
+        "microglia_cpm": 139.1,
+        "pericytes_cpm": 494.44,
+        "endothelial_cpm": 285.52,
+        "oligodendrocytes_cpm": 96.79
+      },
+      "PKN1": {
+        "motoneurons_cpm": 30.87,
+        "microglia_cpm": 62.75,
+        "pericytes_cpm": 49.98,
+        "endothelial_cpm": 65.99,
+        "oligodendrocytes_cpm": 26.41
+      },
+      "CHAT": {
+        "motoneurons_cpm": 6.17,
+        "microglia_cpm": 0.22,
+        "pericytes_cpm": 0.0,
+        "endothelial_cpm": 0.31,
+        "oligodendrocytes_cpm": 0.34
+      },
+      "STMN2": {
+        "motoneurons_cpm": 2532.51,
+        "microglia_cpm": 27.4,
+        "pericytes_cpm": 22.97,
+        "endothelial_cpm": 16.57,
+        "oligodendrocytes_cpm": 19.21
+      }
+    }
+  },
+  "pkpd_bounds": {
+    "belumosudil_nda214783": {
+      "cmax_total_nm_est": 5281.65,
+      "fu_p": 0.000203,
+      "cmax_u_plasma_nm": 1.072
+    },
+    "nerandomilast_nda218764": {
+      "cavg_total_18mg_bid_nm": 219.8,
+      "cu_plasma_avg_18mg_bid_nm": 50.55,
+      "modeled_pgp_cu_brain_nm_range": [
+        2.53,
+        5.06
+      ],
+      "measured_human_csf_kpuu_studies": 0
+    },
+    "ibudilast_rolan2008_pmid19032723": {
+      "cavg_total_60mg_day_nm": 181.64,
+      "cu_plasma_avg_60_100mg_fu002_nm": [
+        3.63,
+        6.05
+      ],
+      "cu_plasma_avg_60_100mg_fu005_nm": [
+        9.08,
+        15.14
+      ]
+    },
+    "bosutinib_pagan2022_nct03888222": {
+      "measured_dlb_csf_100mg_cmax_nm": 0.94,
+      "measured_dlb_csf_100mg_cavg_0_4_nm": 0.54,
+      "linear_scaled_300mg_cmax_nm": 2.82,
+      "linear_scaled_200mg_cavg_0_4_nm": 1.08,
+      "fold_below_20nm_range_200_300mg": [
+        7.09,
+        18.52
+      ]
+    }
+  },
+  "registry_parity": {
+    "lock_schema_version": "2.19.4",
+    "n_pmids": 1357,
+    "n_dois": 1252,
+    "n_ncts": 330,
+    "n_ctgov_ledger_rows": 330,
+    "n_intl_trials": 30,
+    "n_dual_registered_pairs": 5,
+    "n_total_registry_records": 360,
+    "n_unique_clinical_protocols": 355
+  },
+  "contradictions_and_exclusions": {
+    "adjusted_nulls": [
+      "Zero standalone EALS-063+ admissions across ROCK1/ROCK2, PDE4B/PDE4D/MIF, ABL1/ABL2, and Conlon splicing (all fail genome-wide human ALS genetic causality in Hop 2026 and carry constraint, vascular/GI/neurodevelopmental safety, or unresolved polarity barriers).",
+      "Trautwig 2025 multicenter DIA CSF ROCK2 is null (Pr(>F)=0.937) and MIF ALS-Control is null (p=0.309 vs TMT Sporadic-Control p=0.00061); Bye 2025 sALS iPSC-MN screen shows Fasudil null (#39/107, +0.368d, p=0.209), Ibudilast null (#58/107, +0.113d, p=0.683), and Bosutinib strongly toxic (#106/107, -4.632d, p=2.95e-8).",
+      "Oral ROCK2 inhibitor belumosudil (REZUROCK NDA214783; P-gp efflux, clinical P-gp/BCRP/OATP1B1 DDI inhibition, equilibrium-dialysis fu,p=0.000203 yielding plasma Cmax,u=1.072 nM vs <=5.28 nM at label 99.9% HSA) fails unbound CNS target engagement (FALSIFIED_PK_SAFETY)."
+    ],
+    "opposite_or_companion_arms": [
+      "Conlon 2018 (DS_GSE116622_CONLON) published sig.junctions.padj01 inverts ALShigh, ALSlow, and C9 (Ref minus Case) against concordant FTD (FTD minus Ref) via LeafCutter alphabetical factor ordering, fabricating spurious ALS-vs-FTD polarity inversions unless re-oriented via load_conlon2018_leafcutter().",
+      "ABL2 acute iNeuron CRISPRi survival rescue (Tian 2021 WTc11 P=0.0134 hc=1, weakening in NCRM5 P=0.0887 hc=0) opposes Hop 2026 singleton high-impact PTV burden (OR=2.85) and Koleske Arg-/- dendritic/synaptic maturation failure (PMID:27335408); Spillman 2026 C9FTD shows opposite-sign ABL1 homogenate (+0.828, q=0.0272) vs ABL2 synaptosome (-0.349, p=0.031) and PDE4B synaptosome (-0.453) vs homogenate (+0.359).",
+      "Intracellular MIF acts as a protective SOD1-misfolding chaperone (PMID:38703766) opposing extracellular CD74/CXCR4 pro-inflammatory signaling (PDB 3IJG PMID:20534506)."
+    ],
+    "unmeasured_denominators": [
+      "Active pivotal COMBAT-ALS (NCT04057898, ibudilast) and GALNERAN-KI (NCT07321860, galunisertib plus nerandomilast; zero measured human CSF Kp,uu), randomized placebo-controlled ALS bosutinib (iDReAM NCT04744532 / jRCT2051220002 lacked internal placebo and ALS CSF PK), and CNS-penetrant non-P-gp ROCK2-selective inhibition remain strictly UNPROVEN_UNTESTED."
+    ],
+    "status_downgrades": [
+      "All 62 portfolio hypotheses stay unchanged (0 admissions, 0 tier/rank/verdict shifts, 0 diffs on all 10 pre-living frozen historical CSVs); zero prior public ExploreALS updates (UPD-2026-12-12-05, UPD-2026-12-14-05, UPD-2026-12-19-09) were inverted by Conlon 2018."
+    ],
+    "confounding_notes": [
+      "Conlon 2018 pooled Control (n=6) plus SOD1 (n=5) as its LeafCutter reference (raising |r| to 0.965-0.990 and dropping FTD opposite-sign residual from 7.80% to 4.58%), includes 2 internal-k reference libraries (EC22-internal-k, EC34-internal-k; n=77 vs PMC n=75), and has 604 sig.junctions rows absent from DS_leafcutter.ratios. REAL (NCT05218668) CT.gov status lags published n=62 (PMID:42372734), and GALNERAN-KI (NCT07321860) officialTitle states Double-Blind Phase 2a while structured CT.gov masking encodes SINGLE (PARTICIPANT) Phase 2/3. Zero third-party AlphaFold Kinome score files or derivative prediction payloads are redistributed in RUN-P4-052 or public ExploreALS artifacts."
+    ]
+  }
+}

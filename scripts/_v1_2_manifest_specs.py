@@ -183,7 +183,7 @@ DATASET_TIER_SPECS: dict[str, tuple[str, str, str | None, str | None]] = {
         "TIER_A_OPEN_REDISTRIBUTABLE",
         "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116622",
         "Public NCBI GEO Open",
-        "Conlon et al. 2018 (GSE116622, PMID:30003873) NYGC postmortem cerebellum LeafCutter splicing ratios and series matrix across 77 libraries (unpooled pure Control n=6 vs sporadic/C9 ALS and FTD)",
+        "Conlon et al. 2018 (GSE116622, PMID:30003873) NYGC postmortem cerebellum LeafCutter splicing ratios and series matrix across 77 libraries (unpooled pure Control n=6 vs SOD1 n=5, sporadic/C9 ALS, and FTD; includes 2 internal-k reference libraries and 604 sig.junctions rows absent from DS_leafcutter.ratios; published sig.junctions.padj01 inverts ALShigh, ALSlow, and C9 [Ref - Case] via alphabetical factor ordering so all directional deltaPSI must use carbon_als.loaders.load_conlon2018_leafcutter())",
     ),
     "DS_PMID41986690_ZHOU_SOMATIC": (
         "TIER_A_OPEN_REDISTRIBUTABLE",

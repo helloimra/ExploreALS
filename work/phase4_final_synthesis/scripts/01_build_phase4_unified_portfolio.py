@@ -45,6 +45,7 @@ from _living_v2190_post_v2180_specs import V2190_PORTFOLIO_CELL_OVERRIDES  # noq
 from _living_v2191_post_v2190_specs import V2191_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v2192_post_v2191_specs import V2192_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _living_v2193_post_v2192_specs import V2193_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
+from _living_v2194_post_v2193_specs import V2194_PORTFOLIO_CELL_OVERRIDES  # noqa: E402
 from _phase4_helpers import (  # noqa: E402
     DROP_MODEL_PRIOR_MAP,
     EXPLORE_BENCHMARK_SPECS,
@@ -95,6 +96,7 @@ PORTFOLIO_OVERRIDE_CHAIN: tuple[tuple[str, dict[str, dict]], ...] = (
     ("v2.19.1", V2191_PORTFOLIO_CELL_OVERRIDES),
     ("v2.19.2", V2192_PORTFOLIO_CELL_OVERRIDES),
     ("v2.19.3", V2193_PORTFOLIO_CELL_OVERRIDES),
+    ("v2.19.4", V2194_PORTFOLIO_CELL_OVERRIDES),
 )
 
 

@@ -388,6 +388,114 @@ class TestAlphaGenomePolarity(unittest.TestCase):
         self.assertEqual(len(out["perturbation_audit"][0]["alleles"]), 3)
         self.assertEqual(out["perturbation_audit"][0]["concordance"]["concordance_class"], "WT_TDP43_REPLETION_NEUTRAL_SAFETY_ONLY")
 
+    def test_post_wave6b_offtarget_sentinel_scope_and_ortholog_biophysics(self) -> None:
+        import json
+        import re
+        from carbon_als.gtf_splice_index import SINGLE_EXON_SENTINEL_NT
+        from carbon_als.offtarget_scanner import (
+            analyze_ortholog_oligo_mismatches,
+            classify_oligo_offtarget_status,
+            format_eej_distance,
+        )
+
+        # 1. format_eej_distance: single-exon sentinel vs real megabase neuronal pre-mRNA introns
+        self.assertEqual(SINGLE_EXON_SENTINEL_NT, 999_999)
+        self.assertEqual(format_eej_distance(12), "12nt")
+        self.assertEqual(format_eej_distance(None), "NA_SINGLE_EXON")
+        self.assertEqual(format_eej_distance(999_999, layer="spliced"), "NA_SINGLE_EXON")
+        self.assertEqual(format_eej_distance(999_999, layer="premRNA"), "NA_SINGLE_EXON")
+        self.assertEqual(format_eej_distance(1_250_000, layer="premRNA"), "1250000nt")
+        with self.assertRaises(ValueError):
+            format_eej_distance(True)
+
+        # 2. Single-exon 2-mm spliced gapmer hit is caught (L347 fix) and formatted without 999999nt (L352 fix)
+        sp_single_exon = {
+            "SOX2": {
+                "gene_symbol": "SOX2",
+                "biotype": "protein_coding",
+                "total_mismatches": 2,
+                "destabilizing_mismatches": 2,
+                "dist_to_eej_nt": 999_999,
+                "steric_active_region": False,
+            }
+        }
+        cns_m = {"SOX2": {"max_cns_ctrl_log2cpm": 4.2}}
+        cst_m = {"SOX2": {"pLI": 0.99, "loeuf": 0.18}}
+        res_gap = classify_oligo_offtarget_status(
+            spliced_hits=sp_single_exon,
+            premRNA_hits={},
+            cns_expr_map=cns_m,
+            constraint_map=cst_m,
+            is_gapmer=True,
+            premRNA_scanned=False,
+        )
+        self.assertEqual(res_gap["offtarget_safety_status"], "WARN_1MM_OR_WOBBLE_CONSTRAINED_NEURONAL")
+        self.assertEqual(res_gap["caution_trigger_genes"], ["SOX2"])
+        self.assertTrue(any("d=NA_SINGLE_EXON" in h for h in res_gap["flagged_constrained_neuronal_hits"]))
+        self.assertFalse(any("999999" in h for h in res_gap["flagged_constrained_neuronal_hits"]))
+        self.assertEqual(res_gap["scan_scope_audit"]["premRNA_scan_status"], "NOT_SCANNED")
+        self.assertTrue(res_gap["scan_scope_audit"]["premRNA_scanned_explicit"])
+        self.assertTrue(res_gap["scan_scope_audit"]["cns_constraint_filter_enabled"])
+        self.assertTrue(all(v is not None for v in res_gap["scan_scope_audit"].values()))
+
+        # PASS invariant + premRNA_scanned contradiction fail-loud
+        res_pass = classify_oligo_offtarget_status(spliced_hits={}, premRNA_hits={})
+        self.assertEqual(res_pass["offtarget_safety_status"], "PASS_CLEAN_GE2MM")
+        self.assertEqual(res_pass["caution_trigger_genes"], [])
+        self.assertEqual(res_pass["scan_scope_audit"]["premRNA_scan_status"], "UNDECLARED_EMPTY")
+        self.assertFalse(res_pass["scan_scope_audit"]["cns_constraint_filter_enabled"])
+        with self.assertRaises(ValueError):
+            classify_oligo_offtarget_status(
+                spliced_hits={},
+                premRNA_hits={"G1": {"gene_symbol": "G1", "total_mismatches": 1}},
+                premRNA_scanned=False,
+            )
+
+        # 3. analyze_ortholog_oligo_mismatches: biosecurity (zero >=15-nt raw DNA) + biophysics across modalities
+        seq_guard_re = re.compile(r"[ACGTU]{15,}")
+        q_20 = "AACCGGTTAACCGGTTAACC"  # 20 nt synthetic pattern
+        r_exact = analyze_ortholog_oligo_mismatches(q_20, "TT" + q_20 + "GG" + q_20, intended_modality="STERIC_SSO")
+        self.assertEqual(r_exact["cross_species_status"], "EXACT_0MM_CONSERVED")
+        self.assertEqual(r_exact["n_tied_best_sites"], 2)
+        self.assertIsNone(seq_guard_re.search(json.dumps(r_exact)))
+
+        # G:U wobble-only conservation (C->T and A->G in sense DNA -> G:U / U:G RNA-SSO wobbles)
+        q_wob = "G" + q_20[1:3] + "T" + q_20[4:]
+        r_wob = analyze_ortholog_oligo_mismatches(q_20, q_wob, intended_modality="STERIC_SSO")
+        self.assertEqual(r_wob["cross_species_status"], "WOBBLE_ONLY_CONSERVED")
+        self.assertEqual(r_wob["gu_wobble_pairs"], 2)
+        self.assertEqual(r_wob["destabilizing_mismatches"], 0)
+        self.assertIsNone(seq_guard_re.search(json.dumps(r_wob)))
+
+        # RNase H1 gapmer central gap vs wing classification
+        o_gap = q_20[:10] + "G" + q_20[11:]  # pos 11 (1-based) in central gap (C->G destabilizing)
+        r_gm = analyze_ortholog_oligo_mismatches(q_20, o_gap, intended_modality="RNASE_H1_GAPMER", wing_len=5)
+        self.assertEqual(r_gm["cross_species_status"], "SINGLE_DESTABILIZING_MM")
+        self.assertEqual(r_gm["n_gap_mismatches"], 1)
+        self.assertEqual(r_gm["n_wing_mismatches"], 0)
+        self.assertEqual(r_gm["mismatch_details"][0]["position_class"], "CENTRAL_GAP")
+        self.assertIsNone(seq_guard_re.search(json.dumps(r_gm)))
+
+        # Assembly gap N -> UNRESOLVED_ASSEMBLY_GAP
+        o_ngap = q_20[:8] + "N" + q_20[9:]
+        r_ng = analyze_ortholog_oligo_mismatches(q_20, o_ngap, intended_modality="AAV_U7_SNRNA")
+        self.assertEqual(r_ng["cross_species_status"], "UNRESOLVED_ASSEMBLY_GAP")
+        self.assertEqual(r_ng["n_ambiguous_n_bases"], 1)
+        self.assertIsNone(seq_guard_re.search(json.dumps(r_ng)))
+
+        # 1-nt internal RNA bulge rescue when substitution mismatches >= 2
+        o_bulge = q_20[:10] + "T" + q_20[10:]
+        r_bg = analyze_ortholog_oligo_mismatches(q_20, o_bulge, intended_modality="STERIC_SSO")
+        self.assertTrue(r_bg["has_1nt_indel_bulge_match"])
+        self.assertEqual(r_bg["bulge_match_type"], "RNA_BULGE_1NT")
+        self.assertEqual(r_bg["cross_species_status"], "CONSERVED_1NT_BULGE_MATCH")
+        self.assertIsNone(seq_guard_re.search(json.dumps(r_bg)))
+
+        with self.assertRaises(ValueError):
+            analyze_ortholog_oligo_mismatches(q_20, q_20, intended_modality="SIRNA_UNKNOWN")
+        with self.assertRaises(ValueError):
+            analyze_ortholog_oligo_mismatches("ACGTACGT", q_20)
+
 
 if __name__ == "__main__":
     unittest.main()

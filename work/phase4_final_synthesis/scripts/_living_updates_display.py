@@ -1,4 +1,4 @@
-"""Clean display projection for Living Research Log entries (184 rows, 54 releases).
+"""Clean display projection for Living Research Log entries (188 rows, 55 releases).
 
 Provides scannable outcome taxonomy, verdict-led headlines, short quantitative delta chips,
 2-sentence plain-English takeaways, honest prior-context labels, and verdict-bearing titles
@@ -8,6 +8,20 @@ Zero em-dashes; 100% ASCII/en-dash punctuation compliant with SITE_EMDASH_RE.
 from __future__ import annotations
 
 RELEASE_META: list[dict[str, object]] = [
+    {
+        "tag": "v2.19.4",
+        "dt": "2026-12-22",
+        "scope": "REGISTRY_GATE",
+        "badge": "Conlon, ROCK/PDE4/ABL · 188 Log",
+        "digest": "Added four thematic methodological and active-trial guardrails backed by 4 SHA-256-verified Tier-A open datasets (RUN-P4-052, UPD-2026-12-22-01..04; 0 portfolio admissions, 62 hypotheses unchanged, 0 tier or verdict changes, and historical archive tables unchanged). Hardened DS_GSE116622_CONLON via shared carbon_als.loaders.load_conlon2018_leafcutter() proving 77/77 bijection, alphabetical Ref-minus-Case inversion on ALShigh/ALSlow/C9 vs concordant FTD, Control+SOD1 pooling (cutting FTD residual 7.80% to 4.58%), 2 internal-k libraries, 604 ratios-absent rows, and 0 prior public ExploreALS inversions; linked ALS Phase 2a oral fasudil REAL (NCT05218668, Pena 2026 PMID:42372734, n=62 actual vs ClinicalTrials.gov N=40 estimated as of Dec 2026, inverted -15.4% vs -0.4% serum NfL), NCT01935518, SAFE-ROCK prodrug PK, Hanada CSF, and belumosudil unbound CNS PK failure (plasma Cmax,u=1.072 nM) onto EALS-030/038/045; equipped COMBAT-ALS and GALNERAN-KI (noting CT.gov Double-Blind title vs structured SINGLE masking) with completed ALS ibudilast NCT02238626/NCT02714036 and JASCAYD Section 6 GI/weight bounds; and synced iDReAM NCT04744532 / jRCT2051190001 / jRCT2051220002 with Nov 14, 2026 BMC Medicine Ph2 (DOI:10.1186/s12916-026-05410-w), Pagan 2022 0.94 nM DLB CSF PK, PROSEEK NfL surge (62% high-dose 384 mg dropout), and Bye Bosutinib #106/107 toxicity (1,357 PMIDs / 1,252 DOIs / 330 NCTs / 360 trial records / 355 unique protocols).",
+        "summary": "Completed ExploreALS v2.19.4 Conlon 2018 LeafCutter loader hardening and ROCK1/ROCK2, PDE4B/PDE4D/MIF, and ABL1/ABL2 clinical-trial and unbound CNS PK-PD guardrail sync backed by 4 SHA-256-verified Tier-A open datasets (offline clean-clone reproducible; RUN-P4-052, UPD-2026-12-22-01..04; 188 Living Research Log entries across 55 releases; 62 hypotheses with 0 portfolio admissions, 0 tier or verdict changes, and historical archive tables unchanged). Registry updates bring totals to 1,357 verified PMIDs (+28 net-new: 26 primary publications plus 2 linked Published Erratum notices 37324497 and 33616612; 0 retractions; 0 unlocked errata), 1,252 canonical lowercase DOIs (+28 incl. CrossRef-verified Nov 14, 2026 BMC Medicine iDReAM Phase 2 DOI:10.1186/s12916-026-05410-w), 330 ClinicalTrials.gov records (+11: 4 ALS trials NCT05218668, NCT01935518, NCT02238626, NCT02714036 plus 7 mechanism/PKPD/safety comparators NCT01982942, NCT05321069, NCT05321082, NCT03888222, NCT03655236, NCT05424276, NCT03205488), and 30 international trials (+2 dual-registered Japanese iDReAM jRCT entries jRCT2051190001 and jRCT2051220002 against umbrella NCT04744532 = 360 registry records / 355 unique clinical protocols after deduplicating 5 dual-registered pairs). Four atomic log entries cover (1) DS_GSE116622_CONLON shared load_conlon2018_leafcutter() parser hardening proving 77/77 bijection, alphabetical Ref-minus-Case inversion on ALShigh/ALSlow/C9 vs concordant FTD, Control+SOD1 pooling, 2 internal-k libraries, 604 ratios-absent rows, and confirmation of 0 prior public ExploreALS inversions; (2) ROCK1/ROCK2 ALS Phase 2a oral fasudil REAL (NCT05218668, PMID:42372734, n=62 actual vs ClinicalTrials.gov N=40 estimated as of Dec 2026, inverted serum NfL), IV pilot NCT01935518, SAFE-ROCK (PMID:38416402), Hanada CSF (PMID:17903999), belumosudil unbound CNS PK failure (NDA214783 plasma Cmax,u=1.072 nM; P-gp efflux and clinical P-gp/BCRP DDI inhibition), Bye Fasudil #39/107 null, Trautwig CSF ROCK2 null, PDB 2ESM/6ED6/7JNT/7JOV, and PKN1/PRKACA off-targets linked to EALS-030, EALS-038, and EALS-045; (3) active COMBAT-ALS (NCT04057898) and GALNERAN-KI (NCT07321860; CT.gov Double-Blind title vs structured SINGLE masking lacking monotherapy arms) equipped with completed ALS ibudilast NCT02238626/NCT02714036 (Babu 2021 PMID:34016561), SPRINT-MS, FIBRONEER-IPF/ILD, JASCAYD Section 6 GI/weight hazards, PDB 6BOJ/3IJG, PDE4D acrodysostosis-2, MIF compartment polarity, Bye Ibudilast #58/107 null, and Spillman PDE4B synaptosome/homogenate split; and (4) iDReAM NCT04744532 / jRCT2051190001 / jRCT2051220002 synced with Nov 14, 2026 BMC Medicine Ph2 (external controls only, 0 ALS CSF PK), Pagan 2022 0.94 nM DLB CSF PK (NCT03888222), PROSEEK NCT03655236 (N=513, NfL surge, 62% high-dose 384 mg dropout), 201 Trial, NILO-PD, Bye Bosutinib #106/107 toxicity, Spillman ABL1/ABL2 protein divergence, PDB 3UE4/5MO4, and ABL1/ABL2 paralog boundaries.",
+        "bullets": [
+            "Conlon 2018 LeafCutter Loader (UPD-2026-12-22-01): Hardens DS_GSE116622_CONLON via load_conlon2018_leafcutter() proving 77/77 bijection, alphabetical Ref-minus-Case inversion on ALShigh/ALSlow/C9, Control+SOD1 pooling, 2 internal-k libraries, 604 missing rows, and 0 prior public ExploreALS inversions.",
+            "ROCK1/2 REAL & Belumosudil PK (UPD-2026-12-22-02): Adds oral fasudil REAL NCT05218668 (PMID:42372734, n=62 inverted serum NfL) and NCT01935518 on EALS-030/038/045, SAFE-ROCK prodrug PK, Hanada CSF, belumosudil unbound CNS PK failure (plasma Cmax,u=1.072 nM), Bye #39/107 null, and PKN1/PRKACA bounds.",
+            "PDE4/MIF Active Trial Bounds (UPD-2026-12-22-03): Adds ALS ibudilast NCT02238626 and NCT02714036 plus SPRINT-MS/FIBRONEER, flags GALNERAN-KI title vs SINGLE masking and JASCAYD Section 6 GI/weight hazards, and documents PDB 6BOJ/3IJG, PDE4D GoF, MIF polarity, and Spillman PDE4B split.",
+            "ABL1/2 iDReAM Ph2 & PROSEEK (UPD-2026-12-22-04): Syncs NCT04744532 and dual-registered jRCT2051190001/jRCT2051220002 with Nov 2026 BMC Medicine Ph2 (DOI:10.1186/s12916-026-05410-w), Pagan 0.94 nM DLB CSF PK, PROSEEK NfL surge (62% high-dose 384 mg dropout), Bye Bosutinib #106/107 toxicity, and ABL1/ABL2 paralog walls.",
+        ],
+    },
     {
         "tag": "v2.19.3",
         "dt": "2026-12-20",
@@ -638,6 +652,54 @@ RELEASE_META: list[dict[str, object]] = [
 ]
 
 UPDATES_DISPLAY: dict[str, dict[str, object]] = {
+    "UPD-2026-12-22-04": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ABL1/ABL2 iDReAM Bosutinib Phase 2, PROSEEK Safety & Paralog Firewall",
+        "dlt": ["iDReAM BMC Med 2026 Ph2", "Pagan 0.94 nM DLB CSF", "Bye Bosutinib #106/107"],
+        "htk": "Synced iDReAM (NCT04744532, adding dual-registered jRCT2051190001/jRCT2051220002) with Nov 14, 2026 BMC Medicine open-label external-control Phase 2 (0 ALS CSF PK), Pagan 2022 DLB CSF scaling, PROSEEK NfL surge, Bye 2025 bosutinib toxicity, and ABL1/ABL2 paralog boundaries.",
+        "tk": "Locks BMC Medicine Phase 2 (DOI:10.1186/s12916-026-05410-w), Pagan DLB CSF PK (0.94 nM Cmax, 7.1-18.5x below 20 nM c-Abl IC50), and PROSEEK (62% 384 mg dropout, NfL surge). Bosutinib ranks #106/107 toxic in Bye (-4.632d), while ABL1/ABL2 split across Spillman and Tian vs Koleske Arg-/- (Abl2-/-) models.",
+        "plbl": "Prior iDReAM Phase 1 & FAERS Notes Without Phase 2 or Paralog Bounds",
+        "sv": [
+            "iDReAM Nov 2026 BMC Medicine External-Control Ph2, jRCT Sync, DLB CSF PK & PROSEEK/201/NILO-PD",
+            "Bye 2025 #106/107 Bosutinib Toxicity, PDB 3UE4/5MO4, ABL1 CHDSKM GoF & ABL2 Tian-vs-Koleske Fork",
+        ],
+    },
+    "UPD-2026-12-22-03": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "PDE4B/PDE4D & MIF Active ALS Trial Watch Bounds (COMBAT-ALS & GALNERAN-KI)",
+        "dlt": ["COMBAT-ALS / GALNERAN-KI", "JASCAYD Sec 6 GI/Weight", "Spillman PDE4B Split"],
+        "htk": "Added completed ALS ibudilast trials NCT02238626 and NCT02714036 plus SPRINT-MS/FIBRONEER comparators, flagged GALNERAN-KI CT.gov title vs SINGLE masking and JASCAYD Section 6 GI/weight hazards, and bounded unbound CNS PKPD, PDB 6BOJ/3IJG, PDE4D GoF, and MIF polarity.",
+        "tk": "Contrasts null Babu NCT02714036 and NCT02238626 against SPRINT-MS, keeping COMBAT-ALS and GALNERAN-KI unproven. Nerandomilast 18 mg BID achieves 50.55 nM plasma vs modeled P-gp brain 2.53-5.06 nM (Kp,uu=0.05-0.10; 0 human CSF PK), Bye Ibudilast is null (#58/107), and Spillman PDE4B splits synaptosome/homogenate.",
+        "plbl": "Prior Bare COMBAT-ALS & GALNERAN-KI Watchlist Entries",
+        "sv": [
+            "Completed ALS Ibudilast Trials (NCT02238626/NCT02714036), GALNERAN-KI Masking & JASCAYD Section 6 Bounds",
+            "Unbound CNS PKPD, PDB 6BOJ Primate UCR2 Phe599, PDE4D Acrodysostosis-2 GoF & MIF Compartment Polarity",
+        ],
+    },
+    "UPD-2026-12-22-02": {
+        "sc": "REGISTRY_GATE",
+        "shdr": "ROCK1/ROCK2 REAL Oral Fasudil, Belumosudil PK Failure & Kinome Boundaries",
+        "dlt": ["REAL NCT05218668 Added", "Belumosudil 1.072 nM Fail", "Bye Fasudil #39/107 Null"],
+        "htk": "Linked ALS Phase 2a oral fasudil REAL (NCT05218668, Pena 2026 PMID:42372734; n=62 inverted serum NfL) and IV pilot NCT01935518 beside ROCK-ALS on EALS-030/038/045, proved belumosudil fails unbound CNS PK, and bounded SAFE-ROCK prodrug PK and PKN1/PRKACA polypharmacology.",
+        "tk": "Adds open-label REAL n=62 (-15.4% at 180 mg vs -0.4% at 300 mg NfL), SAFE-ROCK 995.3x hydroxyfasudil prodrug PK, and Hanada 49.5 nM CSF. Belumosudil fails unbound CNS PK (plasma Cmax,u=1.072 nM; P-gp efflux and P-gp/BCRP DDI inhibition), while Bye Fasudil and Trautwig ROCK2 stay null.",
+        "plbl": "Prior ROCK-ALS-Only Links Missing REAL, Prodrug PK & Belumosudil Bounds",
+        "sv": [
+            "ALS Oral Fasudil REAL (NCT05218668, n=62 Inverted NfL), IV Pilot NCT01935518 & SAFE-ROCK/Hanada PK",
+            "Belumosudil Unbound CNS PK Failure (1.072 nM), 4-PDB Conservation, PKN1/PRKACA Off-Targets & ALS Omics",
+        ],
+    },
+    "UPD-2026-12-22-01": {
+        "sc": "CONFIRMED_AUDIT",
+        "shdr": "Conlon 2018 LeafCutter Sign-Inversion Loader & Control+SOD1 Pooling Guardrail",
+        "dlt": ["77/77 Exact Bijection", "Control+SOD1 Pool Proof", "0 Public Inversions"],
+        "htk": "Hardened DS_GSE116622_CONLON via shared load_conlon2018_leafcutter() proving alphabetical Ref-minus-Case inversion on ALShigh/ALSlow/C9 vs concordant FTD and Control+SOD1 pooling, while confirming zero prior public ExploreALS entries were inverted.",
+        "tk": "Matches all 77 GEO cerebellum libraries (2 internal-k libraries reconciling PMC n=75; 604 ratios-absent rows), proving ALShigh/ALSlow/C9 r=-0.935 to -0.946 vs pure Control (-0.965 to -0.990 vs Control+SOD1; FTD opposite-sign 7.80% to 4.58%). Confirms 0 prior public inversions and codifies KCNQ2 Intron-15 verification.",
+        "plbl": "Prior Unwrapped DS_GSE116622_CONLON Manifest Without Shared Sign-Safe Loader",
+        "sv": [
+            "77/77 Sample Bijection, Alphabetical LeafCutter Factor Flip & Control+SOD1 (n=11) Pooling Proof",
+            "Retrospective Audit Confirming Zero Prior Public Inversions & Shared load_conlon2018_leafcutter() Gate",
+        ],
+    },
     "UPD-2026-12-20-12": {
         "sc": "REGISTRY_GATE",
         "shdr": "Acacia Digoxin ATP1A Paralog & Sonustun Telmisartan Secretome PKPD Bounds",

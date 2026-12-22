@@ -1,0 +1,436 @@
+{
+  "schema_version": "2.19.4",
+  "fetched_at_utc": "2026-12-22T02:51:46Z",
+  "efetch_xml_sha256": "7a6588a1df64f663b143b8262298f7afb523ffcbe2df1426f6162af31a4f0494",
+  "errata_efetch_xml_sha256": "",
+  "auto_fetched_errata_pmids": [],
+  "added_pmids_count": 28,
+  "added_pmids": {
+    "10998351": {
+      "first_author": "Davies SP",
+      "year": 2000,
+      "journal": "Biochem J",
+      "title": "Specificity and mechanism of action of some commonly used protein kinase inhibitors.",
+      "doi": "10.1042/0264-6021:3510095"
+    },
+    "16249185": {
+      "first_author": "Jacobs M",
+      "year": 2006,
+      "journal": "J Biol Chem",
+      "title": "The structure of dimeric ROCK I reveals the mechanism for ligand selectivity.",
+      "doi": "10.1074/jbc.m508847200"
+    },
+    "17903999": {
+      "first_author": "Hanada Y",
+      "year": 2005,
+      "journal": "J Stroke Cerebrovasc Dis",
+      "title": "Chronologic changes of fasudil hydrochloride and hydroxyfasudil in cerebrospinal fluid of patients with aneurysmal subarachnoid hemorrhage.",
+      "doi": "10.1016/j.jstrokecerebrovasdis.2004.10.006"
+    },
+    "19032723": {
+      "first_author": "Rolan P",
+      "year": 2008,
+      "journal": "Br J Clin Pharmacol",
+      "title": "Ibudilast in healthy volunteers: safety, tolerability and pharmacokinetics with single and multiple doses.",
+      "doi": "10.1111/j.1365-2125.2008.03270.x"
+    },
+    "20534506": {
+      "first_author": "Cho Y",
+      "year": 2010,
+      "journal": "Proc Natl Acad Sci U S A",
+      "title": "Allosteric inhibition of macrophage migration inhibitory factor revealed by ibudilast.",
+      "doi": "10.1073/pnas.1002716107"
+    },
+    "22464250": {
+      "first_author": "Michot C",
+      "year": 2012,
+      "journal": "Am J Hum Genet",
+      "title": "Exome sequencing identifies PDE4D mutations as another cause of acrodysostosis.",
+      "doi": "10.1016/j.ajhg.2012.03.003"
+    },
+    "22493660": {
+      "first_author": "Levinson NM",
+      "year": 2012,
+      "journal": "PLoS One",
+      "title": "Structural and spectroscopic analysis of the kinase inhibitor bosutinib and an isomer of bosutinib binding to the Abl tyrosine kinase domain.",
+      "doi": "10.1371/journal.pone.0029828"
+    },
+    "27335408": {
+      "first_author": "Xiao X",
+      "year": 2016,
+      "journal": "J Neurosci",
+      "title": "Disruption of Coordinated Presynaptic and Postsynaptic Maturation Underlies the Defects in Hippocampal Synapse Stability and Plasticity in Abl2/Arg-Deficient Mice.",
+      "doi": "10.1523/jneurosci.4092-15.2016"
+    },
+    "28166443": {
+      "first_author": "Mao Z",
+      "year": 2018,
+      "journal": "Xenobiotica",
+      "title": "Aldehyde oxidase-dependent species difference in hepatic metabolism of fasudil to hydroxyfasudil.",
+      "doi": "10.1080/00498254.2017.1292016"
+    },
+    "28288113": {
+      "first_author": "Wang X",
+      "year": 2017,
+      "journal": "Nat Genet",
+      "title": "Germline mutations in ABL1 cause an autosomal dominant syndrome characterized by congenital heart defects and skeletal malformations.",
+      "doi": "10.1038/ng.3815"
+    },
+    "28329763": {
+      "first_author": "Wylie AA",
+      "year": 2017,
+      "journal": "Nature",
+      "title": "The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1.",
+      "doi": "10.1038/nature21702"
+    },
+    "29229983": {
+      "first_author": "Li YI",
+      "year": 2018,
+      "journal": "Nat Genet",
+      "title": "Annotation-free quantification of RNA splicing using LeafCutter.",
+      "doi": "10.1038/s41588-017-0004-9"
+    },
+    "30131563": {
+      "first_author": "Zhang C",
+      "year": 2018,
+      "journal": "Neuropsychopharmacology",
+      "title": "Memory enhancing effects of BPN14770, an allosteric inhibitor of phosphodiesterase-4D, in wild-type and humanized mice.",
+      "doi": "10.1038/s41386-018-0178-6"
+    },
+    "30157388": {
+      "first_author": "Fox RJ",
+      "year": 2018,
+      "journal": "N Engl J Med",
+      "title": "Phase 2 Trial of Ibudilast in Progressive Multiple Sclerosis.",
+      "doi": "10.1056/nejmoa1803583"
+    },
+    "33315105": {
+      "first_author": "Simuni T",
+      "year": 2021,
+      "journal": "JAMA Neurol",
+      "title": "Efficacy of Nilotinib in Patients With Moderately Advanced Parkinson Disease: A Randomized Clinical Trial.",
+      "doi": "10.1001/jamaneurol.2020.4725"
+    },
+    "33616612": {
+      "first_author": "JAMA Neurol Editorial",
+      "year": 2021,
+      "journal": "JAMA Neurol",
+      "title": "Error in Author Name and Change to Open Access.",
+      "doi": "10.1001/jamaneurol.2021.0103"
+    },
+    "34016561": {
+      "first_author": "Babu S",
+      "year": 2021,
+      "journal": "Neuroimage Clin",
+      "title": "Ibudilast (MN-166) in amyotrophic lateral sclerosis- an open label, safety and pharmacodynamic trial.",
+      "doi": "10.1016/j.nicl.2021.102672"
+    },
+    "35517783": {
+      "first_author": "Herrmann FE",
+      "year": 2022,
+      "journal": "Front Pharmacol",
+      "title": "BI 1015550 is a PDE4B Inhibitor and a Clinical Drug Candidate for the Oral Treatment of Idiopathic Pulmonary Fibrosis.",
+      "doi": "10.3389/fphar.2022.838449"
+    },
+    "37324497": {
+      "first_author": "Herrmann FE",
+      "year": 2023,
+      "journal": "Front Pharmacol",
+      "title": "Corrigendum: BI 1015550 is a PDE4B inhibitor and a clinical drug candidate for the oral treatment of idiopathic pulmonary fibrosis.",
+      "doi": "10.3389/fphar.2023.1219760"
+    },
+    "38416402": {
+      "first_author": "Wolff AW",
+      "year": 2024,
+      "journal": "CNS Drugs",
+      "title": "SAFE-ROCK: A Phase I Trial of an Oral Application of the ROCK Inhibitor Fasudil to Assess Bioavailability, Safety, and Tolerability in Healthy Participants.",
+      "doi": "10.1007/s40263-024-01070-7"
+    },
+    "38703766": {
+      "first_author": "Alfahel L",
+      "year": 2024,
+      "journal": "Cell Rep Med",
+      "title": "Targeting low levels of MIF expression as a potential therapeutic strategy for ALS.",
+      "doi": "10.1016/j.xcrm.2024.101546"
+    },
+    "40145677": {
+      "first_author": "Schueller O",
+      "year": 2025,
+      "journal": "J Clin Pharmacol",
+      "title": "In Vitro and Clinical Evaluations of UGT1A1-, P-gp-, OATP1B1-, and BCRP-Mediated Drug-Drug Interactions of Belumosudil, a Potent ROCK2 Inhibitor.",
+      "doi": "10.1002/jcph.70018"
+    },
+    "40387033": {
+      "first_author": "Richeldi L",
+      "year": 2025,
+      "journal": "N Engl J Med",
+      "title": "Nerandomilast in Patients with Idiopathic Pulmonary Fibrosis.",
+      "doi": "10.1056/nejmoa2414108"
+    },
+    "40388329": {
+      "first_author": "Maher TM",
+      "year": 2025,
+      "journal": "N Engl J Med",
+      "title": "Nerandomilast in Patients with Progressive Pulmonary Fibrosis.",
+      "doi": "10.1056/nejmoa2503643"
+    },
+    "40614122": {
+      "first_author": "Schueller O",
+      "year": 2025,
+      "journal": "Clin Transl Sci",
+      "title": "Pharmacokinetics of Belumosudil and Its Metabolites in Individuals With Hepatic Impairment.",
+      "doi": "10.1111/cts.70265"
+    },
+    "41634026": {
+      "first_author": "Sarva H",
+      "year": 2026,
+      "journal": "NPJ Parkinsons Dis",
+      "title": "Evaluation of c-Abl inhibitor vodobatinib in subjects with early Parkinson's disease: a phase 2, randomized, double-blind, placebo-controlled study.",
+      "doi": "10.1038/s41531-026-01275-1"
+    },
+    "41721133": {
+      "first_author": "Werner MH",
+      "year": 2026,
+      "journal": "Nat Aging",
+      "title": "The 201 Trial: a placebo-controlled randomized phase 2 study of safety and tolerance of the c-Abl kinase inhibitor risvodetinib in untreated Parkinson's disease.",
+      "doi": "10.1038/s43587-026-01084-4"
+    },
+    "42372734": {
+      "first_author": "Pena C",
+      "year": 2026,
+      "journal": "Amyotroph Lateral Scler Frontotemporal Degener",
+      "title": "An open-label Phase 2a study of fasudil in amyotrophic lateral sclerosis: safety and exploratory endpoints.",
+      "doi": "10.1080/21678421.2026.2694507"
+    }
+  },
+  "added_dois_crossref": {
+    "10.1186/s12916-026-05410-w": {
+      "doi": "10.1186/s12916-026-05410-w",
+      "title": "Safety and exploratory efficacy of bosutinib in amyotrophic lateral sclerosis: a phase 2 trial using external controls",
+      "first_author": "Imamura K",
+      "journal": "BMC Medicine",
+      "year": 2026,
+      "verified_via": "crossref_v2194"
+    }
+  },
+  "added_ncts": {
+    "NCT05218668": {
+      "brief_title": "Rho Kinase Inhibitor in Amyotrophic Lateral Sclerosis (REAL)",
+      "completion_date": "2029-01",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 40,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2025-04-08",
+      "official_title": "A Phase 2a Open-Label Preliminary Safety, Efficacy, and Biomarker Study of WP-0512 in Patients With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2026-07",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Woolsey Pharmaceuticals",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "title": "Rho Kinase Inhibitor in Amyotrophic Lateral Sclerosis (REAL)"
+    },
+    "NCT01935518": {
+      "brief_title": "A Clinical Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "completion_date": "2015-05",
+      "completion_date_type": "ESTIMATED",
+      "enrollment": 10,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_update_post_date": "2013-09-06",
+      "official_title": "A Historical Placebo Controlled Screening Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2015-03",
+      "primary_completion_date_type": "ESTIMATED",
+      "sponsor": "Peking University Third Hospital",
+      "status": "UNKNOWN",
+      "title": "A Clinical Trial of Safety and Efficacy of Fasudil in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT02238626": {
+      "brief_title": "Ibudilast (MN-166) in Subjects With Amyotrophic Lateral Sclerosis (ALS)",
+      "completion_date": "2017-12",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 70,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2021-11-05",
+      "official_title": "A Single-center, Randomized, Double-blind, Placebo-controlled, 6-month Trial Followed by an Open-label Extension to Evaluate the Safety, Tolerability and Clinical Endpoint Responsiveness of Ibudilast (MN-166) in Subjects With (ALS)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2017-08",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "Ibudilast (MN-166) in Subjects With Amyotrophic Lateral Sclerosis (ALS)"
+    },
+    "NCT02714036": {
+      "brief_title": "A Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)",
+      "completion_date": "2020-06-30",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 35,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2024-09-24",
+      "official_title": "A Multi-Center, Open-Label Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "primary_completion_date": "2019-12-31",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "A Biomarker Study to Evaluate MN-166 in Subjects With Amyotrophic Literal Sclerosis (ALS)"
+    },
+    "NCT01982942": {
+      "brief_title": "Safety, Tolerability and Activity Study of Ibudilast in Subjects With Progressive Multiple Sclerosis",
+      "completion_date": "2017-12",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 255,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2020-07-28",
+      "official_title": "A Phase 2 Randomized, Double-blind, Placebo-controlled Study to Evaluate the Safety, Tolerability and Activity of Ibudilast (MN-166) in Subjects With Progressive Multiple Sclerosis",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2017-05",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "MediciNova",
+      "status": "COMPLETED",
+      "title": "Safety, Tolerability and Activity Study of Ibudilast in Subjects With Progressive Multiple Sclerosis"
+    },
+    "NCT05321069": {
+      "brief_title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Idiopathic Pulmonary Fibrosis (IPF)",
+      "completion_date": "2024-12-17",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 1177,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-10-20",
+      "official_title": "A Double Blind, Randomized, Placebo-controlled Trial Evaluating the Efficacy and Safety of BI 1015550 Over at Least 52 Weeks in Patients With Idiopathic Pulmonary Fibrosis (IPF)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2024-08-16",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Boehringer Ingelheim",
+      "status": "COMPLETED",
+      "title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Idiopathic Pulmonary Fibrosis (IPF)"
+    },
+    "NCT05321082": {
+      "brief_title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)",
+      "completion_date": "2025-04-14",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 1178,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2026-01-09",
+      "official_title": "A Double Blind, Randomized, Placebo-controlled Trial Evaluating the Efficacy and Safety of BI 1015550 Over at Least 52 Weeks in Patients With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2024-12-18",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Boehringer Ingelheim",
+      "status": "COMPLETED",
+      "title": "A Study to Find Out Whether BI 1015550 Improves Lung Function in People With Progressive Fibrosing Interstitial Lung Diseases (PF-ILDs)"
+    },
+    "NCT03888222": {
+      "brief_title": "Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies",
+      "completion_date": "2021-08-27",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 26,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2026-07-10",
+      "official_title": "A Randomized, Double Blind, Placebo-controlled Study to Evaluate the Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies (DLB)",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2021-08-27",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Georgetown University",
+      "status": "COMPLETED",
+      "title": "Impact of Bosutinib on Safety, Tolerability, Biomarkers and Clinical Outcomes in Dementia With Lewy Bodies"
+    },
+    "NCT03655236": {
+      "brief_title": "PROSEEK: A Phase 2 Study In Early Parkinson's Disease Patients Evaluating The Safety And Efficacy Of Abl Tyrosine Kinase Inhibition Using K0706",
+      "completion_date": "2024-06-06",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 513,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-07-25",
+      "official_title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study of K0706 in Subjects With Early Parkinson's Disease",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2024-04-08",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Sun Pharma Advanced Research Company Limited",
+      "status": "TERMINATED",
+      "title": "PROSEEK: A Phase 2 Study In Early Parkinson's Disease Patients Evaluating The Safety And Efficacy Of Abl Tyrosine Kinase Inhibition Using K0706"
+    },
+    "NCT05424276": {
+      "brief_title": "A Randomized, Double-Blind, Placebo-Controlled Trial of IkT-148009 in Untreated Parkinson's Disease",
+      "completion_date": "2025-09-13",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 137,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2025-11-19",
+      "official_title": "A Phase 2 Study of IkT-148009 in Untreated Parkinson's Disease",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2024-10-25",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "ABLi Therapeutics, Inc.",
+      "status": "COMPLETED",
+      "title": "A Randomized, Double-Blind, Placebo-Controlled Trial of IkT-148009 in Untreated Parkinson's Disease"
+    },
+    "NCT03205488": {
+      "brief_title": "Nilotinib in Parkinson's Disease",
+      "completion_date": "2019-09-28",
+      "completion_date_type": "ACTUAL",
+      "enrollment": 76,
+      "enrollment_type": "ACTUAL",
+      "has_results": true,
+      "last_update_post_date": "2020-07-22",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, Phase IIa, Parallel Group, Two Cohort Study to Define the Safety, Tolerability, Clinical and Exploratory Biological Activity of the Chronic Administration of Nilotinib in Participants With Parkinson's Disease",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "primary_completion_date": "2019-08-26",
+      "primary_completion_date_type": "ACTUAL",
+      "sponsor": "Northwestern University",
+      "status": "COMPLETED",
+      "title": "Nilotinib in Parkinson's Disease"
+    }
+  },
+  "added_intl_jrct": [
+    "jRCT2051190001",
+    "jRCT2051220002"
+  ],
+  "n_pmids_total": 1357,
+  "n_dois_total": 1252,
+  "n_ncts_total": 330,
+  "n_intl_trials_total": 30
+}

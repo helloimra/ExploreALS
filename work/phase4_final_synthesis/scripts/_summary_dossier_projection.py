@@ -1296,6 +1296,13 @@ def build_summary_dossiers(
                 "clinical SARM1 space now spans three Ph1/2 programs: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590 [Ph1 Not Yet Recruiting], PMID:33406435), oral reversible orthosteric inhibitor Nura/TRICALS NB-4746 (NCT07369076, undisclosed structure), and Sironax oral allosteric inhibitor SIR2501",
                 "clinical SARM1 space spans four clinical-stage programs as of Dec 2026: Disarm-lineage orthosteric base-exchange prodrug Lilly LY3873862 (NCT07883590, Phase 1 ALS + 5-drug CYP450 DDI cocktail, Not Yet Recruiting as of Dec 2026; PMID:33406435), Nura/TRICALS reversible orthosteric NB-4746 (NCT07369076) plus Phase 1 healthy-volunteer covalent allosteric NB-9402 (ACTRN12626000650392), and Sironax oral allosteric SIR2501",
             )
+            disproves = (
+                f"{disproves} Beside ROCK-ALS MUNIX-10 neurophysiology calibration "
+                "(NCT03792490, Wolff 2026 PMID:42235092), open-label oral fasudil Phase 2a REAL "
+                "(NCT05218668, Pena 2026 PMID:42372734; n=62 actual published vs ClinicalTrials.gov N=40 estimated as of Dec 2026) "
+                "reported an inverted serum NfL dose-response (-15.4% at 180 mg/day vs -0.4% at 300 mg/day), "
+                "reinforcing randomized multi-endpoint trial design."
+            )
         elif acc_id == "EALS-036":
             disproves = (
                 f"{disproves} In Phase 3 VALOR non-TDP-43 SOD1-ALS CSF proteomics (Guise 2026 PMID:41850233, "
@@ -1327,7 +1334,13 @@ def build_summary_dossiers(
                 "|dPSI|=0.2177, adj. p=1.56e-7; annotated 9-bp microexon vs. Fig. S11 cryptic exon) from astrocyte "
                 "Exons 17-18 skipping (79% to 30%, FDR=0.09; non-neuronal NeuN- semi-quantitative RT-PCR p<0.001), "
                 "which is qualitatively detected in 2 of 8 healthy sorted-nuclei (FANS) cortical tracks "
-                "(10.5281/zenodo.20301473) and absent in orbitofrontal cortex astrocytes."
+                "(10.5281/zenodo.20301473) and absent in orbitofrontal cortex astrocytes. "
+                "On the companion ROCK axis (ROCK-ALS NCT03792490, PMID:39424560), open-label oral fasudil "
+                "REAL (NCT05218668, Pena 2026 PMID:42372734; n=62 actual inverted serum NfL) and IV pilot "
+                "NCT01935518 sit beside SAFE-ROCK 995.3x hydroxyfasudil prodrug PK (PMID:38416402; Hanada "
+                "2005 SAH CSF 49.5 nM PMID:17903999; AOX1 species gap PMID:28166443), belumosudil unbound CNS "
+                "PK failure (NDA214783 fu,p=0.000203, plasma Cmax,u=1.072 nM vs <=5.28 nM at label 99.9% HSA; P-gp efflux and clinical P-gp/BCRP DDI inhibition; PMID:40614122, PMID:40145677), and Bye "
+                "2025 Fasudil nullity (#39/107, +0.368d, p=0.209)."
             )
         elif acc_id == "EALS-039":
             proves = (
@@ -1473,7 +1486,11 @@ def build_summary_dossiers(
             disproves = (
                 f"{disproves}\n- Native CSF Peptidomics & Plasma Biomarker Confounders: "
                 "Muqaku et al. 2025 native CSF peptidomics (PXD062419, PMID:40681694) is null for CFL1 (p=0.695). "
-                "Any plasma bridging also requires APOE e4 genotype checks (Shvetcov 2026 PMID:43159808; 44-protein APOE e4 plasma signature, AUC 0.98 in ALS) plus Chia 2025 Olink neuromuscular-mimic and low-prevalence precision guards (PMID:40830661)."
+                "Any plasma bridging also requires APOE e4 genotype checks (Shvetcov 2026 PMID:43159808; 44-protein APOE e4 plasma signature, AUC 0.98 in ALS) plus Chia 2025 Olink neuromuscular-mimic and low-prevalence precision guards (PMID:40830661). "
+                "Beside ROCK-ALS (NCT03792490) and oral fasudil REAL (NCT05218668, Pena 2026 PMID:42372734), "
+                "Trautwig 2025 DIA CSF ROCK2 is null (Pr(>F)=0.937), PDB 2ESM (PMID:16249185)/6ED6/7JNT/7JOV "
+                "confirm conserved ATP pockets, and fasudil/hydroxyfasudil retain PKN1/PRKACA polypharmacology "
+                "(Davies 2000 PMID:10998351)."
             )
         elif acc_id == "EALS-050":
             disproves = (

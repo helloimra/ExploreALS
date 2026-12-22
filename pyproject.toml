@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "carbon-als"
-version = "2.19.3"
-description = "ExploreALS: Open-Source Computational Replication Package for Causal and Epistemically Calibrated ALS Target Evaluation"
+version = "2.19.4"
+description = "ExploreALS: Source-Available Non-Commercial Computational Replication Package for Causal and Epistemically Calibrated ALS Target Evaluation"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = { text = "PolyForm-Noncommercial-1.0.0" }
 authors = [
     { name = "Ricardo Agoga", email = "ricardo.agoga@proton.me" },
 ]

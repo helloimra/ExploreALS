@@ -1295,5 +1295,108 @@ class TestReleaseSnapshotsV213Plus(unittest.TestCase):
             self.assertIn("Fc-silenced non-depleting anti-CD40LG", m31_txt)
             self.assertIn("NCT01786174", m31_txt)
 
+    def test_v2194_conlon_rock_pde4_abl_and_l2_gates(self) -> None:
+        """v2.19.4 Option-1 & L2 license gates: RUN-P4-052 (4 Tier-A SHA-256 datasets, full genome-wide
+        Conlon 2018 77/77 sign audit across ALShigh/ALSlow/C9/FTD, KCNQ2 Intron-15 sign reconciliation),
+        1,357+ PMIDs / 1,252+ DOIs (incl. CrossRef Nov 2026 BMC Medicine iDReAM Ph2) / 330+ NCTs /
+        30+ international trials (360 records / 355 unique protocols), UPD-2026-12-22-01..04,
+        PolyForm-Noncommercial-1.0.0 + CC BY-NC 4.0 licensing, and Explorer / EALS-030 HTML parity."""
+        import csv
+        import json
+        import re
+
+        r52_fp = ROOT / "work" / "phase4_final_synthesis" / "outputs" / "run_p4_052_v2194_conlon_rock_pde4_abl_guardrails_eval.json"
+        self.assertTrue(r52_fp.is_file(), f"Missing RUN-P4-052 JSON: {r52_fp}")
+        raw_bytes = r52_fp.read_bytes()
+        self.assertNotIn(b"\r\n", raw_bytes, "RUN-P4-052 JSON must be LF-only")
+        raw_txt = raw_bytes.decode("utf-8")
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])[ACGTU]{15,}(?![A-Za-z0-9_])", raw_txt, re.I))
+        r52 = json.loads(raw_txt)
+        self.assertTrue(r52.get("controls_passed"))
+        self.assertTrue(r52.get("published_benchmark_passed"))
+        self.assertEqual(len(r52.get("datasets_sha256", {})), 4)
+        con = r52["conlon_2018_audit"]
+        self.assertEqual(con["n_samples_matched"], 77)
+        self.assertEqual(con["n_sig_missing_from_ratios"], 604)
+        self.assertEqual(len(con["internal_k_samples"]), 2)
+        sa = con["sign_audit"]
+        self.assertGreaterEqual(sa["ALShigh"]["n_nonzero_sig"], 19000)
+        self.assertGreaterEqual(sa["ALSlow"]["n_nonzero_sig"], 50)
+        self.assertGreaterEqual(sa["C9"]["n_nonzero_sig"], 20000)
+        self.assertGreaterEqual(sa["FTD"]["n_nonzero_sig"], 45000)
+        self.assertLess(sa["ALShigh"]["pearson_r_vs_case_minus_ctl_plus_sod1"], -0.96)
+        self.assertLess(sa["ALSlow"]["pearson_r_vs_case_minus_ctl_plus_sod1"], -0.98)
+        self.assertGreater(sa["FTD"]["opposite_sign_vs_pure_ctl_pct"], 7.0)
+        self.assertLess(sa["FTD"]["opposite_sign_vs_ctl_plus_sod1_pct"], 5.0)
+        kcnq2 = con["kcnq2_intron15_reconciliation"]
+        self.assertLess(kcnq2["published_sig"]["ALShigh"], 0.0)
+        self.assertGreater(kcnq2["raw_groups"]["ALShigh"]["raw_dpsi_case_minus_pure_ctl"], 0.0)
+        self.assertAlmostEqual(r52["pkpd_bounds"]["belumosudil_nda214783"]["cmax_u_plasma_nm"], 1.072, places=3)
+        self.assertAlmostEqual(r52["pkpd_bounds"]["nerandomilast_nda218764"]["cu_plasma_avg_18mg_bid_nm"], 50.55, places=2)
+
+        lock = json.loads((ROOT / "schemas" / "verified_citations_lock.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(tuple(int(x) for x in str(lock["schema_version"]).split(".")), (2, 19, 4))
+        self.assertGreaterEqual(len(lock.get("pmids", {})), 1357)
+        self.assertGreaterEqual(len(lock.get("dois", {})), 1252)
+        self.assertGreaterEqual(len(lock.get("ncts", {})), 330)
+        self.assertIn("10.1186/s12916-026-05410-w", lock["dois"])
+        for pm in ("29229983", "42372734", "38416402", "17903999", "40387033", "34016561", "41634026", "41721133"):
+            self.assertIn(pm, lock["pmids"], f"Missing v2.19.4 PMID:{pm}")
+        for nct in ("NCT05218668", "NCT01935518", "NCT02238626", "NCT02714036", "NCT03655236", "NCT03888222"):
+            self.assertIn(nct, lock["ncts"], f"Missing v2.19.4 {nct}")
+
+        with (ROOT / "registries" / "clinical_trials_ledger.csv").open(encoding="utf-8-sig") as fh:
+            ct_by_id = {r["nct_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(ct_by_id), 330)
+        self.assertEqual(ct_by_id["NCT05218668"]["affected_eals_ids"], "EALS-038;EALS-045")
+        self.assertEqual(ct_by_id["NCT01935518"]["affected_eals_ids"], "EALS-038;EALS-045")
+
+        intl_obj = json.loads((ROOT / "cache" / "api_snapshots" / "international_trials_ledger.json").read_text(encoding="utf-8-sig"))
+        intl_by_id = {t["nct"]: t for t in intl_obj.get("trials", [])}
+        self.assertGreaterEqual(len(intl_by_id), 30)
+        self.assertEqual(intl_by_id["jRCT2051190001"]["cross"], "NCT04744532")
+        self.assertEqual(intl_by_id["jRCT2051220002"]["cross"], "NCT04744532")
+
+        with (ROOT / "registries" / "living_evidence_updates.csv").open(encoding="utf-8-sig") as fh:
+            lu_by_id = {r["update_id"]: r for r in csv.DictReader(fh)}
+        self.assertGreaterEqual(len(lu_by_id), 188)
+        for uid in ("UPD-2026-12-22-01", "UPD-2026-12-22-02", "UPD-2026-12-22-03", "UPD-2026-12-22-04"):
+            self.assertIn(uid, lu_by_id)
+            self.assertEqual(lu_by_id[uid]["release_tag"], "v2.19.4")
+            self.assertEqual(lu_by_id[uid]["verification_anchor"], "RUN-P4-052")
+        self.assertNotIn("54.8 nM", lu_by_id["UPD-2026-12-22-03"]["new_evidence_or_revision"])
+        self.assertNotIn("P-gp/BCRP efflux", lu_by_id["UPD-2026-12-22-02"]["new_evidence_or_revision"])
+        self.assertIn("2.53-5.06 nM", lu_by_id["UPD-2026-12-22-03"]["new_evidence_or_revision"])
+
+        with (ROOT / "registries" / "analysis_runs.csv").open(encoding="utf-8-sig") as fh:
+            ar_by_id = {r["analysis_run_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("to 1,329", ar_by_id["RUN-P4-002"]["summary"])
+        self.assertIn("to 1,300", ar_by_id["RUN-P4-002"]["summary"])
+        self.assertIn("19 cohort-overlap clusters", ar_by_id["RUN-P4-002"]["summary"])
+
+        html_path, html_txt = cached_explorer_html()
+        self.assertRegex(html_txt, r"Updated Dec 2026 \(v2\.19\.[4-9]\d*\)")
+        for tok in (
+            "UPD-2026-12-22-01",
+            "UPD-2026-12-22-02",
+            "UPD-2026-12-22-03",
+            "UPD-2026-12-22-04",
+            "NCT05218668",
+            "jRCT2051220002",
+            "PolyForm-Noncommercial-1.0.0",
+            "CC BY-NC 4.0",
+            "deduplicating 5 dual-registered NCT/international pairs",
+        ):
+            self.assertIn(tok, html_txt, f"Missing v2.19.4 token {tok!r} in Explorer HTML")
+        self.assertNotIn("54.8 nM", html_txt)
+        self.assertIn("clinical P-gp/BCRP/OATP1B1 DDI", html_txt)
+        mono30 = html_path.parent / "monographs" / "EALS-030.html"
+        if mono30.is_file():
+            m30_txt = mono30.read_text(encoding="utf-8")
+            self.assertIn("NCT05218668", m30_txt)
+            self.assertIn("PMID:42372734", m30_txt)
+            self.assertIn("PolyForm-Noncommercial-1.0.0", m30_txt)
+            self.assertIn("CC BY-NC 4.0", m30_txt)
+
 if __name__ == "__main__":
     unittest.main()

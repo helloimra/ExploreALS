@@ -1412,6 +1412,414 @@ class TestPhase9to15DurableGates(unittest.TestCase):
             ):
                 self.assertTrue(any(tag in e for e in exp_res["errors"]), f"Missing exploratory {tag} in {exp_res['errors']}")
 
+    def test_rule3_unproven_untested_sensitivity_ceiling_clause(self) -> None:
+        """Honest Rule-3 UNPROVEN_UNTESTED sensitivity ceilings pass without faking published_benchmark_passed=True,
+        while any incomplete or contradictory published_benchmark_passed=False payload still fails closed."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase29_raw_read_demo",
+                output_name="w1_ceiling_demo.json",
+            )
+            # 1. Valid Rule-3 honest sensitivity-ceiling quarantine MUST PASS
+            honest = copy.deepcopy(payload)
+            for cv in honest["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            honest["published_benchmark_passed"] = False
+            honest["calibration_gate"] = {
+                "synthetic_self_test_passed": True,
+                "published_benchmark_passed": False,
+                "epistemic_verdict": "UNPROVEN_UNTESTED_POISSON_DEPTH_FLOOR",
+                "discriminating_upgrade_if_uncalibrated": "Upgrade from 1.8M-read slices to >=60M full reads per arm with RNase-R enrichment.",
+            }
+            out_fp.write_text(json.dumps(honest), encoding="utf-8")
+            res_ok = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_ok["passed"], f"Honest Rule-3 sensitivity ceiling should pass: {res_ok['errors']}")
+
+            # 2. Abuse case A: synthetic_self_test_passed=False -> MUST FAIL
+            bad_a = copy.deepcopy(honest)
+            bad_a["calibration_gate"]["synthetic_self_test_passed"] = False
+            out_fp.write_text(json.dumps(bad_a), encoding="utf-8")
+            self.assertTrue(any("MISSING_CALIBRATION_GATE" in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]))
+
+            # 3. Abuse case B: non-UNPROVEN_UNTESTED verdict -> MUST FAIL
+            bad_b = copy.deepcopy(honest)
+            bad_b["calibration_gate"]["epistemic_verdict"] = "FALSIFIED_CLINICAL"
+            out_fp.write_text(json.dumps(bad_b), encoding="utf-8")
+            self.assertTrue(any("MISSING_CALIBRATION_GATE" in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]))
+
+            # 4. Abuse case C: missing or short (<30 char) discriminating upgrade -> MUST FAIL
+            bad_c = copy.deepcopy(honest)
+            bad_c["calibration_gate"]["discriminating_upgrade_if_uncalibrated"] = "Need more data."
+            out_fp.write_text(json.dumps(bad_c), encoding="utf-8")
+            self.assertTrue(any("MISSING_CALIBRATION_GATE" in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]))
+
+            # 5. Abuse case D: contradictory root published_benchmark_passed=True -> MUST FAIL
+            bad_d = copy.deepcopy(honest)
+            bad_d["published_benchmark_passed"] = True
+            out_fp.write_text(json.dumps(bad_d), encoding="utf-8")
+            self.assertTrue(any("MISSING_CALIBRATION_GATE" in e for e in cwo.audit_work_outputs(root, scope="active")["errors"]))
+
+    def test_phase29_wave4_retrospective_hardening_gates(self) -> None:
+        """Verify CP_BENCHMARK_ROLLUP_MISMATCH (wave-scoped), ZERO_MARGINAL_HALDANE_OR, consolidated
+        family-aware/bool-safe BH-FDR monotonicity, and Wave 5+ AST FLOAT_PVAL_OR_TRUTHY_FALLBACK."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase29_raw_read_demo",
+                output_name="w4_p20_demo.json",
+                script_name="30a_wave5_demo.py",
+                script_src=(
+                    "def score(row, p_val, upf1_pct):\n"
+                    "    parsed = float(row.get('p_val') or 1.0)\n"
+                    "    pct = upf1_pct or 0.0\n"
+                    "    safe_p = p_val if p_val is not None else 1.0\n"
+                    "    return parsed, pct, safe_p\n"
+                    "def _self_test_helper(p_val):\n"
+                    "    return p_val or 1.0\n"
+                ),
+            )
+            # Clean multi-wave outputs: cp0=True alongside w4_p20=False (honest Rule-3 ceiling) MUST PASS!
+            clean_w4 = copy.deepcopy(payload)
+            for cv in clean_w4["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            clean_w4["published_benchmark_passed"] = False
+            clean_w4["calibration_gate"] = {
+                "synthetic_self_test_passed": True,
+                "published_benchmark_passed": False,
+                "epistemic_verdict": "UNPROVEN_UNTESTED_SAMPLE_FLOOR",
+                "discriminating_upgrade_if_uncalibrated": "Expand cohort from 5 to >=30 matched pairs across independent biobanks.",
+            }
+            # Zero-marginal Fisher with clean null Haldane/exact OR + self_test exempt
+            clean_w4["fisher_zero_clean"] = {
+                "table_2x2": [[0, 0], [4, 8]],
+                "odds_ratio_exact": None,
+                "odds_ratio_haldane": None,
+                "ci95_haldane": None,
+                "p_fisher_two_sided": 1.0,
+            }
+            clean_w4["self_test_zero_exempt"] = {
+                "table_2x2": [[0, 0], [4, 8]],
+                "odds_ratio_haldane": 1.8889,
+            }
+            # Family-aware + stem-aware + bool-safe + metadata-safe BH-FDR dict MUST PASS!
+            clean_w4["bh_clean"] = {
+                "auto_fisher_p": 0.01,
+                "auto_bh_fdr": 0.05,
+                "fusion_fisher_p": 0.90,
+                "fusion_bh_fdr": 0.95,
+                "bh_fdr_passed": False,
+                "bh_fdr_n_hits": 0,
+                "core16_m_tested_for_bh_fdr": 13,
+                "spearman_p": 0.25,
+                "continuous_nf_hc3_ols": {"p_hc3": 0.004},
+                "continuous_nf_bh_fdr": 0.03,
+            }
+            out_fp.write_text(json.dumps(clean_w4), encoding="utf-8")
+
+            # Sibling cp0 summary (wave 0 = True) must NOT collide with w4_p20 (wave 4 = False)!
+            cp0 = copy.deepcopy(payload)
+            for cv in cp0["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            cp0["published_benchmark_passed"] = True
+            cp0["calibration_gate"] = {"synthetic_self_test_passed": True, "published_benchmark_passed": True}
+            (out_fp.parent / "cp0_hostile_audit_summary.json").write_text(json.dumps(cp0), encoding="utf-8")
+
+            # Legacy Wave 4 script (28_wave4_legacy.py) with `or 1.0` stays exempt from Wave 5+ AST gate
+            (out_fp.parent.parent / "scripts" / "28_wave4_legacy.py").write_text(
+                "def legacy(p_val):\n    return p_val or 1.0\n",
+                encoding="utf-8",
+            )
+            res_ok = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_ok["passed"], f"Clean Phase 29 hardening fixture failed: {res_ok['errors']}")
+
+            # Now inject ALL 4 defect classes
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def bad_score(p_fisher, res):\n"
+                "    a = p_fisher or 1.0\n"
+                "    b = res.get('bh_fdr') or 1.0\n"
+                "    return a, b\n",
+                encoding="utf-8",
+            )
+            bad_w4 = copy.deepcopy(clean_w4)
+            bad_w4["fisher_zero_bad"] = {
+                "table_2x2": [[0, 0], [4, 8]],
+                "odds_ratio_haldane": 1.8889,
+                "ci95_haldane": [0.03, 108.0],
+            }
+            bad_w4["bh_bad"] = {
+                "auto_fisher_p": 0.25,
+                "auto_bh_fdr": 0.10,
+                "fusion_fisher_p": 0.01,
+            }
+            out_fp.write_text(json.dumps(bad_w4), encoding="utf-8")
+
+            # Wave 4 summary claiming published_benchmark_passed=True while w4_p20 is False -> MUST FAIL!
+            cp4_bad = copy.deepcopy(cp0)
+            cp4_bad["empirical_benchmarks_by_moonshot"] = {"w4_p20": False}
+            (out_fp.parent / "cp4_hostile_audit_summary.json").write_text(json.dumps(cp4_bad), encoding="utf-8")
+
+            errs = cwo.audit_work_outputs(root, scope="active")["errors"]
+            for tag in (
+                "CP_BENCHMARK_ROLLUP_MISMATCH",
+                "ZERO_MARGINAL_HALDANE_OR",
+                "BH_FDR_LESS_THAN_P",
+                "FLOAT_PVAL_OR_TRUTHY_FALLBACK",
+            ):
+                self.assertTrue(any(tag in e for e in errs), f"Missing {tag} in {errs}")
+
+            # Verify identical enforcement inside audit_exploratory_dir (--dir mode)
+            exp_res = cwo.audit_exploratory_dir(root, root / "work" / "phase29_raw_read_demo")
+            self.assertFalse(exp_res["passed"])
+            for tag in (
+                "CP_BENCHMARK_ROLLUP_MISMATCH",
+                "ZERO_MARGINAL_HALDANE_OR",
+                "BH_FDR_LESS_THAN_P",
+                "FLOAT_PVAL_OR_TRUTHY_FALLBACK",
+            ):
+                self.assertTrue(any(tag in e for e in exp_res["errors"]), f"Missing exploratory {tag} in {exp_res['errors']}")
+
+    def test_pre_wave6b_all_null_small_n_fdr_and_preprint_server_gates(self) -> None:
+        """Verify consolidated dict-table all-null (>=5 rows w/ scalar siblings), small-N FDR floor, and preprint server gates."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, _, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase29_raw_read_w6b_demo",
+                output_name="w6b_demo.json",
+                script_name="40_w6b_demo.py",
+                script_src="def run():\n    return True\n",
+            )
+            clean = copy.deepcopy(payload)
+            clean["citations_verified"] = {
+                "klimovski2026": {
+                    "pmid": None,
+                    "doi": "10.64898/2026.07.20.26354798",
+                    "title": "Circulating protein profiling in ALS",
+                    "first_author": "Klimovski H",
+                    "journal": "medRxiv (preprint)",
+                    "pubdate": "2026-07-23",
+                    "year": 2026,
+                    "pub_types": [],
+                    "is_preprint": True,
+                    "preprint_server": "medRxiv",
+                },
+                "upgraded_vor": {
+                    "pmid": "34873335",
+                    "doi": "10.1038/s41588-021-00973-1",
+                    "title": "Common and rare variant association analyses in amyotrophic lateral sclerosis",
+                    "first_author": "van Rheenen W",
+                    "journal": "Nat Genet",
+                    "pubdate": "2021 Dec",
+                    "year": 2021,
+                    "pub_types": ["Journal Article"],
+                    "is_preprint": False,
+                    "preprint_server": "medRxiv",
+                    "peer_reviewed_journal_doi": "10.1038/s41588-021-00973-1",
+                },
+            }
+            clean["body_refs"] = ["Klimovski", "van Rheenen", "34873335"]
+            # Clean 5-row dict table with scalar sibling + conditionally null underpowered stat columns MUST PASS
+            clean["regions_clean"] = {
+                "n_regions": 5,
+                **{
+                    f"reg_{i}": {
+                        "af": 0.31,
+                        "status": "UNDERPOWERED_N_LT_2",
+                        "welch_p": None,
+                        "mde80": None,
+                        "is_exact": False,
+                        "exact_perm_p": None,
+                    }
+                    for i in range(5)
+                },
+            }
+            clean["small_n_clean"] = {
+                "min_possible_p": 0.0556,
+                "p_primary": 0.0556,
+                "bh_fdr_q": 0.50,
+            }
+            out_fp.write_text(json.dumps(clean), encoding="utf-8")
+            # Lock the PMID referenced in upgraded_vor
+            lock_fp = root / "schemas" / "verified_citations_lock.json"
+            lock_obj = json.loads(lock_fp.read_text(encoding="utf-8"))
+            lock_obj["pmids"]["34873335"] = {
+                "title": "Common and rare variant association analyses in amyotrophic lateral sclerosis",
+                "doi": "10.1038/s41588-021-00973-1",
+                "first_author": "van Rheenen W",
+                "journal": "Nat Genet",
+                "pubdate": "2021 Dec",
+                "year": 2021,
+            }
+            lock_fp.write_text(json.dumps(lock_obj), encoding="utf-8")
+
+            ok_w = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(ok_w["passed"], f"Clean Pre-Wave-6B fixture failed: {ok_w['errors']}")
+            ok_d = cwo.audit_exploratory_dir(root, root / "work" / "phase29_raw_read_w6b_demo")
+            self.assertTrue(ok_d["passed"], f"Clean exploratory fixture failed: {ok_d['errors']}")
+
+            # Inject all 3 defect classes: (1) 5-row dict w/ scalar sibling & all-null maf_nygc,
+            # (2) small-N parametric FDR < 0.05 below min_possible_p >= 0.05 (direct & nested),
+            # (3) medRxiv server contradicting bioRxiv journal + Research Square DOI labeled bioRxiv.
+            bad = copy.deepcopy(clean)
+            bad["regions_clean"] = {
+                "n_regions": 5,
+                **{f"reg_{i}": {"af": 0.31, "maf_nygc": None} for i in range(5)},
+            }
+            bad["small_n_bad_flat"] = {"min_possible_p": 0.0556, "welch_p": 1e-5, "bh_fdr_q": 0.0001}
+            bad["small_n_bad_nested"] = {"perm": {"min_possible_p": 0.05}, "fdr_q": 0.02}
+            bad["citations_verified"]["klimovski2026"]["journal"] = "bioRxiv (preprint)"
+            bad["citations_verified"]["rs_bad"] = {
+                "pmid": None,
+                "doi": "10.21203/rs.3.rs-999/v1",
+                "title": "Research Square study",
+                "first_author": "Tester A",
+                "journal": "bioRxiv (preprint)",
+                "pubdate": "2026-01-01",
+                "year": 2026,
+                "pub_types": [],
+                "is_preprint": True,
+            }
+            bad["body_refs"].append("Tester")
+            out_fp.write_text(json.dumps(bad), encoding="utf-8")
+
+            errs_w = cwo.audit_work_outputs(root, scope="active")["errors"]
+            errs_d = cwo.audit_exploratory_dir(root, root / "work" / "phase29_raw_read_w6b_demo")["errors"]
+            for mode_lbl, errs in (("work", errs_w), ("--dir", errs_d)):
+                for tag in (
+                    "ALL_NULL_EMITTED_COLUMN",
+                    "SMALL_N_PARAMETRIC_FDR_BELOW_PERM_FLOOR",
+                    "PREPRINT_SERVER_LABEL_MISMATCH",
+                ):
+                    self.assertTrue(any(tag in e for e in errs), f"[{mode_lbl}] Missing {tag} in {errs}")
+
+    def test_post_wave6b_outputs_expand_ftp_ast_sentinel_and_synthesis_gates(self) -> None:
+        """Verify safe --dir .../outputs expansion, AST FTP check, L4940 cp* staleness exemption,
+        FAILED_BENCHMARK_PROMOTED_IN_SYNTHESIS, SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS, and SINGLE_EXON_SENTINEL_STRING_LEAK."""
+        with tempfile.TemporaryDirectory() as td:
+            root, out_fp, scr_fp, payload = make_clean_work_repo(
+                Path(td),
+                phase="phase29_raw_read_w6b_post",
+                output_name="w6b_leaf_demo.json",
+                script_name="40_w6b_clean.py",
+                script_src=(
+                    '"""Docstring mentioning ftp://ftp.example.org/ignored.gz."""\n'
+                    "def _self_test_ftp():\n"
+                    '    return "ftp://ftp.test.org/file.gz"\n'
+                    "def check_src(src):\n"
+                    '    return "ftp://" in src\n'
+                ),
+            )
+            pdir = out_fp.parent.parent
+            # Legacy Wave 0-4 script in phase29_* with `or 1.0` must stay exempt in --dir mode too
+            (pdir / "scripts" / "04_legacy_w0.py").write_text(
+                "def legacy(p_val):\n    return p_val or 1.0\n",
+                encoding="utf-8",
+            )
+            (pdir / "cache").mkdir(exist_ok=True)
+            (pdir / "cache" / "ok_cache.json").write_text('{"ok": true}\n', encoding="utf-8", newline="\n")
+
+            clean_leaf = copy.deepcopy(payload)
+            for cv in clean_leaf["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            clean_leaf["_meta"]["generated_utc"] = "2026-12-21T10:00:00Z"
+            clean_leaf["published_benchmark_passed"] = False
+            clean_leaf["calibration_gate"] = {
+                "synthetic_self_test_passed": True,
+                "published_benchmark_passed": False,
+                "epistemic_verdict": "UNPROVEN_UNTESTED_SAMPLE_FLOOR",
+                "discriminating_upgrade_if_uncalibrated": "Expand to >=30 independent human donors across biobanks.",
+            }
+            clean_leaf["offtarget_clean"] = "SOX2(spliced:2mm,d=NA_SINGLE_EXON,pLI=0.99); CNTNAP2(premRNA:1mm,d=1250000nt)"
+            clean_leaf["self_test_sentinel_exempt"] = "999999nt synthetic sentinel test"
+            out_fp.write_text(json.dumps(clean_leaf) + "\n", encoding="utf-8", newline="\n")
+
+            # Clean synthesis referencing prior-wave cp6a + negative CONFIRMED_NULL on failed leaf MUST PASS
+            clean_synth = copy.deepcopy(payload)
+            for cv in clean_synth["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            clean_synth["_meta"]["generated_utc"] = "2026-12-21T10:05:00Z"
+            clean_synth["source_leaves"] = ["w6b_leaf_demo.json", "cp6a_hostile_audit_summary.json"]
+            clean_synth["task_rollups"] = {
+                "demo": {
+                    "leaf_file": "w6b_leaf_demo.json",
+                    "published_benchmark_passed": False,
+                    "verdict": "CONFIRMED_NULL_SENSITIVITY_CEILING",
+                }
+            }
+            (out_fp.parent / "w6b_synthesis_summary.json").write_text(json.dumps(clean_synth) + "\n", encoding="utf-8", newline="\n")
+
+            # Newer cp6b_hostile_audit_summary.json MUST NOT trigger STALE_SYNTHESIS_OLDER_THAN_LEAF (L4940 fix!)
+            clean_cp = copy.deepcopy(payload)
+            for cv in clean_cp["citations_verified"].values():
+                cv["pub_types"] = ["Journal Article"]
+            clean_cp["_meta"]["generated_utc"] = "2026-12-21T10:10:00Z"
+            clean_cp["published_benchmark_passed"] = False
+            clean_cp["calibration_gate"] = {
+                "synthetic_self_test_passed": True,
+                "published_benchmark_passed": False,
+                "epistemic_verdict": "UNPROVEN_UNTESTED_SAMPLE_FLOOR",
+                "discriminating_upgrade_if_uncalibrated": "Expand to >=30 independent human donors across biobanks.",
+            }
+            (out_fp.parent / "cp6b_hostile_audit_summary.json").write_text(json.dumps(clean_cp) + "\n", encoding="utf-8", newline="\n")
+
+            # 1. Clean run via BOTH audit_work_outputs and --dir .../outputs auto-expansion
+            res_w = cwo.audit_work_outputs(root, scope="active")
+            self.assertTrue(res_w["passed"], f"Clean work audit failed: {res_w['errors']}")
+            res_exp = cwo.audit_exploratory_dir(root, out_fp.parent)
+            self.assertTrue(res_exp["passed"], f"Auto-expanded --dir outputs failed: {res_exp['errors']}")
+            self.assertTrue(res_exp["auto_expanded_from_outputs"])
+            self.assertEqual(res_exp["n_scripts_checked"], 2)
+            self.assertEqual(res_exp["n_caches_checked"], 1)
+
+            # 2. --outputs-only opts out of parent expansion
+            res_only = cwo.audit_exploratory_dir(root, out_fp.parent, outputs_only=True)
+            self.assertTrue(res_only["passed"])
+            self.assertFalse(res_only["auto_expanded_from_outputs"])
+            self.assertEqual(res_only["n_scripts_checked"], 0)
+
+            # 3. Top-level <root>/outputs MUST NOT hijack <root>/scripts!
+            (root / "scripts").mkdir(exist_ok=True)
+            (root / "scripts" / "repo_script.py").write_text("x = 'ftp://ftp.bad.org/a.gz'\n", encoding="utf-8", newline="\n")
+            (root / "outputs").mkdir(exist_ok=True)
+            (root / "outputs" / "tiny.json").write_text('{"ok": true}\n', encoding="utf-8", newline="\n")
+            res_root_out = cwo.audit_exploratory_dir(root, root / "outputs")
+            self.assertFalse(res_root_out["auto_expanded_from_outputs"])
+            self.assertEqual(res_root_out["n_scripts_checked"], 0)
+
+            # 4. Inject all new defect classes
+            assert scr_fp is not None
+            scr_fp.write_text(
+                "def bad_urls(host):\n"
+                '    u1 = "ftp://ftp.sra.ebi.ac.uk/vol1/a.fastq.gz"\n'
+                '    u2 = f"ftp://{host}/b.fastq.gz"\n'
+                '    u3 = "ftp://" + host\n'
+                "    return u1, u2, u3\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            bad_leaf = copy.deepcopy(clean_leaf)
+            bad_leaf["offtarget_bad"] = "SOX2(spliced:2mm,d=999999nt,pLI=0.99)"
+            out_fp.write_text(json.dumps(bad_leaf) + "\n", encoding="utf-8", newline="\n")
+
+            bad_synth = copy.deepcopy(clean_synth)
+            bad_synth["source_leaves"].append("cp6b_hostile_audit_summary.json")
+            bad_synth["cp_audit_summary"] = {"checks_passed": None, "total_checks": 9}
+            bad_synth["task_rollups"]["demo"]["verdict"] = "PORTFOLIO_UPGRADE_CANDIDATE"
+            (out_fp.parent / "w6b_synthesis_summary.json").write_text(json.dumps(bad_synth) + "\n", encoding="utf-8", newline="\n")
+
+            errs_w = cwo.audit_work_outputs(root, scope="active")["errors"]
+            errs_d = cwo.audit_exploratory_dir(root, out_fp.parent)["errors"]
+            for tag in (
+                "SINGLE_EXON_SENTINEL_STRING_LEAK",
+                "FAILED_BENCHMARK_PROMOTED_IN_SYNTHESIS",
+                "SYNTHESIS_CP_SELF_INCLUSION_OR_NULL_CHECKS",
+            ):
+                self.assertTrue(any(tag in e for e in errs_w), f"[work] Missing {tag} in {errs_w}")
+                self.assertTrue(any(tag in e for e in errs_d), f"[--dir] Missing {tag} in {errs_d}")
+            ftp_errs = [e for e in errs_d if "FTP_URL_IN_SCRIPT" in e]
+            self.assertEqual(len(ftp_errs), 3, f"Expected 3 AST FTP catches (Constant, JoinedStr, BinOp), got {ftp_errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

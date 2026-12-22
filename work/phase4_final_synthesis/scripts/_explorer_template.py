@@ -95,7 +95,7 @@ HTML_HEAD_AND_BODY = """<!DOCTYPE html>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] font-mono font-semibold text-xs">START HERE &middot; OVERVIEW &amp; SCOPE</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.19.3)</span>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">Updated Dec 2026 (v2.19.4)</span>
             </div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">How __N_PORT__ ALS Hypotheses Map Across Evidence, Validation Steps &amp; Trial Readouts</h2>
             <p class="prose-body text-xs text-[var(--muted-foreground)] leading-relaxed">Integrates donor-level statistics, unbound human brain pharmacokinetics, and GENCODE v46 off-target scans across four transparent triage verdicts (zero new wet-lab data).</p>
@@ -417,7 +417,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
           <span class="font-mono text-xs text-[var(--muted-foreground)] mr-0.5 shrink-0">Quick Filter:</span>
           <div id="tr-subfilter-bar" class="flex flex-nowrap overflow-x-auto pb-1 sm:flex-wrap sm:pb-0 gap-1.5 max-w-full"></div>
         </div>
-        <div class="w-full text-xs text-[var(--muted-foreground)]">Inclusion scope: __N_TRIALS__ ClinicalTrials.gov v2 + __N_TRIALS_INTL__ international non-CT.gov studies (__N_TRIALS_ALL__ registry records / __N_TRIALS_UNIQUE__ unique clinical protocols after deduplicating dual-registered UNITE-ALS NCT07023835 / EUCT:2025-522580-15-00; EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026) linked to portfolio hypotheses, safety/futility benchmarks, and major 2024&ndash;2026 ALS comparators (curated subset of global ALS registries).</div>
+        <div class="w-full text-xs text-[var(--muted-foreground)]">Inclusion scope: __N_TRIALS__ ClinicalTrials.gov v2 + __N_TRIALS_INTL__ international non-CT.gov studies (__N_TRIALS_ALL__ registry records / __N_TRIALS_UNIQUE__ unique clinical protocols after deduplicating 5 dual-registered NCT/international pairs: UNITE-ALS NCT07023835 / EUCT:2025-522580-15-00, AB23005 NCT07174492 / EUCT:2024-511244-12-01, AB19001 NCT03127267 / EUCT:2024-516671-33-00, and iDReAM NCT04744532 / jRCT2051190001 &amp; jRCT2051220002; EU CTIS, ISRCTN, ANZCTR, ChiCTR, jRCT &amp; NMPA CTR; verified Dec 2026) linked to portfolio hypotheses, safety/futility benchmarks, and major 2024&ndash;2026 ALS comparators (curated subset of global ALS registries).</div>
       </search>
       <div id="tr-split-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="tr-table-cap lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg lg:flex lg:flex-col lg:min-h-0 overflow-hidden">
@@ -477,7 +477,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
             <span class="font-mono text-xs text-[var(--muted-foreground)]">Click Step to Filter Workbench</span>
           </div>
           <div id="rep-dag-box" class="w-full"></div>
-          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed font-mono">Environment: Python &ge;3.12 &middot; pinned <span class="text-[var(--foreground)]">uv.lock</span> &middot; MIT (code) + CC BY 4.0 (registries/prose, subject to LICENSE-DATA.md Sections 3&ndash;6) &middot; GitHub Codespaces ready.</p>
+          <p class="text-[var(--muted-foreground)] text-xs leading-relaxed font-mono">Environment: Python &ge;3.12 &middot; pinned <span class="text-[var(--foreground)]">uv.lock</span> &middot; PolyForm-Noncommercial-1.0.0 (code) + CC BY-NC 4.0 (curated registries, monographs &amp; docs; LICENSE-DATA.md Sections 3&ndash;6) &middot; GitHub Codespaces ready.</p>
         </div>
         <div class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -626,7 +626,7 @@ HTML_TABS_AND_SCRIPT = """    <div id="view-intervals" role="tabpanel" aria-labe
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="space-y-1">
           <div class="font-mono font-semibold text-[var(--foreground)]">Author, Correspondence &amp; Open-Science Attribution</div>
-          <p>Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; Correspondence, inquiries &amp; error reporting: <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; Repository: <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a>.</p>
+          <p>Curated by <strong class="text-[var(--foreground)]">Ricardo Agoga</strong> &middot; Correspondence, inquiries &amp; error reporting: <a href="mailto:ricardo.agoga@proton.me" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono">ricardo.agoga@proton.me</a> &middot; Repository: <a href="https://github.com/helloimra/ExploreALS" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline decoration-dotted underline-offset-2 hover:decoration-solid font-mono whitespace-nowrap">github.com/helloimra/ExploreALS&nbsp;&nearr;</a> &middot; License: <strong class="text-[var(--foreground)]">PolyForm-Noncommercial-1.0.0</strong> (code) &middot; <strong class="text-[var(--foreground)]">CC BY-NC 4.0</strong> (curated registries, monographs &amp; docs; see LICENSE and LICENSE-DATA.md).</p>
           <p>Primary data &amp; tool attributions: Google DeepMind AlphaGenome (v1/v2 API &amp; Atlas AVI; non-commercial research use only; LICENSE-DATA.md Section 3), EMBL-EBI / Google DeepMind AlphaFold Kinome (CC BY-NC 4.0; raw payloads never re-hosted; LICENSE-DATA.md Section 4), Google DeepMind HAI-DEF (CellGemma/TxGemma), AlphaMissense (CC BY-NC 4.0), and AlphaFold 3 (non-commercial research use only, raw payloads never re-hosted; LICENSE-DATA.md Section 5), direct-fetch non-commercial datasets, preprints, and unspecified-license companion files (Zussa 2026 ZFHX3 CC BY-NC 4.0, Shibata 2026 SETD5 CC BY-NC-ND 4.0, non-commercial preprints, and Takeuchi Figshare DOI:10.6084/m9.figshare.29628653.v1, never re-hosted; LICENSE-DATA.md Section 6), NIH GTEx (v8 / v10), Open Targets (v4), gnomAD (v4.1 / v4.1.1), GenCC/ClinGen, ClinVar, Ensembl/GENCODE (v46), ChEMBL (v34), UniProt, RCSB PDB, and ClinicalTrials.gov.</p>
         </div>
         <div class="space-y-1">

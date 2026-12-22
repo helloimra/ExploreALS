@@ -2,16 +2,16 @@ cff-version: 1.2.0
 title: "ExploreALS: Unified ALS Therapeutic & Genetic Target Portfolio Explorer and Computational Replication Package"
 message: "If you use ExploreALS software, registries, or interactive analyses, please cite it using this metadata."
 type: software
-version: "2.19.3"
-date-released: "2026-12-20"
+version: "2.19.4"
+date-released: "2026-12-22"
 authors:
   - family-names: Agoga
     given-names: Ricardo
     email: ricardo.agoga@proton.me
 repository-code: "https://github.com/helloimra/ExploreALS"
 url: "https://helloimra.github.io/ExploreALS/"
-# Dual licensing: Python code is MIT (LICENSE); original registries/schemas/monographs are CC-BY-4.0 subject to Sections 3-6 non-commercial notices in LICENSE-DATA.md.
-license: MIT
+# Dual non-commercial research licensing: Python code is PolyForm-Noncommercial-1.0.0 (LICENSE); original registries/schemas/monographs are CC-BY-NC-4.0 (LICENSE-DATA.md, Sections 3-6).
+license: PolyForm-Noncommercial-1.0.0
 keywords:
   - amyotrophic lateral sclerosis
   - TDP-43 cryptic splicing

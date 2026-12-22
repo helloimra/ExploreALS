@@ -412,7 +412,7 @@ GITHUB_README_MD = """# ExploreALS v2.19: Unified ALS Therapeutic & Genetic Targ
 **Author:** Ricardo Agoga · [ricardo.agoga@proton.me](mailto:ricardo.agoga@proton.me) · [github.com/helloimra/ExploreALS](https://github.com/helloimra/ExploreALS)
 
 ## Overview
-`ExploreALS v2.19` (current: `v2.19.3`) is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
+`ExploreALS v2.19` (current: `v2.19.4`) is an independent computational triage resource for amyotrophic lateral sclerosis (ALS) that links human genetics, postmortem pathology, biofluid proteomics, and clinical-trial evidence into machine-readable registries. It spans four core layers:
 - **62 ALS therapeutic and biomarker hypotheses** (`EALS-001`–`EALS-062`) across Mendelian/GWAS genetics, TDP-43 cryptic splicing and polyadenylation, human CNS spatial/single-nucleus/subcellular omics, antemortem CSF proteomics and physiology, clinical trial subgroups, and patient iPSC motor-neuron phenotypic screening.
 - **18 subunit and selectivity dissections** (`EALS-014.1`–`EALS-023.6`) decomposing 5 multi-gene loci and protein complexes (`EALS-014`, `EALS-015`, `EALS-017`, `EALS-018`, `EALS-023`).
 - **35 1-based GRCh38 cis-regulatory target windows** screened against `254,070` GENCODE v46 transcripts under harmonized 18-mer sub-core, RNase H1 gapmer, AlphaGenome, and neuronal TDP-43 CLIP off-target criteria (12 promoted Clean/Caution leads).
@@ -450,7 +450,7 @@ uv run python scripts/build_explorer.py --public-docs-only
 - **Tier 3 Deep-Dive Monographs (`2`):** [Tier 3 · IL1RL1 / sST2 · EALS-007](https://helloimra.github.io/ExploreALS/monographs/EALS-007.html) · [Tier 3 · CELF5 · EALS-037](https://helloimra.github.io/ExploreALS/monographs/EALS-037.html)
 
 ## Licensing, Disclaimers & Open-Data Provenance
-- **Dual Software & Data License:** Python source code (`src/`, `scripts/`, `pipelines/`, `work/**/*.py`) is licensed under the **MIT License** ([LICENSE](./LICENSE)); original curated registries (`registries/*.csv`), schemas, and monographs are licensed under **CC BY 4.0** ([LICENSE-DATA.md](./LICENSE-DATA.md), subject to third-party non-commercial notices in Sections 3–6). Non-`CC-BY` publisher supplements, non-commercial research datasets (`Tier B`, including Zussa 2026 ZFHX3 `DS_ZENODO_18931240_ZFHX3` `CC BY-NC 4.0` and Shibata 2026 SETD5 `DS_SHIBATA2026_SETD5_ESM` `CC BY-NC-ND 4.0`), non-commercial preprints, and unspecified-license companion files (Takeuchi Figshare `DOI:10.6084/m9.figshare.29628653.v1`) are never re-hosted; registered Tier B sets are fetched directly from canonical upstream HTTPS endpoints.
+- **Dual Non-Commercial Research License:** Python source code (`src/`, `scripts/`, `pipelines/`, `work/**/*.py`) is licensed under **PolyForm Noncommercial License 1.0.0** ([LICENSE](./LICENSE)); original curated registries (`registries/*.csv`), schemas, dossiers, and monographs are licensed under **CC BY-NC 4.0** ([LICENSE-DATA.md](./LICENSE-DATA.md), including third-party non-commercial notices in Sections 3–6). Academic, nonprofit, patient-foundation, and public research use is freely permitted; for separate commercial or translational licensing inquiries, contact `ricardo.agoga@proton.me`. Non-`CC-BY` publisher supplements, non-commercial research datasets (`Tier B`, including Zussa 2026 ZFHX3 `DS_ZENODO_18931240_ZFHX3` `CC BY-NC 4.0` and Shibata 2026 SETD5 `DS_SHIBATA2026_SETD5_ESM` `CC BY-NC-ND 4.0`), non-commercial preprints, and unspecified-license companion files (Takeuchi Figshare `DOI:10.6084/m9.figshare.29628653.v1`) are never re-hosted; registered Tier B sets are fetched directly from canonical upstream HTTPS endpoints.
 - **Preclinical Research Only (Not Medical Advice):** `ExploreALS` is an independent preclinical and translational research resource intended solely for scientific hypothesis generation. Nothing in this repository or explorer constitutes medical advice, clinical trial recruitment, or a treatment recommendation; individuals with ALS and caregivers should always consult their neurologist or ALS care team before starting, stopping, or modifying any therapy.
 - **AI-Assisted Workflow Disclosure:** Curated via human-directed AI synthesis workflows paired with deterministic Python statistical pipelines across 72 SHA-256-locked human ALS and preclinical resources (49 open/redistributable, 21 direct publisher/Zenodo/GEO/PRIDE downloads, 2 registered-access Synapse; published tables, raw counts, and structures; zero new wet-lab data) and primary-source verification (`PubMed`, `Europe PMC`, `ClinicalTrials.gov`). Quantitative contrasts (`222/222` 64-char SHA-256 anchored) are programmatically verified and separated from modeled biophysical and PK-PD estimates, though synthesis prose may contain residual errors; always verify against linked primary sources before experimental use.
 - **Archival Stage-Ledger Errata Policy:** The `10` pre-living historical stage CSVs (`candidate_intake_ledger.csv`, `subnode_dissection.csv`, `candidate_decisions.csv`, `evidence_ledger.csv`, `phase2_multiplex_intervals.csv`, `phase3_sso_offtarget_audit.csv`, `phase3_execution_readiness.csv`, `phase3b_denovo_candidates.csv`, `phase3b_denovo_sso_intervals.csv`, and `phase3b_denovo_evidence.csv`) are preserved verbatim as immutable stage provenance snapshots; all verified corrections and living updates are maintained canonically in `phase4_unified_portfolio.csv`, `clinical_trials_ledger.csv`, `living_evidence_*.csv`, `datasets_manifest.csv`, and all rendered Explorer views and monographs (see [`schemas/SCHEMAS.md`](schemas/SCHEMAS.md) §9).
@@ -502,7 +502,7 @@ def render_github_readme(
     n_living: int | None = None,
     n_trials_ctgov: int | None = None,
     n_trials_total: int | None = None,
-    n_dual_reg: int = 3,
+    n_dual_reg: int = 5,
 ) -> str:
     base_readme = (
         re.sub(r"`\d+`-entry Living Research Log", f"`{n_living}`-entry Living Research Log", GITHUB_README_MD, count=1)
@@ -514,7 +514,7 @@ def render_github_readme(
         n_unique = n_trials_total - n_dual_reg
         base_readme = re.sub(
             r"\*\*\d+ verified ClinicalTrials\.gov records\*\* \(\[`clinical_trials_ledger\.csv`\]\(registries/clinical_trials_ledger\.csv\)\) synchronized to ClinicalTrials\.gov v2 as of Dec 2026 \(plus \d+ international trials tracked outside the \d+-NCT ClinicalTrials\.gov ledger, [^\n]+\)\.",
-            f"**{n_trials_ctgov} verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus {n_intl} international trials tracked outside the {n_trials_ctgov}-NCT ClinicalTrials.gov ledger, {n_trials_total} registry records / {n_unique} unique clinical protocols after deduplicating {n_dual_reg} dual-registered EUCT/NCT pairs: UNITE-ALS `NCT07023835` / `EUCT:2025-522580-15-00`, AB23005 `NCT07174492` / `EUCT:2024-511244-12-01`, and AB19001 `NCT03127267` / `EUCT:2024-516671-33-00`).",
+            f"**{n_trials_ctgov} verified ClinicalTrials.gov records** ([`clinical_trials_ledger.csv`](registries/clinical_trials_ledger.csv)) synchronized to ClinicalTrials.gov v2 as of Dec 2026 (plus {n_intl} international trials tracked outside the {n_trials_ctgov}-NCT ClinicalTrials.gov ledger, {n_trials_total} registry records / {n_unique} unique clinical protocols after deduplicating {n_dual_reg} dual-registered NCT/international pairs: UNITE-ALS `NCT07023835` / `EUCT:2025-522580-15-00`, AB23005 `NCT07174492` / `EUCT:2024-511244-12-01`, AB19001 `NCT03127267` / `EUCT:2024-516671-33-00`, and iDReAM `NCT04744532` / `jRCT2051190001` & `jRCT2051220002`).",
             base_readme,
             count=1,
         )
@@ -654,10 +654,10 @@ def export_public_web_bundle(
         assert agy_head_re.search(mraw), f"Expected AGY head block in {stem}.html"
         pr = port_by_id.get(stem)
         mono_desc = (
-            f"ExploreALS v2.19.3 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
+            f"ExploreALS v2.19.4 Translational Monograph for {'#' + pr['unified_rank'] if pr['scientific_actionability_tier'] in ('TIER_1_ACTIONABLE_NOW', 'TIER_2_FOCUSED_GATE_FIRST') else 'Tier 3'} {pr['gene_or_drug']} ({stem}): "
             "human ALS genetics, CNS pathology, structural and PK-PD evidence, cis-regulatory windows, and SHA-256-locked replication ledger."
             if pr
-            else f"ExploreALS v2.19.3 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
+            else f"ExploreALS v2.19.4 Translational Monograph ({stem}): human ALS genetics, CNS pathology, and SHA-256-locked replication ledger."
         )
         mono_head_bundle = f"{_build_theme_head_init(n_port_count, n_cis, description=mono_desc)}\n  <style>\n{compiled_css}\n  </style>"
         mpub = agy_head_re.sub(lambda _: mono_head_bundle, mraw, count=1)

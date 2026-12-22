@@ -26,6 +26,7 @@ from scripts.phase1_batches.batch_runner_utils import (  # noqa: E402
 
 ALLOWED_MODALITIES = {
     "RNA_SPLICING_MAJIQ",
+    "RNA_SPLICING_LEAFCUTTER",
     "RNASEQ_DESEQ2",
     "RIBOSEQ_DESEQ2",
     "PROTEOMICS_DIA",
@@ -1066,40 +1067,64 @@ def verify_datasets_against_manifest(
     }
 
 
+def _parse_tsv_bool(val: Any) -> bool:
+    """Parse boolean fields from TSVs safely so string 'false'/'0' never evaluates truthy."""
+    if isinstance(val, (bool, np.bool_)):
+        return bool(val)
+    if val is None or pd.isna(val):
+        return False
+    if isinstance(val, (int, float, np.integer, np.floating)):
+        return bool(val != 0)
+    return str(val).strip().lower() in {"true", "1", "yes", "t"}
+
+
 def load_gnomad_v41_gene_constraints(
     genes: Sequence[str],
     *,
     gnomad_tsv: Path | None = None,
+    strict_all_found: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Load gnomAD v4.1 constraint metrics prioritizing Ensembl ENST transcripts with non-null LOEUF, MANE_Select, and canonical.
 
-    Prevents RefSeq NM_* or null-LOEUF isoforms (e.g. PCGF3) from shadowing valid Ensembl canonical constraints.
+    Prevents RefSeq NM_* or null-LOEUF isoforms (e.g. PCGF3, S1PR5) from shadowing valid Ensembl canonical constraints,
+    and explicitly flags non-MANE fallbacks, TSV provenance, and chromosome identity.
     """
     want = {str(g).strip() for g in genes if str(g).strip()}
     fp = Path(gnomad_tsv) if gnomad_tsv is not None else resolve_dataset_path("DS_GNOMAD_V41_CONSTRAINT")
+    source_version = "v4.1.0_tsv" if gnomad_tsv is None else fp.name
     df = pd.read_csv(fp, sep="\t", compression="gzip" if str(fp).endswith(".gz") else None, low_memory=False)
     if "gene" not in df.columns or "transcript" not in df.columns:
         raise KeyError(f"GNOMAD_V41_MISSING_COLUMNS: expected 'gene'/'transcript', got {list(df.columns)[:12]}")
     sub = df[df["gene"].isin(want) & df["transcript"].astype(str).str.startswith("ENST")].copy()
     sub["_has_loeuf"] = sub["lof.oe_ci.upper"].notna().astype(int) if "lof.oe_ci.upper" in sub.columns else 0
-    sort_cols = ["_has_loeuf"]
-    if "mane_select" in sub.columns:
-        sort_cols.append("mane_select")
-    if "canonical" in sub.columns:
-        sort_cols.append("canonical")
-    sub = sub.sort_values(by=sort_cols, ascending=[False] * len(sort_cols))
+    sub["_is_mane"] = sub["mane_select"].map(_parse_tsv_bool).astype(int) if "mane_select" in sub.columns else 0
+    sub["_is_canon"] = sub["canonical"].map(_parse_tsv_bool).astype(int) if "canonical" in sub.columns else 0
+    sub = sub.sort_values(by=["_has_loeuf", "_is_mane", "_is_canon"], ascending=[False, False, False])
     out: dict[str, dict[str, Any]] = {}
     for gn in sorted(want):
         gsub = sub[sub["gene"] == gn]
         if len(gsub):
             r = gsub.iloc[0]
+            null_mane = gsub[(gsub["_is_mane"] == 1) & (gsub["_has_loeuf"] == 0)]
+            selected_is_mane = bool(r["_is_mane"])
+            mane_fallback_used = bool((not selected_is_mane) and len(null_mane) > 0)
+            null_mane_tx = str(null_mane.iloc[0]["transcript"]) if mane_fallback_used else None
+            chrom_val = r.get("chromosome") if "chromosome" in gsub.columns else None
             out[gn] = {
                 "transcript": str(r.get("transcript", "")),
-                "mane_select": bool(r.get("mane_select")) if pd.notna(r.get("mane_select")) else False,
-                "canonical": bool(r.get("canonical")) if pd.notna(r.get("canonical")) else False,
+                "mane_select": selected_is_mane,
+                "canonical": bool(r["_is_canon"]),
                 "loeuf": round(float(r["lof.oe_ci.upper"]), 4) if pd.notna(r.get("lof.oe_ci.upper")) else None,
                 "pli": float(f"{float(r['lof.pLI']):.4g}") if pd.notna(r.get("lof.pLI")) else None,
+                "chromosome": str(chrom_val) if pd.notna(chrom_val) else None,
+                "source_version": source_version,
+                "mane_fallback_used": mane_fallback_used,
+                "null_loeuf_mane_transcript": null_mane_tx,
             }
+    if strict_all_found:
+        missing = sorted(want - set(out))
+        if missing:
+            raise KeyError(f"GNOMAD_V41_MISSING_GENES: absent from {source_version} (e.g. chrX/unmapped): {missing}")
     return out
 
 

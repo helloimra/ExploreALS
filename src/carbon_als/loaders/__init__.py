@@ -1,8 +1,10 @@
 """Shared verified dataset loaders and anti-pseudoreplication guardrails."""
 
 from .cohorts import (
+    CONLON2018_PUBLISHED_SIGN_ORIENTATION,
     load_brown2022_splicing,
     load_bye2025_screen,
+    load_conlon2018_leafcutter,
     load_spillman2026_fractions,
 )
 from .guards import (
@@ -44,11 +46,13 @@ from .spatial_snrna import (
     load_edinburgh_pseudobulk,
     load_oneill2025_subtypes,
     load_pineda2024_pseudobulk,
+    load_yadav_spinal_snrna,
     load_zhang2026_spatial,
 )
 
 __all__ = [
     "ALLOWED_MODALITIES",
+    "CONLON2018_PUBLISHED_SIGN_ORIENTATION",
     "PINEDA_COMPOSITE_CELLTYPES",
     "PRIMARY_ASSEMBLY_CHROMS",
     "assert_1based_exon_coords",
@@ -73,12 +77,14 @@ __all__ = [
     "iter_openpyxl_header_dicts",
     "load_brown2022_splicing",
     "load_bye2025_screen",
+    "load_conlon2018_leafcutter",
     "load_edinburgh_pseudobulk",
     "load_gnomad_v41_gene_constraints",
     "load_oneill2025_subtypes",
     "load_pineda2024_pseudobulk",
     "load_portfolio_gene_symbols",
     "load_spillman2026_fractions",
+    "load_yadav_spinal_snrna",
     "load_zhang2026_spatial",
     "parse_nygc_reported_mutation_genotype",
     "read_h5ad_obs_column",

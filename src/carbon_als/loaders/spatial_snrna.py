@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import csv
+import gzip
 import json
+from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -165,6 +169,136 @@ def load_edinburgh_pseudobulk(
     df = pd.DataFrame(rows)
     stats_by_gene = {g: _welch_and_mwu(df.loc[df["group"] == "ALS", g].to_numpy(float), df.loc[df["group"] == "Control", g].to_numpy(float)) for g in genes if g in df.columns}
     return {"dataset_id": "DS_EDIN_PB", "modality": assert_modality("SNRNA_PSEUDOBULK_LOG2CPM", "DS_EDIN_PB"), "cell_type": cell_type, "region": region, "donor_df": df, "stats": stats_by_gene}
+
+
+YADAV_TOP_LEVEL_NORMALIZATION: dict[str, str] = {
+    "Astrcytes": "Astrocytes",
+    "OPC": "OPCs",
+}
+YADAV_DEFAULT_ALIASES: dict[str, str] = {
+    "STING1": "TMEM173",
+}
+
+
+def load_yadav_spinal_snrna(
+    genes: Sequence[str],
+    *,
+    verify_hash: bool = True,
+    low_capture_cpm_threshold: float = 1.0,
+    gene_aliases: dict[str, str] | None = None,
+    yadav_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Load Yadav 2023 adult human spinal cord snRNA (DS_GSE190442_YADAV) pooled-atlas CPMs across all lineages.
+
+    Normalizes literal metadata typos ('Astrcytes' -> 'Astrocytes', 'OPC' -> 'OPCs'), extracts exact
+    subtype_annotation == 'Motoneurons' (no loose substring regex), explicitly tags aggregation as
+    'pooled_atlas_cpm', and separates missing-from-matrix genes, zero-total-UMI genes, and sub-threshold
+    low-capture genes (e.g. ATP1A3 at 0.06 OPC CPM / 0.0 Motoneuron CPM).
+    """
+    ydir = Path(yadav_dir) if yadav_dir is not None else resolve_dataset_path("DS_GSE190442_YADAV", verify_hash=verify_hash)
+    meta_fp = ydir / "GSE190442_aggregated_metadata_postqc.csv.gz"
+    counts_fp = ydir / "GSE190442_aggregated_counts_postqc.csv.gz"
+    meta = pd.read_csv(meta_fp)
+    cell_col = meta.columns[0]
+    top_col = resolve_col(meta, "top_level_annotation")
+    sub_col = resolve_col(meta, "subtype_annotation")
+    umi_col = resolve_col(meta, "nCount_RNA")
+
+    top_norm = meta[top_col].astype(str).map(lambda s: YADAV_TOP_LEVEL_NORMALIZATION.get(s, s))
+    is_mn = meta[sub_col].astype(str) == "Motoneurons"
+    cell_ids = meta[cell_col].astype(str).tolist()
+    umis = pd.to_numeric(meta[umi_col], errors="coerce").fillna(0.0).to_numpy(float)
+
+    lineage_names = ["Motoneurons"] + sorted(top_norm.dropna().unique().tolist())
+    lineage_masks: dict[str, np.ndarray] = {"Motoneurons": is_mn.to_numpy(bool)}
+    for ln in lineage_names[1:]:
+        lineage_masks[ln] = (top_norm == ln).to_numpy(bool)
+
+    lineage_nuclei_counts = {ln: int(m.sum()) for ln, m in lineage_masks.items()}
+    cell_to_meta_idx: dict[str, int] = {}
+    for idx, cid in enumerate(cell_ids):
+        cell_to_meta_idx[cid] = idx
+        cell_to_meta_idx[cid.replace("-", ".")] = idx
+
+    alias_map = {**YADAV_DEFAULT_ALIASES, **(gene_aliases or {})}
+    req_genes = [str(g).strip() for g in genes if str(g).strip()]
+    want_matrix_syms = set(req_genes) | {alias_map[g] for g in req_genes if g in alias_map}
+
+    raw_sums: dict[str, dict[str, float]] = {}
+    with gzip.open(counts_fp, "rt", encoding="utf-8", errors="replace", newline="") as fh:
+        rdr = csv.reader(fh)
+        header = next(rdr)
+        # Align count columns to metadata row indices (handles R write.csv '-' -> '.' barcode mangling)
+        col_indices: list[int] = []
+        meta_indices: list[int] = []
+        for c_idx, cid in enumerate(header[1:], start=1):
+            m_idx = cell_to_meta_idx.get(cid)
+            if m_idx is None:
+                m_idx = cell_to_meta_idx.get(cid.replace("-", "."))
+            if m_idx is not None:
+                col_indices.append(c_idx)
+                meta_indices.append(m_idx)
+        if not col_indices:
+            raise ValueError(f"YADAV_CELL_ID_MISMATCH: 0 count columns matched metadata in {ydir}")
+        aligned_masks = {ln: lineage_masks[ln][meta_indices] for ln in lineage_names}
+        aligned_umi_totals = {ln: float(umis[meta_indices][aligned_masks[ln]].sum()) for ln in lineage_names}
+        aligned_nuclei_counts = {ln: int(aligned_masks[ln].sum()) for ln in lineage_names}
+
+        for row in rdr:
+            if not row:
+                continue
+            sym = row[0].strip()
+            if sym not in want_matrix_syms:
+                continue
+            vals = np.fromiter((float(row[ci]) if row[ci] else 0.0 for ci in col_indices), dtype=float, count=len(col_indices))
+            raw_sums[sym] = {ln: float(vals[aligned_masks[ln]].sum()) for ln in lineage_names}
+            if len(raw_sums) == len(want_matrix_syms):
+                break
+
+    genes_cpm: dict[str, dict[str, float]] = {}
+    resolved_aliases: dict[str, str] = {}
+    missing_from_matrix: list[str] = []
+    zero_total_umi: list[str] = []
+    low_capture_sub_thresh: list[str] = []
+    zero_cpm_lineages: dict[str, list[str]] = {}
+
+    for g in req_genes:
+        matched_sym = g if g in raw_sums else (alias_map.get(g) if alias_map.get(g) in raw_sums else None)
+        if matched_sym is None:
+            missing_from_matrix.append(g)
+            continue
+        if matched_sym != g:
+            resolved_aliases[g] = matched_sym
+        sums_g = raw_sums[matched_sym]
+        cpms_g = {
+            ln: round((sums_g[ln] / aligned_umi_totals[ln]) * 1e6, 2) if aligned_umi_totals[ln] > 0 else 0.0
+            for ln in lineage_names
+        }
+        genes_cpm[g] = cpms_g
+        max_cpm = max(cpms_g.values()) if cpms_g else 0.0
+        if max_cpm == 0.0:
+            zero_total_umi.append(g)
+        if max_cpm < float(low_capture_cpm_threshold):
+            low_capture_sub_thresh.append(g)
+        z_lns = [ln for ln, v in cpms_g.items() if v == 0.0]
+        if z_lns:
+            zero_cpm_lineages[g] = z_lns
+
+    return {
+        "dataset_id": "DS_GSE190442_YADAV",
+        "modality": assert_modality("SNRNA_PSEUDOBULK_LOG2CPM", "DS_GSE190442_YADAV"),
+        "aggregation": "pooled_atlas_cpm",
+        "n_aligned_nuclei": len(col_indices),
+        "lineage_nuclei_counts": aligned_nuclei_counts,
+        "lineage_total_umi": {ln: round(v, 1) for ln, v in aligned_umi_totals.items()},
+        "genes_cpm": genes_cpm,
+        "resolved_aliases": resolved_aliases,
+        "missing_from_matrix_genes": sorted(missing_from_matrix),
+        "zero_total_umi_genes": sorted(zero_total_umi),
+        "low_capture_sub1cpm_genes": sorted(low_capture_sub_thresh),
+        "low_capture_cpm_threshold": float(low_capture_cpm_threshold),
+        "zero_cpm_lineages_by_gene": zero_cpm_lineages,
+    }
 
 
 def load_pineda2024_pseudobulk(region: str, cell_type: str | list[str], genes: list[str], min_nuclei: int = 10) -> dict[str, Any]:

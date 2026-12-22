@@ -31,8 +31,22 @@ def _normalize_has_results(val: Any) -> bool:
     raise ValueError(f"Invalid CT.gov has_results value: {val!r} (expected bool or 'true'/'false')")
 
 
+def _is_editorial_or_erratum(rec: dict[str, Any]) -> bool:
+    raw_pts = rec.get("pub_types") or rec.get("publication_types") or []
+    if isinstance(raw_pts, str):
+        raw_pts = [raw_pts]
+    return any(
+        any(tok in str(pt).lower() for tok in ("published erratum", "erratum", "editorial"))
+        for pt in raw_pts
+    )
+
+
 def upsert_pmid(lock: dict[str, Any], pmid: str | int, record: dict[str, Any]) -> dict[str, Any]:
-    """Upsert a PMID record in `lock['pmids']` and sync matching `lock['dois'][doi]['pmid']` reverse links."""
+    """Upsert a PMID record in `lock['pmids']` and sync matching `lock['dois'][doi]['pmid']` reverse links.
+
+    Preserves populated metadata on partial updates, auto-populates editorial `first_author` for
+    authorless Published Erratum / Editorial records, and rejects explicitly blank primary-article authors.
+    """
     pid = re.sub(r"^PMID:\s*", "", str(pmid).strip(), flags=re.IGNORECASE)
     if not PMID_DIGITS_RE.match(pid):
         raise ValueError(f"Invalid PMID format: {pmid!r}")
@@ -41,6 +55,22 @@ def upsert_pmid(lock: dict[str, Any], pmid: str | int, record: dict[str, Any]) -
 
     existing = pmids.get(pid) if isinstance(pmids.get(pid), dict) else {}
     merged = {**existing, **record}
+    for protected_key in ("title", "first_author", "journal", "doi", "pmcid"):
+        prev_val = str(existing.get(protected_key) or "").strip()
+        inc_val = str(record.get(protected_key) or "").strip() if protected_key in record else ""
+        if prev_val and not inc_val:
+            merged[protected_key] = existing[protected_key]
+
+    cur_fa = str(merged.get("first_author") or "").strip()
+    if not cur_fa:
+        if _is_editorial_or_erratum(merged):
+            jnl = str(merged.get("journal") or "").strip()
+            merged["first_author"] = f"{jnl} Editorial" if jnl and jnl.lower() != "unknown" else "Published Erratum"
+        elif "first_author" in record:
+            raise ValueError(
+                f"Primary article PMID:{pid} requires non-empty 'first_author' (got blank on non-erratum record)"
+            )
+
     merged["pmid"] = pid
     pmids[pid] = merged
 
